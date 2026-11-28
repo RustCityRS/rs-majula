@@ -3,7 +3,7 @@
 //! (`mm_message`) and its sliding puzzle is interface 287 (`reinitialisation_puzzle`), whose tiles
 //! are components with op 1, Slide.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 #[path = "../../../rs-protocol/tests/support/client_packet.rs"]
 mod client_packet;
@@ -18,6 +18,7 @@ use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
+use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -411,6 +412,330 @@ fn the_ape_atoll_food_heals_2011_s_life_points() {
             );
         }
         assert_eq!(held(engine, &client, "bowl_empty"), 1, "the stew's bowl");
+        no_errors(engine);
+    });
+}
+
+/// The spawned `name` nearest `near` (any, without it): its nid, tile and level.
+fn spawned(engine: &Engine, name: &str, near: Option<(u16, u16)>) -> Option<(u16, u16, u16, u8)> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z(), c.y())
+        })
+        .min_by_key(|n| near.map_or(0, |(x, z)| n.1.abs_diff(x) + n.2.abs_diff(z)))
+}
+
+/// Beside the spawned `name` nearest `near`, on its level; its nid.
+fn stand_beside(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    near: (u16, u16),
+) -> u16 {
+    let (nid, nx, nz, level) =
+        spawned(engine, name, Some(near)).unwrap_or_else(|| panic!("{name} is spawned"));
+    let (x, z) = (-1i16..=1)
+        .flat_map(|dx| (-1i16..=1).map(move |dz| (dx, dz)))
+        .filter(|&d| d != (0, 0))
+        .map(|(dx, dz)| (nx.wrapping_add_signed(dx), nz.wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, level, z))
+        .unwrap_or_else(|| panic!("a walkable tile beside {name}"));
+    engine.harness_telejump(client.pid, x, level, z);
+    settle(engine, client, 3);
+    nid
+}
+
+/// `^mm_completed_ch3`: the sigil is given, the demon not yet fought.
+const MM_COMPLETED_CH3: i32 = 5;
+
+/// The 10th squad's sigil takes the player to the final battle, where the jungle demon spawns and
+/// attacks: it casts from 3 tiles or more, and casts or swings from nearer. Defence and Magic are
+/// 1, so its spells land, and life is put back each tick. Gives each hit painted on the player
+/// over the fight's first ticks (`damage`'s hitmark and amount), once no script has failed.
+fn fight_the_jungle_demon(engine: &mut Engine, name: &str) -> Vec<(i32, i32)> {
+    let mut client = login(engine, name);
+    {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for skill in [1, 6] {
+            player.stats.levels[skill] = 1;
+            player.stats.base_levels[skill] = 1;
+        }
+    }
+    tele(engine, &mut client, ARDOUGNE, false);
+    set_var(engine, &client, "mm_main", MM_COMPLETED_CH3);
+    set_var(engine, &client, "lastcombat", -1);
+    give(engine, &client, 0, "mm_sigil");
+    let sigil = id(engine, "obj", "mm_sigil");
+    set_recording(true);
+    forget_calls();
+    client.if_button(2, BACKPACK, 0, sigil);
+    // The sigil's timer, the teleport and the cutscene, to Garkor's "the final battle begins!": the
+    // demon spawns as his words close.
+    let t = converse(engine, &mut client, &[], 200);
+    says(&t, &["Ready yourself, human: the final battle begins!"]);
+
+    let mut messages = t.messages;
+    for _ in 0..80 {
+        set_life_points(engine, &client, 990);
+        engine.cycle();
+        messages.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    let hits = calls_for("damage")
+        .iter()
+        .map(|hit| {
+            let mut n = hit.split(',').map(|n| n.parse::<i32>().unwrap());
+            (n.next().unwrap(), n.next().unwrap())
+        })
+        .collect();
+    set_recording(false);
+    assert!(
+        spawned(engine, "mm_demon", None).is_some(),
+        "the jungle demon is there"
+    );
+    // A script that fails tells its player so (the harness keeps no error log).
+    let errors: Vec<&String> = messages
+        .iter()
+        .filter(|m| m.starts_with("script error"))
+        .collect();
+    assert!(errors.is_empty(), "the demon's scripts run: {errors:?}");
+    no_errors(engine);
+    hits
+}
+
+/// `^hitmark_magic`, and with `^hitmark_crit` (a hit above nine tenths of the most).
+const MAGIC_HITS: [i32; 2] = [2, 12];
+
+/// The spells' hits among a fight's: their amounts.
+fn spell_hits(hits: &[(i32, i32)]) -> Vec<i32> {
+    hits.iter()
+        .filter(|(hitmark, _)| MAGIC_HITS.contains(hitmark))
+        .map(|&(_, amount)| amount)
+        .collect()
+}
+
+/// The jungle demon's wave spells cast and hit while 647's spell table has no graphics for them.
+/// Its magic_spell_table rows for the wave spells name spotanims 2011 does not have, so each reads
+/// as null; the cast failed on its projectile ("projanim_pl error: Spotanim not found: -1", every
+/// cast of a fight in the client) and nothing hit. A null travel or impact is now left unshown
+/// and the spell still rolls and hits. The graphics wait on the table's verified 2011 ids, which
+/// the demon reads as 289 does; this case does not show a resolved row's being launched (the
+/// harness has no row to give it).
+#[test]
+fn the_jungle_demon_s_spells_cast_and_hit() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let hits = fight_the_jungle_demon(engine, "mmdemon");
+        assert!(!spell_hits(&hits).is_empty(), "a spell lands: {hits:?}");
+    });
+}
+
+/// The demon's spells hit in life points, with 2011's magic hitmark: 289's most, 31 hitpoints, is
+/// 310 life points (the 2011 wiki's Jungle demon page, 2011-05-22: "max hit = 320 (approx)"), so
+/// over a fight's casts one takes more than 289's whole 31.
+#[test]
+fn the_jungle_demon_s_spells_hit_in_life_points() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let hits = fight_the_jungle_demon(engine, "mmdemonhit");
+        let hardest = spell_hits(&hits).into_iter().max().unwrap_or(0);
+        assert!(
+            (32..=310).contains(&hardest),
+            "a spell takes up to 310 life points: {hits:?}"
+        );
+    });
+}
+
+/// `^mm_reported_narnode`: the king has heard the report and owes the reward.
+const MM_REPORTED_NARNODE: i32 = 7;
+/// `^mm_complete`: rewarded, Daero's training still to do.
+const MM_COMPLETE: i32 = 9;
+/// Cache 786's quest complete scroll.
+const QUEST_SCROLL: u16 = 277;
+
+/// King Narnode hands over the reward, the scroll opens, and once it is closed he sends the
+/// player to Daero's training (289's mm_complete_dialogue, queued behind the scroll).
+#[test]
+fn king_narnode_speaks_of_the_training_after_the_reward() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mmreward");
+        set_var(engine, &client, "mm_main", MM_REPORTED_NARNODE);
+        let (nid, nx, nz, _) = spawned(engine, "grandtree_narnode", Some(KING)).expect("the king");
+        tele(engine, &mut client, (nx, nz), true);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 400);
+        says(
+            &t,
+            &["King Narnode hands you a huge stack  of gold coins and several diamonds! "],
+        );
+        assert_eq!(var(engine, &client, "mm_main"), MM_COMPLETE);
+        assert_eq!(held(engine, &client, "diamond"), 3);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(QUEST_SCROLL),
+            "the reward scroll is open"
+        );
+        assert!(
+            !t.said("So you're officially a member of the 10th squad then?"),
+            "nothing is said under the scroll"
+        );
+
+        // The scroll's X.
+        client.send(ClientProt::CloseModal, &[]);
+        let t = converse(engine, &mut client, &[], 60);
+        says(
+            &t,
+            &[
+                "So you're officially a member of the 10th squad then?",
+                "The High Tree Guardian Daero is in charge of the training programme. You should know where to find him by now.",
+            ],
+        );
+        no_errors(engine);
+    });
+}
+
+/// Daero's spawn up the Grand Tree (1_38_54_52_30), and `^narnode_received_orders` in bits 0-3 of
+/// `%mm_gnomes` (289's `mm_narnode` varbit): before the orders Daero has no time to talk.
+const DAERO: (u16, u16) = (2484, 3486);
+const NARNODE_RECEIVED_ORDERS: i32 = 7;
+
+/// Daero's training names 2011's skill: Constitution (cache 786's stat names, enum 680), where
+/// 289 has Hitpoints.
+#[test]
+fn daero_s_training_gives_constitution_xp() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (choice, lines) in [
+            (
+                "Focus on increasing strength and stamina...",
+                [
+                    "You gain 35,000 Strength XP.",
+                    "You gain 35,000 Constitution XP.",
+                    "You gain 20,000 Attack XP.",
+                    "You gain 20,000 Defence XP.",
+                ],
+            ),
+            (
+                "Focus on improving attack and defence techniques...",
+                [
+                    "You gain 20,000 Strength XP.",
+                    "You gain 20,000 Constitution XP.",
+                    "You gain 35,000 Attack XP.",
+                    "You gain 35,000 Defence XP.",
+                ],
+            ),
+        ] {
+            let mut client = login(engine, "mmtraining");
+            set_var(engine, &client, "mm_main", MM_COMPLETE);
+            set_var(engine, &client, "mm_gnomes", NARNODE_RECEIVED_ORDERS);
+            let nid = stand_beside(engine, &mut client, "daero", DAERO);
+            talk_to(&mut client, nid);
+            let mut t = converse(engine, &mut client, &[choice], 400);
+            t.messages.extend(watch(engine, &mut client, 40).messages);
+            let gains: Vec<&String> = t
+                .messages
+                .iter()
+                .filter(|m| m.starts_with("You gain"))
+                .collect();
+            assert_eq!(
+                gains,
+                lines.iter().collect::<Vec<_>>(),
+                "after {choice:?}: {:?}",
+                t.messages
+            );
+            no_errors(engine);
+        }
+    });
+}
+
+/// Cache 786's quest journal, interface 275.
+const JOURNAL: u32 = 275;
+
+/// A finished journal line is struck from its first word to its last: every line of the journal
+/// opens with its own tag (a colour, or the strike), and no strike starts part way along a line.
+/// 289 marks each line of a struck paragraph where its own journal wrapped (q8_full, 400 wide);
+/// 2011's wraps elsewhere (p12_full, 404 wide), which left the wrapped ends of lines unstruck.
+#[test]
+fn the_journal_strikes_whole_lines() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mmjournal");
+        // The seal's stage (`^narnode_given_seal`), as the client showed it; then each stage of
+        // the quest with every gnome's and monkey's own stage (289's varbits, by their bits on
+        // `%mm_gnomes`, `%mm_monkeys` and `%mm_misc`) at each value from its start to its end.
+        let each = |fields: &[(u32, u32)], stage: i32| {
+            fields.iter().fold(0, |var, &(low, high)| {
+                var | stage.min((1 << (high - low + 1)) - 1) << low
+            })
+        };
+        let gnomes = [
+            (0, 3),
+            (4, 6),
+            (7, 10),
+            (11, 12),
+            (13, 15),
+            (16, 19),
+            (20, 23),
+            (24, 25),
+            (26, 27),
+        ];
+        let monkeys = [(0, 1), (2, 4), (5, 8), (9, 10)];
+        let misc = [(0, 1), (2, 9), (12, 16)];
+        let mut stages: Vec<(i32, i32, i32, i32, i32)> = vec![(MM_STARTED, 3, 0, 0, 0)];
+        for main in MM_STARTED..=10 {
+            // 289's stages run to 10 (quest_mm.constant); 15 is every field at its last.
+            for stage in (0..=10).chain([15]) {
+                stages.push((
+                    main,
+                    each(&gnomes, stage),
+                    each(&monkeys, stage),
+                    if stage == 0 { 0 } else { 0x3FFF },
+                    each(&misc, stage),
+                ));
+            }
+        }
+        for (main, gnomes, monkeys, flags, misc) in stages {
+            set_var(engine, &client, "mm_main", main);
+            set_var(engine, &client, "mm_gnomes", gnomes);
+            set_var(engine, &client, "mm_monkeys", monkeys);
+            set_var(engine, &client, "mm_flags", flags);
+            set_var(engine, &client, "mm_misc", misc);
+            let mut p = ClientPacket::new();
+            p.p4(QUEST_LIST).p2_alt3(-1).p2_alt1(ROW);
+            client.send(ClientProt::IfButton1, &p.finish());
+            let mut lines = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                lines.extend(
+                    settexts(&client.packets())
+                        .into_iter()
+                        .filter(|(com, text)| com >> 16 == JOURNAL && !text.is_empty())
+                        .map(|(_, text)| text),
+                );
+            }
+            assert!(lines.len() >= 2, "the journal at stage {main}: {lines:?}");
+            for line in &lines {
+                assert!(
+                    line.starts_with('<') && !line[1..].contains("<str>"),
+                    "stage {main} ({gnomes:#x}): {line:?} is struck in part"
+                );
+            }
+            client.send(ClientProt::CloseModal, &[]);
+            settle(engine, &mut client, 2);
+        }
         no_errors(engine);
     });
 }
