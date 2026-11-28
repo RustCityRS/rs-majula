@@ -56,3 +56,21 @@ if (npc_find(coord, $npc, 12, 0) = true) {
 } else {
     mes("No <nc_name($npc)> within 12 tiles");
 }
+
+// info: A whole cast at an npc, as a spell at a monster plays it: the casting seq
+// and cast graphic on you, the projectile to the npc's tile with a chosen delay
+// (the rows carry 289's 51), and the impact graphic ON THE NPC as it lands, at a
+// chosen height. A height on an npc is not the same lift as on a tile, so this
+// is the one to judge impact heights with. Run
+// ::spellcast <npc> <seq> <cast spotanim> <cast height> <projectile spotanim> <projectile delay> <impact spotanim> <impact height>.
+[debugproc,spellcast](npc $npc, int $seq, int $cast, int $cast_height, int $proj, int $delay, int $impact, int $impact_height)
+if (npc_find(coord, $npc, 12, 0) = false) {
+    mes("No <nc_name($npc)> within 12 tiles");
+    return;
+}
+facesquare(npc_coord);
+anim($seq, 75);
+spotanim_pl($cast, $cast_height, 75);
+def_int $duration = ~coord_projectile(coord, npc_coord, $proj, 43, 31, calc($delay + 75), 16, -5, 64, 10);
+spotanim_npc($impact, $impact_height, $duration);
+mes("Cast at <npc_name>: projectile <tostring($proj)> delay <tostring($delay)>, impact <tostring($impact)> height <tostring($impact_height)>");
