@@ -74,3 +74,87 @@ spotanim_pl($cast, $cast_height, 75);
 def_int $duration = ~coord_projectile(coord, npc_coord, $proj, 43, 31, calc($delay + 75), 16, -5, 64, 10);
 spotanim_npc($impact, $impact_height, $duration);
 mes("Cast at <npc_name>: projectile <tostring($proj)> delay <tostring($delay)>, impact <tostring($impact)> height <tostring($impact_height)>");
+
+// ---- Batches: one command plays a whole run, so one long recording covers it ----
+
+// info: Play graphic ids <first> to <last> on a tile, one every <gap> client
+// ticks (50 a second), starting 1.5 s after the command. Map graphics are
+// separate, so the whole run is sent at once. Run
+// ::spotrun <first id> <last id> <coord> <height> <gap>.
+[debugproc,spotrun](int $first, int $last, coord $at, int $height, int $gap)
+def_int $id = $first;
+def_int $delay = 75;
+while ($id <= $last) {
+    spotanim_map($id, $at, $height, $delay);
+    $id = calc($id + 1);
+    $delay = calc($delay + $gap);
+}
+mes("Spot run <tostring($first)>-<tostring($last)>, every <tostring($gap)> client ticks");
+
+// info: Play graphic ids <first> to <last> ON the nearest Man, one every
+// <gap> server ticks (0.6 s each), at a chosen height. An npc shows one graphic
+// at a time, so the run steps on a queue. Run
+// ::spotrunman <first id> <last id> <height> <gap>. Limits: ids under 4096,
+// at most 63 after the first, height 0-252 in steps of 4, gap 1-31.
+[debugproc,spotrunman](int $first, int $last, int $height, int $gap)
+if ($first < 0 | $first > 4095 | $last < $first | calc($last - $first) > 63 | $height < 0 | $height > 252 | $gap < 1 | $gap > 31) {
+    mes("spotrunman: out of range");
+    return;
+}
+queue(spellfx_spotrunman, 0, ~spellfx_pack($first, calc($last - $first), calc($height / 4), $gap));
+mes("Spot run on Man <tostring($first)>-<tostring($last)>, height <tostring($height)>, every <tostring($gap)> ticks");
+
+// One int carries the run's state: id (12 bits), ids left (6), height / 4 (6), gap (5).
+[proc,spellfx_pack](int $id, int $left, int $height4, int $gap)(int)
+return(calc($id + $left * 4096 + $height4 * 262144 + $gap * 16777216));
+
+[queue,spellfx_spotrunman](int $state)
+def_int $id = calc($state % 4096);
+def_int $left = calc(($state / 4096) % 64);
+def_int $height4 = calc(($state / 262144) % 64);
+def_int $gap = calc($state / 16777216);
+if (npc_find(coord, man, 12, 0) = true) {
+    spotanim_npc($id, calc($height4 * 4), 0);
+}
+if ($left > 0) {
+    queue(spellfx_spotrunman, $gap, ~spellfx_pack(calc($id + 1), calc($left - 1), $height4, $gap));
+}
+
+// info: Set up a recording scene in one step: block random events, teleport,
+// then (a tick later, once the map is loaded) put ONE still Man on the target
+// tile, reusing one already there, and set the camera.
+// Run ::spellscene <scene> <camera>. Scene 0 = grass west of Lumbridge castle,
+// 1 = desert sand. Camera 0 = whole casts (caster in front), 1 = close on the Man.
+[debugproc,spellscene](int $scene, int $camera)
+if_close;
+if (p_finduid(uid) = false) { return; }
+%macro_event = 1;
+if ($scene = 1) {
+    p_telejump(0_51_48_46_28);
+} else {
+    p_telejump(0_49_50_51_29);
+}
+queue(spellfx_scene, 1, calc($scene * 2 + $camera));
+mes("Scene <tostring($scene)>, camera <tostring($camera)>");
+
+[queue,spellfx_scene](int $which)
+def_coord $target = 0_49_50_48_30;
+if ($which >= 2) {
+    $target = 0_51_48_41_28;
+}
+if (npc_find($target, man, 0, 0) = false) {
+    npc_add($target, man, 6000);
+    npc_setmode(none);
+    npc_facesquare(coord);
+}
+if ($which = 0) {
+    cam_moveto(0_49_50_54_25, 560, 100, 100);
+    cam_lookat(0_49_50_49_30, 120, 100, 100);
+} else if ($which = 1) {
+    cam_moveto(0_49_50_51_27, 450, 100, 100);
+    cam_lookat(0_49_50_48_30, 200, 100, 100);
+} else {
+    cam_moveto(0_51_48_44_25, 450, 100, 100);
+    cam_lookat(0_51_48_41_28, 200, 100, 100);
+}
+mes("Scene ready: <tostring($which)>");
