@@ -1,17 +1,19 @@
 // Spell graphics by raw id, for matching cache 786's unnamed spell graphics to
 // dated 2010-11 footage (.claude/647-combat-audit/spell-visual-ids.md). Raw ints,
 // as ::spotnpc takes, so nothing here depends on a graphic having a name.
+// Everything starts 75 client ticks (1.5 s) after the command, so the developer
+// console has closed before the first frame and a recording shows all of it.
 
 // info: Play a graphic on yourself. Height 0 is the feet, 92 the chest, 124 the head.
 // Run ::spotself <spotanim id> <height>.
 [debugproc,spotself](int $id, int $height)
-spotanim_pl($id, $height, 0);
+spotanim_pl($id, $height, 75);
 mes("Spotanim <tostring($id)> on you, height <tostring($height)>");
 
 // info: Play a graphic on a tile. Run ::spotmap <spotanim id> <coord> <height>,
 // the coord as level_mx_mz_lx_lz.
 [debugproc,spotmap](int $id, coord $coord, int $height)
-spotanim_map($id, $coord, $height, 0);
+spotanim_map($id, $coord, $height, 75);
 mes("Spotanim <tostring($id)> on the tile, height <tostring($height)>");
 
 // info: Fire a projectile from one tile to another with a spell row's own flight
@@ -19,7 +21,7 @@ mes("Spotanim <tostring($id)> on the tile, height <tostring($height)>");
 // angle, length, offset, step. 289's wind strike is 43 31 51 16 -5 64 10.
 // Run ::proj <spotanim id> <from coord> <to coord> <the seven numbers>.
 [debugproc,proj](int $id, coord $from, coord $to, int $startheight, int $endheight, int $delay, int $angle, int $length, int $offset, int $step)
-def_int $duration = ~coord_projectile($from, $to, $id, $startheight, $endheight, $delay, $angle, $length, $offset, $step);
+def_int $duration = ~coord_projectile($from, $to, $id, $startheight, $endheight, calc($delay + 75), $angle, $length, $offset, $step);
 mes("Projectile <tostring($id)>, lands after <tostring($duration)> client ticks");
 
 // info: A whole cast with nothing but ids, as a spell would play it: the casting
@@ -29,9 +31,9 @@ mes("Projectile <tostring($id)>, lands after <tostring($duration)> client ticks"
 // ::spellfx <seq id> <cast spotanim> <cast height> <projectile spotanim> <impact spotanim> <impact height> <to coord>.
 [debugproc,spellfx](int $seq, int $cast, int $cast_height, int $proj, int $impact, int $impact_height, coord $to)
 facesquare($to);
-anim($seq, 0);
-spotanim_pl($cast, $cast_height, 0);
-def_int $duration = ~coord_projectile(coord, $to, $proj, 43, 31, 51, 16, -5, 64, 10);
+anim($seq, 75);
+spotanim_pl($cast, $cast_height, 75);
+def_int $duration = ~coord_projectile(coord, $to, $proj, 43, 31, calc(51 + 75), 16, -5, 64, 10);
 spotanim_map($impact, $to, $impact_height, $duration);
 mes("Cast: seq <tostring($seq)>, cast <tostring($cast)>, projectile <tostring($proj)>, impact <tostring($impact)>");
 
@@ -49,7 +51,7 @@ mes("Spawned <npc_name>, standing still for <tostring($ticks)> ticks");
 // 92). Run ::spoton <npc> <spotanim id> <height>.
 [debugproc,spoton](npc $npc, int $id, int $height)
 if (npc_find(coord, $npc, 12, 0) = true) {
-    spotanim_npc($id, $height, 0);
+    spotanim_npc($id, $height, 75);
     mes("Spotanim <tostring($id)> on <npc_name>, height <tostring($height)>");
 } else {
     mes("No <nc_name($npc)> within 12 tiles");
