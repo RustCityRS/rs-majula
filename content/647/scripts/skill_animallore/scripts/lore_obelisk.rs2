@@ -1,28 +1,56 @@
-// Summoning's charged obelisks: Infuse-pouch and Renew-points (.claude/647-wolf-whistle-states.md section 5).
-// This is the slice Wolf Whistle needs, on the one obelisk it uses; the other six charged
-// obelisks, the small ones and the skill's own creation window (interface 79) come with the skill.
-// 2011's: cache 786: loc 28716 (wolf_obelisk_druid01) at 2209,5344 under Pikkupstix's house:
-// Infuse-pouch, Renew-points.
-[oploc1,wolf_obelisk_druid01]
-~lore_obelisk_infuse;
+// Summoning's obelisks: the seven charged ones (Infuse-pouch, Renew-points) and the small ones
+// (Renew-points).
+// 2011's: cache 786 (.claude/647-summoning-inventory.md, generated tables): the charged
+// obelisks are locs 28716 Taverley (2209,5344, under Pikkupstix's house), 28719 Nature Grotto
+// (3441,9749, on levels 0 and 1), 28722 Gu'Tanoth (2521,3055), 28725 Pollnivneach's cave
+// (3295,9311), 28728 the Underground Pass (2323,9629), 28731 Brimhaven (2716,3211) and 28734
+// Piscatoris (2332,10009), all with op1 Infuse-pouch and op2 Renew-points. The small obelisks
+// are 59 placements of 21 locs (29938-29959 and 5787), all with op1 Renew-points.
+// 2011's: the 2011 wiki's "Summoning obelisk" (12 May 2011) lists the same seven sites; its
+// small obelisk list (52, dated 7 Sep 2009) is older than the cache, which decides.
+// Not here: Daemonheim's obelisks (50205-50207, 53883, 55605) and the house's menagerie
+// obelisks (44837-44842) are Dungeoneering's and Construction's.
 
-[oploc2,wolf_obelisk_druid01]
-~lore_obelisk_renew;
+[oploc1,wolf_obelisk_druid01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_druid01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_nature01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_nature01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_ogrish01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_ogrish01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_desert01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_desert01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_druid_elf_01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_druid_elf_01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_druid_jungle_01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_druid_jungle_01] ~lore_obelisk_renew;
+[oploc1,wolf_obelisk_druid_fishing_colony_01] ~lore_obelisk_infuse;
+[oploc2,wolf_obelisk_druid_fishing_colony_01] ~lore_obelisk_renew;
+
+// Whether $loc is one of the seven charged obelisks.
+[proc,lore_charged_obelisk](loc $loc)(boolean)
+switch_loc ($loc) {
+    case wolf_obelisk_druid01, wolf_obelisk_nature01, wolf_obelisk_ogrish01, wolf_obelisk_desert01, wolf_obelisk_druid_elf_01, wolf_obelisk_druid_jungle_01, wolf_obelisk_druid_fishing_colony_01 :
+        return(true);
+    case default :
+        return(false);
+}
 
 [proc,lore_obelisk_infuse]
 if (%wolf_quest ! ^wolf_complete) {
-    if (%wolf_quest = ^wolf_given_kit | %wolf_quest = ^wolf_sent_upstairs) {
+    // Wolf Whistle's own window, at Pikkupstix's obelisk only.
+    if (loc_type = wolf_obelisk_druid01 & (%wolf_quest = ^wolf_given_kit | %wolf_quest = ^wolf_sent_upstairs)) {
         ~lore_creation_open_quest;
         return;
     }
     // 2011's: 2EfU5Mrh8Kc 2011-05-24 @306; ldSYrbNZbI8 2010-07-31 @323: the line appears at
     // the quest's renew stage just before the recharge line. The click that caused it is
     // off-screen, most likely Infuse-pouch: the cause is not confirmed by the recordings.
-    // No source found: Infuse-pouch before the quest's obelisk stages; the same line.
+    // No source found: Infuse-pouch before the quest's obelisk stages, or at another obelisk
+    // before the quest is done; the same line.
     mes("You do not have the required Summoning knowledge to use this obelisk yet.");
     return;
 }
-// After the quest the obelisk opens the skill's creation window; that is the skill's later work.
+~lore_creation_open;
 
 // Summoning points are the stat's current level: an obelisk brings it back to the base.
 [proc,lore_obelisk_renew]
@@ -39,3 +67,31 @@ stat_heal(animallore, sub(stat_base(animallore), stat(animallore)), 0);
 // 2011's: 2EfU5Mrh8Kc 2011-05-24 @310; JQZnlZk0KqE 2011-05-24 @468 (12 of 17 recordings).
 mes("You have recharged your Summoning skill points.");
 ~wolf_points_renewed;
+// No source found: the special move bar, which the 2011 wiki's "Summoning obelisk" says an
+// obelisk also restores; it comes with the familiar's own lifecycle.
+
+// The kneel at a charged obelisk, and the obelisk's lightning: the charged obelisk within a
+// zone of the player's.
+// 2011's: the player kneels toward the obelisk while it is wrapped in bright cyan lightning for
+// about 2 s (JQZnlZk0KqE 2011-05-24 @320.5-321.5).
+// Void's, unconfirmed: the kneel's seq (summoning.anims.toml, summoning_infuse = 8500).
+// No source found: the obelisk's lightning. Its frame set (2109) holds its standing seq 8510
+// and one other, 8509, taken as the lightning; fitted by eye, to be checked in the client.
+[proc,lore_obelisk_work]
+anim(seq_8500, 0);
+def_int $dx = -8;
+def_int $dz = -8;
+while ($dx <= 8) {
+    $dz = -8;
+    while ($dz <= 8) {
+        loc_findallzone(movecoord(coord, $dx, 0, $dz));
+        while (loc_findnext = true) {
+            if (~lore_charged_obelisk(loc_type) = true & distance(loc_coord, coord) <= 3) {
+                loc_anim(seq_8509);
+                return;
+            }
+        }
+        $dz = calc($dz + 8);
+    }
+    $dx = calc($dx + 8);
+}

@@ -352,6 +352,380 @@ fn give_recipe(engine: &mut Engine, client: &HarnessClient, pouch: TypeId, n: u3
 }
 
 #[test]
+fn every_charged_obelisk_opens_summoning_pouch_creation() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_creator");
+        for (which, obelisk) in CHARGED.iter().enumerate() {
+            at_obelisk(engine, &mut client, which);
+            let packets = infuse_pouch(engine, &mut client, which);
+            assert!(
+                is_open(engine, &client, creation()),
+                "{obelisk:?}: Summoning Pouch Creation"
+            );
+            // Clientscript 757 fills 79:16 from enum 1182's slots 1-78, eight to a row; 763
+            // fills 79:17.
+            let scripts = server::scripts(&packets);
+            let pouches = scripts
+                .iter()
+                .find(|(s, _)| *s == 757)
+                .expect("clientscript 757");
+            assert!(
+                matches!(pouches.1.as_slice(),
+                    [Arg::Int(c), Arg::Int(8), Arg::Int(10), Arg::Int(1), Arg::Int(78), ..]
+                    if *c == pouch_grid()),
+                "{:?}",
+                pouches.1
+            );
+            let ops: Vec<&str> = pouches
+                .1
+                .iter()
+                .filter_map(|a| match a {
+                    Arg::Str(s) => Some(s.as_str()),
+                    _ => None,
+                })
+                .collect();
+            assert_eq!(
+                ops,
+                [
+                    "Infuse<col=ff9040>",
+                    "Infuse-5<col=ff9040>",
+                    "Infuse-10<col=ff9040>",
+                    "Infuse-X<col=ff9040>",
+                    "Infuse-All<col=ff9040>",
+                    "List<col=ff9040>",
+                ]
+            );
+            let scrolls = scripts
+                .iter()
+                .find(|(s, _)| *s == 763)
+                .expect("clientscript 763");
+            assert!(
+                matches!(scrolls.1.as_slice(),
+                    [Arg::Int(c), Arg::Int(8), Arg::Int(10), Arg::Int(1), Arg::Int(78), ..]
+                    if *c == scroll_grid()),
+                "{:?}",
+                scrolls.1
+            );
+            // The window opens on its pouch side: the scroll side's grid is hidden.
+            let hides = server::hides(&packets);
+            assert!(hides.contains(&(scroll_grid(), true)), "{hides:?}");
+            assert!(hides.contains(&(pouch_grid(), false)), "{hides:?}");
+            engine.harness_close_modal(client.pid);
+            settle(engine, &mut client, 1);
+        }
+        no_script_errors(engine, "the obelisks");
+    });
+}
+
+#[test]
+fn a_charged_obelisk_needs_wolf_whistle() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_not_yet");
+        set_varp(engine, &client, "wolf_var", 0);
+        // Gu'Tanoth's.
+        at_obelisk(engine, &mut client, 3);
+        let packets = infuse_pouch(engine, &mut client, 3);
+        // 2011's: 2EfU5Mrh8Kc 2011-05-24 @306, ldSYrbNZbI8 2010-07-31 @323.
+        assert!(
+            messages(&packets).iter().any(|m| m
+                == "You do not have the required Summoning knowledge to use this obelisk yet."),
+            "{:?}",
+            messages(&packets)
+        );
+        assert!(!is_open(engine, &client, creation()));
+        no_script_errors(engine, "before the quest");
+    });
+}
+
+#[test]
+fn infuse_makes_one_five_ten_x_or_all() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_quantities");
+        let xp_of = familiar_xp();
+        let pouch = id(engine, "obj", "lore_dreadfowl");
+        // Dreadfowl is slot 2: 8 shards, a gold charm and a raw chicken a pouch.
+        give(engine, &client, 0, "lore_pouch", 30);
+        give(engine, &client, 1, "lore_spirit_shard", 8 * 30);
+        give(engine, &client, 2, "lore_creature_charm", 30);
+        for slot in 3..28 {
+            give(engine, &client, slot, "raw_chicken", 1);
+        }
+        at_obelisk(engine, &mut client, 0);
+        let per = xp_of["lore_dreadfowl"].0;
+        let mut made = 0;
+        for (op, n) in [(1u8, 1u32), (2, 5), (3, 10)] {
+            infuse_pouch(engine, &mut client, 0);
+            let before = xp(engine, &client);
+            click_slot(engine, &mut client, op, pouch_grid(), 2, pouch);
+            made += n;
+            assert_eq!(held(engine, &client, "lore_dreadfowl"), made, "op {op}");
+            assert_eq!(held(engine, &client, "raw_chicken"), 25 - made, "op {op}");
+            assert_eq!(xp(engine, &client) - before, per * n as i32, "op {op}");
+            assert!(!is_open(engine, &client, creation()), "the window closes");
+        }
+        // Infuse-X asks how many.
+        infuse_pouch(engine, &mut client, 0);
+        client.if_button(4, pouch_grid(), child(2), pouch);
+        settle(engine, &mut client, 2);
+        client.resume_p_countdialog(3);
+        settle(engine, &mut client, 3);
+        made += 3;
+        assert_eq!(held(engine, &client, "lore_dreadfowl"), made, "Infuse-X 3");
+        // Infuse-All makes what is left: 25 chickens, so 6 more.
+        infuse_pouch(engine, &mut client, 0);
+        click_slot(engine, &mut client, 5, pouch_grid(), 2, pouch);
+        assert_eq!(held(engine, &client, "lore_dreadfowl"), 25, "Infuse-All");
+        assert_eq!(held(engine, &client, "raw_chicken"), 0);
+        assert_eq!(held(engine, &client, "lore_pouch"), 5);
+        assert_eq!(held(engine, &client, "lore_spirit_shard"), 8 * 5);
+        assert_eq!(held(engine, &client, "lore_creature_charm"), 5);
+        no_script_errors(engine, "infusing");
+    });
+}
+
+#[test]
+fn every_pouch_infuses_from_its_cache_recipe() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_every_pouch");
+        let xp_of = familiar_xp();
+        at_obelisk(engine, &mut client, 0);
+        let mut made = 0;
+        for slot in 1..=78 {
+            let pouch = enum_obj(engine, 1182, slot);
+            let name = obj_name(engine, pouch);
+            // The phoenix needs In Pyre Need (param 765), which no one can do yet.
+            if name == "lore_phoenix" {
+                continue;
+            }
+            give_recipe(engine, &client, pouch, 1);
+            infuse_pouch(engine, &mut client, 0);
+            let before = xp(engine, &client);
+            click_slot(engine, &mut client, 1, pouch_grid(), slot, pouch);
+            let total = backpack(engine, &client).total(pouch);
+            assert_eq!(total, 1, "slot {slot} {name}");
+            let left = backpack(engine, &client).freespace();
+            assert_eq!(left, 27, "slot {slot} {name}: only the pouch is left");
+            assert_eq!(
+                xp(engine, &client) - before,
+                xp_of[&name].0,
+                "slot {slot} {name}'s xp"
+            );
+            made += 1;
+        }
+        assert_eq!(made, 77);
+        no_script_errors(engine, "every pouch");
+    });
+}
+
+#[test]
+fn a_tertiary_may_be_any_of_its_kinds() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_kinds");
+        at_obelisk(engine, &mut client, 0);
+        // Clientscript 766 (lore_pouch_checker) counts swamp snake hide with snake hide, every
+        // size of granite with tiny granite and every waterfall flower with the red one.
+        for (pouch, alt) in [
+            ("lore_snake", "templetrek_swamp_snake_hide"),
+            ("lore_rock_lobster", "enakh_granite_medium"),
+            ("lore_praying_mantis", "flowers_waterfall_quest_blue"),
+        ] {
+            let p = id(engine, "obj", pouch);
+            let slot = (1..=78).find(|&s| enum_obj(engine, 1182, s) == p).unwrap();
+            give_recipe(engine, &client, p, 1);
+            let tertiary = TypeId::from_int(obj_param(engine, p, 697).unwrap());
+            let alt_id = id(engine, "obj", alt);
+            let backpack = backpack(engine, &client);
+            let at = (0..28u16)
+                .find(|&s| backpack.has_at(s, tertiary))
+                .expect("the tertiary");
+            backpack.set(at, alt_id, 1);
+            infuse_pouch(engine, &mut client, 0);
+            click_slot(engine, &mut client, 1, pouch_grid(), slot, p);
+            assert_eq!(held(engine, &client, pouch), 1, "{pouch} from {alt}");
+            assert_eq!(held(engine, &client, alt), 0, "{alt} used");
+        }
+        no_script_errors(engine, "kinds");
+    });
+}
+
+#[test]
+fn list_and_a_missing_ingredient_give_the_recipe() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_lister");
+        at_obelisk(engine, &mut client, 0);
+        let wolf = id(engine, "obj", "lore_wolf");
+        let line = recipe_line(engine, wolf);
+        assert_eq!(
+            line,
+            "This pouch requires 1 set of wolf bones, 1 gold charm and 7 spirit shards."
+        );
+        // List.
+        infuse_pouch(engine, &mut client, 0);
+        let packets = click_slot(engine, &mut client, 7, pouch_grid(), 1, wolf);
+        assert!(
+            messages(&packets).contains(&line),
+            "{:?}",
+            messages(&packets)
+        );
+        assert!(
+            is_open(engine, &client, creation()),
+            "List leaves the window open"
+        );
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 1);
+        // Infuse with no bones: the same line, nothing made.
+        give_recipe(engine, &client, wolf, 1);
+        let bones = id(engine, "obj", "wolf_bones");
+        let backpack = backpack(engine, &client);
+        let at = (0..28u16).find(|&s| backpack.has_at(s, bones)).unwrap();
+        backpack.delete_slot(at);
+        let before = xp(engine, &client);
+        infuse_pouch(engine, &mut client, 0);
+        let packets = click_slot(engine, &mut client, 1, pouch_grid(), 1, wolf);
+        assert!(
+            messages(&packets).contains(&line),
+            "{:?}",
+            messages(&packets)
+        );
+        assert_eq!(held(engine, &client, "lore_wolf"), 0);
+        assert_eq!(held(engine, &client, "lore_pouch"), 1, "kept");
+        assert_eq!(xp(engine, &client), before);
+        // A level short: nothing made.
+        let steel_titan = id(engine, "obj", "lore_steel_titan");
+        give_recipe(engine, &client, steel_titan, 1);
+        set_level(engine, &client, 98, 120_000_000);
+        infuse_pouch(engine, &mut client, 0);
+        click_slot(engine, &mut client, 1, pouch_grid(), 78, steel_titan);
+        assert_eq!(held(engine, &client, "lore_steel_titan"), 0, "99 needed");
+        assert_eq!(held(engine, &client, "lore_pouch"), 1, "kept");
+        no_script_errors(engine, "listing");
+    });
+}
+
+#[test]
+fn transform_makes_ten_scrolls_a_pouch() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_scribe");
+        let xp_of = familiar_xp();
+        at_obelisk(engine, &mut client, 0);
+        // Transform Scrolls (79:20) shows the scroll side, Infuse Pouches (79:22) the pouch side.
+        infuse_pouch(engine, &mut client, 0);
+        client.if_button(
+            1,
+            com("lore_pouch_creation_combined:com_20"),
+            0xFFFF,
+            TypeId::NULL,
+        );
+        let packets = settle(engine, &mut client, 2);
+        let hides = server::hides(&packets);
+        assert!(hides.contains(&(scroll_grid(), false)), "{hides:?}");
+        assert!(hides.contains(&(pouch_grid(), true)), "{hides:?}");
+        client.if_button(
+            1,
+            com("lore_pouch_creation_combined:com_22"),
+            0xFFFF,
+            TypeId::NULL,
+        );
+        let packets = settle(engine, &mut client, 2);
+        let hides = server::hides(&packets);
+        assert!(hides.contains(&(scroll_grid(), true)), "{hides:?}");
+        assert!(hides.contains(&(pouch_grid(), false)), "{hides:?}");
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 1);
+
+        // Spirit terrorbird, scroll slot 36: Tireless run.
+        let pouch = id(engine, "obj", "lore_terrorbird");
+        let slot = (1..=78)
+            .find(|&s| enum_obj(engine, 1277, s) == pouch)
+            .unwrap();
+        let scroll = enum_obj(engine, 1188, slot);
+        assert_eq!(obj_name(engine, scroll), "lore_tireless_run");
+        for s in 0..20 {
+            backpack(engine, &client).set(s, pouch, 1);
+        }
+        let per = xp_of["lore_terrorbird"].1;
+        let mut used = 0;
+        for (op, n) in [(1u8, 1u32), (2, 5), (3, 10)] {
+            infuse_pouch(engine, &mut client, 0);
+            let before = xp(engine, &client);
+            click_slot(engine, &mut client, op, scroll_grid(), slot, scroll);
+            used += n;
+            assert_eq!(
+                held(engine, &client, "lore_tireless_run"),
+                used * 10,
+                "op {op}"
+            );
+            assert_eq!(held(engine, &client, "lore_terrorbird"), 20 - used);
+            assert_eq!(xp(engine, &client) - before, per * n as i32, "op {op}");
+        }
+        infuse_pouch(engine, &mut client, 0);
+        client.if_button(4, scroll_grid(), child(slot), scroll);
+        settle(engine, &mut client, 2);
+        client.resume_p_countdialog(2);
+        settle(engine, &mut client, 3);
+        assert_eq!(
+            held(engine, &client, "lore_tireless_run"),
+            180,
+            "Transform-X 2"
+        );
+        infuse_pouch(engine, &mut client, 0);
+        click_slot(engine, &mut client, 5, scroll_grid(), slot, scroll);
+        assert_eq!(
+            held(engine, &client, "lore_tireless_run"),
+            200,
+            "Transform-All"
+        );
+        assert_eq!(held(engine, &client, "lore_terrorbird"), 0);
+        no_script_errors(engine, "transforming");
+    });
+}
+
+#[test]
+fn every_scroll_transforms_from_its_pouch() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_every_scroll");
+        let xp_of = familiar_xp();
+        at_obelisk(engine, &mut client, 0);
+        for slot in 1..=78 {
+            let pouch = enum_obj(engine, 1277, slot);
+            let scroll = enum_obj(engine, 1188, slot);
+            let name = obj_name(engine, pouch);
+            backpack(engine, &client).clear();
+            backpack(engine, &client).set(0, pouch, 1);
+            infuse_pouch(engine, &mut client, 0);
+            let before = xp(engine, &client);
+            click_slot(engine, &mut client, 1, scroll_grid(), slot, scroll);
+            assert_eq!(
+                backpack(engine, &client).total(scroll),
+                10,
+                "slot {slot} {name}"
+            );
+            assert_eq!(backpack(engine, &client).total(pouch), 0, "{name}");
+            assert_eq!(
+                xp(engine, &client) - before,
+                xp_of[&name].1,
+                "slot {slot} {name}'s xp"
+            );
+        }
+        // Transform with no pouch makes nothing.
+        backpack(engine, &client).clear();
+        infuse_pouch(engine, &mut client, 0);
+        let scroll = enum_obj(engine, 1188, 1);
+        click_slot(engine, &mut client, 1, scroll_grid(), 1, scroll);
+        assert_eq!(backpack(engine, &client).total(scroll), 0);
+        no_script_errors(engine, "every scroll");
+    });
+}
+
+#[test]
 fn pikkupstix_sells_summoning_supplies() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
