@@ -317,8 +317,9 @@ mes("You use your remaining pouch to renew your familiar.");
 // Call Follower: the familiar comes to the player's side.
 // 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): the familiar reappears at the
 // player's side.
-// Void's, unconfirmed: the line when it does not fit, and the summon graphic on a call
-// (Summoning.kt, callFollower).
+// 2011's: NeKyVDCaLpA 2011-04-27 @78: the line when it does not fit (a war tortoise called into a
+// small hut; that the click was Call Follower is inferred).
+// Void's, unconfirmed: the summon graphic on a call (Summoning.kt, callFollower).
 // Not here: a call in a multi-combat area also sets the familiar on the player's foe (KB, Nov
 // 2011); that is familiar combat, the skill's later work.
 [proc,lore_call]
@@ -330,7 +331,7 @@ if (npc_finduid(%follower_uid) = false) {
 }
 def_coord $to = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
 if ($to = null) {
-    mes("Your familiar is too large to fit in the area you are standing in. Move into a larger space and try again.");
+    mes("Your familiar is too large to fit into the area you are standing in. Move into a larger space and try again.");
     return;
 }
 npc_tele($to);
