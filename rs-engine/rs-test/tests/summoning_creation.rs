@@ -726,6 +726,33 @@ fn every_scroll_transforms_from_its_pouch() {
 }
 
 #[test]
+fn bonus_xp_gives_pouches_only_1_1_times() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_bonus");
+        let xp_of = familiar_xp();
+        // Bonus XP on, its first half hour: 2.7x (clientscript 338).
+        set_varp(engine, &client, "doublexp_perm1", 1);
+        at_obelisk(engine, &mut client, 0);
+        let pouch = id(engine, "obj", "lore_dreadfowl");
+        give_recipe(engine, &client, pouch, 1);
+        infuse_pouch(engine, &mut client, 0);
+        let before = xp(engine, &client);
+        click_slot(engine, &mut client, 1, pouch_grid(), 2, pouch);
+        assert_eq!(held(engine, &client, "lore_dreadfowl"), 1);
+        // 2011's: cache 786's clientscript 338 gives Summoning (stat 23) 1100 whatever the
+        // time; the 2011 wiki's "Bonus XP Weekend/March 2011" (28 Mar 2011): making pouches
+        // earned 1.1x.
+        assert_eq!(
+            xp(engine, &client) - before,
+            xp_of["lore_dreadfowl"].0 * 1100 / 1000
+        );
+        set_varp(engine, &client, "doublexp_perm1", 0);
+        no_script_errors(engine, "bonus xp");
+    });
+}
+
+#[test]
 fn renew_points_at_every_obelisk() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {

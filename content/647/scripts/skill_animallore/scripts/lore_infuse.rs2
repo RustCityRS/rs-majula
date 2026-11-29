@@ -261,6 +261,6 @@ inv_add(inv, $pouch, $count);
 db_find(lore_familiar:pouch, $pouch);
 def_dbrow $row = db_findnext;
 if ($row ! null) {
-    ~givexp(animallore, calc(db_getfield($row, lore_familiar:create_xp, 0) * $count));
+    ~givexp_pouches(calc(db_getfield($row, lore_familiar:create_xp, 0) * $count));
 }
 // No source found: any message on infusing outside Wolf Whistle.
