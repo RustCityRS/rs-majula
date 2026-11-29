@@ -1,7 +1,7 @@
 [label,pvp_magic_attack]
-def_dbrow $spell_data = ~get_spell_data(%varplayer_59);
+def_dbrow $spell_data = ~get_spell_data(~player_autocast_spell);
 if (~check_spell_requirements($spell_data) = false) {
-    if (%varplayer_59 = db_getfield($spell_data, magic_spell_table:spell, 0)) { // matches osrs behavior
+    if (~player_autocast_spell = db_getfield($spell_data, magic_spell_table:spell, 0)) { // matches osrs behavior
         ~player_autocast_reset;
     }
     return;
@@ -70,7 +70,7 @@ if (map_clock < %action_delay) {
     return(false);
 }
 if (~check_spell_requirements($spell_data) = false) {
-    if (%varplayer_59 = db_getfield($spell_data, magic_spell_table:spell, 0)) { // matches osrs behavior
+    if (~player_autocast_spell = db_getfield($spell_data, magic_spell_table:spell, 0)) { // matches osrs behavior
         ~player_autocast_reset;
     }
     return(false);
@@ -165,10 +165,9 @@ if ($freeze_time > 0) {
 
 [proc,pvp_spell_success](dbrow $spell_data, int $maxhit, int $duration)
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
-def_int $damagestyle = ^style_magic_normal;
-if (%damagestyle = ^style_melee_defensive) { // check varp directly
-    $damagestyle = ^style_magic_defensive; // casting a spell with defensive on gives mage + def xp
-}
+// 289 trains Defence when its melee style is defensive; 2011's spellbook has
+// its own Defensive Casting toggle (player/auto_cast.rs2).
+def_int $damagestyle = ~player_magic_damagestyle;
 def_synth $sound = db_getfield($spell_data, magic_spell_table:sound_success, 0);
 sound_synth($sound, 1, 0);
 .sound_synth($sound, 1, 0);
@@ -235,7 +234,7 @@ if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
 
 // continue by autocast
 if (~player_autocast_enabled = true & db_getfield($spell_data, magic_spell_table:continue_by_autocast, 0) = true) {
-    p_opplayert(db_getfield(~get_spell_data(%varplayer_59), magic_spell_table:spellcom, 0));
+    p_opplayert(db_getfield(~get_spell_data(~player_autocast_spell), magic_spell_table:spellcom, 0));
 }
 return($duration);
 
