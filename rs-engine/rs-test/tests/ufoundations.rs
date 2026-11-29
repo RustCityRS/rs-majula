@@ -14,7 +14,8 @@
 //!   (32, 13) and the ladder on (32, 12) is the burnt one; in shot 7 the player panics, seq 12270
 //!   (refs GAPS 18, timed against 4KO2h2xPtdM).
 //! - A region is freed the tick its last player leaves; logging back in mid-tutorial builds a fresh one
-//!   at the start tile (no source says where 2011 put them).
+//!   for the step and puts the player back on the tile they left from, as 289's tutorial resumes
+//!   them (no source says where 2011 put them).
 
 #![cfg(since_647)]
 
@@ -3418,5 +3419,83 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
         let after = cycles(engine, &mut client, 4);
         assert!(!is_open(engine, &client, CUTSCENES));
         assert!(popup_at(&after, 3512).is_some(), "TASK COMPLETE! Sabotage!");
+    });
+}
+
+/// A logout and login mid-tutorial, through the save a logout sends: the player is back in a
+/// cellar built for their step, on the tile they left from, with what they carried and wore. No
+/// 2011 source says where 2011 put such a player; 289's tutorial resumes them where they stood
+/// (its island is static map), so this does too. A fresh cellar on the start tile left a player
+/// who logged out over the low wall (80) on its far side, where the wall no longer takes them
+/// over (uf_low_wall) and the food bowl is out of reach.
+#[test]
+fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
+    runner::on_loaded_engine(|engine| {
+        let inv_id = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let worn_id = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let platebody = obj_id(engine, "bronze_platebody");
+        let meat = obj_id(engine, "tutorial3_meat");
+        let sword = obj_id(engine, "bronze_sword");
+        let mut wrong = Vec::new();
+        // (step, a tile the step has the player on, what they carry)
+        for (stage, tile, held) in [
+            (7, (32, 13), sword),
+            (35, (31, 13), sword),
+            (80, (17, 37), meat),
+            (98, (27, 31), sword),
+            (135, (48, 36), sword),
+        ] {
+            let name = format!("uf_relog_{stage}");
+            let client = at_stage(engine, &name, stage);
+            let origin = player_origin(engine, &client);
+            give(engine, &client, 0, held.g2(), 1);
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&worn_id)
+                .unwrap()
+                .set(4, platebody, 1);
+            engine.harness_telejump(client.pid, origin.0 + tile.0, 0, origin.1 + tile.1);
+            let mut client = client;
+            cycles(engine, &mut client, 3);
+            assert_eq!(
+                cellar_tile(engine, &client),
+                Some(tile),
+                "step {stage}: moved"
+            );
+
+            let mut client = engine.harness_relog(client.pid, &name).expect("relog");
+            cycles(engine, &mut client, 5);
+            let player = engine.harness_player(client.pid).unwrap();
+            let carried = player
+                .invs
+                .get(&inv_id)
+                .and_then(|i| i.get(0))
+                .map(|o| o.obj);
+            let worn = player
+                .invs
+                .get(&worn_id)
+                .and_then(|i| i.get(4))
+                .map(|o| o.obj);
+            // The step, the tile left from, the backpack and the worn kit.
+            let back = (
+                progress(engine, &client),
+                cellar_tile(engine, &client),
+                carried,
+                worn,
+            );
+            if back != (stage, Some(tile), Some(held), Some(platebody)) {
+                wrong.push(format!("step {stage}: back as {back:?}"));
+            }
+            // Logged out again at once: the tile is the one the login put them on.
+            let mut client = engine.harness_relog(client.pid, &name).expect("relog");
+            cycles(engine, &mut client, 5);
+            let again = cellar_tile(engine, &client);
+            if again != Some(tile) {
+                wrong.push(format!("step {stage}: again on {again:?}"));
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
     });
 }

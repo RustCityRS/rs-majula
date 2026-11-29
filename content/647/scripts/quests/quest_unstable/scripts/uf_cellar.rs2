@@ -4,7 +4,8 @@
 
 // Character creation's end (cc_name.rs2) and a login mid-tutorial (login.rs2) start here: the
 // player in a fresh cellar on local (30, 9) (design note 3.5 #1), the plank on local (35, 15)
-// (3.5 #2), and the cellar's track, The Mentor (3.5 #6; the 2011 wiki's "Tutorial Cellar").
+// (3.5 #2), and the cellar's track, The Mentor (3.5 #6; the 2011 wiki's "Tutorial Cellar"). A
+// login mid-tutorial then puts the player back on the tile they left from (uf_cellar_resume).
 [proc,uf_start]
 ~uf_cellar_enter_at(30, 9);
 // A login in the dragon cutscene starts it again from the talk.
@@ -12,6 +13,7 @@ if (%tutorial = 9) {
     %tutorial = 7;
 }
 ~uf_cellar_populate;
+~uf_cellar_resume;
 // The side panel opens on the options tab, as 2011's first frame in the cellar shows it
 // (8jKH_7To46o @56, a yellow arrow pointing at the task system tab); the other tabs stay shut
 // until unlocked (uf_tabs.rs2).
@@ -26,7 +28,7 @@ if (%tutorial < 7) {
 ~uf_play_song(music_The_Mentor);
 
 // What stands in the cellar at each step: a fresh cellar for a new player, and the cellar as the
-// step left it for a login mid-tutorial (where 2011 put such a player: no source found).
+// step left it for a login mid-tutorial.
 [proc,uf_cellar_populate]
 // A login in the sleep cutscene starts it again from the meat.
 if (%tutorial = 82 | %tutorial = 83) {
@@ -174,6 +176,46 @@ if ($p >= 117) {
 if ($p < 75 & inv_total(inv, tutorial3_plank) = 0) {
     obj_add(~uf_cellar_coord(35, 15), tutorial3_plank, 1, ^uf_cellar_obj_duration);
 }
+
+// Leaving the game mid-tutorial ([logout], logout.rs2): the cellar tile the player stands on, kept
+// as square 57_77's own tile in %uf_logout_tile (varp 2180, saved), as the cellar copy goes the tick
+// its last player leaves and the engine logs a player saved in a copy in at its way out.
+[proc,uf_logout]
+%uf_logout_tile = null;
+if (%tutorial < 5 | %tutorial >= 1000) {
+    return;
+}
+if (region_findbycoord(coord) = false) {
+    return;
+}
+def_coord $origin = ~uf_cellar_coord(0, 0);
+%uf_logout_tile = movecoord(0_57_77_0_0, calc(coordx(coord) - coordx($origin)), coordy(coord), calc(coordz(coord) - coordz($origin)));
+
+// A login mid-tutorial: back on the tile left from, in the cellar built for the step. Where 2011
+// put a player who logged out mid-tutorial: no source found (the 2011 wiki's Unstable Foundations,
+// rev 559761 of 2011-05-05, and its pages on the cellar's npcs and items say nothing of it). 289's
+// tutorial resumes a player on the tile they logged out on: its island is static map, and its
+// login (tutorial.rs2 [label,start_tutorial]) moves only a player still at the first step. So
+// this does as 289 did. The start tile stays for a tile
+// outside the copy's built zones (uf_cellar_enter_at) or blocked now: under the rubble, say, for
+// one who left as the roof came down. The step's own cutscene restarts as uf_start and
+// uf_cellar_populate set it (9 to 7, 82 and 83 to 80, 117 to 125).
+[proc,uf_cellar_resume]
+def_coord $tile = %uf_logout_tile;
+%uf_logout_tile = null;
+if ($tile = null) {
+    return;
+}
+def_int $x = calc(coordx($tile) - coordx(0_57_77_0_0));
+def_int $z = calc(coordz($tile) - coordz(0_57_77_0_0));
+if ($x < 0 | $x > 55 | $z < 0 | $z > 63 | ($x < 24 & $z < 24) | coordy($tile) ! 0) {
+    return;
+}
+def_coord $to = ~uf_cellar_coord($x, $z);
+if (map_blocked($to) = true) {
+    return;
+}
+p_telejump($to);
 
 // ::ufstage <n> puts you in a fresh cellar at step n of varp 281, as a login there would.
 [debugproc,ufstage](int $n)

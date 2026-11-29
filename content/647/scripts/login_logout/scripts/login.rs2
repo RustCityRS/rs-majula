@@ -51,7 +51,7 @@ if (%tutorial = 0) {
 ~open_game_frame()
 ~login_finish()
 if (%tutorial < 1000) {
-    // Where 2011 put a player who logged out mid-tutorial: no source found. A fresh cellar.
+    // A cellar for the step, the player on the tile they left from (uf_cellar_resume).
     ~uf_start;
     return;
 }
