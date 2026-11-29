@@ -314,3 +314,136 @@ fn ned_offers_2011s_menus() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// 2011's jail: Prince Ali's cell door is cache 786's `cell_door` (loc 3436) on 289's tile
+/// (maps/l48_50.jm2 51,43, its north edge), and the cell beside it has a second one (56,43).
+#[cfg(since_647)]
+const ALI_DOOR: (u16, u16) = (3123, 3243);
+#[cfg(since_647)]
+const ALI_CORRIDOR: (u16, u16) = (3123, 3244);
+#[cfg(since_647)]
+const ALI_CELL: (u16, u16) = (3123, 3243);
+
+#[cfg(since_647)]
+fn cell_door_said(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    key: Option<u16>,
+    at: (u16, u16),
+) -> Vec<String> {
+    let loc = engine
+        .cache
+        .locs
+        .get_by_debugname("cell_door")
+        .expect("loc.pack names cell_door")
+        .id;
+    match key {
+        Some(slot) => client.op_loc_t(
+            at.0,
+            at.1,
+            loc,
+            rs_test::names::BACKPACK,
+            slot,
+            obj(engine, "princeskey"),
+        ),
+        None => client.op_loc(1, at.0, at.1, loc),
+    }
+    let mut said = Vec::new();
+    for _ in 0..8 {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    said
+}
+
+#[cfg(since_647)]
+fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+/// 289's alidoor rules on 2011's door: locked from the corridor; the bronze key opens it only once
+/// Lady Keli is tied up; from inside it opens without a key.
+#[cfg(since_647)]
+#[test]
+fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let quest = varp(engine, "princequest");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let key = obj(engine, "princeskey");
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("ali_door").expect("login");
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        world::calm(engine, ALI_CORRIDOR.0, ALI_CORRIDOR.1, 12);
+        engine.harness_telejump(client.pid, ALI_CORRIDOR.0, 0, ALI_CORRIDOR.1);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(quest, VarValue::Int(40));
+        player.invs.get_mut(&inv).unwrap().set(0, key, 1);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+
+        let said = cell_door_said(engine, &mut client, None, ALI_DOOR);
+        assert!(said.iter().any(|m| m == "The door is locked."), "{said:?}");
+        assert_eq!(coord_of(engine, &client), ALI_CORRIDOR);
+
+        // Joe is drunk but Keli still stands guard.
+        let said = cell_door_said(engine, &mut client, Some(0), ALI_DOOR);
+        assert!(
+            said.iter().any(
+                |m| m == "You'd better get rid of Lady Keli before trying to go through there."
+            ),
+            "{said:?}"
+        );
+        assert_eq!(coord_of(engine, &client), ALI_CORRIDOR);
+
+        // Keli tied up with a rope (quest_prince.rs2's [opnpcu,lady_keli] deletes her).
+        let rope = obj(engine, "rope");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(1, rope, 1);
+        let (nid, x, y, z) = beside(engine, "lady_keli");
+        engine.harness_telejump(client.pid, x, y, z);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_npc_t(nid, rs_test::names::BACKPACK, 1, rope);
+        let t = converse(engine, &mut client, &[], 60);
+        assert!(
+            t.said("You overpower Keli, tie her up, and put her in a cupboard."),
+            "{:?}",
+            t.texts
+        );
+        engine.harness_telejump(client.pid, ALI_CORRIDOR.0, 0, ALI_CORRIDOR.1);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        let said = cell_door_said(engine, &mut client, Some(0), ALI_DOOR);
+        assert!(said.iter().any(|m| m == "You unlock the door."), "{said:?}");
+        assert_eq!(coord_of(engine, &client), ALI_CELL, "into the cell");
+
+        // Out again needs no key.
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        client.packets();
+        let _ = cell_door_said(engine, &mut client, None, ALI_DOOR);
+        assert_eq!(coord_of(engine, &client), ALI_CORRIDOR, "back out");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
