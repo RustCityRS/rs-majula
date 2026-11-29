@@ -726,6 +726,41 @@ fn every_scroll_transforms_from_its_pouch() {
 }
 
 #[test]
+fn renew_points_at_every_obelisk() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lore_renew_all");
+        let all = CHARGED
+            .iter()
+            .map(|&(n, x, l, z)| (n, x, l, z, 2u8, 2u16))
+            .chain(SMALL.iter().map(|&(n, x, l, z)| (n, x, l, z, 1u8, 1u16)));
+        for (name, x, level, z, op, size) in all {
+            let loc = id(engine, "loc", name);
+            let (bx, bz) = beside(x, level, z, size);
+            engine.harness_telejump(client.pid, bx, level, bz);
+            settle(engine, &mut client, 2);
+            engine.harness_player_mut(client.pid).unwrap().stats.levels[ANIMALLORE] = 10;
+            client.op_loc(op, x, z, loc);
+            let packets = settle(engine, &mut client, 6);
+            // 2011's: 2EfU5Mrh8Kc 2011-05-24 @310, JQZnlZk0KqE 2011-05-24 @468.
+            assert!(
+                messages(&packets)
+                    .iter()
+                    .any(|m| m == "You have recharged your Summoning skill points."),
+                "{name} at {x},{level},{z}: {:?}",
+                messages(&packets)
+            );
+            assert_eq!(
+                engine.harness_player(client.pid).unwrap().stats.levels[ANIMALLORE],
+                99,
+                "{name} at {x},{level},{z}"
+            );
+        }
+        no_script_errors(engine, "renewing");
+    });
+}
+
+#[test]
 fn pikkupstix_sells_summoning_supplies() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
