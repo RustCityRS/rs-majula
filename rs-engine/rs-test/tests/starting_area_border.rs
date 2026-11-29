@@ -1,12 +1,15 @@
 //! 2011's starting-area border (the Advisors and Objectives update of 17 September 2009): each gap
 //! in the fence round Lumbridge, Draynor and Varrock has two Border guard locs (cache 786:
 //! 45857-45863) over cache 786's `inviswall_serverside` walls, which block every player. Content
-//! (`general_use/scripts/starting_area_border.rs2`, 647 and 742) moves a player through a gap they walk into:
+//! (`general_use/scripts/starting_area_border.rs2`, 647 only) moves a player through a gap they walk into:
 //! leaving, a player under 60 total level on an account less than 3 days old is asked first
 //! (Starting area, 2011 wiki rev 555220, 2011-05-17; Border Guard, rev 522942, 2011-04-17);
 //! coming back in, nobody is asked.
+//!
+//! 647 only: 742 (November 2012) keeps main's behaviour until a 2012 source shows the border
+//! there.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
@@ -22,7 +25,7 @@ const LEAVE: &str = "Leave the starting area";
 const STAY: &str = "Stay inside the starting area";
 
 /// The gap east of Varrock (guards at 3291,3385 and 3293,3385; the wall on 3385's north edge,
-/// 3291-3294), at 647 and 742 alike. The starting area is to the south.
+/// 3291-3294). The starting area is to the south.
 const INSIDE: (u16, u16) = (3292, 3382);
 const OUTSIDE: (u16, u16) = (3292, 3389);
 
@@ -170,8 +173,7 @@ fn coming_in_needs_no_prompt() {
 
 /// The gap south-east of Varrock, where the world1 bot stood for minutes on 2026-11-29 (guards at
 /// 3282,3330 and 3284,3330; the wall on 3329's north edge, 3282-3285). The starting area is to
-/// the north. 742's map has neither guards nor wall there.
-#[cfg(before_742)]
+/// the north.
 #[test]
 fn the_south_east_varrock_gap_lets_a_new_player_out_and_back_in() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
