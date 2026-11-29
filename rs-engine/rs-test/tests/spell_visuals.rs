@@ -241,11 +241,15 @@ fn check_strike(name: &str, s: &Strike) {
         "{}: the flight is unchanged: {start} to {end}",
         s.com
     );
+    // The recorder sees every npc in the world (a sleeping troll guard plays
+    // its own): count only this spell's impact.
+    let impact = format!("{},124,{end}", s.impact);
     assert_eq!(
-        calls.spotanim_npc,
-        vec![format!("{},124,{end}", s.impact)],
-        "{}: the impact at height 124 as the projectile lands",
-        s.com
+        calls.spotanim_npc.iter().filter(|c| **c == impact).count(),
+        1,
+        "{}: the impact at height 124 as the projectile lands: {:?}",
+        s.com,
+        calls.spotanim_npc
     );
     assert!(
         calls.sound_synth.contains(&format!("{},1,0", s.cast_sound)),
