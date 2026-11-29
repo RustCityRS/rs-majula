@@ -273,6 +273,18 @@ fn summoner(engine: &mut Engine, name: &str) -> HarnessClient {
     settle(engine, &mut client, 10);
     set_varp(engine, &client, "wolf_var", WOLF_COMPLETE << 1);
     set_level(engine, &client, 99, XP_99);
+    // Some obelisks stand among aggressive monsters (a poisoning one at the Karamja obelisk,
+    // 2716,3211, stopped the Infuse-pouch click). Monsters outside the Wilderness leave a
+    // player of more than twice their combat level alone (rs-engine phases/npc.rs, hunt
+    // check_nottoostrong), so the summoner is a strong one.
+    {
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        for stat in [0, 1, 2, 3, 4, 5, 6] {
+            p.stats.base_levels[stat] = 99;
+            p.stats.levels[stat] = 99;
+        }
+        p.combat_level = 126;
+    }
     backpack(engine, &client).clear();
     client
 }
