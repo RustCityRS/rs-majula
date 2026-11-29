@@ -172,6 +172,12 @@ if (%damagestyle = ^style_melee_defensive) { // check varp directly
 def_synth $sound = db_getfield($spell_data, magic_spell_table:sound_success, 0);
 sound_synth($sound, 1, 0);
 .sound_synth($sound, 1, 0);
+// the spell's hit sound, as it lands with its impact graphic
+if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
+    def_synth $hit_sound = db_getfield($spell_data, magic_spell_table:sound_hit, 0);
+    sound_synth($hit_sound, 1, $duration);
+    .sound_synth($hit_sound, 1, $duration);
+}
 
 if ($maxhit = null) {
     ~.pvp_damage(calc($duration / 30 + 1), null); // delayed an extra tick: https://youtu.be/eEdE0mvglM4?t=62
@@ -224,7 +230,12 @@ if($weapon ! null & oc_category($weapon) = weapon_staff & db_getfieldcount($spel
 }
 // player spell visual effect
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    // a row's own cast graphic height, else 92
+    def_int $origin_height = 92;
+    if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin_height) > 0) {
+        $origin_height = db_getfield($spell_data, magic_spell_table:spotanim_origin_height, 0);
+    }
+    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), $origin_height, 0);
 }
 // shoot spell projectile
 %action_delay = add(map_clock, 5);
