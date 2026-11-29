@@ -184,7 +184,12 @@ if($weapon ! null & oc_category($weapon) = weapon_staff & db_getfieldcount($spel
 }
 // player spell visual effect
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    // a row's own cast graphic height, else 92
+    def_int $origin_height = 92;
+    if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin_height) > 0) {
+        $origin_height = db_getfield($spell_data, magic_spell_table:spotanim_origin_height, 0);
+    }
+    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), $origin_height, 0);
 }
 // shoot spell projectile
 %action_delay = add(map_clock, 5);
@@ -209,7 +214,8 @@ if (%damagestyle = ^style_melee_defensive) { // check varp directly
     $damagestyle = ^style_magic_defensive; // casting a spell with defensive on gives mage + def xp
 }
 // play spell success sound
-sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+// loops 1: the 647 client discards repeat==0 sounds (as sound.rs2)
+sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
 // roll 0-maxhit
 def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
 def_int $damage = randominc(~npc_max_dealt($maxhit, $spell));
@@ -244,6 +250,10 @@ if ($maxhit ! null) {
 }
 // spell visual
 spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+// the spell's hit sound, as it lands with its impact graphic
+if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_hit, 0), 1, $duration);
+}
 
 
 [proc,pvm_spell_fail](dbrow $spell_data, int $duration)

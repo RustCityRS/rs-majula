@@ -1,3 +1,5 @@
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: anim 14222 (L: June 2010 footage fits no overhead raise; 14223 or 2791 not ruled out), impact height 124 (?), cast height 0 (M), impact 463 (L).
 [magic_spell_wind_strike]
 table=magic_spell_table
 data=spell,^wind_strike
@@ -8,15 +10,19 @@ data=levelrequired,1
 data=runesrequired,mindrune,1,airrune,1,null,null
 data=experience,55
 data=maxhit,20
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,windstrike_casting
-data=spotanim_proj,windstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windstrike_impact,124
-data=sound_success,wind_strike_all
+data=anim,seq_14222
+data=staffanim,seq_14222
+data=spotanim_origin,spotanim_457
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_458,43,31,58,16,-5,64,10
+data=spotanim_target,spotanim_463,124
+data=sound_success,synth_220
+data=sound_hit,synth_221
 data=sound_fail,wind_strike_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast graphic 2701 (?: 2702 looks the same), cast height 0 (L), delay 51 (L), cast sound 211 (M), hit sound 212 (M).
 [magic_spell_water_strike]
 table=magic_spell_table
 data=spell,^water_strike
@@ -27,15 +33,19 @@ data=levelrequired,5
 data=runesrequired,mindrune,1,waterrune,1,airrune,1
 data=experience,75
 data=maxhit,40
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterstrike_casting
-data=spotanim_proj,waterstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterstrike_impact,124
-data=sound_success,water_strike_all
+data=anim,seq_14220
+data=staffanim,seq_14220
+data=spotanim_origin,spotanim_2701
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2703,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2708,124
+data=sound_success,synth_211
+data=sound_hit,waterstrike_hit
 data=sound_fail,water_strike_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast height 0 (M), delay 51 (M), cast sound 132 (M), hit sound 133 (M).
 [magic_spell_earth_strike]
 table=magic_spell_table
 data=spell,^earth_strike
@@ -46,15 +56,19 @@ data=levelrequired,9
 data=runesrequired,mindrune,1,earthrune,2,airrune,1
 data=experience,95
 data=maxhit,60
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthstrike_casting
-data=spotanim_proj,earthstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthstrike_impact,124
-data=sound_success,earth_strike_all
+data=anim,seq_14221
+data=staffanim,seq_14221
+data=spotanim_origin,spotanim_2713
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2718,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2723,124
+data=sound_success,synth_132
+data=sound_hit,earthstrike_hit
 data=sound_fail,earth_strike_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: delay 45 (L: 51 not ruled out), impact height 124 (L), anim 14223 (M), extra flame tongues 2732/2734/2736 not played (L), cast sound 160 (L), hit sound 161 (L).
 [magic_spell_fire_strike]
 table=magic_spell_table
 data=spell,^fire_strike
@@ -65,15 +79,19 @@ data=levelrequired,13
 data=runesrequired,mindrune,1,firerune,3,airrune,2
 data=experience,115
 data=maxhit,80
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,firestrike_casting
-data=spotanim_proj,firestrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firestrike_impact,124
-data=sound_success,fire_strike_all
+data=anim,seq_14223
+data=staffanim,seq_14223
+data=spotanim_origin,spotanim_2728
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2729,43,31,45,16,-5,64,10
+data=spotanim_target,spotanim_2737,124
+data=sound_success,firestrike_cast_and_fire
+data=sound_hit,synth_161
 data=sound_fail,fire_strike_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: anim 14222 (L: June 2010 footage fits no overhead raise; 14223 or 2791 not ruled out), impact height 124 (?), cast height 0 (M), impact 464 (?: or 1863).
 [magic_spell_wind_bolt]
 table=magic_spell_table
 data=spell,^wind_bolt
@@ -84,15 +102,19 @@ data=levelrequired,17
 data=runesrequired,chaosrune,1,airrune,2,null,null
 data=experience,135
 data=maxhit,90
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,windbolt_casting
-data=spotanim_proj,windbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windbolt_impact,124
-data=sound_success,wind_bolt_all
+data=anim,seq_14222
+data=staffanim,seq_14222
+data=spotanim_origin,spotanim_457
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_459,43,31,58,16,-5,64,10
+data=spotanim_target,spotanim_464,124
+data=sound_success,synth_218
+data=sound_hit,synth_219
 data=sound_fail,wind_bolt_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast graphic 2701 (?: 2702 looks the same), cast height 0 (L), delay 51 (L), projectile 2704 (L), impact 2709 (L), hit sound 210 (L).
 [magic_spell_water_bolt]
 table=magic_spell_table
 data=spell,^water_bolt
@@ -103,15 +125,19 @@ data=levelrequired,23
 data=runesrequired,chaosrune,1,waterrune,2,airrune,2
 data=experience,165
 data=maxhit,100
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterbolt_casting
-data=spotanim_proj,waterbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterbolt_impact,124
-data=sound_success,water_bolt_all
+data=anim,seq_14220
+data=staffanim,seq_14220
+data=spotanim_origin,spotanim_2701
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2704,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2709,124
+data=sound_success,synth_209
+data=sound_hit,waterbolt_hit
 data=sound_fail,water_bolt_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast height 0 (M), delay 51 (M), hit sound 131 (not graded).
 [magic_spell_earth_bolt]
 table=magic_spell_table
 data=spell,^earth_bolt
@@ -122,15 +148,19 @@ data=levelrequired,29
 data=runesrequired,chaosrune,1,earthrune,3,airrune,2
 data=experience,195
 data=maxhit,110
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthbolt_casting
-data=spotanim_proj,earthbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthbolt_impact,124
-data=sound_success,earth_bolt_all
+data=anim,seq_14221
+data=staffanim,seq_14221
+data=spotanim_origin,spotanim_2714
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2719,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2724,124
+data=sound_success,synth_130
+data=sound_hit,earthbolt_hit
 data=sound_fail,earth_bolt_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: delay 45 (L: 51 not ruled out), impact height 124 (L), anim 14223 (M), extra flame tongues 2732/2734/2736 not played (L), projectile 2730 (L).
 [magic_spell_fire_bolt]
 table=magic_spell_table
 data=spell,^fire_bolt
@@ -141,15 +171,19 @@ data=levelrequired,35
 data=runesrequired,chaosrune,1,firerune,4,airrune,3
 data=experience,225
 data=maxhit,120
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,firebolt_casting
-data=spotanim_proj,firebolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firebolt_impact,124
-data=sound_success,fire_bolt_all
+data=anim,seq_14223
+data=staffanim,seq_14223
+data=spotanim_origin,spotanim_2728
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2730,43,31,45,16,-5,64,10
+data=spotanim_target,spotanim_2738,124
+data=sound_success,firebolt_cast_and_fire
+data=sound_hit,firebolt_hit
 data=sound_fail,fire_bolt_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: anim 14222 (L: June 2010 footage fits no overhead raise; 14223 or 2791 not ruled out), impact height 124 (?), cast height 0 (M), projectile 460 (L), impact 2699 (L).
 [magic_spell_wind_blast]
 table=magic_spell_table
 data=spell,^wind_blast
@@ -160,15 +194,19 @@ data=levelrequired,41
 data=runesrequired,deathrune,1,airrune,3,null,null
 data=experience,255
 data=maxhit,130
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,windblast_casting
-data=spotanim_proj,windblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windblast_impact,124
-data=sound_success,wind_blast_all
+data=anim,seq_14222
+data=staffanim,seq_14222
+data=spotanim_origin,spotanim_457
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_460,43,31,58,16,-5,64,10
+data=spotanim_target,spotanim_2699,124
+data=sound_success,synth_216
+data=sound_hit,synth_217
 data=sound_fail,wind_blast_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast graphic 2701 (?: 2702 looks the same), cast height 0 (L), delay 51 (L), projectile 2705 (L), impact 2710 (L), hit sound 208 (L).
 [magic_spell_water_blast]
 table=magic_spell_table
 data=spell,^water_blast
@@ -179,15 +217,19 @@ data=levelrequired,47
 data=runesrequired,deathrune,1,waterrune,3,airrune,3
 data=experience,285
 data=maxhit,140
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterblast_casting
-data=spotanim_proj,waterblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterblast_impact,124
-data=sound_success,water_blast_all
+data=anim,seq_14220
+data=staffanim,seq_14220
+data=spotanim_origin,spotanim_2701
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2705,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2710,124
+data=sound_success,synth_207
+data=sound_hit,waterblast_hit
 data=sound_fail,water_blast_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast height 0 (M), delay 51 (M).
 [magic_spell_earth_blast]
 table=magic_spell_table
 data=spell,^earth_blast
@@ -198,15 +240,19 @@ data=levelrequired,53
 data=runesrequired,deathrune,1,earthrune,4,airrune,3
 data=experience,315
 data=maxhit,150
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthblast_casting
-data=spotanim_proj,earthblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthblast_impact,124
-data=sound_success,earth_blast_all
+data=anim,seq_14221
+data=staffanim,seq_14221
+data=spotanim_origin,spotanim_2715
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2720,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2725,124
+data=sound_success,synth_128
+data=sound_hit,earthblast_hit
 data=sound_fail,earth_blast_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: delay 45 (L: 51 not ruled out), impact height 124 (L), anim 14223 (M), extra flame tongues 2732/2734/2736 not played (L), cast sound 7922 (an edited copy of 155), hit sound 156 (L).
 [magic_spell_fire_blast]
 table=magic_spell_table
 data=spell,^fire_blast
@@ -217,15 +263,19 @@ data=levelrequired,59
 data=runesrequired,deathrune,1,firerune,5,airrune,4
 data=experience,345
 data=maxhit,160
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
-data=spotanim_origin,fireblast_casting
-data=spotanim_proj,fireblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,fireblast_impact,124
-data=sound_success,fire_blast_all
+data=anim,seq_14223
+data=staffanim,seq_14223
+data=spotanim_origin,spotanim_2728
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2731,43,31,45,16,-5,64,10
+data=spotanim_target,spotanim_2739,124
+data=sound_success,synth_7922
+data=sound_hit,fireblast_hit
 data=sound_fail,fire_blast_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: anim 14222 (L: June 2010 footage fits no overhead raise; 14223 or 2791 not ruled out), impact height 124 (?), cast height 0 (M), impact 2700 (L), hit sound 223 (one of a family).
 [magic_spell_wind_wave]
 table=magic_spell_table
 data=spell,^wind_wave
@@ -236,15 +286,19 @@ data=levelrequired,62
 data=runesrequired,bloodrune,1,airrune,5,null,null
 data=experience,360
 data=maxhit,170
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
-data=spotanim_origin,windwave_casting
-data=spotanim_proj,windwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windwave_impact,124
-data=sound_success,wind_wave_all
+data=anim,seq_14222
+data=staffanim,seq_14222
+data=spotanim_origin,spotanim_457
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_461,43,31,58,16,-5,64,10
+data=spotanim_target,spotanim_2700,124
+data=sound_success,synth_222
+data=sound_hit,synth_223
 data=sound_fail,wind_wave_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast graphic 2701 (?: 2702 looks the same), cast height 0 (L), delay 51 (L).
 [magic_spell_water_wave]
 table=magic_spell_table
 data=spell,^water_wave
@@ -255,15 +309,19 @@ data=levelrequired,65
 data=runesrequired,bloodrune,1,waterrune,7,airrune,5
 data=experience,375
 data=maxhit,180
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
-data=spotanim_origin,waterwave_casting
-data=spotanim_proj,waterwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterwave_impact,124
-data=sound_success,water_wave_all
+data=anim,seq_14220
+data=staffanim,seq_14220
+data=spotanim_origin,spotanim_2701
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2706,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2711,124
+data=sound_success,synth_213
+data=sound_hit,waterwave_hit
 data=sound_fail,water_wave_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: cast height 0 (M), delay 51 (M), projectile 2721 (L: or 2720), cast sound 134 (M).
 [magic_spell_earth_wave]
 table=magic_spell_table
 data=spell,^earth_wave
@@ -274,15 +332,19 @@ data=levelrequired,70
 data=runesrequired,bloodrune,1,earthrune,7,airrune,5
 data=experience,400
 data=maxhit,190
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
-data=spotanim_origin,earthwave_casting
-data=spotanim_proj,earthwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthwave_impact,124
-data=sound_success,earth_wave_all
+data=anim,seq_14221
+data=staffanim,seq_14221
+data=spotanim_origin,spotanim_2716
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2721,43,31,51,16,-5,64,10
+data=spotanim_target,spotanim_2726,124
+data=sound_success,synth_134
+data=sound_hit,earthwave_hit
 data=sound_fail,earth_wave_fail
 data=continue_by_autocast,true
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: delay 45 (L: 51 not ruled out), impact height 124 (L), anim 14223 (M), extra flame tongues 2732/2734/2736 not played (L), projectile 2733 (L), impact 2740 (L: or 2741), hit sound 163 (one of a family).
 [magic_spell_fire_wave]
 table=magic_spell_table
 data=spell,^fire_wave
@@ -293,12 +355,14 @@ data=levelrequired,75
 data=runesrequired,bloodrune,1,firerune,7,airrune,5
 data=experience,425
 data=maxhit,200
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
-data=spotanim_origin,firewave_casting
-data=spotanim_proj,firewave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firewave_impact,124
-data=sound_success,fire_wave_all
+data=anim,seq_14223
+data=staffanim,seq_14223
+data=spotanim_origin,spotanim_2728
+data=spotanim_origin_height,0
+data=spotanim_proj,spotanim_2733,43,31,45,16,-5,64,10
+data=spotanim_target,spotanim_2740,124
+data=sound_success,synth_162
+data=sound_hit,synth_163
 data=sound_fail,fire_wave_fail
 data=continue_by_autocast,true
 
@@ -440,6 +504,8 @@ data=sound_success,enfeeble_all
 data=stat_change,strength,-1,-10
 data=continue_by_autocast,false
 
+// Proposal for in-game review (Tyler): .claude/647-combat-audit/spell-visual-FINAL.md
+// Least sure: impact 348 (L: the 2011-05-07 footage shows no yellow birds; 80 is the other candidate).
 [magic_spell_stun]
 table=magic_spell_table
 data=spell,^stun
@@ -452,7 +518,7 @@ data=anim,human_caststun
 data=staffanim,human_caststun_staff
 data=spotanim_origin,stun_casting
 data=spotanim_proj,stun_travel,36,31,51,16,-5,64,10
-data=spotanim_target,stun_impact,124
+data=spotanim_target,stunned_blackjack,124
 // data=spotanim_target,stunned,124
 data=sound_success,stun_all
 data=stat_change,attack,-1,-10

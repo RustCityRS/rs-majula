@@ -96,7 +96,12 @@ if (npc_param(magicattack_anim) = null) {
     npc_anim(npc_param(magicattack_anim), 0);
 }
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    // a row's own cast graphic height, else 92
+    def_int $origin_height = 92;
+    if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin_height) > 0) {
+        $origin_height = db_getfield($spell_data, magic_spell_table:spotanim_origin_height, 0);
+    }
+    spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), $origin_height, 0);
 }
 %npc_action_delay = add(map_clock, $attackspeed);
 def_int $duration = 64;
@@ -107,7 +112,8 @@ return($duration);
 
 [proc,npc_spell_success](dbrow $spell_data, int $maxhit, int $duration)
 if_close;
-sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+// loops 1: the 647 client discards repeat==0 sounds (as sound.rs2)
+sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
 def_int $damage = randominc($maxhit);
 if ($maxhit ! null) {
     // npc vs player spells have no 1t extra damage delay. Whereas player vs npc spells do (osrs)
@@ -117,6 +123,10 @@ if ($maxhit ! null) {
 }
 ~npc_poison_player;
 spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+// the spell's hit sound, as it lands with its impact graphic
+if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_hit, 0), 1, $duration);
+}
 queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 
 [proc,npc_stat_change_effect](dbrow $spell_data)
