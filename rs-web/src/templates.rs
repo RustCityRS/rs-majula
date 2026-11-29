@@ -8,12 +8,14 @@ use std::time::SystemTime;
 
 /// Every overlay, oldest first: a folder under `templates/` of the templates
 /// that change from that revision on, laid over the ones before it.
-pub const OVERLAYS: &[&str] = &["since_289"];
+pub const OVERLAYS: &[&str] = &["since_289", "since_647"];
 
 /// The overlays this build's revision uses, oldest first.
 pub const ACTIVE_OVERLAYS: &[&str] = &[
     #[cfg(since_289)]
     "since_289",
+    #[cfg(since_647)]
+    "since_647",
 ];
 
 /// The site's minijinja templates, loaded from disk.
@@ -55,7 +57,9 @@ impl Templates {
         env.add_global("https_enabled", https);
         env.add_global("site_url", site_url.to_owned());
         // The year the game (and the site it recreates) is from.
-        let year = if overlays.contains(&"since_289") {
+        let year = if overlays.contains(&"since_647") {
+            "2011"
+        } else if overlays.contains(&"since_289") {
             "2005"
         } else {
             "2004"
@@ -231,6 +235,84 @@ mod tests {
         );
     }
 
+    /// The 2011 title page and news pages render with what their handlers
+    /// give them, dates written as 2011 wrote them.
+    #[test]
+    fn news_renders_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "http://localhost:8000",
+            Theme::Plain,
+        );
+        let categories = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"id": 1, "name": "Game Updates", "style": "red"},
+            {"id": 5, "name": "Community", "style": "green"},
+        ])));
+        let news = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"id": 3, "title": "Wolves <b>return</b>", "category_name": "Game Updates",
+             "category_style": "red", "short_date": "7-Jan-2011",
+             "excerpt": "The wolves are back.", "image": "/news/media/ab.png"},
+            {"id": 2, "title": "Hello", "category_name": "Community",
+             "category_style": "green", "short_date": "25-Dec-2010",
+             "excerpt": "", "image": null},
+        ])));
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+
+        let title = render(
+            "views/title.html",
+            minijinja::context! { news => news.clone(), player_count => 1234 },
+        );
+        assert!(title.contains("Posted 07-Jan-2011"), "{title}");
+        assert!(title.contains("Wolves &lt;b&gt;return&lt;&#x2f;b&gt;"));
+        // minijinja writes `/` in a value as `&#x2f;`.
+        assert!(
+            title.contains("<img class=\"newsImage\" src=\"&#x2f;news&#x2f;media&#x2f;ab.png\"")
+        );
+        assert!(title.contains("&#x2f;img&#x2f;news&#x2f;icons&#x2f;speech-1.jpg"));
+        assert!(title.contains("Jan\n                <br>7\n"), "{title}");
+        assert!(title.contains("1,234 people currently online"));
+        assert!(!title.contains("m=forum"));
+
+        let list = render(
+            "views/news/index.html",
+            minijinja::context! {
+                heading => "Latest News", page => 2, category_id => (),
+                categories => categories.clone(), news => news.clone(),
+                prev_href => "/news", next_href => (),
+            },
+        );
+        assert!(list.contains("25-Dec-2010"));
+        assert!(list.contains("href=\"/news?cat=5\""));
+        assert!(list.contains("mini_game_updates.gif"));
+        assert!(list.contains("Page 2"));
+        assert!(list.contains("<a href=\"&#x2f;news\"><img class=\"arrowBack\""));
+
+        let post = render(
+            "views/news/post.html",
+            minijinja::context! {
+                post => Value::from(minijinja::value::Serde(serde_json::json!({
+                    "id": 3, "category_id": 1, "category_name": "Game Updates",
+                    "title": "Wolves", "content": "<p>Hi <b>there</b></p>",
+                    "long_date": "7th January 2011", "short_date": "7-Jan-2011",
+                    "prev_id": null, "next_id": 4,
+                }))),
+                excerpt => "Hi there", image => (), heading => "Latest Game Updates News",
+                prev_href => (), next_href => "/news/4", categories => categories,
+            },
+        );
+        assert!(post.contains("<b>07-Jan-2011 - </b>"));
+        assert!(post.contains("<p>Hi <b>there</b></p>"));
+        assert!(post.contains("href=\"&#x2f;news&#x2f;4\""));
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]
@@ -252,6 +334,7 @@ mod tests {
         }
         let base = Templates::with_overlays(root.clone(), &[], false, "", Theme::Plain);
         assert!(base.env.get_template("since_289/pages/index.html").is_err());
+        assert!(base.env.get_template("since_647/views/title.html").is_err());
         assert!(base.env.get_template("../Cargo.toml").is_err());
     }
 }
