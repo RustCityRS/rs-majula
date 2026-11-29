@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>RuneScape</title>
+        <style>
+            html, body { margin: 0; background: black; color: white; }
+            canvas { display: block; margin: auto; max-width: 100%; height: auto; outline: 0; }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas" width="765" height="503" aria-label="RuneScape"></canvas>
+        <script type="module">
+            import { Client } from './client.js';
+
+            try {
+                const response = await fetch('/jav_config.ws');
+                if (!response.ok) throw new Error('Unable to load jav_config.ws (' + response.status + ')');
+                const params = new URLSearchParams();
+                for (const line of (await response.text()).split(/\r?\n/)) {
+                    if (!line.startsWith('param=')) continue;
+                    const split = line.indexOf('=', 6);
+                    if (split >= 0) params.set(line.slice(6, split), line.slice(split + 1));
+                }
+                for (const [key, value] of new URLSearchParams(location.search)) params.set(key, value);
+                new Client(params);
+            } catch (error) {
+                document.body.textContent = error.message;
+            }
+        </script>
+    </body>
+</html>

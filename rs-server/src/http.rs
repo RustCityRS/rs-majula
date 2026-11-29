@@ -206,6 +206,17 @@ async fn handle_connection(
     debug!("HTTP {:?} connected", addr);
 
     if raw.to_ascii_lowercase().contains("upgrade: websocket") {
+        // The web client opens its lobby socket at this world's `/lobby`.
+        // The request head was only peeked, so the lobby reads it unchanged.
+        #[cfg(since_647)]
+        if let Some(lobby) = LOBBY_HTTP.get()
+            && (raw.starts_with("GET /lobby ") || raw.starts_with("GET /lobby?"))
+        {
+            if let Ok(mut upstream) = TcpStream::connect(lobby.as_str()).await {
+                let _ = tokio::io::copy_bidirectional(&mut stream, &mut upstream).await;
+            }
+            return;
+        }
         #[allow(clippy::result_large_err)]
         let upgrade = accept_hdr_async_with_config(
             stream,
@@ -327,6 +338,10 @@ async fn handle_connection(
         }
     }
 }
+
+/// The lobby's HTTP listener, set by a world (never by the lobby itself).
+#[cfg(since_647)]
+pub static LOBBY_HTTP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// The rev-647 desktop client bootstraps from `/jav_config.ws` and fetches the
 /// cache over JS5 — the jag-era cache/CRC endpoints don't exist in that era.
@@ -541,6 +556,23 @@ async fn route(
             ),
             Body::Owned(config.as_bytes().to_vec()),
         ),
+        // The web client, built into public/<REV> by client-ts's `build:majula`.
+        // The website frames `/rs2.cgi`; the page passes its query to the client.
+        #[cfg(since_647)]
+        "/" | "/rs2.cgi" | "/client.js" => {
+            let (file, kind) = match path {
+                "/client.js" => ("client.js", "application/javascript"),
+                _ => ("client.html", "text/html; charset=UTF-8"),
+            };
+            match fs::read(format!("public/{}/{file}", env!("REV"))).await {
+                Ok(bytes) => (
+                    "200 OK",
+                    format!("Content-Type: {kind}\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n", bytes.len()),
+                    Body::Owned(bytes),
+                ),
+                Err(_) => not_found(),
+            }
+        }
         #[cfg(since_647)]
         "/client.jar" => match fs::read(concat!("public/", env!("REV"), "/client.jar")).await {
             Ok(bytes) => {
