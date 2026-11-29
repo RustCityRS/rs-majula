@@ -376,3 +376,54 @@ fn ernest_pays_2011s_reward() {
         );
     });
 }
+
+/// The quest's items lie in 2011's Draynor Manor (maps/o48_52.jm2, o48_152.jm2), and a player
+/// beside each one can take it: the poison in the kitchen, the rubber tube in the skeleton's
+/// room, the spade, the fish food upstairs and the oil can in the basement.
+#[cfg(before_647)]
+const ITEMS: [(&str, u16, u8, u16); 5] = [
+    ("poison", 3097, 0, 3366),
+    ("rubber_tube", 3111, 0, 3367),
+    ("spade", 3120, 0, 3359),
+    ("fish_food", 3108, 1, 3356),
+    ("oil_can", 3092, 0, 9755),
+];
+#[cfg(since_647)]
+const ITEMS: [(&str, u16, u8, u16); 5] = [
+    ("poison", 3100, 0, 3364),
+    ("rubber_tube", 3111, 0, 3367),
+    ("spade", 3121, 0, 3361),
+    ("fish_food", 3108, 1, 3356),
+    ("oil_can", 3092, 0, 9755),
+];
+
+#[test]
+fn the_quest_items_lie_in_the_manor() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (name, x, level, z) in ITEMS {
+            let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+            assert!(
+                engine
+                    .zones
+                    .zone(x, level, z)
+                    .is_some_and(|zone| zone.get_obj(x, z, obj, None).is_some()),
+                "{name} lies at {x},{level},{z}"
+            );
+            let (bx, bz) = next_to(x, level, z);
+            let mut client = login(engine, &format!("ernest_{name}"), (bx, level, bz));
+            client.op_obj(3, x, z, obj);
+            ticks(engine, &mut client, 6);
+            let held = engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&inv)
+                .unwrap()
+                .total(obj);
+            assert_eq!(held, 1, "{name} taken from {x},{level},{z}");
+            assert!(engine.script_errors.take().is_empty(), "{name}");
+        }
+    });
+}
