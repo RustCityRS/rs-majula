@@ -764,6 +764,16 @@ fn renew_points_at_every_obelisk() {
         for (name, x, level, z, op, size) in all {
             let loc = id(engine, "loc", name);
             let (bx, bz) = beside(x, level, z, size);
+            // Some obelisks stand among aggressive monsters (lore_mini_obelisk_rocky4, in a
+            // dungeon at 2705,9479, killed a level-3 player). A strong player at full
+            // health keeps the walk round about the obelisks.
+            {
+                let p = engine.harness_player_mut(client.pid).unwrap();
+                for stat in [0, 1, 2, 3, 5, 6] {
+                    p.stats.base_levels[stat] = 99;
+                    p.stats.levels[stat] = 99;
+                }
+            }
             engine.harness_telejump(client.pid, bx, level, bz);
             settle(engine, &mut client, 2);
             engine.harness_player_mut(client.pid).unwrap().stats.levels[ANIMALLORE] = 10;
