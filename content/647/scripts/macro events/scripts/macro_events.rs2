@@ -96,6 +96,11 @@ if (%macro_pinball_started = 1) {
     ~pinball_login;
     return;
 }
+// 2011's Drill Demon: a log out in the yard (macro_event_drill_demon.rs2).
+if (~drill_demon_in_yard = true) {
+    ~drill_demon_login;
+    return;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, the Sandwich lady's offer, the Drill
