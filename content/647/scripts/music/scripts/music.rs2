@@ -150,6 +150,29 @@ if ($unlock ! null) {
 if_settext(music_v3:now_playing_text, db_getfield($song, music:name, 0));
 @music_play(db_getfield($song, music:track, 0));
 
+// The area's song at $coord: its map square's musicregion row, or null.
+// One room has its own: the Sandwich lady's cafe plays Snack Attack (2011
+// wiki, Snack Attack, revid 554191, 9 May 2011: "location = Sandwich Lady's
+// cafe"; "unlocked when the player is teleported to the Snack Lady's cafe at
+// the start of her Random Event"; cache 786's hint, enum 952: "during the
+// Sandwich Lady Random Event."). No square's row holds it, and the cafe's
+// square, 29_80, plays Head to Head, the Evil Twin's (enum 1349; Head to
+// Head, revid 536759). The cafe is its walls, x 49-62 z 1-14 of 29_80 (the
+// map's ame_update_sandwich walls). musicregion.dbrow is client data, so the
+// room is here.
+[proc,music_region_song](coord $coord)(dbrow)
+if (inzone(0_29_80_49_1, 0_29_80_62_14, $coord) = true) {
+    return(music_Snack_Attack);
+}
+def_int $map_x = calc(coordx($coord) / 64 * 64);
+def_int $map_z = calc(coordz($coord) / 64 * 64);
+db_find(musicregion:mapsquare, movecoord(0_0_0_0_0, $map_x, 0, $map_z));
+def_dbrow $region = db_findnext;
+if ($region = null) {
+    return(null);
+}
+return(db_getfield($region, musicregion:musicdata, 0));
+
 [label,music_playbyregion](coord $coord)
 // Not during Unstable Foundations (varp 281 below 1000, character creation included): 2011 plays
 // Destiny while the character is designed and The Mentor in the cellar, and unlocks Harmony only on
@@ -158,18 +181,10 @@ if_settext(music_v3:now_playing_text, db_getfield($song, music:name, 0));
 if (%tutorial < 1000) {
     return;
 }
-// first, search for the song linked to this mapsquare
-def_int $map_x = calc(coordx($coord) / 64 * 64);
-def_int $map_z = calc(coordz($coord) / 64 * 64);
-
-db_find(musicregion:mapsquare, movecoord(0_0_0_0_0, $map_x, 0, $map_z));
-def_dbrow $region = db_findnext;
-if ($region = null) {
+def_dbrow $song = ~music_region_song($coord);
+if ($song = null) {
     return;
 }
-
-// now that we have the region, we can grab info on the song
-def_dbrow $song = db_getfield($region, musicregion:musicdata, 0);
 def_int $unlock;
 def_int $bit;
 $unlock, $bit = db_getfield($song, music:unlock, 0);
