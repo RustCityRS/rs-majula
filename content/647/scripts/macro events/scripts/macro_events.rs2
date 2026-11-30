@@ -83,6 +83,11 @@ return(true);
 
 // called when the player logs in
 [queue,macro_event_login]
+// 2011's Prison Pete: a log out in the prison (macro_event_prison_pete.rs2).
+if (~prison_pete_in_prison = true) {
+    ~prison_pete_login;
+    return;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, Prison Pete's cell) is no event id,
@@ -93,6 +98,8 @@ if ($npc ! null & nc_param($npc, follow_player_on_logout) = ^true) {
 }
 
 [proc,macro_event_logout]
+// 2011's Prison Pete: the minute of a log out in the prison.
+~prison_pete_logout;
 if (npc_finduid(%macro_event_uid) = true) {
     %npc_macro_event_target = null;
 }

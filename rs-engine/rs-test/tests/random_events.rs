@@ -595,3 +595,80 @@ fn prison_pete_starts_again_after_a_wrong_key() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_prison_pete_s_cell_keeps_the_player_in_it() {
+    runner::on_loaded_engine(|engine| {
+        // A relog, or a world restart, in the cell: the saved tile is there,
+        // and %macro_event, which is not saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning_at("lifer", CELL.0 + 35, CELL.1 + 48)
+            .expect("login");
+        let said = ticks(engine, &mut client, 10);
+        assert_eq!(mapsquare(engine, client.pid), (32, 69));
+        assert_eq!(
+            prison(engine, client.pid),
+            (0, false, 0),
+            "the cell: {said:?}"
+        );
+        assert!(
+            !said.iter().any(|m| m.contains("strangely weakened")),
+            "{said:?}"
+        );
+        // The lever, the balloons and Pete answer again.
+        let shape = pull_lever(engine, &mut client);
+        let nid = balloon(engine, shape, true);
+        let tried = pop_and_return(engine, &mut client, nid);
+        assert!(
+            tried.said("Hooray, you got the right one!"),
+            "{:?}",
+            tried.texts
+        );
+        assert_eq!(prison(engine, client.pid).2, 1);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn prison_pete_s_prison_weakens_a_player_back_after_more_than_fifteen_minutes_out() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "absconder");
+        cheat(&mut client, PRISON);
+        ticks(engine, &mut client, 10);
+        let levels = |engine: &Engine, pid: u16| engine.harness_player(pid).unwrap().stats.levels;
+        let before = levels(engine, client.pid);
+        // A lever pulled, then back after 14 minutes (not 15: a minute may
+        // turn over meanwhile): in the cell again, started again, as strong
+        // as before.
+        pull_lever(engine, &mut client);
+        cheat(&mut client, "~prison_pete_relog 14");
+        let said = ticks(engine, &mut client, 5);
+        assert!(engine.script_errors.take().is_empty());
+        assert!(!said.iter().any(|m| m.contains("weakened")), "{said:?}");
+        assert_eq!(levels(engine, client.pid), before);
+        assert_eq!(prison(engine, client.pid), (0, false, 0), "started again");
+        assert_eq!(varp(engine, client.pid, "prison_pete_logout"), 0);
+        // Back after 17, more than 15: every stat but Hitpoints at zero.
+        cheat(&mut client, "~prison_pete_relog 17");
+        let said = ticks(engine, &mut client, 5);
+        assert!(
+            said.iter()
+                .any(|m| m == "Your time in prison leaves you strangely weakened."),
+            "{said:?}"
+        );
+        let after = levels(engine, client.pid);
+        for (stat, &level) in after.iter().enumerate().take(25) {
+            if stat == 3 {
+                assert_eq!(level, before[3], "Hitpoints kept");
+            } else {
+                assert_eq!(level, 0, "stat {stat}");
+            }
+        }
+        assert_eq!(mapsquare(engine, client.pid), (32, 69));
+        assert_eq!(prison(engine, client.pid), (0, false, 0));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}

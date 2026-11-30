@@ -229,6 +229,51 @@ inv_del(inv, prisonpete_key, inv_total(inv, prisonpete_key));
 ~chatplayer("<p,neutral>I'm sorry.");
 ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Oh, don't worry. Someone always rescues me eventually. Then Evil Bob drags me back again. It's been going on for ages. Now, you'd better get out before you're arrested for loitering.");
 
+// Whether the player is in the prison, map square 32_69.
+[proc,prison_pete_in_prison]()(boolean)
+return(inzone(0_32_69_0_0, 3_32_69_63_63, coord));
+
+// On logging out in the prison: the minute, for the wiki's 15 minutes
+// (prison_pete_login). Its varp (1803) is an empty one of cache 786's, saved.
+[proc,prison_pete_logout]
+if (~prison_pete_in_prison = true) {
+    %prison_pete_logout = date_minutes;
+}
+
+// A log out, or a world restart, in the prison. %macro_event is not saved, so
+// the cell was lost: the lever, the balloons and Pete did nothing, and the
+// door stayed locked. 2011 kept the player in the prison: "If you log out
+// during the random event, and return more than 15 minutes later, most of
+// your stats will drop down to zero. You will receive a message saying "Your
+// time in prison leaves you strangely weakened."" (2011 wiki, Prison Pete,
+// revid 548214). Here the cell starts again, three locks and a new 3-minute
+// sentence: what 2011 kept of the keys and of the sentence, no source shows.
+[proc,prison_pete_login]
+if (%prison_pete_logout > 0 & sub(date_minutes, %prison_pete_logout) > 15) {
+    ~prison_pete_weaken;
+    mes("Your time in prison leaves you strangely weakened.");
+}
+%prison_pete_logout = 0;
+~prison_pete_set(0, false);
+%macro_transmitted = 0;
+clearqueue(prison_pete_sentence);
+queue(prison_pete_sentence, 300, 0);
+
+// "Most of your stats will drop down to zero": which, no source shows. Here
+// every stat but Hitpoints, which at zero would kill at once (the wiki has the
+// weakness leave a player "prone to most of attacks, possibly causing death in
+// dangerous areas"). The stats are cache 786's enum_681 (1-25).
+[proc,prison_pete_weaken]
+def_int $i = 1;
+def_stat $stat;
+while ($i <= 25) {
+    $stat = enum(int, stat, enum_681, $i);
+    if ($stat ! null & $stat ! hitpoints) {
+        stat_sub($stat, stat($stat), 0);
+    }
+    $i = add($i, 1);
+}
+
 // The door is one loc whose look follows macro_transmitted: it opens only
 // as the "Unlocked door" (3); a locked one, no source shows what it says.
 [oploc1,ame_update_prison_locked_door] @prison_pete_leave;

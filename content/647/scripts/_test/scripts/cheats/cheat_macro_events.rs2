@@ -16,3 +16,15 @@ if (p_finduid(uid) = true) {
 } else {
     @please_finish;
 }
+
+// A log out from Prison Pete's prison `$minutes` minutes ago and a log in
+// again, as the harness cannot log a player out: `::~prison_pete_relog <n>`.
+[debugproc,prison_pete_relog](int $minutes)
+if_close;
+if (p_finduid(uid) = true) {
+    ~macro_event_logout;
+    %prison_pete_logout = sub(%prison_pete_logout, $minutes);
+    queue(macro_event_login, 0, 0);
+} else {
+    @please_finish;
+}
