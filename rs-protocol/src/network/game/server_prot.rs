@@ -583,6 +583,7 @@ server_prot! {
     UpdateIgnorelistPartial = 30,
     ReflectionChecker = 31,
     MessageQuickchatFriendchat = 32,
+    UpdateStockmarketSlot = 33,
     IfSetText = 34,
     LastLoginInfo = 35,
     CamRemoveroof = 36,

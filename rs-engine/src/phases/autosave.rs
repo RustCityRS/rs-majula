@@ -1,3 +1,4 @@
+use crate::active_player::ActivePlayer;
 use crate::clients::client_db::DbRequest;
 use crate::core::Engine;
 use crate::save::save_binary;
@@ -32,6 +33,10 @@ impl Engine {
     /// database via [`DbRequest::Save`]. This provides periodic
     /// durability so that player progress is not lost on a crash.
     ///
+    /// Rev-647: every tick, also saves each player whose Grand Exchange
+    /// slots changed (see [`crate::stockmarket`]), so the slots are written
+    /// with the rest of the save as soon as they change.
+    ///
     /// # Side Effects
     ///
     /// * Increments `playtime` on every active player every tick.
@@ -63,6 +68,29 @@ impl Engine {
             let _ = tx.send(DbRequest::Logs {
                 logs: mem::take(&mut self.logs),
             });
+        }
+
+        // Rev-647: a player whose Grand Exchange slots changed is saved now,
+        // the slots in the save's transaction.
+        #[cfg(all(since_647, before_742))]
+        {
+            let players = &mut self.player_list.players;
+            let due: Vec<u16> = self
+                .player_list
+                .processing
+                .iter()
+                .copied()
+                .filter(|&pid| {
+                    players[pid as usize].as_mut().is_some_and(|active| {
+                        mem::take(&mut active.stockmarket_save) && !active.player.bot
+                    })
+                })
+                .collect();
+            for pid in due {
+                if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+                    self.send_save(active);
+                }
+            }
         }
 
         if self.clock.is_multiple_of(STATUS_INTERVAL)
@@ -101,23 +129,28 @@ impl Engine {
                 if active.player.bot {
                     continue;
                 }
-                if let Some(tx) = &self.db_tx {
-                    let profile = self.profile_of(active);
-                    let binary = save_binary(&profile, self.cache);
-                    let _ = tx.send(DbRequest::Save {
-                        user37: active.uid().username37(),
-                        username: active.uid().username(),
-                        profile: Box::new(profile),
-                        binary,
-                        logout: false,
-                    });
-                }
+                self.send_save(active);
                 count += 1;
             }
         }
 
         if count > 0 {
             info!("Autosaved {} player(s)", count);
+        }
+    }
+
+    /// Sends `active`'s save (not a logout) to the database, if there is one.
+    fn send_save(&self, active: &ActivePlayer) {
+        if let Some(tx) = &self.db_tx {
+            let profile = self.profile_of(active);
+            let binary = save_binary(&profile, self.cache);
+            let _ = tx.send(DbRequest::Save {
+                user37: active.uid().username37(),
+                username: active.uid().username(),
+                profile: Box::new(profile),
+                binary,
+                logout: false,
+            });
         }
     }
 }

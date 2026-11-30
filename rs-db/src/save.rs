@@ -1,5 +1,6 @@
 use crate::hiscores::update_hiscores;
 use crate::history::{keep_logout_point, keep_session_point, keep_staff_point};
+use crate::stockmarket::{StockmarketSlot, load_stockmarket, store_stockmarket};
 use crate::{Db, Error};
 use sqlx::PgConnection;
 
@@ -31,6 +32,14 @@ pub struct PlayerSave {
     pub exit_x: i16,
     pub exit_z: i16,
     pub exit_y: i16,
+    /// Rev-647: the Grand Exchange slots, kept in `stockmarket_slots` and
+    /// written in the save's transaction, under its claim on the session, so
+    /// only the world that holds the player writes them. Read: the slots
+    /// that hold something, or `None` when none do. Written: `None` leaves
+    /// the stored slots as they are (a revision without the Grand
+    /// Exchange); `Some` replaces them.
+    #[sqlx(skip)]
+    pub stockmarket: Option<Vec<StockmarketSlot>>,
 }
 
 /// Where a save ended up.
@@ -45,13 +54,23 @@ impl Db {
     /// Loads a player's save by base37 name. `None` if the player doesn't
     /// exist or has never been saved.
     pub async fn load_save(&self, name_hash: u64) -> Result<Option<PlayerSave>, Error> {
-        sqlx::query_as(concat!(
+        let mut conn = self.pool.acquire().await?;
+        let save: Option<PlayerSave> = sqlx::query_as(concat!(
             select_live_save!(),
             " JOIN players p ON p.id = s.player_id WHERE p.name_hash = $1"
         ))
         .bind(name_hash as i64)
-        .fetch_optional(&self.pool)
-        .await
+        .fetch_optional(&mut *conn)
+        .await?;
+        let Some(mut save) = save else {
+            return Ok(None);
+        };
+        let id: i64 = sqlx::query_scalar("SELECT id FROM players WHERE name_hash = $1")
+            .bind(name_hash as i64)
+            .fetch_one(&mut *conn)
+            .await?;
+        save.stockmarket = load_stockmarket(&mut conn, id).await?;
+        Ok(Some(save))
     }
 
     /// Writes a player's save for world `node_id`, creating the row on first
@@ -197,7 +216,8 @@ pub(crate) async fn set_chat_filters(
 }
 
 /// Writes `save` for `player_id`: the game state to `player_saves`, the chat
-/// filters to the account.
+/// filters to the account, and (when it carries them) the Grand Exchange
+/// slots to `stockmarket_slots`.
 async fn upsert_save(
     conn: &mut PgConnection,
     player_id: i64,
@@ -260,7 +280,10 @@ async fn upsert_save(
     .bind(save.exit_x)
     .bind(save.exit_z)
     .bind(save.exit_y)
-    .execute(conn)
+    .execute(&mut *conn)
     .await?;
+    if let Some(slots) = &save.stockmarket {
+        store_stockmarket(conn, player_id, slots).await?;
+    }
     Ok(())
 }

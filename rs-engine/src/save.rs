@@ -19,7 +19,11 @@ use tracing::error;
 const SAV_MAGIC: u16 = 0x2004;
 
 /// Current save file format version. Incremented when the binary layout changes.
-const SAV_VERSION: u16 = 10;
+const SAV_VERSION: u16 = 11;
+
+/// v11: bytes per Grand Exchange slot in a `.sav` file
+/// (`stockmarket::write_binary`). Six slots at most.
+pub(crate) const SAV_STOCKMARKET_SLOT_BYTES: usize = 40;
 
 /// Total number of player stats (skills).
 const STAT_COUNT: usize = build::STAT_COUNT;
@@ -65,6 +69,9 @@ pub struct PlayerProfile {
     pub exit: Option<CoordGrid>,
     #[cfg(since_647)]
     pub display_name: Option<String>,
+    /// Rev-647: the Grand Exchange slots (see [`crate::stockmarket`]).
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS],
 }
 
 /// Extracts a [`PlayerProfile`] from a live [`Player`] entity.
@@ -143,6 +150,10 @@ pub fn extract_profile(player: &Player, cache: &CacheStore) -> PlayerProfile {
         exit: None,
         #[cfg(since_647)]
         display_name: player.display_name.clone(),
+        // The engine keeps them on the player, and fills them in
+        // (`profile_of`).
+        #[cfg(all(since_647, before_742))]
+        stockmarket: Default::default(),
     }
 }
 
@@ -276,7 +287,7 @@ pub fn save_binary(profile: &PlayerProfile, cache: &CacheStore) -> Vec<u8> {
             6 + cap * 7 + i.vars.len() * 6
         })
         .sum();
-    let mut sav = Packet::new(1024 + varp_bytes + inv_bytes);
+    let mut sav = Packet::new(1024 + varp_bytes + inv_bytes + 1 + 6 * SAV_STOCKMARKET_SLOT_BYTES);
 
     sav.p2(SAV_MAGIC);
     sav.p2(SAV_VERSION);
@@ -376,6 +387,13 @@ pub fn save_binary(profile: &PlayerProfile, cache: &CacheStore) -> Vec<u8> {
     sav.p2(exit_x);
     sav.p2(exit_z);
     sav.p1(exit_y);
+
+    // v11: the Grand Exchange slots that hold something (rev 647; none at
+    // other revisions).
+    #[cfg(all(since_647, before_742))]
+    crate::stockmarket::write_binary(&mut sav, &profile.stockmarket);
+    #[cfg(not(all(since_647, before_742)))]
+    sav.p1(0);
 
     let checksum = crc::getcrc(&sav.data, 0, sav.pos);
     sav.p4(checksum);
@@ -537,6 +555,18 @@ pub fn load_binary(data: &[u8]) -> Result<PlayerProfile, &'static str> {
     } else {
         None
     };
+    // v11: the Grand Exchange slots, read at 647 and passed over elsewhere.
+    #[cfg(all(since_647, before_742))]
+    let stockmarket = if version >= 11 {
+        crate::stockmarket::read_binary(&mut sav)
+    } else {
+        Default::default()
+    };
+    #[cfg(not(all(since_647, before_742)))]
+    if version >= 11 {
+        let held = sav.g1() as usize;
+        sav.pos += held * SAV_STOCKMARKET_SLOT_BYTES;
+    }
 
     Ok(PlayerProfile {
         x,
@@ -562,6 +592,8 @@ pub fn load_binary(data: &[u8]) -> Result<PlayerProfile, &'static str> {
         // authoritative and re-applies on the next DB-backed login.
         #[cfg(since_647)]
         display_name: None,
+        #[cfg(all(since_647, before_742))]
+        stockmarket,
     })
 }
 
