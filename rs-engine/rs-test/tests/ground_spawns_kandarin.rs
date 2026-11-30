@@ -107,6 +107,55 @@ fn count_each(engine: &mut Engine, squares: &[(u16, u16, usize)]) {
     }
 }
 
+/// Whether a player can take a spawn on foot: it lies on open floor, or beside an open tile
+/// with no wall between (a table or counter). The engine takes a ground item only from its own
+/// tile or a tile straight beside it, never diagonally.
+fn reachable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+        || [(1i16, 0i16, 0x80), (-1, 0, 0x8), (0, 1, 0x20), (0, -1, 0x2)]
+            .into_iter()
+            .any(|(dx, dz, wall)| {
+                !rsmod::is_flagged(
+                    x.wrapping_add_signed(dx),
+                    z.wrapping_add_signed(dz),
+                    level,
+                    0x100 | 0x200000 | wall,
+                )
+            })
+}
+
+/// Every map spawn in these squares can be taken on foot, except the ones in `telegrab`, which
+/// only Telegrab reaches (and which must stay that way, so the list stays true).
+fn reach_each(engine: &mut Engine, squares: &[(u16, u16, usize)], telegrab: &[(u16, u8, u16)]) {
+    engine.harness_reset();
+    let mut out_of_reach = Vec::new();
+    for &(mx, mz, _) in squares {
+        for level in 0..4u8 {
+            for zx in (0..64).step_by(8) {
+                for zz in (0..64).step_by(8) {
+                    let (bx, bz) = (mx * 64 + zx, mz * 64 + zz);
+                    if let Some(zone) = engine.zones.zone(bx, level, bz) {
+                        for o in zone
+                            .visible_objs(0, engine.clock)
+                            .filter(|o| o.lifetime() == EntityLifeTime::Respawn)
+                        {
+                            let x = bx + u16::from(o.local_x());
+                            let z = bz + u16::from(o.local_z());
+                            if !reachable(x, level, z) {
+                                out_of_reach.push((x, level, z));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out_of_reach.sort_unstable();
+    let mut want = telegrab.to_vec();
+    want.sort_unstable();
+    assert_eq!(out_of_reach, want, "spawns no player can stand by");
+}
+
 /// One spawn per map square: (obj, count, x, level, z). Among them the Observatory's super
 /// antipoison (2011 wiki, Super antipoison, rev 556275), which replaces 289's plain one, and items
 /// on Void-634's tiles where cache 786 rebuilt the place: the Fishing Guild's lobster pot, West
@@ -150,7 +199,7 @@ const KANDARIN_SQUARES: [(u16, u16, usize); 29] = [
     (37, 53, 7),
     (37, 54, 28),
     (38, 49, 6),
-    (38, 50, 12),
+    (38, 50, 11),
     (38, 54, 2),
     (39, 46, 10),
     (39, 47, 13),
@@ -186,4 +235,14 @@ fn kandarin_spawns_lie_where_2011_had_them() {
 fn kandarin_squares_hold_2011s_spawns() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| count_each(engine, &KANDARIN_SQUARES));
+}
+
+/// Spawns only Telegrab reaches: (x, level, z). The swamp toad at 2388,3410 stands in the swamp
+/// with no open side, in 289 as in cache 786; it is 289's spawn, kept as 289 had it.
+const KANDARIN_TELEGRAB: [(u16, u8, u16); 1] = [(2388, 0, 3410)];
+
+#[test]
+fn kandarin_spawns_can_be_taken() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| reach_each(engine, &KANDARIN_SQUARES, &KANDARIN_TELEGRAB));
 }
