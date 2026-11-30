@@ -75,8 +75,8 @@ pub use economy::{
     GraphAccount, ItemHolder, ItemSource, ItemTotal, TopReceiver, TraceStep, TradeEdge, TradeGraph,
 };
 pub use hiscores::{
-    HISCORE_CATEGORIES, HiscoreEntry, HiscoreRank, HiscoreStanding, KeptOff, PlayerHiscores,
-    StandingRow,
+    HISCORE_CATEGORIES, HiscoreEntry, HiscoreRank, HiscoreStanding, KeptOff, MIN_RANKED_LEVEL,
+    PlayerHiscores, StandingRow,
 };
 pub use history::{SavePoint, SaveProgress};
 pub use investigate::{AccountActivity, AnticheatLeader};

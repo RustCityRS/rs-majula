@@ -1,0 +1,43 @@
+/* hiscores-1.css (and hiscores-0.css before it) was never archived. These
+   rules stand in for it, measured from the wiki's screenshot of the May 2011
+   page (File:Hiscores.png on wiki "Hiscores" revid 537137, 2011-05-15: rank 1
+   Telmomarques, "of 90910"), at the screenshot's own scale (its header row is
+   hiscores_global-1.css's #cec6b5):
+   - the table is 590px wide, columns Rank 102px, Name 284px, Level 71px and
+     XP 133px, each header column but the last ending in a 2px dotted divider
+     (the clan tables' columnSpacer_bg.png, clan/hiscores-0.css);
+   - rows are #dbd4ca, 37px high with hiscores_global-1.css's 2px gap;
+   - rank, level and XP are centred, names left with a 10px margin.
+   A picked or hovered row (tableRowSelected) isn't in the screenshot; it
+   takes the hover colour hiscores_global-1.css gives a compare row. */
+.overallWrapper .tableContainer { width: 590px; }
+.overallWrapper .rankColumn { width: 102px; text-align: center; }
+.overallWrapper .nameColumn { width: 284px; }
+.overallWrapper .levelColumn { width: 71px; text-align: center; }
+.overallWrapper .xpColumn { width: 133px; text-align: center; }
+.overallWrapper .scoreColumn { width: 204px; text-align: center; }
+.overallWrapper .nameColumn span { margin-left: 10px; }
+.overallWrapper .tableHeader .rankColumn,
+.overallWrapper .tableHeader .nameColumn,
+.overallWrapper .tableHeader .levelColumn {
+ background-image: url(/img/clan/hiscores/rankings/columnSpacer_bg.png);
+}
+.overallWrapper .tableRow { height: 37px; background-color: #dbd4ca; }
+.overallWrapper a.tableRow:hover,
+.overallWrapper .tableRowSelected { background-color: #d3c6b1; }
+.compareWrapper .tableContainer { width: 900px; }
+.compareWrapper .nameColumn { width: 300px; }
+.compareWrapper .nameColumn span { margin-left: 10px; }
+.compareWrapper .nameColumn img { vertical-align: middle; margin-right: 6px; }
+.compareWrapper .rankColumn,
+.compareWrapper .levelColumn,
+.compareWrapper .xpColumn { width: 98px; text-align: center; }
+.compareWrapper .scoreColumn { width: 196px; text-align: center; }
+.compareWrapper .playerValueLeftColumn,
+.compareWrapper .playerValueRightColumn { width: 294px; height: 37px; }
+.compareWrapper .tableRow { height: 37px; background-color: #dbd4ca; }
+.compareWrapper .tableHeader { margin-top: 2px; }
+.compareWrapper .notRankedColumn { text-align: center; }
+.compareWrapper .playerDetails { top: -28px; }
+.compareWrapper .playerLeftColumnHeader { left: 302px; }
+.compareWrapper .playerRightColumnHeader { left: 598px; }
