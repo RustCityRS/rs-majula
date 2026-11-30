@@ -534,7 +534,6 @@ fn a_converted_frog_token_opens_as_a_gift_too() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
-}
 
 /// 2011's Sandwich lady (macro_event_sandwich_lady.rs2): `~macro_event 9`.
 #[cfg(rev = "647")]
@@ -677,7 +676,6 @@ fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing
         assert_eq!(varp(engine, client.pid, "macro_event"), 0);
         assert!(engine.script_errors.take().is_empty());
     });
-}
 }
 
 /// 2011's Drill Demon (macro_event_drill_demon.rs2): `~macro_event 10`.
