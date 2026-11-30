@@ -206,15 +206,49 @@ while ($door < 9) {
 // are centrepieces, and how 2011 moves a player across one is not documented:
 // the player goes from their side of the door to the other, as 289's opened
 // door let them pass.
-[oploc1,_haunted_door]
+//
+// The doorway's other side is the door's frame, loc_85: a wall, so the door
+// can't be reached across it, but one that doesn't block line of sight
+// (blockrange=no). Each of the nine frames lies on the side its door's angle
+// names in cache 786's l48_152: west at angle 0, south at angle 3. From the
+// frame's side the door is approached instead (aploc1): the player walks up to
+// the frame and goes through. Either way the player comes out on the door's
+// other side.
+[oploc1,_haunted_door] @ernest_through_door;
+
+[aploc1,_haunted_door]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@ernest_through_door;
+
+[label,ernest_through_door]
 if(~ernest_door_unlocked(loc_param(haunted_door_bit)) = false) {
     mes("This door is locked.");
     sound_synth(locked, 1, 0);
     return;
 }
-def_coord $beyond = movecoord(loc_coord, calc(coordx(loc_coord) - coordx(coord)), 0, calc(coordz(loc_coord) - coordz(coord)));
+def_int $fx;
+def_int $fz;
+$fx, $fz = ~ernest_door_frame_side(loc_angle);
+// Into the frame's side, or out of it to the tile beyond the door.
+def_coord $beyond = movecoord(loc_coord, $fx, 0, $fz);
+if (calc((coordx(coord) - coordx(loc_coord)) * $fx + (coordz(coord) - coordz(loc_coord)) * $fz) > 0) {
+    $beyond = movecoord(loc_coord, calc(0 - $fx), 0, calc(0 - $fz));
+}
 sound_synth(nicedoor_open, 1, 0);
 p_teleport($beyond);
+
+// The side of a door its frame is on, as a wall's angle names its edge.
+[proc,ernest_door_frame_side](int $angle)(int, int)
+switch_int ($angle) {
+    case 0 : return(-1, 0);
+    case 1 : return(0, 1);
+    case 2 : return(1, 0);
+    case 3 : return(0, -1);
+}
+return(0, 0);
 
 // 2011's chicken in the lab is npc 3290, a multi-npc on %haunted that shows
 // 289's chicken (288) until the quest is done and nothing after, so each player
