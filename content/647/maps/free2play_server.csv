@@ -1,0 +1,27 @@
+// Map squares a free-to-play world (World 1, --members false) loads and lets its players stand
+// in, though free2play.csv leaves them out: places off the world map that 2011 put free players
+// in. The server reads this file alone (rs-pack zone_csv::load_free_zones); nothing in the
+// client's cache comes from it. One square per line, mx_mz: every zone of it, on every level.
+
+// Unstable Foundations, the tutorial every new account starts in: each player's cellar is a
+// region copy of this square (uf_cellar.rs2). 2011 wiki, Unstable Foundations, revid 559761,
+// 5 May 2011: "members = No".
+57_77
+
+// Random events. 2011 wiki, Random events, revid 549062, 13 May 2011, lists each of these under
+// "Current Random Events" without the "(Members only)" it gives a members' event, and says every
+// current event teleports the player away. The square is the one the event takes them to.
+// The Sandwich lady's café. Sandwich lady, revid 552064, 18 May 2011: "members = No".
+29_80
+// Pinball. Pinball, revid 547203, 18 April 2011, has no members field: the Random events page
+// above is the source.
+30_78
+// Prison Pete's prison. Prison Pete, revid 548214, 18 May 2011: "members=No".
+32_69
+// The Freaky Forester's clearing. Freaky Forester, revid 533062, 18 May 2011: "members = No".
+40_74
+// The Drill Demon's camp. Drill Demon, revid 529484, 14 May 2011: "This random event is
+// available to both members and non-members."
+49_75
+// Evil Bob's island, ScapeRune. Evil Bob, revid 531180, 18 May 2011: "members= No".
+53_74

@@ -1,0 +1,9 @@
+// Map squares a free-to-play world (--members false) loads and lets its players stand in, though
+// free2play.csv leaves them out: places off the world map that free players were put in. The
+// server reads this file alone (rs-pack zone_csv::load_free_zones); nothing in the client's cache
+// comes from it. One square per line, mx_mz: every zone of it, on every level.
+
+// Unstable Foundations, the tutorial every new account starts in: each player's cellar is a
+// region copy of this square (uf_cellar.rs2, as at 647). 2011 wiki, Unstable Foundations, revid
+// 559761, 5 May 2011: "members = No".
+57_77

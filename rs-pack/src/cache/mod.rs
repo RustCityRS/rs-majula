@@ -190,6 +190,9 @@ pub struct CacheStore {
     pub static_assets: HashMap<Box<str>, Arc<[u8]>>,
     #[cfg(before_530)]
     pub multimap: MapSquareCsv,
+    /// The free-to-play zones: `maps/free2play.csv`'s and, from rev 530, every zone of the
+    /// squares in the server's own `maps/free2play_server.csv`
+    /// ([`load_free_zones`](crate::zone_csv::load_free_zones)).
     pub freemap: MapSquareCsv,
     #[cfg(since_530)]
     pub huffman: Huffman,

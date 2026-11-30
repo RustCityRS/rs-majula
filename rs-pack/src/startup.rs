@@ -64,7 +64,7 @@ use crate::pack::pack_registry::PackedFile;
 use crate::pack::pack_registry::{PackFile, PackRegistry};
 use crate::pack::packed_data::PackedData;
 use crate::types::{MapSquares, ParamValue};
-use crate::zone_csv::load_csv_zones;
+use crate::zone_csv::load_free_zones;
 use crate::{archive, compile_scripts, unwrap_thread};
 #[cfg(since_647)]
 use crate::{compile_lobby_scripts, finish_cache, open_cache};
@@ -456,7 +456,7 @@ fn load_cache(
         },
         midi_ids: midi::load_midi_ids(pack_dir),
         midi_tick_lengths: midi::load_midi_tick_lengths(cache),
-        freemap: load_csv_zones(&content_dir.join("maps/free2play.csv")),
+        freemap: load_free_zones(&content_dir.join("maps")),
         huffman,
         multiway_area: areas.get_by_debugname(MULTIWAY).map(|area| area.id),
         areas,
