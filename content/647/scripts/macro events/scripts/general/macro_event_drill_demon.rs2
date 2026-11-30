@@ -1,0 +1,199 @@
+// DRILL DEMON RANDOM EVENT (2011)
+//
+// 2011's Drill Demon (2011 wiki, Drill Demon, revid 529484, 14 May 2011):
+// "Players must complete five exercises that the demon instructor, Sergeant
+// Damien, commands them to perform. Upon completing his demands, the player
+// is teleported back to where they were, and is given a Random event gift."
+// "Each exercise has its own exercise mat, which can be identified by the sign
+// in front of the mat. If players choose the wrong mat, they must do an
+// additional exercise to be released." "When the player completes one
+// exercise, the mat automatically changes to a different location."
+//
+// Cache 786: the exercise yard is map square 49_75, with Sergeant Damien
+// (npc 2790 macro_drilldemon, map n49_75 at 27,18), four exercise mats
+// (barrack_mat_1-4, op Use) and behind each a post (barrack_mat_post_1-4)
+// whose sign is the player's varbit macro_drilldemon_post_1-4: 1 jog on the
+// spot, 2 sit ups, 3 push ups, 4 star jumps. Interface 148 (objbox_overlay)
+// is the order box: a model and a line. The exercises are seqs 2761-2764
+// (starjump_5, pushups_5, situps_5, run_on_spot).
+//
+// Recordings: MaKYaJDfMlk (uploaded 13 December 2010) and jDaVJF2Rs1I (8
+// November 2009); the wiki's screenshot "Drill Demon Wrong mat, worm!.png".
+//
+// No source found, so kept as small as the wiki allows: how Damien takes the
+// player away (here he appears beside them and they are teleported), the
+// player's tile in the yard, his lines before "You can get back to your
+// business in a minute, private. Now, listen up." (the recording starts
+// there), the order box's model (here the sign's own face, model 9790-9792 /
+// 9789), how long each exercise takes (here its seq's length) and the
+// shield the wiki's trivia mentions after each mat.
+
+// The exercise `$exercise` (1-4, the post varbits' values): its seq, its
+// sign's face, Damien's order and the order box's line.
+[proc,drill_demon_seq](int $exercise)(seq)
+switch_int ($exercise) {
+    case 1 : return(run_on_spot);
+    case 2 : return(situps_5);
+    case 3 : return(pushups_5);
+    case 4 : return(starjump_5);
+}
+return(null);
+
+[proc,drill_demon_sign](int $exercise)(int)
+switch_int ($exercise) {
+    case 1 : return(9790);
+    case 2 : return(9791);
+    case 3 : return(9789);
+    case 4 : return(9792);
+}
+return(-1);
+
+[proc,drill_demon_order_line](int $exercise)(string)
+switch_int ($exercise) {
+    // 2011's: recording MaKYaJDfMlk @ 0:20.
+    case 1 : return("I want to see you jogging on the spot, private!");
+    // 2011's: recording jDaVJF2Rs1I @ 0:36.
+    case 2 : return("Get down and give me sit ups, private!");
+    // 2011's: recording jDaVJF2Rs1I @ 0:00.
+    case 3 : return("Drop and give me push ups, private!");
+    // 2011's: recording MaKYaJDfMlk @ 0:04.
+    case 4 : return("I want to see some star jumps, private!");
+}
+return("");
+
+[proc,drill_demon_box_line](int $exercise)(string)
+switch_int ($exercise) {
+    // 2011's: recording MaKYaJDfMlk @ 0:22.
+    case 1 : return("jog on the spot!");
+    // 2011's: recording jDaVJF2Rs1I @ 0:24.
+    case 2 : return("do some sit ups!");
+    // 2011's: recording jDaVJF2Rs1I @ 0:04.
+    case 3 : return("do some push ups!");
+    // 2011's: recording MaKYaJDfMlk @ 0:06.
+    case 4 : return("do some star jumps!");
+}
+return("");
+
+// Each exercise's seq runs this many ticks (its frames' length, rounded up).
+[proc,drill_demon_exercise_ticks](int $exercise)(int)
+switch_int ($exercise) {
+    case 1 : return(4);
+    case 2 : return(13);
+    case 3 : return(7);
+    case 4 : return(8);
+}
+return(4);
+
+// %macro_event during the drill: ^macro_drill_demon_state, plus four times
+// the exercises done, plus the one ordered (0-3 for 1-4).
+[proc,drill_demon_done]()(int)
+return(divide(sub(%macro_event, ^macro_drill_demon_state), 4));
+
+[proc,drill_demon_ordered]()(int)
+return(add(modulo(sub(%macro_event, ^macro_drill_demon_state), 4), 1));
+
+// The world's Sergeant Damien (2790), just added beside the player by
+// ~macro_event_general_spawn.
+[proc,macro_drill_demon_spawn]
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+p_delay(1);
+npc_del;
+%macro_event = ^macro_drill_demon;
+%macro_event_target_coord = coord;
+p_teleport(0_49_75_28_18);
+~drill_demon_signs;
+p_delay(0);
+// 2011's: recording MaKYaJDfMlk @ 0:00.
+~chatnpc_specific(nc_name(macro_drilldemon), macro_drilldemon, "<p,angry>You can get back to your business in a minute, private.|Now, listen up.");
+~drill_demon_order(0);
+
+// The signs on the four posts, a new order of the four exercises.
+[proc,drill_demon_signs]
+def_int $a = add(random(4), 1);
+def_int $b = add(random(3), 1);
+def_int $c = add(random(2), 1);
+// $b and $c count among the exercises not yet placed.
+def_int $taken = setbit(0, $a);
+$b = ~drill_demon_nth_free($taken, $b);
+$taken = setbit($taken, $b);
+$c = ~drill_demon_nth_free($taken, $c);
+$taken = setbit($taken, $c);
+def_int $d = ~drill_demon_nth_free($taken, 1);
+%macro_drilldemon_post_1 = $a;
+%macro_drilldemon_post_2 = $b;
+%macro_drilldemon_post_3 = $c;
+%macro_drilldemon_post_4 = $d;
+
+// The `$n`th (from 1) of exercises 1-4 not in bit set `$taken`.
+[proc,drill_demon_nth_free](int $taken, int $n)(int)
+def_int $exercise = 1;
+while ($exercise <= 4) {
+    if (testbit($taken, $exercise) = false) {
+        $n = sub($n, 1);
+        if ($n = 0) {
+            return($exercise);
+        }
+    }
+    $exercise = add($exercise, 1);
+}
+return(1);
+
+// A new order, with `$done` exercises done.
+[proc,drill_demon_order](int $done)
+def_int $exercise = add(random(4), 1);
+%macro_event = add(^macro_drill_demon_state, add(multiply($done, 4), sub($exercise, 1)));
+~drill_demon_say_order;
+
+[proc,drill_demon_say_order]
+def_int $exercise = ~drill_demon_ordered;
+~chatnpc_specific(nc_name(macro_drilldemon), macro_drilldemon, "<p,angry><~drill_demon_order_line($exercise)>");
+// 2011's: the order box (objbox_overlay, 148), the sign's face and "Go to
+// this mat and ...!", "this mat" in dark red (recording MaKYaJDfMlk @ 1:12:
+// its most saturated pixels are about (110, 25, 0) where the black
+// text is (24, 18, 0): 0x800000, not 0xff0000).
+if_setmodel(objbox_overlay:graphic, ~drill_demon_sign($exercise));
+if_settext(objbox_overlay:text, "Go to <col=800000>this mat</col> and <~drill_demon_box_line($exercise)>");
+if_openchat(objbox_overlay);
+
+// Talk-to: his order again (no source shows what he says).
+[opnpc1,macro_drilldemon]
+if (%macro_event >= ^macro_drill_demon_state) {
+    ~drill_demon_say_order;
+}
+
+[oploc1,barrack_mat_1] @drill_demon_mat(%macro_drilldemon_post_1);
+[oploc1,barrack_mat_2] @drill_demon_mat(%macro_drilldemon_post_2);
+[oploc1,barrack_mat_3] @drill_demon_mat(%macro_drilldemon_post_3);
+[oploc1,barrack_mat_4] @drill_demon_mat(%macro_drilldemon_post_4);
+
+[label,drill_demon_mat](int $exercise)
+if (%macro_event < ^macro_drill_demon_state) {
+    return;
+}
+if_close;
+p_teleport(loc_coord);
+anim(~drill_demon_seq($exercise), 0);
+p_delay(~drill_demon_exercise_ticks($exercise));
+def_int $done = ~drill_demon_done;
+if ($exercise ! ~drill_demon_ordered) {
+    // 2011's: the 2011 wiki's screenshot "Drill Demon Wrong mat, worm!.png"
+    // (Drill Demon).
+    ~chatnpc_specific(nc_name(macro_drilldemon), macro_drilldemon, "<p,angry>Wrong mat, worm! Look at the signs on the posts next time, and use the right mat for the exercise you're supposed to be doing.");
+    ~drill_demon_signs;
+    ~drill_demon_order($done);
+    return;
+}
+$done = add($done, 1);
+if ($done < 5) {
+    ~drill_demon_signs;
+    ~drill_demon_order($done);
+    return;
+}
+// 2011's: recording MaKYaJDfMlk @ 1:14 (two lines, as shown).
+~chatnpc_specific(nc_name(macro_drilldemon), macro_drilldemon, "<p,angry>Well I'll be, you actually did it, private.|Now take a reward and get out of my sight.");
+// The signs' varbits share macro_transmit with the Maze's reward.
+%macro_transmit = 0;
+~macro_return_teleport;
+~macro_events_varps_reset;
+~macro_event_give_gift(^macro_drill_demon);
