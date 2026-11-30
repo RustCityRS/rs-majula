@@ -467712,6 +467712,12 @@ model=8,model_64866
 name=Oak
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: the graphically updated oaks north of Port Sarim (wiki "Oak tree" rev 545642, 2011-05-17) are
+// cache 786's oak_38731 and this, its twin (model 64866). Its stump is ffh_oak_tree_stump_var1 (model 64865),
+// as oak_38731's (64863) is ffh_oak_tree_stump (64864).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_oak_tree_stump_var1
 
 // 38733
 [clanwars_broken_wall01]
@@ -467982,6 +467988,13 @@ model=8,model_64873
 name=Yew
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: "As of April 4th, all trees from Falador's south entrance to Rimmington have received a new
+// graphical look, including yew trees"; "four Yews" near Rimmington (wiki "Yew tree" rev 562413,
+// 2011-05-21). Cache 786 places this trunk there (yew_38758 is its canopy, a level up). Its stump is
+// ffh_yew_tree_stump (model 64872, beside this trunk's 64873).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_yew_tree_stump
 
 // 38756
 [clanwars_leaves_01]
