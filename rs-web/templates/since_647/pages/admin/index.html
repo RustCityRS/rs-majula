@@ -1,0 +1,142 @@
+{#- Staff sign-in for the dev log, as January 2011's Secure Login page
+    (secure/m=weblogin/loginform.ws) looked: name and password, then the
+    code from an authenticator app. A first sign-in sets the app up with a
+    QR code. All of it is the staff console's own sign-in, reached through
+    /admin/api; on success it goes on to /admin/news. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page %}
+{% call rs_page("Secure Login", trail=[["", "Secure Login"]], css=["weblogin-9"], body_id="navlogin", robots="noindex, nofollow") %}
+       <style type="text/css">
+        #enrolBox { display: none; width: 468px; margin: 0 auto 14px; }
+        #enrolBox .inner_brown_box { text-align: center; color: #d4cec3; }
+        #enrolBox p { margin: 6px 0; }
+        #enrolBox img { background: white; margin: 6px auto; display: block; }
+        #enrolKey { font-family: Courier New, monospace; font-size: 14px; color: white; }
+        #remember p { font-size: 13px; line-height: 1.2em; margin: 2px 0; color: white; }
+        #code { display: none; }
+       </style>
+       <div class="brown_background">
+        <div id="login_background" class="inner_brown_background">
+         <div id="enrolBox" class="brown_box">
+          <div class="inner_brown_box">
+           <p><b>Set up your authenticator</b></p>
+           <p>Staff accounts need a code from an authenticator app as well as the password. Scan this with the app, or type the key into it, then enter the 6-digit code it shows below.</p>
+           <img id="enrolQr" alt="QR code for your authenticator app" width="220" height="220" src="/img/news/blank.gif">
+           <p>Key: <span id="enrolKey"></span></p>
+          </div>
+         </div>
+         <div id="login_panel" class="brown_box">
+          <form id="login_form" action="/admin" method="post" autocomplete="off">
+           <div class="bottom">
+            <div class="repeat">
+             <div class="top_section">
+              <div id="message"></div>
+              <div class="section_form" id="usernameSection"> <label for="username" id="firstLabel">Login:</label>
+               <input size="20" type="text" name="username" id="username" autocomplete="username" maxlength="64">
+               <input size="20" type="text" name="code" id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6">
+              </div>
+              <div class="section_form" id="passwordSection"> <label for="password">Password:</label>
+               <input size="20" type="password" id="password" name="password" autocomplete="current-password">
+              </div>
+             </div>
+             <div class="bottom_section" id="bottomSection">
+              <div id="remember">
+               <p id="hint">For Majula staff only.</p>
+              </div>
+              <div id="submit_button"> <button type="submit" id="submit" value="Login Now!" onmouseover="this.style.backgroundPosition='bottom';" onmouseout="this.style.backgroundPosition='top';">Login Now!</button>
+              </div>
+             </div>
+            </div>
+           </div>
+          </form>
+         </div>
+        </div>
+       </div>
+{% include "layout/rs2011/admin-api.html" %}
+<script type="text/javascript">
+{% raw %}
+(function () {
+    var stage = 'signed_out';
+    var busy = false;
+    var form = document.getElementById('login_form');
+    var username = document.getElementById('username');
+    var password = document.getElementById('password');
+    var code = document.getElementById('code');
+
+    function message(text) {
+        adminText('message', text || '');
+    }
+
+    function show(next) {
+        stage = next;
+        if (stage === 'signed_in') {
+            location.replace('/admin/news');
+            return;
+        }
+        var second = stage === 'totp' || stage === 'enroll';
+        username.style.display = second ? 'none' : '';
+        code.style.display = second ? 'block' : 'none';
+        adminShow('passwordSection', !second);
+        adminText('firstLabel', second ? 'Code:' : 'Login:');
+        document.getElementById('firstLabel').htmlFor = second ? 'code' : 'username';
+        adminText('hint', second ? 'Enter the 6-digit code from your authenticator app.' : 'For Majula staff only.');
+        document.getElementById('enrolBox').style.display = stage === 'enroll' ? 'block' : 'none';
+        if (stage === 'enroll') enrolment();
+        (second ? code : username).focus();
+    }
+
+    // The new secret first, then its QR code: both make the secret if
+    // there's none yet, so asking at once could make two.
+    async function enrolment() {
+        try {
+            var data = await adminApi('GET', '/auth/enroll');
+            adminText('enrolKey', data.key);
+            document.getElementById('enrolQr').src = ADMIN_API + '/auth/enroll/qr.svg?t=' + Date.now();
+        } catch (e) {
+            message(e.message);
+        }
+    }
+
+    // After a refusal the sign-in may have ended (too many tries, or it
+    // timed out): carry on from wherever it stands now.
+    async function recheck() {
+        try {
+            var session = await adminLoadSession();
+            if (session.stage !== stage) show(session.stage);
+        } catch (e) { /* keep the message shown */ }
+    }
+
+    form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+        busy = true;
+        message('');
+        try {
+            if (stage === 'signed_out') {
+                var result = await adminApi('POST', '/auth/login', {name: username.value, password: password.value});
+                adminSession = {stage: result.stage, name: result.name, csrf: result.csrf};
+                password.value = '';
+                show(result.stage);
+            } else {
+                var path = stage === 'enroll' ? '/auth/enroll' : '/auth/totp';
+                await adminApi('POST', path, {code: code.value.replace(/\s+/g, '')});
+                show('signed_in');
+            }
+        } catch (e) {
+            code.value = '';
+            message(e.message);
+            if (e.status === 401 || e.status === 429) await recheck();
+        } finally {
+            busy = false;
+        }
+    });
+
+    adminLoadSession().then(function (session) {
+        show(session.stage);
+    }, function (e) {
+        message(e.message);
+        show('signed_out');
+    });
+})();
+{% endraw %}
+</script>
+{% endcall %}

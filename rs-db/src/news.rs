@@ -26,6 +26,8 @@ pub struct NewsPost {
     pub title: String,
     pub content: String,
     pub long_date: String,
+    /// As listings show it (`7-Jan-2011`).
+    pub short_date: String,
     pub prev_id: Option<i32>,
     pub next_id: Option<i32>,
 }
@@ -74,6 +76,7 @@ impl Db {
         sqlx::query_as(
             "SELECT p.id, p.category_id, c.name AS category_name, p.title, p.content,
                     to_char(p.created_at, 'FMDDth FMMonth YYYY') AS long_date,
+                    to_char(p.created_at, 'FMDD-Mon-YYYY') AS short_date,
                     (SELECT max(id) FROM news_posts
                      WHERE category_id = p.category_id AND id < p.id) AS prev_id,
                     (SELECT min(id) FROM news_posts

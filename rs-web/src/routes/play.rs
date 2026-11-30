@@ -1,10 +1,13 @@
 use crate::app::{App, AppError};
+#[cfg(since_647)]
+use crate::news_render;
 use crate::worlds::World;
 use axum::Json;
 use axum::extract::{Query, State};
 use axum::response::{IntoResponse, Redirect, Response};
 use minijinja::context;
 use minijinja::value::Serde;
+use rs_db::{Db, NewsSummary};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -20,10 +23,55 @@ const REGION_FLAGS: &[(&str, &str)] = &[
     ("Local Development", "uk"),
 ];
 
+/// How many posts the title page lists.
+const TITLE_NEWS: i64 = 5;
+/// The most of a post's text a 2011 title page headline shows.
+#[cfg(since_647)]
+const HEADLINE_CHARS: usize = 220;
+
+/// A post on the title page. From 2011 each shows its first lines and
+/// picture under its title, as the 2011 front page's news box did.
+#[derive(Serialize)]
+pub struct Headline {
+    #[serde(flatten)]
+    pub summary: NewsSummary,
+    #[cfg(since_647)]
+    pub excerpt: String,
+    #[cfg(since_647)]
+    pub image: Option<String>,
+}
+
+/// The latest posts for the title page.
+async fn headlines(db: &Db) -> Result<Vec<Headline>, rs_db::Error> {
+    let summaries = db.news_page(None, 0, TITLE_NEWS).await?;
+    let mut out = Vec::with_capacity(summaries.len());
+    for summary in summaries {
+        #[cfg(since_647)]
+        let (excerpt, image) = match db.news_post(summary.id).await? {
+            Some(post) => {
+                let html = news_render::sanitize(&post.content);
+                (
+                    news_render::excerpt(&html, HEADLINE_CHARS),
+                    news_render::first_image(&html),
+                )
+            }
+            None => (String::new(), None),
+        };
+        out.push(Headline {
+            summary,
+            #[cfg(since_647)]
+            excerpt,
+            #[cfg(since_647)]
+            image,
+        });
+    }
+    Ok(out)
+}
+
 pub async fn title(State(app): State<Arc<App>>) -> Result<Response, AppError> {
     let news = app
         .latest_news
-        .get(async || app.db.news_page(None, 0, 5).await)
+        .get(async || headlines(&app.db).await)
         .await
         .unwrap_or_else(|e| {
             warn!("Loading news for the title page failed: {e}");

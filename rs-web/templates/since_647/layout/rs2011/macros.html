@@ -1,0 +1,144 @@
+{#- The January 2011 inner page (newsitem.ws, list.ws, cookies.ws): menu bar,
+    Play Now banner, "Location" trail, the plaque heading over a parchment
+    article, and the copyright footer. Its stylesheets and pictures are the
+    2011 site's own, served at the same paths by the archived site this one
+    sits in.
+
+    `title` names the page after "RuneScape - "; `trail` is the location
+    after Home, as (href, label) pairs, the last one the page itself (its
+    href unused); `css` are extra 2011 stylesheets (`news-3`,
+    `weblogin-9`); `heading` is the plaque's text. -#}
+{% macro page(title, trail=[], css=[], heading="", body_id="nav", description="", robots="") -%}
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+ <head>
+  <link rel="icon" type="image/vnd.microsoft.icon" href="/favicon.ico">
+  <link rel="SHORTCUT ICON" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/img/mobile.png">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="description" content="{{ description or "The Majula 647 dev log: news from a fan-made recreation of RuneScape as it was in 2011." }}">
+  {%- if robots %}
+  <meta name="robots" content="{{ robots }}">
+  {%- endif %}
+  <title>RuneScape - {{ title }}</title>
+  <style type="text/css">/*\*/@import url(/css/global-38.css);/**/</style>
+  {%- for sheet in css %}
+  <style type="text/css">/*\*/@import url(/css/{{ sheet }}.css);/**/</style>
+  {%- endfor %}
+ </head>
+ <body id="{{ body_id }}" class="bodyBackground"> <a name="top"></a>
+  <div class="bodyBackgroundHead">
+   {% include "layout/rs2011/menu.html" %}
+   <div id="bannerNoad"> <a href="/game.html" class="HoverImg" id="playBannerNoad"><img src="/img/main/skins/default/playnow-14.png" alt="Play Now"></a>
+   </div>
+   <div id="scroll">
+    <div id="head">
+     <div id="headBg">
+      <div id="langAndLogin">
+      </div>
+      <div class="navigation">
+       <div class="location"> <b>Location: </b> <a href="/title.html">Home</a>
+        {%- for href, label in trail %} &gt; {% if loop.last %}{{ label }}{% else %}<a href="{{ href }}">{{ label }}</a>{% endif %}{% endfor %}
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="content">
+     <div id="article">
+      <div class="sectionHeader">
+       <div class="left">
+        <div class="right">
+         <h1 class="plaque"> {{ heading or title }} </h1>
+        </div>
+       </div>
+      </div>
+      <div class="section">
+{{ caller() }}
+      </div>
+     </div>
+     <br class="clear">
+    </div>
+    <div id="footer">
+     <div class="contain">
+      <div class="footerdesc">
+        This website and its contents are copyright &copy; 1999 - 2011 Jagex Ltd
+       <br> Use of this website is subject to our <a href="/terms/terms.html">Terms &amp; Conditions</a>, <a href="/privacy/privacy.html">Privacy Policy</a> and <a href="/kbase/guid/rules_of_conduct.html">Rules</a>.
+       <br> Majula is a fan-made recreation of RuneScape as it was in {{ game_year }}, not endorsed by or connected with Jagex.
+      </div> <a class="jagexlink" href="/jagex.com/index.html" target="_blank"> <img src="/img/main/layout/jagex-14.png" alt="Jagex"> </a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
+{%- endmacro %}
+
+{#- The parchment article with its shadowed edges (newsitem.ws). -#}
+{% macro parchment(class="pagepad") -%}
+       <div class="article">
+        <div class="topshadow">
+         <div class="bottombordershad">
+          <div class="leftshadow">
+           <div class="rightshadow">
+            <div class="leftcorner">
+             <div class="rightcorner">
+              <div class="bottomleftshad">
+               <div class="bottomrightshad">
+                <div class="{{ class }}">
+{{ caller() }}
+                </div>
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+{%- endmacro %}
+
+{#- A category's little picture from the 2011 news pages, by its style. -#}
+{% macro category_icon(style) -%}
+{%- set icons = {"red": "game_updates", "lblue": "website", "yellow": "customer_support", "dblue": "technical", "purple": "behind_the_scenes"} -%}
+<img src="/img/news/mini_{{ icons[style] or "all_categories" }}.gif" alt="">
+{%- endmacro %}
+
+{#- `7-Jan-2011` as 2011 wrote it: `07-Jan-2011`. -#}
+{% macro dmy(date) -%}
+{%- set parts = date|split("-") -%}
+{{ ("0" ~ parts[0])[-2:] }}-{{ parts[1] }}-{{ parts[2] }}
+{%- endmacro %}
+
+{#- The category links over 2011's news list and items: All Categories, then
+    each category, five to a line. -#}
+{% macro category_menu(categories) -%}
+                 <div class="centre" id="newsitemMenu"> <span class="newsNavcat"><img src="/img/news/mini_all_categories.gif" alt="">&nbsp;<a href="/news" class="white">All Categories</a></span>
+                  {%- for cat in categories %} <span class="newsNavcat">{{ category_icon(cat.style) }}&nbsp;<a href="/news?cat={{ cat.id }}" class="white">{{ cat.name }}</a></span>{% if loop.index == 4 %}
+                  <br>{% endif %}{% endfor %}
+                  <br>
+                  <hr>
+                 </div>
+{%- endmacro %}
+
+{#- Styles for what a post written in Markdown holds, in the colours of the
+    2011 news pages' parchment. -#}
+{% macro post_styles() -%}
+  <style type="text/css">
+   .newsJustify { overflow-wrap: break-word; line-height: 1.5em; }
+   .newsJustify p { margin: 0 0 10px; }
+   .newsJustify .news-media, .newsJustify img, .newsJustify video { max-width: 100%; height: auto; }
+   .newsJustify .news-media { display: block; margin: 10px auto; }
+   .newsJustify h1, .newsJustify h2, .newsJustify h3, .newsJustify h4 { color: #4c3c1c; margin: 14px 0 6px; font-family: Palatino Linotype, Book Antiqua, Palatino, Times New Roman, Times, serif; }
+   .newsJustify h1 { font-size: 18px; } .newsJustify h2 { font-size: 16px; } .newsJustify h3, .newsJustify h4 { font-size: 14px; }
+   .newsJustify ul, .newsJustify ol { margin: 0 0 10px 24px; }
+   .newsJustify blockquote { margin: 0 0 10px; padding: 2px 10px; border-left: 3px solid #b3aa90; }
+   .newsJustify code { font-family: Courier New, monospace; background: #e9dfc5; padding: 0 3px; }
+   .newsJustify pre { background: #e9dfc5; padding: 8px; overflow-x: auto; margin: 0 0 10px; }
+   .newsJustify pre code { padding: 0; }
+   .newsJustify table { border-collapse: collapse; margin: 0 0 10px; }
+   .newsJustify th, .newsJustify td { border: 1px solid #b3aa90; padding: 3px 6px; }
+   .newsJustify hr { border: 0; border-top: 1px solid #b3aa90; height: 0; }
+   img.arrowBack { transform: scaleX(-1); }
+  </style>
+{%- endmacro %}

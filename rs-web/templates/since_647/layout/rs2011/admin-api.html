@@ -1,0 +1,69 @@
+{#- Calls to the staff console's API, which the site's proxy serves under
+    /admin/api (the console's /api). Its sign-in cookie is HttpOnly and
+    SameSite=Strict; changes carry the session's CSRF token, which
+    /session hands back. -#}
+<script type="text/javascript">
+{% raw %}
+var ADMIN_API = '/admin/api';
+var adminSession = {stage: 'signed_out'};
+
+function AdminError(message, status) {
+    this.message = message;
+    this.status = status;
+}
+
+// `method` `path` with `body` as JSON. Resolves to the answer's JSON, or
+// rejects with an AdminError carrying the console's message.
+async function adminApi(method, path, body) {
+    var headers = {};
+    var options = {method: method, headers: headers, credentials: 'same-origin'};
+    if (method !== 'GET') {
+        headers['Content-Type'] = 'application/json';
+        if (adminSession.csrf) headers['X-CSRF-Token'] = adminSession.csrf;
+        options.body = JSON.stringify(body || {});
+    }
+    return adminAnswer(fetch(ADMIN_API + path, options));
+}
+
+// Uploads an image or video as the raw body, for a news post.
+async function adminUpload(file) {
+    return adminAnswer(fetch(ADMIN_API + '/news/media', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {'Content-Type': 'application/octet-stream', 'X-CSRF-Token': adminSession.csrf || ''},
+        body: file
+    }));
+}
+
+async function adminAnswer(request) {
+    var res;
+    try {
+        res = await request;
+    } catch (e) {
+        throw new AdminError('Could not reach the server. Check your connection and try again.', 0);
+    }
+    var data = null;
+    try {
+        data = await res.json();
+    } catch (e) { /* not JSON */ }
+    if (!res.ok) {
+        throw new AdminError((data && data.error) || ('Request failed (' + res.status + ')'), res.status);
+    }
+    return data;
+}
+
+// Where the visitor's sign-in stands: {stage, name, role, csrf}.
+async function adminLoadSession() {
+    adminSession = await adminApi('GET', '/session');
+    return adminSession;
+}
+
+function adminText(id, text) {
+    document.getElementById(id).textContent = text;
+}
+
+function adminShow(id, shown) {
+    document.getElementById(id).style.display = shown ? '' : 'none';
+}
+{% endraw %}
+</script>
