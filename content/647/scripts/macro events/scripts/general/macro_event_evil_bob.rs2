@@ -1,0 +1,365 @@
+// EVIL BOB'S ISLAND RANDOM EVENT (2011)
+//
+// 2011's Evil Bob (2011 wiki, ScapeRune, revid 552466, 18 May 2011): "The
+// player is accosted by Evil Bob ... With a "meow" from Evil Bob and a "No...
+// what? Nooooooooooooo!" from the player, you will arrive at Evil Bob's
+// island." "A fishing net may be collected from the beach between the fishing
+// areas, but will not be kept on leaving the island. Catch the correct
+// "fishlike thing" as told by the Servant and use the uncooking pot to make it
+// raw. Talk to Bob and he will eat it if it was caught from the correct area."
+// "Each time you feed Bob an incorrect fish, it will take one more fish to get
+// him to fall asleep." "When you leave, you make a raspberry emote at the
+// sleeping Evil Bob shouting "Be seeing you!", and then you teleport back to
+// where you were". (The other place Evil Bob sends players, his prison, is
+// Prison Pete's event, not ported here.)
+//
+// The wiki's "receiving some fishing experience" on leaving is older than
+// 2011's: recording N0OaCs61f6Q (uploaded 17 June 2011) @ 3:58-4:06 shows
+// "Welcome back to RuneScape.", the player's "Now what was that all about?",
+// then "You've received a random event gift!", and no experience.
+//
+// Cache 786: the island is map square 53_74 (RSBot's 2011 solver walks to its
+// centre, 3421,4777). Evil Bob is npc 2478 macro_evil_bob_outside (no ops) in
+// the world and 2479 macro_evil_bob_island (Talk-to) on the island; the
+// Servant is 2481. In the map: the uncooking pots (loc 8985) at 28,42 and
+// 30,38; the portal (8987, Enter) at 27,41; the four statues (8990-8993) at
+// 29,31 (south), 42,41 (east), 30,50 (north) and 18,40 (west), each with
+// fishing spots (8986, Net) on the beach beyond it. The fish: obj 6202
+// evil_bob_cooked_fish_correct and 6206 _incorrect ("Fish-like thing"), 6200
+// and 6204 their uncooked ("Raw fish-like thing"); the net, obj 6209. The
+// statue's view: interface 186 macro_evil_bob ("Evil Bob wants fish from the
+// Fishing spots beyond this statue.") with clientscripts 2114-2115, which move
+// the camera along varcs ame_evilbob_moveto1-2 looking at ame_evilbob_lookat1-2
+// once ame_evilbob_start is set. The uncooking sound is synth 2322 uncooking.
+//
+// No source found, so kept as small as the wiki allows (each is marked):
+// Evil Bob's "meow" text, the player's tile and Bob's and the Servant's on the
+// island, where the nets lie, the camera's tiles, how long a cast takes, the
+// player's animation at the pot, what talking to Bob without a fish or the
+// portal before he sleeps does, the raspberry emote (647 has no raspberry emote
+// yet), and the island's deposit box (loc 32930, at 35,41; 647 has no deposit
+// box interface yet).
+
+// %macro_event on the island: ^macro_evil_bob_island + 100 once the Servant
+// has told the player what to do + 10 * the fish Bob still wants (1-9) + the
+// statue whose spots hold his fish (1 south, 2 east, 3 north, 4 west).
+// ^macro_evil_bob_asleep once he sleeps.
+[proc,evil_bob_on_island]()(boolean)
+if (%macro_event >= ^macro_evil_bob_island & %macro_event < ^macro_evil_bob_asleep) {
+    return(true);
+}
+return(false);
+
+[proc,evil_bob_statue]()(int)
+return(modulo(sub(%macro_event, ^macro_evil_bob_island), 10));
+
+[proc,evil_bob_wanted]()(int)
+return(modulo(divide(sub(%macro_event, ^macro_evil_bob_island), 10), 10));
+
+[proc,evil_bob_told]()(boolean)
+if (sub(%macro_event, ^macro_evil_bob_island) >= 100) {
+    return(true);
+}
+return(false);
+
+[proc,evil_bob_set](boolean $told, int $wanted, int $statue)
+def_int $state = add(^macro_evil_bob_island, add(multiply($wanted, 10), $statue));
+if ($told = true) {
+    $state = add($state, 100);
+}
+%macro_event = $state;
+
+// The statues, from the map: 1 south, 2 east, 3 north, 4 west.
+[proc,evil_bob_statue_coord](int $statue)(coord)
+switch_int ($statue) {
+    case 1 : return(0_53_74_29_31);
+    case 2 : return(0_53_74_42_41);
+    case 3 : return(0_53_74_30_50);
+    case 4 : return(0_53_74_18_40);
+}
+return(null);
+
+// Which statue's beach a fishing spot is on: the spots lie south (z 28),
+// east (x 47), north (z 55) and west (x 14) of the island (cache 786 map).
+[proc,evil_bob_spot_statue](coord $spot)(int)
+def_int $x = sub(coordx($spot), 3392);
+def_int $z = sub(coordz($spot), 4736);
+if ($z < 31) {
+    return(1);
+}
+if ($x > 44) {
+    return(2);
+}
+if ($z > 52) {
+    return(3);
+}
+return(4);
+
+// The world's Evil Bob (2478), just added beside the player by
+// ~macro_event_general_spawn.
+[proc,macro_evil_bob_spawn]
+// The wiki's "meow": its text no source shows.
+npc_say("Meow!");
+p_delay(1);
+// 2011's: recording N0OaCs61f6Q @ 0:19, the player's public chat line "No...
+// what? Nooooooooooooo!" (its thirteen o's are the wiki's).
+say("No... what? Nooooooooooooo!");
+p_delay(1);
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+npc_del;
+%macro_event_target_coord = coord;
+~evil_bob_set(false, 1, add(random(4), 1));
+// RSBot's 2011 solver's centre of the island; where 2011 put the player, no
+// source shows.
+p_teleport(0_53_74_29_41);
+~evil_bob_island_npcs;
+~evil_bob_nets;
+// 2011's: recording N0OaCs61f6Q @ 0:19, "Welcome to ScapeRune." (the wiki:
+// "a message in the chat window will state "Welcome to ScapeRune"").
+mes("Welcome to ScapeRune.");
+p_delay(0);
+// 2011's: recording N0OaCs61f6Q @ 0:00-0:15.
+~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>This is my island in ScapeRune.|Now you are my slave!");
+~chatplayer("<p,neutral>I am not a slave, I am a free man!");
+~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>Oh, stop whining and get me some fish. My other slave will tell you what to do.");
+
+// Evil Bob and the Servant, added for the first player there; their tiles are
+// read off recording N0OaCs61f6Q @ 1:26-1:32 (beside the pots), not exact.
+[proc,evil_bob_island_npcs]
+if (npc_find(0_53_74_29_41, macro_evil_bob_island, 20, 0) = false) {
+    npc_add(0_53_74_29_40, macro_evil_bob_island, 6000);
+}
+if (npc_find(0_53_74_29_41, macro_evil_bob_female_servant, 20, 0) = false) {
+    npc_add(0_53_74_31_40, macro_evil_bob_female_servant, 6000);
+}
+
+// "There are plenty scattered around the beach" (the Servant, recording
+// N0OaCs61f6Q @ 0:50). Where, no source shows: here one beside each statue.
+[proc,evil_bob_nets]
+def_int $statue = 1;
+def_coord $coord;
+while ($statue <= 4) {
+    $coord = map_findsquare(~evil_bob_statue_coord($statue), 1, 3, ^map_findsquare_lineofwalk);
+    if ($coord ! null) {
+        obj_add($coord, evil_bob_net, 1, 6000);
+    }
+    $statue = add($statue, 1);
+}
+
+[opnpc1,macro_evil_bob_female_servant]
+if (%macro_event = ^macro_evil_bob_asleep) {
+    @evil_bob_servant_farewell;
+}
+if (~evil_bob_on_island = false) {
+    return;
+}
+if (~evil_bob_told = false) {
+    // 2011's: recording N0OaCs61f6Q @ 0:22-0:50.
+    ~chatplayer("<p,neutral>I need help, I've been kidnapped by an evil cat!");
+    ~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>Meow! Errr...I c-c-c-can't help you - he'll kill us all!");
+    ~chatplayer("<p,neutral>Now you listen to me! He's just a little cat! There must be something I can do!");
+    ~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>F-f-f-fish...give him the f-f-f-fish he likes and he might f-f-fall asleep.");
+    ~evil_bob_set(true, ~evil_bob_wanted, ~evil_bob_statue);
+    ~evil_bob_show_statue;
+    @evil_bob_need_net;
+}
+// 2011's: recording N0OaCs61f6Q @ 2:26, talking to her with a cooked fish.
+if (inv_total(inv, evil_bob_cooked_fish_correct) > 0 | inv_total(inv, evil_bob_cooked_fish_incorrect) > 0) {
+    ~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>You've already got a fish. Come over here to uncook it, then serve it to Evil Bob.");
+    return;
+}
+// 2011's: recording N0OaCs61f6Q @ 1:58-2:04, talking to her again.
+~evil_bob_show_statue;
+@evil_bob_need_net;
+
+[label,evil_bob_need_net]
+// 2011's: recording N0OaCs61f6Q @ 0:50, after the statue, to a player with no
+// net; to one with a net (@ 2:04) she says nothing more.
+if (inv_total(inv, evil_bob_net) = 0) {
+    ~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>You'll need a fishing net.|There are plenty scattered around the beach.");
+}
+
+// The camera goes to the statue whose spots hold Bob's fish while the Servant
+// speaks, as recording N0OaCs61f6Q @ 0:34-0:37 shows: interface 186's line at
+// the top, her line first with no continue, then with it.
+[proc,evil_bob_show_statue]
+def_coord $statue = ~evil_bob_statue_coord(~evil_bob_statue);
+if_openoverlay(macro_evil_bob);
+p_delay(0);
+// The camera's tiles, no source shows: from the player to a tile inland of
+// the statue, looking at it, as the recording's view @ 0:36 is.
+%ame_evilbob_moveto1 = coord;
+%ame_evilbob_moveto2 = movecoord($statue, divide(sub(3421, coordx($statue)), 3), 0, divide(sub(4777, coordz($statue)), 3));
+%ame_evilbob_lookat1 = coord;
+%ame_evilbob_lookat2 = $statue;
+%ame_evilbob_start = true;
+~chatnc_cutscene(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>L-l-look b-b-b-by that statue! That fishing spot c-c-contains the f-f-f-fish he likes.");
+p_delay(2);
+~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>L-l-look b-b-b-by that statue! That fishing spot c-c-contains the f-f-f-fish he likes.");
+%ame_evilbob_start = false;
+if_openoverlay(null);
+cam_reset;
+
+[label,evil_bob_servant_farewell]
+// 2011's: recording N0OaCs61f6Q @ 3:20-3:36.
+~chatplayer("<p,neutral>Evil Bob has fallen asleep, come quickly!");
+~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>Come? Come where?");
+~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>You go, <displayname>, I don't belong there...I belong here, in ScapeRune. This is the only place I can ever go...");
+// "only male characters have this option" (the wiki's trivia).
+if (gender() ! 0) {
+    return;
+}
+if (~p_choice2("But I love you!", 1, "Oh, alright then.", 2) = 1) {
+    ~chatplayer("<p,neutral>But I love you!");
+    ~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>Our love can never be, sweet <displayname>.");
+    return;
+}
+~chatplayer("<p,neutral>Oh, alright then.");
+
+[oploc1,macro_evil_bob_fishing_spot]
+if (~evil_bob_on_island = false) {
+    return;
+}
+// What a player without a net was told, no source shows: here nothing.
+if (inv_total(inv, evil_bob_net) = 0) {
+    return;
+}
+// As the game's other spots say (saltfish.rs2).
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You can't carry any more fish.");
+    return;
+}
+anim(human_fishing_casting, 0);
+// 2011's: recording N0OaCs61f6Q @ 1:11.
+mes("You cast out your net...");
+// How long a cast takes, no source shows.
+p_delay(4);
+anim(null, 0);
+if (~evil_bob_spot_statue(loc_coord) = ~evil_bob_statue) {
+    inv_add(inv, evil_bob_cooked_fish_correct, 1);
+} else {
+    inv_add(inv, evil_bob_cooked_fish_incorrect, 1);
+}
+
+[oplocu,macro_evil_bob_uncook_pot]
+switch_obj (last_useitem) {
+    case evil_bob_cooked_fish_correct : ~evil_bob_uncook(evil_bob_cooked_fish_correct, evil_bob_uncooked_fish_correct);
+    case evil_bob_cooked_fish_incorrect : ~evil_bob_uncook(evil_bob_cooked_fish_incorrect, evil_bob_uncooked_fish_incorrect);
+    // "Using a raw fish on the uncooking pot will give the message, "You don't
+    // need to uncook that, it's already raw."" (the wiki's trivia).
+    case evil_bob_uncooked_fish_correct, evil_bob_uncooked_fish_incorrect : mes("You don't need to uncook that, it's already raw.");
+    case default : ~displaymessage(^dm_default);
+}
+
+[proc,evil_bob_uncook](obj $cooked, namedobj $raw)
+// Cache 786's synth 2322 uncooking ("an ordinary cooking sound played
+// backwards", the wiki's trivia); the player's animation, no source shows.
+sound_synth(uncooking, 1, 0);
+inv_del(inv, $cooked, 1);
+inv_add(inv, $raw, 1);
+
+[opnpcu,macro_evil_bob_island]
+if (~evil_bob_on_island = false) {
+    return;
+}
+switch_obj (last_useitem) {
+    case evil_bob_cooked_fish_correct, evil_bob_cooked_fish_incorrect, evil_bob_uncooked_fish_correct, evil_bob_uncooked_fish_incorrect : ~evil_bob_feed(last_useitem);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opnpc1,macro_evil_bob_island]
+if (~evil_bob_on_island = false) {
+    return;
+}
+// Talking to him with a fish offers it, as using it on him does; without one,
+// no source shows what he says: here his order again (@ 0:15).
+if (inv_total(inv, evil_bob_uncooked_fish_correct) > 0) {
+    ~evil_bob_feed(evil_bob_uncooked_fish_correct);
+} else if (inv_total(inv, evil_bob_uncooked_fish_incorrect) > 0) {
+    ~evil_bob_feed(evil_bob_uncooked_fish_incorrect);
+} else if (inv_total(inv, evil_bob_cooked_fish_correct) > 0) {
+    ~evil_bob_feed(evil_bob_cooked_fish_correct);
+} else if (inv_total(inv, evil_bob_cooked_fish_incorrect) > 0) {
+    ~evil_bob_feed(evil_bob_cooked_fish_incorrect);
+} else {
+    ~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>Oh, stop whining and get me some fish. My other slave will tell you what to do.");
+}
+
+[proc,evil_bob_feed](obj $fish)
+// 2011's: recording N0OaCs61f6Q @ 1:28, 1:52, 2:38 and 3:12.
+~chatplayer("<p,neutral>Here, I've brought you some fish.");
+if ($fish = evil_bob_cooked_fish_correct | $fish = evil_bob_cooked_fish_incorrect) {
+    // @ 1:30.
+    ~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>What? Are you giving me cooked fish? What am I going to do with that? Uncook it first.");
+    return;
+}
+inv_del(inv, $fish, 1);
+def_int $wanted = ~evil_bob_wanted;
+if ($fish = evil_bob_uncooked_fish_incorrect) {
+    // @ 1:52: "Each time you feed Bob an incorrect fish, it will take one more
+    // fish" (the wiki).
+    ~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>What was that? That was absolutely disgusting!");
+    ~evil_bob_set(~evil_bob_told, min(add($wanted, 1), 9), ~evil_bob_statue);
+    ~evil_bob_come_over;
+    return;
+}
+$wanted = sub($wanted, 1);
+if ($wanted > 0) {
+    // @ 2:40: one wrong fish (@ 1:52) had made it two.
+    ~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>Mmm, mmm...that's delicious. But I'm still hungry. Get me another, you no-good human.");
+    ~evil_bob_set(~evil_bob_told, $wanted, ~evil_bob_statue);
+    ~evil_bob_come_over;
+    return;
+}
+// @ 3:14-3:15.
+~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>Mmm, mmm...that's...mmm... delicious.");
+~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>Now, let me take...a little...catnap.");
+%macro_event = ^macro_evil_bob_asleep;
+
+[proc,evil_bob_come_over]
+// 2011's: recording N0OaCs61f6Q @ 1:55 and 2:44, right after Bob's line.
+~chatnpc_specific(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>Come over here, <displayname>.|I can help you find the fish he wants.");
+
+[oploc1,macro_evil_bob_portal]
+// Before Bob sleeps the portal does nothing: no source shows what it did.
+if (~evil_bob_on_island = true) {
+    return;
+}
+def_boolean $solved = false;
+if (%macro_event = ^macro_evil_bob_asleep) {
+    $solved = true;
+}
+~evil_bob_take_items;
+// 2011's: recording N0OaCs61f6Q @ 3:54, the player's public chat "Be seeing
+// you!"; the wiki's raspberry emote, 647 does not have yet.
+say("Be seeing you!");
+p_delay(1);
+~macro_return_teleport;
+~macro_events_varps_reset;
+// @ 3:58-4:06.
+mes("Welcome back to RuneScape.");
+p_delay(0);
+~chatplayer("<p,neutral>Now what was that all about? Did any of that really happen?");
+if ($solved = true) {
+    ~macro_event_give_gift(^macro_evil_bob);
+}
+
+// "A fishing net ... will not be kept on leaving the island" (the wiki); nor
+// are its fish.
+[proc,evil_bob_take_items]
+def_obj $obj;
+def_int $i = 0;
+while ($i < 5) {
+    switch_int ($i) {
+        case 0 : $obj = evil_bob_net;
+        case 1 : $obj = evil_bob_cooked_fish_correct;
+        case 2 : $obj = evil_bob_cooked_fish_incorrect;
+        case 3 : $obj = evil_bob_uncooked_fish_correct;
+        case 4 : $obj = evil_bob_uncooked_fish_incorrect;
+    }
+    if (inv_total(inv, $obj) > 0) {
+        inv_del(inv, $obj, inv_total(inv, $obj));
+    }
+    $i = add($i, 1);
+}
