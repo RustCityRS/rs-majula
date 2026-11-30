@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Runs patch.py on a scratch copy of the repo's web clients and key, as a
+"""Runs patch.py on a scratch copy of the repo's web clients and keys, as a
 deploy would, and checks what comes out:
 
-- every client gets each patch exactly once and still parses (node --check);
+- every client gets its fresh login key, and before 530 each patch, exactly
+  once, and still parses (node --check);
 - running it again leaves the patches as they are and only swaps the key;
 - a client it can't patch stops the run with nothing changed.
 
@@ -36,7 +37,7 @@ def fail(msg):
 
 
 def stage(root):
-    """A release-shaped copy of the key and every client.js under `root`."""
+    """A release-shaped copy of the keys and every client.js under `root`."""
     shutil.copytree(".keys", os.path.join(root, ".keys"))
     for path in sorted(glob.glob("public/*/client.js")):
         dest = os.path.join(root, path)
@@ -62,19 +63,26 @@ def read(path):
         return f.read()
 
 
-def check_clients(root, old_key):
-    modulus, exponent = patch.rsa_numbers(os.path.join(root, patch.PRIVATE))
+def key_numbers(root):
+    """{key: (modulus, exponent)} of each login key staged under `root`."""
+    return {key: patch.rsa_numbers(os.path.join(root, key.private)) for key in (patch.CLASSIC, patch.JS5)}
+
+
+def check_clients(root, old_keys):
+    keys = key_numbers(root)
     clients = sorted(glob.glob(os.path.join(root, "public", "*", "client.js")))
     if not clients:
         fail("no clients staged")
     for path in clients:
         js = read(path)
-        if f'BigInt("{old_key}")' in js:
+        key = patch.key_for(path)
+        old_modulus, _ = key.literals(*old_keys[key])
+        if old_modulus in js:
             fail(f"{path}: still has the old key")
-        for number in (modulus, exponent):
-            if js.count(f'BigInt("{number}")') != 1:
+        for literal in key.literals(*keys[key]):
+            if js.count(literal) != key.uses:
                 fail(f"{path}: missing or duplicate current login key")
-        if os.path.basename(os.path.dirname(path)) != "530":
+        if patch.before_530(path):
             for what, marker in MARKERS:
                 if js.count(marker) != 1:
                     fail(f"{path}: expected its {what} once, found it {js.count(marker)} times")
@@ -90,24 +98,26 @@ def main():
 
     with tempfile.TemporaryDirectory() as root:
         stage(root)
-        key = os.path.join(root, patch.PRIVATE)
-
-        before, _ = patch.rsa_numbers(key)
+        before = key_numbers(root)
         result = run_patch(root)
         if result.returncode != 0:
             fail(f"first run failed:\n{result.stdout}{result.stderr}")
         clients = check_clients(root, before)
         first = {path: read(path) for path in clients}
 
-        again, _ = patch.rsa_numbers(key)
+        again = key_numbers(root)
         result = run_patch(root)
         if result.returncode != 0:
             fail(f"second run failed:\n{result.stdout}{result.stderr}")
         check_clients(root, again)
-        after, _ = patch.rsa_numbers(key)
+        after = key_numbers(root)
         for path in clients:
             # Only the key may differ between the two runs.
-            if read(path).replace(str(after), str(again)) != first[path]:
+            key = patch.key_for(path)
+            js = read(path)
+            for second, first_run in zip(key.literals(*after[key]), key.literals(*again[key])):
+                js = js.replace(second, first_run)
+            if js != first[path]:
                 fail(f"{path}: a second run changed more than the key")
 
     for client in sorted(glob.glob("public/*/client.js")):
@@ -115,10 +125,11 @@ def main():
             stage(root)
             broken = os.path.join(root, client)
             js = read(broken)
-            if os.path.basename(os.path.dirname(client)) == "530":
-                modulus, _ = patch.rsa_numbers(os.path.join(root, patch.PRIVATE))
-                js = js.replace(f'BigInt("{modulus}")', 'BigInt("1")')
-                expected_error = "expected the current key once"
+            if not patch.before_530(client):
+                key = patch.key_for(client)
+                modulus, _ = key.literals(*patch.rsa_numbers(os.path.join(root, key.private)))
+                js = js.replace(modulus, 'BigInt("1")')
+                expected_error = f"expected the current key {patch.times(key.uses)}"
             else:
                 js = js.replace('"System update in: "', '"System update at: "')
                 expected_error = "system update countdown"
