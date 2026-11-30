@@ -31,6 +31,9 @@
 // Fishing spots beyond this statue.") with clientscripts 2114-2115, which move
 // the camera along varcs ame_evilbob_moveto1-2 looking at ame_evilbob_lookat1-2
 // once ame_evilbob_start is set. The uncooking sound is synth 2322 uncooking.
+// The island's song is Evil Bob's Island (unlock hint "during the Evil Bob
+// random event."); 647's music square for it is 39_74, 289's island, which
+// 2011's map leaves as black cave wall, so the event plays it.
 //
 // No source found, so kept as small as the wiki allows (each is marked):
 // Evil Bob's "meow" text, the player's tile and Bob's and the Servant's on the
@@ -118,6 +121,9 @@ p_teleport(0_53_74_29_41);
 // 2011's: recording N0OaCs61f6Q @ 0:19, "Welcome to ScapeRune." (the wiki:
 // "a message in the chat window will state "Welcome to ScapeRune"").
 mes("Welcome to ScapeRune.");
+// 2011's: recording N0OaCs61f6Q @ 0:19, right after it: "You have unlocked a
+// new music track: Evil Bob's Island." (the wiki's "Music unlocked").
+~music_unlock_play(music_Evil_Bobs_Island);
 p_delay(0);
 // 2011's: recording N0OaCs61f6Q @ 0:00-0:15.
 ~chatnpc_specific(nc_name(macro_evil_bob_island), macro_evil_bob_island, "<p,neutral>This is my island in ScapeRune.|Now you are my slave!");
