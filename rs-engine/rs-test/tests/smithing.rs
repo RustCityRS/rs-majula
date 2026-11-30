@@ -178,7 +178,11 @@ fn hides(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, bool)> {
 
 /// Uses the first bronze bar in the backpack on Lumbridge's anvil (OPLOCT).
 fn bar_on_anvil(engine: &Engine, client: &mut HarnessClient) {
-    let bronze = obj(engine, "bronze_bar");
+    bar_on_anvil_of(engine, client, "bronze_bar");
+}
+
+fn bar_on_anvil_of(engine: &Engine, client: &mut HarnessClient, bar: &str) {
+    let bronze = obj(engine, bar);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player(client.pid).unwrap();
     let backpack = player.invs.get(&inv).unwrap();
@@ -196,8 +200,20 @@ fn at_the_anvil(
     name: &str,
     bars: u16,
 ) -> (HarnessClient, Packets, Vec<String>) {
+    at_the_anvil_with(engine, name, "bronze_bar", bars, None)
+}
+
+/// A player beside Lumbridge's anvil with a hammer and `bars` of `bar`, at Smithing `level` if
+/// given, who has used a bar on the anvil.
+fn at_the_anvil_with(
+    engine: &mut Engine,
+    name: &str,
+    bar: &str,
+    bars: u16,
+    level: Option<u16>,
+) -> (HarnessClient, Packets, Vec<String>) {
     let hammer = obj(engine, "hammer");
-    let bronze = obj(engine, "bronze_bar");
+    let bronze = obj(engine, bar);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
 
     engine.harness_reset();
@@ -220,12 +236,16 @@ fn at_the_anvil(
     for slot in 0..bars {
         backpack.set(slot + 1, bronze, 1);
     }
+    if let Some(level) = level {
+        player.stats.levels[SMITHING] = level;
+        player.stats.base_levels[SMITHING] = level;
+    }
     for _ in 0..3 {
         engine.cycle();
     }
     client.packets();
 
-    bar_on_anvil(engine, &mut client);
+    bar_on_anvil_of(engine, &mut client, bar);
     let mut sent = Vec::new();
     let mut said = Vec::new();
     for _ in 0..6 {
@@ -319,5 +339,35 @@ fn make_1_smiths_a_bronze_dagger_and_make_all_the_rest() {
             ],
             "no word of running out"
         );
+    });
+}
+
+/// Steel nails: 2011's fifteen a bar (2011 wiki, Nails rev 544858, 2011-05-12: "Each bar yields
+/// 15 nails"); 289 made two.
+#[cfg(before_742)]
+#[test]
+fn a_steel_bar_makes_fifteen_nails() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let steel = obj(engine, "steel_bar");
+        let nails = obj(engine, "nails");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let (mut client, _, said) =
+            at_the_anvil_with(engine, "nailsmith", "steel_bar", 1, Some(34));
+        let player = engine.harness_player(client.pid).unwrap();
+        assert!(player.is_interface_open(300), "the game said {said:?}");
+
+        client.if_button(
+            1,
+            com("smithing_new:smith_nails_1"),
+            NONE as u16,
+            TypeId::NULL,
+        );
+        let said = ticks(engine, &mut client, 6);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(nails), 15, "the game said {said:?}");
+        assert_eq!(backpack.total(steel), 0);
+        assert_eq!(said, ["You hammer the steel and make fifteen nails."]);
     });
 }
