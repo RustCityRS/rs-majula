@@ -450,6 +450,25 @@ fn evil_bob_arrive(
     (arrival, told)
 }
 
+/// Cycles until the player holds one of `names` (at most `max` ticks); the
+/// game messages said. The statue is random, so the walks vary in length.
+#[cfg(rev = "647")]
+fn evil_bob_wait(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    names: &[&str],
+    max: usize,
+) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..max {
+        said.extend(ticks(engine, client, 1));
+        if names.iter().any(|n| holds(engine, client.pid, n)) {
+            break;
+        }
+    }
+    said
+}
+
 /// Takes a net from the beach by statue `statue`.
 #[cfg(rev = "647")]
 fn take_net(engine: &mut Engine, client: &mut HarnessClient, statue: usize) {
@@ -466,8 +485,12 @@ fn take_net(engine: &mut Engine, client: &mut HarnessClient, statue: usize) {
         })
         .expect("a net by the statue");
     client.op_obj(3, x, z, net);
-    ticks(engine, client, 15);
-    assert!(holds(engine, client.pid, "evil_bob_net"), "took the net");
+    evil_bob_wait(engine, client, &["evil_bob_net"], 80);
+    assert!(
+        holds(engine, client.pid, "evil_bob_net"),
+        "took the net by statue {statue}: at {:?}",
+        coord(engine, client.pid)
+    );
 }
 
 /// Nets a fish at statue `statue`'s spot and uncooks it at the pot.
@@ -475,14 +498,20 @@ fn take_net(engine: &mut Engine, client: &mut HarnessClient, statue: usize) {
 fn catch_and_uncook(engine: &mut Engine, client: &mut HarnessClient, statue: usize) -> Vec<String> {
     let (x, z) = SPOTS[statue - 1];
     client.op_loc(1, ISLAND.0 + x, ISLAND.1 + z, TypeId::from_int(8986));
-    let mut said = ticks(engine, client, 25);
     let cooked = [
         "evil_bob_cooked_fish_correct",
         "evil_bob_cooked_fish_incorrect",
-    ]
-    .into_iter()
-    .find(|n| holds(engine, client.pid, n))
-    .expect("a fish-like thing");
+    ];
+    let mut said = evil_bob_wait(engine, client, &cooked, 120);
+    let cooked = cooked
+        .into_iter()
+        .find(|n| holds(engine, client.pid, n))
+        .unwrap_or_else(|| {
+            panic!(
+                "a fish-like thing from statue {statue}'s spot: at {:?}; {said:?}",
+                coord(engine, client.pid)
+            )
+        });
     let o = obj(engine, cooked);
     let slot = slot_of(engine, client.pid, o);
     client.op_loc_t(
@@ -493,7 +522,15 @@ fn catch_and_uncook(engine: &mut Engine, client: &mut HarnessClient, statue: usi
         slot,
         o,
     );
-    said.extend(ticks(engine, client, 25));
+    said.extend(evil_bob_wait(
+        engine,
+        client,
+        &[
+            "evil_bob_uncooked_fish_correct",
+            "evil_bob_uncooked_fish_incorrect",
+        ],
+        120,
+    ));
     said
 }
 
@@ -511,7 +548,8 @@ fn feed_bob(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversati
     let slot = slot_of(engine, client.pid, o);
     let bob = nid_of(engine, "macro_evil_bob_island");
     client.op_npc_t(bob, BACKPACK, slot, o);
-    talk::converse(engine, client, &[], 30)
+    // The walk from the pot comes first; converse stops once the talk ends.
+    talk::converse(engine, client, &[], 60)
 }
 
 #[cfg(rev = "647")]
