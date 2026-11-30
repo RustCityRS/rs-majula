@@ -1,10 +1,16 @@
 //! 2011's starting-area border (the Advisors and Objectives update of 17 September 2009): each gap
 //! in the fence round Lumbridge, Draynor and Varrock has two Border guard locs (cache 786:
-//! 45857-45863) over cache 786's `inviswall_serverside` walls, which block every player. Content
-//! (`general_use/scripts/starting_area_border.rs2`, 647 only) moves a player through a gap they walk into:
-//! leaving, a player under 60 total level on an account less than 3 days old is asked first
-//! (Starting area, 2011 wiki rev 555220, 2011-05-17; Border Guard, rev 522942, 2011-04-17);
-//! coming back in, nobody is asked.
+//! 45857-45863) over cache 786's `inviswall_serverside` walls, which block every player. The
+//! wall stays; content (`general_use/scripts/starting_area_border.rs2`, 647 only) walks a player
+//! through it.
+//!
+//! What dated footage shows (DaXAVfCNmdc, 2009-09-17; brWg6J4IOiI, 2011-04-03): standing next to
+//! the gap does nothing; a walk heading through it opens both guards' halberds about 1-2 tiles
+//! before the wall, and the player carries on through at walking pace, facing the way they go,
+//! about 2-3 tiles; several players cross at once with no queue; no message. Leaving, a player
+//! under 60 total level on an account less than 3 days old is asked first (Starting area, 2011
+//! wiki rev 555220, 2011-05-17; Border Guard, rev 522942, 2011-04-17); coming back in, nobody is
+//! asked.
 //!
 //! 647 only: 742 (November 2012) keeps main's behaviour until a 2012 source shows the border
 //! there.
@@ -13,9 +19,17 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_grid::CoordGrid;
+use rs_io::Packet;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::server::loc_add_change::LocAddChange;
+use rs_protocol::network::game::server::{ServerProtMessage, ServerProtMessageInfo};
+use rs_protocol::network::game::server_prot::ServerProt;
+use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse};
+use rs_test::server;
+use rs_test::talk::{Conversation, converse, converse_until};
+use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -24,10 +38,98 @@ const LEAVING: &str = "You are now leaving the starting area. Outside the starti
 const LEAVE: &str = "Leave the starting area";
 const STAY: &str = "Stay inside the starting area";
 
-/// The gap east of Varrock (guards at 3291,3385 and 3293,3385; the wall on 3385's north edge,
-/// 3291-3294). The starting area is to the south.
-const INSIDE: (u16, u16) = (3292, 3382);
-const OUTSIDE: (u16, u16) = (3292, 3389);
+/// The loc a Border guard changes into while its halberd is up: its unplaced twin (see
+/// `starting_area_border.rs2` for the recording that proves it).
+fn open_loc(loc: u16) -> u16 {
+    loc - 1
+}
+
+/// One gap: the guards (tile, angle), their loc, a lane through the gap, and which way is out.
+struct Gap {
+    guards: [(u16, u16, u8); 2],
+    loc: u16,
+    /// The tile next to the wall on the inside, in the lane the cases walk.
+    inside: (u16, u16),
+    /// One step from inside to outside.
+    out: (i16, i16),
+}
+
+impl Gap {
+    /// The tile `n` steps from the inside tile next to the wall: 0 is that tile, -1 the tile
+    /// before it, 1 the first tile past the wall (outside).
+    fn tile(&self, n: i16) -> (u16, u16) {
+        (
+            (self.inside.0 as i16 + self.out.0 * n) as u16,
+            (self.inside.1 as i16 + self.out.1 * n) as u16,
+        )
+    }
+}
+
+/// Cache 786's eight walled gaps (the guard locs and `inviswall_serverside` walls in
+/// `content/647/maps`; which side is inside: a flood fill from Lumbridge).
+const GAPS: [Gap; 8] = [
+    // 3070,3275-3278, the wall on the west edge; inside east.
+    Gap {
+        guards: [(3070, 3275, 3), (3070, 3277, 1)],
+        loc: 45861,
+        inside: (3070, 3276),
+        out: (-1, 0),
+    },
+    // 3076-3079,3333, the wall on the north edge; inside south.
+    Gap {
+        guards: [(3076, 3333, 0), (3078, 3333, 2)],
+        loc: 45861,
+        inside: (3077, 3333),
+        out: (0, 1),
+    },
+    // 3109,3420-3421 (Barbarian Village bridge), the wall on the west edge; inside east.
+    Gap {
+        guards: [(3109, 3419, 3), (3109, 3421, 1)],
+        loc: 45863,
+        inside: (3109, 3420),
+        out: (-1, 0),
+    },
+    // 3145-3148,3337, the wall on the south edge; inside south.
+    Gap {
+        guards: [(3145, 3336, 0), (3147, 3336, 2)],
+        loc: 45861,
+        inside: (3146, 3336),
+        out: (0, 1),
+    },
+    // 3138-3139,3467, the wall on the north edge; inside south.
+    Gap {
+        guards: [(3137, 3467, 0), (3139, 3467, 2)],
+        loc: 45861,
+        inside: (3138, 3467),
+        out: (0, 1),
+    },
+    // 3261,3173-3174, the wall on the west edge; inside west.
+    Gap {
+        guards: [(3261, 3172, 3), (3261, 3174, 1)],
+        loc: 45857,
+        inside: (3260, 3173),
+        out: (1, 0),
+    },
+    // 3282-3285,3329 (south-east of Varrock), the wall on the north edge; inside north.
+    Gap {
+        guards: [(3282, 3330, 0), (3284, 3330, 2)],
+        loc: 45857,
+        inside: (3283, 3330),
+        out: (0, -1),
+    },
+    // 3291-3294,3385 (east of Varrock), the wall on the north edge; inside south.
+    Gap {
+        guards: [(3291, 3385, 0), (3293, 3385, 2)],
+        loc: 45859,
+        inside: (3292, 3385),
+        out: (0, 1),
+    },
+];
+
+/// The gap east of Varrock, where most cases walk.
+const EAST: &Gap = &GAPS[7];
+
+type Track = Vec<Vec<((u16, u16), Vec<(u16, Vec<u8>)>)>>;
 
 fn varp(engine: &Engine, name: &str) -> u16 {
     engine
@@ -50,6 +152,17 @@ fn login(
 ) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
+    login_more(engine, name, from, levels, old)
+}
+
+/// As [`login`], without resetting the engine: a second player beside the first.
+fn login_more(
+    engine: &mut Engine,
+    name: &str,
+    from: (u16, u16),
+    levels: usize,
+    old: bool,
+) -> HarnessClient {
     let mut client = engine
         .harness_login_returning_at(name, from.0, from.1)
         .expect("login");
@@ -83,29 +196,202 @@ fn walk(
     choices: &[&str],
 ) -> Conversation {
     client.move_gameclick(to.0, to.1);
-    let t = converse(engine, client, choices, 40);
+    let mut t = converse(engine, client, choices, 40);
     for _ in 0..12 {
         engine.cycle();
+        t.packets.extend(client.packets());
     }
-    client.packets();
     t
 }
 
+/// Each tick for `n` ticks: every client's tile after the tick and the packets it was sent.
+fn ticks(engine: &mut Engine, clients: &mut [&mut HarnessClient], n: usize) -> Track {
+    (0..n)
+        .map(|_| {
+            engine.cycle();
+            clients
+                .iter_mut()
+                .map(|c| (at(engine, c), c.packets()))
+                .collect()
+        })
+        .collect()
+}
+
+/// Whether `packets` change the guard at `guard` of `gap` into `id`.
+fn guard_becomes(packets: &[(u16, Vec<u8>)], gap: &Gap, guard: usize, id: u16) -> bool {
+    let (x, z, angle) = gap.guards[guard];
+    let message = LocAddChange {
+        coord: CoordGrid::packed_zone_coord(x, z),
+        shape_angle: (10 << 2) | angle,
+        id: TypeId::new(id),
+    };
+    let mut expected = Packet::new(1 + message.sizeof());
+    expected.p1(ZoneProt::LocAddChange as u8);
+    message.encode(&mut expected);
+    let event = &expected.data[..expected.pos];
+    server::of(packets, LocAddChange::PROT).any(|payload| payload == &event[1..])
+        || server::of(packets, ServerProt::UpdateZonePartialEnclosed)
+            .any(|zone| zone.windows(event.len()).any(|part| part == event))
+}
+
+/// Whether `packets` raise the halberd of the guard at `guard` of `gap`.
+fn guard_opens(packets: &[(u16, Vec<u8>)], gap: &Gap, guard: usize) -> bool {
+    guard_becomes(packets, gap, guard, open_loc(gap.loc))
+}
+
+/// Whether `packets` put the guard at `guard` of `gap` back to its own loc.
+fn guard_closes(packets: &[(u16, Vec<u8>)], gap: &Gap, guard: usize) -> bool {
+    guard_becomes(packets, gap, guard, gap.loc)
+}
+
+/// Whether `packets` raise either guard's halberd at `gap`.
+fn any_guard_anim(packets: &[(u16, Vec<u8>)], gap: &Gap) -> bool {
+    (0..2).any(|g| guard_opens(packets, gap, g))
+}
+
+/// The ticks (indexes into `track`, for client `c`) on which both guards of `gap` opened.
+fn openings(track: &Track, c: usize, gap: &Gap) -> Vec<usize> {
+    track
+        .iter()
+        .enumerate()
+        .filter(|(_, t)| guard_opens(&t[c].1, gap, 0) && guard_opens(&t[c].1, gap, 1))
+        .map(|(i, _)| i)
+        .collect()
+}
+
+fn path(track: &Track, c: usize) -> Vec<(u16, u16)> {
+    track.iter().map(|t| t[c].0).collect()
+}
+
+fn messages(track: &Track, c: usize) -> Vec<String> {
+    track
+        .iter()
+        .flat_map(|t| {
+            HarnessClient::game_messages(&t[c].1)
+                .into_iter()
+                .map(|(_, m)| m)
+        })
+        .collect()
+}
+
+/// A walk out through the gap east of Varrock, from four tiles back: the guards open when the
+/// player is on the tile two before the wall, the player is walked on through without stopping,
+/// one tile a tick, and ends two tiles past the wall, facing out. No message.
 #[test]
-fn a_new_player_is_asked_and_leaves() {
+fn a_walk_out_opens_the_guards_two_tiles_back_and_carries_on_through() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "bordernew", INSIDE, 0, false);
-        let t = walk(engine, &mut client, OUTSIDE, &[LEAVE]);
+        let mut client = login(engine, "borderwalk", EAST.tile(-3), 1, false);
+        client.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
+        let track = ticks(engine, &mut [&mut client], 14);
+        let path = path(&track, 0);
+        let opened = openings(&track, 0, EAST);
+        assert_eq!(
+            opened.len(),
+            1,
+            "the guards open once: {opened:?}, {path:?}"
+        );
+        let o = opened[0];
+        assert!(o > 0, "{path:?}");
+        assert_eq!(
+            path[o - 1],
+            EAST.tile(-1),
+            "opened from two tiles back: {path:?}"
+        );
+        // One tile a tick (walking pace), no pause, to two tiles past the wall.
+        let mut walked = vec![EAST.tile(-3)];
+        for &c in &path {
+            if walked.last() != Some(&c) {
+                walked.push(c);
+            }
+        }
+        let expected: Vec<_> = (-3..=2).map(|n| EAST.tile(n)).collect();
+        assert_eq!(walked, expected, "the tiles walked: {path:?}");
+        let arrived = path.iter().position(|&c| c == EAST.tile(2)).unwrap();
+        assert_eq!(arrived, 4, "one tile a tick: {path:?}");
+        assert_eq!(
+            arrived,
+            o + 2,
+            "three tiles in three ticks from two back: {path:?}"
+        );
+        assert!(
+            path[arrived..].iter().all(|&c| c == EAST.tile(2)),
+            "{path:?}"
+        );
+        let player = engine.harness_player(client.pid).unwrap();
+        let (x, z) = EAST.tile(3);
+        assert_eq!(
+            player.info.orientation_x.zip(player.info.orientation_z),
+            Some((CoordGrid::fine(x, 1), CoordGrid::fine(z, 1))),
+            "facing out"
+        );
+        assert!(messages(&track, 0).is_empty(), "{:?}", messages(&track, 0));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Standing next to the gap does nothing (DaXAVfCNmdc 96-110.8 s), nor does walking along the
+/// fence past it.
+#[test]
+fn standing_at_the_gap_or_walking_along_it_does_nothing() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "borderstand", EAST.tile(0), 1, false);
+        let track = ticks(engine, &mut [&mut client], 10);
+        assert!(path(&track, 0).iter().all(|&c| c == EAST.tile(0)));
+        assert!(track.iter().all(|t| !any_guard_anim(&t[0].1, EAST)));
+        // Along the row next to the wall, then along the row two back.
+        for to in [(3293, 3385), (3292, 3384), (3293, 3384), (3292, 3384)] {
+            client.move_gameclick(to.0, to.1);
+            let track = ticks(engine, &mut [&mut client], 8);
+            assert!(
+                track.iter().all(|t| !any_guard_anim(&t[0].1, EAST)),
+                "to {to:?}"
+            );
+            assert!(path(&track, 0).iter().all(|&(_, z)| z <= 3385), "to {to:?}");
+            assert_eq!(at(engine, &client), to, "{:?}", path(&track, 0));
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// A player standing at the gap who clicks beyond it goes through (DaXAVfCNmdc 110.96-112.9 s).
+#[test]
+fn a_player_standing_at_the_gap_who_clicks_out_goes_through() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "borderclick", EAST.tile(0), 1, false);
+        ticks(engine, &mut [&mut client], 3);
+        client.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
+        let track = ticks(engine, &mut [&mut client], 8);
+        let path = path(&track, 0);
+        assert_eq!(openings(&track, 0, EAST).len(), 1, "{path:?}");
+        assert_eq!(at(engine, &client), EAST.tile(2), "{path:?}");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Under 60 total level on a new account: the wall stops the player at the gap, the prompt shows
+/// and the guards wait. Leave opens them and walks the player through.
+#[test]
+fn a_new_player_is_stopped_asked_and_leaves() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "bordernew", EAST.tile(-3), 0, false);
+        client.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
+        let t = converse_until(engine, &mut client, LEAVING, 20);
         assert!(t.said(LEAVING), "{:?}", t.texts);
+        assert_eq!(at(engine, &client), EAST.tile(0), "stopped at the gap");
+        assert!(!any_guard_anim(&t.packets, EAST), "the guards wait");
+        let mut t = converse(engine, &mut client, &[LEAVE], 20);
+        for _ in 0..4 {
+            engine.cycle();
+            t.packets.extend(client.packets());
+        }
         assert!(t.said("What would you like to do?"), "{:?}", t.texts);
         assert!(t.said(STAY), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(
-            z > 3385,
-            "outside the starting area: {:?}",
-            at(engine, &client)
-        );
+        assert!(guard_opens(&t.packets, EAST, 0) && guard_opens(&t.packets, EAST, 1));
+        assert_eq!(at(engine, &client), EAST.tile(2));
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -114,19 +400,18 @@ fn a_new_player_is_asked_and_leaves() {
 fn a_new_player_who_stays_stays_inside() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "borderstay", INSIDE, 0, false);
-        let t = walk(engine, &mut client, OUTSIDE, &[STAY]);
+        let mut client = login(engine, "borderstay", EAST.tile(-3), 0, false);
+        let t = walk(engine, &mut client, EAST.tile(6), &[STAY]);
         assert!(t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z <= 3385, "still inside: {:?}", at(engine, &client));
+        assert!(!any_guard_anim(&t.packets, EAST), "the guards stay shut");
+        assert_eq!(at(engine, &client), EAST.tile(0), "still inside");
         // Standing there, nobody asks again.
         let t = converse(engine, &mut client, &[], 10);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
         // A second click out asks again.
-        let t = walk(engine, &mut client, OUTSIDE, &[LEAVE]);
+        let t = walk(engine, &mut client, EAST.tile(6), &[LEAVE]);
         assert!(t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z > 3385, "outside: {:?}", at(engine, &client));
+        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -136,11 +421,10 @@ fn sixty_total_level_passes_without_asking() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         // One skill at 99 on a new account: 24 + 99 = 123 total.
-        let mut client = login(engine, "border60", INSIDE, 1, false);
-        let t = walk(engine, &mut client, OUTSIDE, &[]);
+        let mut client = login(engine, "border60", EAST.tile(-3), 1, false);
+        let t = walk(engine, &mut client, EAST.tile(6), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z > 3385, "outside: {:?}", at(engine, &client));
+        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -149,11 +433,10 @@ fn sixty_total_level_passes_without_asking() {
 fn an_account_three_days_old_passes_without_asking() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "borderold", INSIDE, 0, true);
-        let t = walk(engine, &mut client, OUTSIDE, &[]);
+        let mut client = login(engine, "borderold", EAST.tile(-3), 0, true);
+        let t = walk(engine, &mut client, EAST.tile(6), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z > 3385, "outside: {:?}", at(engine, &client));
+        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -162,35 +445,92 @@ fn an_account_three_days_old_passes_without_asking() {
 fn coming_in_needs_no_prompt() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "borderin", OUTSIDE, 0, false);
-        let t = walk(engine, &mut client, INSIDE, &[]);
+        let mut client = login(engine, "borderin", EAST.tile(4), 0, false);
+        let t = walk(engine, &mut client, EAST.tile(-5), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z <= 3385, "inside: {:?}", at(engine, &client));
+        assert!(any_guard_anim(&t.packets, EAST));
+        assert_eq!(at(engine, &client), EAST.tile(-1), "inside");
         assert!(engine.script_errors.take().is_empty());
     });
 }
 
-/// The gap south-east of Varrock, where the world1 bot stood for minutes on 2026-11-29 (guards at
-/// 3282,3330 and 3284,3330; the wall on 3329's north edge, 3282-3285). The starting area is to
-/// the north.
+/// Two players walk out side by side on the same tick: each is walked through on their own, on
+/// the same ticks, nobody waits (brWg6J4IOiI 121.6-125.5 s).
 #[test]
-fn the_south_east_varrock_gap_lets_a_new_player_out_and_back_in() {
+fn two_players_cross_on_the_same_tick() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "bordersout", (3283, 3333), 0, false);
-        let t = walk(engine, &mut client, (3283, 3326), &[LEAVE]);
-        assert!(t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(
-            z < 3330,
-            "outside the starting area: {:?}",
-            at(engine, &client)
-        );
-        let t = walk(engine, &mut client, (3283, 3333), &[]);
-        assert!(!t.said(LEAVING), "{:?}", t.texts);
-        let (_, z) = at(engine, &client);
-        assert!(z >= 3330, "back inside: {:?}", at(engine, &client));
+        let mut a = login(engine, "borderpaira", EAST.tile(-3), 1, false);
+        let b_from = (EAST.tile(-3).0 + 1, EAST.tile(-3).1);
+        let mut b = login_more(engine, "borderpairb", b_from, 1, false);
+        a.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
+        b.move_gameclick(EAST.tile(6).0 + 1, EAST.tile(6).1);
+        let track = ticks(engine, &mut [&mut a, &mut b], 14);
+        let (pa, pb) = (path(&track, 0), path(&track, 1));
+        let end_b = (EAST.tile(2).0 + 1, EAST.tile(2).1);
+        assert_eq!(*pa.last().unwrap(), EAST.tile(2), "{pa:?}");
+        assert_eq!(*pb.last().unwrap(), end_b, "{pb:?}");
+        let arrived_a = pa.iter().position(|&c| c == EAST.tile(2));
+        let arrived_b = pb.iter().position(|&c| c == end_b);
+        assert_eq!(arrived_a, Some(4), "{pa:?}");
+        assert_eq!(arrived_a, arrived_b, "{pa:?} {pb:?}");
+        assert!(!openings(&track, 0, EAST).is_empty());
+        assert!(!openings(&track, 1, EAST).is_empty());
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Every walled gap, out and back in, with both guards opening each way.
+#[test]
+fn every_gap_lets_a_player_out_and_back_in() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (i, gap) in GAPS.iter().enumerate() {
+            let mut client = login(engine, &format!("bordergap{i}"), gap.tile(-2), 1, false);
+            let mut ways = vec![];
+            for (to, end) in [(6, 2), (-6, -1)] {
+                client.move_gameclick(gap.tile(to).0, gap.tile(to).1);
+                let track = ticks(engine, &mut [&mut client], 14);
+                ways.push((
+                    path(&track, 0),
+                    openings(&track, 0, gap).len(),
+                    at(engine, &client) == gap.tile(end),
+                ));
+            }
+            assert!(
+                ways.iter()
+                    .all(|(_, opened, arrived)| *opened == 1 && *arrived),
+                "gap {i}: {ways:?}"
+            );
+            assert!(engine.script_errors.take().is_empty(), "gap {i}");
+        }
+    });
+}
+
+/// A second player crossing while the guards are still open keeps them open: they go back to
+/// their own loc 3 ticks after the last player started through (the change's own tick counted),
+/// once.
+#[test]
+fn the_guards_stay_open_while_players_keep_crossing() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut a = login(engine, "borderfirst", EAST.tile(-3), 1, false);
+        let b_from = (EAST.tile(-5).0 + 1, EAST.tile(-5).1);
+        let mut b = login_more(engine, "bordersecond", b_from, 1, false);
+        a.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
+        b.move_gameclick(EAST.tile(6).0 + 1, EAST.tile(6).1);
+        let track = ticks(engine, &mut [&mut a, &mut b], 16);
+        let opened: Vec<usize> = (0..track.len())
+            .filter(|&i| guard_opens(&track[i][0].1, EAST, 0))
+            .collect();
+        let closed: Vec<usize> = (0..track.len())
+            .filter(|&i| guard_closes(&track[i][0].1, EAST, 0))
+            .collect();
+        assert_eq!(opened.len(), 2, "opened {opened:?} closed {closed:?}");
+        assert_eq!(opened[1], opened[0] + 2, "{opened:?}");
+        assert_eq!(closed, [opened[1] + 2], "opened {opened:?}");
+        assert_eq!(at(engine, &a), EAST.tile(2));
+        assert_eq!(at(engine, &b), (EAST.tile(2).0 + 1, EAST.tile(2).1));
         assert!(engine.script_errors.take().is_empty());
     });
 }
