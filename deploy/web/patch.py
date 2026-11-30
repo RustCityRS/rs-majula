@@ -32,6 +32,14 @@ counts down one client cycle per game update, so a minimized or background tab,
 which the browser slows down, falls behind and shows too much time left when it
 comes back; patched, it counts down to the time the update was announced for.
 
+And it patches the 647 web client's touch controls on a phone or tablet. A drag
+on the game view turns the camera, as the arrow keys do, but only where the
+client sees the game view under the finger. Out of the build, the tutorial's
+camera controls box (Unstable Foundations, "Please rotate the camera to
+begin.") hides the game view from that check, so every touch is a click on the
+box, which only flashes its text yellow, and the tutorial can't go on; patched,
+a drag over the box turns the camera.
+
 The Java client (client.jar) keeps the old key and can't log in after this.
 """
 
@@ -82,6 +90,31 @@ REBOOT_DRAW = re.compile(r"if\((?:0!==this\.([\w$]+)|this\.([\w$]+)!==0)\)\{let 
                          r"[^\"]{0,120}\"System update in: \"")
 REBOOT_AT = "this.rebootAt=Date.now()+20*this.{}"
 REBOOT_LEFT = "this.{}=Math.max(1,Math.ceil((this.rebootAt-Date.now())/20))"
+
+# The 647 client's touch hit test (client-ts BrowserTouchControls.ts,
+# isSceneClick): it lists the components under the finger, topmost last, finds
+# the last scene component (client code 1337) and gives up if there is none. A
+# layer with noclickthrough empties the list and goes in first, so the
+# tutorial's camera controls box (interface 897 tutorial3_cameracontrols, and
+# 1079 tutorial4_cameracontrols, a copy), whose 765x503 layer "universe" lies
+# over the game view with noclickthrough, leaves no scene in the list. Patched,
+# when the list starts with that box's layer it stands for the scene, and the
+# check goes on as it does above the scene: whatever lies over it must have no
+# menu option. The box waits for the arrow keys (its listener's opkeys), and a
+# drag on the scene sends them.
+TOUCH_REVS = ("647",)
+CAMERA_CONTROLS = (897, 1079)
+TOUCH_SCENE = re.compile(
+    r"(?P<loop>for\(let (?P<i>[\w$]+)=(?P<hits>[\w$]+)\.length-1;(?P=i)>=0;(?P=i)--\)"
+    r"if\((?:1337===(?P=hits)\[(?P=i)\]\.component\.[\w$]+|(?P=hits)\[(?P=i)\]\.component\.[\w$]+===1337)\)"
+    r"\{(?P<scene>[\w$]+)=(?P=i);break\})"
+    r"if\((?:(?P=scene)<0|0>(?P=scene))\)return!1;")
+TOUCH_OVERLAY = "if({scene}<0){{if(!{hits}.length||{others})return!1;{scene}=0}}"
+TOUCH_OVERLAY_OTHER = "{id}!=={hits}[0].component.id>>>16"
+TOUCH_OVERLAY_DONE = re.compile(
+    r"\{if\(!([\w$]+)\.length\|\|"
+    + "&&".join(rf"{id}!==\1\[0\]\.component\.id>>>16" for id in CAMERA_CONTROLS)
+    + r"\)return!1;[\w$]+=0\}")
 
 
 def der_read(data, i):
@@ -156,6 +189,24 @@ def patch_reboot_timer(js):
     return js[:end] + "," + patched + js[end:]
 
 
+def patch_touch_overlay(js):
+    """Lets a touch on the tutorial's camera controls box count as on the game
+    view, or leaves an already patched client as it is. None unless the hit
+    test is there exactly once (if client-ts now does this itself, drop this
+    patch)."""
+    found = list(TOUCH_SCENE.finditer(js))
+    done = len(TOUCH_OVERLAY_DONE.findall(js))
+    if not found and done == 1:
+        return js
+    if len(found) != 1 or done:
+        return None
+    match = found[0]
+    hits, scene = match.group("hits"), match.group("scene")
+    others = "&&".join(TOUCH_OVERLAY_OTHER.format(id=id, hits=hits) for id in CAMERA_CONTROLS)
+    patched = match.group("loop") + TOUCH_OVERLAY.format(scene=scene, hits=hits, others=others)
+    return js[:match.start()] + patched + js[match.end():]
+
+
 def openssl(*args):
     result = subprocess.run(["openssl", *args], capture_output=True, text=True)
     if result.returncode != 0:
@@ -185,6 +236,13 @@ def main():
     for path in clients:
         with open(path, encoding="utf-8") as f:
             js = f.read()
+        if os.path.basename(os.path.dirname(path)) in TOUCH_REVS:
+            patched = patch_touch_overlay(js)
+            if patched is None:
+                for tmp in staged:
+                    os.remove(tmp)
+                sys.exit(f"{path}: expected its touch hit test once")
+            js = patched
         for old, new in ((old_n, new_n), (old_e, new_e)):
             literal = f'BigInt("{old}")'
             count = js.count(literal)
