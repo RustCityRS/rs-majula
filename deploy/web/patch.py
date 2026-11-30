@@ -8,10 +8,12 @@ Run on the server from the extracted release directory (the one holding
 
     python3 patch.py
 
-It generates a new key with openssl, writes it to .keys/classic/private.pem (and
-.keys/classic/public.pem), and swaps the old key's modulus and exponent for the new
-ones in every public/<rev>/client.js, so the web client encrypts logins to the
-new key. The server reads both at startup, so restart the world afterwards.
+It generates a new key with openssl for each login key the clients use, writes
+it over the old one (.keys/classic/ before 647, .keys/js5/ from 647), and swaps
+the old key's modulus and exponent for the new ones in every
+public/<rev>/client.js, so the web client encrypts logins to the new key (and,
+from 647, checks the JS5 master index against it). The server reads both at
+startup, so restart the world afterwards.
 
 It also patches the web client's login uid. Out of the build every browser
 sends 1337, which the world ignores; patched, each browser sends its own
@@ -20,7 +22,8 @@ accounts played from the same browser link up in the staff console. Running
 it again on a patched client leaves the uid as it is.
 
 The uid, fullscreen and countdown patches apply to the pre-530 clients.
-The 530 port gets the same login key and retains its own client behaviour.
+The 530 and 647 ports get only the fresh login key and keep their own client
+behaviour.
 
 And it patches where the web client's mouse lands in fullscreen. Out of the
 build it assumes anything fullscreen is a letterboxed canvas, so with Stretch
@@ -42,12 +45,51 @@ import re
 import subprocess
 import sys
 
-# The client sends the encrypted block, and the login packet holding it, with
-# one-byte lengths: the packet (block + ~41 bytes) must stay within 255 bytes,
-# which caps the modulus near 1700 bits. 2048 doesn't fit.
-KEY_BITS = 1024
-PRIVATE = ".keys/classic/private.pem"
-PUBLIC = ".keys/classic/public.pem"
+
+class Key:
+    """A login key pair, and how the clients that use it embed it: its modulus
+    and public exponent as BigInt literals, each `uses` times."""
+
+    def __init__(self, private, public, bits, hex_modulus, uses):
+        self.private = private
+        self.public = public
+        self.bits = bits
+        self.hex_modulus = hex_modulus
+        self.uses = uses
+
+    def literals(self, n, e):
+        """The client's literals for modulus `n` and exponent `e`."""
+        modulus = f'BigInt("0x{n:x}")' if self.hex_modulus else f'BigInt("{n}")'
+        return modulus, f'BigInt("{e}")'
+
+
+# Before 647: the clients embed this key once, in decimal. They send the
+# encrypted block, and the login packet holding it, with one-byte lengths: the
+# packet (block + ~41 bytes) must stay within 255 bytes, which caps the modulus
+# near 1700 bits. 2048 doesn't fit.
+CLASSIC = Key(".keys/classic/private.pem", ".keys/classic/public.pem", 1024,
+              hex_modulus=False, uses=1)
+# From 647: the server decrypts logins and signs the JS5 master index with one
+# 2048-bit key (a 512-bit one can't sign the index), and the client embeds it
+# twice, for the login and for checking the index, with the modulus in hex.
+JS5 = Key(".keys/js5/private.pem", ".keys/js5/public.pem", 2048,
+          hex_modulus=True, uses=2)
+
+
+def key_for(path):
+    """The key the client at public/<rev>/client.js logs in with."""
+    return JS5 if float(os.path.basename(os.path.dirname(path))) >= 647 else CLASSIC
+
+
+def before_530(path):
+    """Whether the client at public/<rev>/client.js gets the uid, fullscreen
+    and countdown patches too."""
+    return float(os.path.basename(os.path.dirname(path))) < 530
+
+
+def times(n):
+    return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
 
 # What the built web client sends as its uid, and what replaces it: this
 # browser's id, made once and kept. 0 (storage blocked) and 1337 mean none to
@@ -171,30 +213,39 @@ def write_atomic(path, data):
 
 def main():
     clients = sorted(glob.glob("public/*/client.js"))
-    if not os.path.exists(PRIVATE) or not clients:
-        sys.exit(f"run from the release directory: need {PRIVATE} and public/<rev>/client.js")
+    keys = []
+    for key in map(key_for, clients):
+        if key not in keys:
+            keys.append(key)
+    if not clients or not all(os.path.exists(key.private) for key in keys):
+        sys.exit("run from the release directory: need public/<rev>/client.js and its "
+                 f"login key ({' or '.join(key.private for key in (CLASSIC, JS5))})")
 
-    old_n, old_e = rsa_numbers(PRIVATE)
-
-    new_key = PRIVATE + ".new"
-    openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", f"rsa_keygen_bits:{KEY_BITS}", "-out", new_key)
-    new_n, new_e = rsa_numbers(new_key)
+    # A fresh key for each key the clients use: {key: (old (n, e), new (n, e))}.
+    old = {key: rsa_numbers(key.private) for key in keys}
+    staged = []
+    numbers = {}
+    for key in keys:
+        new_key = key.private + ".new"
+        staged.append(new_key)
+        openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", f"rsa_keygen_bits:{key.bits}", "-out", new_key)
+        numbers[key] = (old[key], rsa_numbers(new_key))
 
     # Patch every client in memory first: nothing is replaced unless all match.
-    staged = [new_key]
     for path in clients:
         with open(path, encoding="utf-8") as f:
             js = f.read()
-        for old, new in ((old_n, new_n), (old_e, new_e)):
-            literal = f'BigInt("{old}")'
-            count = js.count(literal)
-            if count != 1:
+        key = key_for(path)
+        old, new = numbers[key]
+        for old_literal, new_literal in zip(key.literals(*old), key.literals(*new)):
+            count = js.count(old_literal)
+            if count != key.uses:
                 for tmp in staged:
                     os.remove(tmp)
-                sys.exit(f"{path}: expected the current key once, found it {count} times "
-                         f"(does {PRIVATE} match this client?)")
-            js = js.replace(literal, f'BigInt("{new}")')
-        if os.path.basename(os.path.dirname(path)) == "530":
+                sys.exit(f"{path}: expected the current key {times(key.uses)}, found it {count} times "
+                         f"(does {key.private} match this client?)")
+            js = js.replace(old_literal, new_literal)
+        if not before_530(path):
             staged.append(write_atomic(path, js))
             continue
         for what, shapes in (("login uid", ((UNPATCHED_UID, PATCHED_UID),)),
@@ -215,11 +266,13 @@ def main():
 
     for tmp in staged:
         os.replace(tmp, tmp[: -len(".new")])
-    openssl("pkey", "-in", PRIVATE, "-pubout", "-out", PUBLIC)
-    os.chmod(PRIVATE, 0o600)
+    for key in keys:
+        openssl("pkey", "-in", key.private, "-pubout", "-out", key.public)
+        os.chmod(key.private, 0o600)
 
-    print(f"New {KEY_BITS}-bit login key in {PRIVATE}; patched {', '.join(clients)} (key, uid, fullscreen and update countdown).")
-    print("Restart the world to load it.")
+    made = ", ".join(f"{key.bits}-bit {key.private}" for key in keys)
+    print(f"New login keys: {made}; patched {', '.join(clients)} (key, and before 530 uid, fullscreen and update countdown).")
+    print("Restart the world to load them.")
 
 
 if __name__ == "__main__":
