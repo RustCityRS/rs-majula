@@ -156,6 +156,28 @@ fn reach_each(engine: &mut Engine, squares: &[(u16, u16, usize)], telegrab: &[(u
     assert_eq!(out_of_reach, want, "spawns no player can stand by");
 }
 
+/// Each spawn lies on its tile with its count, for spawns only Telegrab reaches (so a player
+/// cannot take them on foot in the test).
+fn lie_each(engine: &mut Engine, spawns: &[(&str, u32, u16, u8, u16)]) {
+    engine.harness_reset();
+    for &(name, count, x, level, z) in spawns {
+        let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+        let lying = engine
+            .zones
+            .zone(x, level, z)
+            .and_then(|zone| {
+                zone.visible_objs(0, engine.clock)
+                    .find(|o| o.is_at(x, z) && o.id() == obj)
+            })
+            .map(|o| o.count());
+        assert_eq!(
+            lying,
+            Some(count),
+            "{name} x{count} lies at {x},{level},{z}"
+        );
+    }
+}
+
 /// One spawn per map square: (obj, count, x, level, z). Among them Entrana's plank, which 289
 /// did not have (2011 wiki, Plank, rev 547433: "On Entrana west of the Law altar (2)"), and
 /// a blue dragon scale in Taverley Dungeon.
@@ -224,4 +246,15 @@ fn asgarnia_members_spawns_can_be_taken() {
             &ASGARNIA_MEMBERS_TELEGRAB,
         )
     });
+}
+
+/// Caleb's jug in Catherby is a jug of water, as the 2011 wiki names it ("pie dish, burnt fish,
+/// jug of water, knife and bucket of water spawns in his house", Catherby, rev 524761,
+/// 2011-05-14); 289 has an empty jug there. Only Telegrab reaches it, so the case checks it lies.
+const CATHERBY_JUG: [(&str, u32, u16, u8, u16); 1] = [("jug_water", 1, 2820, 0, 3449)];
+
+#[test]
+fn catherby_jug_is_a_jug_of_water() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| lie_each(engine, &CATHERBY_JUG));
 }
