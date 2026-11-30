@@ -266,7 +266,10 @@ fn a_change_saves_the_player_on_the_next_tick() {
         engine.cycle();
         assert!(!engine.harness_stockmarket_save_due(client.pid), "saved");
         engine.cycle();
-        assert!(!engine.harness_stockmarket_save_due(client.pid), "nothing new");
+        assert!(
+            !engine.harness_stockmarket_save_due(client.pid),
+            "nothing new"
+        );
 
         // A player who isn't here is the database's.
         assert!(!engine.harness_stockmarket_set("geaway", 1, selling_coal()));
