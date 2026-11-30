@@ -1,0 +1,204 @@
+// PINBALL RANDOM EVENT (2011)
+//
+// 2011's Pinball (2011 wiki, Pinball, revid 547203, 18 April 2011): "the
+// player is transported by the Mysterious Old Man to a strange room with five
+// pillars ... and two trolls wielding large clubs. The object of the game is
+// to tag each pillar that has glowing rings around it. This scores the player
+// one point. After he or she scores ten points he or she is free to leave
+// through the exit. If a pillar that doesn't have the glowing rings around it
+// is tagged, the score is reset to zero". "If the player tries to leave
+// before he or she reachs ten points, the player will be teleported in front
+// of the two trolls, Tilt and Flippa, who knock the player back onto the
+// pillars ... the trolls will no longer deal actual damage to players."
+// "Once players manage to complete the game they are transported back to
+// where they were taken from and rewarded with a Random event gift."
+//
+// Cache 786: the arena is map square 30_78, its posts (op Tag) at 47,54
+// (15000 pinball_post_tree, glowing; 15001 without rings), 49,57 (15002/3
+// iron), 52,58 (15004/5 coal), 55,57 (15006/7 fishing) and 57,54 (15008/9
+// essence), the map holding each without rings; the exit (15010 pinball_exit,
+// "Cave Exit", op Exit) at 51,44 behind the trolls (npcs 3913 and 3912, in the
+// map at 50,46 and 53,46). Its state is varp 727 macro_pinball_var
+// (transmitted): varbits macro_pinball_started, _current, _next, _score and
+// _complete. Interface 263 pinball_interface draws "Score: <n>" from
+// macro_pinball_score (clientscript 87). RSBot's 2011 solver tags 15000,
+// 15002, 15004, 15006 and 15008, reads 263's score and leaves by 15010.
+//
+// Recording: jbvD7_HZBbQ (uploaded 18 May 2011), in the arena.
+//
+// Its song is Pinball Wizard: the wiki's "The music tune Pinball Wizard, is
+// also unlocked", and cache 786's unlock hint for it (enum 952's partner,
+// playbutton 412): "during the Pinball random event." No music square holds
+// it (30_78 has none), so the event plays it, as Vampire Slayer's scene does.
+//
+// No source found, so kept as small as the wiki allows (each is marked): what
+// the Old Man says or does where he finds the player, the player's tile in the
+// arena, what a wrong tag says, the trolls' knock back (here the player is put
+// back among the posts with no points), what leaving says, and whether 2011
+// gave each player their own arena (here the posts glow for all players in
+// it).
+
+// The posts, 1-5 (macro_pinball_current's values here).
+[proc,pinball_post_coord](int $post)(coord)
+switch_int ($post) {
+    case 1 : return(0_30_78_47_54);
+    case 2 : return(0_30_78_49_57);
+    case 3 : return(0_30_78_52_58);
+    case 4 : return(0_30_78_55_57);
+    case 5 : return(0_30_78_57_54);
+}
+return(null);
+
+[proc,pinball_post_glowing](int $post)(loc)
+switch_int ($post) {
+    case 1 : return(pinball_post_tree);
+    case 2 : return(pinball_post_iron);
+    case 3 : return(pinball_post_coal);
+    case 4 : return(pinball_post_fishing);
+    case 5 : return(pinball_post_essence);
+}
+return(null);
+
+[proc,pinball_post_plain](int $post)(loc)
+switch_int ($post) {
+    case 1 : return(pinball_post_tree_inactive);
+    case 2 : return(pinball_post_iron_inactive);
+    case 3 : return(pinball_post_coal_inactive);
+    case 4 : return(pinball_post_fishing_inactive);
+    case 5 : return(pinball_post_essence_inactive);
+}
+return(null);
+
+[proc,pinball_post_at](coord $coord)(int)
+def_int $post = 1;
+while ($post <= 5) {
+    if (~pinball_post_coord($post) = $coord) {
+        return($post);
+    }
+    $post = add($post, 1);
+}
+return(0);
+
+// Brought by the Mysterious Old Man (~macro_mysterious_old_man_spawn).
+[proc,start_macro_pinball]
+%macro_event = ^macro_pinball;
+%macro_event_target_coord = coord;
+%macro_pinball_var = 0;
+%macro_pinball_started = 1;
+// The player's tile in the arena, no source shows: among the posts.
+p_teleport(0_30_78_52_51);
+if_openoverlay(pinball_interface);
+~music_unlock_play(music_Pinball_Wizard);
+~pinball_light_next;
+p_delay(0);
+// 2011's: recording jbvD7_HZBbQ @ 0:23-0:30.
+~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>The rules of the game are quite simple. You have to score 10 points by tagging the flashing pillars.");
+~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>Don't tag the ones that do not have rings around the base, as that will reset your points, and don't try and get past those trolls until you are done!");
+~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>See you later!");
+~chatplayer("<p,neutral>Wait, I didn't ask to play this game!");
+~pinball_tell;
+
+// The box left open in the chat (no continue), as the recording shows it.
+[proc,pinball_tell]
+if (%macro_pinball_complete = 1) {
+    // @ 1:16, at ten points, and again after logging in (@ 2:58).
+    ~mesbox_np("Congratulations - you can now leave the arena.");
+    return;
+}
+if (%macro_pinball_score = 0) {
+    // @ 0:22 and 0:29: "flashing rings" in blue.
+    ~mesbox_np("Tag the post with the <col=0000ff>flashing rings</col>.");
+    return;
+}
+// @ 0:33, after each right tag.
+~mesbox_np("Well done! Now tag the next post.");
+
+// Rings around one post other than the last: which one, no source shows (here
+// any other at random).
+[proc,pinball_light_next]
+def_int $last = %macro_pinball_current;
+def_int $post = add(random(5), 1);
+while ($post = $last) {
+    $post = add(random(5), 1);
+}
+if ($last > 0) {
+    ~pinball_unlight($last);
+}
+%macro_pinball_current = $post;
+if (loc_find(~pinball_post_coord($post), ~pinball_post_plain($post)) = true) {
+    loc_change(~pinball_post_glowing($post), 6000);
+}
+
+[proc,pinball_unlight](int $post)
+if (loc_find(~pinball_post_coord($post), ~pinball_post_glowing($post)) = true) {
+    loc_change(~pinball_post_plain($post), 6000);
+}
+
+[oploc1,pinball_post_tree] @pinball_tag;
+[oploc1,pinball_post_tree_inactive] @pinball_tag;
+[oploc1,pinball_post_iron] @pinball_tag;
+[oploc1,pinball_post_iron_inactive] @pinball_tag;
+[oploc1,pinball_post_coal] @pinball_tag;
+[oploc1,pinball_post_coal_inactive] @pinball_tag;
+[oploc1,pinball_post_fishing] @pinball_tag;
+[oploc1,pinball_post_fishing_inactive] @pinball_tag;
+[oploc1,pinball_post_essence] @pinball_tag;
+[oploc1,pinball_post_essence_inactive] @pinball_tag;
+
+[label,pinball_tag]
+if (%macro_event ! ^macro_pinball | %macro_pinball_complete = 1) {
+    return;
+}
+if (~pinball_post_at(loc_coord) ! %macro_pinball_current) {
+    // "the score is reset to zero"; what 2011 said, no source shows: here the
+    // first box again, with the same post glowing.
+    %macro_pinball_score = 0;
+    ~pinball_tell;
+    return;
+}
+%macro_pinball_score = add(%macro_pinball_score, 1);
+if (%macro_pinball_score >= 10) {
+    ~pinball_unlight(%macro_pinball_current);
+    %macro_pinball_current = 0;
+    %macro_pinball_complete = 1;
+} else {
+    ~pinball_light_next;
+}
+~pinball_tell;
+
+[oploc1,pinball_exit]
+// A player here with no game: let them go, with nothing.
+if (%macro_event ! ^macro_pinball) {
+    ~macro_return_teleport;
+    return;
+}
+if (%macro_pinball_complete = 0) {
+    // The trolls "knock the player back onto the pillars": how, no source
+    // shows. Here the player is put back among the posts with no points.
+    %macro_pinball_score = 0;
+    p_teleport(0_30_78_52_51);
+    ~pinball_light_next;
+    ~pinball_tell;
+    return;
+}
+if_close;
+if_openoverlay(null);
+%macro_pinball_var = 0;
+~macro_return_teleport;
+~macro_events_varps_reset;
+~macro_event_give_gift(^macro_pinball);
+
+// 2011 kept a player's game over a log out: recording jbvD7_HZBbQ @ 2:55-2:58
+// logs in to "Congratulations - you can now leave the arena." again.
+[proc,pinball_login]
+%macro_event = ^macro_pinball;
+if_openoverlay(pinball_interface);
+// The arena's song again, as an area's plays on logging in there.
+~music_unlock_play(music_Pinball_Wizard);
+if (%macro_pinball_complete = 0) {
+    if (loc_find(~pinball_post_coord(%macro_pinball_current), ~pinball_post_glowing(%macro_pinball_current)) = false) {
+        %macro_pinball_current = 0;
+        ~pinball_light_next;
+    }
+}
+~pinball_tell;

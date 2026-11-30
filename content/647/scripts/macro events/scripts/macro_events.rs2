@@ -51,6 +51,7 @@ switch_int ($event) {
     case ^macro_drill_demon : ~macro_drill_demon_spawn;
     case ^macro_freaky_forester : ~macro_freaky_forester_spawn;
     case ^macro_evil_bob : ~macro_evil_bob_spawn;
+    case ^macro_pinball : ~macro_mysterious_old_man_spawn($event);
 }
 
 [proc,macro_event_area](coord $coord)(boolean)
@@ -90,6 +91,11 @@ return(true);
 
 // called when the player logs in
 [queue,macro_event_login]
+// 2011's Pinball keeps its game over a log out (macro_event_pinball.rs2).
+if (%macro_pinball_started = 1) {
+    ~pinball_login;
+    return;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, the Sandwich lady's offer, the Drill
@@ -111,16 +117,16 @@ return(enum(int, npc, general_macro_events, $event));
 [proc,macro_event_set_random]()(int)
 // 2011: every random event is a teleport (2011 wiki, Random events), and of
 // 289's only the Maze and the Mime remain; 2011's Sandwich lady, Drill Demon,
-// Freaky Forester and Evil Bob are ported too (others are not yet). 289 gave a
-// rolled teleport event a quarter of the time and none above level 20 of the
-// Wilderness; that is kept for these, with no 2011 source found for the odds
-// or the Wilderness limit. No source gives 2011's weights between events
-// either: each is equally likely (7 to 12: the Mime, the Maze, the Sandwich
-// lady, the Drill Demon, the Freaky Forester, Evil Bob).
+// Freaky Forester, Evil Bob and Pinball are ported too (others are not yet).
+// 289 gave a rolled teleport event a quarter of the time and none above level
+// 20 of the Wilderness; that is kept for these, with no 2011 source found for
+// the odds or the Wilderness limit. No source gives 2011's weights between
+// events either: each is equally likely (7 to 13: the Mime, the Maze, the
+// Sandwich lady, the Drill Demon, the Freaky Forester, Evil Bob, Pinball).
 if (random(4) ! 0 | ~wilderness_level(coord) > 20) {
     return(^no_macro_event);
 }
-return(~random_range(^macro_mime, ^macro_evil_bob));
+return(~random_range(^macro_mime, ^macro_pinball));
 // def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
 
 // if ($random >= ^teleport_macro_start & (random(4) ! 0 | ~wilderness_level(coord) > 20)) {
