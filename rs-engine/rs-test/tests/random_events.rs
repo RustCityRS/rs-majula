@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -377,5 +379,219 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Prison Pete (macro_event_prison_pete.rs2): `~macro_event 14`.
+#[cfg(rev = "647")]
+const PRISON: &str = "~macro_event 14";
+
+/// The prison, map square 32_69's south-west corner.
+#[cfg(rev = "647")]
+const CELL: (u16, u16) = (32 * 64, 69 * 64);
+
+/// The balloon animals by shape (1-4): npcs 11232-11235.
+#[cfg(rev = "647")]
+const BALLOONS: [&str; 4] = [
+    "balloon_animal",
+    "balloon_animal_11233",
+    "balloon_animal_11234",
+    "balloon_animal_11235",
+];
+
+/// The shape (1-4) the lever showed, from %macro_event (600 + shape + 5 if
+/// the key held is right), and varbit macro_transmitted (right keys).
+#[cfg(rev = "647")]
+fn prison(engine: &Engine, pid: u16) -> (usize, bool, i32) {
+    let v = varp(engine, pid, "macro_event") - 600;
+    assert!((0..10).contains(&v), "in the cell: macro_event {}", v + 600);
+    let right = (varp(engine, pid, "swansong_temp") >> 5) & 7;
+    ((v % 5) as usize, v >= 5, right)
+}
+
+/// A balloon animal of `shape`, or of any other if `!matching`; one popped
+/// stays in the npc list, inactive, until it respawns.
+#[cfg(rev = "647")]
+fn balloon(engine: &Engine, shape: usize, matching: bool) -> u16 {
+    let ids: Vec<_> = BALLOONS
+        .iter()
+        .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
+        .collect();
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let id = n.npc.uid.id();
+            n.npc.active && ids.contains(&id) && (id == ids[shape - 1]) == matching
+        })
+        .map(|n| n.npc.uid.nid())
+        .expect("a balloon animal")
+}
+
+/// Pulls the lever and returns the shape it shows, checking the picture.
+#[cfg(rev = "647")]
+fn pull_lever(engine: &mut Engine, client: &mut HarnessClient) -> usize {
+    client.op_loc(1, CELL.0 + 35, CELL.1 + 44, TypeId::from_int(10817));
+    let mut packets = Vec::new();
+    for _ in 0..15 {
+        engine.cycle();
+        packets.extend(client.packets());
+    }
+    let (shape, _, _) = prison(engine, client.pid);
+    assert!((1..=4).contains(&shape), "the lever picked a shape");
+    let models = rs_test::server::models(&packets);
+    assert!(
+        models.iter().any(|&(_, m)| m == 10748 + shape as i32),
+        "the lever shows model {}: {models:?}",
+        10748 + shape
+    );
+    shape
+}
+
+#[cfg(rev = "647")]
+fn pete_nid(engine: &Engine) -> u16 {
+    let id = engine
+        .cache
+        .npcs
+        .get_by_debugname("prison_pete")
+        .unwrap()
+        .id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| n.npc.uid.nid())
+        .expect("Prison Pete")
+}
+
+/// Pops a balloon and gives its key to Pete; what he said.
+#[cfg(rev = "647")]
+fn pop_and_return(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> talk::Conversation {
+    client.op_npc(1, nid);
+    let popped = talk::converse(engine, client, &[], 50);
+    assert!(
+        popped.said("Great, now you've got a key!"),
+        "{:?}",
+        popped.texts
+    );
+    let key = obj(engine, "prisonpete_key");
+    let slot = inv(engine, client.pid, "inv")
+        .iter()
+        .position(|s| s.is_some_and(|(o, _)| o == key))
+        .expect("a prison key");
+    // The key's Return (iop1) walks the player to Pete.
+    button1(client, BACKPACK, slot as i32, key.raw() as i32);
+    talk::converse(engine, client, &[], 60)
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn prison_pete_lets_a_player_out_after_three_right_keys_with_a_gift() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "inmate");
+        cheat(&mut client, PRISON);
+        let arrival = ticks(engine, &mut client, 10);
+        assert_eq!(mapsquare(engine, client.pid), (32, 69), "{arrival:?}");
+        assert!(
+            arrival.iter().any(|m| m == "Welcome to ScapeRune."),
+            "{arrival:?}"
+        );
+        // Its song (cache 786's hint: "during the Prison Pete random event."),
+        // from the prison square's music.
+        assert!(
+            arrival
+                .iter()
+                .any(|m| m == "<col=ff0000>You have unlocked a new music track: In the Clink."),
+            "{arrival:?}"
+        );
+        let pete = pete_nid(engine);
+        talk::talk_to(&mut client, pete);
+        let told = talk::converse(engine, &mut client, &["What is this place?"], 40);
+        for line in [
+            "This is ScapeRune's prison.",
+            "I can't be held captive by a cat!",
+            "if you pull the big lever",
+            "they'll let you out in 3 minutes",
+        ] {
+            assert!(told.said(line), "{line}: {:?}", told.texts);
+        }
+        for keys in 1..=3 {
+            let shape = pull_lever(engine, &mut client);
+            let nid = balloon(engine, shape, true);
+            let tried = pop_and_return(engine, &mut client, nid);
+            assert!(
+                tried.said("I'll see if it's the right one..."),
+                "{:?}",
+                tried.texts
+            );
+            assert_eq!(prison(engine, client.pid).2, keys);
+            if keys < 3 {
+                assert!(
+                    tried.said("Hooray, you got the right one!"),
+                    "{:?}",
+                    tried.texts
+                );
+            }
+        }
+        client.op_loc(1, CELL.0 + 38, CELL.1 + 43, TypeId::from_int(11177 + 1));
+        let home = ticks(engine, &mut client, 25);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; {home:?}"
+        );
+        assert!(
+            home.iter().any(|m| m == "Welcome back to RuneScape."),
+            "{home:?}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn prison_pete_starts_again_after_a_wrong_key() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "convict");
+        cheat(&mut client, PRISON);
+        ticks(engine, &mut client, 10);
+        let shape = pull_lever(engine, &mut client);
+        let nid = balloon(engine, shape, true);
+        pop_and_return(engine, &mut client, nid);
+        assert_eq!(prison(engine, client.pid).2, 1);
+        let shape = pull_lever(engine, &mut client);
+        let nid = balloon(engine, shape, false);
+        let tried = pop_and_return(engine, &mut client, nid);
+        assert!(
+            tried.said("Aww, that was the wrong key!"),
+            "{:?}",
+            tried.texts
+        );
+        assert_eq!(prison(engine, client.pid).2, 0, "three locks again");
+        // The door stays shut.
+        client.op_loc(1, CELL.0 + 37, CELL.1 + 43, TypeId::from_int(11177));
+        ticks(engine, &mut client, 10);
+        assert_eq!(mapsquare(engine, client.pid), (32, 69));
+        assert!(engine.script_errors.take().is_empty());
     });
 }

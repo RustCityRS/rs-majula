@@ -1,0 +1,254 @@
+// PRISON PETE RANDOM EVENT (2011)
+//
+// 2011's Prison Pete (2011 wiki, Prison Pete, revid 548214, 18 May 2011):
+// "Evil Bob appears and teleports the player to a prison in ScapeRune. The
+// player must then locate balloon animals that resemble those shown to them
+// when they pull the lever on the wall. A prison key is obtained in the
+// player's inventory. If the key is used on Prison Pete, he will try to
+// unlock the exit gate. The player must give him three correct keys in a row
+// to leave the cell and escape to freedom. Once back in their original
+// location, the player will receive a Random event gift from Prison Pete."
+// (ScapeRune, revid 552466: "If you shout "Aaaarrrrgh!" instead, you arrive
+// in the prison"; "Every animal contains a Prison key, but players must pop
+// the correct one"; "If you pop a wrong one ... you restart with needing
+// three keys"; "The animals are randomly selected, and the same one can be
+// picked twice.")
+//
+// Cache 786: the prison is map square 32_69, with Prison Pete (npc 3118, map
+// n32_69 at 36,50), 21 balloon animals of four shapes (npcs 11232-11235,
+// models 10734-10737, op Pop; 21 as the wiki counts), the lever (loc 10817
+// prisonpete_lever, op Pull, at 35,44), and the door (11177
+// ame_update_prison_locked_door and its mirror, at 37,43 and 38,43), a
+// multiloc on varbit macro_transmitted: 0 three locks, 1 two, 2 one, 3
+// "Unlocked door" (op Open). The lever's view is interface 273 prisonpete
+// ("Pop the correct balloon animal to find a key"), its com balloon the shape
+// (models 10749-10752). Which balloon each picture means: RSBot's 2011 solver
+// (Prison.java) keeps, for each picture, the face table of the balloon to pop,
+// and their lengths are exactly the face counts of the balloons' cache models:
+// 10749 230 faces = 10734 (balloon_animal), 10750 210 = 10735, 10751 282 =
+// 10736, 10752 320 = 10737. The key is obj 6966 prisonpete_key (iop1 Return).
+//
+// Its song is In the Clink (cache 786's unlock hint: "during the Prison Pete
+// random event."), which the prison square's music (32_69) plays.
+//
+// Recording: SFiAALVHrR8 (uploaded 8 August 2009, after the Random Event
+// Update of 25 February 2009), in the prison; no 2011 recording found, so its
+// lines are the latest shown.
+//
+// No source found, so kept as small as the sources allow (each is marked):
+// Evil Bob's "meow" text, the player's tile in the prison, the player's
+// animations at the lever and the balloons, how a popped balloon goes and
+// comes back, what Pete says when the third key is right and what a locked
+// door says, whether serving the sentence gives a gift (here not), and the
+// prison's deposit box (loc at 46,49; 647 has no deposit box interface yet).
+
+// %macro_event in the prison: ^macro_prison_pete_cell + the shape the lever
+// showed (0 none yet, 1-4) + 5 if the key held came from that shape;
+// ^macro_prison_pete_served once the sentence is up. Right keys in a row are
+// varbit macro_transmitted (0-3), which the door shows.
+[proc,prison_pete_in_cell]()(boolean)
+if (%macro_event >= ^macro_prison_pete_cell & %macro_event < add(^macro_prison_pete_cell, 10)) {
+    return(true);
+}
+return(false);
+
+[proc,prison_pete_shape]()(int)
+return(modulo(sub(%macro_event, ^macro_prison_pete_cell), 5));
+
+[proc,prison_pete_key_right]()(boolean)
+if (sub(%macro_event, ^macro_prison_pete_cell) >= 5) {
+    return(true);
+}
+return(false);
+
+[proc,prison_pete_set](int $shape, boolean $key_right)
+def_int $state = add(^macro_prison_pete_cell, $shape);
+if ($key_right = true) {
+    $state = add($state, 5);
+}
+%macro_event = $state;
+
+// The lever's picture of each shape, 1-4.
+[proc,prison_pete_shape_model](int $shape)(int)
+switch_int ($shape) {
+    case 1 : return(10749);
+    case 2 : return(10750);
+    case 3 : return(10751);
+    case 4 : return(10752);
+}
+return(-1);
+
+[proc,prison_pete_npc_shape](npc $npc)(int)
+switch_npc ($npc) {
+    case balloon_animal : return(1);
+    case balloon_animal_11233 : return(2);
+    case balloon_animal_11234 : return(3);
+    case balloon_animal_11235 : return(4);
+}
+return(0);
+
+// The world's Evil Bob (2478), just added beside the player by
+// ~macro_event_general_spawn.
+[proc,macro_prison_pete_spawn]
+// The wiki's "meow": its text no source shows.
+npc_say("Meow!");
+p_delay(1);
+// The wiki: "If you shout "Aaaarrrrgh!" instead, you arrive in the prison."
+say("Aaaarrrrgh!");
+p_delay(1);
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+npc_del;
+%macro_event_target_coord = coord;
+~prison_pete_set(0, false);
+%macro_transmitted = 0;
+// Where 2011 put the player, no source shows: by Pete.
+p_teleport(0_32_69_34_50);
+// The wiki: "a message in the chat window will state "Welcome to ScapeRune"".
+mes("Welcome to ScapeRune.");
+// SFiAALVHrR8 @ 0:45: "they'll let you out in 3 minutes" (300 ticks).
+queue(prison_pete_sentence, 300, 0);
+
+[opnpc1,prison_pete]
+if (%macro_event = ^macro_prison_pete_served) {
+    @prison_pete_served_talk;
+}
+if (~prison_pete_in_cell = false) {
+    // The wiki's trivia: "If a player talks to Prison Pete after he escorts
+    // someone else back to RuneScape, he will say, "Don't mind me, I was just
+    // leaving.""
+    ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Don't mind me, I was just leaving.");
+    return;
+}
+if (inv_total(inv, prisonpete_key) > 0) {
+    @prison_pete_try_key;
+}
+// Recording SFiAALVHrR8 @ 0:12-0:49 (2009, the latest found): the choice,
+// then one line runs into the next; "How do I get out of here?" picks it up
+// half-way.
+switch_int (~p_choice2_header("What is this place?", 1, "How do I get out of here?", 2, "What would you like to say?")) {
+    case 1 :
+        ~chatplayer("<p,neutral>What is this place?");
+        ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Don't you remember? This is ScapeRune's prison.|Evil Bob caught you and brought you here.");
+        ~chatplayer("<p,neutral>What gives him the right to lock me up?|I demand to see a lawyer! I know my rights!");
+        ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Evil Bob doesn't care about people's rights.|He's cruel and utterly merciless. He's a cat.");
+}
+~chatplayer("<p,neutral>How do I get out of here?|I can't be held captive by a cat!");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Some of these balloon animals have keys in them, and if you pull the big lever it tells you which shape animal contains the correct key, but I can never find it.");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>You need to pull the lever to find out which shape animal contains the key, then pop that sort of animal to get the key.");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Bring me any keys you get and|I'll try them on the door.");
+~chatplayer("<p,neutral>What happens if I get it wrong?");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>You haven't got a life sentence, so they'll let you out in 3 minutes, but you should be able to escape much faster if you go pull that lever and pop the right balloon animals.");
+
+[opnpcu,prison_pete]
+if (last_useitem = prisonpete_key & ~prison_pete_in_cell = true) {
+    @prison_pete_try_key;
+}
+// The wiki's trivia: "If a player tries to use an item on Prison Pete, he will
+// say, "No thanks, I don't want that right now.""
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>No thanks, I don't want that right now.");
+
+// The key's Return: "walks directly toward Prison Pete" (ScapeRune, the wiki).
+[opheld1,prisonpete_key]
+if (~prison_pete_in_cell = false) {
+    return;
+}
+if (npc_find(coord, prison_pete, 20, 0) = true) {
+    p_opnpc(1);
+}
+
+[label,prison_pete_try_key]
+def_boolean $right = ~prison_pete_key_right;
+inv_del(inv, prisonpete_key, inv_total(inv, prisonpete_key));
+~prison_pete_set(0, false);
+// Recording SFiAALVHrR8 @ 1:04, 1:28, 1:49, 2:09 and 2:33 (2009).
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Ooh, thanks! I'll see if it's the right one...");
+if ($right = false) {
+    // @ 1:32 and 2:37; "you restart with needing three keys" (the wiki).
+    %macro_transmitted = 0;
+    ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Aww, that was the wrong key! You must have popped the wrong sort of animal. Try the big lever again; it'll tell you which animal to pop.");
+    return;
+}
+%macro_transmitted = add(%macro_transmitted, 1);
+if (%macro_transmitted < 3) {
+    // @ 1:08, 1:52 and 2:13.
+    ~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Hooray, you got the right one! Now pull the lever again|and let's get the next lock unlocked.");
+}
+// The third right key unlocks the door (its multiloc's "Unlocked door"); what
+// Pete says then, no source shows.
+
+[oploc1,prisonpete_lever]
+if (~prison_pete_in_cell = false) {
+    return;
+}
+// The shape is drawn afresh after each key ("the same one can be picked
+// twice"); the player's animation, no source shows.
+def_int $shape = ~prison_pete_shape;
+if ($shape = 0) {
+    $shape = add(random(4), 1);
+    ~prison_pete_set($shape, ~prison_pete_key_right);
+}
+if_setmodel(prisonpete:balloon, ~prison_pete_shape_model($shape));
+if_openmain(prisonpete);
+
+[opnpc1,balloon_animal] @prison_pete_pop;
+[opnpc1,balloon_animal_11233] @prison_pete_pop;
+[opnpc1,balloon_animal_11234] @prison_pete_pop;
+[opnpc1,balloon_animal_11235] @prison_pete_pop;
+
+[label,prison_pete_pop]
+if (~prison_pete_in_cell = false | inv_total(inv, prisonpete_key) > 0) {
+    return;
+}
+def_boolean $right = false;
+if (~prison_pete_shape > 0 & ~prison_pete_npc_shape(npc_type) = ~prison_pete_shape) {
+    $right = true;
+}
+// How a balloon goes and comes back, no source shows: here it is gone, and
+// the map brings it back (its respawn time, as for any map npc).
+npc_del;
+inv_add(inv, prisonpete_key, 1);
+~prison_pete_set(~prison_pete_shape, $right);
+// Recording SFiAALVHrR8 @ 1:02, right after a pop (2009).
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Great, now you've got a key!|Bring it to me so I can try it on the door.");
+
+[queue,prison_pete_sentence]
+if (~prison_pete_in_cell = false) {
+    return;
+}
+%macro_event = ^macro_prison_pete_served;
+%macro_transmitted = 3;
+inv_del(inv, prisonpete_key, inv_total(inv, prisonpete_key));
+@prison_pete_served_talk;
+
+[label,prison_pete_served_talk]
+// SFiAALVHrR8 @ 3:03-3:23 (2009), with the sentence up.
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>You've served your sentence, so you can walk out now.|Lucky you!");
+~chatplayer("<p,neutral>Aren't you coming?");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>No, I've got a life sentence. Maybe if you'd been able to get the door open for yourself I could have escaped with you.");
+~chatplayer("<p,neutral>I'm sorry.");
+~chatnpc_specific(nc_name(prison_pete), prison_pete, "<p,neutral>Oh, don't worry. Someone always rescues me eventually. Then Evil Bob drags me back again. It's been going on for ages. Now, you'd better get out before you're arrested for loitering.");
+
+// The door is one loc whose look follows macro_transmitted: it opens only
+// as the "Unlocked door" (3); a locked one, no source shows what it says.
+[oploc1,ame_update_prison_locked_door] @prison_pete_leave;
+[oploc1,ame_update_prison_locked_door_mirror] @prison_pete_leave;
+
+[label,prison_pete_leave]
+if (%macro_transmitted ! 3) {
+    return;
+}
+def_boolean $escaped = false;
+if (~prison_pete_in_cell = true & %macro_transmitted = 3) {
+    $escaped = true;
+}
+%macro_transmitted = 0;
+inv_del(inv, prisonpete_key, inv_total(inv, prisonpete_key));
+~macro_return_teleport;
+~macro_events_varps_reset;
+// The wiki: "When you return, another message appears in the chat window that
+// says "Welcome back to RuneScape.""
+mes("Welcome back to RuneScape.");
+if ($escaped = true) {
+    ~macro_event_give_gift(^macro_prison_pete);
+}
