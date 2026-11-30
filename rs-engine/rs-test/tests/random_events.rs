@@ -444,6 +444,20 @@ fn evil_bob_arrive(
 ) -> (talk::Conversation, talk::Conversation) {
     cheat(client, EVIL_BOB);
     let arrival = talk::converse(engine, client, &[], 20);
+    // The recording's two messages, in order.
+    let welcome = arrival
+        .messages
+        .iter()
+        .position(|m| m == "Welcome to ScapeRune.");
+    let song = arrival
+        .messages
+        .iter()
+        .position(|m| m == "<col=ff0000>You have unlocked a new music track: Evil Bob's Island.");
+    assert!(
+        welcome.is_some() && song > welcome,
+        "{:?}",
+        arrival.messages
+    );
     let servant = nid_of(engine, "macro_evil_bob_female_servant");
     talk::talk_to(client, servant);
     let told = talk::converse(engine, client, &[], 40);
