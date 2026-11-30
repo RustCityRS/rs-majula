@@ -502,3 +502,65 @@ fn the_key_the_chest_and_the_casket() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// The banana crate's Fill (cache 786's op2 on loc 2072; 289's crate had Search only): every
+/// banana in the backpack goes in, up to the crate's ten (2011 wiki, Pirate's Treasure rev 547320:
+/// "right click on the crate and choose Fill Crate"). Without Luthas's job, 289's refusal.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_banana_crate_s_fill_packs_every_banana_up_to_ten() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hunt_fill");
+        tele(engine, &mut client, 2944, 0, 3151);
+        let fill = |client: &mut HarnessClient| {
+            let (id, x, z) = BANANA_CRATE;
+            client.op_loc(2, x, z, TypeId::from_int(id as i32));
+        };
+
+        give(engine, &client, 0, "banana", 1);
+        fill(&mut client);
+        let said = messages(engine, &mut client, 6);
+        assert!(
+            said.iter().any(|m| m == "Why would I want to do that?"),
+            "no job yet: {said:?}"
+        );
+        assert_eq!(var(engine, &client, "crate_bananas"), 0);
+
+        set_var(engine, &client, "hunt_store_employed", 1);
+        for slot in 1..4 {
+            give(engine, &client, slot, "banana", 1);
+        }
+        fill(&mut client);
+        let said = messages(engine, &mut client, 6);
+        assert!(
+            said.iter()
+                .any(|m| m == "You pack all your bananas into the crate."),
+            "{said:?}"
+        );
+        assert_eq!(var(engine, &client, "crate_bananas"), 4);
+        assert_eq!(held(engine, &client, "banana"), 0);
+
+        for slot in 0..8 {
+            give(engine, &client, slot, "banana", 1);
+        }
+        fill(&mut client);
+        let said = messages(engine, &mut client, 6);
+        assert!(
+            said.iter()
+                .any(|m| m == "You pack bananas into the crate until it is full."),
+            "{said:?}"
+        );
+        assert_eq!(var(engine, &client, "crate_bananas"), 10);
+        assert_eq!(held(engine, &client, "banana"), 2, "two left over");
+
+        fill(&mut client);
+        let said = messages(engine, &mut client, 6);
+        assert!(
+            said.iter().any(|m| m == "The crate is already full."),
+            "{said:?}"
+        );
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}

@@ -1,0 +1,29 @@
+// The crate's Fill (cache 786's bananacrate, op2; 289's crate had Search only): the 2011 wiki's
+// Pirate's Treasure, rev 547320 (2011-04-17): "fill the crate with your 10 bananas (right click on
+// the crate and choose Fill Crate)". Every banana in the backpack goes in, up to the crate's ten.
+// 289's refusals for the crate stand: no job, "Why would I want to do that?" (its use-banana
+// refusal; void-634 says "I don't know what goes in there."), and "The crate is already full.".
+// Void's, unconfirmed: the three other lines (void-634 Luthas.kt, the Fill op).
+[oploc2,bananacrate]
+if (testbit(%hunt_store_employed, ^hunt_not_started) = ^false) {
+    mes("Why would I want to do that?");
+    return;
+}
+if (%crate_bananas >= 10) {
+    mes("The crate is already full.");
+    return;
+}
+def_int $count = min(inv_total(inv, banana), sub(10, %crate_bananas));
+if ($count < 1) {
+    mes("You don't have any bananas to pack.");
+    return;
+}
+inv_del(inv, banana, $count);
+%crate_bananas = add(%crate_bananas, $count);
+sound_synth(put_down, 1, 0);
+anim(human_pickuptable, 0);
+if (inv_total(inv, banana) = 0) {
+    mes("You pack all your bananas into the crate.");
+} else {
+    mes("You pack bananas into the crate until it is full.");
+}
