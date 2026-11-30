@@ -1,0 +1,244 @@
+// SANDWICH LADY RANDOM EVENT (2011)
+//
+// 2011's Sandwich lady (2011 wiki, Sandwich lady, revid 552064, 18 May 2011):
+// "As of the Updates of 25 February 2009, the Sandwich lady will now instead
+// teleport the player to her own cafe." There "she will ask the player to
+// choose one of her breads. If the player chooses the bread that she
+// originally offered to them, they are free to use the exit portal and return
+// to their original location with a Random event gift and the food item they
+// picked. If the player fails, they get sent to a random location with no
+// rewards" (Random events, revid 549062, 13 May 2011).
+//
+// Cache 786: her cafe is map square 29_80 (its exit portal, loc 11373
+// ame_update_sandwich_exit, op Enter); she is npc 8630
+// macro_sandwich_lady_multi there (RSBot's 2011 solver looks for 8630) and
+// 8629 macro_sandwich_lady elsewhere; her tray is interface 297
+// (sandwich_tray), seven buttons "Choose refreshment" over seven models and
+// the line `reminder`.
+//
+// Recordings: qqxQGvOtfU4 (uploaded 3 March 2009), hG5C6a0MMQI (26 October
+// 2009) and hW9Roy98FIc (28 August 2010), all in the cafe.
+//
+// No source found, so kept as small as the wiki allows: what she says or does
+// when she appears beside the player (she appears and teleports them), the
+// player's tile in the cafe and hers behind the counter (read off the
+// recordings, not exact), what a wrong choice looks like beyond the wiki's
+// "knocked out and teleported somewhere else", and the exit portal before the
+// right choice (it does nothing).
+
+// Her food, in the order of the tray's own models (cache 786: model_0 to
+// model_6): the obj, its model and its name in her offer.
+[proc,sandwich_lady_food_obj](int $food)(namedobj)
+switch_int ($food) {
+    case 0 : return(baguette);
+    case 1 : return(triangle_sandwich);
+    case 2 : return(square_sandwich);
+    case 3 : return(roll);
+    case 4 : return(meat_pie);
+    // "With the random event update, the Kebab was replaced with a new item,
+    // the doughnut." (Sandwich lady, Trivia): 2011's is obj 14665 donut.
+    case 5 : return(donut);
+    case 6 : return(chocolate_bar);
+}
+return(null);
+
+[proc,sandwich_lady_food_model](int $food)(int)
+switch_int ($food) {
+    case 0 : return(10726);
+    case 1 : return(10732);
+    case 2 : return(10731);
+    case 3 : return(10727);
+    case 4 : return(10730);
+    case 5 : return(45666);
+    case 6 : return(10728);
+}
+return(-1);
+
+[proc,sandwich_lady_food_name](int $food)(string)
+switch_int ($food) {
+    case 0 : return("baguette");
+    case 1 : return("triangle sandwich");
+    case 2 : return("square sandwich");
+    case 3 : return("roll");
+    case 4 : return("meat pie");
+    case 5 : return("doughnut");
+    case 6 : return("chocolate bar");
+}
+return("");
+
+// %macro_event while she waits for a choice: ^macro_sandwich_lady_offer, plus
+// seven times the tray's order (one of the 5040 orders of her seven foods),
+// plus the food she offered.
+[proc,sandwich_lady_offered]()(int)
+return(modulo(sub(%macro_event, ^macro_sandwich_lady_offer), 7));
+
+[proc,sandwich_lady_order]()(int)
+return(divide(sub(%macro_event, ^macro_sandwich_lady_offer), 7));
+
+// The food on the tray's slot `$slot` in order `$order` (the order's Lehmer
+// code: slot 0 takes the `order % 7`th food still free, slot 1 the
+// `(order / 7) % 6`th of the six left, and so on).
+[proc,sandwich_lady_slot_food](int $order, int $slot)(int)
+def_int $taken = 0;
+def_int $left = 7;
+def_int $food = 0;
+def_int $i = 0;
+while ($i <= $slot) {
+    $food = ~sandwich_lady_nth_free($taken, modulo($order, $left));
+    $order = divide($order, $left);
+    $taken = setbit($taken, $food);
+    $left = sub($left, 1);
+    $i = add($i, 1);
+}
+return($food);
+
+// The `$pick`th (from 0) of the foods not in bit set `$taken`.
+[proc,sandwich_lady_nth_free](int $taken, int $pick)(int)
+def_int $food = 0;
+while ($food < 7) {
+    if (testbit($taken, $food) = false) {
+        if ($pick = 0) {
+            return($food);
+        }
+        $pick = sub($pick, 1);
+    }
+    $food = add($food, 1);
+}
+return(0);
+
+// The world's Sandwich lady (8629), just added beside the player by
+// ~macro_event_general_spawn.
+[proc,macro_sandwich_lady_spawn]
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+p_delay(1);
+npc_del;
+%macro_event = ^macro_sandwich_lady;
+~sandwich_lady_entry;
+
+[proc,sandwich_lady_entry]
+%macro_event_target_coord = coord;
+// She offers one of her seven foods, and the tray shows them in one of its
+// 5040 orders: the cache's tray puts its models in a fixed order, but
+// recording hG5C6a0MMQI @ 0:10 shows them in another (doughnut, chocolate bar
+// and baguette on top; roll, triangle sandwich, meat pie and square sandwich
+// below), so the server set them. Which order, and how it was chosen, no
+// source shows: here a random one.
+%macro_event = add(^macro_sandwich_lady_offer, add(multiply(random(5040), 7), random(7)));
+p_teleport(0_29_80_59_6);
+~sandwich_lady_find;
+p_delay(0);
+// 2011's: recordings qqxQGvOtfU4 @ 0:16 and hW9Roy98FIc @ 0:00: on arrival
+// she says, as one box with its own line break, "I'm sure you're a busy boy,
+// but you look hungry. I tell you what -" / "have a square sandwich for
+// free." Both players were male; "girl" for a female player is not shown.
+def_string $name = ~sandwich_lady_food_name(~sandwich_lady_offered);
+~chatnpc_specific(nc_name(macro_sandwich_lady), macro_sandwich_lady, "<p,neutral>I'm sure you're a busy <text_gender("boy", "girl")>, but you look hungry. I tell you what -|have a <$name> for free.");
+// hW9Roy98FIc @ 0:06-0:09: her line's "Click here to continue" opens the tray.
+~sandwich_tray_open;
+
+// Her place behind the counter, added for the first player there.
+[proc,sandwich_lady_find]
+if (npc_find(0_29_80_57_9, macro_sandwich_lady_multi, 0, 0) = false) {
+    npc_add(0_29_80_57_9, macro_sandwich_lady_multi, 6000);
+}
+
+[proc,sandwich_tray_open]
+def_int $order = ~sandwich_lady_order;
+def_int $slot = 0;
+while ($slot < 7) {
+    if_setmodel(~sandwich_tray_model($slot), ~sandwich_lady_food_model(~sandwich_lady_slot_food($order, $slot)));
+    $slot = add($slot, 1);
+}
+def_string $name = ~sandwich_lady_food_name(~sandwich_lady_offered);
+// 2011's: recording hG5C6a0MMQI @ 0:10, under the tray: "Have a doughnut for
+// free!"
+if_settext(sandwich_tray:reminder, "Have a <$name> for free!");
+if_openmain(sandwich_tray);
+
+[proc,sandwich_tray_model](int $slot)(component)
+switch_int ($slot) {
+    case 0 : return(sandwich_tray:model_0);
+    case 1 : return(sandwich_tray:model_1);
+    case 2 : return(sandwich_tray:model_2);
+    case 3 : return(sandwich_tray:model_3);
+    case 4 : return(sandwich_tray:model_4);
+    case 5 : return(sandwich_tray:model_5);
+    case 6 : return(sandwich_tray:model_6);
+}
+return(null);
+
+[if_button,sandwich_tray:button_0] @sandwich_tray_choose(0);
+[if_button,sandwich_tray:button_1] @sandwich_tray_choose(1);
+[if_button,sandwich_tray:button_2] @sandwich_tray_choose(2);
+[if_button,sandwich_tray:button_3] @sandwich_tray_choose(3);
+[if_button,sandwich_tray:button_4] @sandwich_tray_choose(4);
+[if_button,sandwich_tray:button_5] @sandwich_tray_choose(5);
+[if_button,sandwich_tray:button_6] @sandwich_tray_choose(6);
+
+[label,sandwich_tray_choose](int $slot)
+if_close;
+if (%macro_event < ^macro_sandwich_lady_offer) {
+    return;
+}
+def_int $offered = ~sandwich_lady_offered;
+def_int $chosen = ~sandwich_lady_slot_food(~sandwich_lady_order, $slot);
+if ($chosen ! $offered) {
+    @sandwich_lady_fail;
+}
+%macro_event = ^macro_sandwich_lady_solved;
+def_namedobj $obj = ~sandwich_lady_food_obj($chosen);
+// "he/she will receive that item"; recording hG5C6a0MMQI @ 0:20 shows the
+// doughnut on the cafe's floor (a full backpack).
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, $obj, 1, ^lootdrop_duration);
+} else {
+    inv_add(inv, $obj, 1);
+}
+// 2011's: recording hW9Roy98FIc @ 0:17-0:23: "That's right. Enjoy your
+// snack, dearie.", the player's "Thanks! Can I go now?" and her "Of course,
+// dearie." / "The exit portal's just over there."
+~chatnpc_specific(nc_name(macro_sandwich_lady), macro_sandwich_lady, "<p,neutral>That's right. Enjoy your snack, dearie.");
+@sandwich_lady_exit_lines;
+
+[label,sandwich_lady_exit_lines]
+~chatplayer("<p,neutral>Thanks! Can I go now?");
+~chatnpc_specific(nc_name(macro_sandwich_lady), macro_sandwich_lady, "<p,neutral>Of course, dearie.|The exit portal's just over there.");
+
+// "If the player chooses the wrong item, he/she will be knocked out and
+// teleported somewhere else" (Sandwich lady). What she says, and the daze
+// the wiki dates to 9 November 2009, no source shows.
+[label,sandwich_lady_fail]
+if (npc_find(0_29_80_57_9, macro_sandwich_lady_multi, 0, 0) = true) {
+    npc_anim(macro_sandwich_lady_attack, 0);
+}
+queue(macro_event_fail_teleport, 0, 0);
+
+// Talk-to: the tray again while she waits (recording hG5C6a0MMQI @ 0:08-0:10:
+// Talk-to, then the tray). Once the right food is chosen, her last lines
+// again (not shown by a source).
+[opnpc1,macro_sandwich_lady_multi]
+if (%macro_event >= ^macro_sandwich_lady_offer) {
+    ~sandwich_tray_open;
+    return;
+}
+if (%macro_event = ^macro_sandwich_lady_solved) {
+    @sandwich_lady_exit_lines;
+}
+
+// The exit portal: back where the player was, with a Random event gift, once
+// the right food is chosen. A player who logged out in the cafe (the event
+// cleared on login, macro_events.rs2) goes back with nothing.
+[oploc1,ame_update_sandwich_exit]
+if (%macro_event >= ^macro_sandwich_lady_offer | %macro_event = ^macro_sandwich_lady) {
+    return;
+}
+def_boolean $solved = false;
+if (%macro_event = ^macro_sandwich_lady_solved) {
+    $solved = true;
+}
+~macro_return_teleport;
+~macro_events_varps_reset;
+if ($solved = true) {
+    ~macro_event_give_gift(^macro_sandwich_lady);
+}
