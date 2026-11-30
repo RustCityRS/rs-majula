@@ -16,6 +16,9 @@ pub struct SignIn {
     pub password: String,
 }
 
+/// What [`sign_in`] says to a wrong username or password.
+pub const WRONG: &str = "Invalid username or password.";
+
 /// The player whose username and password these are, or what to say.
 /// Wrong passwords count against the IP alongside the game's own logins,
 /// so this can't be used to guess passwords faster than the game allows.
@@ -24,7 +27,6 @@ pub async fn sign_in(
     form: &SignIn,
     ip: IpAddr,
 ) -> Result<Result<(u64, AppealLogin), &'static str>, AppError> {
-    const WRONG: &str = "Invalid username or password.";
     let Ok(name) = validate_name(&form.username) else {
         return Ok(Err(WRONG));
     };

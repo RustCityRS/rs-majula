@@ -7,8 +7,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// carries a new one, so it's 30 minutes from the last click.
 pub const TOKEN_SECS: u64 = 30 * 60;
 
-/// Signed ahead of every token, so nothing else this key might sign could
-/// pass for one.
+/// Signed ahead of every Message Centre token, so nothing else this key
+/// might sign could pass for one.
 const PURPOSE: &[u8] = b"rs-web message centre\0";
 
 /// The player's row and the expiry, then their HMAC-SHA256.
@@ -23,19 +23,44 @@ const TOKEN_BYTES: usize = 16 + 32;
 /// deleting the account leaves no row for one to name.
 pub struct SignInTokens {
     key: [u8; 32],
+    /// Signed ahead of every token, so one kind can't pass for another.
+    purpose: &'static [u8],
 }
 
 impl SignInTokens {
     pub fn new() -> Self {
         let mut key = [0u8; 32];
         getrandom::fill(&mut key).expect("the OS has no randomness");
-        Self { key }
+        Self {
+            key,
+            purpose: PURPOSE,
+        }
+    }
+
+    /// Tokens for `purpose` under a key made from `secret` (the server's
+    /// pepper) rather than at random, so they outlive a restart of the site:
+    /// the 2011 site's login cookie, which "remember login" keeps for weeks.
+    #[cfg(any(since_647, test))]
+    pub fn derived(secret: &str, purpose: &'static [u8]) -> Self {
+        let mut mac =
+            Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("HMAC accepts any key length");
+        mac.update(b"rs-web token key\0");
+        mac.update(purpose);
+        Self {
+            key: mac.finalize().into_bytes().into(),
+            purpose,
+        }
     }
 
     /// A token signing in the player with row `player_id` and
     /// `password_hash` for [`TOKEN_SECS`].
     pub fn issue(&self, player_id: i64, password_hash: &str) -> String {
-        self.issue_until(player_id, password_hash, now() + TOKEN_SECS)
+        self.issue_for(player_id, password_hash, TOKEN_SECS)
+    }
+
+    /// [`Self::issue`], lasting `secs`.
+    pub fn issue_for(&self, player_id: i64, password_hash: &str, secs: u64) -> String {
+        self.issue_until(player_id, password_hash, now() + secs)
     }
 
     /// The row a token names, if it's well formed and unexpired. This is
@@ -81,7 +106,7 @@ impl SignInTokens {
     fn mac(&self, fields: &[u8], password_hash: &str) -> Hmac<Sha256> {
         let mut mac =
             Hmac::<Sha256>::new_from_slice(&self.key).expect("HMAC accepts any key length");
-        mac.update(PURPOSE);
+        mac.update(self.purpose);
         mac.update(fields);
         mac.update(password_hash.as_bytes());
         mac
@@ -178,6 +203,7 @@ mod tests {
         }
         // Another key's (another run of the site), and malformed ones.
         assert!(!SignInTokens::new().check(&token, ID, HASH));
+        assert!(!SignInTokens::derived("pepper", PURPOSE).check(&token, ID, HASH));
         for bad in [
             String::new(),
             token[1..].to_owned(),
@@ -191,5 +217,15 @@ mod tests {
         let later = tokens.issue_until(ID, HASH, u64::MAX);
         let forged = format!("{}{}", &later[..32], &token[32..]);
         assert!(!tokens.check(&forged, ID, HASH));
+    }
+
+    #[test]
+    fn derived_keys_outlive_a_restart_and_keep_to_their_purpose() {
+        // The same secret and purpose: the same key, as after a restart.
+        let token = SignInTokens::derived("pepper", b"a\0").issue_for(ID, HASH, 60);
+        assert!(SignInTokens::derived("pepper", b"a\0").check(&token, ID, HASH));
+        // Another secret, or another purpose under the same secret.
+        assert!(!SignInTokens::derived("other", b"a\0").check(&token, ID, HASH));
+        assert!(!SignInTokens::derived("pepper", b"b\0").check(&token, ID, HASH));
     }
 }

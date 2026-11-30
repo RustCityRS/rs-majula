@@ -4,6 +4,7 @@ use crate::news_render;
 use crate::worlds::World;
 use axum::Json;
 use axum::extract::{Query, State};
+use axum::http::HeaderMap;
 use axum::response::{IntoResponse, Redirect, Response};
 use minijinja::context;
 use minijinja::value::Serde;
@@ -68,7 +69,7 @@ async fn headlines(db: &Db) -> Result<Vec<Headline>, rs_db::Error> {
     Ok(out)
 }
 
-pub async fn title(State(app): State<Arc<App>>) -> Result<Response, AppError> {
+pub async fn title(State(app): State<Arc<App>>, headers: HeaderMap) -> Result<Response, AppError> {
     let news = app
         .latest_news
         .get(async || headlines(&app.db).await)
@@ -78,9 +79,10 @@ pub async fn title(State(app): State<Arc<App>>) -> Result<Response, AppError> {
             Default::default()
         });
     let player_count: u32 = app.worlds_now().iter().map(|w| w.players).sum();
+    let user = super::web_user(&app, &headers).await?;
     let html = app.templates.render(
         "views/title.html",
-        context! { news => Serde(news.as_slice()), player_count },
+        context! { news => Serde(news.as_slice()), player_count, user },
     )?;
     Ok(html.into_response())
 }

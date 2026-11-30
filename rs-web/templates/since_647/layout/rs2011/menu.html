@@ -1,8 +1,10 @@
 {#- The menu bar every January 2011 page has (title.ws, newsitem.ws,
     cookies.ws), cut down to what this site runs: no Account, Community or
-    Help menus (forums, hiscores, Adventurer's Log, billing, bug reports and
-    support aren't here) and no Log In. The Grand Exchange and QuestHelp
-    leave the Game Guide menu for the same reason. #}
+    Help menus yet (forums, hiscores, Adventurer's Log, billing, bug reports and
+    support come back as each one runs here). The Grand Exchange and QuestHelp
+    leave the Game Guide menu for the same reason. "Log In" ends the bar as in
+    2011; for a page that knows its `user` is logged in it reads "Log Out"
+    (no 2011 capture shows a logged-in menu). #}
 <div id="menubox">
  <ul id="menus">
   <li class="top"><a href="/title.html" id="home" class="tl"><span class="ts">Home</span></a></li>
@@ -24,6 +26,11 @@
     <li><a href="/news" class="fly"><span>All Posts</span></a></li>
     <li><a href="/kbase/guid/Downloads_and_Wallpapers.html" class="fly"><span>Downloads &amp; Wallpapers</span></a></li>
    </ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+  {%- if user %}
+  <li class="top"><a href="/secure/m=weblogin/logout.ws" id="login" class="tl"><span class="ts">Log Out</span></a></li>
+  {%- else %}
+  <li class="top"><a href="/secure/m=weblogin/loginform.ws?mod=www&amp;ssl=0&amp;dest=index.ws" id="login" class="tl"><span class="ts">Log In</span></a></li>
+  {%- endif %}
  </ul>
  <br class="clear">
 </div>
