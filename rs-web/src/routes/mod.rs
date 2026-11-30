@@ -11,10 +11,12 @@ mod recovery;
 #[cfg(since_289)]
 mod screenshots;
 mod sign_in;
+#[cfg(since_647)]
+mod weblogin;
 
-use crate::app::App;
+use crate::app::{App, AppError};
 use crate::metrics;
-use axum::http::{HeaderName, HeaderValue, Response, header};
+use axum::http::{HeaderMap, HeaderName, HeaderValue, Response, header};
 use axum::response::Redirect;
 use axum::routing::{get, post};
 use axum::{Router, middleware};
@@ -62,6 +64,21 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
         router = router
             .route("/screenshots", get(screenshots::index))
             .route("/screenshots/{name}", get(screenshots::shot));
+    }
+    // The 2011 site's Secure Login, at the archived site's path for
+    // secure.runescape.com, and www.runescape.com's redirect.ws.
+    #[cfg(since_647)]
+    {
+        router = router
+            .route("/secure/m=weblogin/loginform.ws", get(weblogin::form))
+            .route(
+                "/secure/m=weblogin/login.ws",
+                get(weblogin::login_get)
+                    .post(weblogin::login)
+                    .layer(no_store()),
+            )
+            .route("/secure/m=weblogin/logout.ws", get(weblogin::logout))
+            .route("/redirect.ws", get(weblogin::redirect));
     }
     router
         .route("/title", get(play::title))
@@ -127,6 +144,20 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
 /// Keeps a page out of the browser's cache and history snapshots: a
 /// signed-in page (an account, its messages) shouldn't come back on the
 /// back button after it's left.
+/// The player the 2011 site's login cookie says is logged in, by name, for
+/// the menu's "Log Out". The sites before 2011 have no such login.
+#[cfg(since_647)]
+pub(crate) async fn web_user(app: &App, headers: &HeaderMap) -> Result<Option<String>, AppError> {
+    Ok(crate::session::logged_in(app, headers)
+        .await?
+        .map(|login| login.display_name))
+}
+
+#[cfg(before_647)]
+pub(crate) async fn web_user(_: &App, _: &HeaderMap) -> Result<Option<String>, AppError> {
+    Ok(None)
+}
+
 fn no_store() -> SetResponseHeaderLayer<HeaderValue> {
     SetResponseHeaderLayer::overriding(header::CACHE_CONTROL, HeaderValue::from_static("no-store"))
 }
