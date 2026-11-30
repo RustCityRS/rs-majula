@@ -18,6 +18,19 @@ if (npc_range(coord) > 2) {
 }
 @openbank;
 
+// 2011: a banker's Collect (op4, cache 786) opens the Grand Exchange
+// collection box. Wiki "Bank" (rev 520675, 2011-05-21): "To open the
+// collection box, the "Collect" option is used on the bank booth or the
+// banker."
+[apnpc4,_bank_teller]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@stockcollect_open;
+[opnpc4,fairy_banker] @stockcollect_open;
+[opnpc4,shilobanker] @stockcollect_open;
+
 [label,talk_to_banker]
 // todo: Confirm this for 2004.
 ~chatnpcrange("<p,quiz>Good day, how may I help you?");
