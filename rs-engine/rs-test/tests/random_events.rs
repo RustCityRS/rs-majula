@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -181,6 +183,80 @@ fn the_maze_takes_a_player_in_and_their_run_never_tires() {
 /// %npc_int: cry, think, laugh, dance, climb rope, lean, glass wall, glass box).
 #[cfg(since_647)]
 const MIME_BUTTONS: [i32; 8] = [3, 2, 4, 5, 6, 7, 9, 8];
+
+/// What 2011's Mime event shows (recording vt02eG04yIM, 20 December 2010):
+/// the Mysterious Old Man's challenge, "Watch the Mime." / "See what emote he
+/// performs." in the chatbox while the Mime performs (cache 786's
+/// tutorial_text, 372, whose lines RSBot reads for "Watch"), and "Correct!"
+/// after a right answer; and no arrival message in the chat.
+#[cfg(rev = "647")]
+#[test]
+fn the_mime_says_watch_the_mime_and_correct_as_2011_did() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "watcher");
+        cheat(&mut client, "~macro_event 7");
+        let npc_int = engine.cache.varns.get_by_debugname("npc_int").unwrap().id;
+        let mut texts: Vec<String> = Vec::new();
+        let mut messages: Vec<String> = Vec::new();
+        let mut watch_box = false;
+        let mut answered = false;
+        for _ in 0..200 {
+            engine.cycle();
+            let packets = client.packets();
+            texts.extend(talk::settexts(&packets).into_iter().map(|(_, t)| t));
+            messages.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            let Some(player) = engine.harness_player(client.pid) else {
+                break;
+            };
+            if player.is_interface_open(372) && texts.iter().any(|t| t == "Watch the Mime.") {
+                watch_box = true;
+            }
+            if !answered && player.is_interface_open(188) {
+                let emote = engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .find(|n| n.npc.base_type == TypeId::new(1056))
+                    .map(|n| n.npc.vars.get(npc_int.g2()).as_int())
+                    .expect("the mime");
+                button1(
+                    &mut client,
+                    (188 << 16) | MIME_BUTTONS[emote as usize],
+                    -1,
+                    -1,
+                );
+                answered = true;
+            }
+            if answered && texts.iter().any(|t| t == "Correct!") {
+                break;
+            }
+        }
+        let joined = texts.join(" ");
+        assert!(
+            joined.contains("Here's a little challenge for you:")
+                && joined.contains("Copy the Mime's performance, then you'll be released."),
+            "the old man's challenge: {texts:?}"
+        );
+        assert!(watch_box, "Watch the Mime. in tutorial_text: {texts:?}");
+        assert!(
+            texts.iter().any(|t| t == "See what emote he performs."),
+            "{texts:?}"
+        );
+        assert!(texts.iter().any(|t| t == "Correct!"), "{texts:?}");
+        assert!(
+            !messages
+                .iter()
+                .any(|m| m.starts_with("You need to copy the mime's")),
+            "no arrival message: {messages:?}"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
 
 #[cfg(since_647)]
 #[test]
