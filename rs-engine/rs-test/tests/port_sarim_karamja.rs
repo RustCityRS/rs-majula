@@ -9,6 +9,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
+#[cfg(since_647)]
+use rs_test::talk::converse;
 use rs_test::talk::{explore, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -172,6 +174,77 @@ fn gerrant_rommik_and_peksa_open_their_shops() {
                     .map(|b| &b.conversation.texts)
                     .collect::<Vec<_>>()
             );
+        }
+    });
+}
+
+/// Port Sarim's three sailors take a free player to Karamja for 30 coins (2011 wiki, Musa Point
+/// rev 544526, 2011-04-29: "look for the three sailors, Seaman Lorris, Seaman Thresnor, and Captain
+/// Tobias. They will ask if the player wants to go to Karamja. However, it costs 30 coins to
+/// sail"). Cache 786's map spawns the healthy sailors, 11703-11705 (n47_50), and the trip lands on
+/// 289's tile at Musa Point.
+#[cfg(since_647)]
+#[test]
+fn port_sarim_s_sailors_take_the_player_to_karamja() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for npc in [
+            "captain_tobias_11703",
+            "seaman_lorris_11704",
+            "seaman_thresnor_11705",
+        ] {
+            engine.harness_reset();
+            let mut client: HarnessClient = engine
+                .harness_login_returning("sailor_passenger")
+                .expect("login");
+            for _ in 0..10 {
+                engine.cycle();
+            }
+            let purse = |engine: &mut Engine, client: &HarnessClient| {
+                engine
+                    .harness_player_mut(client.pid)
+                    .unwrap()
+                    .invs
+                    .get_mut(&inv)
+                    .unwrap()
+                    .total(coins)
+            };
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .set(0, coins, 30);
+            let (nid, x, y, z) = beside(engine, npc);
+            engine.harness_telejump(client.pid, x, y, z);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let _ = engine.script_errors.take();
+
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &["Yes please."], 40);
+            assert!(
+                talk.texts
+                    .iter()
+                    .any(|t| t == "Do you want to go on a trip to Karamja?"),
+                "{npc}: {:?}",
+                talk.texts
+            );
+            // The voyage: 289's set_sail waits 7 ticks before the landing.
+            for _ in 0..12 {
+                engine.cycle();
+                client.packets();
+            }
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert_eq!((c.x(), c.z()), (2956, 3143), "{npc}: at Musa Point");
+            assert_eq!(purse(engine, &client), 0, "{npc}: the 30-coin fare");
+            let errors = engine.script_errors.take();
+            assert!(errors.is_empty(), "{npc}: {errors:?}");
         }
     });
 }
