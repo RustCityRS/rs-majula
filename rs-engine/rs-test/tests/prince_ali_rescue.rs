@@ -315,16 +315,17 @@ fn ned_offers_2011s_menus() {
     });
 }
 
-/// 2011's jail: Prince Ali's cell door is cache 786's `cell_door` (loc 3436) on 289's tile
-/// (maps/l48_50.jm2 51,43, its north edge), and the cell beside it has a second one (56,43).
-#[cfg(since_647)]
+/// 742's jail: Prince Ali's cell door is its cache's `cell_door` (loc 3436) on 289's tile
+/// (maps/l48_50.jm2 51,43, its north edge). 647's jail is build 645's, with 289's `alidoor`
+/// (tests/draynor_647.rs).
+#[cfg(since_742)]
 const ALI_DOOR: (u16, u16) = (3123, 3243);
-#[cfg(since_647)]
+#[cfg(since_742)]
 const ALI_CORRIDOR: (u16, u16) = (3123, 3244);
-#[cfg(since_647)]
+#[cfg(since_742)]
 const ALI_CELL: (u16, u16) = (3123, 3243);
 
-#[cfg(since_647)]
+#[cfg(since_742)]
 fn cell_door_said(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -360,7 +361,7 @@ fn cell_door_said(
     said
 }
 
-#[cfg(since_647)]
+#[cfg(since_742)]
 fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.z())
@@ -368,7 +369,7 @@ fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
 
 /// 289's alidoor rules on 2011's door: locked from the corridor; the bronze key opens it only once
 /// Lady Keli is tied up; from inside it opens without a key.
-#[cfg(since_647)]
+#[cfg(since_742)]
 #[test]
 fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
