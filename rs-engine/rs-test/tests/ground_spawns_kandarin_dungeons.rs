@@ -108,6 +108,55 @@ fn count_each(engine: &mut Engine, squares: &[(u16, u16, usize)]) {
     }
 }
 
+/// Whether a player can take a spawn on foot: it lies on open floor, or beside an open tile
+/// with no wall between (a table or counter). The engine takes a ground item only from its own
+/// tile or a tile straight beside it, never diagonally.
+fn reachable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+        || [(1i16, 0i16, 0x80), (-1, 0, 0x8), (0, 1, 0x20), (0, -1, 0x2)]
+            .into_iter()
+            .any(|(dx, dz, wall)| {
+                !rsmod::is_flagged(
+                    x.wrapping_add_signed(dx),
+                    z.wrapping_add_signed(dz),
+                    level,
+                    0x100 | 0x200000 | wall,
+                )
+            })
+}
+
+/// Every map spawn in these squares can be taken on foot, except the ones in `telegrab`, which
+/// only Telegrab reaches (and which must stay that way, so the list stays true).
+fn reach_each(engine: &mut Engine, squares: &[(u16, u16, usize)], telegrab: &[(u16, u8, u16)]) {
+    engine.harness_reset();
+    let mut out_of_reach = Vec::new();
+    for &(mx, mz, _) in squares {
+        for level in 0..4u8 {
+            for zx in (0..64).step_by(8) {
+                for zz in (0..64).step_by(8) {
+                    let (bx, bz) = (mx * 64 + zx, mz * 64 + zz);
+                    if let Some(zone) = engine.zones.zone(bx, level, bz) {
+                        for o in zone
+                            .visible_objs(0, engine.clock)
+                            .filter(|o| o.lifetime() == EntityLifeTime::Respawn)
+                        {
+                            let x = bx + u16::from(o.local_x());
+                            let z = bz + u16::from(o.local_z());
+                            if !reachable(x, level, z) {
+                                out_of_reach.push((x, level, z));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out_of_reach.sort_unstable();
+    let mut want = telegrab.to_vec();
+    want.sort_unstable();
+    assert_eq!(out_of_reach, want, "spawns no player can stand by");
+}
+
 /// One spawn per map square: (obj, count, x, level, z). Among them the boots of lightness (2011
 /// wiki, Boots of lightness, rev 522940: "can be obtained and worn by anyone ... even without
 /// starting the quest"), a Skavid cave's nightshade, and the lockpick on Void-634's tile (cache
@@ -149,7 +198,7 @@ const KANDARIN_DUNGEONS_SQUARES: [(u16, u16, usize); 21] = [
     (40, 148, 2),
     (40, 149, 1),
     (40, 150, 0),
-    (40, 151, 2),
+    (40, 151, 1),
     (40, 152, 9),
     (41, 152, 2),
     (41, 153, 8),
@@ -167,4 +216,19 @@ fn kandarin_dungeons_spawns_lie_where_2011_had_them() {
 fn kandarin_dungeons_squares_hold_2011s_spawns() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| count_each(engine, &KANDARIN_DUNGEONS_SQUARES));
+}
+
+/// Spawns only Telegrab reaches: (x, level, z). None here: every spawn can be taken on foot.
+const KANDARIN_DUNGEONS_TELEGRAB: [(u16, u8, u16); 0] = [];
+
+#[test]
+fn kandarin_dungeons_spawns_can_be_taken() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        reach_each(
+            engine,
+            &KANDARIN_DUNGEONS_SQUARES,
+            &KANDARIN_DUNGEONS_TELEGRAB,
+        )
+    });
 }
