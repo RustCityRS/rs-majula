@@ -543,3 +543,135 @@ fn a_bucket_fills_at_a_sink_and_a_well() {
         }
     });
 }
+
+/// How many `name` the backpack holds.
+#[cfg(all(since_647, before_742))]
+fn held(engine: &Engine, pid: u16, name: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let want = obj(engine, name);
+    let backpack = engine
+        .harness_player(pid)
+        .and_then(|p| p.invs.get(&inv))
+        .unwrap();
+    (0..backpack.capacity as u16)
+        .filter_map(|s| backpack.get(s))
+        .filter(|i| i.obj == want)
+        .map(|i| i.num)
+        .sum()
+}
+
+/// A wild redberry bush south-east of Varrock (cache 786's l51_52: 0 13 43) gives two redberries,
+/// one a pick, then is empty, and is full again two minutes (200 ticks) after the last: 2011
+/// wiki, Redberries rev 549708 (2011-04-17). Not in 289.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn varrock_s_wild_redberry_bush_gives_two_berries_then_regrows() {
+    runner::on_loaded_engine(|engine| {
+        const BUSH: (u16, u8, u16) = (3277, 0, 3371);
+        let mut client = beside_loc(engine, "berrypicker", BUSH, &[]);
+        let _ = engine.script_errors.take();
+        op_loc1(
+            &mut client,
+            loc_id("fai_varrock_redberrybush_2"),
+            BUSH.0,
+            BUSH.2,
+        );
+        cycles(engine, 4);
+        assert_eq!(held(engine, client.pid, "redberries"), 1, "the first berry");
+        assert!(loc_at(
+            engine,
+            "fai_varrock_redberrybush_1",
+            BUSH.0,
+            0,
+            BUSH.2
+        ));
+
+        op_loc1(
+            &mut client,
+            loc_id("fai_varrock_redberrybush_1"),
+            BUSH.0,
+            BUSH.2,
+        );
+        cycles(engine, 4);
+        assert_eq!(
+            held(engine, client.pid, "redberries"),
+            2,
+            "the second berry"
+        );
+        assert!(loc_at(
+            engine,
+            "fai_varrock_redberrybush_0",
+            BUSH.0,
+            0,
+            BUSH.2
+        ));
+
+        op_loc1(
+            &mut client,
+            loc_id("fai_varrock_redberrybush_0"),
+            BUSH.0,
+            BUSH.2,
+        );
+        cycles(engine, 4);
+        assert!(said("There are no berries on this bush at the moment."));
+        assert_eq!(
+            held(engine, client.pid, "redberries"),
+            2,
+            "none from the empty bush"
+        );
+
+        cycles(engine, 200);
+        assert!(
+            loc_at(engine, "fai_varrock_redberrybush_2", BUSH.0, 0, BUSH.2),
+            "full again"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The cadava bush beside them (l51_52: 0 4 42) gives cadava berries the same way, and a full
+/// backpack takes none.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn varrock_s_wild_cadava_bush_gives_cadava_berries() {
+    runner::on_loaded_engine(|engine| {
+        const BUSH: (u16, u8, u16) = (3268, 0, 3370);
+        let logs = obj(engine, "logs").g2();
+        let mut client = beside_loc(engine, "fullpack", BUSH, &[logs; 28]);
+        op_loc1(
+            &mut client,
+            loc_id("fai_varrock_cadavabush_2"),
+            BUSH.0,
+            BUSH.2,
+        );
+        cycles(engine, 4);
+        assert!(said(
+            "Your inventory is too full to pick the berries from the bush."
+        ));
+        assert_eq!(held(engine, client.pid, "cadavaberries"), 0);
+        assert!(loc_at(
+            engine,
+            "fai_varrock_cadavabush_2",
+            BUSH.0,
+            0,
+            BUSH.2
+        ));
+
+        let mut client = beside_loc(engine, "cadavapicker", BUSH, &[]);
+        op_loc1(
+            &mut client,
+            loc_id("fai_varrock_cadavabush_2"),
+            BUSH.0,
+            BUSH.2,
+        );
+        cycles(engine, 4);
+        assert_eq!(held(engine, client.pid, "cadavaberries"), 1);
+        assert!(loc_at(
+            engine,
+            "fai_varrock_cadavabush_1",
+            BUSH.0,
+            0,
+            BUSH.2
+        ));
+    });
+}
