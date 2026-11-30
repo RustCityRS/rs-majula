@@ -27,6 +27,15 @@ fn gift_choices() -> i32 {
     com("ame_rewards:menu")
 }
 
+/// The Random event gift a solved event gives: 2011's is obj 14664
+/// (`ame_reward_item`, the 2011 wiki's value 100), 6183 being the frog token
+/// that the 2009 update converted (random_event_gift.rs2). 742 is not
+/// era-checked and keeps 6183.
+#[cfg(rev = "647")]
+const GIFT: &str = "ame_reward_item";
+#[cfg(all(since_647, not(rev = "647")))]
+const GIFT: &str = "macro_frog_token";
+
 /// Lumbridge, east of the castle.
 const HOME: (u16, u16) = (3222, 3218);
 
@@ -232,7 +241,7 @@ fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
             x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
             "back where they were: at {x},{z}"
         );
-        let gift = obj(engine, "macro_frog_token");
+        let gift = obj(engine, GIFT);
         assert!(
             inv(engine, client.pid, "inv")
                 .iter()
@@ -247,8 +256,25 @@ fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
 #[cfg(since_647)]
 fn open_gift(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     cheat(client, "~macro_event_gift 7");
-    ticks(engine, client, 2);
-    let gift = obj(engine, "macro_frog_token");
+    let said = ticks(engine, client, 2);
+    #[cfg(rev = "647")]
+    assert!(
+        said.iter()
+            .any(|m| m == "You've received a random event gift!"),
+        "said {said:?}"
+    );
+    let said = open_held(engine, client, GIFT);
+    #[cfg(rev = "647")]
+    assert!(
+        said.iter().any(|m| m == "The box slowly opens..."),
+        "said {said:?}"
+    );
+    said
+}
+
+#[cfg(since_647)]
+fn open_held(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
+    let gift = obj(engine, name);
     let slot = inv(engine, client.pid, "inv")
         .iter()
         .position(|s| matches!(s, Some((o, _)) if *o == gift))
@@ -287,7 +313,7 @@ fn a_gift_offers_2011_s_choices_and_gives_the_one_chosen() {
             said.iter().any(|m| m == "Enjoy your gift."),
             "said {said:?}"
         );
-        let gift = obj(engine, "macro_frog_token");
+        let gift = obj(engine, GIFT);
         let held = inv(engine, client.pid, "inv");
         assert!(
             !held.iter().flatten().any(|&(o, _)| o == gift),
@@ -325,7 +351,15 @@ fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
         let choices = inv(engine, client.pid, "macro_certer");
         assert!(choices[26].is_some(), "the emote is offered");
         button1(&mut client, gift_choices(), 26 * 7, -1);
-        ticks(engine, &mut client, 2);
+        let said = ticks(engine, &mut client, 2);
+        // Dec 2010 recording vt02eG04yIM: a game message, no "Enjoy your gift.".
+        #[cfg(rev = "647")]
+        assert!(
+            said.iter()
+                .any(|m| m.starts_with("You can now use the ") && m.ends_with(" emote!"))
+                && !said.iter().any(|m| m == "Enjoy your gift."),
+            "said {said:?}"
+        );
         let after = varp(engine, client.pid, "emote_access") & 0xF;
         assert_eq!(
             (after & !before).count_ones(),
@@ -377,5 +411,50 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// A frog token that the 2009 update turned into a gift (6183) still opens
+/// and is used up when a reward is chosen; a new gift is 14664 (2011 wiki,
+/// Random event gift: "The converted gifts can be withdrawn and restored at
+/// will").
+#[cfg(rev = "647")]
+#[test]
+fn a_converted_frog_token_opens_as_a_gift_too() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "frogkeeper");
+        let token = obj(engine, "macro_frog_token");
+        let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&backpack)
+            .unwrap()
+            .set(0, token, 1);
+        let said = open_held(engine, &mut client, "macro_frog_token");
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(202),
+            "ame_rewards opens; said {said:?}"
+        );
+        let choices = inv(engine, client.pid, "macro_certer");
+        let slot = choices[..26].iter().position(Option::is_some).unwrap();
+        button1(&mut client, gift_choices(), slot as i32 * 7, -1);
+        let said = ticks(engine, &mut client, 2);
+        assert!(
+            said.iter().any(|m| m == "Enjoy your gift."),
+            "said {said:?}"
+        );
+        assert!(
+            !inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == token),
+            "the token is used up"
+        );
+        assert!(engine.script_errors.take().is_empty());
     });
 }
