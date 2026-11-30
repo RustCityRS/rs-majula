@@ -156,11 +156,31 @@ if_setmodel(objbox_overlay:graphic, ~drill_demon_sign($exercise));
 if_settext(objbox_overlay:text, "Go to <col=800000>this mat</col> and <~drill_demon_box_line($exercise)>");
 if_openchat(objbox_overlay);
 
-// Talk-to: his order again (no source shows what he says).
+// Talk-to: his order again (no source shows what he says); with the drill
+// lost, it starts again (drill_demon_login).
 [opnpc1,macro_drilldemon]
-if (%macro_event >= ^macro_drill_demon_state) {
-    ~drill_demon_say_order;
+if (%macro_event < ^macro_drill_demon_state) {
+    ~drill_demon_login;
+    return;
 }
+~drill_demon_say_order;
+
+// Whether the player is in the yard, map square 49_75.
+[proc,drill_demon_in_yard]()(boolean)
+return(inzone(0_49_75_0_0, 3_49_75_63_63, coord));
+
+// A log out, or a world restart, in the yard. %macro_event is not saved (its
+// varp has no scope=perm), so the drill was lost and nothing in the yard
+// answered. 2011 kept a player in their event over a log out (Pinball:
+// recording jbvD7_HZBbQ @ 2:55-2:58; the 2011 wiki's Quiz Master and Prison
+// Pete pages); what the Drill Demon did then, no source shows. Here the drill
+// starts again: the signs as they were (macro_transmit is saved), a new
+// order, none done. The way home (%macro_event_target_coord) is saved.
+[proc,drill_demon_login]
+if (%macro_drilldemon_post_1 = 0) {
+    ~drill_demon_signs;
+}
+~drill_demon_order(0);
 
 [oploc1,barrack_mat_1] @drill_demon_mat(%macro_drilldemon_post_1);
 [oploc1,barrack_mat_2] @drill_demon_mat(%macro_drilldemon_post_2);

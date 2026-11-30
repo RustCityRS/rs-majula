@@ -83,6 +83,11 @@ return(true);
 
 // called when the player logs in
 [queue,macro_event_login]
+// 2011's Drill Demon: a log out in the yard (macro_event_drill_demon.rs2).
+if (~drill_demon_in_yard = true) {
+    ~drill_demon_login;
+    return;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, the Drill Demon's orders) is no event

@@ -515,3 +515,64 @@ fn the_drill_demon_s_wrong_mat_earns_a_worm_and_does_not_count() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+/// Does the five exercises the Drill Demon orders, from where the drill is.
+#[cfg(rev = "647")]
+fn drill_to_the_end(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..5 {
+        let (_, ordered) = drill_state(engine, client.pid);
+        let mat = (1..=4)
+            .find(|&p| drill_sign(engine, client.pid, p) == ordered)
+            .expect("a sign for the order");
+        said.extend(use_mat(engine, client, mat).texts);
+    }
+    said.extend(ticks(engine, client, 4));
+    said
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
+    runner::on_loaded_engine(|engine| {
+        // A relog, or a world restart, in the yard: the saved tile is there,
+        // and %macro_event, which is not saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning_at("deserter", 49 * 64 + 28, 75 * 64 + 18)
+            .expect("login");
+        let told = talk::converse(engine, &mut client, &[], 30);
+        assert_eq!(mapsquare(engine, client.pid), (49, 75));
+        assert_eq!(drill_state(engine, client.pid).0, 0, "{:?}", told.texts);
+        assert!(
+            told.texts
+                .iter()
+                .any(|t| t.starts_with("Go to <col=800000>this mat</col> and ")),
+            "the order again: {:?}",
+            told.texts
+        );
+        let said = drill_to_the_end(engine, &mut client);
+        assert!(
+            said.iter()
+                .any(|t| t.contains("Well I'll be, you actually did it, private.")),
+            "{said:?}"
+        );
+        assert_ne!(mapsquare(engine, client.pid), (49, 75), "out of the yard");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
