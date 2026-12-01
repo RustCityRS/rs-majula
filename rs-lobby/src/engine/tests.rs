@@ -41,6 +41,7 @@ fn lobby() -> LobbyEngine {
             block_multilog: false,
             max_playing_per_ip: rs_engine::MAX_PLAYING_PER_IP,
             passwords: Arc::new(Passwords::new("")),
+            site_origin: None,
         },
         db: Db::connect_lazy(&db, 1),
         vm: LobbyVm::new(&assets),
