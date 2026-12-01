@@ -92,3 +92,110 @@ if ($index = $count) {
     return("<$needs> and <$next>");
 }
 return("<$needs>, <$next>");
+
+// 742's quest wear requirements, as 647's: params 743 to 748 are up to six
+// quest-list ids, read in order until one is -1, each needing that quest
+// complete (742's clientscript 930, obj_wear_quest_requirements, with the
+// quest list's own ~ql4_getquestcomplete, now shared with the server in
+// ql4/global). The quest's name is its quest-list struct's param_845
+// (enum_2252). 289's own quest triggers (levelrequire.rs2) still answer
+// first for their objs.
+// No source for 742's refusal text was found: it keeps 289's form
+// ("You have not earned the right to wear this yet.").
+[proc,obj_wear_quest_requirements_met](obj $obj)(boolean)
+def_int $quest = oc_param($obj, param_743);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_744);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_745);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_746);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_747);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_748);
+if ($quest = -1) {
+    return(true);
+}
+return(~wear_quest_met($quest));
+
+// A quest not complete says so and fails.
+[proc,wear_quest_met](int $quest)(boolean)
+if (~ql4_getquestcomplete($quest) = true) {
+    return(true);
+}
+mes("You have not earned the right to wear this yet.");
+mes("You need to complete <struct_param(enum(int, struct, enum_2252, $quest), param_845)> first.");
+return(false);
+
+// 742's special wear requirements, as 647's: param_741 picks one of seven
+// checks on a var, as 742's clientscript 933 (obj_wear_special_requirements)
+// reads them: 1 the
+// Recipe for Disaster subquests done (%hundred_subquest_tally at least
+// param_742), 2 Barbarian hasta smithing learnt (%brut_smith_hasta at least
+// 2), 3 %dsd_quest at least 10, 4 %myreque_2_quest at least 280, 5
+// %hundred_main_quest_var at least 4, 6 %slice_quest at least 8, 7
+// %elem_4_main at least 7.
+// No source for 742's refusal text was found: it says only the first of
+// 289's lines.
+[proc,obj_wear_special_requirements_met](obj $obj)(boolean)
+def_boolean $met = true;
+switch_int (oc_param($obj, param_741)) {
+    case 1 :
+        if (%hundred_subquest_tally < oc_param($obj, param_742)) {
+            $met = false;
+        }
+    case 2 :
+        if (%brut_smith_hasta < 2) {
+            $met = false;
+        }
+    case 3 :
+        if (%dsd_quest < 10) {
+            $met = false;
+        }
+    case 4 :
+        if (%myreque_2_quest < 280) {
+            $met = false;
+        }
+    case 5 :
+        if (%hundred_main_quest_var < 4) {
+            $met = false;
+        }
+    case 6 :
+        if (%slice_quest < 8) {
+            $met = false;
+        }
+    case 7 :
+        if (%elem_4_main < 7) {
+            $met = false;
+        }
+}
+if ($met = false) {
+    mes("You have not earned the right to wear this yet.");
+}
+return($met);
