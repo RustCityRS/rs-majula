@@ -117,6 +117,11 @@ pub struct InterfaceLayout {
     #[cfg(since_530)]
     pub mainmodal_fullscreen_trans: u16,
     pub design: [u16; 12],
+    /// The varc 2011's bank reads for the account's email status
+    /// (`varclient_1324`: registered above 2, cache 786 proc `script3287`), if the
+    /// content has it.
+    #[cfg(since_647)]
+    pub email_status: Option<u16>,
 }
 
 impl InterfaceLayout {
@@ -486,6 +491,9 @@ const WORLD_MAP_INTERFACE: &str = "worldmap";
 
 /// The varc the client keeps its selected side tab in.
 const SWITCH_SIDE: &str = "if_switchside_varc";
+/// The varc the client's bank reads for the account's email status.
+#[cfg(since_647)]
+const EMAIL_STATUS: &str = "varclient_1324";
 
 /// The varcs of the character design screen, in the order `applydesign`
 /// reads them: seven body kits, then five colours.
@@ -662,6 +670,10 @@ fn interface_layout(
         layout.mainmodal_fullscreen_colour =
             names.id("varc", "mainmodal_fullscreen_colour")? as u16;
         layout.mainmodal_fullscreen_trans = names.id("varc", "mainmodal_fullscreen_trans")? as u16;
+    }
+    #[cfg(since_647)]
+    {
+        layout.email_status = names.id("varc", EMAIL_STATUS).ok().map(|id| id as u16);
     }
     Ok(layout)
 }
