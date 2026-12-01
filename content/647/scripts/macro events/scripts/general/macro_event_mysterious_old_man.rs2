@@ -27,6 +27,15 @@ switch_int ($random_old_man_event) {
     //     ~macro_events_varps_reset;
     //     ~give_strange_box;
     //     return;
+    // 2011's Quiz Master (macro_event_quiz_master.rs2): "players may be told
+    // "It's your lucky day!" and be teleported" (2011 wiki, Quiz Master); the
+    // Old Man takes them (Random events). How he says it, no source shows.
+    case ^macro_quiz_master :
+        npc_say("It's your lucky day!");
+        p_delay(1);
+        npc_del;
+        ~start_macro_quiz_master;
+        return;
     case ^macro_maze : // Maze
         npc_say("Aha, you'll do <displayname>!"); // No bowing for maze event, either according to https://youtu.be/A0V4NJn11ow?si=iVJ16Z7Yv4ueT4ao&t=11
         p_delay(1);
