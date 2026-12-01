@@ -358,8 +358,10 @@ if ($count > calc(^max_32bit_int / $price)) {
 if (%varplayer_1113 = 0) {
     def_int $total = calc($count * $price);
     if (inv_total(inv, coins) < $total) {
-        // Void's, unconfirmed: no 2010-11 recording shows it.
-        mes("You don't have enough coins.");
+        // vxZTur6E5QE @ 456 (2011-04-23): after Confirm on a buy of 16 the
+        // player could not pay for; the offer of 15 placed after it went
+        // through. The coins come from the backpack only.
+        mes("You do not have enough coins in your inventory to cover the offer.");
         return;
     }
     inv_del(inv, coins, $total);

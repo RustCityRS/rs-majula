@@ -1046,7 +1046,10 @@ fn an_offer_needs_an_obj_and_the_coins() {
         pick(engine, &mut client, COAL);
         click(engine, &mut client, "offercount_1", 1);
         let packets = click(engine, &mut client, "makeofferbutton", 1);
-        assert_eq!(game_messages(&packets), ["You don't have enough coins."]);
+        assert_eq!(
+            game_messages(&packets),
+            ["You do not have enough coins in your inventory to cover the offer."]
+        );
         assert_eq!(held(engine, &client, COINS), 100, "nothing taken");
         assert!(engine.harness_stockmarket(client.pid)[0].is_empty());
         assert_eq!(page(engine, &client).3, 0, "still on the offer's page");
