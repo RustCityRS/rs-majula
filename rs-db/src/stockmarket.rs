@@ -1,4 +1,4 @@
-use crate::Error;
+use crate::{Db, Error};
 use sqlx::PgConnection;
 
 /// One Grand Exchange slot of a player's, as `stockmarket_slots` keeps it.
@@ -71,4 +71,15 @@ pub(crate) async fn store_stockmarket(
         .await?;
     }
     Ok(())
+}
+
+impl Db {
+    /// Every Grand Exchange guide price, as (obj, price): one fixed day's,
+    /// 2011-05-12, the 647 client's build (`stockmarket_prices`, migration
+    /// 0053). A world reads them when it connects.
+    pub async fn stockmarket_prices(&self) -> Result<Vec<(i32, i32)>, Error> {
+        sqlx::query_as("SELECT obj, price FROM stockmarket_prices ORDER BY obj")
+            .fetch_all(&self.pool)
+            .await
+    }
 }
