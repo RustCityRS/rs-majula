@@ -777,9 +777,9 @@ fn grave_arrive(
     (told, (x - 8, z - 10))
 }
 
-/// The backpack slot holding obj `obj`.
+/// The backpack slot holding obj `obj` (a coffin).
 #[cfg(rev = "647")]
-fn slot_of(engine: &Engine, pid: u16, obj: u16) -> u16 {
+fn coffin_slot(engine: &Engine, pid: u16, obj: u16) -> u16 {
     inv(engine, pid, "inv")
         .iter()
         .position(|s| s.is_some_and(|(o, _)| o.raw() == obj as u32))
@@ -815,7 +815,7 @@ fn bury_coffin(
 ) -> Vec<String> {
     let (gx, gz) = GRAVES[n];
     let obj = COFFIN + coffin;
-    let slot = slot_of(engine, client.pid, obj);
+    let slot = coffin_slot(engine, client.pid, obj);
     client.op_loc_t(
         origin.0 + gx,
         origin.1 + gz,
@@ -872,7 +872,7 @@ fn read_stone(
 #[cfg(rev = "647")]
 fn check_coffin(engine: &mut Engine, client: &mut HarnessClient, coffin: u16) -> usize {
     let obj = COFFIN + coffin;
-    let slot = slot_of(engine, client.pid, obj);
+    let slot = coffin_slot(engine, client.pid, obj);
     client.if_button(1, BACKPACK, slot, TypeId::new(obj));
     let (_, packets) = run(engine, client, 2);
     assert!(
