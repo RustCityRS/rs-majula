@@ -1,0 +1,178 @@
+// QUIZ MASTER RANDOM EVENT (2011)
+//
+// 2011's Quiz Master (2011 wiki, Quiz Master, revid 548852, 8 April 2011):
+// "players may be told "It's your lucky day!" and be teleported to the Quiz
+// Master to play a game of Odd One Out. There are four questions, with three
+// rotating items displayed ... Each question usually has two of one item, and
+// one of the other item. The one that doesn't match is to be picked. Get four
+// successive questions right, and the player gets rewarded with a Random event
+// gift, then teleport back to where they were." Random events (revid 549062):
+// "The Mysterious Old Man may quickly appear and teleport the player to the
+// Quiz Master".
+//
+// Cache 786: the quiz is map square 30_74, level 1. The Quiz Master is npc
+// macro_magneson at 32,32, by his lectern; the contestant's spot is the pen of
+// inviswalls at 32,28, under the other spotlight (light_mind_all/_beam). The
+// question is interface 191 macro_quizshow ("Pick the odd one out."): three
+// pause buttons, rollover1-3, under the three spinning items com_6-8 (left,
+// middle, right). The music square 30_74 plays The Quizmaster ("during the
+// Quiz Master random event.").
+//
+// The items: RSBot's 2011 solver (QuizSolver.java) knows four kinds, Fish
+// (6189 macro_quiz_food1, 6190 _food2), Jewelry (6197, 6198), Weapons (6192,
+// 6194) and Farming (6195, 6196); the cache's 6191 and 6193 are in none, so
+// they are not shown here.
+//
+// Recording: JJId1uVzpbI (uploaded 4 July 2011; none found from May), in the
+// quiz room: every line below, four right answers, then home with "You've
+// received a random event gift!" and no other message.
+//
+// No source found, so kept as small as the sources allow (each is marked):
+// what a wrong answer says (here nothing: the next question, with no answers
+// right), how often each kind comes up (the wiki: "fish is the most common";
+// here each kind is as likely), whether 2011 chose "YES!" or "Hey, you're good
+// at this!" by the count or at random (here as the recording has them), and
+// the colours of the Quiz Master's words: the recording shows coloured words
+// (the letters of ODD ONE OUT, the player's name, CONGRATULATIONS, WINNER,
+// PRIZE) whose exact colours it is too blurred to read, so they are plain.
+
+// %macro_event during the quiz: ^macro_quiz_master_right + the questions
+// answered right in a row (0-3).
+[proc,quiz_master_in_quiz]()(boolean)
+if (%macro_event >= ^macro_quiz_master_right & %macro_event < add(^macro_quiz_master_right, 4)) {
+    return(true);
+}
+return(false);
+
+// One of the two items of kind $kind (1 fish, 2 jewelry, 3 weapons, 4 farming).
+[proc,quiz_master_item](int $kind)(obj)
+def_int $first = random(2);
+switch_int ($kind) {
+    case 1 :
+        if ($first = 0) {
+            return(macro_quiz_food1);
+        }
+        return(macro_quiz_food2);
+    case 2 :
+        if ($first = 0) {
+            return(macro_quiz_jewel1);
+        }
+        return(macro_quiz_jewel2);
+    case 3 :
+        if ($first = 0) {
+            return(macro_quiz_weapon2);
+        }
+        return(macro_quiz_armour2);
+    case 4 :
+        if ($first = 0) {
+            return(macro_quiz_tool1);
+        }
+        return(macro_quiz_tool2);
+}
+return(null);
+
+// Brought by the Mysterious Old Man (~macro_mysterious_old_man_spawn).
+[proc,start_macro_quiz_master]
+%macro_event_target_coord = coord;
+%macro_event = ^macro_quiz_master_right;
+p_teleport(1_30_74_32_28);
+p_delay(0);
+~quiz_master_music;
+// 2011's: recording JJId1uVzpbI @ 0:04-0:09.
+~chatnpc_specific(nc_name(macro_magneson), macro_magneson, "<p,neutral>WELCOME to the GREATEST QUIZ SHOW in the|whole of RuneScape:|O D D   O N E   O U T");
+~chatnpc_specific(nc_name(macro_magneson), macro_magneson, "<p,neutral>Please welcome our newest contestant|<displayname>!|Just pick the ODD ONE OUT|Four questions right, and then you win!");
+~quiz_master_quiz;
+
+// Whether the player is in the quiz room, map square 30_74 on level 1.
+[proc,quiz_master_in_room]()(boolean)
+return(inzone(1_30_74_0_0, 1_30_74_63_63, coord));
+
+// A log out, or a world restart, in the quiz room. %macro_event is not saved,
+// so the quiz was lost; 2011 kept the player in it (the 2011 wiki's picture
+// of a player "standing "in" his chair during the Quiz master event by
+// logging out, and back in during the event"). Here it starts again: a new
+// question, none right yet (what 2011 kept of the count, no source shows).
+[label,quiz_master_login]
+%macro_event = ^macro_quiz_master_right;
+~quiz_master_music;
+~quiz_master_quiz;
+
+// The room's song, The Quiz Master (cache 786's hint: "during the Quiz Master
+// random event."). Its square, 30_74, has the song's music row, but the room
+// is on level 1 and 647's square triggers (music/scripts/move.rs2) play on
+// level 0 only, so the quiz plays and unlocks it, as Pinball does its own.
+[proc,quiz_master_music]
+~music_unlock_play(music_The_Quizmaster);
+
+[opnpc1,macro_magneson]
+if (~quiz_master_in_quiz = false) {
+    %macro_event = ^macro_quiz_master_right;
+}
+~quiz_master_quiz;
+
+// The questions, until four in a row are right.
+[proc,quiz_master_quiz]
+def_int $pair;
+def_int $odd;
+def_int $place;
+def_obj $left;
+def_obj $middle;
+def_obj $right;
+def_component $com;
+def_int $picked;
+def_int $answered;
+while (true) {
+    // Two of one kind and one of another, the odd one in any of the three
+    // places.
+    $pair = add(random(4), 1);
+    $odd = add(random(3), 1);
+    if ($odd >= $pair) {
+        $odd = add($odd, 1);
+    }
+    $place = random(3);
+    $left = ~quiz_master_item($pair);
+    $middle = ~quiz_master_item($pair);
+    $right = ~quiz_master_item($pair);
+    switch_int ($place) {
+        case 0 : $left = ~quiz_master_item($odd);
+        case 1 : $middle = ~quiz_master_item($odd);
+        case 2 : $right = ~quiz_master_item($odd);
+    }
+    if_openchat(macro_quizshow);
+    if_setobject(macro_quizshow:com_6, $left, 1);
+    if_setobject(macro_quizshow:com_7, $middle, 1);
+    if_setobject(macro_quizshow:com_8, $right, 1);
+    p_pausebutton;
+    $com = last_com;
+    if_close;
+    $picked = -1;
+    switch_component ($com) {
+        case macro_quizshow:rollover1 : $picked = 0;
+        case macro_quizshow:rollover2 : $picked = 1;
+        case macro_quizshow:rollover3 : $picked = 2;
+    }
+    if ($picked ! $place) {
+        // "Get four successive questions right": a wrong one starts the
+        // count again. What 2011 said to it, no source shows.
+        %macro_event = ^macro_quiz_master_right;
+    } else {
+        $answered = add(sub(%macro_event, ^macro_quiz_master_right), 1);
+        if ($answered >= 4) {
+            // 2011's: recording JJId1uVzpbI @ 0:29, then home with the gift
+            // (@ 0:34).
+            ~chatnpc_specific(nc_name(macro_magneson), macro_magneson, "<p,neutral>CONGRATULATIONS!|You are a WINNER!|Take your PRIZE and off you go!");
+            ~macro_return_teleport;
+            ~macro_events_varps_reset;
+            ~macro_event_give_gift(^macro_quiz_master);
+            return;
+        }
+        %macro_event = add(^macro_quiz_master_right, $answered);
+        if ($answered = 3) {
+            // @ 0:22, after the third.
+            ~chatnpc_specific(nc_name(macro_magneson), macro_magneson, "<p,neutral>Hey, you're good at this!|CORRECT!|Okay, next question!");
+        } else {
+            // @ 0:13 and 0:18, after the first and the second.
+            ~chatnpc_specific(nc_name(macro_magneson), macro_magneson, "<p,neutral>YES!|You're RIGHT!|Okay, next question!");
+        }
+    }
+}
