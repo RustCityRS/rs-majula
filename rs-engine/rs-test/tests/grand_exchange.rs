@@ -142,6 +142,16 @@ fn at_ge(
     slots: &[(usize, StockSlot)],
 ) -> HarnessClient {
     engine.harness_reset();
+    arrive(engine, name, lesson, slots)
+}
+
+/// [`at_ge`] for one more player, the world as it is.
+fn arrive(
+    engine: &mut Engine,
+    name: &str,
+    lesson: bool,
+    slots: &[(usize, StockSlot)],
+) -> HarnessClient {
     let mut client = engine
         .harness_login_returning_stockmarket(name, slots)
         .expect("login");
@@ -747,7 +757,27 @@ fn exchange(
     held: &[(u16, i32)],
     slots: &[(usize, StockSlot)],
 ) -> HarnessClient {
-    let mut client = at_ge(engine, name, true, slots);
+    let client = at_ge(engine, name, true, slots);
+    open_exchange(engine, client, member, held)
+}
+
+/// [`exchange`] for one more player, the world as it is.
+fn exchange_too(
+    engine: &mut Engine,
+    name: &str,
+    member: bool,
+    held: &[(u16, i32)],
+) -> HarnessClient {
+    let client = arrive(engine, name, true, &[]);
+    open_exchange(engine, client, member, held)
+}
+
+fn open_exchange(
+    engine: &mut Engine,
+    mut client: HarnessClient,
+    member: bool,
+    held: &[(u16, i32)],
+) -> HarnessClient {
     engine.harness_stockmarket_prices(&[(COAL, COAL_GUIDE)]);
     let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -1080,6 +1110,13 @@ fn an_aborted_offers_rest_goes_to_its_box() {
 
         let packets = click(engine, &mut client, "offersummary1", 2);
         assert_eq!(game_messages(&packets), [ABORT_ACK]);
+        // A request, as 2011's line says: the book applies it, here a tick
+        // later, and the player is told, in the chat type Filter hides.
+        let packets = ticks(engine, &mut client, 1);
+        assert_eq!(
+            HarnessClient::game_messages(&packets),
+            [(109, UPDATED.to_owned())]
+        );
         let sell = engine.harness_stockmarket(client.pid)[1];
         assert_eq!(sell.offer.unwrap().state, status::FINISHED | SELL);
         assert_eq!(sell.collect, [Some((COINS, 91_200)), Some((COAL, 600))]);
@@ -1096,6 +1133,7 @@ fn an_aborted_offers_rest_goes_to_its_box() {
         );
         let packets = click(engine, &mut client, "offerabort", 1);
         assert_eq!(game_messages(&packets), [ABORT_ACK]);
+        ticks(engine, &mut client, 1);
         let buy = engine.harness_stockmarket(client.pid)[2];
         assert_eq!(buy.offer.unwrap().state, status::FINISHED);
         assert_eq!(buy.collect, [Some((COAL, 30)), Some((COINS, 70 * 200))]);
@@ -1500,6 +1538,132 @@ fn a_sell_far_below_an_expensive_objs_guide_price_warns_first() {
             engine.harness_stockmarket(client.pid)[2].offer.is_some(),
             "placed at once"
         );
+        no_script_errors(engine);
+    });
+}
+
+/// May 2011's line when an abort is applied (3ussM7P1j00 @ 397.5,
+/// 2011-05-13), in chat type 109, which the Game "Filter" hides.
+const UPDATED: &str = "One or more of your Grand Exchange offers have been updated.";
+
+/// May 2011's lines when an offer trades (vxZTur6E5QE, 2011-04-23;
+/// mBvmKIsn044, 2011-05-15): part-way in black, done in lavender (measured
+/// from video).
+fn finished(what: &str) -> String {
+    format!("<col=4d4ccf>Grand Exchange: Finished {what}")
+}
+
+/// Two players' offers that cross trade, at the earlier offer's price
+/// ("All offers are completed using the earlier offer's price", wiki "Grand
+/// Exchange" rev 535135, 2011-05-22): the buyer offered 214 gp each for coal
+/// on sale at 213, so they pay 213 and get the difference back. The buyer's
+/// box gets the change, then the coal; the seller's, the coins. Each player
+/// is told.
+#[test]
+fn offers_that_cross_trade_at_the_earlier_offers_price() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        // 10 noted coal on sale at 213 gp.
+        let mut seller = exchange(engine, "geseller", true, &[(NOTED_COAL, 10)], &[]);
+        click(engine, &mut seller, "choosesell0", 1);
+        let side = com("stockside:inventory_layer");
+        seller.if_button(1, side, 0, rs_ver::TypeId::new(NOTED_COAL));
+        ticks(engine, &mut seller, 1);
+        click(engine, &mut seller, "offerprice_minus", 1);
+        assert_eq!(page(engine, &seller), (COAL as i32, 10, 213, 0, 1));
+        click(engine, &mut seller, "makeofferbutton", 1);
+        ticks(engine, &mut seller, 1);
+        let selling = engine.harness_stockmarket(seller.pid)[0].offer.unwrap();
+        assert_eq!(selling.state, status::IN_PROGRESS | SELL, "no buyer yet");
+        seller.packets();
+
+        // 4 coal wanted at 214 gp.
+        let mut buyer = exchange_too(engine, "gebuyer", true, &[(COINS, 1_000)]);
+        click(engine, &mut buyer, "choosebuy0", 1);
+        pick(engine, &mut buyer, COAL);
+        for _ in 0..4 {
+            click(engine, &mut buyer, "offercount_1", 1);
+        }
+        assert_eq!(page(engine, &buyer), (COAL as i32, 4, COAL_GUIDE, 0, 0));
+        click(engine, &mut buyer, "makeofferbutton", 1);
+        assert_eq!(held(engine, &buyer, COINS), 1_000 - 4 * 214);
+        seller.packets();
+
+        // The book takes the buy, and it trades with the older sale.
+        let packets = ticks(engine, &mut buyer, 1);
+        let bought = engine.harness_stockmarket(buyer.pid)[0];
+        let offer = bought.offer.unwrap();
+        assert_eq!(
+            (offer.state, offer.completed_count, offer.completed_gold),
+            (status::FINISHED, 4, 4 * 213),
+            "all 4 bought, at the sale's price"
+        );
+        assert_eq!(
+            bought.collect,
+            [Some((COINS, 4)), Some((COAL, 4))],
+            "the change, then the coal"
+        );
+        assert_eq!(game_messages(&packets), [finished("buying 4 x Coal")]);
+
+        let sold = engine.harness_stockmarket(seller.pid)[0];
+        let offer = sold.offer.unwrap();
+        assert_eq!(
+            (offer.state, offer.completed_count, offer.completed_gold),
+            (status::IN_PROGRESS | SELL, 4, 4 * 213),
+            "6 still on sale"
+        );
+        assert_eq!(sold.collect, [Some((COINS, 4 * 213)), None]);
+        assert_eq!(
+            game_messages(&seller.packets()),
+            ["Grand Exchange: Sold 4/10 x Coal"]
+        );
+
+        // No more to trade: nothing changes, nobody is told.
+        let packets = ticks(engine, &mut buyer, 2);
+        assert!(game_messages(&packets).is_empty());
+        assert!(game_messages(&seller.packets()).is_empty());
+        no_script_errors(engine);
+    });
+}
+
+/// A player's buy and sell of the same obj trade with each other, as any two
+/// offers do (stlVcup4HJw @ 23-50, 2011-02-04: "Buying My Own Stuff Through
+/// Grand Exchange").
+#[test]
+fn a_players_own_offers_trade_with_each_other() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(
+            engine,
+            "geboth",
+            true,
+            &[(NOTED_COAL, 2), (COINS, 1_000)],
+            &[],
+        );
+        click(engine, &mut client, "choosesell0", 1);
+        let side = com("stockside:inventory_layer");
+        client.if_button(1, side, 0, rs_ver::TypeId::new(NOTED_COAL));
+        ticks(engine, &mut client, 1);
+        click(engine, &mut client, "makeofferbutton", 1);
+        ticks(engine, &mut client, 1);
+
+        click(engine, &mut client, "choosebuy1", 1);
+        pick(engine, &mut client, COAL);
+        click(engine, &mut client, "offercount_1", 1);
+        click(engine, &mut client, "offercount_1", 1);
+        click(engine, &mut client, "makeofferbutton", 1);
+        let packets = ticks(engine, &mut client, 1);
+        assert_eq!(
+            game_messages(&packets),
+            [finished("selling 2 x Coal"), finished("buying 2 x Coal")],
+            "each offer, in slot order"
+        );
+
+        let slots = engine.harness_stockmarket(client.pid);
+        assert_eq!(slots[0].collect, [Some((COINS, 2 * COAL_GUIDE)), None]);
+        assert_eq!(slots[1].collect, [Some((COAL, 2)), None]);
+        assert_eq!(slots[0].offer.unwrap().state, status::FINISHED | SELL);
+        assert_eq!(slots[1].offer.unwrap().state, status::FINISHED);
         no_script_errors(engine);
     });
 }

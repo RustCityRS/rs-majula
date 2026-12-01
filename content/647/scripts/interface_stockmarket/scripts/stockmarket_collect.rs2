@@ -85,3 +85,17 @@ if (stockmarket_isofferfinished($slot) = true & %varplayer_1112 = $slot) {
         %varplayer_1112 = -1;
     }
 }
+
+// At login, after "Welcome to RuneScape.", when a collection box holds
+// something (7ErF1QfKE7o @ 345, 2011-03-15, and wAtBnxSxgiA @ 258,
+// 2011-08-12: the same line on both sides of May 2011).
+[proc,stockmarket_login]
+def_int $slot = 0;
+while ($slot < 6) {
+    def_inv $box = enum(int, inv, enum_1079, $slot);
+    if (inv_getobj($box, 0) ! null | inv_getobj($box, 1) ! null) {
+        mes("You have items from the Grand Exchange waiting in your collection box.");
+        return;
+    }
+    $slot = calc($slot + 1);
+}
