@@ -72,11 +72,19 @@ fn at_hank(engine: &mut Engine, name: &str) -> (HarnessClient, u16) {
     (client, nid)
 }
 
-/// Hank's stock of `obj`, if his shop has opened.
+/// Hank's stock of `obj`, if his shop has opened: the player's own copy when shops are per
+/// player (647's `scope=temp`), else the world's (`scope=shared`).
 fn stock(engine: &Engine, obj: &str) -> Option<u32> {
     let shop = id(engine, "inv", "fishingshop_lum");
     let obj = id(engine, "obj", obj);
-    engine.invs.get(&shop).map(|inv| inv.total(obj))
+    engine
+        .player_list
+        .players
+        .iter()
+        .flatten()
+        .find_map(|p| p.player.invs.get(&shop))
+        .or_else(|| engine.invs.get(&shop))
+        .map(|inv| inv.total(obj))
 }
 
 #[test]
