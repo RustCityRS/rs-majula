@@ -11,6 +11,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
+#[cfg(rev = "647")]
+use rs_inv::{Inventory, StackMode};
 #[cfg(since_647)]
 use rs_protocol::network::game::server::npc_info::add_direction;
 #[cfg(since_647)]
@@ -393,7 +395,7 @@ fn the_mime_s_audience_faces_the_stage() {
 /// clearing, the Drill Demon's camp, Evil Bob's island and the Quiz Master's room (level 1).
 /// Their squares are in `maps/free2play_server.csv`, which says why each is free-to-play.
 #[cfg(rev = "647")]
-const ARENAS: [(&str, &str); 7] = [
+const ARENAS: [(&str, &str); 8] = [
     ("the Sandwich lady", "0_29_80_59_6"),
     ("Pinball", "0_30_78_52_51"),
     ("Prison Pete", "0_32_69_34_50"),
@@ -401,6 +403,8 @@ const ARENAS: [(&str, &str); 7] = [
     ("the Drill Demon", "0_49_75_28_18"),
     ("Evil Bob", "0_53_74_29_41"),
     ("the Quiz Master", "1_30_74_32_28"),
+    // Leo's graveyard, where a log out in its copy comes back.
+    ("the Gravedigger", "0_30_78_8_10"),
 ];
 
 /// Of [`ARENAS`], those whose tile holds the player: the Quiz Master's
@@ -646,6 +650,446 @@ fn a_log_out_in_the_quiz_master_s_room_starts_the_quiz_again() {
             said.texts
         );
         assert_eq!(varp(engine, client.pid, "macro_event"), 701);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// 2011's Gravedigger (macro_event_gravedigger.rs2): `~macro_event 16`.
+#[cfg(rev = "647")]
+const GRAVEDIGGER: &str = "~macro_event 16";
+
+/// Cache 786's graveyard, map square 30_78's south-west 16x16: grave n's tile
+/// and its gravestone's, as local tiles.
+#[cfg(rev = "647")]
+const GRAVES: [(u16, u16); 5] = [(4, 4), (6, 7), (8, 4), (10, 7), (12, 4)];
+#[cfg(rev = "647")]
+const STONES: [(u16, u16); 5] = [(4, 6), (6, 9), (8, 6), (10, 9), (12, 6)];
+
+/// Locs `macro_digger_open_grave_coffin_1`, `..._empty_1` and
+/// `macro_digger_gravestone_1` (the others follow), `macro_digger_tree`; the
+/// coffins, objs `macro_digger_coffin_object_1-5`.
+#[cfg(rev = "647")]
+const GRAVE_FULL: i32 = 12721;
+#[cfg(rev = "647")]
+const GRAVE_EMPTY: i32 = 12726;
+#[cfg(rev = "647")]
+const GRAVESTONE: i32 = 12716;
+#[cfg(rev = "647")]
+const DEAD_TREE: i32 = 12732;
+#[cfg(rev = "647")]
+const COFFIN: u16 = 7587;
+
+/// Each trade's carving and its three items, as RSBot's 2011-era solver
+/// (GraveDigger.java) groups them.
+#[cfg(rev = "647")]
+const TRADES: [(i32, [i32; 3]); 5] = [
+    (7614, [7603, 7605, 7612]),
+    (7615, [7600, 7601, 7604]),
+    (7616, [7597, 7606, 7607]),
+    (7617, [7602, 7609, 7610]),
+    (7618, [7599, 7608, 7613]),
+];
+
+/// Cycles `n` ticks; what was said and the packets.
+#[cfg(rev = "647")]
+fn run(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    n: usize,
+) -> (Vec<String>, Vec<(u16, Vec<u8>)>) {
+    let mut said = Vec::new();
+    let mut packets = Vec::new();
+    for _ in 0..n {
+        engine.cycle();
+        let p = client.packets();
+        said.extend(HarnessClient::game_messages(&p).into_iter().map(|(_, t)| t));
+        packets.extend(p);
+    }
+    (said, packets)
+}
+
+/// Leo's npc index.
+#[cfg(rev = "647")]
+fn leo(engine: &Engine) -> u16 {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.base_type == TypeId::new(3508))
+        .map(|n| n.npc.uid.nid())
+        .expect("Leo")
+}
+
+/// Leo takes the player to their copy of his graveyard; what was said, and
+/// the copy's local tile 0,0.
+#[cfg(rev = "647")]
+fn grave_arrive(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+) -> (talk::Conversation, (u16, u16)) {
+    let told = talk::converse(engine, client, &[], 60);
+    let (x, level, z) = coord(engine, client.pid);
+    assert_eq!(level, 0, "{:?}", told.texts);
+    assert_ne!(
+        (x / 64, z / 64),
+        (30, 78),
+        "a copy of the graveyard, not the square: {:?}",
+        told.texts
+    );
+    for line in [
+        "I'm so sorry to drag you away like that, but I need your help.",
+        "What do you want?",
+        "I've put the wrong coffins into these graves.",
+        "I need you to pick up the coffins and put them in the right graves.",
+        "If you need to free up some space in your inventory, just store things in the mausoleum and I'll take them to the bank for you.",
+        "Okay, I'll get right on it.",
+    ] {
+        assert!(told.said(line), "{line}: {:?}", told.texts);
+    }
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(220),
+        "the instructions' scroll"
+    );
+    for line in [
+        "You need to:",
+        "Pick up the coffins.",
+        "Check the body inside.",
+        "Find out where they need to be buried.",
+        "Put all five coffins in the correct graves.",
+        "Then talk to Leo to get a reward.",
+        "You can store items in the mausoleum if you need more",
+        "inventory space.",
+    ] {
+        assert!(
+            told.texts.iter().any(|t| t == line),
+            "{line}: {:?}",
+            told.texts
+        );
+    }
+    assert_eq!(varp(engine, client.pid, "macro_event"), 16);
+    assert_ne!(varp(engine, client.pid, "macro_digger_var"), 0, "sent");
+    engine.harness_close_modal(client.pid);
+    // Arrived a step south of Leo, at local 8,10.
+    (told, (x - 8, z - 10))
+}
+
+/// The backpack slot holding obj `obj`.
+#[cfg(rev = "647")]
+fn slot_of(engine: &Engine, pid: u16, obj: u16) -> u16 {
+    inv(engine, pid, "inv")
+        .iter()
+        .position(|s| s.is_some_and(|(o, _)| o.raw() == obj as u32))
+        .unwrap_or_else(|| panic!("obj {obj} in the backpack")) as u16
+}
+
+/// Take-coffin on grave `n` (0-4); what was said.
+#[cfg(rev = "647")]
+fn take_coffin(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+    n: usize,
+) -> Vec<String> {
+    let (gx, gz) = GRAVES[n];
+    client.op_loc(
+        1,
+        origin.0 + gx,
+        origin.1 + gz,
+        TypeId::from_int(GRAVE_FULL + n as i32),
+    );
+    ticks(engine, client, 12)
+}
+
+/// Coffin `coffin` (0-4) used on empty grave `n`; what was said.
+#[cfg(rev = "647")]
+fn bury_coffin(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+    coffin: u16,
+    n: usize,
+) -> Vec<String> {
+    let (gx, gz) = GRAVES[n];
+    let obj = COFFIN + coffin;
+    let slot = slot_of(engine, client.pid, obj);
+    client.op_loc_t(
+        origin.0 + gx,
+        origin.1 + gz,
+        TypeId::from_int(GRAVE_EMPTY + n as i32),
+        BACKPACK,
+        slot,
+        TypeId::new(obj),
+    );
+    ticks(engine, client, 12)
+}
+
+/// Grave `n`'s trade (0-4), from its gravestone's carving.
+#[cfg(rev = "647")]
+fn read_stone(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+    n: usize,
+) -> usize {
+    let (sx, sz) = STONES[n];
+    client.op_loc(
+        1,
+        origin.0 + sx,
+        origin.1 + sz,
+        TypeId::from_int(GRAVESTONE + n as i32),
+    );
+    let (said, packets) = run(engine, client, 12);
+    assert!(
+        said.iter().any(|m| m == "You look at the gravestone."),
+        "{said:?}"
+    );
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(143)
+    );
+    let at = com("gravedigger_macro3:grave_digger_profession");
+    let carving = rs_test::server::objects(&packets)
+        .into_iter()
+        .rev()
+        .find(|&(c, _)| c == at)
+        .map(|(_, o)| o)
+        .unwrap_or_else(|| panic!("a carving: {packets:?}"));
+    engine.harness_close_modal(client.pid);
+    TRADES
+        .iter()
+        .position(|&(c, _)| c == carving)
+        .unwrap_or_else(|| panic!("{carving} is no carving"))
+}
+
+/// Coffin `coffin`'s (0-4) trade, from its Check: three of the trade's items
+/// among bones and skulls.
+#[cfg(rev = "647")]
+fn check_coffin(engine: &mut Engine, client: &mut HarnessClient, coffin: u16) -> usize {
+    let obj = COFFIN + coffin;
+    let slot = slot_of(engine, client.pid, obj);
+    client.if_button(1, BACKPACK, slot, TypeId::new(obj));
+    let (_, packets) = run(engine, client, 2);
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(141)
+    );
+    let places: Vec<i32> = (1..=9)
+        .map(|i| {
+            let at = com(&format!("gravedigger_macro2:gd_{i}"));
+            rs_test::server::objects(&packets)
+                .into_iter()
+                .rev()
+                .find(|&(c, _)| c == at)
+                .map(|(_, o)| o)
+                .unwrap_or_else(|| panic!("an item at gd_{i}"))
+        })
+        .collect();
+    engine.harness_close_modal(client.pid);
+    let trades: Vec<usize> = places
+        .iter()
+        .filter_map(|o| TRADES.iter().position(|(_, items)| items.contains(o)))
+        .collect();
+    assert_eq!(trades.len(), 3, "three items of a trade: {places:?}");
+    assert!(trades.iter().all(|&t| t == trades[0]), "{places:?}");
+    let filler = [7598, 7611];
+    assert!(
+        places
+            .iter()
+            .filter(|o| !TRADES.iter().any(|(_, items)| items.contains(o)))
+            .all(|o| filler.contains(o)),
+        "bones and skulls besides: {places:?}"
+    );
+    trades[0]
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn leo_s_five_coffins_in_the_right_graves_bring_a_gift() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "undertaker");
+        // A coffin left in the bank from an earlier event: each start takes
+        // every coffin away.
+        let bank = engine.cache.invs.get_by_debugname("bank").unwrap().id;
+        // A new player's bank comes when it is first opened: one made here,
+        // as the engine makes it.
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .entry(bank)
+            .or_insert_with(|| Inventory::with_stack_mode(516, StackMode::Always))
+            .set(0, TypeId::new(COFFIN), 1);
+        let axe = obj(engine, "bronze_axe");
+        let inv_id = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv_id)
+            .unwrap()
+            .set(0, axe, 1);
+        cheat(&mut client, GRAVEDIGGER);
+        let (_, origin) = grave_arrive(engine, &mut client);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&bank)
+                .unwrap()
+                .get(0)
+                .is_none(),
+            "the old coffin is gone"
+        );
+
+        // Every coffin out, and each one's trade.
+        let mut coffin_trade = [0usize; 5];
+        for n in 0..5 {
+            let said = take_coffin(engine, &mut client, origin, n);
+            assert!(
+                said.iter()
+                    .any(|m| m == "You take the coffin from the grave."),
+                "grave {n}: {said:?}"
+            );
+        }
+        for c in 0..5u16 {
+            coffin_trade[c as usize] = check_coffin(engine, &mut client, c);
+        }
+        let mut sorted = coffin_trade;
+        sorted.sort();
+        assert_eq!(sorted, [0, 1, 2, 3, 4], "one coffin of each trade");
+        let grave_trade: Vec<usize> = (0..5)
+            .map(|n| read_stone(engine, &mut client, origin, n))
+            .collect();
+        let coffin_for = |grave: usize| {
+            coffin_trade
+                .iter()
+                .position(|&t| t == grave_trade[grave])
+                .unwrap() as u16
+        };
+
+        // 2011 wiki's trivia: an axe on a dead tree; an item buried in a grave.
+        client.op_loc_t(
+            origin.0 + 13,
+            origin.1 + 7,
+            TypeId::from_int(DEAD_TREE),
+            BACKPACK,
+            0,
+            axe,
+        );
+        let said = ticks(engine, &mut client, 20);
+        assert!(
+            said.iter().any(|m| m
+                == "You don't need any wood. What are you planning on doing, making them a fresh coffin?"),
+            "{said:?}"
+        );
+        let (gx, gz) = GRAVES[0];
+        client.op_loc_t(
+            origin.0 + gx,
+            origin.1 + gz,
+            TypeId::from_int(GRAVE_EMPTY),
+            BACKPACK,
+            0,
+            axe,
+        );
+        // A walk back across the graveyard from the tree.
+        let said = ticks(engine, &mut client, 20);
+        assert!(
+            said.iter()
+                .any(|m| m == "Burying that here would be very silly."),
+            "{said:?}; at {:?}, the copy's 0,0 at {origin:?}",
+            coord(engine, client.pid)
+        );
+
+        // The first two swapped: Leo looks, and the player stays.
+        let mut order: Vec<u16> = (0..5).map(coffin_for).collect();
+        order.swap(0, 1);
+        for (n, &c) in order.iter().enumerate() {
+            let said = bury_coffin(engine, &mut client, origin, c, n);
+            assert!(
+                said.iter()
+                    .any(|m| m == "You put the coffin into the grave."),
+                "grave {n}: {said:?}"
+            );
+        }
+        talk::talk_to(&mut client, leo(engine));
+        let said = talk::converse(engine, &mut client, &[], 30);
+        assert!(said.said("How am I getting on?"), "{:?}", said.texts);
+        assert!(said.said("Okay, let's have a look..."), "{:?}", said.texts);
+        assert!(!said.said("Wonderful!"), "{:?}", said.texts);
+        assert_eq!(varp(engine, client.pid, "macro_event"), 16, "still there");
+
+        // Put right: Leo thanks the player and sends them home with a gift.
+        for n in 0..2 {
+            take_coffin(engine, &mut client, origin, n);
+        }
+        for n in 0..2 {
+            bury_coffin(engine, &mut client, origin, coffin_for(n), n);
+        }
+        talk::talk_to(&mut client, leo(engine));
+        let said = talk::converse(engine, &mut client, &[], 30);
+        assert!(
+            said.said("Wonderful! That's taken care of all of them."),
+            "{:?}",
+            said.texts
+        );
+        let home = ticks(engine, &mut client, 10);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; {home:?}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert_eq!(varp(engine, client.pid, "macro_digger_var"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_leo_s_graveyard_starts_the_event_again() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        // A relog, or a world restart, in the graveyard's copy: the copy's
+        // exit is the graveyard's own tile, and %macro_event, which is not
+        // saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_saved_at(
+                "mourner",
+                rs_grid::CoordGrid::new(30 * 64 + 8, 0, 78 * 64 + 10),
+                None,
+            )
+            .expect("login");
+        let (_, origin) = grave_arrive(engine, &mut client);
+        let said = take_coffin(engine, &mut client, origin, 0);
+        assert!(
+            said.iter()
+                .any(|m| m == "You take the coffin from the grave."),
+            "{said:?}"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }
