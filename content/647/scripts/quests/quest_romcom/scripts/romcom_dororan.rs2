@@ -25,6 +25,14 @@ switch_int (%romcom_quest) {
     case ^romcom_engraved_ring : @romcom_dororan_engraved;
     case ^romcom_show_gudrun : @romcom_dororan_show_gudrun;
     case ^romcom_meet_chieftain, ^romcom_tell_gudrun : @romcom_dororan_meet_chieftain;
+    // The poem (romcom_poem.rs2). Talked to again mid-poem, he starts that word again, as
+    // void-634 has it.
+    case ^romcom_tell_dororan : @romcom_poem_about_ring;
+    case ^romcom_write_poem : @romcom_poem_write;
+    case ^romcom_more_poem : @romcom_poem_more;
+    case ^romcom_one_more_poem : @romcom_poem_one_more;
+    case ^romcom_poem_done : @romcom_poem_done;
+    case ^romcom_poem : @romcom_poem_retalk;
 }
 
 // The first talk. 2011's: rVgY9o9ndbI @40.8-49.2s, kkoN7TlJQuI @1.3-5.1s.

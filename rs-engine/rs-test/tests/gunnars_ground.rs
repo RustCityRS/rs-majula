@@ -5,6 +5,8 @@
 //! Dororan's "How do I do engrave that?" menu and his "Okay." option, the "complete disaster"
 //! loop, Gunthor's "WHAT?" and the "Haakon" title. Quest points: Jagex's release news (wiki
 //! "Update:Gunnar's Ground" rev 596809): 5, or none more for a player who did Romeo & Juliet.
+//! Dororan's poem: the player says each word with "!", the word that fits is blue, the screen
+//! fades as he starts writing, and the poem reads as the 2011 wiki has it (rev 535979).
 
 #![cfg(all(since_647, before_742))]
 
@@ -13,6 +15,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::server::subs;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -36,11 +39,19 @@ const SHOW_GUDRUN: i32 = 30;
 const MEET_CHIEFTAIN: i32 = 35;
 const TELL_GUDRUN: i32 = 40;
 const TELL_DORORAN: i32 = 45;
+const WRITE_POEM: i32 = 50;
+const MORE_POEM: i32 = 55;
+const POEM: i32 = 70;
 const COMPLETE: i32 = 100;
 
 /// interface 178, quest_intro, and its Yes button (startyes_layer).
 const QUEST_INTRO: u16 = 178;
 const START_YES: i32 = (178 << 16) | 73;
+
+/// fade_to_black (120), fade_from_black (170) and the letter scroll, letter_lj (156).
+const FADE_TO_BLACK: u16 = 120;
+const FADE_FROM_BLACK: u16 = 170;
+const LETTER_LJ: u16 = 156;
 
 /// The quest's row on the quest list (enum_2252 val 17, struct_1137).
 const ROMCOM_ROW: u16 = 17;
@@ -176,6 +187,7 @@ fn talk(
         let packets = client.packets();
         talk.texts
             .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        talk.packets.extend(packets);
     }
     talk
 }
@@ -896,5 +908,311 @@ fn both_quests_are_worth_5_together() {
             BASE_POINTS + 5,
             "no more points from Gunnar's Ground after Romeo & Juliet (rev 596809)"
         );
+    });
+}
+
+/// Talks on after a pause with no dialogue open (a fade), taking `choices`, and adds what was
+/// said to `talk`.
+fn talk_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    talk: &mut Conversation,
+    choices: &[&str],
+) {
+    let more = converse(engine, client, choices, 600);
+    talk.texts.extend(more.texts);
+    talk.packets.extend(more.packets);
+    talk.unanswered = more.unanswered;
+    for _ in 0..4 {
+        engine.cycle();
+        let packets = client.packets();
+        talk.texts
+            .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        talk.packets.extend(packets);
+    }
+}
+
+#[test]
+fn dororan_writes_the_poem_from_the_players_words() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_poem",
+            "romcom_dororan_village_multi",
+            TELL_DORORAN,
+            &[],
+        );
+        // Up to the fade: the conversation pauses with no box open while the screen is black.
+        let mut poem = talk(
+            engine,
+            &mut client,
+            nid,
+            &["No, she liked the ring.", "What are we going to do?"],
+        );
+        assert_eq!(poem.unanswered, None, "{:?}", poem.texts);
+        // Each line's three hints, then the word that fits: a wrong word gets a hint and the
+        // hint's menu, "More words" turns to that hint's second menu.
+        talk_on(
+            engine,
+            &mut client,
+            &mut poem,
+            &[
+                "What's the problem?",
+                "Cucumber.",
+                "Ham.",
+                "Lay.",
+                "More words",
+                "Stray.",
+                "Stockade.",
+                "Storm.",
+                "Debt.",
+                "More words",
+                "Threat.",
+                "Threw the ball.",
+                "Cleaned the floor.",
+                "Started a war.",
+                "More words",
+                "Swept to war.",
+                "I'll get right on it.",
+            ],
+        );
+        assert_eq!(poem.unanswered, None, "{:?}", poem.texts);
+        says(
+            &poem,
+            &[
+                "Did you give Gudrun the ring? What did she think? Did it capture her heart?",
+                "Oh! Then what's the problem?",
+                "An idea occurs to me, but it is hubris of the greatest magnitude.",
+                "What is it?",
+                "It is worth it just to try!",
+                "'Even the bloodiest rose must settle.' Mixed metaphor. What settles? Detritus. That's hardly flattering.",
+                "Alright, how about, uh...",
+                "That doesn't really fit. It needs to be one syllable long.",
+                "That doesn't really fit. It needs to rhyme with the word 'day'.",
+                "That doesn't really fit. It needs to mean something like 'wandering aimlessly'.",
+                "'And from his righteous purpose never <col=0000ff>stray.</col>'",
+                "That fits! It fits perfectly. Right meaning, right length, right rhyme. Well done!",
+                "The poem still isn't finished, though.",
+                "That doesn't really fit. It needs to rhyme with the word 'yet'.",
+                "That doesn't really fit. It needs to mean something like 'danger'.",
+                "'But long is gone the author of that <col=0000ff>threat.</col>'",
+                "Perfect! Yes!",
+                "This one is tricky, though. It's a phrase I need. Someone did something.",
+                "That doesn't really fit. It needs to rhyme with the word 'lore'.",
+                "That doesn't really fit. It needs to imply some aggressive action, like 'started a fight'.",
+                "That doesn't really fit. It needs to be three syllables long.",
+                "'Who then, in face of madness, <col=0000ff>swept to war.</col>'",
+                "That's it! That's brilliant!",
+                "Are you ready to present it to the chieftain?",
+                "Perhaps you could ask Gudrun to recite it to her father?",
+                "Dororan gives you the poem.",
+                "I'll get right on it.",
+            ],
+        );
+        for word in [
+            "Cucumber!",
+            "Ham!",
+            "Lay!",
+            "Stray!",
+            "Stockade!",
+            "Threat!",
+            "Threw the ball!",
+            "Swept to war!",
+        ] {
+            assert!(
+                titled(&poem, word),
+                "2011's player says {word:?}; {:?}",
+                poem.texts
+            );
+        }
+        assert!(!poem.said("Whats settles"), "void-634's typo is not 2011's");
+        assert!(!poem.said("tp rhyme"), "void-634's typo is not 2011's");
+        let opened: Vec<u16> = subs(&poem.packets).into_iter().map(|(i, _)| i).collect();
+        let to = opened.iter().position(|&i| i == FADE_TO_BLACK);
+        let from = opened.iter().position(|&i| i == FADE_FROM_BLACK);
+        assert!(
+            matches!((to, from), (Some(a), Some(b)) if a < b),
+            "the screen fades out and back (kkoN7TlJQuI @573-576s); {opened:?}"
+        );
+        assert_eq!(stage(engine, &client), POEM);
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_starts_the_missing_word_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_poem_again",
+            "romcom_dororan_village_multi",
+            MORE_POEM,
+            &[],
+        );
+        let again = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "Grass.",
+                "More words",
+                "Threat.",
+                "Went for a walk.",
+                "More words",
+                "Swept to war.",
+                "This had better be the last time.",
+            ],
+        );
+        assert_eq!(again.unanswered, None, "{:?}", again.texts);
+        says(
+            &again,
+            &[
+                "The poem still isn't finished, though. I have another missing word. Give me another one; anything, to get me started.",
+                "That doesn't really fit. It needs to rhyme with the word 'yet'.",
+                "Perfect! Yes!",
+                "It's coming together. We're nearly done! One more to go!",
+                "That doesn't really fit. It needs to be three syllables long.",
+                "At last! It's done! It's finished! My finest work! Thank you so much for your help!",
+                "This had better be the last time.",
+            ],
+        );
+        assert!(
+            !again.said("Did you give Gudrun the ring?"),
+            "not from the start; {:?}",
+            again.texts
+        );
+        assert_eq!(stage(engine, &client), POEM);
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_has_a_second_draft_of_a_lost_poem() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_poem_lost",
+            "romcom_dororan_village_multi",
+            POEM,
+            &[],
+        );
+        // void-634's, unconfirmed.
+        let lost = talk(engine, &mut client, nid, &[]);
+        says(
+            &lost,
+            &[
+                "Er, I lost the poem.",
+                "Luckily for you, I wrote a second draft.",
+                "Dororan gives you another poem.",
+                "Try not to lose this one.",
+            ],
+        );
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1);
+        let kept = talk(engine, &mut client, nid, &["Everything will work out."]);
+        assert_eq!(kept.unanswered, None, "{:?}", kept.texts);
+        says(
+            &kept,
+            &["My poem is terrible, isn't it? The Chieftain will probably have me killed."],
+        );
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1, "no second copy");
+        assert_eq!(stage(engine, &client), POEM);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn the_poem_reads_as_the_2011_wiki_has_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(
+            engine,
+            "gg_poem_read",
+            "romcom_dororan_village_multi",
+            POEM,
+            &[("romcom_poem", 1)],
+        );
+        let poem = id(engine, "obj", "romcom_poem");
+        client.if_button(1, BACKPACK, 0, poem);
+        let mut packets = Vec::new();
+        for _ in 0..3 {
+            engine.cycle();
+            packets.extend(client.packets());
+        }
+        let texts: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
+        assert!(
+            subs(&packets).iter().any(|&(i, _)| i == LETTER_LJ),
+            "the letter scroll opens"
+        );
+        for line in [
+            "Gunnar's Ground",
+            "Our people dwelt on mountains steeped in lore,",
+            "Who then, in face of madness swept to war,",
+            "And from his righteous purpose never stray.",
+            "But long is gone the author of that threat",
+            "And Gunnar's blood with beauty blessed.",
+            "And let this be the time of Gunthor's peace.",
+        ] {
+            assert!(texts.iter().any(|t| t == line), "{line:?}; {texts:?}");
+        }
+        assert!(
+            !texts.iter().any(|t| t.starts_with("lj")),
+            "no line keeps the cache's placeholder; {texts:?}"
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gudrun_and_the_journal_wait_on_the_poem() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_poem_wait",
+            "romcom_gudrun_village_multi",
+            WRITE_POEM,
+            &[],
+        );
+        // void-634's, unconfirmed.
+        let waiting = talk(engine, &mut client, nid, &[]);
+        says(
+            &waiting,
+            &["If there's anything you can do to make papa see sense, please do it."],
+        );
+        assert_eq!(stage(engine, &client), WRITE_POEM);
+        // void-634's journal, unconfirmed.
+        let journal = |engine: &mut Engine, client: &mut HarnessClient| {
+            client.if_button(1, com("questlist_v4:quests"), ROMCOM_ROW, TypeId::NULL);
+            let mut texts = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            }
+            engine.harness_close_modal(client.pid);
+            texts.join(" ")
+        };
+        let writing = journal(engine, &mut client);
+        assert!(
+            writing.contains("a poem to convince Gunthor. I should check how he's getting on."),
+            "{writing}"
+        );
+        let main = id(engine, "varp", "romcom_main");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(main.g2(), VarValue::Int(POEM));
+        engine.cycle();
+        let written = journal(engine, &mut client);
+        assert!(
+            written.contains("and ask her to read it to her father."),
+            "{written}"
+        );
+        no_script_errors(engine);
     });
 }
