@@ -596,19 +596,30 @@ fn a_clerks_talk_to_opens_each_window() {
 }
 
 #[test]
-fn the_collection_box_is_titled_as_2011s() {
+fn the_collection_box_is_titled_as_may_2011s() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = at_ge(engine, "gecollecttitle", false, &[]);
         let packets = op_npc(engine, &mut client, "banker2", 4);
         let title = com("stockcollect:title");
-        // 07PHniIaNZc @ 108 (2011-01-20); M4Sl3DsTtio @ 244 (2010-05-20).
+        // The cache's own title, " Collection Box": "Collection Box" in May
+        // 2011 (3ussM7P1j00 @ 398.2, 2011-05-13). "Grand Exchange -
+        // Collection Box" is January 2011's and earlier.
         assert!(
-            server::settexts(&packets)
-                .contains(&(title, "Grand Exchange - Collection Box".to_owned())),
-            "sent {:?}",
+            !server::settexts(&packets).iter().any(|(c, _)| *c == title),
+            "the title is left as the cache has it; sent {:?}",
             server::settexts(&packets)
         );
+        let source = std::fs::read_to_string(format!(
+            "{}/interfaces/stockcollect.if3",
+            rs_pack::CONTENT_DIR
+        ))
+        .expect("stockcollect.if3");
+        let cache_title = source
+            .split("\n[title]\n")
+            .nth(1)
+            .and_then(|com| com.lines().find_map(|l| l.strip_prefix("text=")));
+        assert_eq!(cache_title, Some(" Collection Box"));
     });
 }
 
@@ -742,11 +753,11 @@ fn exchange(
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.is_member = member;
     for (slot, &(obj, count)) in held.iter().enumerate() {
-        player
-            .invs
-            .get_mut(&backpack)
-            .unwrap()
-            .set(slot as u16, rs_ver::TypeId::new(obj), count as u32);
+        player.invs.get_mut(&backpack).unwrap().set(
+            slot as u16,
+            rs_ver::TypeId::new(obj),
+            count as u32,
+        );
     }
     op_npc(engine, &mut client, "grand_exchange_clerk", 3);
     assert!(
@@ -1193,6 +1204,177 @@ fn a_free_player_has_two_boxes() {
         let mut member = exchange(engine, "gemember", true, &[], &[]);
         click(engine, &mut member, "choosesell5", 1);
         assert_eq!(page(engine, &member).3, 5, "a member's sixth box");
+        no_script_errors(engine);
+    });
+}
+
+// Collecting (PR 5). Each offer's two-space box, from the offer's page or
+// the collection box; the client names the options from what a space holds
+// (proc 593, proc 662).
+
+/// An aborted sale of coal: 400 sold for 91,200 gp, 600 back.
+fn aborted_coal_sale() -> StockSlot {
+    StockSlot {
+        offer: Some(StockOffer {
+            state: status::FINISHED | SELL,
+            obj: COAL,
+            price: 228,
+            count: 1000,
+            completed_count: 400,
+            completed_gold: 91_200,
+            seq: 7,
+        }),
+        collect: [Some((COINS, 91_200)), Some((COAL, 600))],
+    }
+}
+
+/// A buy of coal still trading, with `coal` bought so far in its box.
+fn buying_coal_with(coal: i32) -> StockSlot {
+    let mut slot = buying_coal();
+    slot.collect = [Some((COAL, coal)), None];
+    slot
+}
+
+/// Op `op` on the collection box's space `space` (sub-component 0 or 2) of
+/// offer `slot`, then a tick.
+fn collect_in_box(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    slot: usize,
+    space: u16,
+    op: u8,
+) -> Vec<(u16, Vec<u8>)> {
+    let summary = com(&format!("stockcollect:offersummary{slot}"));
+    client.if_button(op, summary, space * 2, rs_ver::TypeId::NULL);
+    ticks(engine, client, 1)
+}
+
+/// From an offer's page: Collect takes the coins; Collect-notes, op1 for more
+/// than one, the coal as notes. Once the finished offer's box is empty, the
+/// offer is gone: its slot is sent empty, and saved.
+#[test]
+fn collecting_a_finished_offers_box_clears_the_offer() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(
+            engine,
+            "gecollected",
+            true,
+            &[],
+            &[(1, aborted_coal_sale())],
+        );
+        click(engine, &mut client, "offersummary1", 1);
+        assert_eq!(page(engine, &client).3, 1, "offer 2's page");
+
+        let packets = click(engine, &mut client, "offercollect_a", 1);
+        assert!(game_messages(&packets).is_empty(), "nothing said");
+        assert_eq!(held(engine, &client, COINS), 91_200);
+        let slot = engine.harness_stockmarket(client.pid)[1];
+        assert_eq!(slot.collect, [None, Some((COAL, 600))]);
+        assert!(slot.offer.is_some(), "the coal is still to collect");
+        assert_eq!(page(engine, &client).3, 1, "the page stays open");
+
+        click(engine, &mut client, "offercollect_b", 1);
+        assert_eq!(held(engine, &client, NOTED_COAL), 600, "Collect-notes");
+        assert_eq!(held(engine, &client, COAL), 0);
+        assert_eq!(page(engine, &client).3, -1, "back to the summary");
+        let packets = ticks(engine, &mut client, 1);
+        assert!(
+            engine.harness_stockmarket(client.pid)[1].is_empty(),
+            "the offer is gone"
+        );
+        let sent = server::stockmarket_slots(&packets);
+        assert!(
+            sent.iter().any(|s| s.slot == 1 && s.offer.is_none()),
+            "slot 2 sent empty; sent {sent:?}"
+        );
+        let (row, file) = engine.harness_saved_stockmarket(client.pid).unwrap();
+        assert!(row[1].is_empty() && file[1].is_empty(), "saved empty");
+        no_script_errors(engine);
+    });
+}
+
+/// A space of one obj that has a note collects it on op1 as an item, and on
+/// op2 as a note; of more than one, op1 is the note, op2 the items. A
+/// running offer keeps trading.
+#[test]
+fn collect_items_and_notes_follow_the_clients_options() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let slots = [(0, buying_coal_with(1)), (2, buying_coal_with(5))];
+        let mut client = exchange(engine, "geitems", true, &[], &slots);
+
+        click(engine, &mut client, "offersummary0", 1);
+        click(engine, &mut client, "offercollect_a", 1);
+        assert_eq!(
+            (
+                held(engine, &client, COAL),
+                held(engine, &client, NOTED_COAL)
+            ),
+            (1, 0)
+        );
+
+        click(engine, &mut client, "backbutton", 1);
+        click(engine, &mut client, "offersummary2", 1);
+        click(engine, &mut client, "offercollect_a", 2);
+        assert_eq!(
+            (
+                held(engine, &client, COAL),
+                held(engine, &client, NOTED_COAL)
+            ),
+            (6, 0),
+            "Collect-items, op2 for 5"
+        );
+        ticks(engine, &mut client, 1);
+        for slot in [0, 2] {
+            let offer = engine.harness_stockmarket(client.pid)[slot].offer.unwrap();
+            assert_eq!(
+                offer.state,
+                status::IN_PROGRESS,
+                "offer {slot} still trading"
+            );
+        }
+        no_script_errors(engine);
+    });
+}
+
+/// The collection box collects each offer's spaces: sub-component 0 is the
+/// first, 2 the second.
+#[test]
+fn the_collection_box_collects_each_offers_two_spaces() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_ge(engine, "geboxcollect", true, &[(3, aborted_coal_sale())]);
+        let packets = op_npc(engine, &mut client, "banker1", 4);
+        assert!(is_open(engine, &client, "stockcollect"));
+        let summary = com("stockcollect:offersummary3");
+        assert!(
+            server::events(&packets)
+                .iter()
+                .any(|&(c, from, to, events)| c == summary
+                    && (from, to) == (0, 2)
+                    && events & 0x6 == 0x6),
+            "offer 4's spaces have op1 and op2"
+        );
+
+        let packets = collect_in_box(engine, &mut client, 3, 0, 1);
+        assert_eq!(held(engine, &client, COINS), 91_200, "Collect: the coins");
+        assert!(game_messages(&packets).is_empty(), "nothing said");
+
+        // Collect-items (op2 for 600): as many as fit, 27; the rest stays.
+        collect_in_box(engine, &mut client, 3, 1, 2);
+        assert_eq!(held(engine, &client, COAL), 27);
+        let slot = engine.harness_stockmarket(client.pid)[3];
+        assert_eq!(slot.collect, [None, Some((COAL, 573))]);
+
+        // A full backpack: Collect-notes collects nothing.
+        let packets = collect_in_box(engine, &mut client, 3, 1, 1);
+        assert_eq!(held(engine, &client, NOTED_COAL), 0);
+        assert!(game_messages(&packets).is_empty(), "nothing said");
+        assert_eq!(
+            engine.harness_stockmarket(client.pid)[3].collect[1],
+            Some((COAL, 573))
+        );
         no_script_errors(engine);
     });
 }
