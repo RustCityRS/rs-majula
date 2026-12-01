@@ -1,0 +1,10 @@
+// 2011's Hank (lum_fish_shopkeeper, npc 8864), who keeps Hank's Fishing Shop in Lumbridge (wiki "Hank"
+// rev 536537, 2011-04-19; "Hank's Fishing Shop" rev 536539, 2011-04-10; members No). 289 has no Hank:
+// he came with the Lumbridge update of 17 September 2009.
+// Void's, unconfirmed: his Talk-to (Hank.kt); its options carry no player line.
+[opnpc1,lum_fish_shopkeeper]
+~chatnpc("<p,neutral>Good day to you! Welcome to my fishing shop. Would you like to buy some fishing equipment or sell some fish?");
+def_int $option = ~p_choice2("Can I see your fishing supplies?", 1, "Farewell.", 2);
+if ($option = 1) {
+    ~openshop_activenpc;
+}
