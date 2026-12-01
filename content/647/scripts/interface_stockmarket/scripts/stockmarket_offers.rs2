@@ -1,0 +1,411 @@
+// 2011's Grand Exchange offers: making a buy or sell offer, and aborting one.
+//
+// The window (stockmarket, 105) draws itself from varps 1109-1113 whenever
+// one changes (its onvartransmit, clientscript 587, and 621
+// stockmarket_onstocktransmit_to_layer_move):
+// - 1109: the obj of the new offer, or null;
+// - 1110: its quantity;
+// - 1111: its price each;
+// - 1112: the offer looked at (0-5), or -1 for the summary of all six;
+// - 1113: the kind of new offer, 0 buy, 1 sell, -1 none yet;
+// - 1114: the obj's guide price (not in the list: set before 1109).
+// The client's buttons change their own copy of the quantity and price at
+// once (stock_offercount_*, stock_offerprice_*, script4112) and redraw from
+// 1110 and 1111 a moment later (script603, script610). So each button here
+// does what its clientscript does, to the varp.
+//
+// The offers themselves are the player's six slots, saved to the database,
+// the one shared book (rs-engine stockmarket.rs). A new offer shows as being
+// submitted for a tick, then trades.
+
+// The boxes of the summary. Op1 is "View Offer" once a box has an offer, and
+// op2 "Abort Offer" until it is finished; an empty box has neither, but its
+// Buy and Sell buttons (clientscript 651).
+[if_button1,stockmarket:offersummary0] @stockmarket_view(0);
+[if_button1,stockmarket:offersummary1] @stockmarket_view(1);
+[if_button1,stockmarket:offersummary2] @stockmarket_view(2);
+[if_button1,stockmarket:offersummary3] @stockmarket_view(3);
+[if_button1,stockmarket:offersummary4] @stockmarket_view(4);
+[if_button1,stockmarket:offersummary5] @stockmarket_view(5);
+[if_button2,stockmarket:offersummary0] ~stockmarket_abort_offer(0);
+[if_button2,stockmarket:offersummary1] ~stockmarket_abort_offer(1);
+[if_button2,stockmarket:offersummary2] ~stockmarket_abort_offer(2);
+[if_button2,stockmarket:offersummary3] ~stockmarket_abort_offer(3);
+[if_button2,stockmarket:offersummary4] ~stockmarket_abort_offer(4);
+[if_button2,stockmarket:offersummary5] ~stockmarket_abort_offer(5);
+[if_button1,stockmarket:choosebuy0] @stockmarket_choosebuy(0);
+[if_button1,stockmarket:choosebuy1] @stockmarket_choosebuy(1);
+[if_button1,stockmarket:choosebuy2] @stockmarket_choosebuy(2);
+[if_button1,stockmarket:choosebuy3] @stockmarket_choosebuy(3);
+[if_button1,stockmarket:choosebuy4] @stockmarket_choosebuy(4);
+[if_button1,stockmarket:choosebuy5] @stockmarket_choosebuy(5);
+[if_button1,stockmarket:choosesell0] @stockmarket_choosesell(0);
+[if_button1,stockmarket:choosesell1] @stockmarket_choosesell(1);
+[if_button1,stockmarket:choosesell2] @stockmarket_choosesell(2);
+[if_button1,stockmarket:choosesell3] @stockmarket_choosesell(3);
+[if_button1,stockmarket:choosesell4] @stockmarket_choosesell(4);
+[if_button1,stockmarket:choosesell5] @stockmarket_choosesell(5);
+
+// Op1 of a box (clientscript 590, stockmarket_offerbutton). An offer's page
+// shows "Retrieving details..." and no guide price while varp 1109 is null
+// (proc 594, sm_updateofferlayer): the server sends them.
+[label,stockmarket_view](int $slot)
+%varplayer_1112 = $slot;
+if (stockmarket_isofferempty($slot) = true) {
+    %varplayer_1109 = null;
+    %varplayer_1113 = -1;
+    %varplayer_1111 = 1;
+    %varplayer_1110 = 0;
+    return;
+}
+~stockmarket_setobj(stockmarket_getofferitem($slot));
+
+// Free players have two boxes: the client covers boxes 3-6 for a player who
+// is not a member (clientscript 651; 2011 recordings Yjsmqcl0104 @ 98,
+// 2011-05-15, and 7oadb0qCNts @ 3, 2011-02-14; 2011 wiki "Grand Exchange",
+// rev 535135: members 6, free players 2).
+[proc,stockmarket_newoffer](int $slot, int $type)(boolean)
+if ($slot >= 2 & playermember = 0) {
+    return(false);
+}
+if (stockmarket_isofferempty($slot) = false) {
+    return(false);
+}
+%varplayer_1112 = $slot;
+%varplayer_1109 = null;
+%varplayer_1111 = 1;
+%varplayer_1110 = 0;
+%varplayer_1113 = $type;
+return(true);
+
+// Buy opens the item search with the empty buy page (2011 wiki
+// "Update:CoinShare and Grand Exchange Changes": "The Grand Exchange Item
+// Search interface now opens automatically when you click to make a new buy
+// offer"; 3ussM7P1j00 @ 300, 2011-05-13).
+[label,stockmarket_choosebuy](int $slot)
+if (~stockmarket_newoffer($slot, 0) = false) {
+    return;
+}
+@stockmarket_search;
+
+// The buy page's item ("Choose Item"), and Buy: the search in the chatbox,
+// titled "Grand Exchange Item Search" (3ussM7P1j00 @ 244 and 300). Its
+// root fills the chatbox's foreground layer (506x130), which its own
+// clientscripts show and hide (570 objdialog_reset, 573 objdialog_close),
+// as the tutorial's instructions do: mounted there, the exchange stays
+// open (if_openchat would close it, as a dialogue does). The client closes
+// the search when an obj is picked (clientscript 580, objdialog_select).
+[if_button1,stockmarket:com_190] @stockmarket_search;
+
+[label,stockmarket_search]
+if (%varplayer_1113 ! 0 | %varplayer_1112 < 0) {
+    return;
+}
+if_opensub(objdialog, chattop:mes_layer_large);
+runclientscript("objdialog_reset(\"Grand Exchange Item Search\")");
+p_objdialog;
+def_obj $obj = last_int;
+// Still making this buy offer?
+if (%varplayer_1113 ! 0 | %varplayer_1112 < 0) {
+    return;
+}
+if (stockmarket_isofferempty(%varplayer_1112) = false) {
+    return;
+}
+~stockmarket_setobj($obj);
+~stockmarket_setprice_guide;
+
+// Sell shows the backpack beside the window (stockside, 107), whose objs
+// have one option, "Offer" (mouseover "Offer Steel bar / 1 more options":
+// 3ussM7P1j00 @ 381; 2uLy7NXh9aU @ 15, 2011-02-24).
+[label,stockmarket_choosesell](int $slot)
+if (~stockmarket_newoffer($slot, 1) = false) {
+    return;
+}
+if_openside(stockside);
+inv_transmit(inv, stockside:inventory_layer);
+runclientscript("interface_inv_init_big(stockside:inventory_layer, inv, 4, 7, 0, null, \"Offer\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\")");
+if_setevents(stockside:inventory_layer, 0, 27, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+
+// Offer: the obj, unnoted, with the quantity of the stack clicked and its
+// guide price (5 noted Steel bars give a Steel bar at 5 for 689 gp, its
+// guide price: 3ussM7P1j00 @ 380.5-382; 500 Guam tar give 500: 2uLy7NXh9aU
+// @ 16).
+[if_button1,stockside:inventory_layer]
+if (%varplayer_1113 ! 1 | %varplayer_1112 < 0) {
+    return;
+}
+if (stockmarket_isofferempty(%varplayer_1112) = false) {
+    return;
+}
+def_obj $obj = inv_getobj(inv, last_slot);
+if ($obj = null) {
+    return;
+}
+def_int $count = inv_getnum(inv, last_slot);
+$obj = oc_uncert($obj);
+if (stockmarket_guideprice($obj) = -1) {
+    // Void's, unconfirmed: no 2010-11 recording shows an obj that is not on
+    // the exchange offered (the 2011 wiki lists coins and others as objs
+    // that "cannot be traded using the GE").
+    mes("You can't trade that item on the Grand Exchange.");
+    return;
+}
+~stockmarket_setobj($obj);
+%varplayer_1110 = $count;
+~stockmarket_setprice_guide;
+
+// The page's obj: its examine text, its guide price, then the obj (the
+// window redraws on 1109, and reads 1114 then).
+[proc,stockmarket_setobj](obj $obj)
+if_settext(stockmarket:offeritem_desc, oc_desc($obj));
+%varplayer_1114 = stockmarket_guideprice($obj);
+%varplayer_1109 = $obj;
+
+// Back (clientscript 591, stockmarket_choosecancel), to the summary.
+[if_button1,stockmarket:backbutton] ~stockmarket_summary;
+
+[proc,stockmarket_summary]
+~stockmarket_closesearch;
+~stockmarket_closeside;
+%varplayer_1112 = -1;
+%varplayer_1113 = -1;
+%varplayer_1109 = null;
+
+// The sell page's backpack goes with the page. It is mounted over the side
+// panels, which only the server's close brings back (rs-engine
+// if_open_side).
+[proc,stockmarket_closeside]
+if (%varplayer_1113 ! 1) {
+    return;
+}
+inv_stoptransmit(stockside:inventory_layer);
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:sidemodal);
+} else {
+    if_closesub(toplevel_fullscreen:sidemodal);
+}
+
+[if_close,stockmarket]
+~stockmarket_closesearch;
+inv_stoptransmit(stockside:inventory_layer);
+
+// The buy page's search goes with the page, as void-634's does
+// (clearSelection: "item_dialogue_close"), by its own clientscript.
+[proc,stockmarket_closesearch]
+if (%varplayer_1113 = 0) {
+    runclientscript("objdialog_close");
+}
+
+// Quantity (stock_offercount_*). A buy's buttons add; a sell's set the
+// quantity, and its last one, ALL, to every one held, noted or not
+// (clientscript 865; tooltips "Sell 10", "Sell 100", "Sell all":
+// cG25oPnwXBY @ 114-116, 2011-02-07).
+[if_button1,stockmarket:offercount_minus]
+if (%varplayer_1110 > 0) {
+    %varplayer_1110 = calc(%varplayer_1110 - 1);
+}
+
+[if_button1,stockmarket:offercount_plus]
+if (%varplayer_1110 < ^max_32bit_int) {
+    %varplayer_1110 = calc(%varplayer_1110 + 1);
+}
+
+[if_button1,stockmarket:offercount_1] ~stockmarket_count_add(1);
+[if_button1,stockmarket:offercount_10] ~stockmarket_count_add(10);
+[if_button1,stockmarket:offercount_100] ~stockmarket_count_add(100);
+
+[if_button1,stockmarket:offercount_1000]
+if (%varplayer_1113 = 0) {
+    ~stockmarket_count_add(1000);
+    return;
+}
+def_obj $obj = %varplayer_1109;
+def_int $noted = 0;
+if ($obj ! oc_cert($obj)) {
+    $noted = inv_total(inv, oc_cert($obj));
+}
+%varplayer_1110 = inv_total(inv, $obj);
+if (%varplayer_1110 <= 1000000000 & $noted <= 1000000000) {
+    %varplayer_1110 = calc(%varplayer_1110 + $noted);
+}
+
+[proc,stockmarket_count_add](int $n)
+if (%varplayer_1113 = 0) {
+    if (%varplayer_1110 <= calc(^max_32bit_int - $n)) {
+        %varplayer_1110 = calc(%varplayer_1110 + $n);
+    }
+} else {
+    %varplayer_1110 = $n;
+}
+
+// "Edit Quantity". No 2010-11 recording shows its prompt: the count
+// dialog's own, "Enter amount:".
+[if_button1,stockmarket:offercount_set]
+if (%varplayer_1112 < 0) {
+    return;
+}
+p_countdialog;
+if (last_int >= 0) {
+    %varplayer_1110 = last_int;
+}
+
+// Price (stock_offerprice_*), never under 1 gp; they do nothing until an
+// obj is chosen.
+[if_button1,stockmarket:offerprice_minus]
+if (%varplayer_1109 = null) {
+    return;
+}
+%varplayer_1111 = max(calc(%varplayer_1111 - 1), 1);
+
+[if_button1,stockmarket:offerprice_plus]
+if (%varplayer_1109 = null) {
+    return;
+}
+if (%varplayer_1111 < ^max_32bit_int) {
+    %varplayer_1111 = calc(%varplayer_1111 + 1);
+}
+
+// The guide price ("Set price to item's Guide Price": cG25oPnwXBY @ 100-123).
+[if_button1,stockmarket:offerprice_market]
+if (%varplayer_1109 = null) {
+    %varplayer_1111 = 1;
+    return;
+}
+~stockmarket_setprice_guide;
+
+[proc,stockmarket_setprice_guide]
+if (%varplayer_1114 < 0) {
+    %varplayer_1111 = 1;
+} else {
+    %varplayer_1111 = %varplayer_1114;
+}
+
+// -5% and +5% ("Decrease your offer price by 5%", "Raise your offer price by
+// 5%": cG25oPnwXBY @ 100-123), clientscript 4112: a step that changes
+// nothing moves the price by 1 gp.
+[if_button1,stockmarket:offerprice_bigraise] ~stockmarket_price_scale(105);
+[if_button1,stockmarket:offerprice_bigdecrease] ~stockmarket_price_scale(95);
+
+[proc,stockmarket_price_scale](int $percent)
+if (%varplayer_1109 = null) {
+    return;
+}
+def_int $price = 0;
+if ($percent > 100 & %varplayer_1111 > 2045222520) {
+    $price = ^max_32bit_int;
+} else if ($percent < 100 & %varplayer_1111 <= 1) {
+    $price = 1;
+} else {
+    $price = scale($percent, 100, %varplayer_1111);
+    if ($price = %varplayer_1111) {
+        if ($percent >= 100) {
+            $price = calc($price + 1);
+        } else {
+            $price = calc($price - 1);
+        }
+    }
+}
+%varplayer_1111 = $price;
+
+// "Enter custom price" (cG25oPnwXBY @ 100-123). Its prompt is "Enter the
+// price you wish to buy for:" (3ussM7P1j00 @ 520-524) or "... sell for:"
+// (wAtBnxSxgiA @ 205, August 2011). A price under 1 gp is not taken; no
+// recording shows one typed.
+[if_button1,stockmarket:offerprice_set]
+if (%varplayer_1109 = null) {
+    return;
+}
+if (%varplayer_1113 = 0) {
+    runclientscript("meslayer_mode7(\"Enter the price you wish to buy for:\")");
+} else {
+    runclientscript("meslayer_mode7(\"Enter the price you wish to sell for:\")");
+}
+p_countdialog;
+if (last_int >= 1) {
+    %varplayer_1111 = last_int;
+}
+
+// Confirm Offer ("Confirm this offer and return to the summary view":
+// 3ussM7P1j00 @ 309.8-310 and 574-576). The coins or the objs are taken,
+// the offer is placed, and the window goes back to the summary, where the
+// box shows "Submitting..." (3ussM7P1j00 @ 310). No chat message (@ 296-312).
+[if_button1,stockmarket:makeofferbutton]
+def_int $slot = %varplayer_1112;
+if ($slot < 0 | %varplayer_1113 = -1) {
+    return;
+}
+if (stockmarket_isofferempty($slot) = false) {
+    return;
+}
+def_obj $obj = %varplayer_1109;
+if ($obj = null) {
+    // Seen in August 2011 (wAtBnxSxgiA @ 190), on the same page as
+    // February-May 2011's.
+    mes("You must choose an item first.");
+    return;
+}
+def_int $count = %varplayer_1110;
+def_int $price = %varplayer_1111;
+// No recording shows a quantity of 0 confirmed, or a total the window
+// calls "Too high!": nothing happens.
+if ($count < 1 | $price < 1) {
+    return;
+}
+if ($count > calc(^max_32bit_int / $price)) {
+    return;
+}
+if (%varplayer_1113 = 0) {
+    def_int $total = calc($count * $price);
+    if (inv_total(inv, coins) < $total) {
+        // Void's, unconfirmed: no 2010-11 recording shows it.
+        mes("You don't have enough coins.");
+        return;
+    }
+    inv_del(inv, coins, $total);
+    if (stockmarket_buy($slot, $obj, $count, $price) = false) {
+        inv_add(inv, coins, $total);
+        return;
+    }
+} else {
+    // The objs, then their notes. No recording shows more confirmed than
+    // the player holds: nothing happens.
+    def_obj $cert = oc_cert($obj);
+    def_int $held = inv_total(inv, $obj);
+    def_int $noted = 0;
+    if ($cert ! $obj) {
+        $noted = inv_total(inv, $cert);
+    }
+    if ($count > $held & calc($count - $held) > $noted) {
+        return;
+    }
+    def_int $from_obj = min($count, $held);
+    inv_del(inv, $obj, $from_obj);
+    if ($count > $from_obj) {
+        inv_del(inv, $cert, calc($count - $from_obj));
+    }
+    if (stockmarket_sell($slot, $obj, $count, $price) = false) {
+        inv_add(inv, $obj, $from_obj);
+        if ($count > $from_obj) {
+            inv_add(inv, $cert, calc($count - $from_obj));
+        }
+        return;
+    }
+}
+~stockmarket_summary;
+
+// Abort, from an offer's page (the red X, "Abort offer": 2uLy7NXh9aU @
+// 15.5-17; the page stays open, 3ussM7P1j00 @ 584-586) or a box's op2
+// (3ussM7P1j00 @ 393). What was not traded goes to the offer's collection
+// box, and its bar turns red (2uLy7NXh9aU @ 17-22; 3ussM7P1j00 @ 398).
+[if_button1,stockmarket:offerabort]
+if (%varplayer_1112 >= 0) {
+    ~stockmarket_abort_offer(%varplayer_1112);
+}
+
+[proc,stockmarket_abort_offer](int $slot)
+if (stockmarket_abort($slot) = false) {
+    return;
+}
+// 3ussM7P1j00 @ 397-398 and 586 (2011-05-13).
+mes("Abort request acknowledged. Please be aware that your offer may have already been completed.");
