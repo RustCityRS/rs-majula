@@ -533,3 +533,60 @@ fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+#[cfg(rev = "647")]
+#[test]
+fn pinball_keeps_the_game_over_a_log_out() {
+    runner::on_loaded_engine(|engine| {
+        // Varp 727 is saved, as 2011 kept the game (jbvD7_HZBbQ @ 2:55-2:58).
+        let id = engine
+            .cache
+            .varps
+            .get_by_debugname("macro_pinball_var")
+            .unwrap()
+            .id;
+        assert_eq!(
+            engine.cache.varps.get_by_id(id).unwrap().scope,
+            rs_pack::cache::varp::VarPlayerScope::Perm
+        );
+        let mut client = developer(engine, "tilter");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        for _ in 0..2 {
+            let (current, _, _) = pinball(engine, client.pid);
+            tag(engine, &mut client, current);
+        }
+        assert_eq!(pinball(engine, client.pid).1, 2);
+        // Logged out and in again: the score, and the game, go on.
+        cheat(&mut client, "~macro_event_relog");
+        let said = texts(engine, &mut client, 5);
+        assert_eq!(pinball(engine, client.pid).1, 2, "{said:?}");
+        assert!(
+            said.iter()
+                .any(|t| t == "Well done! Now tag the next post."),
+            "{said:?}"
+        );
+        let (current, _, _) = pinball(engine, client.pid);
+        tag(engine, &mut client, current);
+        assert_eq!(pinball(engine, client.pid).1, 3);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_saved_pinball_game_ends_if_the_player_is_not_in_the_arena() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "wanderer");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        // Out of the arena some other way (a staff teleport), then a relog.
+        engine.harness_telejump(client.pid, 3222, 0, 3218);
+        ticks(engine, &mut client, 3);
+        cheat(&mut client, "~macro_event_relog");
+        ticks(engine, &mut client, 5);
+        assert_eq!(varp(engine, client.pid, "macro_pinball_var"), 0);
+        assert_eq!(mapsquare(engine, client.pid), (50, 50));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}

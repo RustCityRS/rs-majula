@@ -189,7 +189,9 @@ if_openoverlay(null);
 ~macro_event_give_gift(^macro_pinball);
 
 // 2011 kept a player's game over a log out: recording jbvD7_HZBbQ @ 2:55-2:58
-// logs in to "Congratulations - you can now leave the arena." again.
+// logs in to "Congratulations - you can now leave the arena." again. Its
+// state, varp 727 macro_pinball_var, is saved (scope=perm) for that: unsaved,
+// a relog lost the score and left only the exit working.
 [proc,pinball_login]
 %macro_event = ^macro_pinball;
 if_openoverlay(pinball_interface);
