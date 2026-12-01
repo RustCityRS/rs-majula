@@ -5,12 +5,16 @@
 //! (obj_wear_skill_requirements) checks. 289 checks a list of 345 objs by
 //! name, so 2011's other weapons and armour -- the abyssal whip (Attack 70),
 //! the staff of light (Attack and Magic 75) -- could be worn at any level.
-//! Each case clicks Wield on the item in backpack slot 0 (`IF_BUTTON2`), as
-//! the client does, with chosen stats.
+//! Its quest requirements (params 743-748, quest-list ids, as clientscript 930
+//! reads them) and special ones (param_741, clientscript 933) are checked
+//! too: the dragon scimitar needs Monkey Madness, a Barbarian hasta its
+//! smithing lesson. Each case clicks Wield on the item in backpack slot 0
+//! (`IF_BUTTON2`), as the client does, with chosen stats and vars.
 
 #![cfg(since_647)]
 
 use rs_engine::Engine;
+use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_ver::TypeId;
@@ -23,6 +27,8 @@ const ATTACK: usize = 0;
 const DEFENCE: usize = 1;
 const STRENGTH: usize = 2;
 const MAGIC: usize = 6;
+/// %mm_main: Monkey Madness's progress; the quest list counts 9 complete.
+const MM_MAIN: u16 = 365;
 
 fn obj(engine: &Engine, name: &str) -> TypeId {
     engine
@@ -37,6 +43,16 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 /// Wield on `name` in backpack slot 0, and returns whether it is still in
 /// the backpack and the game messages the click sent.
 fn wield(engine: &mut Engine, name: &str, levels: &[(usize, u16)]) -> (bool, Vec<String>) {
+    wield_with(engine, name, levels, &[])
+}
+
+/// As `wield`, with the varps in `vars` set first.
+fn wield_with(
+    engine: &mut Engine,
+    name: &str,
+    levels: &[(usize, u16)],
+    vars: &[(u16, i32)],
+) -> (bool, Vec<String>) {
     let item = obj(engine, name);
     engine.harness_reset();
     let _ = engine.script_errors.take();
@@ -51,6 +67,9 @@ fn wield(engine: &mut Engine, name: &str, levels: &[(usize, u16)]) -> (bool, Vec
             .map_or(99, |(_, l)| *l);
         player.stats.base_levels[stat] = level;
         player.stats.levels[stat] = level;
+    }
+    for (varp, value) in vars {
+        player.vars.set(*varp, VarValue::Int(*value));
     }
     player.invs.get_mut(&inv).expect("backpack").set(0, item, 1);
     forget_calls();
@@ -90,8 +109,9 @@ fn the_staff_of_light_needs_attack_and_magic_75() {
         let (kept, mes) = wield(engine, "staff_of_light", &[(MAGIC, 74)]);
         assert!(kept, "no staff at Magic 74");
         assert!(
-            mes.iter().any(|m| m
-                .contains("You need to have an Attack level of 75 and a Magic level of 75.")),
+            mes.iter()
+                .any(|m| m
+                    .contains("You need to have an Attack level of 75 and a Magic level of 75.")),
             "names both requirements: {mes:?}"
         );
         let (kept, _) = wield(engine, "staff_of_light", &[(ATTACK, 74)]);
@@ -106,7 +126,45 @@ fn the_staff_of_light_needs_attack_and_magic_75() {
 fn an_item_without_requirements_is_worn_at_level_1() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let (kept, mes) = wield(engine, "bronze_dagger", &[(ATTACK, 1), (DEFENCE, 1), (STRENGTH, 1)]);
+        let (kept, mes) = wield(
+            engine,
+            "bronze_dagger",
+            &[(ATTACK, 1), (DEFENCE, 1), (STRENGTH, 1)],
+        );
         assert!(!kept, "wielded: {mes:?}");
+    });
+}
+
+/// The dragon scimitar needs Monkey Madness (quest-list id 73, param_743):
+/// refused at 99 without it, naming the quest; wielded once %mm_main is 9.
+#[test]
+fn the_dragon_scimitar_needs_monkey_madness() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (kept, mes) = wield(engine, "dragon_scimitar", &[]);
+        assert!(kept, "no scimitar without Monkey Madness");
+        assert!(
+            mes.iter()
+                .any(|m| m.contains("You need to complete Monkey Madness first.")),
+            "names the quest: {mes:?}"
+        );
+        let (kept, mes) = wield_with(engine, "dragon_scimitar", &[], &[(MM_MAIN, 9)]);
+        assert!(!kept, "wielded after Monkey Madness: {mes:?}");
+    });
+}
+
+/// A Barbarian hasta's special requirement (param_741 2) is the hasta
+/// smithing lesson: without it, refused even at 99.
+#[test]
+fn a_hasta_needs_its_smithing_lesson() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (kept, mes) = wield(engine, "brut_rune_spear", &[]);
+        assert!(kept, "no hasta without the lesson");
+        assert!(
+            mes.iter()
+                .any(|m| m.contains("You have not earned the right to wear this yet.")),
+            "refused: {mes:?}"
+        );
     });
 }
