@@ -21,10 +21,14 @@
 if_openmain(quest_intro);
 if_settext(quest_intro:quest_field, struct_param($quest, param_845));
 if_settext(quest_intro:start_point_field, struct_param($quest, param_948));
-// Start requirements: every quest that opens this window so far has none, and its recording
-// shows "None.". How 2011 listed real requirements (its structs' param_859 quests and
-// param_871 skill/level pairs) is not known yet.
+// Start requirements: "None." for a quest without any (Cook's and Ernest's recordings). A skill
+// level shows as "Level 5 Crafting": Gunnar's Ground's window, 2010-09-21 (YouTube 0Znx_CUB3VM,
+// 43.5s), from its struct's param_871 (the stat) and param_872 (the level). How 2011 listed
+// quests needed (param_859) or more than one skill is not known yet.
 def_string $requirements = "None.";
+if (struct_param($quest, param_872) > 0) {
+    $requirements = "Level <tostring(struct_param($quest, param_872))> <~stat_name(struct_param($quest, param_871))>";
+}
 if_settext(quest_intro:req_field, $requirements);
 runclientscript("script2827($requirements)");
 if_settext(quest_intro:combat_field, struct_param($quest, param_950));

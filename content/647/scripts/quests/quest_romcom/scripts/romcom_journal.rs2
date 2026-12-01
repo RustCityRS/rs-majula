@@ -1,0 +1,50 @@
+// Gunnar's Ground's journal, View on the quest list's row (quest_list.rs2), its name the cache's
+// (quest 179). Void's, unconfirmed: void-634's GunnarsGround.kt, word for word (its "<navy>" as
+// @dbl@, "<maroon>" as @dre@, "<str>" as @str@, a line each between |). No 2011 recording of
+// the journal has been found. Each step is struck through once passed, as void-634 does.
+[label,questlist_romcom]
+def_string $text;
+if (%romcom_quest = ^romcom_not_started) {
+    $text = "@dbl@I can start this quest by talking to @dre@Dororan, @dbl@the dwarf|@dbl@just outside the @dre@barbarian village.";
+} else if (%romcom_quest = ^romcom_started) {
+    $text = "@dbl@I met an unhappy dwarf named @dre@Dororan @dbl@just outside the|@dre@barbarian village.";
+} else {
+    $text = "@str@I met an unhappy dwarf named Dororan just outside the|@str@barbarian village.|";
+    if (%romcom_quest = ^romcom_love_poem | %romcom_quest = ^romcom_jeffery_ring) {
+        $text = append($text, "@dre@Dororan @dbl@outside the @dre@barbarian village, @dbl@wants me to bring him a|@dre@Gold ring @dbl@he Specifically wants a ring from @dre@Jeffery @dbl@in @dre@Edgeville.|@dbl@Items I need:|");
+        if (inv_total(inv, romcom_quest_ring) > 0) {
+            $text = append($text, "@str@Ring from Jeffery");
+        } else {
+            $text = append($text, "@dre@Ring from Jeffery");
+        }
+    } else {
+        $text = append($text, "@str@Dororan, outside the barbarian village, wants me to bring him|@str@a gold ring he Specifically wants a ring from Jeffery in Edgeville.|");
+        $text = append($text, ~romcom_journal_steps);
+    }
+}
+~quest_journal("Gunnar's Ground", $text);
+
+// The steps from the engraving on: struck through once passed, the current one coloured.
+[proc,romcom_journal_steps]()(string)
+if (%romcom_quest = ^romcom_engrave) {
+    return("@dbl@Dororan wants me to engrave the words |@dbl@'Gudrun the Fair, Gudrun the Fiery' onto the @dre@gold ring @dbl@with a @dre@chisel.");
+}
+def_string $text = "@str@Dororan wants me to engrave the words |@str@'Gudrun the Fair, Gudrun the Fiery' onto the gold ring with a chisel.|";
+if (%romcom_quest = ^romcom_engraved_ring) {
+    return(append($text, "@dbl@I need to show the @dre@engraved ring @dbl@to @dre@Dororan, @dbl@outside|@dbl@the @dre@barbarian village."));
+}
+$text = append($text, "@str@I need to show the engraved ring to Dororan,|@str@outside the barbarian village.|");
+if (%romcom_quest = ^romcom_show_gudrun) {
+    return(append($text, "@dbl@Dororan wants me to take the @dre@engraved ring @dbl@to @dre@Gudrun|@dbl@in the @dre@barbarian village|@dbl@He asked that I not reveal that he is a dwarf just yet.|"));
+}
+$text = append($text, "@str@Dororan wants me to take the engraved ring to Gudrun|@str@in the barbarian village|@str@He asked that I not reveal that he is a dwarf just yet.|");
+if (%romcom_quest = ^romcom_meet_chieftain) {
+    return(append($text, "@dbl@Gudrun says that her father, @dre@Gunthor, @dbl@would never allow her to|@dbl@have a relationship with an outsider. She wondered if I could|@dbl@convince him otherwise. He can be found at the @dre@longhouse @dbl@in the|@dre@barbarian village.|"));
+}
+$text = append($text, "@str@Gudrun says that her father, Gunthor, would never allow her to|@str@have a relationship with an outsider. She wondered if I could|@str@convince him otherwise. He can be found at the longhouse in the|@str@barbarian village.|");
+if (%romcom_quest = ^romcom_tell_gudrun) {
+    return(append($text, "@dbl@Gunthor was not accommodating. He told me to ask @dre@Gudrun|@dbl@in the @dre@barbarian village @dbl@what someone called Gunnar would think.|"));
+}
+$text = append($text, "@str@Gunthor was not accommodating. He told me to ask Gudrun|@str@in the barbarian village what someone called Gunnar would think.|");
+// Later steps come with the poem.
+return(append($text, "@dbl@Gudrun suggested I see if @dre@Dororan, @dbl@outside the|@dre@barbarian village, @dbl@can think of anything to help convince Gunthor.|"));
