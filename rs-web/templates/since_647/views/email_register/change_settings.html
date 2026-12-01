@@ -1,0 +1,18 @@
+{#- m=email-register/change_settings.ws: the registered address. Never
+    captured logged in; see frame.html. -#}
+{% from "views/email_register/frame.html" import frame, heading, status_line, notices %}
+{% call frame("Email Settings") %}
+                  <p>&nbsp;</p>
+{{ heading("Email Settings", "icon_settings2.gif", "The Email settings icon") }}
+                  <p>{{ status_line(reg) }}</p>
+                  <br>
+{{ notices(message, error) }}
+{%- if reg.email %}
+                  <p>The address we use to contact you is <b>{{ reg.email }}</b>. You can <a href="/secure/m=email-register/set_address.ws">change the address we use to contact you</a>.</p>
+{%- else %}
+                  <p>To register your email address, <a href="/secure/m=email-register/set_address.ws">click here</a>.</p>
+{%- endif %}
+{%- if reg.pending and reg.waiting %}
+                  <p>A code for <b>{{ reg.pending }}</b> is waiting to be entered on the <a href="/secure/m=email-register/enter_code.ws">Enter Code</a> page. If you need us to send a new code, click <a href="/secure/m=email-register/resend_codes.ws?type=address">here</a>.</p>
+{%- endif %}
+{% endcall %}

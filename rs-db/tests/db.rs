@@ -123,7 +123,7 @@ async fn players_see_change_export_and_delete_their_account(pool: PgPool) {
         "{json}"
     );
     assert!(!json.contains("argon2id"), "{json}");
-    assert!(json.contains(r#""email_status": 3"#), "{json}");
+    assert!(json.contains(r#""email_status": 0"#), "{json}");
     assert!(
         json.contains(r#""name": "Spoons""#) && json.contains(r#""friend": "Test 43""#),
         "{json}"
@@ -246,7 +246,8 @@ async fn new_accounts_get_lobby_details_that_staff_can_change(pool: PgPool) {
     assert_eq!(account.display_name, player(42).display_name);
     assert_eq!(account.gender, None);
     assert!(!account.subscribed && !account.underage && account.account_guardian);
-    assert_eq!(account.email_status, 3);
+    // Unregistered, as every account starts.
+    assert_eq!(account.email_status, 0);
     assert_eq!(
         (account.members_until_ms, account.date_of_birth_days),
         (None, None)
@@ -4597,4 +4598,153 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
         .unwrap();
     assert!(!db.name_taken(&held).await.unwrap());
     assert!(db.claim_display_name(43, &held).await.unwrap());
+}
+
+/// The player row `name_hash` was given.
+async fn player_id(pool: &PgPool, name_hash: u64) -> i64 {
+    sqlx::query_scalar("SELECT id FROM players WHERE name_hash = $1")
+        .bind(name_hash as i64)
+        .fetch_one(pool)
+        .await
+        .unwrap()
+}
+
+/// 2011's statuses: Unregistered, then Pending Confirmation once an address
+/// is entered, then Registered once its code is. Changing the address keeps
+/// the old one registered until the new code is entered.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn email_registration_moves_through_2011s_statuses(pool: PgPool) {
+    use rs_db::email_status::{PENDING, REGISTERED, UNREGISTERED};
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&player(42)).await.unwrap();
+    let id = player_id(&pool, 42).await;
+    let reg = |db: Db| async move { db.email_registration(id).await.unwrap().unwrap() };
+
+    let fresh = reg(db.clone()).await;
+    assert_eq!(
+        (fresh.status, fresh.email, fresh.pending),
+        (UNREGISTERED, None, None)
+    );
+    assert_eq!((fresh.code_hash, fresh.sent_secs_ago), (None, None));
+    assert!(db.email_registration(id + 1).await.unwrap().is_none());
+
+    // The email says when its code runs out.
+    let expiry = db.email_code_expiry(48).await.unwrap();
+    let now: i64 = sqlx::query_scalar("SELECT extract(epoch FROM now())::bigint")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert!((expiry.until - now - 48 * 3600).abs() <= 5, "{expiry:?}");
+    assert!(
+        expiry.says.ends_with(" UTC") && expiry.says.contains(" at "),
+        "{expiry:?}"
+    );
+    let until = expiry.until;
+
+    assert!(
+        db.begin_email_registration(id, "Zezima@Example.com", "hash1", until)
+            .await
+            .unwrap()
+    );
+    let pending = reg(db.clone()).await;
+    assert_eq!(pending.status, PENDING);
+    assert_eq!(pending.pending.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(pending.code_hash.as_deref(), Some("hash1"));
+    assert!(matches!(pending.sent_secs_ago, Some(0..=5)), "{pending:?}");
+    // enter_code.ws finds it by the address, in any case.
+    let found = db
+        .pending_email_codes("zezima@example.COM", 5)
+        .await
+        .unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(
+        (found[0].player_id, found[0].code_hash.as_str()),
+        (id, "hash1")
+    );
+    assert!(
+        db.pending_email_codes("other@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+
+    // Only the code still waiting registers it.
+    assert_eq!(db.confirm_email(id, "hash0").await.unwrap(), None);
+    assert_eq!(reg(db.clone()).await.status, PENDING);
+    assert_eq!(
+        db.confirm_email(id, "hash1").await.unwrap().as_deref(),
+        Some("Zezima@Example.com")
+    );
+    let registered = reg(db.clone()).await;
+    assert_eq!(registered.status, REGISTERED);
+    assert_eq!(registered.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!((registered.pending, registered.code_hash), (None, None));
+    assert_eq!(db.confirm_email(id, "hash1").await.unwrap(), None);
+
+    // A new address: still Registered, with the old one, until its code.
+    db.begin_email_registration(id, "new@example.com", "hash2", until)
+        .await
+        .unwrap();
+    let changing = reg(db.clone()).await;
+    assert_eq!(changing.status, REGISTERED);
+    assert_eq!(changing.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(changing.pending.as_deref(), Some("new@example.com"));
+    assert_eq!(
+        db.confirm_email(id, "hash2").await.unwrap().as_deref(),
+        Some("new@example.com")
+    );
+
+    // A code that has run out does nothing, and isn't offered.
+    db.create_player(&player(43)).await.unwrap();
+    let other = player_id(&pool, 43).await;
+    db.begin_email_registration(other, "late@example.com", "hash3", now - 1)
+        .await
+        .unwrap();
+    let late = db.email_registration(other).await.unwrap().unwrap();
+    assert_eq!((late.status, late.code_hash), (PENDING, None));
+    assert_eq!(db.confirm_email(other, "hash3").await.unwrap(), None);
+    assert!(
+        db.pending_email_codes("late@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        !db.begin_email_registration(other + 100, "x@example.com", "h", until)
+            .await
+            .unwrap()
+    );
+
+    // Before November 2010 two accounts could share an address: both codes
+    // are offered, the newest first.
+    db.create_player(&player(44)).await.unwrap();
+    db.create_player(&player(45)).await.unwrap();
+    let (first, second) = (player_id(&pool, 44).await, player_id(&pool, 45).await);
+    for (player, hash) in [(first, "hash4"), (second, "hash5")] {
+        db.begin_email_registration(player, "Shared@example.com", hash, until)
+            .await
+            .unwrap();
+    }
+    let shared = db
+        .pending_email_codes("shared@example.com", 5)
+        .await
+        .unwrap();
+    let ids: Vec<_> = shared.iter().map(|c| c.player_id).collect();
+    assert_eq!(ids, [second, first]);
+    assert_eq!(
+        db.pending_email_codes("shared@example.com", 1)
+            .await
+            .unwrap()
+            .len(),
+        1
+    );
+
+    // The column only holds the client's five values.
+    assert!(
+        sqlx::query("UPDATE account_details SET email_status = 5")
+            .execute(&pool)
+            .await
+            .is_err()
+    );
 }

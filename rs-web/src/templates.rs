@@ -469,6 +469,138 @@ mod tests {
         assert!(personal.contains(">Log Out</span>"));
     }
 
+    /// The 2011 email registration pages: the Email Help page's frame, the
+    /// lobby's words for each status, and the sign-up's email rows at 647.
+    #[test]
+    fn email_pages_render_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "https://runescape.example",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let reg = |status: i16, email: Option<&str>, pending: Option<&str>, waiting: bool| {
+            minijinja::context! {
+                status, email, pending, registered => status == 3, waiting,
+            }
+        };
+        let set = render(
+            "views/email_register/set_address.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(0, None, None, false), message => (),
+                error => "Please ensure both Email addresses match.", code_hours => 48,
+            },
+        );
+        assert!(
+            set.contains("<h1 class=\"plaque\"> Email Registration </h1>"),
+            "{set}"
+        );
+        assert!(set.contains("You do not currently have an email address registered."));
+        assert!(set.contains("<p class=\"error\">Please ensure both Email addresses match.</p>"));
+        assert!(set.contains("action=\"/secure/m=email-register/set_address.ws\""));
+        assert!(set.contains("name=\"email2\""));
+        assert!(set.contains("/img/main/account_management/icon_register2.gif"));
+        assert!(set.contains(">Log Out</span>"));
+
+        // enter_code.ws is the plain "Jagex Ltd." page, open to anyone.
+        let code = render(
+            "views/email_register/enter_code.html",
+            minijinja::context! { address => "z@example.com", message => (), error => "Wrong." },
+        );
+        assert!(code.contains("<title>Jagex Ltd.</title>"), "{code}");
+        assert!(code.contains("@import url(\"/css/jagex/global-43.css\");"));
+        assert!(code.contains("<body id='register_address'>"));
+        assert!(code.contains("Email Verification"));
+        assert!(code.contains("<form action=\"./submit_code.ws\" method=\"post\""));
+        assert!(code.contains("value=\"z@example.com\" size=\"40\" name=\"address\""));
+        assert!(code.contains("value=\"\" size=\"40\" name=\"code\""));
+        assert!(code.contains("<span class=\"err_msg\">Wrong.</span>"));
+        assert!(code.contains("href=\"./resend_codes.ws?type=address\""));
+        assert!(!code.contains("runescape.com"), "links stay on this site");
+        let done = render(
+            "views/email_register/submit_code.html",
+            minijinja::context! { address => "z@example.com", message => "Thank you.", error => () },
+        );
+        assert!(
+            done.contains("<span class=\"address\">z@example.com</span>"),
+            "{done}"
+        );
+        let resent = render(
+            "views/email_register/resend_codes.html",
+            minijinja::context! { address => (), message => "None waiting.", error => () },
+        );
+        assert!(resent.contains("None waiting.") && resent.contains("./set_address.ws"));
+
+        let settings = render(
+            "views/email_register/change_settings.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(3, Some("z@example.com"), None, false),
+                message => (), error => (), code_hours => 48,
+            },
+        );
+        assert!(
+            settings.contains("Your email address is now registered."),
+            "{settings}"
+        );
+        assert!(settings.contains("The address we use to contact you is <b>z@example.com</b>."));
+        let gone = render(
+            "views/email_register/change_settings.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(4, None, None, false),
+                message => (), error => (), code_hours => 48,
+            },
+        );
+        assert!(gone.contains("Your account no longer has a registered email address."));
+
+        let mail = render(
+            "views/email_register/code_email.txt",
+            minijinja::context! {
+                name => "Zezima", address => "z@example.com", code => "ABCD-EFGH-JKLM",
+                expires => "3 December 2026 at 14:05 UTC",
+            },
+        );
+        assert!(mail.contains("Hello Zezima,"), "{mail}");
+        assert!(mail.contains("this email address, z@example.com,"));
+        assert!(mail.contains("\nABCD-EFGH-JKLM\n"));
+        assert!(mail.contains(
+            "https://runescape.example/secure/m=email-register/enter_code.ws before 3 December 2026 at 14:05 UTC."
+        ));
+
+        let signup = render(
+            "views/create/password.html",
+            minijinja::context! {
+                username => "Zezima", error => (), turnstile => (), ask_email => true,
+                email => "z@example.com",
+            },
+        );
+        assert!(
+            signup.contains("name=\"email\" value=\"z@example.com\""),
+            "{signup}"
+        );
+        assert!(signup.contains("name=\"email2\" value=\"\""));
+        let old = render(
+            "views/create/password.html",
+            minijinja::context! { username => "Zezima", error => (), turnstile => (), ask_email => false },
+        );
+        assert!(!old.contains("name=\"email\""));
+        let finish = render(
+            "views/create/finish.html",
+            minijinja::context! { email => "z@example.com", email_sent => true },
+        );
+        assert!(
+            finish.contains("We have sent a code to z@example.com."),
+            "{finish}"
+        );
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]
