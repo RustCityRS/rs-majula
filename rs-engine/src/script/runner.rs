@@ -10,6 +10,7 @@ use rs_vm::state::*;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ScriptError, vm};
+use std::borrow::Cow;
 use std::sync::Arc;
 use tracing::error;
 
@@ -57,7 +58,27 @@ impl Engine {
         t: Option<i32>,
         c: Option<i32>,
     ) -> Option<Arc<Script>> {
-        self.scripts.get_by_trigger(trigger as i32, t, c).cloned()
+        self.scripts
+            .get_by_trigger_named(trigger as i32, t, c, |com| self.script_component_name(com))
+            .cloned()
+    }
+
+    /// Component `com`'s name as scripts write it (`interface:component`), for a lookup under a
+    /// key that components of several interfaces share (see [`ScriptProvider::components`]):
+    /// the script found must be the one written for this component. Before this, Accept on
+    /// 2011's trade screen (335:16) ran Summoning's
+    /// `[if_button1,lore_pouch_creation_combined:lore_pouch_layer]` (79:16). None before 530,
+    /// where a component's id is all of its key.
+    fn script_component_name(&self, com: i32) -> Option<Cow<'_, str>> {
+        #[cfg(since_530)]
+        {
+            Some(self.layout.component_name(com))
+        }
+        #[cfg(before_530)]
+        {
+            let _ = com;
+            None
+        }
     }
 
     /// Whether `trigger` has a script for type `t` itself, or (with no `t`)
@@ -67,12 +88,17 @@ impl Engine {
     /// [`script_by_key`]: Self::script_by_key
     pub fn has_script_for(&self, trigger: ServerTriggerType, t: Option<i32>, c: i32) -> bool {
         let base = trigger as i32;
-        let key = match t {
-            Some(t) => ScriptProvider::type_key(base, t),
-            None if c != -1 => ScriptProvider::category_key(base, c),
-            None => return false,
-        };
-        self.scripts.get_by_lookup(key).is_some()
+        match t {
+            Some(t) => self
+                .scripts
+                .get_by_type(base, t, |com| self.script_component_name(com))
+                .is_some(),
+            None if c != -1 => self
+                .scripts
+                .get_by_lookup(ScriptProvider::category_key(base, c))
+                .is_some(),
+            None => false,
+        }
     }
 
     /// Executes a single RuneScript VM invocation against the given script state.
