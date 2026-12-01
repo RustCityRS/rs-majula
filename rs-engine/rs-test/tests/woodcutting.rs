@@ -406,3 +406,65 @@ fn loc_here(engine: &Engine, id: TypeId, x: u16, z: u16) -> bool {
         .and_then(|zone| zone.get_loc(x, z, id))
         .is_some()
 }
+
+/// Lumbridge Swamp's 2011 swamp trees (wiki "Swamp tree" rev 556490, 2011-03-23: Woodcutting 1, 25 xp,
+/// normal logs, "the equivalent of dead trees and normal trees") give logs and fall at once, as
+/// normal trees do, each to the stump cache 786 names after it. One of each of the 8 types the map
+/// places: (tree, its tile, its stump).
+#[cfg(since_647)]
+#[test]
+fn lumbridge_swamp_trees_give_logs_and_fall_to_their_stumps() {
+    for (tree, at, stump) in [
+        (
+            "swamp_lumb_medium_tree2",
+            (3174, 3194),
+            "swamp_lumb_medium_tree2_stump",
+        ),
+        (
+            "swamp_lumb_medium_tree3",
+            (3178, 3168),
+            "swamp_lumb_medium_tree2_stump",
+        ),
+        (
+            "swamp_lumb_treesmall1_1x1",
+            (3167, 3178),
+            "swamp_lumb_treesmall1_1x1_stump",
+        ),
+        (
+            "swamp_lumb_treesmall1_v2",
+            (3235, 3185),
+            "swamp_lumb_treesmall1_v2_stump",
+        ),
+        (
+            "swamp_lumb_treesmall2_1x1",
+            (3179, 3158),
+            "swamp_lumb_treesmall2_1x1_stump",
+        ),
+        (
+            "swamp_lumb_treesmall2_v2",
+            (3216, 3194),
+            "swamp_lumb_treesmall2_v2_stump",
+        ),
+        (
+            "swamp_lumb_treesmall3_v2",
+            (3162, 3179),
+            "swamp_lumb_treesmall3_v2_stump",
+        ),
+        (
+            "swamp_lumb_deadtree_small",
+            (3154, 3179),
+            "swamp_lumb_treesmall1_v2_stump",
+        ),
+    ] {
+        chop(Chop {
+            tree,
+            at,
+            level: 1,
+            hatchet: "bronze_axe",
+            product: Some("logs"),
+            exp: 250,
+            said: "You get some logs.",
+            falls_to: Some(stump),
+        });
+    }
+}
