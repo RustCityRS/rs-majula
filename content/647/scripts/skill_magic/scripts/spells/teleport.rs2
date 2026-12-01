@@ -174,3 +174,19 @@ if(inv_total(inv, thanainabarrel) > 0) {
     return (true);
 }
 return(true);
+
+// The fairy teleport: Lost City's shed (quest_zanaris.rs2). Void-634's "fairy" teleport
+// (Teleport.kt and teleport.*.toml: seq 3265 and spotanim 2670 with synth 1098 for three ticks,
+// then seq 3266 and spotanim 2671 on landing), all in cache 786. A 2011 recording (YouTube
+// gd264oVjcV8, 2011-04-17, 410s) shows the crouch and sparkles; the ids are Void's.
+[proc,player_teleport_fairy](coord $coord)
+if_close;
+p_stopaction;
+sound_synth(ft_fairy_teleport, 1, 0);
+anim(human_fairy_vanish, 0);
+spotanim_pl(spotanim_2670, 0, 0);
+p_delay(2);
+~p_telejump_safe($coord);
+p_delay(0);
+anim(human_fairy_appear, 0);
+spotanim_pl(spotanim_2671, 0, 0);
