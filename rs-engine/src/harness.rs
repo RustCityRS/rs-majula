@@ -1039,6 +1039,13 @@ impl Engine {
         self.stockmarket_update(rs_util::base37::to_userhash(username), slot, value)
     }
 
+    /// Gives the world the Grand Exchange guide prices `prices`, (obj,
+    /// price), as the database does when the world connects.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_prices(&mut self, prices: &[(u16, i32)]) {
+        self.stockmarket_prices_read(prices.to_vec());
+    }
+
     /// The Grand Exchange slots player `pid` holds.
     #[cfg(all(since_647, before_742))]
     pub fn harness_stockmarket(&self, pid: u16) -> [crate::stockmarket::StockSlot; 6] {

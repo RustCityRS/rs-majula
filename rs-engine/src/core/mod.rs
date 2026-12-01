@@ -182,6 +182,10 @@ pub struct Engine {
     pub ether_ready: bool,
     #[cfg(since_647)]
     pub world_list: WorldList,
+    /// The Grand Exchange's guide prices by obj, read from the database each
+    /// time this world connects (see [`crate::stockmarket::guide_price`]).
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_prices: FxHashMap<u16, i32>,
     pub pending_logins: Vec<PendingLogin>,
     pub next_login_id: u32,
     pub login_failures: FxHashMap<IpAddr, LoginFailures>,
@@ -379,6 +383,8 @@ impl Engine {
             ether_ready: false,
             #[cfg(since_647)]
             world_list: world_list(Vec::new()),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_prices: FxHashMap::default(),
             pending_logins: Vec::new(),
             next_login_id: 0,
             login_failures: FxHashMap::default(),

@@ -4629,3 +4629,20 @@ async fn stockmarket_slots_go_with_the_save(pool: PgPool) {
     );
     assert_eq!(db.load_save(42).await.unwrap().unwrap().stockmarket, None);
 }
+
+/// The Grand Exchange's guide prices are 2011-05-12's (migration 0053): one
+/// for each of the 3,415 objs cache 786 lists on the exchange
+/// (`stockmarket=yes`). Coal is 214 gp, a rune scimitar 15,300 gp and a red
+/// partyhat 1,400,000,000 gp on the RuneScape Wiki's history for that day.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn the_guide_prices_are_2011_05_12s(pool: PgPool) {
+    let db = Db::from_pool(pool);
+    let prices: BTreeMap<i32, i32> = db.stockmarket_prices().await.unwrap().into_iter().collect();
+    assert_eq!(prices.len(), 3415);
+    assert_eq!(prices.get(&453), Some(&214), "coal");
+    assert_eq!(prices.get(&1333), Some(&15_300), "rune scimitar");
+    assert_eq!(prices.get(&1038), Some(&1_400_000_000), "red partyhat");
+    assert_eq!(prices.get(&995), None, "coins are not on the exchange");
+    assert!(prices.values().all(|&p| p > 0));
+}

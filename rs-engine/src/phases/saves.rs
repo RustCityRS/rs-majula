@@ -77,6 +77,7 @@ impl Engine {
     /// * `SessionsLost` -- removes, unsaved, online players whose sessions
     ///   another world took over.
     /// * `Lease` -- renews this world's lease (see `Engine::fence`).
+    /// * `StockmarketPrices` -- replaces the Grand Exchange's guide prices.
     /// * `Muted` -- a moderator's mute took: mutes the player if online here.
     /// * `Sanctions` -- syncs online players' mutes with the database and
     ///   logs out banned players, so what was done elsewhere reaches them.
@@ -98,6 +99,8 @@ impl Engine {
             match msg {
                 #[cfg(since_647)]
                 DbResponse::Worlds(worlds) => self.world_list = world_list(worlds),
+                #[cfg(all(since_647, before_742))]
+                DbResponse::StockmarketPrices(prices) => self.stockmarket_prices_read(prices),
                 DbResponse::DbReady => {
                     self.db_ready = true;
                     info!("DB ready - logins enabled");
