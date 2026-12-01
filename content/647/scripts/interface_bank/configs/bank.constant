@@ -1,6 +1,11 @@
 ^bank_total_slots = 240
-// 2011: 68 for free players (2011 wiki; 78 with a registered email since 4
-// August 2010, which 2011's client shows when varc 1324 is past 2, set by
-// nothing known yet); 289's 60.
+// 2011's: "Bank" rev 520675 (21 May 2011): free players have 78 spaces "provided they
+// have registered an e-mail address, otherwise the limit is still 68" (since 4 August
+// 2010); members 516. Cache 786's client (proc bank_v2_get_size, script3287) shows 516
+// and 78 when varclient_1324, the account's email status, is above 2 (registered, or no
+// longer registered), and 10 fewer otherwise. The server sends that status at login.
+// 289's 60.
 // ^bank_free_slots = 60
 ^bank_free_slots = 68
+^bank_member_slots = 506
+^bank_email_slots = 10
