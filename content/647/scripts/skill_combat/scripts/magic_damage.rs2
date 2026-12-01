@@ -1,0 +1,23 @@
+// 2011's Magic Damage bonus: worn equipment's "Magic Damage: +x%" (the
+// equipment stats window) raises a spell's max hit by that percent. The 2011
+// wiki's "Magic Damage" page (rev 541652, 2011-05-10) gives the boosted max
+// hit as floor(base * (1 + the boosts)) plus flat bonuses, with the chaos
+// gauntlets' bolt bonus and Charge inside the base, and lists the equipment
+// that shows it: the staff of light 15%, Ahrim's staff, the Ancient staff,
+// the master wand, Zuriel's staff and the void knight mace 10%, the Chaotic
+// staff 20%, the Gravite staff 5%, and the arcane pulse, blast and stream
+// necklaces 5%, 10% and 15%. Each obj carries its percent as the server-only
+// param `magicdamage`. Boosts that only work against a Slayer task or in
+// Castle Wars, and the 3% per boosted Magic level, are not here.
+[proc,worn_magicdamage]()(int)
+def_int $total = 0;
+def_int $size = inv_size(worn);
+def_int $i = 0;
+while ($i < $size) {
+    def_obj $obj = inv_getobj(worn, $i);
+    if ($obj ! null) {
+        $total = add($total, oc_param($obj, magicdamage));
+    }
+    $i = add($i, 1);
+}
+return($total);
