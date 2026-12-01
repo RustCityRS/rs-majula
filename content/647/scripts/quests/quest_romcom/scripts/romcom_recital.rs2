@@ -1,0 +1,323 @@
+// Gunnar's Ground: Gudrun recites the poem to her father, and the quest ends (stages poem,
+// recital, gunnars_ground, complete).
+//
+// The recital runs in a copy of the village, as 2011's did: the recordings load a map going in
+// and coming out (g6Z_9M3a_ig @657-661s and @741-742.5s, 2011-02-22). The camera is 2011's own:
+// cache 786's clientscript romcom_recital2 (2740), run by overlay 203 romcom_recital2_overlay on
+// load and whenever varc %tutorial3_cutscene_tracker changes. Its points are tiles of the
+// player's 64x64 square (~coord_0_0), and they fit void-634's actors' tiles in square 48_53 moved
+// 24 tiles east: void-634's door camera (7,38) is the script's (31,37)-(31,39), its recital camera
+// (7,27) looking at (7,34) the script's (31,27) looking at (31,33), its last (12,29) the script's
+// (36,29). So the copy puts square 48_53's zones three zones east in its own square
+// (~romcom_recital_enter). Step 50, a fifth shot, is not seen in any recording: unused.
+// During it the minimap is black (0Znx_CUB3VM @601.5s), as in Unstable Foundations' cutscenes.
+// The top row of side tabs is hidden there too; that is not done here (no proc for it yet).
+//
+// Sources as in romcom_dororan.rs2; the recordings here: 0Znx_CUB3VM (2010-09-21),
+// ZMMTaQDWxX8 (2010-09-22), G8Kdc35h1ZU (2010-09-25), PVOWfhkUXhQ (2010-09-28), lqenNO3FvnM
+// (2010-10-14), QX0kVzHjE2s (2010-11-13), kkoN7TlJQuI (2010-12-25), Uvdsd59xq1s (2011-02-13),
+// g6Z_9M3a_ig (2011-02-22), WyN5AP9LpWY (2011-03-28). Actors' tiles, facings and animations are
+// void-634's (Gudrun.kt), unconfirmed except where the camera script or a frame bears them out.
+
+// Gudrun shown the poem. 2011's: PVOWfhkUXhQ @193.9s, g6Z_9M3a_ig @643.1-653.9s, Uvdsd59xq1s
+// @269.3s, lqenNO3FvnM @302.0-318.9s, WyN5AP9LpWY @490.0s.
+[label,romcom_gudrun_poem]
+if (inv_total(inv, romcom_poem) = 0) {
+    // Void's, unconfirmed.
+    ~chatnpc("<p,quiz>What is it?");
+    ~chatplayer("<p,sad>I was meant to bring you a poem, but I seem to have mislaid it.");
+    return;
+}
+~chatnpc("<p,quiz>What have you got there?");
+~chatplayer("<p,happy>Another gift from your mysterious suitor.");
+~chatnpc("<p,quiz>A scroll?");
+~chatplayer("<p,neutral>It's a poem; a story to convince your father to settle down. You could recite it to him.");
+~chatnpc("<p,shock>Let me see that.");
+~objbox(romcom_poem, "You show Gudrun the poem.", 250, 0, 0);
+// lqenNO3FvnM @313.5s, read by eye (void-634: "'Gunnar's Ground'").
+~chatnpc("<p,neutral>'Gunnar's Ground.'");
+~chatnpc("<p,happy>Yes! I think this could work. I'll go to the longhouse right away!");
+inv_del(inv, romcom_poem, 1);
+%romcom_quest = ^romcom_recital;
+@romcom_recital_cutscene;
+
+// Talked to again before the recital ran its course (a logout in it): Void's, unconfirmed.
+[label,romcom_recital_retalk]
+~chatnpc("<p,quiz>Are you ready for the recital?");
+if (~p_choice2("Yes.", 1, "Not right now.", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes.");
+    @romcom_recital_cutscene;
+}
+~chatplayer("<p,neutral>Not right now.");
+
+// The tile of square 48_53's local (x, z) in the copy (see the top).
+[proc,romcom_recital_coord](int $x, int $z)(coord)
+return(region_getcoord(0, calc($x + 24), $z));
+
+// A copy of square 48_53, every level, three zones east in a region of its own. The player who
+// logs out in it comes back beside Gudrun and Dororan's spot (void-634's 3081,3416).
+[proc,romcom_recital_enter]
+region_create(4, 11, 8);
+region_setexitcoord(0_48_53_9_24);
+def_int $level = 0;
+def_int $a = 0;
+def_int $b = 0;
+while ($level < 4) {
+    $a = 0;
+    while ($a < 8) {
+        $b = 0;
+        while ($b < 8) {
+            region_set($level, calc(3 + $a), $b, movecoord(0_48_53_0_0, calc($a * 8), $level, calc($b * 8)), 0);
+            $b = calc($b + 1);
+        }
+        $a = calc($a + 1);
+    }
+    $level = calc($level + 1);
+}
+
+[proc,romcom_recital_open]
+minimap_toggle(2);
+if (getwindowmode = 1) {
+    if_opensub(romcom_recital2_overlay, toplevel:mainoverlay);
+} else {
+    if_opensub(romcom_recital2_overlay, toplevel_fullscreen:mainoverlay);
+}
+
+// The camera back (step 100: cam_smoothreset and a fade in), the overlay left a tick for it, as
+// uf_cutscene_end does.
+[proc,romcom_recital_close]
+%tutorial3_cutscene_tracker = 100;
+p_delay(1);
+%tutorial3_cutscene_tracker = 0;
+minimap_toggle(0);
+p_delay(0);
+if (getwindowmode = 1) {
+    if_closesub(toplevel:mainoverlay);
+} else {
+    if_closesub(toplevel_fullscreen:mainoverlay);
+}
+
+// Removes the recital npc of type $npc near the player, if there.
+[proc,romcom_recital_npc_del](npc $npc)
+if (npc_find(coord, $npc, 15, 0) = true) {
+    npc_del;
+}
+
+[label,romcom_recital_cutscene]
+~romcom_recital_open;
+// Step 1: fade out.
+%tutorial3_cutscene_tracker = 1;
+p_delay(1);
+~romcom_recital_enter;
+// Outside the longhouse: Dororan and the player lean on the door, facing north (void-634's).
+p_telejump(~romcom_recital_coord(6, 43));
+facesquare(~romcom_recital_coord(6, 44));
+anim(seq_14724, 0);
+npc_add(~romcom_recital_coord(7, 43), romcom_dororan_recital, 0);
+npc_facesquare(~romcom_recital_coord(7, 44));
+npc_anim(seq_14725, 0);
+// Step 2: fade in on the door.
+p_delay(1);
+%tutorial3_cutscene_tracker = 2;
+p_delay(1);
+// lqenNO3FvnM @328.0-397.1s, g6Z_9M3a_ig @664.1-699.3s, kkoN7TlJQuI @804.9s, 0Znx_CUB3VM
+// @586.5s. The player's calming gesture (seq_6709) is void-634's.
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,neutral>How long have they been in there?");
+if (~p_choice2("They're just starting.", 1, "You're late.", 2) = 1) {
+    ~chatplayer("<p,neutral>They're just starting.");
+} else {
+    ~chatplayer("<p,neutral>You're late.");
+}
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>This isn't going to work.");
+if (~p_choice2("Why's that?", 1, "You're so pessimistic.", 2) = 1) {
+    ~chatplayer("<p,quiz>Why's that?");
+} else {
+    ~chatplayer("<p,neutral>You're so pessimistic.");
+}
+anim(seq_6709, 0);
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>What was I thinking? You should go in there and stop them before Gudrun makes a fool of herself.");
+if (~p_choice2("Okay, I will.", 1, "Don't be silly.", 2) = 1) {
+    ~chatplayer("<p,neutral>Okay, I will.");
+    anim(seq_6709, 0);
+    ~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>No! Wait, stay here, it's too late now. We'll just have to see how it turns out.");
+} else {
+    ~chatplayer("<p,neutral>Don't be silly.");
+    anim(seq_6709, 0);
+    ~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>You're right, it's too late now. We'll just have to see how it turns out.");
+}
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>I can't hear what's happening. Can you hear what's happening?");
+anim(seq_6709, 0);
+~chatplayer("<p,neutral>Gunthor is laughing at something.");
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>He's probably considering the various tortures he has planned for me.");
+anim(seq_6709, 0);
+if (~p_choice2("Why would he do that?", 1, "Now you're just being ridiculous.", 2) = 1) {
+    ~chatplayer("<p,quiz>Why would he do that?");
+} else {
+    ~chatplayer("<p,neutral>Now you're just being ridiculous.");
+}
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,neutral>The poem says you can honour your ancestors by settling peacefully on the land they conquered.");
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>He'll probably just find it insulting.");
+anim(seq_6709, 0);
+if (~p_choice2("Now's your chance to find out.", 1, "You're doomed.", 2) = 1) {
+    ~chatplayer("<p,neutral>Now's your chance to find out.");
+} else {
+    ~chatplayer("<p,neutral>You're doomed.");
+}
+// Fade out, and into the recital.
+%tutorial3_cutscene_tracker = 1;
+p_delay(1);
+~romcom_recital_npc_del(romcom_dororan_recital);
+anim(null, 0);
+// The line-up, left to right from the camera: Kjell, Haakon, Gunthor, Gudrun, then Dororan and
+// the player (lqenNO3FvnM @412.5s, 0Znx_CUB3VM @601.5s); the tiles are void-634's, all facing
+// south but Dororan, who faces Gudrun. The camera looks at Gunthor's tile (31,33).
+p_telejump(~romcom_recital_coord(11, 34));
+facesquare(~romcom_recital_coord(10, 34));
+npc_add(~romcom_recital_coord(10, 36), romcom_dororan_recital, 0);
+npc_facesquare(~romcom_recital_coord(8, 34));
+npc_add(~romcom_recital_coord(8, 34), romcom_gudrun_recital, 0);
+npc_facesquare(~romcom_recital_coord(8, 33));
+npc_add(~romcom_recital_coord(5, 34), romcom_kjell_recital, 0);
+npc_facesquare(~romcom_recital_coord(5, 33));
+npc_add(~romcom_recital_coord(7, 33), romcom_gunthor_recital, 0);
+npc_facesquare(~romcom_recital_coord(7, 32));
+npc_add(~romcom_recital_coord(6, 33), romcom_haakon_recital, 0);
+npc_facesquare(~romcom_recital_coord(6, 32));
+// Step 3: fade in on the recital.
+p_delay(1);
+%tutorial3_cutscene_tracker = 3;
+p_delay(1);
+// g6Z_9M3a_ig @702.4-718.8s, lqenNO3FvnM @412.6-456.6s. In the recital the boxes are titled
+// "Gunthor" and "Haakon" (lqenNO3FvnM @412.5s, @445.5s, @454.5s, read by eye), not the npcs'
+// names. Gunthor's box does begin "Gunthor says:" (@454.5s). Kjell shouts "FOR GUNNAR!" and
+// Haakon "FOR GUNTHOR!" (kkoN7TlJQuI @829.5s and @833.3s, lqenNO3FvnM @437.9s and @445.5s, read
+// by eye; void-634 has Haakon's "FOR GUNNAR!").
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>I hope they at least give me a decent burial.");
+if (npc_find(coord, romcom_gunthor_recital, 15, 0) = true) {
+    npc_anim(seq_14734, 0);
+}
+~chatnpc_specific("Gunthor", romcom_gunthor_recital, "<p,angry>Freemen! Freemen! I have an announcement!");
+~chatnpc_specific("Kjell", romcom_kjell_recital, "<p,angry>Hear the chieftain speak! Hear him!");
+~chatnpc_specific("Gunthor", romcom_gunthor_recital, "<p,angry>We have always borne the legacy of our ancestors, and we have borne it with honour!");
+~chatnpc_specific("Kjell", romcom_kjell_recital, "<p,angry>FOR GUNNAR!");
+// lqenNO3FvnM @441.5s (void-634: "this is the time").
+~chatnpc_specific("Gunthor", romcom_gunthor_recital, "<p,angry>And though we honour them still, the time of our ancestors is past. This is the time of Gunthor!");
+~chatnpc_specific("Haakon", romcom_haakon_recital, "<p,angry>FOR GUNTHOR!");
+~chatnpc_specific("Gunthor", romcom_gunthor_recital, "<p,angry>Gunthor says: This is Gunnar's ground, bought with blood! Let it remain Gunnar's ground forever! Here we settle!");
+// 0Znx_CUB3VM @601.5s and ZMMTaQDWxX8 @394.5s (Gunthor), ZMMTaQDWxX8 @396.0s (Haakon). The
+// cheers (seq_1531, seq_14739) are void-634's.
+~chatnpc_specific("Gunthor", romcom_gunthor_recital, "<p,angry>GUNNAR'S GROUND!");
+if (npc_find(coord, romcom_kjell_recital, 15, 0) = true) {
+    npc_anim(seq_1531, 0);
+}
+if (npc_find(coord, romcom_haakon_recital, 15, 0) = true) {
+    npc_anim(seq_14739, 0);
+}
+~chatnpc_specific("Haakon", romcom_haakon_recital, "<p,angry>GUNNAR'S GROUND!");
+// Fade out, and Gudrun finds her poet: the cache's Hug loc (5657, "gudrun and dororan", both of
+// them in one model) where void-634 puts it, by the player.
+%tutorial3_cutscene_tracker = 1;
+p_delay(1);
+~romcom_recital_npc_del(romcom_dororan_recital);
+~romcom_recital_npc_del(romcom_gudrun_recital);
+~romcom_recital_npc_del(romcom_kjell_recital);
+~romcom_recital_npc_del(romcom_gunthor_recital);
+~romcom_recital_npc_del(romcom_haakon_recital);
+loc_add(~romcom_recital_coord(10, 34), hug, 1, centrepiece_straight, 500);
+// Step 40: fade in on them.
+p_delay(1);
+%tutorial3_cutscene_tracker = 40;
+p_delay(1);
+// ZMMTaQDWxX8 @402.1s, g6Z_9M3a_ig @724.8-735.8s, lqenNO3FvnM @458.8-479.1s (void-634: "Hello"
+// without a full stop), QX0kVzHjE2s @222.0s, PVOWfhkUXhQ @271.1s; "Uh, yes." in 6 recordings
+// (void-634: "Uh, Yes.").
+~chatnpc_specific("Gudrun", romcom_gudrun_recital, "<p,happy>That was brilliant! I must know who wrote that poem.");
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>Um, that would be me. Hello.");
+~chatnpc_specific("Gudrun", romcom_gudrun_recital, "<p,happy>That line about beauty was for me, wasn't it?");
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>Uh, yes.");
+~chatnpc_specific("Gudrun", romcom_gudrun_recital, "<p,happy>You're the mystery poet who sent me the gold ring!");
+~chatnpc_specific("Dororan", romcom_dororan_recital, "<p,sad>Sorry.");
+~chatnpc_specific("Gudrun", romcom_gudrun_recital, "<p,happy>I had no idea dwarves could be so romantic! Come here!");
+// The shot holds about five seconds, no hug seen (lqenNO3FvnM @481.5s, g6Z_9M3a_ig @738.0s),
+// then the map loads (g6Z_9M3a_ig @741s).
+p_delay(4);
+%tutorial3_cutscene_tracker = 99;
+p_delay(1);
+// Back in the village, by Gudrun and Dororan where 2011 shows them after it (lqenNO3FvnM
+// @490.5s): their recital forms stand in for the village ones, the hug pose their own (bas_1426).
+// Kjell takes up his guitar (void-634 does so here; the cache ties him to %romcom_village_name).
+p_telejump(0_48_53_9_24);
+%romcom_quest = ^romcom_gunnars_ground;
+%romcom_dororan_village = 1;
+%romcom_gudrun_village = 1;
+%romcom_dororan_village2 = 1;
+%romcom_gudrun_village2 = 1;
+%romcom_village_name = 1;
+~romcom_recital_close;
+@romcom_recital_after;
+
+// After the recital, in the village. 2011's: lqenNO3FvnM @491.3-546.4s (void-634: "more then",
+// "magic lamb"), G8Kdc35h1ZU @609.6s, g6Z_9M3a_ig @747.4-777.8s.
+[label,romcom_recital_after]
+~chatnpc_specific("Gudrun", romcom_gudrun_village2, "<p,happy>Papa was so impressed by Dororan's poem, he's made him the village poet!");
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>I'm more than a little surprised! He even gave me a house to live in!");
+~chatnpc_specific("Gudrun", romcom_gudrun_village2, "<p,happy>Our people's tradition is that the tribe provides lodging for the poet.");
+~chatnpc_specific("Dororan", dororan_2647, "<p,laugh>It's huge!");
+~chatnpc_specific("Gudrun", romcom_gudrun_village2, "<p,happy>It's not in the village. It's east of here: across the river and north of the road on the way to Varrock. It's a big house with roses outside.");
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>I think Gunthor wants to keep me close, but not too close. Oh, I found something there for you!");
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>Whoever lived there before left a dozen pairs of boots in the attic.");
+~chatnpc_specific("Dororan", dororan_2647, "<p,neutral>I picked out a pair for you to thank you for all your help.");
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>Underneath them all was this magic lamp. You should have it as well!");
+~chatnpc_specific("Gudrun", romcom_gudrun_village2, "<p,happy>We're going to the new house. You should come and visit!");
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>Yes, we'll see you there!");
+if (~p_choice2("I'll see you soon.", 1, "I'll consider dropping in.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'll see you soon.");
+} else {
+    ~chatplayer("<p,neutral>I'll consider dropping in.");
+}
+~chatnpc_specific("Dororan", dororan_2647, "<p,happy>Goodbye!");
+~chatnpc_specific("Gudrun", romcom_gudrun_village2, "<p,happy>Goodbye!");
+if (inv_freespace(inv) < 2) {
+    // Void's, unconfirmed.
+    ~mesbox("You don't have room for the two reward items. Speak to Gudrun or Dororan again when you have room.");
+    return;
+}
+// The screen darkens, the music unlocks, and the scroll opens (g6Z_9M3a_ig @777.8-784.5s).
+// They leave for the house: its npcs come with the after-quest PR.
+if_openoverlay(fade_to_black);
+p_delay(2);
+~music_unlock_play(music_Gunnarsgrunn);
+%romcom_dororan_village2 = 0;
+%romcom_gudrun_village2 = 0;
+%romcom_dororan_house = 1;
+%romcom_gudrun_house = 1;
+if_openoverlay(fade_from_black);
+p_delay(0);
+@romcom_complete;
+
+// The scroll, read by eye (0Znx_CUB3VM @649.5s, ZMMTaQDWxX8 @486.0s): "Quest complete: Gunnar's
+// Ground", the poem's picture, and every reward line with a full stop, "5 Quest Points." too.
+// The rewards are the 2011 wiki's (Gunnar's Ground rev 535977): 5 quest points (romcom.constant;
+// none for a player who did Romeo & Juliet, quests.rs2), 300 Crafting XP, an antique lamp and
+// swanky boots.
+[label,romcom_complete]
+%romcom_quest = ^romcom_complete;
+stat_advance(crafting, 3000);
+inv_add(inv, romcom_reward_lamp, 1);
+inv_add(inv, romcom_reward_boots, 1);
+~send_quest_complete2(^questlist_romcom, romcom_poem, 250, ^romcom_questpoints, "Quest complete: Gunnar's Ground", "300 Crafting XP.|Antique lamp.|Swanky boots.|Talk to Dororan for more Crafting tasks.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "5 Quest Points.");
+
+// Gudrun and Dororan in the village after the recital (cache 2647 romcom_gudrun_village2 and
+// dororan_2647, shown by %romcom_gudrun_village2 and %romcom_dororan_village2 1; map n48_53
+// spawns them at 10,25 and 11,25). Either one starts the goodbye, as void-634 has it; a player
+// who leaves before the end, or whose backpack is full, comes back to them.
+[opnpc1,romcom_gudrun_village2_multi]
+if (%romcom_quest = ^romcom_gunnars_ground) {
+    @romcom_recital_after;
+}
+
+[opnpc1,romcom_dororan_village2_multi]
+if (%romcom_quest = ^romcom_gunnars_ground) {
+    @romcom_recital_after;
+}
