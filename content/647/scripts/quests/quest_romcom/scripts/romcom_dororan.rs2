@@ -1,0 +1,376 @@
+// Gunnar's Ground: Dororan by the village gate (cache npc 1168 romcom_dororan_village_multi, shown
+// as romcom_dororan_village by %romcom_dororan_village 0; map n48_53 spawns it at 26,30).
+//
+// Sources, by priority (Tyler, 2026-12-01: "Videos first, Void fills gaps"):
+// - Recordings uploaded before 23 May 2011, cited as YouTube id @ seconds. Every line below was
+//   read off them unless its comment says "Void's, unconfirmed". The ones used here:
+//   0Znx_CUB3VM (2010-09-21), rVgY9o9ndbI and rn9P1l1a_iM (2010-09-22), E17hy3J1uk8
+//   (2010-09-24), G8Kdc35h1ZU (2010-09-25), lqenNO3FvnM (2010-10-14), QX0kVzHjE2s (2010-11-13),
+//   kkoN7TlJQuI (2010-12-25), rXfDVRhQWtI (2011-02-12), g6Z_9M3a_ig (2011-02-22), 4X24Nol3c70
+//   (2011-02-27), dP7PUwska_o (2011-03-02), KmadRfHhUMs (2011-05-04).
+// - void-634 (Dororan.kt) where no recording shows a line, marked "Void's, unconfirmed".
+// - The 2011 wiki for the steps: "Gunnar's Ground" rev 535977 (2011-05-21).
+// Chathead expressions are void-634's, mapped to 647's named mesanims; no recording was checked
+// for them.
+
+[opnpc1,romcom_dororan_village_multi]
+switch_int (%romcom_quest) {
+    case ^romcom_not_started : @romcom_dororan_intro;
+    case ^romcom_started : @romcom_dororan_ring;
+    case ^romcom_love_poem, ^romcom_jeffery_ring : @romcom_dororan_await_ring;
+    case ^romcom_engrave :
+        // Void's, unconfirmed: talking to him again before the ring is engraved (no recording).
+        ~chatnpc("<p,neutral>Is it done? Have you created a work of magnificent beauty?");
+        @romcom_dororan_engrave_menu;
+    case ^romcom_engraved_ring : @romcom_dororan_engraved;
+    case ^romcom_show_gudrun : @romcom_dororan_show_gudrun;
+    case ^romcom_meet_chieftain, ^romcom_tell_gudrun : @romcom_dororan_meet_chieftain;
+}
+
+// The first talk. 2011's: rVgY9o9ndbI @40.8-49.2s, kkoN7TlJQuI @1.3-5.1s.
+[label,romcom_dororan_intro]
+~chatnpc("<p,sad>'My heart with burdens heavy does it lie.'");
+~chatnpc("<p,sad>'For never did I...'");
+~chatnpc("<p,sad>Um...");
+// rVgY9o9ndbI @51.5s, kkoN7TlJQuI @7.9s, 0Znx_CUB3VM; every reply leads on the same way.
+def_string $verse = "'...ever learn to fly?'";
+switch_int (~p_choice3("'...ever learn to fly?'", 1, "'...eat redberry pie?'", 2, "'...get the evil eye?'", 3)) {
+    case 2 : $verse = "'...eat redberry pie?'";
+    case 3 : $verse = "'...get the evil eye?'";
+}
+~chatplayer("<p,happy><$verse>");
+// rVgY9o9ndbI @60.3s, g6Z_9M3a_ig @25.7s.
+~chatnpc("<p,happy>You're a poet too?");
+// The menu: rVgY9o9ndbI @64.0s, kkoN7TlJQuI @10.3s. "Yes.": rVgY9o9ndbI @71.8s; "Maybe a bit.":
+// rn9P1l1a_iM @82.3s; "No.": rXfDVRhQWtI @62.4s (void-634 starts it with "oh.").
+switch_int (~p_choice3("Yes.", 1, "Maybe a bit.", 2, "No.", 3)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes.");
+        ~chatnpc("<p,sad>Ah! Then I'm sure you can identify with the arduous state of my life.");
+    case 2 :
+        ~chatplayer("<p,neutral>Maybe a bit.");
+        ~chatnpc("<p,sad>Oh. Then maybe you can identify with the arduous state of my life.");
+    case 3 :
+        ~chatplayer("<p,neutral>No.");
+        ~chatnpc("<p,sad>Oh. How can I expect you to identify with the arduous state of my life?");
+}
+// rVgY9o9ndbI @76.0-100.1s, kkoN7TlJQuI @14.5-23.0s.
+~chatnpc("<p,sad>My heart is stricken with that most audacious of maladies!");
+def_string $malady = "Angina?";
+switch_int (~p_choice3("Angina?", 1, "Hypertension?", 2, "Coclearabsidosis?", 3)) {
+    case 2 : $malady = "Hypertension?";
+    case 3 : $malady = "Coclearabsidosis?";
+}
+~chatplayer("<p,quiz><$malady>");
+~chatnpc("<p,shock>Love!");
+~chatnpc("<p,sad>The walls of my heart are besieged by love's armies, and those walls begin to tumble!");
+~chatnpc("<p,sad>In the barbarian village lives the fairest maiden I have witnessed in all my life.");
+// rVgY9o9ndbI @104.9s; "What's so special about her?": 0Znx_CUB3VM @28.2-32.2s.
+if (~p_choice2("What's so special about her?", 1, "Get to the point.", 2) = 1) {
+    ~chatplayer("<p,quiz>What's so special about her?");
+    ~chatnpc("<p,happy>I wouldn't know where to start! Her fiery spirit? Her proud bearing? Her winsome form?");
+    if (~p_choice2("But why is this making you sad?", 1, "What do you actually need?", 2) = 1) {
+        ~chatplayer("<p,quiz>But why is this making you sad?");
+    } else {
+        ~chatplayer("<p,quiz>What do you actually need?");
+    }
+} else {
+    ~chatplayer("<p,neutral>Get to the point.");
+}
+// kkoN7TlJQuI @27.8-32.1s, 0Znx_CUB3VM @32.8-39.8s.
+~chatnpc("<p,sad>The people of this village value strength, stature and riches. I have none of these things.");
+~chatnpc("<p,sad>My people are indomitable warriors, dripping with gold and precious gems, but not I.");
+~chatnpc("<p,sad>I am not built for combat, and poetry has proven a life of poverty!");
+if (~p_choice2("There must be something you can do.", 1, "Not to mention low stature.", 2) = 1) {
+    ~chatplayer("<p,neutral>There must be something you can do.");
+} else {
+    ~chatplayer("<p,neutral>Not to mention low stature.");
+    // Void's, unconfirmed: no recording takes this reply.
+    ~chatnpc("<p,sad>You see!");
+}
+~chatnpc("<p,quiz>If Gudrun could ever love a dwarf, surely she would need to see my artisanry.");
+~chatnpc("<p,neutral>Will you help me? I am no crafter of metal.");
+// 2011's quest-start window follows (0Znx_CUB3VM @43.5s: "Gunnar's Ground", "Start point: Speak
+// to Dororan outside the barbarian village.", "Start requirements: Level 5 Crafting", "Combat:
+// None.", "Start this quest?"), where void-634 asks "Start Gunnar's Ground quest?" in a chat
+// choice. After Yes the player says "How can I help?" (rn9P1l1a_iM @162.3s, rVgY9o9ndbI
+// @120.2s, 0Znx_CUB3VM @45.6s), which void-634 lacks.
+// void-634 checks the current level (boosts count); so does this.
+if (stat(crafting) < 5) {
+    // Void's, unconfirmed: no recording shows a player under level 5 here.
+    ~mesbox("You need a Crafting level of at least 5 to start this quest.");
+    return;
+}
+if (~quest_intro(struct_1137) = false) {
+    return;
+}
+%romcom_quest = ^romcom_started;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+~chatplayer("<p,neutral>How can I help?");
+@romcom_dororan_ring;
+
+// The love poem for Jeffery. 2011's: kkoN7TlJQuI @45.4-54.5s, rVgY9o9ndbI @120.5-140.0s
+// (void-634 writes "jeffery" twice in lowercase).
+[label,romcom_dororan_ring]
+~chatnpc("<p,neutral>I need a ring of purest gold. Then we can engrave it with the words of my heart.");
+~chatnpc("<p,happy>Oh! I know the perfect place to get a gold ring.");
+~chatnpc("<p,quiz>Edgeville's metalsmith, Jeffery, labours like myself under the weight of unrequited love.");
+~chatnpc("<p,happy>Perhaps, if you took one of my love poems to Jeffery, he would trade it for a gold ring.");
+if (inv_freespace(inv) = 0) {
+    // Void's, unconfirmed.
+    ~mesbox("You don't have room for the poem. Speak to Dororan again when you have room.");
+    return;
+}
+inv_add(inv, romcom_love_poem, 1);
+%romcom_quest = ^romcom_love_poem;
+// %romcom_jeffery (Jeffery's multi-npc: 0 and 2 atvar_smithy, 1 atvar_smithy_quest, which look
+// alike) is left at 0: no source shows when 2011 turned it.
+// rVgY9o9ndbI @140.0s: the poem's picture.
+~objbox(romcom_love_poem, "Dororan gives you a poem.", 250, 0, 0);
+@romcom_dororan_questions;
+
+// rVgY9o9ndbI @144.4s, kkoN7TlJQuI @56.2-59.3s.
+[label,romcom_dororan_questions]
+if (~p_choice2("I have some questions.", 1, "I'll return with a ring from Jeffery.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'll return with a ring from Jeffery.");
+    return;
+}
+~chatplayer("<p,neutral>I have some questions.");
+@romcom_dororan_question_menu;
+
+// rXfDVRhQWtI @156.7s; the five questions: the menu in 3 recordings (blind reads M of
+// 2010-09-21/22, 2011-02-12).
+[label,romcom_dororan_question_menu]
+~chatnpc("<p,happy>By all means.");
+switch_int (~p_choice5("Does it have to be a ring from Jeffery?", 1, "Where is Edgeville?", 2, "Why can't you go yourself?", 3, "Why can't you give a poem directly to Gudrun?", 4, "You want me to trick her into thinking you made the ring?", 5)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Does it have to be a ring from Jeffery?");
+        // Void's, unconfirmed.
+        ~chatnpc("<p,neutral>Yes! Jeffery's rings are timeless works of incomparable romantic splendour.");
+    case 2 :
+        ~chatplayer("<p,quiz>Where is Edgeville?");
+        // Void's, unconfirmed (the 2011 wiki's Dororan page, rev 528842, quotes the same words).
+        ~chatnpc("<p,sad>North of here, beyond a ruined fortress. It used to be a bustling den of cutthroats but it's quite quiet these days.");
+    case 3 :
+        ~chatplayer("<p,quiz>Why can't you go yourself?");
+        // rXfDVRhQWtI @186.8-191.7s (void-634: "let to another").
+        ~chatnpc("<p,sad>Some time ago, Jeffery asked me for advice in acting on his affections. I gave him the best advice that I could.");
+        ~chatnpc("<p,neutral>Things didn't work out very well for him. One thing led to another and now he no longer wishes to speak to me.");
+    case 4 :
+        ~chatplayer("<p,quiz>Why can't you give a poem directly to Gudrun?");
+        // rn9P1l1a_iM @197.5s.
+        ~chatnpc("<p,neutral>These love poems are written in the Misthalinian style. A noble barbarian maiden would be insulted, not flattered.");
+    case 5 :
+        ~chatplayer("<p,quiz>You want me to trick her into thinking you made the ring?");
+        // rXfDVRhQWtI @207.3s.
+        ~chatnpc("<p,neutral>Oh no, nothing like that! I have the words, I just need your help with the tools.");
+}
+// The menu after a question: 3 recordings (blind reads, 2010-09-22 and 2011-02-12).
+if (~p_choice2("I want to ask about something else.", 1, "I'll return with a ring from Jeffery.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'll return with a ring from Jeffery.");
+    return;
+}
+~chatplayer("<p,neutral>I want to ask about something else.");
+@romcom_dororan_question_menu;
+
+// Back with (or without) Jeffery's ring. 2011's: kkoN7TlJQuI @229.5-237.0s, rVgY9o9ndbI
+// @290.3-293.8s (void-634 ends the line with a stray quote mark).
+[label,romcom_dororan_await_ring]
+~chatnpc("<p,neutral>'I await in eagerness for a loop of lustrous grandeur.' No, that just sounds ridiculous. Have you brought me a ring from Jeffery?");
+if (inv_total(inv, romcom_quest_ring) > 0) {
+    ~chatplayer("<p,happy>I have one right here.");
+    ~objbox(romcom_quest_ring, "You show Dororan the ring from Jeffery.", 250, 0, 0);
+    ~chatnpc("<p,happy>Thank you! That's exactly what I need!");
+    @romcom_dororan_engrave;
+}
+if (%romcom_quest = ^romcom_jeffery_ring & inv_total(bank, romcom_quest_ring) = 0) {
+    // Void's, unconfirmed: the ring lost. No recording.
+    ~chatplayer("<p,happy>I did get a ring from jeffery, but I seem to have lost it.");
+    ~chatnpc("<p,shock>How careless!");
+    ~chatnpc("<p,quiz>Is it this one? I found it on the ground.");
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have room for the ring. Speak to Dororan again when you have room.");
+        return;
+    }
+    inv_add(inv, romcom_quest_ring, 1);
+    ~objbox(romcom_quest_ring, "Dororan gives you back the ring.", 250, 0, 0);
+    @romcom_dororan_engrave;
+}
+// Void's, unconfirmed: the rest of this talk (no recording comes back without the ring). Void's
+// text is kept as written, "Jeffer." included.
+if (%romcom_quest = ^romcom_love_poem & inv_total(inv, romcom_love_poem) = 0 & inv_total(bank, romcom_love_poem) = 0) {
+    switch_int (~p_choice3("I lost the poem I was supposed to take to Jeffer.", 1, "Where would I find one?", 2, "I'll return with a ring from Jeffery.", 3)) {
+        case 1 :
+            ~chatplayer("<p,neutral>I lost the poem I was supposed to take to Jeffer.");
+            ~chatnpc("<p,sad>I'll give you another one.");
+            if (inv_freespace(inv) = 0) {
+                ~mesbox("You don't have room for the poem. Speak to Dororan again when you have room.");
+                return;
+            }
+            inv_add(inv, romcom_love_poem, 1);
+            ~objbox(romcom_love_poem, "Dororan gives you another poem.", 250, 0, 0);
+            ~chatnpc("<p,neutral>Try to be more careful with this one.");
+        case 2 : @romcom_dororan_where_ring;
+        case 3 : ~chatplayer("<p,neutral>I'll return with a ring from Jeffery.");
+    }
+    return;
+}
+if (~p_choice2("Where would I find one?", 1, "I'll return with a ring from Jeffery.", 2) = 1) {
+    @romcom_dororan_where_ring;
+}
+~chatplayer("<p,neutral>I'll return with a ring from Jeffery.");
+
+// Void's, unconfirmed.
+[label,romcom_dororan_where_ring]
+~chatplayer("<p,quiz>Where would I find one?");
+~chatnpc("<p,neutral>Go north to Jeffery in Edgeville and trade the poem I gave you for a gold ring.");
+@romcom_dororan_questions;
+
+// What to engrave. 2011's: kkoN7TlJQuI @237.0-258.1s, 0Znx_CUB3VM @170.5-177.4s, rn9P1l1a_iM
+// @344.1-367.1s.
+[label,romcom_dororan_engrave]
+~chatnpc("<p,neutral>Now, would you engrave something on it for me?");
+if (~p_choice2("What do you want me to engrave?", 1, "It had better be something impressive.", 2) = 1) {
+    ~chatplayer("<p,quiz>What do you want me to engrave?");
+} else {
+    ~chatplayer("<p,neutral>It had better be something impressive.");
+}
+~chatnpc("<p,happy>I've given this some thought.");
+~chatnpc("<p,happy>'Gudrun the Fair, Gudrun the Fiery.'");
+// The first option has the word "do" twice in 2011: OCR of 4 recordings (2010-09-21 to
+// 2011-02-27) and the blind read of 2010-09-22. The player says it with one "do" (kkoN7TlJQuI
+// @247.8s, 0Znx_CUB3VM @169.0s, rn9P1l1a_iM @350.6s, 4X24Nol3c70 @161.3s).
+if (~p_choice2("How do I do engrave that?", 1, "That sounds simple enough.", 2) = 1) {
+    ~chatplayer("<p,quiz>How do I engrave that?");
+} else {
+    ~chatplayer("<p,neutral>That sounds simple enough.");
+}
+~chatnpc("<p,neutral>Just use a chisel on the gold ring.");
+%romcom_quest = ^romcom_engrave;
+@romcom_dororan_engrave_menu;
+
+// rn9P1l1a_iM @358.6s and 0Znx_CUB3VM @170.5s: the third option is "Okay." (void-634: "Not
+// yet.").
+[label,romcom_dororan_engrave_menu]
+switch_int (~p_choice3("Do you have a chisel I can use?", 1, "Isn't a chisel a bit clumsy for that?", 2, "Okay.", 3)) {
+    case 1 : @romcom_dororan_chisel;
+    case 2 : @romcom_dororan_clumsy;
+    case 3 : ~chatplayer("<p,neutral>Okay.");
+}
+
+// kkoN7TlJQuI @253.8-258.1s, 0Znx_CUB3VM @172.0-177.4s.
+[label,romcom_dororan_chisel]
+~chatplayer("<p,quiz>Do you have a chisel I can use?");
+~chatnpc("<p,happy>Yes, here you go.");
+if (inv_freespace(inv) = 0) {
+    // Void's, unconfirmed.
+    ~mesbox("You don't have room for the chisel. Speak to Dororan again when you have room.");
+} else {
+    inv_add(inv, chisel, 1);
+    ~objbox(chisel, "Dororan gives you a chisel.", 250, 0, 0);
+}
+if (~p_choice2("Isn't a chisel a bit clumsy for that?", 1, "Okay.", 2) = 1) {
+    @romcom_dororan_clumsy;
+}
+~chatplayer("<p,neutral>Okay.");
+
+// rn9P1l1a_iM @363.6s; the menu after it: rn9P1l1a_iM @367.1s, 0Znx_CUB3VM @176.5s.
+[label,romcom_dororan_clumsy]
+~chatplayer("<p,quiz>Isn't a chisel a bit clumsy for that?");
+~chatnpc("<p,happy>I've seen jewelcrafters use them for all sorts of precise work.");
+if (~p_choice2("Do you have a chisel I can use?", 1, "Okay.", 2) = 1) {
+    @romcom_dororan_chisel;
+}
+~chatplayer("<p,neutral>Okay.");
+
+// The engraved ring. 2011's: kkoN7TlJQuI @266.1-290.6s, rVgY9o9ndbI @314.1-328.5s,
+// 4X24Nol3c70 @185.3s. "It's a complete disaster.": the player says it and Dororan asks again
+// (0Znx_CUB3VM @181.8-188.1s, g6Z_9M3a_ig @229.4-241.6s), where void-634 has him answer "I
+// don't know what you mean: it's perfect!".
+[label,romcom_dororan_engraved]
+~chatnpc("<p,neutral>Is it done? Have you created a work of magnificent beauty?");
+if (inv_total(inv, romcom_engraved_ring) = 0) {
+    // Void's, unconfirmed: the ring lost. No recording.
+    ~chatplayer("<p,sad>I did engrave it. but I seem to have lost it.");
+    ~chatnpc("<p,happy>Is this it? I found it on the ground. You've done a great job on it.");
+    if (~romcom_give_engraved_ring = false) {
+        return;
+    }
+    ~chatnpc("<p,happy>Please try not to lose it again! Now, will you do one more thing for me?");
+    @romcom_dororan_one_more;
+}
+switch_int (~p_choice3("It's come out perfectly.", 1, "How does this look?", 2, "It's a complete disaster.", 3)) {
+    case 1 :
+        ~chatplayer("<p,happy>It's come out perfectly.");
+        ~objbox(romcom_engraved_ring, "You show Dororan the engraved ring.", 250, 0, 0);
+        ~chatnpc("<p,happy>You're right! It's perfect!");
+    case 2 :
+        ~chatplayer("<p,quiz>How does this look?");
+        ~objbox(romcom_engraved_ring, "You show Dororan the engraved ring.", 250, 0, 0);
+        // Void's, unconfirmed: no recording takes this reply.
+        ~chatnpc("<p,happy>Brilliant! That's perfect");
+    case 3 :
+        ~chatplayer("<p,sad>It's a complete disaster.");
+        @romcom_dororan_engraved;
+}
+~chatnpc("<p,happy>Will you do one more thing for me?");
+@romcom_dororan_one_more;
+
+// kkoN7TlJQuI @274.2-290.6s, dP7PUwska_o @225.5s.
+[label,romcom_dororan_one_more]
+if (~p_choice2("Of course.", 1, "What now?", 2) = 1) {
+    ~chatplayer("<p,neutral>Of course.");
+} else {
+    ~chatplayer("<p,quiz>What now?");
+}
+~chatnpc("<p,sad>I fear she will only judge this poor book by its cover. Would you take the ring to Gudrun for me?");
+if (~p_choice2("Very well.", 1, "I hope this is going somewhere.", 2) = 1) {
+    ~chatplayer("<p,neutral>Very well.");
+} else {
+    ~chatplayer("<p,neutral>I hope this is going somewhere.");
+}
+~chatnpc("<p,neutral>Please don't tell her I'm a dwarf just yet.");
+%romcom_quest = ^romcom_show_gudrun;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+@romcom_dororan_where_gudrun;
+
+// kkoN7TlJQuI @286.5-290.6s, rn9P1l1a_iM @449.0s.
+[label,romcom_dororan_where_gudrun]
+if (~p_choice2("Where is she?", 1, "I'm on it.", 2) = 1) {
+    ~chatplayer("<p,quiz>Where is she?");
+    ~chatnpc("<p,neutral>Inside the barbarian village.");
+    return;
+}
+~chatplayer("<p,neutral>I'm on it.");
+
+// Talked to again before Gudrun has the ring.
+[label,romcom_dororan_show_gudrun]
+if (inv_total(inv, romcom_engraved_ring) = 0 & inv_total(bank, romcom_engraved_ring) = 0) {
+    // Void's, unconfirmed.
+    ~chatnpc("<p,shock>I know. I found it on the ground.");
+    if (~romcom_give_engraved_ring = false) {
+        return;
+    }
+    ~chatnpc("<p,happy>Please try not to lose it again. It's very precious.");
+    return;
+}
+// Void's, unconfirmed: the line (the menu after it is 2011's, above).
+~chatnpc("<p,neutral>Please take the ring to Gudrun for me.");
+@romcom_dororan_where_gudrun;
+
+// After Gudrun has the ring, before she sends the player back. 2011's: KmadRfHhUMs
+// @290.5-293.0s (2011-05-04).
+[label,romcom_dororan_meet_chieftain]
+~chatnpc("<p,quiz>Did you give Gudrun the ring? What did she think?");
+~chatplayer("<p,neutral>She liked it, but there's a problem. I'm dealing with it.");
+~chatnpc("<p,shock>Oh no!");
+
+// Void's, unconfirmed: the lost engraved ring given back (no recording).
+[proc,romcom_give_engraved_ring]()(boolean)
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You don't have room for the ring. Speak to Dororan again when you have room.");
+    return(false);
+}
+inv_add(inv, romcom_engraved_ring, 1);
+~objbox(romcom_engraved_ring, "Dororan hands you back the engraved ring.", 250, 0, 0);
+return(true);
