@@ -65,9 +65,15 @@ fn brian_trades_his_archery_supplies() {
             }
         }
         assert!(opened, "Trade sets the shop varp to Brian's stock");
+        // The player's own copy when shops are per player (647's `scope=temp`), else the world's.
+        let pid = client.pid;
         let stock = |engine: &Engine, obj: &str| {
             let obj = id(engine, "obj", obj);
-            engine.invs.get(&shop).map(|inv| inv.total(obj))
+            engine
+                .harness_player(pid)
+                .and_then(|p| p.invs.get(&shop))
+                .or_else(|| engine.invs.get(&shop))
+                .map(|inv| inv.total(obj))
         };
         assert_eq!(stock(engine, "steel_arrow"), Some(100));
         assert_eq!(stock(engine, "mithril_arrow"), Some(30));
