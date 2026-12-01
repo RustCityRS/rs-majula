@@ -1,0 +1,148 @@
+{#- The plain "Jagex Ltd." page secure.runescape.com's account services used
+    for the pages a player reaches from an email: enter_code.ws's own frame
+    (m=email-register/enter_code.ws, Wayback 20110302013918), with its
+    module styles, header, footer and terms line, and the stylesheet and
+    pictures from the same crawl, served from this site. -#}
+{% macro page(heading, body_id="register_address") -%}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Jagex Ltd.</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Language" content="en-gb, English">
+<meta http-equiv="imagetoolbar" content="no">
+<meta http-equiv="EXPIRES" content="0">
+<meta http-equiv="PRAGMA" content="NO-CACHE">
+<meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+<meta name="robots" content="noindex">
+<link href="/css/jagex/print-43.css" rel="stylesheet" type="text/css" media="print">
+<style type="text/css" media="screen">
+@import url("/css/jagex/global-43.css");
+</style>
+<style class="text/css">
+  table{
+   width:100%;
+  }
+  tr.vspacer td{
+   background-color: #453E33;
+  }
+  tr.form_row td{
+   height:50px;
+  }
+  td{
+   vertical-align: middle;
+  }
+  td.tac_pp_row{
+   vertical-align: top;
+  }
+  td.addressError{
+   width: 21%;
+  }
+  tr.entrypair_top td{
+   height: 40px;
+   padding-top: 15px;
+  }
+  tr.entrypair_bot td{
+   height: 40px;
+   padding-bottom: 15px;
+  }
+  div.padded{
+   padding:20px;
+  }
+  span.label{
+   font-weight:bold;
+   line-height:16px;
+  }
+  span.address{
+   font-weight: bold;
+   color: #DBC68F;
+  }
+  span.err_msg{
+   color:#CC0000;
+   line-height:16px
+  }
+  .inner_title {
+   background: #453e33 url(/jagex.com/img/jagex/innerbox_title.png);
+   margin: auto;
+   width: 723px;
+   line-height:26px;
+   color: #DBC68F;
+   font-size: 12px;
+   font-weight: bold;
+   text-align: center;
+  }
+  .inner_box {
+   background: #302a21;
+   padding-left: 15px;
+   padding-right: 15px;
+   width: 689px;
+   margin: auto;
+   line-height: 32px;
+   border-top: 1px solid black;
+   border-left: 2px solid black;
+   border-right: 2px solid black;
+  }
+  .inner_bottom {
+   font-size: 0px;
+   margin: auto;
+   height:6px;
+   width:723px;
+   background: url(/jagex.com/img/jagex/innerbox_bottom.png);
+  }
+  .inputMedium {
+   line-height: 20px;
+  }
+  .inputLong {
+   line-height: 20px;
+  }
+ </style>
+</head>
+<body id='{{ body_id }}'>
+<div id="container">
+<div id="header">
+<ul id="headerNav">
+<li><span><a href="/title.html">
+RuneScape Home</a></span></li>
+</ul>
+<div id="innerHeader">
+<span id="innerHeaderCnr"></span>
+<a id="innerHeaderLogo" href="/">
+<img src="/img/jagex/header_logo_runescape.jpg?1" alt="RuneScape" />
+</a>
+<span id="logoJagex"></span>
+</div>
+</div>
+<div id="content">
+<div id="contentLeft">
+<div class="title"><span>
+{{ heading }}
+</span></div>
+{{ caller() }}
+</div></div>
+<div id="footer">
+<ul>
+<li><a href="/kbase/guid/jagex.html" target="_blank">About Jagex</a></li>
+</ul>
+<div id="copyRight">&copy; Jagex 1999 - 2011</div>
+</div>
+<div id="TnC">
+By using our service you are agreeing to our <a href="/terms/terms.html" name="terms">Terms &amp; Conditions</a> and <a href="/privacy/privacy.html" name="privacy">Privacy Policy</a>.
+</div>
+<div class="clear"></div>
+</div>
+<br><br>
+</body>
+</html>
+{%- endmacro %}
+
+{#- A message, or an error in the module's red `err_msg` style (its class
+    is in enter_code.ws's styles; the pages that used it were never
+    captured). -#}
+{% macro notices(message, error) -%}
+{%- if message %}
+<div class="padded"><p><span class="label">{{ message }}</span></p></div>
+{%- endif %}
+{%- if error %}
+<div class="padded"><p><span class="err_msg">{{ error }}</span></p></div>
+{%- endif %}
+{%- endmacro %}
