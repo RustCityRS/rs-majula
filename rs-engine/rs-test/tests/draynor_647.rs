@@ -5,9 +5,8 @@
 //! cache 273, 2011-05-02, its public key) with the one change 647's own world
 //! map shows: a tree one tile west (3129,3258 to 3128,3258). `m48_50.jm2` is
 //! 647's own terrain (cache 274 group 616, version 30). The square had been
-//! filled from the later Draynor rework (build 648 onwards), which the client
-//! of 2011-05 could not draw: its new bank, jail doors and lamp posts exist
-//! only in donor configs.
+//! filled from the later Draynor rework (build 648 onwards), which 647 never
+//! had: its new bank, jail doors and lamp posts exist only in donor configs.
 //!
 //! - Prince Ali's cell door is 289's `alidoor` (loc 2881) again, so the
 //!   quest's 289 rules open it.
