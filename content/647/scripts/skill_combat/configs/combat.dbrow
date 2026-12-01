@@ -174,3 +174,36 @@ data=damagestyle,^style_melee_defensive
 data=damagetype,^stab_style
 data=damagetype,^slash_style
 data=damagetype,^stab_style
+
+// 2011's combat tab lays out three style sets 289 has no table for. Each
+// button's style and damage type is its tooltip in cache 786's clientscript
+// 1142 (combat_side_setup), keyed by the weapon's param_686.
+// param_686 11 (the abyssal whip): Flick, Lash, Deflect.
+[weapon_whip_table]
+table=combat_style_table
+data=damagestyle,^style_melee_accurate
+data=damagestyle,^style_melee_controlled
+data=damagestyle,^style_melee_defensive
+data=damagetype,^slash_style
+data=damagetype,^slash_style
+data=damagetype,^slash_style
+
+// param_686 23 (the Ivandis flail): Slash, Crush, Slash.
+[weapon_flail_table]
+table=combat_style_table
+data=damagestyle,^style_melee_accurate
+data=damagestyle,^style_melee_aggressive
+data=damagestyle,^style_melee_defensive
+data=damagetype,^slash_style
+data=damagetype,^crush_style
+data=damagetype,^slash_style
+
+// param_686 25 and 26 (the tridents, the staff of light): Jab, Swipe, Fend.
+[weapon_jab_swipe_fend_table]
+table=combat_style_table
+data=damagestyle,^style_melee_accurate
+data=damagestyle,^style_melee_aggressive
+data=damagestyle,^style_melee_defensive
+data=damagetype,^stab_style
+data=damagetype,^slash_style
+data=damagetype,^crush_style

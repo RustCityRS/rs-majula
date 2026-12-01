@@ -20,6 +20,62 @@ return(calc($effective_stat * ($bonus + 64)));
 if ($weapon = null | (map_members = ^false & oc_members($weapon) = true)) {
     return(weapon_unarmed_table);
 }
+// 742's combat tab draws the worn weapon's style buttons from the weapon's
+// param_686 (742's clientscript 1142, combat_side_setup, as at 647), and each
+// button's tooltip names its style and damage type. The server answers the
+// buttons the client shows. Every weapon 289 gave a category has the
+// param_686 whose buttons match its 289 table, so those weapons fight as
+// before; the rest of 742's weapons get their own buttons' styles.
+def_int $layout = oc_param($weapon, param_686);
+switch_int ($layout) {
+    // Bash, Pound, Focus: accurate, aggressive, defensive crush.
+    case 1 : return(weapon_staff_table);
+    // Chop, Hack, Smash, Block.
+    case 2 : return(weapon_axe_table);
+    // Bash or Pound, Pound or Pummel, Block: accurate, aggressive, defensive crush.
+    case 3, 10, 12 : return(weapon_blunt_table);
+    // Spike, Impale, Smash, Block.
+    case 4 : return(weapon_pickaxe_table);
+    // Stab, Lunge, Slash, Block.
+    case 5 : return(weapon_stab_table);
+    // Chop, Slash, Lunge, Block.
+    case 6 : return(weapon_slash_table);
+    // Chop, Slash, Smash, Block.
+    case 7 : return(weapon_2h_sword_table);
+    // Pound, Pummel, Spike, Block.
+    case 8 : return(weapon_spiked_table);
+    // Chop, Slash, Lunge, Block (claws).
+    case 9 : return(weapon_claws_table);
+    // Flick, Lash, Deflect.
+    case 11 : return(weapon_whip_table);
+    // Lunge, Swipe, Pound, Block.
+    case 14 : return(weapon_spear_table);
+    // Jab, Swipe, Fend: controlled stab, aggressive slash, defensive stab.
+    case 15 : return(weapon_polearm_table);
+    // Reap, Chop, Jab, Block.
+    case 22 : return(weapon_scythe_table);
+    // Slash, Crush, Slash.
+    case 23 : return(weapon_flail_table);
+    // Jab, Swipe, Fend: accurate stab, aggressive slash, defensive crush.
+    case 25, 26 : return(weapon_jab_swipe_fend_table);
+    // Accurate, Rapid, Long range (13, 16, 17, 18) and Sling, Chuck, Lob (24).
+    // A ranged weapon fires through its category's ammo rules
+    // (~player_ranged_check_ammo), so only one with a ranged category takes
+    // the ranged styles; until it has one it fights unarmed, as before.
+    case 13, 16, 17, 18, 24 :
+        switch_category(oc_category($weapon)) {
+            case weapon_bow : return(weapon_bow_table);
+            case weapon_crossbow : return(weapon_crossbow_table);
+            case weapon_thrown, weapon_javelin : return(weapon_thrown_table);
+            case default : return(weapon_unarmed_table);
+        }
+    // 19 (chinchompas: Short, Medium, Long fuse), 20 (Aim and fire, Kick),
+    // 21 (salamanders: Scorch, Flare, Blaze), 27 (Hack!, Gouge!, Smash!), 28
+    // (magic: Accurate, Long range) and 29 (Fire, Water, Earth) need attacks
+    // 742 doesn't have yet. They, and objs with no layout (0, drawn as Punch,
+    // Kick, Block), keep 289's lookup below: 289 gives one of those, obj 818
+    // Poisoned dart (p), its thrown styles, and no source says otherwise.
+}
 // todo: allow outputtype=dbrow
 // return(enum(category, dbrow, combat_style_enum, oc_category($weapon)));
 switch_category(oc_category($weapon)) {
