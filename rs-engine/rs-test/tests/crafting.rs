@@ -114,6 +114,27 @@ fn unholy_need() -> i32 {
     com("crafting_silver_casting:com_26")
 }
 
+/// The tiara's row (its layer, model and Make button) and its "You need a tiara mould" layer.
+#[cfg(since_647)]
+fn tiara_row() -> i32 {
+    com("crafting_silver_casting:silvercast_tiara")
+}
+
+#[cfg(since_647)]
+fn tiara_model() -> i32 {
+    com("crafting_silver_casting:silvercast_tiara_model")
+}
+
+#[cfg(since_647)]
+fn tiara_make() -> i32 {
+    com("crafting_silver_casting:com_44")
+}
+
+#[cfg(since_647)]
+fn tiara_need() -> i32 {
+    com("crafting_silver_casting:com_47")
+}
+
 /// Every engine in this binary shares rs-pathfinder's process-static
 /// collision map: the cases take turns.
 static TURN: Mutex<()> = Mutex::new(());
@@ -647,5 +668,69 @@ fn red_and_yellow_dye_make_orange_which_dyes_a_cape() {
                 "You dye the black cape orange."
             ]
         );
+    });
+}
+
+/// 2011's tiara (wiki "Tiara" rev 557884): Crafting 23, a silver bar used on a furnace with a tiara
+/// mould held, 52.5 Crafting xp. Rommik and Dommik sell the mould on free worlds ("Tiara mould"
+/// rev 557885); cache 742 stocks 10 of it in each shop.
+#[cfg(since_647)]
+#[test]
+fn a_silver_bar_and_a_tiara_mould_cast_a_tiara() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let bar = obj(engine, "silver_bar");
+        let mould = obj(engine, "tiara_mould");
+        let tiara = obj(engine, "tiara");
+        for shop in ["craftingshop_free", "craftingshop2_free"] {
+            let inv = engine.cache.invs.get_by_debugname(shop).unwrap();
+            let line = inv
+                .stockobj
+                .as_deref()
+                .unwrap_or_default()
+                .iter()
+                .position(|&o| o == mould);
+            let count = line.and_then(|i| inv.stockcount.as_deref().map(|c| c[i]));
+            assert_eq!(count, Some(10), "{shop} stocks 10 tiara moulds");
+        }
+
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let mut client = beside(engine, "tiaramaker", AT_FURNACE, &[bar.g2(), mould.g2()]);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        // Level 23, 6,291 xp (in tenths): one tiara's 52.5 xp is no level.
+        player.stats.levels[CRAFTING] = 23;
+        player.stats.base_levels[CRAFTING] = 23;
+        player.stats.xp[CRAFTING] = 62910;
+        let xp = player.stats.xp[CRAFTING];
+
+        use_on(&mut client, bar.g2(), 0, FURNACE);
+        let (sent, said) = sent_over(engine, &mut client, 6);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(438),
+            "2011's silver casting; the game said {said:?}"
+        );
+        assert!(
+            objects(&sent).contains(&(tiara_model(), tiara.g2())),
+            "the tiara in its row; sent {:?}",
+            objects(&sent)
+        );
+        let hidden = hides(&sent);
+        assert!(
+            hidden.contains(&(tiara_row(), false)),
+            "a tiara mould is held"
+        );
+        assert!(hidden.contains(&(tiara_need(), true)));
+
+        button(&mut client, 1, tiara_make());
+        let said = ticks(engine, &mut client, 10);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(tiara), 1, "the game said {said:?}");
+        assert_eq!(backpack.total(bar), 0);
+        assert_eq!(backpack.total(mould), 1, "the mould stays");
+        assert_eq!(player.stats.xp[CRAFTING] - xp, 525, "52.5 xp");
     });
 }
