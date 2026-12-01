@@ -38,7 +38,10 @@ impl Engine {
     }
 }
 
-fn link_origin(origins: &str) -> Option<String> {
+/// The origin links open on: the first of `origins` (`--site-origin`), if
+/// it is an `http` or `https` origin of at most 200 characters. Worlds and
+/// the lobby both use it.
+pub fn link_origin(origins: &str) -> Option<String> {
     let origin = origins.split_whitespace().next()?.trim_end_matches('/');
     let authority = origin
         .strip_prefix("https://")
@@ -104,10 +107,17 @@ fn site_path(module: &str, page: &str, secure: u8) -> Option<String> {
     }
     LINKS
         .contains(&(module, page, secure))
-        .then(|| match module {
-            "www" => page.to_owned(),
-            _ => format!("m={module}/{page}"),
-        })
+        .then(|| link_path(module, page))
+}
+
+/// Where on the website a link to `module`'s `page` goes: a `www` page is
+/// on the site itself and a service's under `m=<module>/`, as on Jagex's
+/// services hosts. Worlds and the lobby both use it.
+pub fn link_path(module: &str, page: &str) -> String {
+    match module {
+        "www" => page.to_owned(),
+        _ => format!("m={module}/{page}"),
+    }
 }
 
 /// A quick find code as `clanforumqfc_tostring` writes one: a `long` in base

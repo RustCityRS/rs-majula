@@ -17,6 +17,7 @@ use rs_pack::types::{IfEvents, ScriptVarType};
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server::if_setcolour::IfSetColour;
+use rs_protocol::network::game::server::url_open::UrlOpen;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
 use rs_vm::engine::ScriptVars;
@@ -311,7 +312,7 @@ fn lobby_social_requests_go_to_ether() {
     let worlds = rs_engine::world_list(Vec::new());
     assert!(
         player
-            .tick(Instant::now(), &assets, &vm, &worlds, &tx)
+            .tick(Instant::now(), &assets, &vm, &worlds, &tx, None)
             .is_none()
     );
     let sent: Vec<_> = std::iter::from_fn(|| rx.try_recv().ok()).collect();
@@ -325,4 +326,118 @@ fn lobby_social_requests_go_to_ether() {
         "{sent:?}"
     );
     assert_eq!(player.chat_filters, [1, 1, 2]);
+}
+
+/// A `UrlRequest` as the client's `openurl` sends it: module, page (and at
+/// 742 an empty third string), then 1 for a signed-in page.
+fn link(module: &str, page: &str, secure: bool) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    for text in [module, page] {
+        bytes.extend_from_slice(text.as_bytes());
+        bytes.push(rs_ver::STRING_TERMINATOR);
+    }
+    #[cfg(since_742)]
+    bytes.push(rs_ver::STRING_TERMINATOR);
+    bytes.push(secure.into());
+    bytes
+}
+
+/// What the lobby sends back for `links` sent a tick apart, with links
+/// opening on `origin`.
+fn links_opened(origin: Option<&str>, links: &[Vec<Vec<u8>>]) -> Vec<u8> {
+    let assets = assets("[login,_]");
+    let vm = LobbyVm::new(&assets);
+    let ClientIO {
+        handle,
+        packet_tx: conn,
+        mut bytes_rx,
+        disconnect_tx: _open,
+        ..
+    } = connection();
+    let mut isaac = Isaac::new(&[0; 4]);
+    let mut player = LobbyPlayer::new(handle, 42, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let (tx, _rx) = unbounded_channel();
+    let worlds = rs_engine::world_list(Vec::new());
+    for tick in links {
+        for request in tick {
+            send(&conn, &mut isaac, ClientProt::UrlRequest, request);
+        }
+        assert!(
+            player
+                .tick(Instant::now(), &assets, &vm, &worlds, &tx, origin)
+                .is_none()
+        );
+    }
+    std::iter::from_fn(|| bytes_rx.try_recv().ok())
+        .flatten()
+        .collect()
+}
+
+/// The URL_OPENs a world would send for `urls`, in order.
+fn url_opens(urls: &[&str]) -> Vec<u8> {
+    let mut expected = connection();
+    for url in urls {
+        expected.handle.write(UrlOpen { url });
+        expected.handle.flush();
+    }
+    std::iter::from_fn(|| expected.bytes_rx.try_recv().ok())
+        .flatten()
+        .collect()
+}
+
+/// The 647 lobby's email links (proc script2999: set_address.ws for an
+/// unregistered address, enter_code.ws while one waits for its code,
+/// change_settings.ws once registered) open those pages on the website, one
+/// link a tick as on a world. A link no lobby screen offers, a second link
+/// in a tick, or any link without `--site-origin` opens nothing.
+#[cfg(before_742)]
+#[test]
+fn lobby_email_links_open_the_email_register_pages() {
+    let origin = "https://runescape.example";
+    let pages = ["set_address.ws", "enter_code.ws", "change_settings.ws"];
+    let ticks: Vec<_> = pages
+        .iter()
+        .map(|page| vec![link("email-register", page, true)])
+        .collect();
+    assert_eq!(
+        links_opened(Some(origin), &ticks),
+        url_opens(&[
+            "https://runescape.example/m=email-register/set_address.ws",
+            "https://runescape.example/m=email-register/enter_code.ws",
+            "https://runescape.example/m=email-register/change_settings.ws",
+        ])
+    );
+
+    let refused = [vec![
+        link("email-register", "set_address.ws", false),
+        link("forum", "forums.ws", false),
+    ]];
+    assert_eq!(links_opened(Some(origin), &refused), url_opens(&[]));
+    let two = [vec![
+        link("ticketing", "inbox.ws", true),
+        link("email-register", "enter_code.ws", true),
+    ]];
+    assert_eq!(
+        links_opened(Some(origin), &two),
+        url_opens(&["https://runescape.example/m=ticketing/inbox.ws"])
+    );
+    assert_eq!(links_opened(None, &ticks), url_opens(&[]));
+}
+
+/// 742's lobby sends its email links to www's account settings
+/// (proc script2999).
+#[cfg(since_742)]
+#[test]
+fn lobby_email_links_open_the_account_settings() {
+    let ticks = [
+        vec![link("www", "account_settings.ws?mod=emailNew", true)],
+        vec![link("www", "account_settings.ws?mod=email", true)],
+    ];
+    assert_eq!(
+        links_opened(Some("https://runescape.example"), &ticks),
+        url_opens(&[
+            "https://runescape.example/account_settings.ws?mod=emailNew",
+            "https://runescape.example/account_settings.ws?mod=email",
+        ])
+    );
 }

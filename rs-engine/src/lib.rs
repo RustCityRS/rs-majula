@@ -49,6 +49,8 @@ pub use clients::client_game::{ClientHandle, ClientIO, MAX_UNSENT, create_io};
 pub use clients::client_replay::replay_task;
 #[cfg(since_530)]
 pub use handlers::message_public::{MAX_CHAT_CHARS, chat_bytes, chat_text};
+#[cfg(since_530)]
+pub use handlers::url_request::{link_origin, link_path};
 pub use pathfinding::PathStats;
 pub use phases::login::MAX_PLAYING_PER_IP;
 pub use rs_db::DbConfig;

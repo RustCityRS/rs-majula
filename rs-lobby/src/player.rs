@@ -16,6 +16,7 @@ use rs_protocol::network::game::server::if_closesub::IfClosesub;
 use rs_protocol::network::game::server::if_opensub::IfOpensub;
 use rs_protocol::network::game::server::logout_full::LogoutFull;
 use rs_protocol::network::game::server::message_game::MessageGame;
+use rs_protocol::network::game::server::url_open::UrlOpen;
 use rs_protocol::world_list::WorldList;
 use rs_vm::trigger::ServerTriggerType;
 use std::collections::HashMap;
@@ -158,6 +159,7 @@ impl LobbyPlayer {
         vm: &LobbyVm,
         worlds: &WorldList,
         ether: &UnboundedSender<EtherOutbound>,
+        site_origin: Option<&str>,
     ) -> Option<Disconnect> {
         if session_expired(self.entered, self.last_response, now) || self.handle.backlogged() {
             self.handle.write(LogoutFull);
@@ -168,6 +170,7 @@ impl LobbyPlayer {
         }
         self.handle.pull_input();
         let mut sent_worlds = false;
+        let mut opened_link = false;
         for _ in 0..32 {
             let (prot, mut buf) = match self.handle.next_packet() {
                 Ok(Some(packet)) => packet,
@@ -265,6 +268,28 @@ impl LobbyPlayer {
                 ClientProt::MessagePublic => {
                     let chat = MessagePublic::decode(&mut buf, len);
                     self.channel_chat(now, assets, chat, ether);
+                }
+                // A link on a lobby screen opens its page on the website,
+                // one a tick as on a world. With no `--site-origin` it opens
+                // nothing.
+                ClientProt::UrlRequest if !opened_link => {
+                    opened_link = true;
+                    let link = UrlRequest::decode(&mut buf, len);
+                    match (
+                        crate::links::path(&link.url, &link.text, link.mode),
+                        site_origin,
+                    ) {
+                        (Some(path), Some(origin)) => {
+                            self.handle.write(UrlOpen {
+                                url: &format!("{origin}/{path}"),
+                            });
+                        }
+                        (Some(_), None) => {}
+                        (None, _) => warn!(
+                            "Lobby link no lobby screen offers: {:?} {:?} {}",
+                            link.url, link.text, link.mode
+                        ),
+                    }
                 }
                 ClientProt::CloseModal => {
                     for id in self.close_modals() {
