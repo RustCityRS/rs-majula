@@ -834,7 +834,12 @@ fn pikkupstix_sells_summoning_supplies() {
         );
         // 2011's: the 2011 wiki's Pikkupstix (18 May 2011): pouches 5,000, spirit shards
         // 65,000, antlers 10, lizard skulls 10, spirit shard packs 65,000.
-        let stock = engine.invs.get(&shop).expect("the shop's stock");
+        // The player's own copy: 2011's shops are per player (scope=temp), so the world has none.
+        let stock = engine
+            .harness_player(client.pid)
+            .and_then(|p| p.invs.get(&shop))
+            .or_else(|| engine.invs.get(&shop))
+            .expect("the shop's stock");
         for (obj, n) in [
             ("lore_pouch", 5000),
             ("lore_spirit_shard", 65000),
