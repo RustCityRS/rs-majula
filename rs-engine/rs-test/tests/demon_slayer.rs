@@ -708,9 +708,7 @@ fn delrith_is_banished_with_the_player_s_incantation() {
                 stats[NpcStat::Hitpoints as usize] = 1;
                 stats[NpcStat::Defence as usize] = 1;
                 if tick % 6 == 0 {
-                    let mut p = ClientPacket::new();
-                    p.p1_alt2(0).p2_alt3(wizard as i32);
-                    client.send(ClientProt::OpNpc2, &p.finish());
+                    client.op_npc(2, wizard);
                 }
                 engine.cycle();
                 client.packets();
