@@ -305,7 +305,7 @@ fn a_fall_into_the_lava_costs_a_tenth_of_the_life_points_and_ten_more() {
 #[test]
 fn one_chop_down_hacks_through_the_vines() {
     const WOODCUTTING: usize = 8;
-    const VINES: (u16, u16, u16) = (5103, 2690, 9564);
+    const VINES: (i32, u16, u16) = (5103, 2690, 9564);
     const BEFORE: (u16, u16) = (2691, 9564);
     const BEYOND: (u16, u16) = (2689, 9564);
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
