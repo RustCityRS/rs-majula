@@ -1244,6 +1244,8 @@ fn bank_chests_open_2011s_bank() {
             }
         }
         assert!(shut.is_empty(), "no bank from {shut:?}");
+    });
+}
 
 // --- 2011's Bank PIN (content/<rev>/scripts/interface_bank/scripts/bankpin.rs2) ---
 //
