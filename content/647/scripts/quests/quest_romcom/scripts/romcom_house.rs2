@@ -1,0 +1,260 @@
+// Dororan and Gudrun in their house after the quest (cache npcs romcom_dororan_house_multi and
+// romcom_gudrun_house_multi, shown by %romcom_dororan_house and %romcom_gudrun_house 1; map n49_53
+// spawns them at 23,42 and 26,42): Dororan's engraving jobs, his talk, and hers.
+//
+// Sources: ZMMTaQDWxX8 (2010-09-22) @680.0-729.5s, dOSxFnj6hzs (2011-02-12) @437.5-507.0s,
+// Uvdsd59xq1s (2011-02-13) @353.2-381.0s; the 2011 wiki ("Gunnar's Ground" rev 535977, Extended
+// rewards; "Swanky boots" rev 556497); void-634's Dororan.kt and Gudrun.kt where none shows a line.
+//
+// The jobs, one at a time (%romcom_postquest counts those done): a ruby bracelet at Crafting 42
+// for 2,000 XP, a dragonstone necklace at 72 for 10,000 and an onyx amulet at 90 for 20,000 (the
+// wiki, which says boosts count). Dororan has the jewellery; the player keeps none of it.
+
+[opnpc1,romcom_dororan_house_multi]
+if (%romcom_quest ! ^romcom_complete) {
+    return;
+}
+switch_int (%romcom_postquest) {
+    case 0 :
+        // ZMMTaQDWxX8 @696.1-707.7s, dOSxFnj6hzs @439.4-452.7s.
+        ~chatnpc("<p,happy>Come in, my friend, come in! There is another matter I could use your assistance with.");
+        switch_int (~p_choice3("What is it?", 1, "I want to talk about something else.", 2, "I don't have time right now.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>What is it?");
+                ~chatnpc("<p,happy>I have some more jewellery for Gudrun and I need your help to engrave them.");
+                // ZMMTaQDWxX8 @705.0s.
+                switch_int (~p_choice3("What's the first piece?", 1, "I want to talk about something else.", 2, "I don't have time right now.", 3)) {
+                    case 1 :
+                        ~chatplayer("<p,quiz>What's the first piece?");
+                        ~chatnpc("<p,happy>A magnificent ruby bracelet.");
+                        @romcom_house_bracelet;
+                    case 2 : @romcom_house_else;
+                    case 3 : ~chatplayer("<p,neutral>I don't have time right now.");
+                }
+            case 2 : @romcom_house_else;
+            case 3 : ~chatplayer("<p,neutral>I don't have time right now.");
+        }
+    case 1 :
+        // dOSxFnj6hzs @470.0-474.9s, Uvdsd59xq1s @362.2-363.9s. The menu before "What's this
+        // one?" is void-634's.
+        ~chatnpc("<p,happy>I have another piece of jewellery to engrave.");
+        switch_int (~p_choice3("What's this one?", 1, "I want to talk about something else.", 2, "I don't have time right now.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>What's this one?");
+                ~chatnpc("<p,happy>A fine dragonstone necklace.");
+                @romcom_house_necklace;
+            case 2 : @romcom_house_else;
+            case 3 : ~chatplayer("<p,neutral>I don't have time right now.");
+        }
+    case 2 :
+        // dOSxFnj6hzs @492.4s, Uvdsd59xq1s @369.0-371.2s (the player's "What is it?" read from
+        // the text alone). The menu is void-634's.
+        ~chatnpc("<p,happy>I have one last piece of jewellery to engrave.");
+        switch_int (~p_choice3("What is it?", 1, "I want to talk about something else.", 2, "I don't have time right now.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>What is it?");
+                ~chatnpc("<p,happy>An onyx amulet!");
+                @romcom_house_amulet;
+            case 2 : @romcom_house_else;
+            case 3 : ~chatplayer("<p,neutral>I don't have time right now.");
+        }
+    case default :
+        // Uvdsd59xq1s @376.8-378.3s.
+        ~chatnpc("<p,happy>Thanks so much for everything you've done for us!");
+        ~chatnpc("<p,happy>What can I do for you?");
+        @romcom_house_else_menu;
+}
+
+// The player asks for the words: "What do you want engraved on it?" (ZMMTaQDWxX8 @708.0s, read by
+// eye; void-634: "What do you want me to engrave?"), then the menu (@711.0s, Uvdsd59xq1s @357.9s).
+// The box shows the chisel and the piece (ZMMTaQDWxX8 @714.0s); the XP comes with a game message
+// (ZMMTaQDWxX8 @726.0s, dOSxFnj6hzs @502.5s, read by eye).
+[label,romcom_house_bracelet]
+~chatplayer("<p,quiz>What do you want engraved on it?");
+~chatnpc("<p,happy>'With beauty blessed.'");
+if (~p_choice2("Engrave the bracelet.", 1, "Don't engrave the bracelet.", 2) = 2) {
+    @romcom_house_not_now;
+}
+// No player line follows (2011 goes straight to the box), and the item box mounts on another
+// chatbox slot than the menu (chattop:chatmodal): close the menu first.
+if_close;
+if (~romcom_house_level(jewl_ruby_bracelet, 42, "ruby bracelet") = false) {
+    return;
+}
+%romcom_postquest = 1;
+stat_advance(crafting, 20000);
+mes("You gained 2000 Crafting XP.");
+~doubleobjbox(chisel, jewl_ruby_bracelet, "You carefully engrave 'With beauty blessed' onto the ruby bracelet.", 250);
+~chatnpc("<p,happy>Magnificent! Outstanding! I will give this to her immediately. Please, come back when you have time.");
+
+// dOSxFnj6hzs @476.8-486.9s, Uvdsd59xq1s @365.2-367.5s.
+[label,romcom_house_necklace]
+~chatplayer("<p,quiz>What do you want engraved on it?");
+~chatnpc("<p,happy>There's not much room...how about just 'Gudrun'?");
+if (~p_choice2("Engrave the necklace.", 1, "Don't engrave the necklace.", 2) = 2) {
+    @romcom_house_not_now;
+}
+if_close;
+if (~romcom_house_level(dragonstone_necklace, 72, "dragonstone necklace") = false) {
+    return;
+}
+%romcom_postquest = 2;
+stat_advance(crafting, 100000);
+mes("You gained 10,000 Crafting XP.");
+~doubleobjbox(chisel, dragonstone_necklace, "You skilfully engrave 'Gudrun' onto the dragonstone necklace.", 250);
+~chatnpc("<p,happy>Another astonishing piece of work! Please, come back later to see if I have other crafting tasks.");
+
+// dOSxFnj6hzs @500.1-506.8s, Uvdsd59xq1s @371.7-375.0s.
+[label,romcom_house_amulet]
+~chatplayer("<p,quiz>What do you want engraved on it?");
+~chatnpc("<p,happy>'The most beautiful girl in the room.'");
+if (~p_choice2("Engrave the amulet.", 1, "Don't engrave the amulet.", 2) = 2) {
+    @romcom_house_not_now;
+}
+if_close;
+if (~romcom_house_level(strung_onyx_amulet, 90, "onyx amulet") = false) {
+    return;
+}
+%romcom_postquest = 3;
+stat_advance(crafting, 200000);
+mes("You gained 20,000 Crafting XP.");
+~doubleobjbox(chisel, strung_onyx_amulet, "You expertly engrave 'The most beautiful girl in the room' onto the onyx amulet.", 250);
+~chatnpc("<p,happy>That's fantastic! Excellent work.");
+
+// Too low a Crafting level: void-634's words (its lower-case "you" made a capital), unconfirmed.
+[proc,romcom_house_level](obj $jewel, int $level, string $name)(boolean)
+if (stat(crafting) >= $level) {
+    return(true);
+}
+~objbox($jewel, "You need a Crafting level of at least <tostring($level)> to engrave the <$name>.", 250, 0, 0);
+~chatnpc("<p,sad>That's a shame. Maybe you can try again another time.");
+return(false);
+
+// "Don't engrave ...": void-634's, unconfirmed.
+[label,romcom_house_not_now]
+~chatnpc("<p,sad>That's a shame. Maybe you can try again another time.");
+
+[label,romcom_house_else]
+~chatplayer("<p,neutral>I want to talk about something else.");
+~chatnpc("<p,happy>What can I do for you?");
+@romcom_house_else_menu;
+
+// Uvdsd59xq1s @379.0s ("Choose an option:"), its player holding the boots. The boots' option, for
+// a player who has none, and every answer here but "Goodbye!" are void-634's, unconfirmed. The
+// wiki has Dororan's boots run out after the twelfth pair, then ask a ruby ring for each; no
+// recording shows that talk, so it is not done.
+[label,romcom_house_else_menu]
+def_int $choice;
+if (~romcom_house_has_boots = true) {
+    $choice = ~p_choice4_header("How are things?", 1, "This is a very large house.", 2, "I'd like to see the poem you wrote for Gunthor.", 3, "Goodbye.", 5, "Choose an option:");
+} else {
+    $choice = ~p_choice5_header("How are things?", 1, "This is a very large house.", 2, "I'd like to see the poem you wrote for Gunthor.", 3, "I seem to have mislaid my swanky boots.", 4, "Goodbye.", 5, "Choose an option:");
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>How are things?");
+        ~chatnpc("<p,happy>Every morning I wake to sunshine and birdsong! Life is marvellous!");
+        @romcom_house_else_goodbye;
+    case 2 :
+        ~chatplayer("<p,neutral>This is a very large house.");
+        ~chatnpc("<p,shock>I know! I don't know where Gunthor would have got such a thing. Maybe Gudrun has some idea.");
+        @romcom_house_else_goodbye;
+    case 3 :
+        ~chatplayer("<p,neutral>I'd like to see the poem you wrote for Gunthor.");
+        if (inv_freespace(inv) = 0) {
+            ~mesbox("You don't have room for the poem. Speak to Dororan again when you have room.");
+            return;
+        }
+        inv_add(inv, romcom_poem, 1);
+        ~objbox(romcom_poem, "Dororan gives you a copy of the poem.", 250, 0, 0);
+        ~chatnpc("<p,happy>There you go!");
+    case 4 :
+        ~chatplayer("<p,shock>I seem to have mislaid my swanky boots.");
+        ~chatnpc("<p,happy>Not to worry! There are some left. Here you go.");
+        if (inv_freespace(inv) = 0) {
+            ~mesbox("You don't have room for the boots.");
+            return;
+        }
+        inv_add(inv, romcom_reward_boots, 1);
+        ~objbox(romcom_reward_boots, "Dororan gives you some more boots.", 250, 0, 0);
+        ~chatnpc("<p,happy>Be more careful with these ones! I don't have an infinite supply.");
+    case 5 :
+        // Uvdsd59xq1s @381.0s.
+        ~chatplayer("<p,neutral>Goodbye.");
+        ~chatnpc("<p,happy>Goodbye!");
+}
+
+[label,romcom_house_else_goodbye]
+if (~p_choice2("I want to talk about something else.", 1, "Goodbye.", 2) = 1) {
+    @romcom_house_else;
+}
+~chatplayer("<p,neutral>Goodbye.");
+~chatnpc("<p,happy>Goodbye!");
+
+// One pair at a time (the wiki): carried, worn or banked.
+[proc,romcom_house_has_boots]()(boolean)
+if (inv_total(inv, romcom_reward_boots) > 0 | inv_total(worn, romcom_reward_boots) > 0 | inv_total(bank, romcom_reward_boots) > 0) {
+    return(true);
+}
+return(false);
+
+// Gudrun: ZMMTaQDWxX8 @680.0-692.0s, dOSxFnj6hzs @437.5s ("Oh, goodbye!"; void-634: "Oh,
+// Goodbye!"). Her other answers and their menus are void-634's, unconfirmed.
+[opnpc1,romcom_gudrun_house_multi]
+if (%romcom_quest ! ^romcom_complete) {
+    return;
+}
+~chatnpc("<p,happy>Hello!");
+if (~p_choice2("I want to ask you something.", 1, "Just passing through.", 2) = 2) {
+    ~chatplayer("<p,neutral>Just passing through.");
+    ~chatnpc("<p,happy>Goodbye!");
+    return;
+}
+~chatplayer("<p,neutral>I want to ask you something.");
+@romcom_house_gudrun_ask;
+
+[label,romcom_house_gudrun_ask]
+~chatnpc("<p,quiz>Of course, what is it?");
+switch_int (~p_choice3_header("How are things with Dororan?", 1, "Where did this house come from?", 2, "Goodbye.", 3, "Choose an option:")) {
+    case 1 :
+        ~chatplayer("<p,quiz>How are things with Dororan?");
+        ~chatnpc("<p,happy>I really like him. He's funny, vulnerable and nothing like my people.");
+        switch_int (~p_choice3("You're going to stay together then?", 1, "I want to ask about something else.", 2, "Goodbye.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>You're going to stay together then?");
+                ~chatnpc("<p,happy>Of course!");
+                @romcom_house_gudrun_goodbye;
+            case 2 :
+                ~chatplayer("<p,neutral>I want to ask about something else.");
+                @romcom_house_gudrun_ask;
+            case 3 :
+                ~chatplayer("<p,neutral>Goodbye.");
+                ~chatnpc("<p,happy>Oh, goodbye!");
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>Where did this house come from?");
+        ~chatnpc("<p,neutral>I don't know. Papa said the previous owners left it to him. I don't know why they would do that.");
+        switch_int (~p_choice3("Do you have a theory?", 1, "I want to ask about something else.", 2, "Goodbye.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>Do you have a theory?");
+                ~chatnpc("<p,shock>Gunnar always said 'A warrior does not barter; he simply takes!'. I think papa bought the house, but doesn't want anyone to know.");
+                @romcom_house_gudrun_goodbye;
+            case 2 :
+                ~chatplayer("<p,neutral>I want to ask about something else.");
+                @romcom_house_gudrun_ask;
+            case 3 :
+                ~chatplayer("<p,neutral>Goodbye.");
+                ~chatnpc("<p,happy>Oh, goodbye!");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>Goodbye.");
+        ~chatnpc("<p,happy>Oh, goodbye!");
+}
+
+[label,romcom_house_gudrun_goodbye]
+if (~p_choice2("I want to ask about something else.", 1, "Goodbye.", 2) = 1) {
+    ~chatplayer("<p,neutral>I want to ask about something else.");
+    @romcom_house_gudrun_ask;
+}
+~chatplayer("<p,neutral>Goodbye.");
+~chatnpc("<p,happy>Oh, goodbye!");

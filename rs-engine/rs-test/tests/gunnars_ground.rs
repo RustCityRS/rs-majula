@@ -15,6 +15,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_entity::InteractionTarget;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
@@ -69,6 +70,10 @@ const VILLAGE_NAME: i32 = 1 << 10;
 const VILLAGE_GONE: i32 = (1 << 11) | (1 << 12);
 const HOUSE: i32 = (1 << 13) | (1 << 14);
 const VILLAGE2: i32 = (1 << 18) | (1 << 19);
+/// %romcom_postquest, romcom_main's bits 15-17: Dororan's engraving jobs done.
+const POSTQUEST_SHIFT: i32 = 15;
+/// romcom_main after the quest, as the recital leaves it.
+const AFTER: i32 = COMPLETE | VILLAGE_NAME | VILLAGE_GONE | HOUSE;
 
 /// The quest's row on the quest list (enum_2252 val 17, struct_1137).
 const ROMCOM_ROW: u16 = 17;
@@ -1556,6 +1561,434 @@ fn the_journal_follows_the_recital_to_the_end() {
         ] {
             assert!(done.contains(line), "{line:?} in {done}");
         }
+        no_script_errors(engine);
+    });
+}
+
+/// Sets Crafting to level 90, its XP (in tenths) too: an XP gain recounts the level from it.
+fn crafting_level_90(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.xp[CRAFTING] = 53_463_320;
+    player.stats.levels[CRAFTING] = 90;
+    player.stats.base_levels[CRAFTING] = 90;
+}
+
+fn crafting_xp(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING]
+}
+
+fn game_messages(talk: &Conversation) -> Vec<String> {
+    HarnessClient::game_messages(&talk.packets)
+        .into_iter()
+        .map(|(_, m)| m)
+        .collect()
+}
+
+#[test]
+fn haakon_takes_up_the_challenge_and_attacks() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_haakon", "romcom_haakon", TELL_GUDRUN, &[]);
+        let fight = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "You argued with Gunthor.",
+                "Don't you want to settle permanently?",
+                "I'll take your challenge!",
+            ],
+        );
+        assert_eq!(fight.unanswered, None, "{:?}", fight.texts);
+        says(
+            &fight,
+            &[
+                "I am Haakon, champion of this village. Do you seek to challenge me?",
+                "There is no argument. I honour my father and my ancestors.",
+                "You test my patience by questioning my loyalty to my chieftain. Take up my challenge, outerlander, that I might honourably split your skull open.",
+                "Make peace with your god, outerlander!",
+            ],
+        );
+        // His own talk is titled with his name (rn9P1l1a_iM @691.0s), its first menu "Choose an
+        // option:" (@687.2s).
+        assert!(titled(&fight, "Haakon the Champion"), "{:?}", fight.texts);
+        assert!(titled(&fight, "Choose an option:"), "{:?}", fight.texts);
+        let mut attacks = false;
+        for _ in 0..5 {
+            engine.cycle();
+            client.packets();
+            let npc = &engine.npc_list.npcs[nid as usize].as_ref().unwrap().npc;
+            attacks |= matches!(npc.interaction.target,
+                Some(InteractionTarget::Player { pid }) if pid == client.pid);
+        }
+        assert!(attacks, "Haakon attacks the player");
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn haakon_respects_the_chieftain_after_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_haakon_after", "romcom_haakon", COMPLETE, &[]);
+        set_main(engine, &mut client, AFTER);
+        let settled = talk(
+            engine,
+            &mut client,
+            nid,
+            &["Are you glad the village has settled finally?"],
+        );
+        assert_eq!(settled.unanswered, None, "{:?}", settled.texts);
+        says(
+            &settled,
+            &["I do as my chieftain commands. I respect his wisdom."],
+        );
+        assert!(!settled.said("You argued with Gunthor."));
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn kjell_sends_outerlanders_away_until_he_plays_guitar() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_kjell", "romcom_kjell_multi", NOT_STARTED, &[]);
+        let away = talk(engine, &mut client, nid, &["Who are you?"]);
+        assert_eq!(away.unanswered, None, "{:?}", away.texts);
+        // 4X24Nol3c70 @522.8-524.3s; his answer is void-634's, unconfirmed.
+        says(
+            &away,
+            &[
+                "Get out of here, outerlander!",
+                "What's in this hut you're guarding?",
+                "My name is Kjell. Go away.",
+            ],
+        );
+        set_main(engine, &mut client, AFTER);
+        // void-634's, unconfirmed.
+        let guitar = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "Having trouble there?",
+                "Maybe you should take some lessons.",
+            ],
+        );
+        assert_eq!(guitar.unanswered, None, "{:?}", guitar.texts);
+        says(
+            &guitar,
+            &[
+                "Blast!",
+                "I don't need the advice of an outerlander.",
+                "Get out of here!",
+            ],
+        );
+        assert!(
+            guitar.texts.iter().any(|t| t.starts_with("...")),
+            "a line of his song; {:?}",
+            guitar.texts
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gunthor_welcomes_the_player_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_gunthor_after",
+            "romcom_gunthor_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let back = talk(engine, &mut client, nid, &[]);
+        // ZMMTaQDWxX8 @533.1s.
+        says(
+            &back,
+            &["Welcome back, outerlander. Eat, drink, but do not trouble me with questions."],
+        );
+        assert!(!back.said("Begone"), "{:?}", back.texts);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_has_three_pieces_to_engrave() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_engrave_jobs",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        crafting_level_90(engine, &client);
+        let jobs: [(&[&str], &[&str], &str, i32); 3] = [
+            (
+                &[
+                    "What is it?",
+                    "What's the first piece?",
+                    "Engrave the bracelet.",
+                ],
+                &[
+                    "Come in, my friend, come in! There is another matter I could use your assistance with.",
+                    "I have some more jewellery for Gudrun and I need your help to engrave them.",
+                    "A magnificent ruby bracelet.",
+                    "What do you want engraved on it?",
+                    "'With beauty blessed.'",
+                    "You carefully engrave 'With beauty blessed' onto the ruby bracelet.",
+                    "Magnificent! Outstanding! I will give this to her immediately. Please, come back when you have time.",
+                ],
+                "You gained 2000 Crafting XP.",
+                20_000,
+            ),
+            (
+                &["What's this one?", "Engrave the necklace."],
+                &[
+                    "I have another piece of jewellery to engrave.",
+                    "A fine dragonstone necklace.",
+                    "There's not much room...how about just 'Gudrun'?",
+                    "You skilfully engrave 'Gudrun' onto the dragonstone necklace.",
+                    "Another astonishing piece of work! Please, come back later to see if I have other crafting tasks.",
+                ],
+                "You gained 10,000 Crafting XP.",
+                100_000,
+            ),
+            (
+                &["What is it?", "Engrave the amulet."],
+                &[
+                    "I have one last piece of jewellery to engrave.",
+                    "An onyx amulet!",
+                    "'The most beautiful girl in the room.'",
+                    "You expertly engrave 'The most beautiful girl in the room' onto the onyx amulet.",
+                    "That's fantastic! Excellent work.",
+                ],
+                "You gained 20,000 Crafting XP.",
+                200_000,
+            ),
+        ];
+        for (n, (choices, lines, message, xp)) in jobs.into_iter().enumerate() {
+            let before = crafting_xp(engine, &client);
+            let job = talk(engine, &mut client, nid, choices);
+            assert_eq!(job.unanswered, None, "{:?}", job.texts);
+            says(&job, lines);
+            assert!(
+                game_messages(&job).iter().any(|m| m == message),
+                "{message:?}; {:?}",
+                game_messages(&job)
+            );
+            assert_eq!(crafting_xp(engine, &client) - before, xp);
+            assert_eq!(
+                (main_bits(engine, &client) >> POSTQUEST_SHIFT) & 7,
+                n as i32 + 1
+            );
+        }
+        // All done (Uvdsd59xq1s @376.8-381.0s).
+        let done = talk(engine, &mut client, nid, &["Goodbye."]);
+        assert_eq!(done.unanswered, None, "{:?}", done.texts);
+        says(
+            &done,
+            &[
+                "Thanks so much for everything you've done for us!",
+                "What can I do for you?",
+                "How are things?",
+                "This is a very large house.",
+                "I'd like to see the poem you wrote for Gunthor.",
+                "Goodbye!",
+            ],
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_waits_for_crafting_level_42() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_engrave_low",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let before = crafting_xp(engine, &client);
+        let low = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "What is it?",
+                "What's the first piece?",
+                "Engrave the bracelet.",
+            ],
+        );
+        assert_eq!(low.unanswered, None, "{:?}", low.texts);
+        // void-634's, unconfirmed.
+        says(
+            &low,
+            &[
+                "You need a Crafting level of at least 42 to engrave the ruby bracelet.",
+                "That's a shame. Maybe you can try again another time.",
+            ],
+        );
+        assert_eq!(crafting_xp(engine, &client), before);
+        assert_eq!((main_bits(engine, &client) >> POSTQUEST_SHIFT) & 7, 0);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_replaces_lost_boots_and_copies_the_poem() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_house_boots",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER | (3 << POSTQUEST_SHIFT));
+        // void-634's, unconfirmed.
+        let boots = talk(
+            engine,
+            &mut client,
+            nid,
+            &["I seem to have mislaid my swanky boots."],
+        );
+        assert_eq!(boots.unanswered, None, "{:?}", boots.texts);
+        says(
+            &boots,
+            &[
+                "Not to worry! There are some left. Here you go.",
+                "Dororan gives you some more boots.",
+                "Be more careful with these ones! I don't have an infinite supply.",
+            ],
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_boots"), 1);
+        let poem = talk(
+            engine,
+            &mut client,
+            nid,
+            &["I'd like to see the poem you wrote for Gunthor."],
+        );
+        assert_eq!(poem.unanswered, None, "{:?}", poem.texts);
+        says(
+            &poem,
+            &["Dororan gives you a copy of the poem.", "There you go!"],
+        );
+        assert!(
+            !poem.said("I seem to have mislaid my swanky boots."),
+            "no boots' option with a pair carried"
+        );
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gudrun_talks_about_dororan_in_the_house() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_house_gudrun",
+            "romcom_gudrun_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let house = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "I want to ask you something.",
+                "How are things with Dororan?",
+                "Goodbye.",
+            ],
+        );
+        assert_eq!(house.unanswered, None, "{:?}", house.texts);
+        // ZMMTaQDWxX8 @680.0-692.0s, dOSxFnj6hzs @437.5s.
+        says(
+            &house,
+            &[
+                "Hello!",
+                "Of course, what is it?",
+                "Where did this house come from?",
+                "I really like him. He's funny, vulnerable and nothing like my people.",
+                "You're going to stay together then?",
+                "Oh, goodbye!",
+            ],
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn the_antique_lamp_gives_200_xp_above_level_5() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(
+            engine,
+            "gg_lamp",
+            "romcom_gudrun_village_multi",
+            COMPLETE,
+            &[("romcom_reward_lamp", 1)],
+        );
+        const SMITHING: usize = 13;
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[SMITHING] = 10;
+            player.stats.base_levels[SMITHING] = 10;
+        }
+        let lamp = id(engine, "obj", "romcom_reward_lamp");
+        let none = TypeId::from_int(0xFFFF);
+        let rub = |engine: &mut Engine, client: &mut HarnessClient, stat: &str| {
+            client.if_button(1, BACKPACK, 0, lamp);
+            for _ in 0..2 {
+                engine.cycle();
+            }
+            let opened: Vec<u16> = subs(&client.packets())
+                .into_iter()
+                .map(|(i, _)| i)
+                .collect();
+            assert!(opened.contains(&134), "2011's lamp; {opened:?}");
+            client.if_button(1, com(&format!("interface_134:{stat}")), 0xFFFF, none);
+            engine.cycle();
+            client.if_button(1, com("interface_134:confirm"), 0xFFFF, none);
+            converse(engine, client, &[], 20)
+        };
+        // Crafting is at 5: not above it (void-634's words, unconfirmed).
+        let low = rub(engine, &mut client, "crafting");
+        says(
+            &low,
+            &["This skill is not high enough to gain experience from this lamp."],
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 1);
+        // ZMMTaQDWxX8 @729.0s.
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[SMITHING];
+        let granted = rub(engine, &mut client, "smithing");
+        says(
+            &granted,
+            &[
+                "Your wish has been granted!",
+                "You have been awarded 200 Smithing experience!",
+            ],
+        );
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().stats.xp[SMITHING] - xp,
+            2000
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 0);
         no_script_errors(engine);
     });
 }
