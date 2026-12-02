@@ -78,6 +78,9 @@ pub enum DbRequest {
     Authenticate {
         login: u32,
         user37: u64,
+        /// The name was typed as an email address (has an `@`); see
+        /// [`may_auto_register`].
+        typed_email: bool,
         password: Box<str>,
         ip: IpAddr,
         uid: Option<i32>,
@@ -910,6 +913,7 @@ async fn run_requests(
             DbRequest::Authenticate {
                 login,
                 user37,
+                typed_email,
                 password,
                 ip,
                 uid,
@@ -924,8 +928,11 @@ async fn run_requests(
                 let passwords = passwords.clone();
                 let running = running.clone();
                 let response_tx = response_tx.clone();
-                let (auto_register, block_multilog, node) =
-                    (config.auto_register, config.block_multilog, config.node_id);
+                let (auto_register, block_multilog, node) = (
+                    may_auto_register(config.auto_register, typed_email),
+                    config.block_multilog,
+                    config.node_id,
+                );
                 auths.spawn(async move {
                     let _turn = running.acquire_owned().await;
                     let result = authenticate(
@@ -1287,6 +1294,21 @@ async fn claim(
 
 /// Authenticates a login against the `players` table.
 ///
+/// Whether an unknown name may be auto-registered. Never when it was typed as
+/// an email address: its base37 hash would turn "bob@example.com" into the
+/// account "bob_example", and every email starting with the same 12
+/// characters into the same account. Logging in by email comes with the
+/// in-client Create Account (647); until then such a name is refused like any
+/// unknown name.
+pub fn may_auto_register(auto_register: bool, typed_email: bool) -> bool {
+    auto_register && !typed_email
+}
+
+/// Whether a typed login name is an email address.
+pub fn is_email(typed: &str) -> bool {
+    typed.contains('@')
+}
+
 /// An IP with too many recent wrong passwords (across all worlds) is refused
 /// before the password is checked. A registered player is accepted if the
 /// password verifies and they are not banned (the password is checked first
@@ -1771,7 +1793,7 @@ mod tests {
         authenticate(
             db,
             &passwords,
-            auto_register,
+            may_auto_register(auto_register, is_email(name)),
             false,
             1,
             to_userhash(name),
@@ -1853,6 +1875,46 @@ mod tests {
         ));
     }
 
+    /// Auto-register never takes an email address as a username: the base37
+    /// name hash would turn "bob@example.com" into the account "bob_example",
+    /// and every email starting with the same 12 characters into the same
+    /// account. Logging in by email comes with the in-client Create Account
+    /// (647); until then such a login is refused like an unknown name. An
+    /// account that already exists under the name the email hashes to still
+    /// logs in, so nobody registered this way is locked out.
+    #[sqlx::test(migrator = "rs_db::MIGRATOR")]
+    #[ignore = "needs DATABASE_URL"]
+    async fn auto_register_refuses_email_addresses(pool: sqlx::PgPool) {
+        let db = Db::from_pool(pool.clone());
+        for email in ["bob@example.com", "Bob.Smith@Example.org"] {
+            assert!(
+                matches!(
+                    auth(&db, true, email, "secret").await,
+                    AuthResult::InvalidCredentials
+                ),
+                "{email}"
+            );
+            assert!(
+                db.find_credentials(to_userhash(email), 1)
+                    .await
+                    .unwrap()
+                    .is_none(),
+                "{email} was registered"
+            );
+        }
+
+        // An account already made under that name (by an earlier
+        // auto-register) keeps working, by its name or the email as typed.
+        assert!(matches!(
+            auth(&db, true, "bob_example", "secret").await,
+            AuthResult::Accepted { .. }
+        ));
+        assert!(matches!(
+            auth(&db, true, "bob@example.com", "secret").await,
+            AuthResult::Accepted { .. }
+        ));
+    }
+
     /// The settings to reach a `#[sqlx::test]` database: its name from the
     /// pool, the rest from `DATABASE_URL`.
     fn test_db_config(pool: &sqlx::PgPool) -> DbConfig {
@@ -1922,6 +1984,7 @@ mod tests {
             let _ = self.tx.send(DbRequest::Authenticate {
                 login,
                 user37: to_userhash(HOPPER),
+                typed_email: false,
                 password: "secret".into(),
                 ip: [198, 51, 100, 1].into(),
                 uid: None,
