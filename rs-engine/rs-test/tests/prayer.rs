@@ -530,6 +530,8 @@ fn falador_castle_s_altar_recharges_prayer() {
         assert_eq!(said, ["You recharge your Prayer points."]);
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(player.stats.levels[PRAYER], 20, "back to the base level");
+    });
+}
 
 /// The value of a varp by its name.
 #[cfg(since_647)]
@@ -679,6 +681,9 @@ fn eagle_eye_and_mystic_might_raise_ranged_and_magic_rolls() {
             varp(engine, &client, "com_magicdef"),
             ((7 * (99 * 115 / 100) + 3) / 10 + 8) * 64
         );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
 
 /// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
 /// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
