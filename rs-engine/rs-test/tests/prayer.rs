@@ -623,9 +623,11 @@ fn sharp_eye_drains_a_point_every_twelve_seconds() {
             ticks += 1;
             assert!(ticks < 40, "never drained");
         }
-        // The first point goes when the counter reaches 60 (5 ticks between
-        // runs, 15 a run), the 4th run after the click's.
-        assert_eq!(ticks, 18);
+        // The prayer is on from the click's first tick; settimer(prayer_drain,
+        // 5) first runs 5 ticks later and adds 15 a run, so the counter reaches
+        // 60 on the 4th run, 20 ticks after the click: the 19th after click()'s
+        // two.
+        assert_eq!(ticks, 19);
         let start = ticks;
         while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 7 {
             engine.cycle();
@@ -736,6 +738,9 @@ fn bones_bury_for_2011s_xp() {
                 engine.cycle();
                 said.extend(HarnessClient::game_messages(&client.packets()));
             }
+            // The xp adds up over the bones, so some of them level Prayer up
+            // (levelup.rs2's "You've just advanced a Prayer level!").
+            said.retain(|(_, m)| !m.starts_with("You've just advanced"));
             let player = engine.harness_player(client.pid).unwrap();
             assert!(player.invs.get(&inv).unwrap().get(0).is_none(), "{name} buried");
             assert_eq!(player.stats.xp[PRAYER] - before, xp, "{name}");
