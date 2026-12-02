@@ -1,6 +1,14 @@
-// 289's quest_drunkmonk.rs2, as far as ported content needs it: the blanket
-// ladder that login (~update_questlist) restores.
+// Monk's Friend at 647 (May 2011): 289's quest_drunkmonk.rs2 with 2011's party. Sources (the talk's
+// are in areas/area_ardougne_east/scripts/brother_omad.rs2):
+// - A: YouTube AAdiBcBmy8E (uploaded 2011-07-20), 486-498s: the party and the scroll.
+// - B: 6Isl4PuYzeo (2011-06-12), C: 3mf7axw-5Cc (2011-07-10), O: Oclqj8AAjKE (2010-09-04): the
+//   player's party lines in their chat logs.
+// - W: the 2011 wiki mirror: Monk's Friend rev 543964 (2011-04-30): "During the party, balloons will
+//   drop from the ceiling, and the monks will dance with you", "you perform the old Dance emote",
+//   "there is nothing inside any of the balloons. However, pop at least one and update an Ardougne
+//   Easy Task"; the reward, 1 quest point, 8 law runes and 2,000 Woodcutting experience.
 
+// The ladder in the ring of stones, as 289; login restores the timer (~update_questlist).
 [timer,blanket_ladder]
 if(distance(^blanket_ladder_coord, coord) <= 2 & ~drunkmonk_ladder_active = false) {
     mes("A ladder mysteriously appears.");
@@ -13,3 +21,113 @@ if(loc_find(^blanket_ladder_coord, wildymirrorladdertop1) = true) {
     return(true);
 }
 return(false);
+
+// The party. 289's had fixed lines; 2011's are not: the player's five in A are "Woop!", "Let's
+// boogie!", "Get down!", "Dance!", "Woop!", in C "Yeah!", "Woop!", "Oh my!", "GO!", "Party!", in O
+// "Let's boogie!", "Watch me go!", "GO!", "Oh my!", "Let's boogie!", and B has six, "GO!", "Feel the
+// rhythm!", "Let's boogie!", "Boogie!", "Party!", "Oh my!". So each line is drawn at random from
+// every line seen (~drunkmonk_party_line), and the party has the five rounds three of the four
+// have. A shows Omad, the player and one more monk dancing and calling lines from the same set,
+// a round every four ticks (the player's at 488.0, 490.5, 492.75, 495.25 and 497.0s), Omad a tick
+// before the other two. The balloons fall from the first round (A 489.75s); how many is not
+// countable: 289's four a round.
+[label,drunkmonk_party](boolean $complete)
+if_close;
+npc_setmode(playerface);
+def_int $round = 0;
+while ($round < 5) {
+    ~drunkmonk_dance(~drunkmonk_party_line);
+    ~spawn_drunkmonk_balloons;
+    p_delay(0);
+    anim(emote_dance, 0);
+    say(~drunkmonk_party_line);
+    // this will refind on each attempt: https://youtu.be/dU6r-_242kk?si=lnwo34gbW9_pX1dv&t=140 (289)
+    if (.npc_find(coord, monk_ardougne, 5, 1) = true) {
+        .npc_anim(emote_dance, 0);
+        .npc_say(~drunkmonk_party_line);
+    }
+    p_delay(2);
+    $round = calc($round + 1);
+}
+if ($complete = true) {
+    queue(drunkmonk_complete, 0, 0);
+}
+
+[proc,drunkmonk_dance](string $text)
+npc_anim(emote_dance, 0);
+npc_say($text);
+
+[proc,drunkmonk_party_line]()(string)
+switch_int (random(11)) {
+    case 0 : return("Party!");
+    case 1 : return("Woop!");
+    case 2 : return("Get down!");
+    case 3 : return("Let's boogie!");
+    case 4 : return("Yeah!");
+    case 5 : return("Dance!");
+    case 6 : return("GO!");
+    case 7 : return("Feel the rhythm!");
+    case 8 : return("Boogie!");
+    case 9 : return("Oh my!");
+    case default : return("Watch me go!");
+}
+
+// 289's, without its tick of delay (the round above keeps the time).
+[proc,spawn_drunkmonk_balloons]
+def_int $count = 0;
+while($count < ^drunkmonk_balloons_per_drop) {
+    def_coord $balloon_coord = ~drunkmonk_balloon_coord;
+    if(map_blocked($balloon_coord) = false & map_indoors($balloon_coord) = true & map_locaddunsafe($balloon_coord) = false) {
+        // Temp note: dur does not need updated
+        loc_add($balloon_coord, ~random_balloon, random(4), centrepiece_straight, 200);
+    }
+    $count = calc($count + 1);
+}
+
+[proc,drunkmonk_balloon_coord]()(coord)
+if(random(3) > 0) {
+    return (movecoord(0_40_50_43_7, random(8), 0, random(5)));
+} else {
+    return (movecoord(0_40_50_45_12, random(3), 0, random(7)));
+}
+
+// 289's game_partyroom/scripts/partyroom.rs2 proc (647 has no party room yet): one of the seven
+// balloons, all in cache 786 (locs 115-121).
+[proc,random_balloon]()(loc)
+switch_int (random(7)) {
+    case 0 : return (balloon_yellow);
+    case 1 : return (balloon_red);
+    case 2 : return (balloon_blue);
+    case 3 : return (balloon_green);
+    case 4 : return (balloon_purple);
+    case 5 : return (balloon_white);
+    case 6 : return (balloon2);
+    case default : return (balloon_yellow);
+}
+
+// Burst, 289's party room burst (partyroom.rs2) without its prize: W, "there is nothing inside any
+// of the balloons". Its popped forms are cache 786's locs 123-129 (all.loc next_loc_stage).
+// Bursting one after the quest is the Easy Ardougne Task "Party Pooper" (task 14, struct_1606:
+// "Pop a balloon in the monastery south of Ardougne.", done by varbit 6612; task_requirements.rs2
+// asks for the quest complete).
+[oploc1,_party_balloon]
+def_loc $broken_balloon = loc_param(next_loc_stage);
+p_arrivedelay;
+p_walk(loc_coord);
+p_delay(0);
+anim(human_stamp, 0);
+p_delay(0);
+// Temp note: dur updated, does it need ? @indio (289)
+loc_change($broken_balloon, 6);
+if (%drunkmonkquest = ^drunkmonk_complete & %varplayerbit_6612 = 0) {
+    %varplayerbit_6612 = 1;
+    ~task_complete(14);
+}
+
+// A 498s: the scroll's lines; the runes are in the backpack under it.
+[queue,drunkmonk_complete]
+%drunkmonkquest = ^drunkmonk_complete;
+session_log(^log_adventure, "Quest complete: Monk's Friend");
+inv_add(inv, lawrune, 8);
+stat_advance(woodcutting, 20000);
+~send_quest_complete2(^questlist_drunkmonk, lawrune, 250, ^drunkmonk_questpoints, "You have completed the Monk's Friend Quest!", "8 Law Runes|2000 Woodcutting XP");
