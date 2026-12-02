@@ -1378,3 +1378,128 @@ fn the_collection_box_collects_each_offers_two_spaces() {
         no_script_errors(engine);
     });
 }
+
+/// The cache shows the "far less than its guide price" warning over the sell
+/// page from the start; it shows only when Confirm triggers it. The exchange
+/// hides it each time it opens, and a new sell offer's page starts without
+/// it.
+#[test]
+fn the_sell_pages_price_warning_starts_hidden() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let warning = com("stockmarket:warning_layer");
+        let mut client = at_ge(engine, "gewarning", true, &[]);
+        for opening in 0..2 {
+            let packets = op_npc(engine, &mut client, "grand_exchange_clerk", 3);
+            assert!(is_open(engine, &client, "stockmarket"));
+            let hides = server::hides(&packets);
+            assert!(
+                hides.contains(&(warning, true)),
+                "opening {opening}: hidden"
+            );
+            assert!(
+                !hides.contains(&(warning, false)),
+                "opening {opening}: never shown"
+            );
+            engine.harness_close_modal(client.pid);
+            ticks(engine, &mut client, 2);
+        }
+
+        let mut client = exchange(engine, "gewarnsell", true, &[(COAL, 1)], &[]);
+        let packets = click(engine, &mut client, "choosesell0", 1);
+        assert_eq!(page(engine, &client), (-1, 0, 1, 0, 1), "a new sell offer");
+        let hides = server::hides(&packets);
+        assert!(hides.contains(&(warning, true)) && !hides.contains(&(warning, false)));
+        no_script_errors(engine);
+    });
+}
+
+/// Confirm on a sell at under half the guide price of an obj worth at least
+/// 10,000 gp shows the warning and places nothing; Dismiss closes it and the
+/// page stays; Confirm again places the offer (CRKhaGQVVBM @ 19-26,
+/// 2012-06-20). Half the guide price exactly, or a cheap obj at 1 gp (May
+/// 2011's Pure essence at 1 gp, -Gn-5jo_nAI @ 118-120), places at once.
+#[test]
+fn a_sell_far_below_an_expensive_objs_guide_price_warns_first() {
+    const RUNE_SCIMITAR: u16 = 1333;
+    const GUIDE_15300: i32 = 15_300;
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let warning = com("stockmarket:warning_layer");
+        let backpack = [(RUNE_SCIMITAR, 1), (RUNE_SCIMITAR, 1), (COAL, 1)];
+        let mut client = exchange(engine, "gewarnwhip", true, &backpack, &[]);
+        engine.harness_stockmarket_prices(&[(COAL, COAL_GUIDE), (RUNE_SCIMITAR, GUIDE_15300)]);
+        let side = com("stockside:inventory_layer");
+        let sell = |engine: &mut Engine,
+                    client: &mut HarnessClient,
+                    box_: usize,
+                    slot: u16,
+                    obj: u16,
+                    price: i32| {
+            click(engine, client, &format!("choosesell{box_}"), 1);
+            client.if_button(1, side, slot, rs_ver::TypeId::new(obj));
+            ticks(engine, client, 1);
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .vars
+                .set(PRICE, VarValue::Int(price));
+        };
+
+        // 7,649 gp: under half of 15,300.
+        sell(engine, &mut client, 0, 0, RUNE_SCIMITAR, 7_649);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert!(
+            server::hides(&packets).contains(&(warning, false)),
+            "the warning shows"
+        );
+        assert!(
+            engine.harness_stockmarket(client.pid)[0].is_empty(),
+            "nothing placed"
+        );
+        assert_eq!(held(engine, &client, RUNE_SCIMITAR), 2);
+        assert!(game_messages(&packets).is_empty(), "nothing said");
+
+        let packets = click(engine, &mut client, "dismiss_button", 1);
+        assert!(
+            server::hides(&packets).contains(&(warning, true)),
+            "Dismiss closes it"
+        );
+        assert_eq!(
+            page(engine, &client),
+            (RUNE_SCIMITAR as i32, 1, 7_649, 0, 1),
+            "the page stays"
+        );
+        assert!(engine.harness_stockmarket(client.pid)[0].is_empty());
+
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert!(
+            !server::hides(&packets).contains(&(warning, false)),
+            "no second warning"
+        );
+        let placed = engine.harness_stockmarket(client.pid)[0]
+            .offer
+            .expect("placed");
+        assert_eq!((placed.obj, placed.price), (RUNE_SCIMITAR, 7_649));
+        assert_eq!(held(engine, &client, RUNE_SCIMITAR), 1);
+
+        // Half exactly: no warning.
+        sell(engine, &mut client, 1, 1, RUNE_SCIMITAR, 7_650);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert!(!server::hides(&packets).contains(&(warning, false)));
+        assert!(
+            engine.harness_stockmarket(client.pid)[1].offer.is_some(),
+            "placed at once"
+        );
+
+        // Coal, 214 gp, at 1 gp: cheap, no warning.
+        sell(engine, &mut client, 2, 2, COAL, 1);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert!(!server::hides(&packets).contains(&(warning, false)));
+        assert!(
+            engine.harness_stockmarket(client.pid)[2].offer.is_some(),
+            "placed at once"
+        );
+        no_script_errors(engine);
+    });
+}
