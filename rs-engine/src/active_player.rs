@@ -1,15 +1,19 @@
 use crate::clients::client_db::{AUTO_BAN_HOURS, DbRequest};
-use crate::clients::client_game::{ClientHandle, MAX_UNSENT};
+#[cfg(since_647)]
+use crate::clients::client_ether::EtherOutbound;
+use crate::clients::client_game::{ClientHandle, MAX_UNSENT, cipher_opcode};
 use crate::core::{Engine, OtherPlayers, engine, engine_mut};
 use crate::counters::{self, AutoBan, COUNTERS};
 use crate::handlers::ClientGameHandler;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::handlers::reflection_check_reply::ReflectionChecks;
 use crate::pathfinding::PendingPath;
 use crate::phases::logout::TIMEOUT_NO_RESPONSE;
 use crate::phases::shared::EntityId;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::region::{REGION_X, template_square};
+#[cfg(since_647)]
+use crate::social::{self, Social, SocialClient};
 #[cfg(before_274)]
 use crate::watch::TRACKING_TICKS;
 use crate::watch::menu::InvOp;
@@ -25,12 +29,12 @@ use rs_info::FocusKind;
 #[cfg(since_647)]
 use rs_info::PlayerRenderer;
 use rs_inv::Inventory;
-use rs_io::{Packet, PacketFrame};
+use rs_io::Packet;
 use rs_pack::cache::inv::InvScope;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_pack::cache::map::XteaKeyStore;
 #[cfg(since_254)]
-use rs_pack::cache::varbit::VarbitType;
+use rs_pack::cache::varpbit::VarpBitType;
 use rs_pack::cache::{ScriptVarType, VarValue};
 #[cfg(since_289)]
 use rs_pack::types::MultiVar;
@@ -39,37 +43,39 @@ use rs_protocol::network::game::MAX_PACKET_SIZE;
 #[cfg(before_647)]
 use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::{ClientProtMessage, unpack_coord};
-#[cfg(before_647)]
+#[cfg(since_742)]
+use rs_protocol::network::game::client_prot::AffinedClansettingsAddBannedFromChannel;
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic1;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic2;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic3;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic4;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic5;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic6;
-#[cfg(all(since_254, before_647))]
+#[cfg(all(since_254, before_530))]
 use rs_protocol::network::game::client_prot::AnticheatCycleLogic7;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic1;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic2;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic3;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic4;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic5;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic6;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic7;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic8;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::AnticheatOpLogic9;
 use rs_protocol::network::game::client_prot::ChatSetMode;
 use rs_protocol::network::game::client_prot::ClientCheat;
@@ -87,15 +93,17 @@ use rs_protocol::network::game::client_prot::EventMouseMove;
 use rs_protocol::network::game::client_prot::EventTracking;
 use rs_protocol::network::game::client_prot::FriendListAdd;
 use rs_protocol::network::game::client_prot::FriendListDel;
-#[cfg(before_647)]
+#[cfg(all(since_530, before_647))]
+use rs_protocol::network::game::client_prot::GameloginContinue;
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::IdkSaveDesign;
 #[cfg(before_647)]
 use rs_protocol::network::game::client_prot::IdleTimer;
 #[cfg(before_647)]
 use rs_protocol::network::game::client_prot::IfButton;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::IfButtonD;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::IfButtonT;
 use rs_protocol::network::game::client_prot::IgnoreListAdd;
 use rs_protocol::network::game::client_prot::IgnoreListDel;
@@ -170,52 +178,53 @@ use rs_protocol::network::game::client_prot::OpPlayerU;
 #[cfg(rev = "225")]
 use rs_protocol::network::game::client_prot::RebuildGetMaps;
 use rs_protocol::network::game::client_prot::ResumePCountDialog;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::ResumePStringDialog;
 use rs_protocol::network::game::client_prot::ResumePauseButton;
 use rs_protocol::network::game::client_prot::SendSnapshot;
 #[cfg(since_647)]
 use rs_protocol::network::game::client_prot::SetChatfiltersettings;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::client_prot::TutClickSide;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::WindowStatus;
 #[cfg(all(since_647, before_742))]
 use rs_protocol::network::game::client_prot::WorldLatency;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::{
-    ApCoordT, ClanJoinchatLeavechat, ClanKickUser, ClanchannelKickUser, ClickWorldMap,
-    ClientDetailoptionsStatus, CreateCheckName, EventKeyboard, FaceSquare, FriendSetRank,
-    MapBuildLoading, MessageQuickchatPrivate, MessageQuickchatPublic, OpPlayer6, OpPlayer7,
-    OpPlayer8, OpPlayer9, OpPlayer10, ReflectionCheckReply, ResumePClanforumqfcDialog,
-    ResumePHslDialog, ResumePNameDialog, ResumePObjDialog, SoundSongPreloaded, TransmitvarVerifyId,
-    UrlRequest, VideoEnd, WorldlistFetch,
+    ApCoordT, ClanJoinchatLeavechat, ClanKickUser, ClientDetailoptionsStatus, DetectModifiedClient,
+    FaceSquare, FriendSetRank, MessageQuickchatPrivate, MessageQuickchatPublic, OpPlayer6,
+    OpPlayer7, OpPlayer8, ReflectionCheckReply, ResumePNameDialog, ResumePObjDialog,
+    SoundSongPreloaded, TransmitvarVerifyId, UrlRequest,
 };
 #[cfg(since_647)]
+use rs_protocol::network::game::client_prot::{
+    ClanchannelKickUser, ClickWorldMap, CreateCheckName, EventKeyboard, OpPlayer9, OpPlayer10,
+    ResumePClanforumqfcDialog, ResumePHslDialog, VideoEnd, WorldlistFetch,
+};
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::{
     IfButton1, IfButton2, IfButton3, IfButton4, IfButton5, IfButton6, IfButton7, IfButton8,
     IfButton9, IfButton10,
 };
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::client_prot::{OpLoc6, OpNpc6, OpObj6};
 use rs_protocol::network::game::client_prot_category::ClientProtCategory;
-use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::info::player::appearance::{Appearance, Look, WEAR_SLOTS, Wear};
 use rs_protocol::network::game::info_prot::PlayerInfoProt;
 use rs_protocol::network::game::server::ServerProtMessage;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::cam_look_at::CamLookAt;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::cam_lookat::CamLookat;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::cam_move_to::CamMoveTo;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::cam_moveto::CamMoveto;
 use rs_protocol::network::game::server::cam_reset::CamReset;
 use rs_protocol::network::game::server::cam_shake::CamShake;
+#[cfg(before_647)]
 use rs_protocol::network::game::server::chat_filter_settings::ChatFilterSettings;
-#[cfg(since_647)]
-use rs_protocol::network::game::server::chat_filter_settings_privatechat::ChatFilterSettingsPrivatechat;
 #[cfg(rev = "225")]
 use rs_protocol::network::game::server::data_land::DataLand;
 #[cfg(rev = "225")]
@@ -233,31 +242,31 @@ use rs_protocol::network::game::server::friendlist_loaded::FriendListLoaded;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::friendlist_loaded::FriendlistLoaded;
 use rs_protocol::network::game::server::hint_arrow::HintArrow;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::hint_arrow::HintArrowKind;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_close::IfClose;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::if_closesub::IfClosesub;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::if_movesub::IfMovesub;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_openchat::IfOpenChat;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_openmain::IfOpenMain;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_openmain_side::IfOpenMainSide;
-#[cfg(all(since_244, before_647))]
+#[cfg(all(since_244, before_530))]
 use rs_protocol::network::game::server::if_openoverlay::IfOpenOverlay;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_openside::IfOpenSide;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::if_opensub::IfOpensub;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::if_opentop::IfOpentop;
 use rs_protocol::network::game::server::if_setanim::IfSetAnim;
 use rs_protocol::network::game::server::if_setcolour::IfSetColour;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::if_setevents::IfSetEvents;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::if_setgraphic::IfSetGraphic;
@@ -267,13 +276,13 @@ use rs_protocol::network::game::server::if_setnpchead::IfSetNpcHead;
 use rs_protocol::network::game::server::if_setobject::IfSetObject;
 use rs_protocol::network::game::server::if_setplayerhead::IfSetPlayerHead;
 use rs_protocol::network::game::server::if_setposition::IfSetPosition;
-#[cfg(before_245_2)]
+#[cfg(before_244)]
 use rs_protocol::network::game::server::if_setrecol::IfSetRecol;
 #[cfg(since_245_2)]
 use rs_protocol::network::game::server::if_setscrollpos::IfSetScrollPos;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_settab::IfSetTab;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::if_settab_active::IfSetTabActive;
 use rs_protocol::network::game::server::if_settext::IfSetText;
 use rs_protocol::network::game::server::last_login_info::LastLoginInfo;
@@ -293,39 +302,39 @@ use rs_protocol::network::game::server::midi_song::MidiSong;
 use rs_protocol::network::game::server::minimap_toggle::MinimapToggle;
 use rs_protocol::network::game::server::npc_info::NpcInfo;
 use rs_protocol::network::game::server::obj_add::ObjAdd;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::p_countdialog::PCountDialog;
 use rs_protocol::network::game::server::player_info::PlayerInfo;
 #[cfg(any(rev = "225", since_244))]
 use rs_protocol::network::game::server::rebuild_normal::RebuildNormal;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::rebuild_region::RebuildRegion;
 #[cfg(before_647)]
 use rs_protocol::network::game::server::reset_anims::ResetAnims;
-#[cfg(before_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::reset_client_varcache::ResetClientVarCache;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::run_client_script::{RunClientScript, ScriptParam};
 #[cfg(since_647)]
 use rs_protocol::network::game::server::set_map_flag::SetMapFlag;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::set_multiway::SetMultiway;
 #[cfg(since_254)]
 use rs_protocol::network::game::server::set_player_op::SetPlayerOp;
 use rs_protocol::network::game::server::synth_sound::SynthSound;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::tut_flash::TutFlash;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::tut_open::TutOpen;
 #[cfg(before_647)]
 use rs_protocol::network::game::server::unset_map_flag::UnsetMapFlag;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::update_inv_full::InvItem;
 use rs_protocol::network::game::server::update_inv_full::UpdateInvFull;
 use rs_protocol::network::game::server::update_inv_partial::UpdateInvPartial;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_protocol::network::game::server::update_inv_stop_transmit::UpdateInvStopTransmit;
-#[cfg(any(rev = "225", all(since_244, before_647)))]
+#[cfg(any(rev = "225", all(since_244, before_530)))]
 use rs_protocol::network::game::server::update_pid::UpdatePid;
 use rs_protocol::network::game::server::update_runenergy::UpdateRunEnergy;
 use rs_protocol::network::game::server::update_runweight::UpdateRunWeight;
@@ -333,16 +342,18 @@ use rs_protocol::network::game::server::update_stat::UpdateStat;
 use rs_protocol::network::game::server::update_zone_full_follows::UpdateZoneFullFollows;
 use rs_protocol::network::game::server::update_zone_partial_enclosed::UpdateZonePartialEnclosed;
 use rs_protocol::network::game::server::update_zone_partial_follows::UpdateZonePartialFollows;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::varc_large::VarcLarge;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::varc_small::VarcSmall;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::varc_str_large::VarcStrLarge;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::varc_str_small::VarcStrSmall;
 use rs_protocol::network::game::server::varp_large::VarpLarge;
 use rs_protocol::network::game::server::varp_small::VarpSmall;
+#[cfg(before_530)]
+use rs_protocol::network::game::server::varp_sync::VarpSync;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::vorbis_speech_sound::VorbisSpeechSound;
 #[cfg(since_647)]
@@ -355,7 +366,7 @@ use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::QueuePriority;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_vm::state::ScriptArgument;
 use rs_vm::state::ScriptState;
 use rs_vm::subject::ScriptSubject;
@@ -363,17 +374,19 @@ use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 use rs_zone::ZoneMessage;
 use rs_zone::zone_map::ZoneMap;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::borrow::Cow;
+#[cfg(all(since_530, before_647))]
+use std::cell::Cell;
 use std::cell::RefCell;
-#[cfg(since_647)]
-use std::collections::HashMap;
 use std::fmt;
 use std::fmt::Write as _;
 use std::mem;
 use std::net::IpAddr;
+#[cfg(since_530)]
+use std::net::Ipv4Addr;
 use std::str;
 use std::time::{Duration, Instant};
 use tracing::{debug, error, warn};
@@ -402,34 +415,62 @@ pub struct ActivePlayer {
     pub remote_ip: Option<IpAddr>,
     pub muted_until: Option<Instant>,
     pub unread_messages: u16,
+    #[cfg(since_530)]
+    pub last_login_ip: Option<Ipv4Addr>,
     pub last_report: Option<u32>,
     pub last_social: Option<u32>,
     pub friends: Vec<i64>,
     pub ignores: Vec<i64>,
+    #[cfg(since_647)]
+    pub social: Social,
     pub watch: Box<Watch>,
     pub(crate) capture: Option<Vec<Vec<u8>>>,
     pub(crate) pending_path: Option<PendingPath>,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub(crate) reflection: ReflectionChecks,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub(crate) last_link: Option<u32>,
     #[cfg(since_647)]
-    pub lobby: bool,
-    #[cfg(since_647)]
-    pub world: u16,
+    pub client_session: i64,
+    #[cfg(all(since_530, before_647))]
+    verify: Cell<u16>,
 }
 
 /// The interface a component is on. From 647 a component is addressed as
 /// `interface << 16 | component`, so that is the hash's high half.
 fn root_layer(com: ComId) -> Option<i32> {
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     let root = engine()
         .interfaces()
         .get_by_id(com as u16)
         .map(|i| i.root_layer);
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     let root = Some(com >> 16);
     root
+}
+
+/// The component a 530 inventory update names: `com` when the client copies
+/// the slots into it (an if1 inventory component), else -1, which only fills
+/// the client's copy of the inv.
+#[cfg(all(since_530, before_647))]
+fn inv_key(com: ComId) -> i32 {
+    let inventory = engine()
+        .interfaces()
+        .get_by_id(com)
+        .is_some_and(|c| c.iop.is_some());
+    if inventory { com } else { -1 }
+}
+
+/// The 530 hit type (0 block, 1 damage, 2 poison, 3 disease) that draws a
+/// 2011 hitmark: 530 has no style, crit, soak, heal or darker splats.
+#[cfg(all(since_530, before_647))]
+pub(crate) fn hit_type(hitmark: u8) -> u8 {
+    match hitmark % 14 {
+        8 => 0,
+        6 => 2,
+        7 => 3,
+        _ => 1,
+    }
 }
 
 /// The wear positions (`equip.constant`) that show the body kits.
@@ -453,8 +494,26 @@ const BODY_WEARPOS: [usize; 7] = [
 ];
 
 /// The BAS a player has until scripts set one: 2011's unarmed stance.
-#[cfg(since_647)]
+#[cfg(since_530)]
 const DEFAULT_BAS: u16 = 1426;
+
+/// `runclientscript` arguments as RUN_CLIENT_SCRIPT carries them.
+#[cfg(since_530)]
+pub fn script_params(args: Vec<ScriptArgument>) -> Vec<ScriptParam> {
+    args.into_iter()
+        .map(|arg| match arg {
+            ScriptArgument::Int(value) => ScriptParam::Int(value),
+            ScriptArgument::String(value) => ScriptParam::Str(value),
+        })
+        .collect()
+}
+
+/// When a mute lasting `d` from now ends. Capped at 100 years, so a mute set
+/// far out by hand can't overflow the clock.
+pub fn mute_deadline(d: Duration) -> Instant {
+    const CENTURY: Duration = Duration::from_secs(100 * 365 * 24 * 3600);
+    Instant::now() + d.min(CENTURY)
+}
 
 impl ActivePlayer {
     /// Creates a new `ActivePlayer` with default spawn coordinates,
@@ -487,7 +546,7 @@ impl ActivePlayer {
         }));
 
         let mut player = Player::new(uid, coord, vars, bot);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             player.varcs = VarSet::new(engine().varcs().types().map(|v| v.var_type));
         }
@@ -504,22 +563,34 @@ impl ActivePlayer {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_530)]
+            last_login_ip: None,
             last_report: None,
             last_social: None,
             friends: Vec::new(),
             ignores: Vec::new(),
+            #[cfg(since_647)]
+            social: Social::default(),
             watch: Box::default(),
             capture: None,
             pending_path: None,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             reflection: ReflectionChecks::default(),
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             last_link: None,
             #[cfg(since_647)]
-            lobby: false,
-            #[cfg(since_647)]
-            world: 0,
+            client_session: 0,
+            #[cfg(all(since_530, before_647))]
+            verify: Cell::new(0),
         }
+    }
+
+    /// The next transmit verify id, which the 530 client echoes back plus one.
+    #[cfg(all(since_530, before_647))]
+    pub(crate) fn next_verify(&self) -> u16 {
+        let verify = self.verify.get().wrapping_add(1);
+        self.verify.set(verify);
+        verify
     }
 
     /// Sends a server protocol message to the client, routing it through
@@ -541,7 +612,7 @@ impl ActivePlayer {
         M: ServerProtMessage,
     {
         if let Some(capture) = &mut self.capture {
-            if let Some(buf) = Self::plaintext(message) {
+            if let Some(buf) = ClientHandle::plaintext(message) {
                 capture.push(buf.data);
             }
             return;
@@ -571,7 +642,7 @@ impl ActivePlayer {
         M: ServerProtMessage,
     {
         let start = self.buffered.pos;
-        if !Self::encode_into(&mut self.buffered, message) {
+        if !ClientHandle::encode_into(&mut self.buffered, message) {
             return;
         }
         self.buffered_starts.push(start as u32);
@@ -579,92 +650,11 @@ impl ActivePlayer {
         self.watch.remember(M::PROT as u8, M::FRAME as usize, rest);
     }
 
-    /// [`plaintext`](Self::plaintext) written at the end of `out`, which
-    /// grows to fit. Whether it fit in a packet.
-    fn encode_into<M>(out: &mut Packet, message: M) -> bool
-    where
-        M: ServerProtMessage,
-    {
-        let frame = M::FRAME as usize;
-        #[cfg(before_647)]
-        let opcode_bytes = 1;
-        #[cfg(since_647)]
-        let opcode_bytes = if (M::PROT as u16) < 128 { 1 } else { 2 };
-        let len = opcode_bytes + frame + message.sizeof();
-        if len > MAX_PACKET_SIZE {
-            return false;
-        }
-        if out.data.len() < out.pos + len {
-            out.data.resize(out.pos + len, 0);
-        }
-        #[cfg(before_647)]
-        out.p1(M::PROT as u8);
-        #[cfg(since_647)]
-        {
-            let opcode = M::PROT as u16;
-            if opcode < 128 {
-                out.p1(opcode as u8);
-            } else {
-                out.p1((opcode >> 8) as u8 + 128);
-                out.p1(opcode as u8);
-            }
-        }
-        out.pos += frame;
-        let start = out.pos;
-        message.encode(out);
-        match M::FRAME {
-            PacketFrame::Fixed => {}
-            PacketFrame::VarByte => out.psize1((out.pos - start) as u8),
-            PacketFrame::VarShort => out.psize2((out.pos - start) as u16),
-        }
-        true
-    }
-
-    /// A message as a packet: opcode (unciphered), frame and body. `None`
-    /// past [`MAX_PACKET_SIZE`].
-    fn plaintext<M>(message: M) -> Option<Packet>
-    where
-        M: ServerProtMessage,
-    {
-        let frame = M::FRAME as usize;
-        #[cfg(before_647)]
-        let opcode_bytes = 1;
-        // Rev-647 opcodes are 1-or-2-byte SMART values on the wire.
-        #[cfg(since_647)]
-        let opcode_bytes = if (M::PROT as u16) < 128 { 1 } else { 2 };
-        let len = opcode_bytes + frame + message.sizeof();
-        if len > MAX_PACKET_SIZE {
-            return None;
-        }
-        let mut buf = Packet::new(len);
-        #[cfg(before_647)]
-        buf.p1(M::PROT as u8);
-        #[cfg(since_647)]
-        {
-            let opcode = M::PROT as u16;
-            if opcode < 128 {
-                buf.p1(opcode as u8);
-            } else {
-                buf.p1((opcode >> 8) as u8 + 128);
-                buf.p1(opcode as u8);
-            }
-        }
-        buf.pos += frame;
-        let start = buf.pos;
-        message.encode(&mut buf);
-        match M::FRAME {
-            PacketFrame::Fixed => {}
-            PacketFrame::VarByte => buf.psize1((buf.pos - start) as u8),
-            PacketFrame::VarShort => buf.psize2((buf.pos - start) as u16),
-        }
-        buf.data.truncate(buf.pos);
-        Some(buf)
-    }
-
     /// Flushes all queued buffered packets to the network outbox, with the
     /// rest of the tick's output, as one write.
     ///
-    /// Each packet's opcode byte is ISAAC-encrypted before sending.
+    /// Each packet's opcode is ISAAC-encrypted here rather than when queued,
+    /// so the cipher stays in wire order with immediate packets.
     ///
     /// # Side Effects
     /// * Drains `self.buffered` and sends the tick's output to the socket task.
@@ -687,19 +677,7 @@ impl ActivePlayer {
                 self.watch
                     .server(clock, data[start], &data[start + 1..next]);
             }
-            // Rev-647 opcodes were queued as plaintext SMART: a first byte
-            // >= 128 marks a 2-byte opcode, which consumes two ISAAC values.
-            // ISAAC is applied here (at flush) rather than at queue time so
-            // the cipher stays in wire order relative to immediate packets.
-            #[cfg(since_647)]
-            if data[start] >= 128 {
-                let i0 = handle.isaac_encode.next_int();
-                let i1 = handle.isaac_encode.next_int();
-                data[start] = (data[start] as u32 + i0) as u8;
-                data[start + 1] = (data[start + 1] as u32 + i1) as u8;
-                continue;
-            }
-            data[start] = (data[start] as u32 + handle.isaac_encode.next_int()) as u8;
+            cipher_opcode(&mut handle.isaac_encode, &mut data[start..next]);
         }
         if end > 0 {
             handle.gather(&data[..end]);
@@ -729,44 +707,12 @@ impl ActivePlayer {
         M: ServerProtMessage,
     {
         let handle = &mut self.handle;
-        let frame = M::FRAME as usize;
-        #[cfg(before_647)]
-        let opcode_bytes = 1;
-        #[cfg(since_647)]
-        let opcode_bytes = if (M::PROT as u16) < 128 { 1 } else { 2 };
-        let len = opcode_bytes + frame + message.sizeof();
-        if len > MAX_PACKET_SIZE {
+        if !handle.write(message) {
             return;
         }
-        let buf = &mut handle.write_queue;
-        buf.pos = 0;
-        #[cfg(before_647)]
-        buf.p1((M::PROT as u32 + handle.isaac_encode.next_int()) as u8);
-        // 1-or-2-byte SMART opcode, ISAAC applied per byte.
-        #[cfg(since_647)]
-        {
-            let opcode = M::PROT as u16;
-            if opcode < 128 {
-                buf.p1((opcode as u32 + handle.isaac_encode.next_int()) as u8);
-            } else {
-                buf.p1((((opcode >> 8) + 128) as u32 + handle.isaac_encode.next_int()) as u8);
-                buf.p1(((opcode & 0xFF) as u32 + handle.isaac_encode.next_int()) as u8);
-            }
-        }
-        buf.pos += frame;
-        let start = buf.pos;
-        message.encode(buf);
-        match M::FRAME {
-            PacketFrame::Fixed => {}
-            PacketFrame::VarByte => buf.psize1((buf.pos - start) as u8),
-            PacketFrame::VarShort => buf.psize2((buf.pos - start) as u16),
-        }
-        self.watch
-            .server(engine().clock, M::PROT as u8, &buf.data[1..buf.pos]);
-        self.watch
-            .remember(M::PROT as u8, frame, &buf.data[1..buf.pos]);
-        let pos = buf.pos;
-        handle.gather_written(pos);
+        let rest = &handle.write_queue.data[1..handle.write_queue.pos];
+        self.watch.server(engine().clock, M::PROT as u8, rest);
+        self.watch.remember(M::PROT as u8, M::FRAME as usize, rest);
         if !engine().gather_output {
             handle.flush();
         }
@@ -906,7 +852,7 @@ impl ActivePlayer {
 
         // A full-screen toplevel lasts as long as its interface: once the
         // main modal has closed for the tick, the gameframe comes back.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         if self.player.modal_main.is_none()
             && engine()
                 .layout
@@ -933,7 +879,7 @@ impl ActivePlayer {
     }
 
     pub fn cam_moveto(&mut self, x: u8, z: u8, height: u16, rate: u8, rate2: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(CamMoveTo {
             x,
             z,
@@ -941,18 +887,20 @@ impl ActivePlayer {
             rate,
             rate2,
         });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(CamMoveto {
             local_x: x,
             local_z: z,
             height,
-            const_speed: rate,
-            var_speed: rate2,
+            rate,
+            rate2,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
     pub fn cam_lookat(&mut self, x: u8, z: u8, height: u16, rate: u8, rate2: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(CamLookAt {
             x,
             z,
@@ -960,33 +908,37 @@ impl ActivePlayer {
             rate,
             rate2,
         });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(CamLookat {
             local_x: x,
             local_z: z,
             height,
-            const_speed: rate,
-            var_speed: rate2,
+            rate,
+            rate2,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
-    pub fn cam_shake(&mut self, direction: u8, jitter: u8, amplitude: u8, frequency: u8) {
-        #[cfg(before_647)]
+    pub fn cam_shake(&mut self, axis: u8, ran: u8, amp: u8, rate: u8) {
+        #[cfg(before_530)]
         self.write(CamShake {
-            direction,
-            jitter,
-            amplitude,
-            frequency,
+            axis,
+            ran,
+            amp,
+            rate,
         });
         // 647 adds the wobble's starting phase; a shake starts at the start,
         // as the pre-647 client began every shake at cycle 0.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(CamShake {
-            direction,
-            jitter,
-            amplitude,
-            frequency,
+            axis,
+            ran,
+            amp,
+            rate,
             cycle: 0,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
@@ -1049,7 +1001,7 @@ impl ActivePlayer {
         self.player.update_map();
 
         if zone_changed {
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             {
                 let was_multi = rsmod::is_zone_flagged(
                     old_zone.x(),
@@ -1068,13 +1020,13 @@ impl ActivePlayer {
         }
 
         // 4. The areas painted on the tile changed -> area exit/enter triggers.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.trigger_areas(coord);
     }
 
     /// Fires `[areaexit,...]` for each triggering area the player's tile no
     /// longer has, then `[area,...]` for each it gained.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn trigger_areas(&mut self, coord: CoordGrid) {
         let engine = engine();
         let tile = engine.area_tile(coord);
@@ -1095,7 +1047,7 @@ impl ActivePlayer {
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn trigger_area(&mut self, trigger: ServerTriggerType, area: TypeId) {
         let engine = engine();
         if !engine
@@ -1164,7 +1116,12 @@ impl ActivePlayer {
 
     /// Sends a camera reset packet to the client, restoring the default camera.
     pub fn cam_reset(&mut self) {
+        #[cfg(any(before_530, since_647))]
         self.write(CamReset);
+        #[cfg(all(since_530, before_647))]
+        self.write(CamReset {
+            verify: self.next_verify(),
+        });
     }
 
     /// Sends the chat filter settings (public, private, trade) to the client.
@@ -1181,10 +1138,7 @@ impl ActivePlayer {
             trade,
         });
         #[cfg(since_647)]
-        {
-            self.write(ChatFilterSettings { public, trade });
-            self.write(ChatFilterSettingsPrivatechat { private });
-        }
+        self.send_chat_filters(public, private, trade);
     }
 
     /// Sends a chunk of land (ground texture) map data to the client.
@@ -1230,14 +1184,14 @@ impl ActivePlayer {
     /// # Arguments
     /// * `nid` - The world index of the NPC to highlight.
     pub fn hint_npc(&mut self, nid: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(HintArrow {
             hint: 1,
             arg1: nid,
             arg2: 0,
             arg3: 0,
         });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(HintArrow {
             slot: 0,
             icon: 0,
@@ -1259,7 +1213,7 @@ impl ActivePlayer {
     /// * `z` - The absolute tile Z coordinate.
     /// * `height` - The vertical offset of the arrow above the tile.
     pub fn hint_tile(&mut self, offset: u8, x: u16, z: u16, height: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(HintArrow {
             hint: offset,
             arg1: x,
@@ -1270,7 +1224,7 @@ impl ActivePlayer {
         // implied the player's plane). This command keeps the bytes it has
         // always sent: slot 0, icon 0, the tile's centre, range 0;
         // `hint_coord_slot` sends the rest.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             let _ = offset;
             let level = self.player.pathing.coord.y();
@@ -1303,7 +1257,7 @@ impl ActivePlayer {
     /// * `level`, `x`, `z` - The tile.
     /// * `height` - How high over the tile, in the client's quarter units.
     /// * `range` - How far away the minimap still shows it, in 32-tile units.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     #[allow(clippy::too_many_arguments)]
     pub fn hint_coord_slot(
         &mut self,
@@ -1335,7 +1289,7 @@ impl ActivePlayer {
     /// Rev-647: a hint arrow over an npc in one of the client's eight slots,
     /// with a model the client draws at the local player's feet, turned toward
     /// the npc, or none.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn hint_npc_slot(&mut self, nid: u16, slot: u8, icon: u8, model: Option<TypeId>) {
         self.write(HintArrow {
             slot,
@@ -1351,7 +1305,7 @@ impl ActivePlayer {
 
     /// Rev-647: clears the hint arrow in one of the client's eight slots,
     /// leaving the others.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn hint_stop_slot(&mut self, slot: u8) {
         self.write(HintArrow {
             slot,
@@ -1366,14 +1320,14 @@ impl ActivePlayer {
     /// # Arguments
     /// * `slot` - The player index (pid) to highlight.
     pub fn hint_player(&mut self, slot: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(HintArrow {
             hint: 10,
             arg1: slot,
             arg2: 0,
             arg3: 0,
         });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(HintArrow {
             slot: 0,
             icon: 0,
@@ -1389,14 +1343,14 @@ impl ActivePlayer {
     /// Clears any active hint arrow on the client. The wire type `-1` (`0xFF`) tells the
     /// client to remove the arrow.
     pub fn stop_hint(&mut self) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(HintArrow {
             hint: 0xFF,
             arg1: 0,
             arg2: 0,
             arg3: 0,
         });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(HintArrow {
             slot: 0,
             icon: 0,
@@ -1407,12 +1361,12 @@ impl ActivePlayer {
 
     /// Sends an interface close packet to the client.
     pub fn if_close(&mut self) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfClose {});
         // Rev-647 closes per-slot: IF_CLOSESUB names the parent component hash
         // the sub-interface was mounted on, so a close goes to each slot a
         // modal actually opened in rather than to a single screen-wide modal.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         for parent in [
             take(&mut self.player.modal_chat_parent),
             take(&mut self.player.modal_main_parent),
@@ -1426,9 +1380,9 @@ impl ActivePlayer {
 
     /// Sends a packet to open both a main interface and a side interface.
     pub fn if_open_main_side(&mut self, com: u16, side: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfOpenMainSide { com, side });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             self.if_open_main(com);
             self.if_open_side(side);
@@ -1446,24 +1400,17 @@ impl ActivePlayer {
     /// guide fills it with its own backdrop, which in the main slot showed as
     /// a tinted box.
     pub fn if_open_main(&mut self, com: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfOpenMain { com });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
-            let layout = &engine().layout;
-            let slots = if layout.wide_screen_ifaces.contains(&com) {
-                &layout.wide_screen
-            } else {
-                &layout.main_screen
-            };
-            let parent = self.toplevel_slot(slots);
-            if parent == 0 {
+            let Some(parent) = engine().layout.main_slot(self.player.toplevel, com) else {
                 warn!(
                     "if_open_main({com}): toplevel {} has no main screen",
                     self.player.toplevel
                 );
                 return;
-            }
+            };
             self.player.modal_main_parent = parent;
             self.if_open_sub(com, parent, 0);
         }
@@ -1483,9 +1430,9 @@ impl ActivePlayer {
     /// parent hash, so closing the default slot while an objbox is open in the
     /// small one leaves the dialogue on screen.
     pub fn if_open_chat(&mut self, com: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfOpenChat { com });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             let parent_hash = engine().layout.dialogue_slot(com);
             if parent_hash == 0 {
@@ -1511,100 +1458,115 @@ impl ActivePlayer {
     /// (`LightDetailClientOption.method2499`) and so brings the tabs back. A
     /// type-0 panel went with the client's close and left the tabs hidden.
     pub fn if_open_side(&mut self, com: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfOpenSide { com });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
-            let parent = self.toplevel_slot(&engine().layout.overlay_tab);
-            if parent == 0 {
+            let Some(parent) = engine().layout.side_slot(self.player.toplevel) else {
                 warn!(
                     "if_open_side({com}): toplevel {} has no side slot",
                     self.player.toplevel
                 );
                 return;
-            }
+            };
             self.player.modal_side_parent = parent;
             self.if_open_sub(com, parent, 1);
         }
     }
 
-    /// Sends the last-login info to the client (welcome screen).
-    ///
-    /// Reports the number of whole days between the player's previous login
-    /// (`last_login_date`, from the saved profile) and this login (`last_date`,
-    /// set during the join phase). A `last_login_date` of `0` (first login / no
-    /// saved date) reports 0 days. This call does not mutate either timestamp.
-    ///
-    /// The source IP is hardcoded to loopback (`127.0.0.1` = `2130706433`) and
-    /// the recovery code to `201`, which shows the standard welcome screen.
-    /// The message count is the player's unread Message Centre messages as of
-    /// this login.
+    /// Sends LAST_LOGIN_INFO. Before 530 it reports the whole days between
+    /// the previous login (`last_login_date`, from the saved profile) and this
+    /// one (`last_date`), with the loopback address, recovery code 201 (the
+    /// standard welcome screen) and the unread Message Centre messages. From
+    /// 530 it carries the address of the account's last world login, which the
+    /// client looks up, and is not sent when there is none.
     pub fn last_login_info(&mut self) {
-        let previous = if self.player.last_login_date == 0 {
-            self.player.last_date
-        } else {
-            self.player.last_login_date
-        };
-        let days_since_login = ((self.player.last_date - previous) / (60 * 60 * 24)) as u16;
-        #[cfg(before_647)]
-        self.write(LastLoginInfo {
-            ip: 2130706433,
-            login: days_since_login,
-            recovery: 201,
-            messages: self.unread_messages,
-            #[cfg(since_244)]
-            warn_members_in_non_members: !engine().members && self.member(),
-        });
-        // Rev-647 only reports the day count; the welcome-screen extras
-        // (ip/recovery/messages) are gone from the packet.
-        #[cfg(since_647)]
-        self.write(LastLoginInfo {
-            login: days_since_login as i32,
-        });
+        #[cfg(before_530)]
+        {
+            let previous = if self.player.last_login_date == 0 {
+                self.player.last_date
+            } else {
+                self.player.last_login_date
+            };
+            self.write(LastLoginInfo {
+                ip: 2130706433,
+                login: ((self.player.last_date - previous) / (60 * 60 * 24)) as u16,
+                recovery: 201,
+                messages: self.unread_messages,
+                #[cfg(since_244)]
+                warn_members_in_non_members: !engine().members && self.member(),
+            });
+        }
+        #[cfg(since_530)]
+        if let Some(ip) = self.last_login_ip {
+            self.write(LastLoginInfo {
+                login: u32::from(ip) as i32,
+            });
+        }
     }
 
     /// Sets the animation playing on an interface component.
     pub fn if_setanim(&mut self, com: i32, seq: TypeId) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetAnim {
             com: com as u16,
             seq,
         });
-        #[cfg(since_647)]
-        self.write(IfSetAnim { com, seq });
+        #[cfg(since_530)]
+        self.write(IfSetAnim {
+            com,
+            seq,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the color of an interface component.
     pub fn if_setcolour(&mut self, com: i32, colour: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetColour {
             com: com as u16,
             colour,
         });
-        #[cfg(since_647)]
-        self.write(IfSetColour { com, colour });
+        #[cfg(since_530)]
+        self.write(IfSetColour {
+            com,
+            colour,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the visibility of an interface component.
     pub fn if_sethide(&mut self, com: i32, hide: bool) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetHide {
             com: com as u16,
             hide,
         });
-        #[cfg(since_647)]
-        self.write(IfSetHide { com, hidden: hide });
+        #[cfg(since_530)]
+        self.write(IfSetHide {
+            com,
+            hidden: hide,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the model displayed on an interface component.
     pub fn if_setmodel(&mut self, com: i32, model: TypeId) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetModel {
             com: com as u16,
             model,
         });
-        #[cfg(since_647)]
-        self.write(IfSetModel { com, model });
+        #[cfg(since_530)]
+        self.write(IfSetModel {
+            com,
+            model,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the graphic (a sprite) displayed on an interface component.
@@ -1615,54 +1577,80 @@ impl ActivePlayer {
 
     /// Sets an NPC head model on an interface component.
     pub fn if_setnpchead(&mut self, com: i32, npc: TypeId) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetNpcHead {
             com: com as u16,
             npc,
         });
-        #[cfg(since_647)]
-        self.write(IfSetNpcHead { com, npc });
+        #[cfg(since_530)]
+        self.write(IfSetNpcHead {
+            com,
+            npc,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets an item model on an interface component with a given zoom scale.
     pub fn if_setobject(&mut self, com: i32, obj: TypeId, scale: i32) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetObject {
             com: com as u16,
             obj,
             scale: scale as u16,
         });
-        #[cfg(since_647)]
-        self.write(IfSetObject { com, obj, scale });
+        #[cfg(since_530)]
+        self.write(IfSetObject {
+            com,
+            obj,
+            scale,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the local player's head model on an interface component.
     pub fn if_setplayerhead(&mut self, com: i32) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetPlayerHead { com: com as u16 });
-        #[cfg(since_647)]
-        self.write(IfSetPlayerHead { com });
+        #[cfg(since_530)]
+        self.write(IfSetPlayerHead {
+            com,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the position of an interface component.
     pub fn if_setposition(&mut self, com: i32, x: u16, y: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetPosition {
             com: com as u16,
             x,
             y,
         });
-        #[cfg(since_647)]
-        self.write(IfSetPosition { com, x, y });
+        #[cfg(since_530)]
+        self.write(IfSetPosition {
+            com,
+            x,
+            y,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets the scrollbar position on an interface component.
     #[cfg(since_245_2)]
     pub fn if_setscrollpos(&mut self, com: i32, y: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetScrollPos { com: com as u16, y });
-        #[cfg(since_647)]
-        self.write(IfSetScrollPos { com, y });
+        #[cfg(since_530)]
+        self.write(IfSetScrollPos {
+            com,
+            y,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Opens an overlay interface over the game view (a minigame's timer, the
@@ -1673,18 +1661,17 @@ impl ActivePlayer {
     /// overlay is no modal, and stays while the player walks and talks.
     #[cfg(since_244)]
     pub fn if_openoverlay(&mut self, com: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfOpenOverlay { com });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
-            let parent = self.toplevel_slot(&engine().layout.overlay);
-            if parent == 0 {
+            let Some(parent) = engine().layout.overlay_slot(self.player.toplevel) else {
                 warn!(
                     "if_openoverlay({com}): toplevel {} has no overlay slot",
                     self.player.toplevel
                 );
                 return;
-            }
+            };
             if com == u16::MAX {
                 self.if_close_sub(parent);
             } else {
@@ -1701,15 +1688,16 @@ impl ActivePlayer {
     }
 
     /// Tells the client the loading state of its friend list (`1` connecting,
-    /// `2` loaded/online).
+    /// `2` loaded/online). Rev 647's FRIENDLIST_LOADED has no payload and only
+    /// says connecting; its list is loaded by the first UPDATE_FRIENDLIST, even
+    /// an empty one, which ether sends.
     #[cfg(since_254)]
     pub fn friendlist_loaded(&mut self, status: u8) {
         #[cfg(before_647)]
         self.write(FriendListLoaded { status });
-        // Rev-647 FRIENDLIST_LOADED carries no payload and only signals the
-        // loaded state; the "connecting" (1) state has no 647 equivalent.
         #[cfg(since_647)]
-        if status == 2 {
+        {
+            let _ = status;
             self.write(FriendlistLoaded);
         }
     }
@@ -1722,15 +1710,33 @@ impl ActivePlayer {
     }
 
     /// Recolors an interface component model, remapping `src` color to `dst`.
-    #[cfg(before_245_2)]
+    #[cfg(before_244)]
     pub fn if_setrecol(&mut self, com: u16, src: u16, dst: u16) {
         self.write(IfSetRecol { com, src, dst });
     }
 
-    /// Assigns an interface component to a tab slot on the client.
+    /// Assigns an interface component to a tab slot on the client. 530 has no
+    /// tab packet: the panel mounts on the gameframe's `side<tab>`, and a null
+    /// one closes it, which hides the tab's stone.
     pub fn if_settab(&mut self, com: u16, tab: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetTab { com, tab });
+        #[cfg(all(since_530, before_647))]
+        {
+            let Some(parent) = engine().layout.tab_slot(self.player.frame_toplevel, tab) else {
+                warn!(
+                    "if_settab({com}, {tab}): toplevel {} has no side{tab}",
+                    self.player.frame_toplevel
+                );
+                return;
+            };
+            if com == u16::MAX {
+                self.if_close_sub(parent);
+            } else {
+                let kind = self.player.sub_kind(parent);
+                self.if_open_sub(com, parent, kind);
+            }
+        }
         // TODO(647): rev-647 has no tab packets — tabs are laid out via
         // IF_OPENSUB by content (interface milestone).
         #[cfg(since_647)]
@@ -1741,21 +1747,26 @@ impl ActivePlayer {
     /// has no tab packet: it keeps its selected tab in the `if_switchside_varc`
     /// varc, in the same order as the tabs.
     pub fn if_settabactive(&mut self, tab: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetTabActive { tab });
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.varc_transmit(engine().layout.switch_side, tab as i32);
     }
 
     /// Sets the text content of an interface component.
     pub fn if_settext(&mut self, com: i32, text: &str) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(IfSetText {
             com: com as u16,
             text,
         });
-        #[cfg(since_647)]
-        self.write(IfSetText { com, text });
+        #[cfg(since_530)]
+        self.write(IfSetText {
+            com,
+            text,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sends the logout packet and marks the player as having received it.
@@ -1795,13 +1806,6 @@ impl ActivePlayer {
             (End::Kick, ms)
         };
         self.watch.anticheat.ended(end, at);
-    }
-
-    /// When a mute lasting `d` from now ends. Capped at 100 years, so a mute
-    /// set far out by hand can't overflow the clock.
-    pub fn mute_deadline(d: Duration) -> Instant {
-        const CENTURY: Duration = Duration::from_secs(100 * 365 * 24 * 3600);
-        Instant::now() + d.min(CENTURY)
     }
 
     /// Whether the player is muted, and so may not public or private chat.
@@ -1910,7 +1914,7 @@ impl ActivePlayer {
     /// Where on the client's screen an inventory's `slot` is drawn (its top
     /// left), from where the interface it's in is open. `None` in a layer
     /// that scrolls (the bank), whose slots move with it.
-    fn slot_on_screen(&self, com: u16, slot: u16) -> Option<(i16, i16)> {
+    fn slot_on_screen(&self, com: ComId, slot: u16) -> Option<(i16, i16)> {
         // Where the client draws its main, chat and side areas.
         #[cfg(rev = "225")]
         const AREAS: [(i16, i16); 3] = [(8, 11), (22, 375), (562, 231)];
@@ -1963,7 +1967,7 @@ impl ActivePlayer {
                 .get_by_id(id)
                 .filter(|t| (engine.members || !t.members) && t.certtemplate.is_none())
         };
-        let inv_top = |com: u16, id: TypeId| {
+        let inv_top = |com: ComId, id: TypeId| {
             let interface = engine.interfaces().get_by_id(com)?;
             let obj = obj(id)?;
             Some(menu::inv_top(
@@ -2067,12 +2071,12 @@ impl ActivePlayer {
     }
 
     /// Records a click on interface component `com`.
-    pub fn watch_button(&mut self, com: u16) {
+    pub fn watch_button(&mut self, com: ComId) {
         self.watch_op(Op::Other);
         if !self.watch.recording() {
             return;
         }
-        let name = self.component_name(com.into());
+        let name = self.component_name(com);
         self.watch
             .note_fmt(engine().clock, format_args!("Click {name}"));
     }
@@ -2094,10 +2098,10 @@ impl ActivePlayer {
     #[cfg(since_289)]
     fn multivar(&self, var: Option<MultiVar>) -> i32 {
         let value = match var {
-            Some(MultiVar::Varbit(var)) => engine()
-                .varbits()
+            Some(MultiVar::VarpBit(var)) => engine()
+                .varpbits()
                 .get_by_id(var)
-                .map(|var| self.varbit(var)),
+                .map(|var| self.varpbit(var)),
             Some(MultiVar::Varp(var)) => Some(self.player.vars.get(var.g2()).as_int()),
             None => None,
         };
@@ -2111,9 +2115,9 @@ impl ActivePlayer {
 
     /// The npc type `id` shows as to this player: a 647 npc can be a
     /// multi-npc that the client draws as another by a variable, with that
-    /// one's name and options (2011's Osman, npc 5282, is Osman by varbit
+    /// one's name and options (2011's Osman, npc 5282, is Osman by varpbit
     /// 3280). `None` when it shows as nothing.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn shown_npc(&self, id: TypeId) -> Option<TypeId> {
         match engine().npcs().get_by_id(id) {
             Some(ty) => ty.multi_npc(self.multivar(ty.multivar)),
@@ -2121,7 +2125,7 @@ impl ActivePlayer {
         }
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     pub fn shown_npc(&self, id: TypeId) -> Option<TypeId> {
         Some(id)
     }
@@ -2164,13 +2168,13 @@ impl ActivePlayer {
 
     /// An interface component's name, e.g. `magic:wind_strike`.
     pub(crate) fn component_name(&self, com: ComId) -> Cow<'static, str> {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let name = engine()
             .interfaces()
             .get_by_id(com as u16)
             .and_then(|i| i.com_name.as_deref())
             .map_or_else(|| Cow::Owned(format!("component {com}")), Cow::Borrowed);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let name = engine().layout.component_name(com);
         name
     }
@@ -2276,11 +2280,14 @@ impl ActivePlayer {
         ))
     }
 
-    /// Logs chat the player sent (unfiltered), to `to37` if private.
-    pub fn log_chat(&self, to37: Option<u64>, message: String) {
+    /// Logs chat the player sent (unfiltered) on `channel`
+    /// (`rs_db::chat_channel`), to `to37` if private or in that owner's
+    /// friends chat.
+    pub fn log_chat(&self, channel: i16, to37: Option<u64>, message: String) {
         if let Some((logs, x, z, y)) = self.log_batch() {
             logs.chat.push(ChatLog {
                 name_hash: self.player.uid.username37(),
+                channel,
                 to_name_hash: to37,
                 x,
                 z,
@@ -2420,7 +2427,7 @@ impl ActivePlayer {
     /// * `interface` - The toplevel interface.
     /// * `mode` - IF_OPENTOP's mode byte: `0`, or `2` for the client to
     ///   rebuild its scene behind a "Loading - please wait." screen.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn if_open_top(&mut self, interface: u16, mode: u8) {
         self.player.toplevel = interface;
         if !engine().layout.fullscreen_tops.contains(&interface) {
@@ -2429,6 +2436,8 @@ impl ActivePlayer {
         self.write(IfOpentop {
             interface,
             mode,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
             #[cfg(since_742)]
             xtea_keys: [0; 4],
         });
@@ -2438,13 +2447,15 @@ impl ActivePlayer {
     /// records it as the client will (`Player::sub_opened`). Modal tracking
     /// lives in the open paths that choose the slot, so permanent subs (tabs,
     /// orbs, chatbox) are never mistaken for modals.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn if_open_sub(&mut self, interface: u16, com: i32, walkable: u8) {
-        self.player.sub_opened(com, interface, walkable);
+        self.player.subs.opened(com, interface, walkable);
         self.write(IfOpensub {
             interface,
             com,
             walkable,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
             #[cfg(since_742)]
             xtea_keys: [0; 4],
         });
@@ -2452,99 +2463,114 @@ impl ActivePlayer {
 
     /// Rev-647: closes whatever sub-interface is mounted at the parent
     /// component hash.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn if_close_sub(&mut self, com: i32) {
-        self.player.sub_closed(com);
-        self.write(IfClosesub { com });
+        self.player.subs.closed(com);
+        self.write(IfClosesub {
+            com,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Rev-647: moves the sub-interface mounted at `from` onto `to`, as a
     /// window-mode switch carries the gameframe from one toplevel to the other.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn if_move_sub(&mut self, com: i32, com2: i32) {
-        self.player.sub_moved(com, com2);
-        self.write(IfMovesub { com, com2 });
-    }
-
-    /// Rev-647: the hash of a gameframe slot on the current toplevel, or 0 if
-    /// the toplevel has no such slot.
-    #[cfg(since_647)]
-    fn toplevel_slot(&self, slots: &HashMap<u16, u16>) -> i32 {
-        let top = self.player.toplevel;
-        slots
-            .get(&top)
-            .map_or(0, |&com| ((top as i32) << 16) | com as i32)
+        self.player.subs.moved(com, com2);
+        self.write(IfMovesub {
+            com,
+            com2,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Rev-647: sets the client-side event mask for a component slot range.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn if_set_events(&mut self, com: i32, slot1: u16, slot2: u16, settings: i32) {
         let from = if slot1 == u16::MAX { -1 } else { slot1 as i32 };
         let to = if slot2 == u16::MAX { -1 } else { slot2 as i32 };
-        for slot in from..=to {
-            self.player
-                .if_events
-                .insert((com, slot as u16), settings as u32);
-        }
+        self.player.subs.set_events(com, from, to, settings as u32);
         self.write(IfSetEvents {
             com,
             slot1,
             slot2,
             settings,
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
     /// Rev-647: transmits a client variable, picking the small or large
-    /// packet by value range. The value is mirrored on the player so
-    /// server-side consumers (`applydesign`) can read the design preview back.
-    #[cfg(since_647)]
+    /// packet by value range (a signed byte on 647, an unsigned one on 530).
+    /// The value is mirrored on the player so server-side consumers
+    /// (`applydesign`) can read the design preview back.
+    #[cfg(since_530)]
     pub fn varc_transmit(&mut self, id: u16, val: i32) {
         let varcs = engine().varcs();
         let varc = varcs.get_by_id(TypeId::new(id), false).unwrap();
         self.player.varcs[varcs.index(id, false)] = VarValue::from_int(varc.var_type, val);
-        if (-128..=127).contains(&val) {
-            self.write(VarcSmall { id, val: val as u8 });
+        if VarcSmall::fits(val) {
+            self.write(VarcSmall {
+                id,
+                val: val as u8,
+                #[cfg(all(since_530, before_647))]
+                verify: self.next_verify(),
+            });
         } else {
-            self.write(VarcLarge { id, val });
+            self.write(VarcLarge {
+                id,
+                val,
+                #[cfg(all(since_530, before_647))]
+                verify: self.next_verify(),
+            });
         }
     }
 
     /// Rev-647: transmits a string client variable.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn varc_str_transmit(&mut self, id: u16, val: &str) {
         let index = engine().varcs().index(id, true);
         self.player.varcs[index] = VarValue::String(val.into());
-        // CLIENT_SETVARCSTR_SMALL's frame size is one byte: a longer string (Unstable
-        // Foundations' run hint) wrapped it, the client read the stream out of step and dropped
-        // the connection ("Connection lost", in-client runs ufrest10 and ufrest13).
-        if VarcStrSmall::sizeof_str(val) > u8::MAX as usize {
-            self.write(VarcStrLarge { id, val });
+        if VarcStrSmall::fits(val) {
+            self.write(VarcStrSmall {
+                id,
+                val,
+                #[cfg(all(since_530, before_647))]
+                verify: self.next_verify(),
+            });
         } else {
-            self.write(VarcStrSmall { id, val });
+            self.write(VarcStrLarge {
+                id,
+                val,
+                #[cfg(all(since_530, before_647))]
+                verify: self.next_verify(),
+            });
         }
     }
 
     /// Rev-647: invokes a clientscript (cs2) with no parameters.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn run_client_script(&mut self, script_id: i32) {
         self.write(RunClientScript {
             script_id,
             params: Vec::new(),
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
     /// Rev-647 `runclientscript*`: invokes a CS2 script with typed int/string
     /// parameters.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn run_client_script_with_params(&mut self, script_id: i32, args: Vec<ScriptArgument>) {
-        let params = args
-            .into_iter()
-            .map(|a| match a {
-                ScriptArgument::Int(v) => ScriptParam::Int(v),
-                ScriptArgument::String(s) => ScriptParam::Str(s),
-            })
-            .collect();
-        self.write(RunClientScript { script_id, params });
+        self.write(RunClientScript {
+            script_id,
+            params: script_params(args),
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
+        });
     }
 
     /// Rev-647 public chat: `MESSAGE_PUBLIC` for each player this client
@@ -2612,7 +2638,7 @@ impl ActivePlayer {
     /// buffer.
     pub(crate) fn write_varshort_unchecked(&mut self, prot: u8, parts: [&[u8]; 2]) {
         let handle = &mut self.handle;
-        let opcode = (prot as u32 + handle.isaac_encode.next_int()) as u8;
+        let opcode = prot.wrapping_add(handle.isaac_encode.take_next_value() as u8);
         let rest = handle.gather_varshort(opcode, parts);
         let engine = engine();
         self.watch.server(engine.clock, prot, rest);
@@ -2626,19 +2652,21 @@ impl ActivePlayer {
     /// packet for it: the `meslayer_mode7` clientscript shows the prompt,
     /// 289's client's, in the chat box and answers RESUME_P_COUNTDIALOG.
     pub fn p_countdialog(&mut self) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(PCountDialog);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.write(RunClientScript {
             script_id: engine().layout.count_dialog,
             params: vec![ScriptParam::Str("Enter amount:".into())],
+            #[cfg(all(since_530, before_647))]
+            verify: self.next_verify(),
         });
     }
 
     pub(crate) fn needs_rebuild(&self) -> bool {
         let area = &self.player.build_area;
         let coord = self.player.pathing.coord;
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         if area.rebuild || (coord.x() >= REGION_X) != area.dynamic {
             return true;
         }
@@ -2662,13 +2690,25 @@ impl ActivePlayer {
             return;
         }
         let coord = self.player.pathing.coord;
-        #[cfg(since_647)]
+        // The 530 client walks its own player to the rebuild's tile (bj.a ->
+        // ob.a), so a step builds around last tick's tile, where the client
+        // already has the player, and this tick's walk or run plays as usual.
+        #[cfg(all(since_530, before_647))]
+        let coord = {
+            let pathing = &self.player.pathing;
+            if pathing.tele || pathing.jump || pathing.last_coord.y() != coord.y() {
+                coord
+            } else {
+                pathing.last_coord
+            }
+        };
+        #[cfg(since_530)]
         let dynamic = coord.x() >= REGION_X;
         self.player.build_area.rebuild_normal(&coord);
         let base = self.map_base();
         self.watch.anticheat.rebuilt(base, engine().clock);
-        let zone_x = self.player.pathing.coord.zone_x();
-        let zone_z = self.player.pathing.coord.zone_z();
+        let zone_x = coord.zone_x();
+        let zone_z = coord.zone_z();
         #[cfg(rev = "225")]
         {
             let cache = engine().cache;
@@ -2691,12 +2731,13 @@ impl ActivePlayer {
                 crcs: crcs.into_iter().collect(),
             });
         }
-        #[cfg(all(since_244, before_647))]
+        #[cfg(all(since_244, before_530))]
         self.write(RebuildNormal { zone_x, zone_z });
-        // Rev-647: the rebuild carries the PlayerInfo init bit-stream on the
-        // first login (self position + 18-bit packed regions per slot) and
-        // the XTEA key blocks for every mapsquare covering the build area.
-        #[cfg(since_647)]
+        // From 530 the rebuild carries the XTEA key blocks for every
+        // mapsquare covering the build area; 647 adds the PlayerInfo init
+        // bit-stream on the first login (self position + 18-bit packed
+        // regions per slot).
+        #[cfg(since_530)]
         {
             self.player.build_area.rebuild = false;
             if dynamic != self.player.build_area.dynamic {
@@ -2707,26 +2748,36 @@ impl ActivePlayer {
                 self.rebuild_region(zone_x, zone_z, coord);
                 return;
             }
-            let first_login = self.player.pending_login;
-            let player_regions = if first_login {
-                engine().player_renderer.regions().to_vec()
-            } else {
-                Vec::new()
-            };
             let xtea_keys = XteaKeyStore::global()
                 .map(|s| s.snapshot_build_area(coord.x(), coord.z()))
                 .unwrap_or_default();
+            #[cfg(all(since_530, before_647))]
             self.write(RebuildNormal {
-                self_index: self.player.uid.pid(),
                 player_x: coord.x(),
                 player_z: coord.z(),
                 player_plane: coord.y(),
-                login: first_login,
-                player_regions,
                 xtea_keys,
             });
-            if first_login {
-                self.player.pending_login = false;
+            #[cfg(since_647)]
+            {
+                let first_login = self.player.pending_login;
+                let player_regions = if first_login {
+                    engine().player_renderer.regions().to_vec()
+                } else {
+                    Vec::new()
+                };
+                self.write(RebuildNormal {
+                    self_index: self.player.uid.pid(),
+                    player_x: coord.x(),
+                    player_z: coord.z(),
+                    player_plane: coord.y(),
+                    login: first_login,
+                    player_regions,
+                    xtea_keys,
+                });
+                if first_login {
+                    self.player.pending_login = false;
+                }
             }
         }
     }
@@ -2735,7 +2786,7 @@ impl ActivePlayer {
     /// on every level, with the XTEA keys of the mapsquares they come from in
     /// the order the client first meets them. A rebuild between this and
     /// REBUILD_NORMAL empties the client's npc list.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn rebuild_region(&mut self, zone_x: u16, zone_z: u16, coord: CoordGrid) {
         let regions = &engine().regions;
         let mut templates = Vec::with_capacity((13 * 13) << 2);
@@ -2761,6 +2812,15 @@ impl ActivePlayer {
                     .collect()
             })
             .unwrap_or_default();
+        #[cfg(all(since_530, before_647))]
+        self.write(RebuildRegion {
+            player_x: coord.x(),
+            player_z: coord.z(),
+            player_plane: coord.y(),
+            templates,
+            xtea_keys,
+        });
+        #[cfg(since_647)]
         self.write(RebuildRegion {
             player_x: coord.x(),
             player_z: coord.z(),
@@ -2773,7 +2833,7 @@ impl ActivePlayer {
     }
 
     /// Stops tracking every npc, as the client's npc list was emptied.
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn forget_npcs(&mut self) {
         let npcs = &mut engine_mut().npc_list;
         for &nid in self.player.build_area.npcs.iter() {
@@ -2795,9 +2855,10 @@ impl ActivePlayer {
     /// Tells the client to clear its cached varp values, forcing a full
     /// resync on the next varp transmit.
     pub fn reset_client_varcache(&mut self) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
+        self.write(VarpSync);
+        #[cfg(since_530)]
         self.write(ResetClientVarCache);
-        // TODO(647): rev-647 has no RESET_CLIENT_VARCACHE packet modelled yet.
     }
 
     /// Plays a synthesised sound effect on the client.
@@ -2845,7 +2906,7 @@ impl ActivePlayer {
     }
 
     /// Sends a full inventory update to the client for the given component.
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     pub fn update_inv_full(&mut self, com: u16, objs: &[Option<(TypeId, i32)>]) {
         // prevent a client crash by capping to inv size || interface size
         let size = engine()
@@ -2860,6 +2921,14 @@ impl ActivePlayer {
         });
     }
 
+    /// Sends a full inventory update to the client. The 530 client keys its
+    /// inventories by inv id and also copies the slots into `com` when that
+    /// is an if1 inventory component, which draws only from its own slots.
+    #[cfg(all(since_530, before_647))]
+    pub fn update_inv_full(&mut self, com: ComId, inv_id: TypeId, objs: &[Option<(TypeId, i32)>]) {
+        self.send_inv_full(inv_key(com), inv_id, false, objs);
+    }
+
     /// Sends a full inventory update to the client. Rev-647 keys client
     /// inventories by inv id — the interface binding comes from the cache
     /// component defs, so no component travels on the wire.
@@ -2868,15 +2937,24 @@ impl ActivePlayer {
         self.send_inv_full(inv_id, false, objs);
     }
 
-    /// Sends another player's inventory whole, which the 647 client keeps
-    /// apart from the player's own copy of that inv (trade's other offer).
-    #[cfg(since_647)]
+    /// Sends another player's inventory whole, which the client keeps apart
+    /// from the player's own copy of that inv (trade's other offer).
+    #[cfg(since_530)]
     pub fn update_inv_other_full(&mut self, inv_id: TypeId, objs: &[Option<(TypeId, i32)>]) {
+        #[cfg(all(since_530, before_647))]
+        self.send_inv_full(-1, inv_id, true, objs);
+        #[cfg(since_647)]
         self.send_inv_full(inv_id, true, objs);
     }
 
-    #[cfg(since_647)]
-    fn send_inv_full(&mut self, inv_id: TypeId, other: bool, objs: &[Option<(TypeId, i32)>]) {
+    #[cfg(since_530)]
+    fn send_inv_full(
+        &mut self,
+        #[cfg(all(since_530, before_647))] com: i32,
+        inv_id: TypeId,
+        other: bool,
+        objs: &[Option<(TypeId, i32)>],
+    ) {
         let slots: Vec<Option<InvItem>> = objs
             .iter()
             .map(|slot| {
@@ -2887,6 +2965,8 @@ impl ActivePlayer {
             })
             .collect();
         self.write(UpdateInvFull {
+            #[cfg(all(since_530, before_647))]
+            com,
             inv_id,
             other,
             capacity: slots.len() as u16,
@@ -2897,9 +2977,10 @@ impl ActivePlayer {
     /// Sends a partial inventory update to the client.
     ///
     /// Each entry is `(slot, item)` for one changed slot.
+    #[cfg(any(before_530, since_647))]
     pub fn update_inv_partial(&mut self, id: u16, objs: &[(u16, Option<(TypeId, i32)>)]) {
         self.write(UpdateInvPartial {
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             com: id,
             #[cfg(since_647)]
             inv_id: TypeId::new(id),
@@ -2909,13 +2990,32 @@ impl ActivePlayer {
         });
     }
 
+    /// Sends a partial inventory update for `inv_id` to the client, copied
+    /// into `com` too when that is an if1 inventory component.
+    ///
+    /// Each entry is `(slot, item)` for one changed slot.
+    #[cfg(all(since_530, before_647))]
+    pub fn update_inv_partial(
+        &mut self,
+        com: ComId,
+        inv_id: TypeId,
+        objs: &[(u16, Option<(TypeId, i32)>)],
+    ) {
+        self.write(UpdateInvPartial {
+            com: inv_key(com),
+            inv_id,
+            other: false,
+            objs,
+        });
+    }
+
     /// Tells the client to stop expecting inventory updates for a component.
     pub fn update_inv_stop_transmit(&mut self, com: ComId) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(UpdateInvStopTransmit { com: com as u16 });
         // TODO(647): port with the inventory milestone — no rev-647
         // stop-transmit packet is modelled yet.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let _ = com;
     }
 
@@ -2923,14 +3023,14 @@ impl ActivePlayer {
     pub fn update_pid(&mut self, pid: u16) {
         #[cfg(rev = "225")]
         self.write(UpdatePid { pid });
-        #[cfg(all(since_244, before_647))]
+        #[cfg(all(since_244, before_530))]
         self.write(UpdatePid {
             pid,
             members: self.member(),
         });
         // Rev-647 has no UPDATE_PID packet — the slot index travels in the
         // rebuild/GPI init block instead (map/login milestone).
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let _ = pid;
     }
 
@@ -2981,7 +3081,7 @@ impl ActivePlayer {
     /// choosing the small (1-byte) or large (4-byte) encoding based on the
     /// value range.
     pub fn varp_transmit(&mut self, id: u16, val: i32) {
-        if (-128..=127).contains(&val) {
+        if VarpSmall::fits(val) {
             self.varp_small(id, val as u8);
         } else {
             self.varp_large(id, val);
@@ -3048,10 +3148,12 @@ impl ActivePlayer {
             let has_dirty = !inv.dirty_slots.is_empty();
             // Before 647 first sight is per component; from 647 it is per inv
             // (below), so the per-component scratch payload is never built.
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             let any_first_seen = coms
                 .iter()
                 .any(|&c| !self.player.inv_first_seen.contains(&(c as u16)));
+            #[cfg(all(since_530, before_647))]
+            let any_first_seen = coms.iter().any(|c| !self.player.inv_first_seen.contains(c));
             #[cfg(since_647)]
             let any_first_seen = false;
 
@@ -3097,7 +3199,7 @@ impl ActivePlayer {
                     }
                 }
             }
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             for &com in coms {
                 let com = com as u16;
                 if !self.player.inv_first_seen.contains(&com) {
@@ -3106,6 +3208,16 @@ impl ActivePlayer {
                     any_full = true;
                 } else if has_dirty {
                     PARTIAL.with_borrow(|p| self.update_inv_partial(com, p));
+                }
+            }
+            #[cfg(all(since_530, before_647))]
+            for &com in coms {
+                if !self.player.inv_first_seen.contains(&com) {
+                    FULL.with_borrow(|f| self.update_inv_full(com, *inv_id, f));
+                    self.player.inv_first_seen.insert(com);
+                    any_full = true;
+                } else if has_dirty {
+                    PARTIAL.with_borrow(|p| self.update_inv_partial(com, *inv_id, p));
                 }
             }
 
@@ -3158,7 +3270,7 @@ impl ActivePlayer {
             return;
         }
 
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         thread_local! {
             static FULL: RefCell<FullInvUpdate> = RefCell::new(Vec::with_capacity(48));
             static PARTIAL: RefCell<PartialInvUpdate> = RefCell::new(Vec::with_capacity(48));
@@ -3168,7 +3280,7 @@ impl ActivePlayer {
         // while iterating, then restore it. Nothing in the loop mutates the map.
         let transmits = take(&mut self.player.inv_other_transmits);
         // From 647 one update goes per inv, however many components show it.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let mut sent: Vec<TypeId> = Vec::new();
 
         for (&com, &(uid, inv_id)) in &transmits {
@@ -3187,7 +3299,7 @@ impl ActivePlayer {
             // "other" flag, apart from their own copy of that inv: send it
             // whole on first sight and whenever a slot changed, as the
             // player's own invs go.
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             {
                 let _ = com;
                 let first = !self.player.inv_other_first_seen.contains(&inv_id.g2());
@@ -3203,7 +3315,7 @@ impl ActivePlayer {
                 self.player.inv_other_first_seen.insert(inv_id.g2());
                 sent.push(inv_id);
             }
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             {
                 let com = com as u16;
                 let first_seen = !self.player.inv_first_seen.contains(&com);
@@ -3236,16 +3348,18 @@ impl ActivePlayer {
         self.player.inv_other_transmits = transmits;
     }
 
-    /// Recomputes the player's carried weight, in grams, from every
-    /// `runweight`-flagged inventory the player owns.
+    /// Recomputes `self.player.runweight` from [`Self::carried_weight`].
+    fn calculate_runweight(&mut self) {
+        self.player.runweight = self.carried_weight();
+    }
+
+    /// The player's carried weight, in grams, from every `runweight`-flagged
+    /// inventory the player owns, as it stands now.
     ///
     /// Sums each non-stackable item's per-unit weight times its stack count.
     /// Stackable objects (coins, runes, arrows, ...) are excluded, as is any
     /// item whose obj type is missing from the cache.
-    ///
-    /// # Side Effects
-    /// * Overwrites `self.player.runweight`.
-    fn calculate_runweight(&mut self) {
+    pub(crate) fn carried_weight(&self) -> i32 {
         let invs = engine().invs();
         let objs = engine().objs();
         let mut weight = 0;
@@ -3266,7 +3380,7 @@ impl ActivePlayer {
                 weight += obj_type.weight as i32 * item.num as i32;
             }
         }
-        self.player.runweight = weight;
+        weight
     }
 
     /// Sends a game message to the player's chatbox, word-wrapping long
@@ -3361,6 +3475,8 @@ impl ActivePlayer {
         if self.player.open_main_side_modal(com, side) {
             self.if_close();
         }
+        #[cfg(since_530)]
+        self.reset_main_modal_background();
     }
 
     /// Opens a main (fullscreen) modal interface, closing any existing modal
@@ -3372,6 +3488,15 @@ impl ActivePlayer {
         if self.player.open_main_modal(com) {
             self.if_close();
         }
+        #[cfg(since_530)]
+        self.reset_main_modal_background();
+    }
+
+    #[cfg(since_530)]
+    fn reset_main_modal_background(&mut self) {
+        let layout = &engine().layout;
+        self.varc_transmit(layout.mainmodal_fullscreen_colour, -1);
+        self.varc_transmit(layout.mainmodal_fullscreen_trans, -1);
     }
 
     /// Opens a side-panel modal interface.
@@ -3391,7 +3516,7 @@ impl ActivePlayer {
     /// # Arguments
     /// * `com` - The interface component ID to open.
     pub fn open_tutorial(&mut self, com: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(TutOpen { com });
         // TODO(647): rev-647 has no TUT_OPEN packet (interface milestone).
         self.player.open_tutorial(com);
@@ -3402,10 +3527,10 @@ impl ActivePlayer {
     /// # Arguments
     /// * `tab` - The tab index to flash.
     pub fn tut_flash(&mut self, tab: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         self.write(TutFlash { tab });
         // TODO(647): rev-647 has no TUT_FLASH packet (interface milestone).
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let _ = tab;
     }
 
@@ -3417,15 +3542,21 @@ impl ActivePlayer {
     ///
     /// # Returns
     /// `Ok(())` on success, or a [`ScriptError`] if the close trigger fails.
-    pub fn close_tutorial(&mut self) -> Result<(), ScriptError> {
-        if let Some(modal_tutorial) = self.player.modal_tutorial {
+    ///
+    /// # Safety Note
+    ///
+    /// Takes `*mut` to avoid noalias on the parameter: its scripts reach this
+    /// player through `engine_mut()`.
+    pub fn close_tutorial(active: *mut Self) -> Result<(), ScriptError> {
+        let active = unsafe { &mut *active };
+        if let Some(modal_tutorial) = active.player.modal_tutorial {
             if let Err(e) = engine_mut().run_script_by_trigger(
                 (
                     ServerTriggerType::IfClose,
                     Some(modal_tutorial as i32),
                     None,
                 ),
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 None,
                 Some(false),
                 Some(false),
@@ -3434,10 +3565,10 @@ impl ActivePlayer {
             {
                 return Err(e);
             }
-            self.player.modal_tutorial = None;
+            active.player.modal_tutorial = None;
             // -1 (u16::MAX on the wire) tells the client to close the tutorial.
-            #[cfg(before_647)]
-            self.write(TutOpen { com: u16::MAX });
+            #[cfg(before_530)]
+            active.write(TutOpen { com: u16::MAX });
             // TODO(647): rev-647 has no TUT_OPEN packet (interface milestone).
         }
         Ok(())
@@ -3467,7 +3598,15 @@ impl ActivePlayer {
             if let Some(appearance) = self.player.info.appearance {
                 self.buildappearance(appearance);
             }
+            #[cfg(since_647)]
+            engine().send_ether(self.ether_profile());
         }
+    }
+
+    /// What friends see of the player, for ether.
+    #[cfg(since_647)]
+    pub fn ether_profile(&self) -> EtherOutbound {
+        social::profile(self, self.player.combat_level)
     }
 
     /// Sets the appearance "skill level" (RuneScript `SET_SKILL_LEVEL`) and
@@ -3541,7 +3680,7 @@ impl ActivePlayer {
 
     /// Paints a 647 hitsplat without touching a stat.
     ///
-    /// 2011's hitpoints are life points, and content owns them (varbit 7198,
+    /// 2011's hitpoints are life points, and content owns them (varpbit 7198,
     /// ten to a hitpoint: 2011 wiki, Constitution), so content takes the hit
     /// off, works out the health bar's fill, and hands the engine only what to
     /// draw.
@@ -3554,8 +3693,16 @@ impl ActivePlayer {
     /// * `healthbar` - The overhead bar's fill, 0-255.
     /// * `source` - The pid of the player who dealt it, if a player did: they
     ///   see it bright, as this player does; everyone else darker.
-    #[cfg(since_647)]
+    ///
+    /// The 530 client has no soak splat and no dealer tint, and draws the
+    /// hitmark as its own hit type ([`hit_type`]).
+    #[cfg(since_530)]
     pub fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<u16>) {
+        #[cfg(all(since_530, before_647))]
+        let _ = (soak, source);
+        #[cfg(all(since_530, before_647))]
+        let hitmark = hit_type(hitmark);
+        #[cfg(since_647)]
         let soak = (soak > 0).then_some(soak);
         if self.player.info.apply_damage2(
             amount,
@@ -3564,8 +3711,11 @@ impl ActivePlayer {
             u8::MAX,
             PlayerInfoProt::Damage2 as u16,
         ) {
-            self.player.info.damage2_soak = soak;
-            self.player.info.damage2_source = source;
+            #[cfg(since_647)]
+            {
+                self.player.info.damage2_soak = soak;
+                self.player.info.damage2_source = source;
+            }
             return;
         }
         self.player.info.apply_damage(
@@ -3575,8 +3725,11 @@ impl ActivePlayer {
             u8::MAX,
             PlayerInfoProt::Damage as u16,
         );
-        self.player.info.damage_soak = soak;
-        self.player.info.damage_source = source;
+        #[cfg(since_647)]
+        {
+            self.player.info.damage_soak = soak;
+            self.player.info.damage_source = source;
+        }
     }
 
     /// Executes the player's pending walk trigger script, if any.
@@ -3591,30 +3744,36 @@ impl ActivePlayer {
     /// # Side Effects
     /// * Clears `player.walktrigger` and runs the associated script.
     /// * Logs an error if the script execution fails.
-    pub fn process_walktrigger(&mut self) {
-        let Some(trigger) = self.player.walktrigger else {
+    ///
+    /// # Safety Note
+    ///
+    /// Takes `*mut` to avoid noalias on the parameter: its scripts reach this
+    /// player through `engine_mut()`.
+    pub fn process_walktrigger(active: *mut Self) {
+        let active = unsafe { &mut *active };
+        let Some(trigger) = active.player.walktrigger else {
             return;
         };
-        if self.player.state.protect || self.player.state.delayed {
+        if active.player.state.protect || active.player.state.delayed {
             return;
         }
-        self.player.walktrigger = None;
+        active.player.walktrigger = None;
         if let Some(script) = engine().get_script(trigger).cloned() {
             let state = ScriptState::init(
                 script,
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 None,
                 None,
             );
             if let Err(e) = engine_mut().run_script_by_state(
                 state,
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 Some(true),
                 None,
             ) {
                 error!(
                     "error running walktrigger script for player {}: {e}",
-                    self.player.uid.pid()
+                    active.player.uid.pid()
                 );
             }
         }
@@ -3639,7 +3798,7 @@ impl ActivePlayer {
                 headicons: self.player.headicons,
                 look: self.look(),
                 colours: &self.player.colours,
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 anims: [
                     info.readyanim.unwrap().g2(),
                     info.turnanim.unwrap().g2(),
@@ -3651,7 +3810,7 @@ impl ActivePlayer {
                 ],
                 #[cfg(before_647)]
                 username37: self.uid().username37(),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 bas: info.readyanim.unwrap_or(TypeId::new(DEFAULT_BAS)),
                 #[cfg(since_647)]
                 name: &self.player.shown_name(),
@@ -3705,11 +3864,11 @@ impl ActivePlayer {
                 continue;
             }
             if let Some(item) = worn.and_then(|inv| inv.get(slot as u16)) {
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 {
                     *wear = Wear::Obj(item.obj.g2());
                 }
-                #[cfg(all(since_647, before_742))]
+                #[cfg(all(since_530, before_742))]
                 if let Some(wearid) = engine()
                     .objs()
                     .get_by_id(item.obj)
@@ -3827,32 +3986,32 @@ impl ActivePlayer {
         true
     }
 
-    /// Reads a varbit: its bit range out of the base varp.
+    /// Reads a varpbit: its bit range out of the base varp.
     #[cfg(since_254)]
-    pub fn varbit(&self, varbit: &VarbitType) -> i32 {
-        let base = self.player.vars.get(varbit.basevar).as_int();
-        getbit_range(base, varbit.start_bit as i32, varbit.end_bit as i32)
+    pub fn varpbit(&self, varpbit: &VarpBitType) -> i32 {
+        let base = self.player.vars.get(varpbit.basevar).as_int();
+        getbit_range(base, varpbit.start_bit as i32, varpbit.end_bit as i32)
     }
 
-    /// Writes a varbit into its bit range of the base varp, leaving the other
+    /// Writes a varpbit into its bit range of the base varp, leaving the other
     /// bits alone. A value outside the range stores 0, like the reference
     /// engine's `setVarBit`. The base varp's `transmit` flag decides whether
     /// the client is sent the change.
     #[cfg(since_254)]
-    pub fn set_varbit(&mut self, varbit: &VarbitType, value: i32) {
-        let Some(varp) = engine().varps().get_by_id(TypeId::new(varbit.basevar)) else {
+    pub fn set_varpbit(&mut self, varpbit: &VarpBitType, value: i32) {
+        let Some(varp) = engine().varps().get_by_id(TypeId::new(varpbit.basevar)) else {
             return;
         };
-        let (start, end) = (varbit.start_bit as i32, varbit.end_bit as i32);
+        let (start, end) = (varpbit.start_bit as i32, varpbit.end_bit as i32);
         let value = if fits_bit_range(value, start, end) {
             value
         } else {
             0
         };
-        let current = self.player.vars.get(varbit.basevar).as_int();
+        let current = self.player.vars.get(varpbit.basevar).as_int();
         let new_value = setbit_range_toint(current, value, start, end);
         self.set_varp(
-            varbit.basevar,
+            varpbit.basevar,
             VarValue::from_int(varp.var_type, new_value),
             varp.transmit,
         );
@@ -3902,7 +4061,12 @@ pub trait EnginePlayer {
 
     /// Closes any open modal interface, optionally clearing the weak script
     /// queue, and fires `IfClose` triggers.
-    fn close_modal(&mut self, clear_weak_queue: bool) -> Result<(), ScriptError>;
+    ///
+    /// # Safety Note
+    ///
+    /// Takes `*mut` to avoid noalias on the parameter: its scripts reach this
+    /// player through `engine_mut()`.
+    fn close_modal(active: *mut Self, clear_weak_queue: bool) -> Result<(), ScriptError>;
 
     /// Clears the player's current interaction and closes any modal.
     fn clear_pending_action(&mut self) -> Result<(), ScriptError>;
@@ -3923,15 +4087,13 @@ pub trait EnginePlayer {
 /// either.)
 const UNREMARKABLE: [&str; 2] = ["Trigger not found", "Player does not have an active"];
 
-/// How many bytes the read queue holds before the next message waits a tick.
-const READ_QUEUE_LIMIT: usize = MAX_PACKET_SIZE;
-
 impl EnginePlayer for ActivePlayer {
     /// Drains the network inbox into a read queue, then processes packets
     /// in a loop until per-category rate limits are reached or no whole
     /// packet is left.
     ///
-    /// Messages that would exceed the [`READ_QUEUE_LIMIT`] are held as
+    /// A message that would take the read queue past [`MAX_PACKET_SIZE`]
+    /// is split: the part that fits is queued and the rest is held as
     /// pending for the next tick.
     ///
     /// # Returns
@@ -3943,26 +4105,7 @@ impl EnginePlayer for ActivePlayer {
     /// * Resets rate-limit counters to 0.
     /// * Processes client messages via [`read`](Self::read).
     fn decode(&mut self) -> bool {
-        let handle = &mut self.handle;
-        let mut received = false;
-        let mut next = handle.pending_msg.take();
-        loop {
-            let msg = match next.take() {
-                Some(m) => m,
-                None => match handle.inbox.try_recv() {
-                    Ok(m) => {
-                        received = true;
-                        m
-                    }
-                    Err(_) => break,
-                },
-            };
-            if handle.read_queue.len() + msg.1.len() > READ_QUEUE_LIMIT {
-                handle.pending_msg = Some(msg);
-                break;
-            }
-            handle.queue(msg.0, msg.1);
-        }
+        let received = self.handle.pull_input();
 
         self.client_limit = 0;
         self.user_limit = 0;
@@ -4005,50 +4148,16 @@ impl EnginePlayer for ActivePlayer {
     /// # Call Stack
     /// **Called by:** [`decode`](Self::decode)
     fn read(&mut self) -> Option<()> {
-        let handle = &mut self.handle;
-        let opcode = match handle.opcode {
-            Some(opcode) => opcode,
-            None => {
-                let byte = handle.read_queue.pop_front()?;
-                let opcode = byte.wrapping_sub(handle.isaac_decode.next_int() as u8);
-                handle.opcode = Some(opcode);
-                opcode
+        let (prot, mut buf) = match self.handle.next_packet() {
+            Ok(packet) => packet?,
+            Err(e) => {
+                warn!("{e}");
+                self.disconnect();
+                return None;
             }
         };
-
-        let Ok(prot) = ClientProt::try_from(opcode) else {
-            warn!("Unknown opcode {opcode}, closing the connection");
-            self.disconnect();
-            return None;
-        };
+        let opcode = prot as u8;
         let info = prot.info();
-
-        let queue = &self.handle.read_queue;
-        let (head, len) = match info.frame {
-            ClientProtFrame::VarByte { .. } => (1, *queue.front()? as usize),
-            ClientProtFrame::VarShort { .. } => {
-                let hi = *queue.front()? as usize;
-                let lo = *queue.get(1)? as usize;
-                (2, (hi << 8) | lo)
-            }
-            ClientProtFrame::Fixed(len) => (0, len as usize),
-        };
-
-        if head + len > READ_QUEUE_LIMIT {
-            warn!("{prot:?} of {len} bytes, closing the connection");
-            self.disconnect();
-            return None;
-        }
-        if queue.len() < head + len {
-            return None;
-        }
-
-        let handle = &mut self.handle;
-        handle.opcode = None;
-        handle.read_queue.drain(..head);
-        let mut buf = Packet::from(take(&mut handle.read_buf));
-        buf.data.clear();
-        buf.data.extend(handle.read_queue.drain(..len));
         let malformed = !prot.validate(&buf.data);
 
         if let Some(at) = self.handle.arrived() {
@@ -4075,54 +4184,45 @@ impl EnginePlayer for ActivePlayer {
             engine_mut().flush_input_paths();
         }
 
-        // The lobby answers only its own requests; the rest need the world.
-        #[cfg(since_647)]
-        let ignored =
-            self.lobby && !matches!(prot, ClientProt::NoTimeout | ClientProt::WorldlistFetch);
-        #[cfg(before_647)]
-        let ignored = false;
-
         #[rustfmt::skip]
         let success = if malformed {
             debug!("Malformed {prot:?}: {} byte(s)", buf.len());
             self.watch.anticheat.malformed();
             false
-        } else if ignored {
-            false
         } else {
             let len = buf.len();
             let result = match prot {
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic1 => AnticheatCycleLogic1::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic2 => AnticheatCycleLogic2::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic3 => AnticheatCycleLogic3::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic4 => AnticheatCycleLogic4::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic5 => AnticheatCycleLogic5::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatCycleLogic6 => AnticheatCycleLogic6::decode(&mut buf, len).handle(self),
-                #[cfg(all(since_254, before_647))]
+                #[cfg(all(since_254, before_530))]
                 ClientProt::AnticheatCycleLogic7 => AnticheatCycleLogic7::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic1 => AnticheatOpLogic1::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic2 => AnticheatOpLogic2::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic3 => AnticheatOpLogic3::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic4 => AnticheatOpLogic4::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic5 => AnticheatOpLogic5::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic6 => AnticheatOpLogic6::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic7 => AnticheatOpLogic7::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic8 => AnticheatOpLogic8::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::AnticheatOpLogic9 => AnticheatOpLogic9::decode(&mut buf, len).handle(self),
                 ClientProt::ChatSetMode => ChatSetMode::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
@@ -4143,43 +4243,43 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::MapBuildComplete => MapBuildComplete::decode(&mut buf, len).handle(self),
                 ClientProt::FriendListAdd => FriendListAdd::decode(&mut buf, len).handle(self),
                 ClientProt::FriendListDel => FriendListDel::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::IdkSaveDesign => IdkSaveDesign::decode(&mut buf, len).handle(self),
                 #[cfg(before_647)]
                 ClientProt::IdleTimer => IdleTimer::decode(&mut buf, len).handle(self),
                 #[cfg(before_647)]
                 ClientProt::IfButton => IfButton::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton1 => IfButton1::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton2 => IfButton2::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton3 => IfButton3::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton4 => IfButton4::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton5 => IfButton5::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton6 => IfButton6::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton7 => IfButton7::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton8 => IfButton8::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton9 => IfButton9::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButton10 => IfButton10::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButtonD => IfButtonD::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::IfButtonT => IfButtonT::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpNpc6 => OpNpc6::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpLoc6 => OpLoc6::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpObj6 => OpObj6::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::WindowStatus => WindowStatus::decode(&mut buf, len).handle(self),
                 ClientProt::IgnoreListAdd => IgnoreListAdd::decode(&mut buf, len).handle(self),
                 ClientProt::IgnoreListDel => IgnoreListDel::decode(&mut buf, len).handle(self),
@@ -4253,43 +4353,45 @@ impl EnginePlayer for ActivePlayer {
                 #[cfg(rev = "225")]
                 ClientProt::RebuildGetMaps => RebuildGetMaps::decode(&mut buf, len).handle(self),
                 ClientProt::ResumePCountDialog => ResumePCountDialog::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ResumePStringDialog => {
                     ResumePStringDialog::decode(&mut buf, len).handle(self)
                 }
                 ClientProt::ResumePauseButton => ResumePauseButton::decode(&mut buf, len).handle(self),
                 ClientProt::SendSnapshot => SendSnapshot::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 ClientProt::TutClickSide => TutClickSide::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::EventKeyboard => EventKeyboard::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ClientDetailoptionsStatus => ClientDetailoptionsStatus::decode(&mut buf, len).handle(self),
+                #[cfg(all(since_530, before_647))]
+                ClientProt::GameloginContinue => GameloginContinue::decode(&mut buf, len).handle(self),
                 #[cfg(all(since_647, before_742))]
                 ClientProt::WorldLatency => WorldLatency::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
-                ClientProt::MapBuildLoading => MapBuildLoading::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
+                ClientProt::DetectModifiedClient => DetectModifiedClient::decode(&mut buf, len).handle(self),
+                #[cfg(since_530)]
                 ClientProt::TransmitvarVerifyId => TransmitvarVerifyId::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::VideoEnd => VideoEnd::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ReflectionCheckReply => ReflectionCheckReply::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::FaceSquare => FaceSquare::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpPlayer6 => OpPlayer6::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpPlayer7 => OpPlayer7::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::OpPlayer8 => OpPlayer8::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::OpPlayer9 => OpPlayer9::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::OpPlayer10 => OpPlayer10::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ResumePNameDialog => ResumePNameDialog::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ResumePObjDialog => ResumePObjDialog::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::ResumePHslDialog => ResumePHslDialog::decode(&mut buf, len).handle(self),
@@ -4297,15 +4399,15 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::ResumePClanforumqfcDialog => ResumePClanforumqfcDialog::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::MessagePrivate => MessagePrivate::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::MessageQuickchatPublic => MessageQuickchatPublic::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::MessageQuickchatPrivate => MessageQuickchatPrivate::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::FriendSetRank => FriendSetRank::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ClanJoinchatLeavechat => ClanJoinchatLeavechat::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ClanKickUser => ClanKickUser::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::ClanchannelKickUser => ClanchannelKickUser::decode(&mut buf, len).handle(self),
@@ -4313,20 +4415,26 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::WorldlistFetch => WorldlistFetch::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::ClickWorldMap => ClickWorldMap::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::ApCoordT => ApCoordT::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::SoundSongPreloaded => SoundSongPreloaded::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 ClientProt::UrlRequest => UrlRequest::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::CreateCheckName => CreateCheckName::decode(&mut buf, len).handle(self),
                 #[cfg(since_742)]
-                ClientProt::Unknown1 | ClientProt::Unknown2 | ClientProt::Unknown10 | ClientProt::Unknown14
-                | ClientProt::Unknown15 | ClientProt::Unknown29 | ClientProt::Unknown60 | ClientProt::Unknown61
-                | ClientProt::Unknown63 | ClientProt::Unknown89 | ClientProt::Unknown91 | ClientProt::Unknown92
-                | ClientProt::Unknown93 | ClientProt::Unknown97 | ClientProt::Unknown98 | ClientProt::Unknown100
-                | ClientProt::Unknown101 | ClientProt::Unknown102 => Ok(()),
+                ClientProt::AffinedClansettingsAddBannedFromChannel => {
+                    AffinedClansettingsAddBannedFromChannel::decode(&mut buf, len).handle(self)
+                }
+                #[cfg(since_742)]
+                ClientProt::SimpleToolkitChange | ClientProt::CutsceneFinished | ClientProt::Unknown10
+                | ClientProt::CreateAccount
+                | ClientProt::AddNewEmailAddress | ClientProt::SoundSongEnd | ClientProt::EventNativeMouseClick
+                | ClientProt::DirectxFailure | ClientProt::AutoSetupResult | ClientProt::SendPingReply
+                | ClientProt::CreateLogProgress | ClientProt::PingStatistics | ClientProt::BugReport
+                | ClientProt::EventNativeMouseMove | ClientProt::UidPassportResendRequest
+                | ClientProt::SendEmailValidationCode | ClientProt::ChangeEmailAddress => Ok(()),
             };
             match result {
                 Ok(_) => true,
@@ -4385,9 +4493,9 @@ impl EnginePlayer for ActivePlayer {
         // buildappearance_default) — without it the first GPI add carries no
         // appearance block and the client renders the player null (black
         // screen / renderer NPE on any player-model interface component).
-        // The stored move type goes out from `Player::sync_move_types` on the
+        // The stored move speed goes out from `Player::sync_move_speeds` on the
         // first info phase, as it does whenever it changes.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             self.player.info.masks |= PlayerInfoProt::Appearance as u16;
         }
@@ -4452,14 +4560,14 @@ impl EnginePlayer for ActivePlayer {
         self.sync_varps();
         #[cfg(since_647)]
         {
-            self.player.client_move_type = None;
+            self.player.client_move_speed = None;
         }
         self.player.build_area.clear(true);
         self.rebuild_normal(true);
-        self.close_modal(true)?;
+        Self::close_modal(self, true)?;
         self.sync_tabs();
         self.player.inv_first_seen.clear();
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.player.inv_other_first_seen.clear();
         for i in 0..self.player.stats.len() {
             self.update_stat(i);
@@ -4599,12 +4707,12 @@ impl EnginePlayer for ActivePlayer {
                         }
 
                         #[cfg(since_647)]
-                        for merge in zone.loc_merges() {
+                        for customise in zone.loc_customisations() {
                             if !wrote_follows {
                                 self.write(UpdateZonePartialFollows { x, z, y });
                                 wrote_follows = true;
                             }
-                            self.write(merge.clone());
+                            self.write(customise.clone());
                         }
                     } else {
                         if let Some(bytes) = zone.shared_bytes() {
@@ -4673,26 +4781,27 @@ impl EnginePlayer for ActivePlayer {
     /// * Clears suspended scripts and interface listeners.
     /// * Sends `update_inv_stop_transmit` for cleared inventory bindings.
     /// * Sets `refresh_modal_close = true`.
-    fn close_modal(&mut self, clear_weak_queue: bool) -> Result<(), ScriptError> {
+    fn close_modal(active: *mut Self, clear_weak_queue: bool) -> Result<(), ScriptError> {
+        let active = unsafe { &mut *active };
         if clear_weak_queue {
-            self.player.state.queues.weak.clear();
+            active.player.state.queues.weak.clear();
         }
 
-        if !self.player.state.delayed {
-            self.player.state.protect = false;
+        if !active.player.state.delayed {
+            active.player.state.protect = false;
         }
 
-        if self.player.modal_state == MODAL_NONE {
+        if active.player.modal_state == MODAL_NONE {
             return Ok(());
         }
 
-        self.player.modal_state = MODAL_NONE;
-        self.player.clear_suspended_script();
+        active.player.modal_state = MODAL_NONE;
+        active.player.clear_suspended_script();
 
-        if let Some(modal_main) = self.player.modal_main {
+        if let Some(modal_main) = active.player.modal_main {
             if let Err(e) = engine_mut().run_script_by_trigger(
                 (ServerTriggerType::IfClose, Some(modal_main as i32), None),
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 None,
                 Some(false),
                 Some(false),
@@ -4701,18 +4810,18 @@ impl EnginePlayer for ActivePlayer {
             {
                 return Err(e);
             }
-            let modal = self.player.modal_main;
-            let cleared = self.player.clear_interface_listeners(modal, root_layer);
+            let modal = active.player.modal_main;
+            let cleared = active.player.clear_interface_listeners(modal, root_layer);
             for com in cleared {
-                self.clear_inv_transmits(com);
+                active.clear_inv_transmits(com);
             }
-            self.player.modal_main = None;
+            active.player.modal_main = None;
         }
 
-        if let Some(modal_chat) = self.player.modal_chat {
+        if let Some(modal_chat) = active.player.modal_chat {
             if let Err(e) = engine_mut().run_script_by_trigger(
                 (ServerTriggerType::IfClose, Some(modal_chat as i32), None),
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 None,
                 Some(false),
                 Some(false),
@@ -4721,18 +4830,18 @@ impl EnginePlayer for ActivePlayer {
             {
                 return Err(e);
             }
-            let modal = self.player.modal_chat;
-            let cleared = self.player.clear_interface_listeners(modal, root_layer);
+            let modal = active.player.modal_chat;
+            let cleared = active.player.clear_interface_listeners(modal, root_layer);
             for com in cleared {
-                self.clear_inv_transmits(com);
+                active.clear_inv_transmits(com);
             }
-            self.player.modal_chat = None;
+            active.player.modal_chat = None;
         }
 
-        if let Some(modal_side) = self.player.modal_side {
+        if let Some(modal_side) = active.player.modal_side {
             if let Err(e) = engine_mut().run_script_by_trigger(
                 (ServerTriggerType::IfClose, Some(modal_side as i32), None),
-                Some(ScriptSubject::Player(self.player.uid)),
+                Some(ScriptSubject::Player(active.player.uid)),
                 None,
                 Some(false),
                 Some(false),
@@ -4741,15 +4850,15 @@ impl EnginePlayer for ActivePlayer {
             {
                 return Err(e);
             }
-            let modal = self.player.modal_side;
-            let cleared = self.player.clear_interface_listeners(modal, root_layer);
+            let modal = active.player.modal_side;
+            let cleared = active.player.clear_interface_listeners(modal, root_layer);
             for com in cleared {
-                self.clear_inv_transmits(com);
+                active.clear_inv_transmits(com);
             }
-            self.player.modal_side = None;
+            active.player.modal_side = None;
         }
 
-        self.player.refresh_modal_close = true;
+        active.player.refresh_modal_close = true;
         Ok(())
     }
 
@@ -4763,7 +4872,7 @@ impl EnginePlayer for ActivePlayer {
     /// **Calls:** [`close_modal`](Self::close_modal)
     fn clear_pending_action(&mut self) -> Result<(), ScriptError> {
         self.player.clear_interaction();
-        self.close_modal(true)?;
+        Self::close_modal(self, true)?;
         Ok(())
     }
 
@@ -4820,7 +4929,7 @@ impl EnginePlayer for ActivePlayer {
                     self.player.jump();
                 }
                 self.cancel_input_path();
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 if coord.x() >= REGION_X && from.x() < REGION_X {
                     self.player.region_entry = Some(from);
                 }
@@ -4871,5 +4980,36 @@ impl fmt::Write for TriggerName {
         dst.copy_from_slice(s.as_bytes());
         self.len = end;
         Ok(())
+    }
+}
+
+#[cfg(since_647)]
+impl SocialClient for ActivePlayer {
+    fn write<M: ServerProtMessage>(&mut self, message: M) {
+        ActivePlayer::write(self, message);
+    }
+
+    fn social(&mut self) -> &mut Social {
+        &mut self.social
+    }
+
+    fn social_message(&mut self, kind: i32, text: &str) {
+        self.message_game_typed(kind, text);
+    }
+
+    fn log_chat(&mut self, channel: i16, to37: Option<u64>, text: String) {
+        ActivePlayer::log_chat(self, channel, to37, text);
+    }
+
+    fn user37(&self) -> u64 {
+        self.uid().username37()
+    }
+
+    fn tier(&self) -> u8 {
+        self.staffmodlevel().min(2)
+    }
+
+    fn shown_name(&self) -> String {
+        self.player.shown_name()
     }
 }

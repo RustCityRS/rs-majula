@@ -3,34 +3,54 @@ use crate::LoginResponse;
 use crate::network::game::server::player_info::player_info_init;
 use rs_crypto::rsa::RsaKey;
 #[cfg(since_647)]
-use rs_crypto::xtea::Xtea;
+use rs_crypto::tinykey::TinyKey;
 use rs_io::Packet;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_io::crc::getcrc;
 use rs_io::packet::RsaFrame;
+#[cfg(all(since_530, before_647))]
+use rs_util::base37::{is_valid_userhash, to_raw_username};
+#[cfg(since_647)]
+use rs_util::base37::{is_valid_userhash, to_userhash};
 use rs_ver::STRING_TERMINATOR;
+#[cfg(all(since_647, before_742))]
+use rs_ver::archive::WORLDMAP_LOCS;
+#[cfg(since_647)]
+use rs_ver::archive::{LOADING_SPRITES, LOADING_SPRITES_RAW};
+#[cfg(since_647)]
+use std::net::Ipv4Addr;
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 pub const LOGIN_MAX_PAYLOAD: usize = u8::MAX as usize;
+#[cfg(all(since_530, before_647))]
+pub const LOGIN_MAX_PAYLOAD: usize = 159 + MAX_SETTINGS_LEN + 1 + 1 + u8::MAX as usize;
 #[cfg(all(since_647, before_742))]
 pub const LOGIN_MAX_PAYLOAD: usize = 4 + RSA_BLOCK_MAX + MAX_USERNAME_LEN + 1 + 6 + 140 + 8;
 #[cfg(since_742)]
 pub const LOGIN_MAX_PAYLOAD: usize = 4096;
-#[cfg(before_647)]
+#[cfg(before_530)]
 const MAX_USERNAME_LEN: usize = 12;
 #[cfg(since_647)]
 const MAX_USERNAME_LEN: usize = 320;
 #[cfg(all(since_647, before_742))]
 const RSA_BLOCK_MAX: usize = 2 + 257;
+/// The largest account service request: 647's create account.
 #[cfg(all(since_647, before_742))]
-pub const CREATE_ACCOUNT_MAX_PAYLOAD: usize =
-    2 + RSA_BLOCK_MAX + 2 + 8 + 1 + 1 + 24 + 1 + 1 + 1 + 7 + 321 + 129 + 257;
-#[cfg(all(since_647, before_742))]
-pub const CHECK_NAME_MAX_PAYLOAD: usize = 2 + RSA_BLOCK_MAX + 1 + 7 + 321;
+pub const ACCOUNT_SERVICE_MAX_PAYLOAD: usize = 1014;
+/// The reply to every account service: the clients show it as an error
+/// contacting the create system. Accounts are made on the website.
+#[cfg(all(since_530, before_742))]
+pub const ACCOUNT_SERVICE_OFFLINE: u8 = 3;
+#[cfg(all(since_530, before_647))]
+const ARCHIVE_CRCS: usize = 28;
 #[cfg(all(since_647, before_742))]
 const ARCHIVE_CRCS: usize = 35;
 #[cfg(since_742)]
 const ARCHIVE_CRCS: usize = 37;
+#[cfg(all(since_530, before_647))]
+const MAX_SETTINGS_LEN: usize = 255;
+#[cfg(all(since_530, before_647))]
+const WORLD_SELECTED: u8 = 101;
 
 pub struct LoginBlock {
     pub username: String,
@@ -39,15 +59,38 @@ pub struct LoginBlock {
     pub low_memory: bool,
     pub uid: Option<i32>,
     #[cfg(since_647)]
+    pub client_session: i64,
+    #[cfg(since_530)]
     pub settings: ClientSettings,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub archive_crcs: [i32; ARCHIVE_CRCS],
     #[cfg(since_742)]
     pub reconnect: bool,
 }
 
 impl LoginBlock {
-    #[cfg(before_647)]
+    /// Checks the reference-table CRCs in the order the client writes them.
+    #[cfg(since_530)]
+    pub fn archive_crcs_match(&self, expected: &[i32]) -> bool {
+        self.archive_crcs.iter().enumerate().all(|(slot, crc)| {
+            let archive = slot as u8;
+            #[cfg(since_647)]
+            let archive = match archive {
+                // The loader reports whichever loading-sprite archive it used.
+                LOADING_SPRITES if expected.get(LOADING_SPRITES_RAW as usize) == Some(crc) => {
+                    return true;
+                }
+                #[cfg(before_742)]
+                34 => WORLDMAP_LOCS,
+                #[cfg(since_742)]
+                34.. => archive + 1,
+                _ => archive,
+            };
+            expected.get(archive as usize) == Some(crc)
+        })
+    }
+
+    #[cfg(before_530)]
     pub fn decode(
         mut buf: Packet,
         rsa: &'static RsaKey,
@@ -60,14 +103,14 @@ impl LoginBlock {
             revision = buf.g2();
         }
         if revision.to_string() != env!("REV").split('.').next().unwrap() {
-            return Err(LoginResponse::RuneScapeUpdated);
+            return Err(LoginResponse::OutOfDateClientVersion);
         }
         require(&buf, 1 + 9 * 4)?;
         let low_memory = buf.g1() & 0x1 != 0;
         let crc = getcrc(&buf.data, buf.pos, buf.pos + 9 * 4);
         buf.pos += 9 * 4;
         if crc != expected_crc {
-            return Err(LoginResponse::RuneScapeUpdated);
+            return Err(LoginResponse::OutOfDateClientVersion);
         }
         let (mut buf, seed) = decrypt_rsa(&mut buf, rsa)?;
         require(&buf, 4)?;
@@ -75,7 +118,7 @@ impl LoginBlock {
         let username = read_string(&mut buf, MAX_USERNAME_LEN)?;
         let password = read_string(&mut buf, 20)?;
         if username.is_empty() || username.len() > MAX_USERNAME_LEN {
-            return Err(LoginResponse::InvalidCredentials);
+            return Err(LoginResponse::BadCredentials);
         }
         Ok(Self {
             username,
@@ -83,6 +126,42 @@ impl LoginBlock {
             seed,
             low_memory,
             uid: (uid != 0 && uid != 1337).then_some(uid),
+        })
+    }
+
+    #[cfg(all(since_530, before_647))]
+    pub fn decode(mut buf: Packet, rsa: &'static RsaKey) -> Result<Self, LoginResponse> {
+        require(&buf, 4)?;
+        if buf.g4s() != 530 {
+            return Err(LoginResponse::OutOfDateClientVersion);
+        }
+        require(&buf, 3 + 6 + 24)?;
+        buf.pos += 3;
+        let settings = ClientSettings {
+            window_mode: buf.g1(),
+            screen_width: buf.g2(),
+            screen_height: buf.g2(),
+            detail: buf.g1(),
+        };
+        buf.pos += 24;
+        read_string(&mut buf, MAX_SETTINGS_LEN)?;
+        let mut archive_crcs = [0; ARCHIVE_CRCS];
+        require(&buf, 4 + 4 + 2 + size_of_val(&archive_crcs))?;
+        buf.pos += 4 + 4 + 2;
+        for crc in &mut archive_crcs {
+            *crc = buf.g4s();
+        }
+        let (mut buf, seed) = decrypt_rsa(&mut buf, rsa)?;
+        let username = read_username37(&mut buf)?;
+        let password = read_string(&mut buf, 20)?;
+        Ok(Self {
+            username,
+            password,
+            seed,
+            low_memory: false,
+            uid: None,
+            settings,
+            archive_crcs,
         })
     }
 
@@ -94,13 +173,13 @@ impl LoginBlock {
     ) -> Result<Self, LoginResponse> {
         require(&buf, 4)?;
         if buf.g4s().to_string() != env!("REV") {
-            return Err(LoginResponse::InvalidCredentials);
+            return Err(LoginResponse::BadCredentials);
         }
         #[cfg(since_742)]
         let reconnect = {
             require(&buf, 4 + usize::from(!lobby))?;
             if buf.g4s() != 1 {
-                return Err(LoginResponse::InvalidCredentials);
+                return Err(LoginResponse::BadCredentials);
             }
             !lobby && buf.g1() == 1
         };
@@ -109,17 +188,19 @@ impl LoginBlock {
         rsa_buf.pos += 8;
         let password = read_string(&mut rsa_buf, 128)?.to_lowercase();
         require(&rsa_buf, 16)?;
+        rsa_buf.g8s();
+        let client_session = rsa_buf.g8s();
         let mut buf = decrypt_xtea(buf, seed)?;
         #[cfg(since_742)]
         {
             require(&buf, 1)?;
             if buf.g1() != 1 {
-                return Err(LoginResponse::InvalidCredentials);
+                return Err(LoginResponse::BadCredentials);
             }
         }
         let username = read_string(&mut buf, MAX_USERNAME_LEN)?.to_lowercase();
-        if username.is_empty() || username.len() > MAX_USERNAME_LEN {
-            return Err(LoginResponse::InvalidCredentials);
+        if username.len() > MAX_USERNAME_LEN || !is_valid_userhash(to_userhash(&username)) {
+            return Err(LoginResponse::BadCredentials);
         }
         let mut settings = ClientSettings::default();
         if !lobby {
@@ -147,6 +228,7 @@ impl LoginBlock {
             seed,
             low_memory: false,
             uid: None,
+            client_session,
             settings,
             archive_crcs,
             #[cfg(since_742)]
@@ -166,11 +248,21 @@ fn read_string(buf: &mut Packet, max: usize) -> Result<String, LoginResponse> {
     let len = buf.data[buf.pos..]
         .iter()
         .position(|&b| b == STRING_TERMINATOR)
-        .ok_or(LoginResponse::InvalidCredentials)?;
+        .ok_or(LoginResponse::BadCredentials)?;
     if len > max {
-        return Err(LoginResponse::InvalidCredentials);
+        return Err(LoginResponse::BadCredentials);
     }
     Ok(buf.gjstr(STRING_TERMINATOR))
+}
+
+#[cfg(all(since_530, before_647))]
+fn read_username37(buf: &mut Packet) -> Result<String, LoginResponse> {
+    require(buf, 8)?;
+    let username37 = buf.g8s() as u64;
+    if !is_valid_userhash(username37) {
+        return Err(LoginResponse::BadCredentials);
+    }
+    Ok(to_raw_username(username37))
 }
 
 fn decrypt_rsa(
@@ -202,7 +294,7 @@ fn decrypt_rsa(
     decrypted.rsadecrypt(RsaFrame::Short, rsa);
     require(&decrypted, 17)?;
     if decrypted.g1() != 10 {
-        return Err(LoginResponse::RuneScapeUpdated);
+        return Err(LoginResponse::OutOfDateClientVersion);
     }
     let seed = [
         decrypted.g4s(),
@@ -218,22 +310,12 @@ fn decrypt_xtea(buf: Packet, seed: [i32; 4]) -> Result<Packet, LoginResponse> {
     let mut data = buf.data;
     data.drain(..buf.pos);
     let len = data.len() & !7;
-    Xtea::decrypt(&mut data[..len], &seed.map(|key| key as u32))
+    TinyKey::decrypt(&mut data[..len], &seed.map(|key| key as u32))
         .map_err(|_| LoginResponse::Rejected)?;
     Ok(Packet::from(data))
 }
 
-#[cfg(all(since_647, before_742))]
-fn decode_account(mut buf: Packet, rsa: &'static RsaKey) -> Result<Packet, LoginResponse> {
-    require(&buf, 2)?;
-    if buf.g2() != 647 {
-        return Err(LoginResponse::RuneScapeUpdated);
-    }
-    let (_, seed) = decrypt_rsa(&mut buf, rsa)?;
-    decrypt_xtea(buf, seed)
-}
-
-#[cfg(since_647)]
+#[cfg(since_530)]
 #[derive(Default)]
 pub struct ClientSettings {
     pub window_mode: u8,
@@ -242,61 +324,51 @@ pub struct ClientSettings {
     pub detail: u8,
 }
 
-#[cfg(all(since_647, before_742))]
-pub struct CreateAccountRequest {
-    pub username: String,
-    pub password: String,
-    pub age: u8,
+#[cfg(all(since_530, before_647))]
+pub fn world_select_reply(world: u16) -> [u8; 3] {
+    let [hi, lo] = world.to_be_bytes();
+    [WORLD_SELECTED, hi, lo]
 }
 
-#[cfg(all(since_647, before_742))]
-impl CreateAccountRequest {
-    pub fn decode(buf: Packet, rsa: &'static RsaKey) -> Result<Self, LoginResponse> {
-        let mut buf = decode_account(buf, rsa)?;
-        let username = read_string(&mut buf, MAX_USERNAME_LEN)?.to_lowercase();
-        require(&buf, 2)?;
-        buf.pos += 2;
-        let password = read_string(&mut buf, 128)?;
-        require(&buf, 8 + 1 + 1 + 24 + 1)?;
-        buf.pos += 8 + 1 + 1 + 24;
-        if buf.g1() != 0 {
-            read_string(&mut buf, 256)?;
-        }
-        require(&buf, 2 + 7)?;
-        let age = buf.g1();
-        if username.is_empty() || username.len() > MAX_USERNAME_LEN {
-            return Err(LoginResponse::InvalidCredentials);
-        }
-        Ok(Self {
-            username,
-            password,
-            age,
-        })
-    }
+/// The game login reply. `member` is the player's own membership and
+/// `map_members` the world's.
+#[cfg(all(since_530, before_647))]
+pub fn game_login_reply(staffmodlevel: u8, pid: u16, member: bool, map_members: bool) -> Vec<u8> {
+    let mut buf = Packet::new(12);
+    buf.p1(LoginResponse::LoginOk as u8);
+    buf.p1(staffmodlevel);
+    buf.p1(0);
+    buf.p1(0);
+    buf.p1(0);
+    buf.p1(0);
+    buf.p1(0);
+    buf.p1(0);
+    buf.p2(pid);
+    buf.p1(member.into());
+    buf.p1(map_members.into());
+    buf.data
 }
 
-#[cfg(all(since_647, before_742))]
-pub struct CheckNameRequest {
-    pub name: String,
+/// The player moderator rank the clients give staff level 1: 5 and 6 add
+/// the mute option to reports.
+#[cfg(since_647)]
+const PLAYER_MOD_LEVEL: u8 = 5;
+
+/// The crown and the player moderator rank a login reply gives staff level
+/// `staff`.
+#[cfg(since_647)]
+fn mod_levels(staff: u8) -> [u8; 2] {
+    [staff.min(2), if staff == 1 { PLAYER_MOD_LEVEL } else { 0 }]
 }
 
-#[cfg(all(since_647, before_742))]
-impl CheckNameRequest {
-    pub fn decode(buf: Packet, rsa: &'static RsaKey) -> Result<Self, LoginResponse> {
-        let mut buf = decode_account(buf, rsa)?;
-        let name = read_string(&mut buf, MAX_USERNAME_LEN)?.to_lowercase();
-        require(&buf, 1 + 7)?;
-        if name.is_empty() || name.len() > MAX_USERNAME_LEN {
-            return Err(LoginResponse::InvalidCredentials);
-        }
-        Ok(Self { name })
-    }
-}
-
+/// The game login reply for a player of staff level `staff`. `member` is the
+/// player's own membership and `map_members` the world's.
 #[cfg(since_647)]
 pub fn game_login_reply(
-    staffmodlevel: u8,
+    staff: u8,
     pid: u16,
+    member: bool,
+    map_members: bool,
     #[cfg(since_742)] display_name: &str,
 ) -> Vec<u8> {
     #[cfg(before_742)]
@@ -304,87 +376,120 @@ pub fn game_login_reply(
     #[cfg(since_742)]
     let len = 13 + Packet::sizejstr(display_name);
     let mut buf = Packet::new(2 + len);
-    buf.p1(LoginResponse::SuccessNormal as u8);
+    buf.p1(LoginResponse::LoginOk as u8);
     buf.p1(len as u8);
-    buf.p1(staffmodlevel);
-    buf.p1(0);
+    buf.pdata(&mod_levels(staff), 0, 2);
     buf.p1(0);
     buf.p1(0);
     buf.p1(1);
     buf.p1(0);
     buf.p2(pid);
-    buf.p1(1);
+    buf.p1(member.into());
     buf.p3(0);
-    buf.p1(1);
+    buf.p1(map_members.into());
     #[cfg(since_742)]
     buf.pjstr(display_name, 0);
     buf.data
 }
 
-/// The lobby's login reply. Its account details are fixed: on 742 the flags
-/// byte says member with an active subscription, so the lobby shows no
-/// membership expiry.
+/// What a lobby login reply tells the client about the account. Days are
+/// runedays, 0 for none: no recovery questions, no earlier login, no card.
+/// Times are milliseconds: `members_until` since 1970 and `members_left`
+/// from now, 0 for none. `play_age` is the account's age in minutes
+/// (inferred from Jagex's own replies); the clients only test it for 0, a new
+/// account, which the 647 lobby takes straight into the game.
 #[cfg(since_647)]
-pub fn lobby_login_reply(display_name: &str, world: u16) -> Vec<u8> {
-    #[cfg(before_742)]
-    let len = 59 + Packet::sizejstr(display_name);
+pub struct LobbyAccount<'a> {
+    pub display_name: &'a str,
+    pub staff: u8,
+    pub underage: bool,
+    pub chat_consent: bool,
+    pub advert_consent: bool,
     #[cfg(since_742)]
-    let len = 68 + Packet::sizejstr(display_name);
+    pub date_of_birth: i32,
+    #[cfg(since_742)]
+    pub gender: u8,
+    pub members_until: i64,
+    pub members_left: i64,
+    pub member: bool,
+    pub subscribed: bool,
+    pub jcoins: i32,
+    #[cfg(since_742)]
+    pub loyalty_points: i32,
+    pub recovery_day: u16,
+    pub unread_messages: u16,
+    pub last_login_day: u16,
+    pub last_login_ip: Ipv4Addr,
+    pub email_status: u8,
+    pub card_expiry_day: u16,
+    pub grace_expiry_day: u16,
+    pub dob_requested: bool,
+    pub play_age: i32,
+    pub world: Option<(u16, &'a str)>,
+}
+
+/// The reply's "members stats" byte: no 647 or 742 script reads it.
+#[cfg(since_647)]
+const MEMBERS_STATS: u8 = 0;
+
+/// The byte after the play age, which the name check also sets: no 647 or
+/// 742 script reads it.
+#[cfg(since_647)]
+const NAME_CHECKED: u8 = 0;
+
+/// 742's byte before the loyalty points: no 742 script reads it.
+#[cfg(since_742)]
+const LOYALTY_FLAG: u8 = 0;
+
+/// The lobby's login reply.
+#[cfg(since_647)]
+pub fn lobby_login_reply(account: &LobbyAccount) -> Vec<u8> {
+    #[cfg(before_742)]
+    let len = 50 + Packet::sizejstr(account.display_name);
+    #[cfg(since_742)]
+    let len = 59 + Packet::sizejstr(account.display_name);
+    let (world, address) = account
+        .world
+        .filter(|(_, addr)| len + addr.len() <= u8::MAX as usize)
+        .unwrap_or((u16::MAX, ""));
+    let len = len + address.len();
+    let members_left = account.members_left.clamp(0, (1 << 40) - 1);
     let mut buf = Packet::new(2 + len);
-    buf.p1(LoginResponse::SuccessNormal as u8);
+    buf.p1(LoginResponse::LoginOk as u8);
     buf.p1(len as u8);
-    #[cfg(before_742)]
-    {
-        buf.p1(2);
-        buf.p1(0);
-        buf.p1(1);
-        buf.p1(0);
-        buf.p1(0);
-        buf.p4(0);
-        buf.p4(0);
-        buf.p1(0);
-        buf.p4(0);
-        buf.p1(3);
-        buf.p4(0x7f000001u32 as i32);
-        buf.p2(0);
-        buf.p2(0);
-        buf.p2(0);
-        buf.p4(0);
-        buf.p1(3);
-    }
+    buf.pdata(&mod_levels(account.staff), 0, 2);
+    buf.p1(account.underage.into());
     #[cfg(since_742)]
     {
-        buf.p1(2);
-        buf.p1(0);
-        buf.p1(0);
-        buf.p3(0);
-        buf.p1(0);
-        buf.p1(0);
-        buf.p1(0);
-        buf.p8(0);
-        buf.p1(0);
-        buf.p4(0);
-        buf.p1(3);
-        buf.p4(0);
-        buf.p1(0);
-        buf.p4(0);
-        buf.p2(0);
-        buf.p2(0);
-        buf.p2(0);
-        buf.p4(0x7f000001u32 as i32);
-        buf.p1(3);
+        buf.p3(account.date_of_birth);
+        buf.p1(account.gender);
     }
-    buf.p2(0xD1DF);
-    buf.p2(0xD1DF);
-    buf.p1(0);
-    buf.p1(0);
-    buf.pjstr(display_name, 0);
-    buf.p1(10);
-    buf.p4(0x0046F489);
-    buf.p1(0);
+    buf.p1(account.chat_consent.into());
+    buf.p1(account.advert_consent.into());
+    buf.p8(account.members_until);
+    buf.p1((members_left >> 32) as u8);
+    buf.p4(members_left as i32);
+    buf.p1(u8::from(account.member) | u8::from(account.subscribed) << 1);
+    buf.p4(account.jcoins);
+    #[cfg(since_742)]
+    {
+        buf.p1(LOYALTY_FLAG);
+        buf.p4(account.loyalty_points);
+    }
+    buf.p2(account.recovery_day);
+    buf.p2(account.unread_messages);
+    buf.p2(account.last_login_day);
+    buf.p4(u32::from(account.last_login_ip) as i32);
+    buf.p1(account.email_status);
+    buf.p2(account.card_expiry_day);
+    buf.p2(account.grace_expiry_day);
+    buf.p1(account.dob_requested.into());
+    buf.pjstr2(account.display_name, STRING_TERMINATOR);
+    buf.p1(MEMBERS_STATS);
+    buf.p4(account.play_age);
+    buf.p1(NAME_CHECKED);
     buf.p2(world);
-    buf.p1(0);
-    buf.pjstr("127.0.0.1", 0);
+    buf.pjstr2(address, STRING_TERMINATOR);
     buf.data
 }
 
@@ -394,7 +499,7 @@ pub fn lobby_login_reply(display_name: &str, world: u16) -> Vec<u8> {
 pub fn reconnect_reply(pid: u16, x: u16, z: u16, level: u8, regions: &[u32]) -> Vec<u8> {
     let init = player_info_init(pid, x, z, level, regions);
     let mut buf = Packet::new(1 + 2 + init.pos);
-    buf.p1(LoginResponse::Reconnect as u8);
+    buf.p1(LoginResponse::ReconnectOk as u8);
     buf.p2(init.pos as u16);
     buf.pdata(&init.data, 0, init.pos);
     buf.data
@@ -404,7 +509,9 @@ pub fn reconnect_reply(pid: u16, x: u16, z: u16, level: u8, regions: &[u32]) -> 
 mod tests {
     use super::*;
     use rs_crypto::rsa::parse_rsa_key_from_pem;
-    #[cfg(since_647)]
+    #[cfg(all(since_530, before_647))]
+    use rs_util::base37::to_userhash;
+    #[cfg(since_530)]
     use std::array;
     use std::sync::LazyLock;
 
@@ -425,22 +532,28 @@ Az5KOlJPE6c=
     });
     const SEED: [i32; 4] = [1, -2, 3, i32::MIN];
 
-    fn rsa_block(uid: i32) -> Packet {
+    fn rsa_block(id: i64) -> Packet {
         let mut buf = Packet::new(256);
         buf.p1(10);
         for key in SEED {
             buf.p4(key);
         }
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         {
-            buf.p4(uid);
+            buf.p4(id as i32);
             buf.pjstr("Player", 10);
             buf.pjstr("Password£", 10);
             buf.rsaencrypt(RsaFrame::Byte, &KEY);
         }
+        #[cfg(all(since_530, before_647))]
+        {
+            buf.p8(id);
+            buf.pjstr("Password£", 0);
+            buf.rsaencrypt(RsaFrame::Byte, &KEY);
+        }
         #[cfg(since_647)]
         {
-            buf.p8(uid as i64);
+            buf.p8(id);
             buf.pjstr("Password£", 0);
             buf.p8(0);
             buf.p8(123);
@@ -450,9 +563,9 @@ Az5KOlJPE6c=
         buf
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     fn login_payload(uid: i32) -> Packet {
-        let rsa = rsa_block(uid);
+        let rsa = rsa_block(uid.into());
         let mut buf = Packet::new(300);
         let revision = env!("REV")
             .split('.')
@@ -471,6 +584,33 @@ Az5KOlJPE6c=
             buf.p4(crc);
         }
         buf.pdata(&rsa.data, 0, rsa.pos);
+        buf.data.truncate(buf.pos);
+        buf.pos = 0;
+        buf
+    }
+
+    #[cfg(all(since_530, before_647))]
+    fn login_payload(revision: i32, username37: i64) -> Packet {
+        let rsa = rsa_block(username37);
+        let mut buf = Packet::new(512);
+        buf.p4(revision);
+        buf.p1(1);
+        buf.p1(0);
+        buf.p1(0);
+        buf.p1(0);
+        buf.p2(765);
+        buf.p2(503);
+        buf.p1(2);
+        buf.pdata(&[0xFF; 24], 0, 24);
+        buf.pjstr("settings", 0);
+        buf.p4(0);
+        buf.p4(0x0041_0000);
+        buf.p2(7);
+        for crc in 0..ARCHIVE_CRCS as i32 {
+            buf.p4(crc - 13);
+        }
+        buf.pdata(&rsa.data, 0, rsa.pos);
+        assert_eq!(buf.pos, 159 + rsa.pos + Packet::sizejstr("settings"));
         buf.data.truncate(buf.pos);
         buf.pos = 0;
         buf
@@ -497,7 +637,7 @@ Az5KOlJPE6c=
             body.p4(crc - 17);
         }
         let len = body.pos & !7;
-        Xtea::encrypt(&mut body.data[..len], &SEED.map(|key| key as u32)).unwrap();
+        TinyKey::encrypt(&mut body.data[..len], &SEED.map(|key| key as u32)).unwrap();
         let mut buf = Packet::new(9 + rsa.pos + body.pos);
         buf.p4(env!("REV").parse().unwrap());
         #[cfg(since_742)]
@@ -514,7 +654,7 @@ Az5KOlJPE6c=
         buf
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     #[test]
     fn login_preserves_credentials_seeds_crc_and_install_id() {
         for uid in [0, 1337, 123456] {
@@ -529,7 +669,7 @@ Az5KOlJPE6c=
             assert_eq!(login.uid, (uid == 123456).then_some(uid));
             assert!(matches!(
                 LoginBlock::decode(login_payload(uid), &KEY, crc ^ 1),
-                Err(LoginResponse::RuneScapeUpdated)
+                Err(LoginResponse::OutOfDateClientVersion)
             ));
         }
     }
@@ -558,10 +698,77 @@ Az5KOlJPE6c=
         }
     }
 
+    #[cfg(all(since_530, before_647))]
+    #[test]
+    fn game_login_keeps_settings_crcs_and_the_base37_name_in_the_rsa_tail() {
+        let login =
+            LoginBlock::decode(login_payload(530, to_userhash("Player") as i64), &KEY).unwrap();
+        assert_eq!(login.username, "player");
+        assert_eq!(login.password, "Password£");
+        assert_eq!(login.seed, SEED);
+        assert!(!login.low_memory);
+        assert_eq!(login.uid, None);
+        assert_eq!(login.archive_crcs, array::from_fn(|i| i as i32 - 13));
+        assert_eq!(login.settings.window_mode, 0);
+        assert_eq!(login.settings.screen_width, 765);
+        assert_eq!(login.settings.screen_height, 503);
+        assert_eq!(login.settings.detail, 2);
+        assert!(matches!(
+            LoginBlock::decode(login_payload(529, to_userhash("Player") as i64), &KEY),
+            Err(LoginResponse::OutOfDateClientVersion)
+        ));
+        assert!(matches!(
+            LoginBlock::decode(login_payload(530, 0), &KEY),
+            Err(LoginResponse::BadCredentials)
+        ));
+    }
+
+    #[cfg(all(since_530, before_647))]
+    #[test]
+    fn world_select_reply_is_the_selected_code_and_world() {
+        assert_eq!(world_select_reply(0x0102), [101, 1, 2]);
+    }
+
+    #[cfg(since_530)]
+    #[test]
+    fn login_checks_every_reported_archive_crc() {
+        #[cfg(before_647)]
+        let mut login =
+            LoginBlock::decode(login_payload(530, to_userhash("Player") as i64), &KEY).unwrap();
+        #[cfg(since_647)]
+        let mut login = LoginBlock::decode(login_payload(false, 0), &KEY, false).unwrap();
+        #[cfg(before_647)]
+        let archives: Vec<usize> = (0..28).collect();
+        #[cfg(all(since_647, before_742))]
+        let archives: Vec<usize> = (0..34).chain([36]).collect();
+        #[cfg(since_742)]
+        let archives: Vec<usize> = (0..34).chain(35..=37).collect();
+        let expected: Vec<i32> = (0..=*archives.last().unwrap() as i32)
+            .map(|id| -1000 - id)
+            .collect();
+        login.archive_crcs = array::from_fn(|slot| expected[archives[slot]]);
+        assert!(login.archive_crcs_match(&expected));
+        #[cfg(since_647)]
+        {
+            login.archive_crcs[32] = expected[34];
+            assert!(login.archive_crcs_match(&expected));
+        }
+        for slot in 0..ARCHIVE_CRCS {
+            login.archive_crcs[slot] ^= i32::MIN;
+            assert!(
+                !login.archive_crcs_match(&expected),
+                "stale CRC in slot {slot}"
+            );
+            login.archive_crcs[slot] ^= i32::MIN;
+        }
+    }
+
     #[test]
     fn login_rejects_truncated_headers_and_rsa_frames() {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let payload = login_payload(123);
+        #[cfg(all(since_530, before_647))]
+        let payload = login_payload(530, to_userhash("Player") as i64);
         #[cfg(since_647)]
         let payload = login_payload(false, 0);
         #[cfg(before_647)]
@@ -578,7 +785,7 @@ Az5KOlJPE6c=
             let result = LoginBlock::decode(
                 Packet::from(payload.data[..len].to_vec()),
                 &KEY,
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 {
                     let start = if payload.data[0] == 255 { 4 } else { 2 };
                     getcrc(&payload.data[start..start + 36], 0, 36)
@@ -592,78 +799,108 @@ Az5KOlJPE6c=
         assert!(read_string(&mut string, 320).is_err());
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(all(since_530, before_647))]
     #[test]
-    fn account_services_share_the_rsa_and_xtea_envelope() {
-        for create in [false, true] {
-            let mut rsa = Packet::new(256);
-            rsa.p1(10);
-            for key in SEED {
-                rsa.p4(key);
-            }
-            rsa.pos += 42;
-            rsa.rsaencrypt(RsaFrame::Short, &KEY);
-            let mut body = Packet::new(512);
-            body.pjstr("Player@Example.com", 0);
-            if create {
-                body.p2(12);
-                body.pjstr("PassWord£", 0);
-                body.p8(100);
-                body.p1(0);
-                body.p1(0);
-                body.pos += 24;
-                body.p1(1);
-                body.pjstr("additional", 0);
-                body.p1(25);
-                body.p1(1);
-            } else {
-                body.p1(0);
-            }
-            body.pos += 7;
-            let len = body.pos & !7;
-            Xtea::encrypt(&mut body.data[..len], &SEED.map(|key| key as u32)).unwrap();
-            let mut payload = Packet::new(2 + rsa.pos + body.pos);
-            payload.p2(647);
-            payload.pdata(&rsa.data, 0, rsa.pos);
-            payload.pdata(&body.data, 0, body.pos);
-            payload.pos = 0;
-            if create {
-                let request = CreateAccountRequest::decode(payload, &KEY).unwrap();
-                assert_eq!(request.username, "player@example.com");
-                assert_eq!(request.password, "PassWord£");
-                assert_eq!(request.age, 25);
-            } else {
-                assert_eq!(
-                    CheckNameRequest::decode(payload, &KEY).unwrap().name,
-                    "player@example.com"
-                );
-            }
+    fn game_login_reply_matches_the_client_fields() {
+        for level in 0..=2 {
+            assert_eq!(
+                game_login_reply(level, 0x123, true, false),
+                [2, level, 0, 0, 0, 0, 0, 0, 1, 0x23, 1, 0]
+            );
         }
     }
 
     #[cfg(all(since_647, before_742))]
     #[test]
     fn game_login_reply_matches_the_client_fields() {
-        for level in 0..=2 {
+        for level in [0, 2] {
             assert_eq!(
-                game_login_reply(level, 0x123),
-                [2, 13, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 1]
+                game_login_reply(level, 0x123, true, false),
+                [2, 13, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 0]
             );
         }
+        assert_eq!(
+            game_login_reply(1, 0x123, true, false)[2..4],
+            [1, PLAYER_MOD_LEVEL]
+        );
+        assert_eq!(game_login_reply(3, 0x123, true, false)[2..4], [2, 0]);
     }
 
     #[cfg(since_742)]
     #[test]
     fn game_login_reply_ends_with_the_display_name() {
-        for level in 0..=2 {
+        for level in [0, 2] {
             assert_eq!(
-                game_login_reply(level, 0x123, "Zezima"),
+                game_login_reply(level, 0x123, true, false, "Zezima"),
                 [
-                    2, 20, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 1, b'Z', b'e', b'z', b'i',
+                    2, 20, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 0, b'Z', b'e', b'z', b'i',
                     b'm', b'a', 0
                 ]
             );
         }
+        assert_eq!(
+            game_login_reply(1, 0x123, true, false, "Zezima")[2..4],
+            [1, PLAYER_MOD_LEVEL]
+        );
+    }
+
+    #[cfg(since_647)]
+    #[test]
+    fn lobby_reply_fields_land_where_the_client_reads_them() {
+        let reply = lobby_login_reply(&LobbyAccount {
+            display_name: "Zezima",
+            staff: 1,
+            underage: true,
+            chat_consent: true,
+            advert_consent: false,
+            #[cfg(since_742)]
+            date_of_birth: -4440,
+            #[cfg(since_742)]
+            gender: 1,
+            members_until: 1_400_000_000_000,
+            members_left: 0x01_0000_0002,
+            member: true,
+            subscribed: false,
+            jcoins: 7,
+            #[cfg(since_742)]
+            loyalty_points: 8,
+            recovery_day: 3000,
+            unread_messages: 4,
+            last_login_day: 9000,
+            last_login_ip: Ipv4Addr::new(192, 0, 2, 1),
+            email_status: 2,
+            card_expiry_day: 9100,
+            grace_expiry_day: 9200,
+            dob_requested: true,
+            play_age: 525_600,
+            world: Some((2, "world2.example")),
+        });
+        let mut buf = Packet::from(reply);
+        assert_eq!(buf.g1(), LoginResponse::LoginOk as u8);
+        let len = buf.g1() as usize;
+        let body = buf.pos;
+        assert_eq!((buf.g1(), buf.g1(), buf.g1()), (1, PLAYER_MOD_LEVEL, 1));
+        #[cfg(since_742)]
+        assert_eq!((buf.g3() - 16_777_216, buf.g1()), (-4440, 1));
+        assert_eq!((buf.g1(), buf.g1(), buf.g8s()), (1, 0, 1_400_000_000_000));
+        assert_eq!((buf.g1(), buf.g4s()), (1, 2));
+        assert_eq!((buf.g1(), buf.g4s()), (1, 7));
+        #[cfg(since_742)]
+        assert_eq!((buf.g1(), buf.g4s()), (LOYALTY_FLAG, 8));
+        assert_eq!((buf.g2(), buf.g2(), buf.g2()), (3000, 4, 9000));
+        assert_eq!(buf.g4s() as u32, u32::from(Ipv4Addr::new(192, 0, 2, 1)));
+        assert_eq!((buf.g1(), buf.g2(), buf.g2(), buf.g1()), (2, 9100, 9200, 1));
+        assert_eq!(buf.g1(), 0);
+        assert_eq!(buf.gjstr(0), "Zezima");
+        assert_eq!(
+            (buf.g1(), buf.g4s(), buf.g1()),
+            (MEMBERS_STATS, 525_600, NAME_CHECKED)
+        );
+        assert_eq!(buf.g2(), 2);
+        assert_eq!(buf.g1(), 0);
+        assert_eq!(buf.gjstr(0), "world2.example");
+        assert_eq!(buf.pos - body, len);
+        assert_eq!(buf.pos, buf.len());
     }
 
     #[cfg(since_647)]

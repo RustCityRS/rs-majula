@@ -1,0 +1,8 @@
+// 1089
+[proc,clientscript_1089]
+if (chat_getfilter_private = ^chatfilter_off) {
+    chat_setfilter(chat_getfilter_public, ^chatfilter_friends, chat_getfilter_trade);
+    ~clientscript_178;
+    ~clientscript_84;
+    ~rebuildpmbox;
+}

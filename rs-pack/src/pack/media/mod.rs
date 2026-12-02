@@ -1,36 +1,36 @@
-#[cfg(before_647)]
+#[cfg(before_530)]
 use crate::archive::JagArchive;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::archive::{self, ArchiveVersions};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::cache::js5::PackedCache;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::incremental::Stage;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::js5::{PreparedGroup, insert_archive, load_name_hashes, versions_dep};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::names::{AssetNames, archive_name};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use crate::pack::util::{media, palette};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use crate::sheet::Parsed;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::{sheet, tga};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use anyhow::{Context, Result, bail, ensure};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_io::jag::JagFile;
-#[cfg(since_647)]
-use rs_io::js5::reference::FileInfo;
+#[cfg(since_530)]
+use rs_io::js5::index::FileInfo;
 use std::collections::HashMap;
 use std::fs;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use std::mem::take;
 use std::path::Path;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use tracing::debug;
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 pub fn pack_media_jag(content_dir: &Path) -> Vec<u8> {
     let sprite_dir = content_dir.join("sprites");
     if !sprite_dir.exists() {
@@ -80,7 +80,7 @@ pub fn pack_media_jag(content_dir: &Path) -> Vec<u8> {
     jag.build(JagArchive::Media.compression())
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub fn pack_archive(
     store: &mut PackedCache,
     content_dir: &Path,
@@ -90,7 +90,9 @@ pub fn pack_archive(
 ) -> Result<()> {
     for &(aid, dir_name) in &[
         (archive::SPRITES, "sprites"),
+        #[cfg(since_647)]
         (archive::LOADING_SPRITES, "loading_sprites"),
+        #[cfg(since_647)]
         (archive::LOADING_SPRITES_RAW, "loading_sprites_raw"),
     ] {
         let format = archive::archive_format(aid).unwrap();
@@ -131,7 +133,7 @@ pub fn pack_archive(
     Ok(())
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 struct SpriteGroup {
     area_width: u16,
     area_height: u16,
@@ -140,19 +142,19 @@ struct SpriteGroup {
     sprites: Vec<SpriteFrame>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 struct SpriteFrame {
     width: u16,
     height: u16,
     left_padding: u16,
     top_padding: u16,
     has_alpha: bool,
-    row_major: bool,
+    column_major: bool,
     indices: Vec<u8>,
     alphas: Option<Vec<u8>>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub fn encode_sprite_sheet(path: &Path) -> Result<Vec<u8>> {
     if path.extension().is_some_and(|e| e == "jpg") {
         return Ok(fs::read(path)?);
@@ -185,7 +187,7 @@ pub fn encode_sprite_sheet(path: &Path) -> Result<Vec<u8>> {
                     top_padding: v[1].parse()?,
                     width: v[2].parse()?,
                     height: v[3].parse()?,
-                    row_major: v[4] == "columns",
+                    column_major: v[4] == "columns",
                     has_alpha: v[5] == "alpha",
                     indices: Vec::new(),
                     alphas: None,
@@ -264,7 +266,7 @@ pub fn encode_sprite_sheet(path: &Path) -> Result<Vec<u8>> {
     }))
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 fn encode_sprite_group_binary(group: &SpriteGroup) -> Vec<u8> {
     let sprite_count = group.sprites.len();
     let palette = &group.palette;
@@ -275,7 +277,7 @@ fn encode_sprite_group_binary(group: &SpriteGroup) -> Vec<u8> {
         let h = sprite.height as usize;
         let pixel_count = w * h;
         let mut flags: u8 = 0;
-        if sprite.row_major {
+        if sprite.column_major {
             flags |= 0x01;
         }
         if sprite.has_alpha {
@@ -286,7 +288,7 @@ fn encode_sprite_group_binary(group: &SpriteGroup) -> Vec<u8> {
         if sprite.has_alpha {
             let opaque_fallback = vec![0xFFu8; pixel_count];
             let alpha = sprite.alphas.as_deref().unwrap_or(&opaque_fallback);
-            if !sprite.row_major {
+            if !sprite.column_major {
                 pixel_data.extend_from_slice(&sprite.indices[..pixel_count]);
                 pixel_data.extend_from_slice(&alpha[..pixel_count]);
             } else {
@@ -301,7 +303,7 @@ fn encode_sprite_group_binary(group: &SpriteGroup) -> Vec<u8> {
                     }
                 }
             }
-        } else if !sprite.row_major {
+        } else if !sprite.column_major {
             pixel_data.extend_from_slice(&sprite.indices[..pixel_count]);
         } else {
             for x in 0..w {

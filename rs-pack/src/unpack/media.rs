@@ -1,26 +1,26 @@
 #![allow(clippy::needless_range_loop)]
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::archive;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::names::{AssetNames, archive_name};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use crate::{back, unpack};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::{sheet, tga};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use anyhow::{Result, ensure};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_io::jag::JagFile;
-#[cfg(since_647)]
-use rs_io::js5::Js5Store;
+#[cfg(since_530)]
+use rs_io::js5::Js5LocalCache;
 use std::fs;
 use std::path::Path;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use tracing::debug;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use tracing::info;
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 const MEDIA_NAMES: &[&str] = &[
     "backbase1",
     "backbase2",
@@ -84,7 +84,7 @@ const MEDIA_NAMES: &[&str] = &[
     "wornicons",
 ];
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 pub fn unpack_media(jag: &JagFile, output_dir: &Path) -> anyhow::Result<()> {
     let sprite_dir = output_dir.join("sprites");
     let meta_dir = sprite_dir.join("meta");
@@ -152,7 +152,7 @@ pub fn unpack_media(jag: &JagFile, output_dir: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 fn find_media_name(hash: i32) -> Option<&'static str> {
     for name in MEDIA_NAMES {
         if JagFile::hash(&format!("{name}.dat")) == hash {
@@ -162,7 +162,7 @@ fn find_media_name(hash: i32) -> Option<&'static str> {
     None
 }
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 pub(crate) fn known_hashes() -> Vec<i32> {
     let mut hashes = vec![JagFile::hash("index.dat")];
     hashes.extend(
@@ -173,7 +173,7 @@ pub(crate) fn known_hashes() -> Vec<i32> {
     hashes
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 #[derive(Debug)]
 struct Sprite {
     width: u16,
@@ -181,13 +181,13 @@ struct Sprite {
     left_padding: u16,
     top_padding: u16,
     has_alpha: bool,
-    row_major: bool,
+    column_major: bool,
     indices: Vec<u8>,
     alphas: Option<Vec<u8>>,
     palette: Vec<u32>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub fn write_sprite_group(data: &[u8], path: &Path) -> Result<usize> {
     let output = |extension: &str| {
         let mut name = path.as_os_str().to_os_string();
@@ -224,7 +224,11 @@ height={height}
             sprite.top_padding,
             sprite.width,
             sprite.height,
-            if sprite.row_major { "columns" } else { "rows" },
+            if sprite.column_major {
+                "columns"
+            } else {
+                "rows"
+            },
             if sprite.has_alpha { "alpha" } else { "opaque" }
         ));
         ensure!(
@@ -265,7 +269,7 @@ height={height}
     Ok(sprites.len())
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 fn decode_sprites(data: &[u8]) -> Result<(Vec<Sprite>, u16, u16, u16)> {
     if data.len() < 2 {
         anyhow::bail!("sprite data too short: {} bytes", data.len());
@@ -339,12 +343,12 @@ fn decode_sprites(data: &[u8]) -> Result<(Vec<Sprite>, u16, u16, u16)> {
         pixel_pos += 1;
 
         let has_alpha_flag = (flags & 0x2) != 0;
-        let row_major = (flags & 0x1) != 0;
+        let column_major = (flags & 0x1) != 0;
 
         let alphas = if has_alpha_flag {
             let mut alpha_buf = vec![0u8; pixel_count];
 
-            if !row_major {
+            if !column_major {
                 for j in 0..pixel_count {
                     indices[j] = data[pixel_pos];
                     pixel_pos += 1;
@@ -370,7 +374,7 @@ fn decode_sprites(data: &[u8]) -> Result<(Vec<Sprite>, u16, u16, u16)> {
 
             Some(alpha_buf)
         } else {
-            if !row_major {
+            if !column_major {
                 for j in 0..pixel_count {
                     indices[j] = data[pixel_pos];
                     pixel_pos += 1;
@@ -392,7 +396,7 @@ fn decode_sprites(data: &[u8]) -> Result<(Vec<Sprite>, u16, u16, u16)> {
             left_padding: left_pads[i],
             top_padding: top_pads[i],
             has_alpha: has_alpha_flag,
-            row_major,
+            column_major,
             indices,
             alphas,
             palette: palette.clone(),
@@ -402,9 +406,9 @@ fn decode_sprites(data: &[u8]) -> Result<(Vec<Sprite>, u16, u16, u16)> {
     Ok((sprites, area_width, area_height, palette_size))
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub fn unpack_sprites(
-    store: &mut Js5Store,
+    store: &mut Js5LocalCache,
     archive_id: u8,
     dir_name: &str,
     output_dir: &Path,
@@ -414,7 +418,7 @@ pub fn unpack_sprites(
     let names = AssetNames::load(pack_dir)?;
     fs::create_dir_all(&archive_dir)?;
 
-    let group_count = store.group_count(archive_id).unwrap_or(0);
+    let group_count = store.group_id_limit(archive_id).unwrap_or(0);
 
     let mut stats = UnpackSpriteStats::default();
 
@@ -435,9 +439,9 @@ pub fn unpack_sprites(
     Ok(stats)
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub fn unpack_all_sprites(
-    store: &mut Js5Store,
+    store: &mut Js5LocalCache,
     content_dir: &Path,
     pack_dir: &Path,
 ) -> Result<UnpackSpriteStats> {
@@ -449,6 +453,7 @@ pub fn unpack_all_sprites(
     total.groups += s.groups;
     total.sprites += s.sprites;
 
+    #[cfg(since_647)]
     for (aid, name) in [
         (archive::LOADING_SPRITES, "loading_sprites"),
         (archive::LOADING_SPRITES_RAW, "loading_sprites_raw"),
@@ -466,7 +471,7 @@ pub fn unpack_all_sprites(
     Ok(total)
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 #[derive(Default)]
 pub struct UnpackSpriteStats {
     pub groups: u32,

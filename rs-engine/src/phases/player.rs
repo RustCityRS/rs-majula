@@ -96,7 +96,7 @@ impl Engine {
 
     #[inline(always)]
     fn process_player(&mut self, pid: u16) {
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         self.fall_forward(pid);
         let Some(active) = self.player_list.players[pid as usize].as_mut() else {
             return;
@@ -158,7 +158,7 @@ impl Engine {
         // - engine queue
         Self::process_engine_queue(active);
         // 647: the face lock an op script holds ends with the script.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         if active.player.state.active_script.is_none() {
             active.player.interaction.script_focus = None;
         }
@@ -286,7 +286,7 @@ impl Engine {
 
         if active.player.request_modal_close {
             active.player.request_modal_close = false;
-            if let Err(e) = active.close_modal(true) {
+            if let Err(e) = ActivePlayer::close_modal(active, true) {
                 error!(
                     "error closing modal for player {}: {e}",
                     active.player.uid.pid()
@@ -551,7 +551,7 @@ impl Engine {
             }
 
             if !following {
-                active.process_walktrigger();
+                ActivePlayer::process_walktrigger(active);
             }
 
             interacted = Self::try_interact(active, false);
@@ -563,7 +563,7 @@ impl Engine {
             let active = unsafe { &mut *(active as *mut ActivePlayer) };
 
             if active.player.pathing.has_waypoints() && active.can_access() {
-                active.process_walktrigger();
+                ActivePlayer::process_walktrigger(active);
             }
 
             if !active.player.pathing.has_waypoints() && following {
@@ -591,7 +591,7 @@ impl Engine {
         // side-steps or backs away facing it (the client picks walk_l/walk_r/walk_b only under a
         // face lock: SpotShadowsClientOption.method2920). Unstable Foundations' dragon cutscene
         // shows it: the player backs away from Sir Vant, facing him (4KO2h2xPtdM @17.3-18.2).
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         if interacted && active.player.state.active_script.is_some() {
             if let Some(
                 target @ (InteractionTarget::Npc { .. } | InteractionTarget::Player { .. }),
@@ -781,9 +781,10 @@ impl Engine {
             }
             active.player.interaction.last_path_src = src;
             active.player.interaction.last_path_dst = dst;
-            if let Some(request) =
+            if let Some(mut request) =
                 Self::entity_path_request(&mut active.player.pathing, target, client_pathfinder)
             {
+                request.route_blockers = !client_pathfinder;
                 active.request_path(request);
             }
         };
@@ -982,7 +983,12 @@ impl Engine {
         let Some(range) = active.player.interaction.ap_range else {
             return false;
         };
-        Self::entity_in_approach_distance(&active.player.pathing, target, range as i32)
+        Self::entity_in_approach_distance(
+            &active.player.pathing,
+            FocusKind::Player,
+            target,
+            range as i32,
+        )
     }
 
     /// Attempts to execute an interaction between the player and its current

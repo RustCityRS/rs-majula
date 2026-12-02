@@ -1,20 +1,23 @@
 use crate::engine::{ScriptEngine, ScriptNpc, ScriptPlayer, engine, engine_mut};
 use crate::iterators::{self, PlayerIteratorState};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::ops::test;
 use crate::register::OpsRegistry;
+use crate::session::EngineHost;
 use crate::state::{ExecutionState, QueuePriority, ScriptArgument, ScriptState, TimerPriority};
 use crate::trigger::ServerTriggerType;
 use crate::util::*;
 use crate::*;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_pack::cache::MIDI_JINGLE_BASE;
 use rs_pack::types::HuntCheckVis;
-#[cfg(since_647)]
-use rs_pack::types::IfEvents;
-use rs_util::colour::rgb24_to_15;
 use rs_ver::TypeId;
 use runec::opcodes::*;
+
+#[cfg(all(since_530, before_647))]
+const HINT_SLOTS: u8 = 4;
+#[cfg(since_647)]
+const HINT_SLOTS: u8 = 8;
 
 /// The player whose script is running, who a queued hit belongs to: at 647 a
 /// queued script remembers them (`QueuedScript::source`), because 2011 paints
@@ -70,21 +73,18 @@ fn enqueue(
 ///   `STAT_HEAL`, `STAT_BOOST`, `STAT_ADVANCE`, `STAT_RANDOM`
 /// - **Animations:** `ANIM`, `READYANIM`, `RUNANIM`, `TURNANIM`, `WALKANIM`,
 ///   `WALKANIM_B`, `WALKANIM_L`, `WALKANIM_R`, `SPOTANIM_PL`
-/// - **Interfaces:** `IF_CLOSE`, `IF_OPENCHAT`, `IF_OPENMAIN`, `IF_OPENMAIN_SIDE`,
-///   `IF_SETANIM`, `IF_SETCOLOUR`, `IF_SETHIDE`, `IF_SETNPCHEAD`, `IF_SETOBJECT`,
-///   `IF_SETPLAYERHEAD`, `IF_SETPOSITION`, `IF_SETRESUMEBUTTONS`, `IF_SETTAB`, `IF_SETTEXT`
 /// - **Movement:** `FACESQUARE`, `P_WALK`, `P_TELEJUMP`, `P_TELEPORT`, `P_EXACTMOVE`,
 ///   `P_RUN`, `P_TEMPRUN`, `P_ARRIVEDELAY`, `WALKTRIGGER`, `GETWALKTRIGGER`
 /// - **Projectiles (647):** `P_PROJANIM_HALFSQ`
 /// - **Combat / hero:** `DAMAGE`, `BOTH_HEROPOINTS`, `FINDHERO`, `HEADICONS_GET`,
 ///   `HEADICONS_SET`, `P_ANIMPROTECT`
-/// - **Queues / timers:** `QUEUE`, `QUEUEVARARG`, `SETTIMER`, `CLEARTIMER`, `GETTIMER`
+/// - **Queues / timers:** `QUEUE`, `QUEUEVARARG`, `SETTIMER`, `CLEARTIMER`, `GETTIMER`, `GETSOFTTIMER`
 /// - **Delayed execution:** `P_DELAY`, `P_COUNTDIALOG`, `P_PAUSEBUTTON`
 /// - **Player search:** `FINDUID`, `P_FINDUID`, `HUNTALL`, `HUNTNEXT`
 /// - **Interactions:** `P_OPLOC`, `P_OPNPC`, `P_OPOBJ`, `P_STOPACTION`,
 ///   `P_CLEARPENDINGACTION`, `P_LOCMERGE`
 /// - **Audio:** `MES`, `MIDI_JINGLE`, `MIDI_SONG`, `SOUND_SYNTH`, `SOUND_SPEECH_VOLUME`,
-///   `SOUND_SPEECH_STOP`
+///   `SOUND_SPEECH_STOP`, `SOUND_VORBIS`
 /// - **Misc:** `AFK_EVENT`, `BUILDAPPEARANCE`, `CAM_RESET`, `LAST_COM`, `LAST_INT`,
 ///   `LAST_ITEM`, `LAST_SLOT`, `LAST_TARGETSLOT`, `LAST_USEITEM`, `LAST_USESLOT`,
 ///   `P_LOGOUT`, `P_PREVENTLOGOUT`, `P_APRANGE`, `SESSION_LOG`, `WEALTH_EVENT`
@@ -94,7 +94,7 @@ fn enqueue(
 /// **Called by:** `Engine::new` (in `rs-engine/src/engine.rs`) via `ops::player::build`
 /// **Calls:** `OpsRegistry::new`, `OpsRegistry::insert` via the `handlers!` / `active_player!` /
 /// `active_player_mut!` / `protected_active_player_mut!` / `none!` macros
-pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
+pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
     handlers! { |m|
         // 2000
         active_player_mut!(m, AFK_EVENT => |s, player| {
@@ -110,7 +110,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         active_player_mut!(m, ANIM => |s, player| {
             let delay = s.pop_int_as::<u8>()?;
             let seq = s.pop_int();
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             test::record_call(ANIM, "anim", &seq.to_string());
             player.anim(TypeId::from_int(seq).non_null(), delay);
         });
@@ -167,11 +167,11 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
 
         // 2010
         active_player_mut!(m, CAM_SHAKE => |s, player| {
-            let frequency = s.pop_int_as::<u8>()?;
-            let amplitude = s.pop_int_as::<u8>()?;
-            let jitter = s.pop_int_as::<u8>()?;
-            let direction = s.pop_int_as::<u8>()?;
-            player.cam_shake(direction, jitter, amplitude, frequency);
+            let rate = s.pop_int_as::<u8>()?;
+            let amp = s.pop_int_as::<u8>()?;
+            let ran = s.pop_int_as::<u8>()?;
+            let axis = s.pop_int_as::<u8>()?;
+            player.cam_shake(axis, ran, amp, rate);
         });
 
         // 2011
@@ -199,7 +199,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         // 647's damage(uid, type, amount, soak, healthbar) only paints:
         // content owns the life points and works out the soak
         // (content/647/scripts/player/scripts/damage.rs2).
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         none!(m, DAMAGE => |s| {
             let healthbar = s.pop_int_as::<u8>()?;
             let soak = s.pop_int_as::<u16>()?;
@@ -211,6 +211,9 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
                 test::record_call(DAMAGE, "damage", &arg);
             }
             let pid = (uid & 0x7FF) as u16;
+            #[cfg(all(since_530, before_647))]
+            let source = None;
+            #[cfg(since_647)]
             let source = hit_source(s, pid);
             if test::recording() {
                 let arg = source.map_or(-1, i32::from).to_string();
@@ -224,7 +227,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2015
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         none!(m, DAMAGE => |s| {
             let amount = s.pop_int_as::<u8>()?;
             let damage_type = s.pop_int_as::<u8>()?;
@@ -295,6 +298,12 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             s.push_int(player.gettimer(script_id));
         });
 
+        // 2190: GETTIMER for a softtimer (both lanes share the player's timer set)
+        active_player!(m, GETSOFTTIMER => |s, player| {
+            let script_id = pop_script::<E>(s)?.id;
+            s.push_int(player.gettimer(script_id));
+        });
+
         // 2023
         // https://x.com/JagexAsh/status/1779778790593372205
         active_player!(m, GETWALKTRIGGER => |s, player| {
@@ -347,8 +356,8 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             player.stop_hint();
         });
 
-        // 2158: a tile hint arrow in one of 647's eight slots.
-        #[cfg(since_647)]
+        // 2158: a tile hint arrow in one of the client's slots.
+        #[cfg(since_530)]
         active_player_mut!(m, HINT_COORD_SLOT => |s, player| {
             let model = s.pop_int();
             let range = s.pop_int_as::<u16>()?;
@@ -357,9 +366,10 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             let offset = s.pop_int_as::<u8>()?;
             let icon = s.pop_int_as::<u8>()?;
             let slot = s.pop_int_as::<u8>()?;
-            if slot > 7 || !(2..=6).contains(&offset) {
+            if slot >= HINT_SLOTS || !(2..=6).contains(&offset) {
                 return Err(ScriptError::Runtime(format!(
-                    "hint_coord_slot: slot {slot} (0-7), offset {offset} (2-6)"
+                    "hint_coord_slot: slot {slot} (0-{}), offset {offset} (2-6)",
+                    HINT_SLOTS - 1
                 )));
             }
             player.hint_coord_slot(
@@ -375,16 +385,17 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             );
         });
 
-        // 2159: an npc hint arrow in one of 647's eight slots, with a model at the
+        // 2159: an npc hint arrow in one of the client's slots, with a model at the
         // player's feet (-1 for none).
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, HINT_NPC_SLOT => |s, player| {
             let model = s.pop_int();
             let icon = s.pop_int_as::<u8>()?;
             let slot = s.pop_int_as::<u8>()?;
-            if slot > 7 {
+            if slot >= HINT_SLOTS {
                 return Err(ScriptError::Runtime(format!(
-                    "hint_npc_slot: slot {slot} (0-7)"
+                    "hint_npc_slot: slot {slot} (0-{})",
+                    HINT_SLOTS - 1
                 )));
             }
             let nid = if s.int_operand() != 0 { s.active_npc2 } else { s.active_npc }
@@ -394,13 +405,14 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             player.hint_npc_slot(nid, slot, icon, model);
         });
 
-        // 2160: clears one of 647's eight hint arrow slots.
-        #[cfg(since_647)]
+        // 2160: clears one of the client's hint arrow slots.
+        #[cfg(since_530)]
         active_player_mut!(m, HINT_STOP_SLOT => |s, player| {
             let slot = s.pop_int_as::<u8>()?;
-            if slot > 7 {
+            if slot >= HINT_SLOTS {
                 return Err(ScriptError::Runtime(format!(
-                    "hint_stop_slot: slot {slot} (0-7)"
+                    "hint_stop_slot: slot {slot} (0-{})",
+                    HINT_SLOTS - 1
                 )));
             }
             player.hint_stop_slot(slot);
@@ -441,164 +453,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             } else {
                 s.push_int(0);
             }
-        });
-
-        // 2033
-        active_player_mut!(m, IF_CLOSE => |_s, player| {
-            player.if_close(true)?;
-        });
-
-        // A side-tab button opening a modal over another closes that one
-        // properly first: dropping a trade or duel screen without its
-        // [if_close] leaves the partner able to complete it.
-
-        // 2034
-        active_player_mut!(m, IF_OPENCHAT => |s, player| {
-            let com = s.pop_int_as::<u16>()?;
-            if overlay_button(s) {
-                player.if_close_others(com)?;
-            }
-            player.if_openchat(com);
-        });
-
-        // 2035
-        active_player_mut!(m, IF_OPENMAIN_SIDE => |s, player| {
-            let side = s.pop_int_as::<u16>()?;
-            let com = s.pop_int_as::<u16>()?;
-            if overlay_button(s) {
-                player.if_close_others(com)?;
-            }
-            player.if_openmain_side(com, side);
-        });
-
-        // 2036
-        active_player_mut!(m, IF_OPENMAIN => |s, player| {
-            let com = s.pop_int_as::<u16>()?;
-            if overlay_button(s) {
-                player.if_close_others(com)?;
-            }
-            player.if_openmain(com);
-        });
-
-        // 2037
-        active_player_mut!(m, IF_OPENSIDE => |s, player| {
-            let com = s.pop_int_as::<u16>()?;
-            if overlay_button(s) {
-                player.if_close_others(com)?;
-            }
-            player.if_openside(com);
-        });
-
-        // 2038
-        active_player_mut!(m, IF_SETANIM => |s, player| {
-            let seq = s.pop_int();
-            let com = pop_com(s)?;
-            if seq == -1 {
-                return Ok(());
-            }
-            let seq = engine::<E>()
-                .seqs()
-                .get_by_id(TypeId::from_int(seq))
-                .ok_or(ScriptError::SeqNotFound(seq))?;
-            player.if_setanim(com, seq.id);
-        });
-
-        // 2039
-        active_player_mut!(m, IF_SETCOLOUR => |s, player| {
-            let colour = s.pop_int();
-            let com = pop_com(s)?;
-            player.if_setcolour(com, rgb24_to_15(colour));
-        });
-
-        // 2040
-        active_player_mut!(m, IF_SETHIDE => |s, player| {
-            let hide = s.pop_int();
-            let com = pop_com(s)?;
-            player.if_sethide(com, hide == 1);
-        });
-
-        // 2041
-        active_player_mut!(m, IF_SETMODEL => |s, player| {
-            let model = s.pop_int_as::<TypeId>()?;
-            let com = pop_com(s)?;
-            player.if_setmodel(com, model);
-        });
-
-        // 2168: 647's IF_SETGRAPHIC, a sprite on a component.
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_SETGRAPHIC => |s, player| {
-            let graphic = s.pop_int_as::<TypeId>()?;
-            let com = s.pop_int();
-            player.if_setgraphic(com, graphic);
-        });
-
-        // 2042
-        active_player_mut!(m, IF_SETNPCHEAD => |s, player| {
-            let npc = s.pop_int_as::<TypeId>()?;
-            let com = pop_com(s)?;
-            player.if_setnpchead(com, npc);
-        });
-
-        // 2043
-        active_player_mut!(m, IF_SETOBJECT => |s, player| {
-            let scale = s.pop_int();
-            let obj = s.pop_int_as::<TypeId>()?;
-            let com = pop_com(s)?;
-            player.if_setobject(com, obj, scale);
-        });
-
-        // 2044
-        active_player_mut!(m, IF_SETPLAYERHEAD => |s, player| {
-            let com = pop_com(s)?;
-            player.if_setplayerhead(com);
-        });
-
-        // 2045
-        active_player_mut!(m, IF_SETPOSITION => |s, player| {
-            let y = s.pop_int();
-            let x = s.pop_int();
-            let com = pop_com(s)?;
-            player.if_setposition(com, x as u16, y as u16);
-        });
-
-        // 2046
-        #[cfg(before_245_2)]
-        active_player_mut!(m, IF_SETRECOL => |s, player| {
-            let dst = s.pop_int_as::<u16>()?;
-            let src = s.pop_int_as::<u16>()?;
-            let com = s.pop_int_as::<u16>()?;
-            player.if_setrecol(com, src, dst);
-        });
-
-        // 2047
-        #[cfg(before_254)]
-        active_player_mut!(m, IF_SETRESUMEBUTTONS => |s, player| {
-            let button5 = s.pop_int();
-            let button4 = s.pop_int();
-            let button3 = s.pop_int();
-            let button2 = s.pop_int();
-            let button1 = s.pop_int();
-            player.if_setresumebuttons(Some(vec![button1, button2, button3, button4, button5]));
-        });
-
-        // 2048
-        active_player_mut!(m, IF_SETTAB => |s, player| {
-            let tab = s.pop_int_as::<u8>()?;
-            // com can be null for example: tutorial island purposes.
-            let com = s.pop_int();
-            player.if_settab(com as u16, tab);
-        });
-
-        // 2049
-        active_player_mut!(m, IF_SETTABACTIVE => |s, player| {
-            player.if_settabactive(s.pop_int_as::<u8>()?);
-        });
-
-        // 2050
-        active_player_mut!(m, IF_SETTEXT => |s, player| {
-            let com = pop_com(s)?;
-            player.if_settext(com, s.peek_string(0));
-            s.drop_strings(1);
         });
 
         // 2051
@@ -651,7 +505,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         // 647's drag (IF_BUTTOND) carries the component it ended on, which
         // the bank's tabs need: an item dropped on a tab's button goes into
         // that tab. Safe where `last_targetslot` is.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player!(m, LAST_TARGETCOM => |s, player| {
             if let Some(trigger) = s.trigger && !trigger.allows_last_targetslot() {
                 return Err(ScriptError::Runtime(
@@ -663,7 +517,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
 
         // 2169
         // The tile 647's ground target (`[apcoordt]`) was aimed at.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player!(m, LAST_COORD => |s, player| {
             if let Some(trigger) = s.trigger && !trigger.allows_last_coord() {
                 return Err(ScriptError::Runtime(
@@ -694,7 +548,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2170
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         none!(m, LAST_STRING => |s| {
             let val = s.last_string.clone().unwrap_or_default();
             s.push_string(&val);
@@ -733,7 +587,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
 
         // 2062
         active_player_mut!(m, MES => |s, player| {
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             test::record_call(MES, "mes", s.peek_string(0));
             player.mes(s.peek_string(0));
             s.drop_strings(1);
@@ -748,81 +602,19 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             s.drop_strings(1);
         });
 
+        // 2172: 530's MESSAGE_GAME carries no chat type.
+        #[cfg(all(since_530, before_647))]
+        active_player_mut!(m, MES_TYPED => |s, player| {
+            s.pop_int_as::<u16>()?;
+            test::record_call(MES_TYPED, "mes_typed", s.peek_string(0));
+            player.mes(s.peek_string(0));
+            s.drop_strings(1);
+        });
+
         // 2157
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player!(m, GETWINDOWMODE => |s, player| {
             s.push_int(player.window_mode() as i32);
-        });
-
-        // 2165
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_OPENTOP => |s, player| {
-            let com = s.pop_int_as::<u16>()?;
-            player.if_opentop(com, 0);
-        });
-
-        // 2166: if_opentop with IF_OPENTOP's mode byte.
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_OPENTOP_MODE => |s, player| {
-            let mode = s.pop_int_as::<u8>()?;
-            let com = s.pop_int_as::<u16>()?;
-            player.if_opentop(com, mode);
-        });
-
-        // 2164
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_OPENSUB => |s, player| {
-            let parent_hash = s.pop_int();
-            let sub_id = s.pop_int_as::<u16>()?;
-            player.if_opensub(sub_id, parent_hash);
-        });
-
-        // 2161
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_CLOSESUB => |s, player| {
-            let component_hash = s.pop_int();
-            player.if_closesub(component_hash);
-        });
-
-        // 2162
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_MOVESUB => |s, player| {
-            let to = s.pop_int();
-            let from = s.pop_int();
-            player.if_movesub(from, to);
-        });
-
-        // 2167
-        #[cfg(since_647)]
-        active_player_mut!(m, IF_SETEVENTS => |s, player| {
-            let can_target = s.pop_int() != 0;
-            let allow_drag = s.pop_int() != 0;
-            let depth = s.pop_int();
-            let useon_flags = s.pop_int();
-            let ops = s.pop_int();
-            let slot2 = s.pop_int();
-            let slot1 = s.pop_int();
-            let com = s.pop_int();
-
-            let settings = IfEvents::new(ops, useon_flags, depth, allow_drag, can_target);
-            player.if_setevents(com, slot1 as u16, slot2 as u16, settings.0 as i32);
-        });
-
-        // 2186
-        #[cfg(since_647)]
-        active_player_mut!(m, RUNCLIENTSCRIPT => |s, player| {
-            let script_id = s.pop_int();
-            player.runclientscript(script_id);
-        });
-
-        // 2187
-        // runclientscript*(id)(args...): vararg CS2 invocation with typed
-        // params (int/string), encoded on the wire in reverse stack order.
-        #[cfg(since_647)]
-        active_player_mut!(m, RUNCLIENTSCRIPTVARARG => |s, player| {
-            let args = s.pop_script_args();
-            let script_id = s.pop_int();
-            player.runclientscript_with_params(script_id, args);
         });
 
         // 2063
@@ -847,17 +639,17 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
                 if !player.lowmem()
                     && let Some(id) = id
                 {
-                    #[cfg(all(since_254, before_647))]
+                    #[cfg(all(since_254, before_530))]
                     let delay = midi_length_ms::<E>(id as i32)?;
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     let delay = midi_tick_length::<E>(id as i32)?;
                     // 2011 keeps jingles apart from songs: a jingle's `midi`
                     // id is its own plus MIDI_JINGLE_BASE (a song plays none).
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     let Some(id) = id.checked_sub(MIDI_JINGLE_BASE as u16) else {
                         return Ok(());
                     };
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     test::record_call(MIDI_JINGLE, "midi_jingle", &id.to_string());
                     #[allow(clippy::unnecessary_cast)]
                     player.midi_jingle(id, delay as u16);
@@ -882,12 +674,12 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
                 let id = Some(s.pop_int_as::<u16>()?);
 
                 // A `midi` id past the songs is a jingle (MIDI_JINGLE_BASE).
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 let id = id.filter(|&id| (id as usize) < MIDI_JINGLE_BASE);
                 if !player.lowmem()
                     && let Some(id) = id
                 {
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     test::record_call(MIDI_SONG, "midi_song", &id.to_string());
                     player.midi_song(id);
                 }
@@ -896,7 +688,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
 
         // 2173: 647's music_playjingle(jingle id, duration) -- a cache jingle
         // by id, the client resuming its song after `duration`.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, MUSIC_PLAYJINGLE => |s, player| {
             let duration = s.pop_int_as::<u16>()?;
             let id = s.pop_int_as::<u16>()?;
@@ -907,7 +699,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2174: 647's music_playsong(song id) -- a cache song by id.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, MUSIC_PLAYSONG => |s, player| {
             let id = s.pop_int_as::<u16>()?;
             if !player.lowmem() {
@@ -952,19 +744,19 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2185
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         protected_active_player_mut!(m, P_STRINGDIALOG => |s, _player| {
             s.execution = ExecutionState::StringDialog;
         });
 
         // 2178
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         protected_active_player!(m, P_NAMEDIALOG => |s, _player| {
             s.execution = ExecutionState::NameDialog;
         });
 
         // 2180
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         protected_active_player!(m, P_OBJDIALOG => |s, _player| {
             s.execution = ExecutionState::ObjDialog;
         });
@@ -1111,7 +903,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2075
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         protected_active_player_mut!(m, P_LOGOUT => |_s, player| {
             player.logout(true);
         });
@@ -1125,6 +917,13 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             } else {
                 player.logout_full();
             }
+        });
+
+        // 2075 at 530 has no lobby to land on.
+        #[cfg(all(since_530, before_647))]
+        protected_active_player_mut!(m, P_LOGOUT => |s, player| {
+            s.pop_int();
+            player.logout(true);
         });
 
         // 2076
@@ -1148,13 +947,10 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             };
 
             let loc = s.active_loc
-                .ok_or_else(|| ScriptError::Runtime("no active_loc".into()))?;
+                .ok_or_else(|| ScriptError::Runtime("Active location invalid".into()))?;
             let loc = engine::<E>().live_loc(loc);
 
-            let loc_type = engine::<E>()
-                .locs()
-                .get_by_id(loc.id)
-                .ok_or(ScriptError::LocNotFound(loc.id.int()))?;
+            let loc_type = crate::util::loc_type::<E>(loc)?;
 
             if let Some(ops) = &loc_type.op {
                 if ops.get(op as usize - 1).is_none_or(|o| o.is_none()) {
@@ -1232,7 +1028,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             };
 
             let obj = s.active_obj
-                .ok_or_else(|| ScriptError::Runtime("no active_obj".into()))?;
+                .ok_or_else(|| ScriptError::Runtime("Active object invalid".into()))?;
 
             let obj_type = engine::<E>()
                 .objs()
@@ -1464,7 +1260,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             if player.lowmem() || synth == -1 {
                 return Ok(());
             }
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             if test::recording() {
                 let arg = format!("{synth},{loops},{delay}");
                 test::record_call(SOUND_SYNTH, "sound_synth", &arg);
@@ -1493,17 +1289,12 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             let delay = s.pop_int_as::<u16>()?;
             let height = s.pop_int_as::<u16>()?;
             let spotanim = pop_spotanim::<E>(s)?;
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             if test::recording() {
                 let arg = format!("{},{height},{delay}", spotanim.id);
                 test::record_call(SPOTANIM_PL, "spotanim_pl", &arg);
             }
             player.spotanim(spotanim.id, height, delay);
-        });
-
-        // 1029
-        active_player!(m, MAP_LOBBY => |s, player| {
-            s.push_int(player.map_lobby() as i32);
         });
 
         // 2106
@@ -1703,7 +1494,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         // 2156
         // Applies the character-design preview varcs (`playerdesign3_*`) to the
         // player's body kit and colours; buildappearance then makes it render.
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, APPLYDESIGN => |_s, player| {
             player.applydesign();
         });
@@ -1779,21 +1570,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             player.turnanim(TypeId::from_int(s.pop_int()));
         });
 
-        // 2144
-        #[cfg(since_245_2)]
-        active_player_mut!(m, IF_SETSCROLLPOS => |s, player| {
-            let y = s.pop_int_as::<u16>()?;
-            let com = pop_com(s)?;
-            player.if_setscrollpos(com, y);
-        });
-
-        // 2145
-        #[cfg(since_244)]
-        active_player_mut!(m, IF_OPENOVERLAY => |s, player| {
-            // com can be null to close it: wilderness_exit
-            player.if_openoverlay(s.pop_int() as u16);
-        });
-
         // 2146
         // TODO: this is duplicated with `HUNTALL`
         none!(m, PLAYER_FINDALLZONE => |s| {
@@ -1839,12 +1615,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
             s.drop_strings(1);
         });
 
-        // 2149
-        #[cfg(since_254)]
-        active_player_mut!(m, IF_ADDRESUMEBUTTON => |s, player| {
-            player.if_addresumebutton(s.pop_int());
-        });
-
         // 2150
         #[cfg(since_274)]
         active_player_mut!(m, MINIMAP_TOGGLE => |s, player| {
@@ -1873,7 +1643,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 2154
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player!(m, P_PROJANIM_HALFSQ => |s, player| {
             let tail = pop_projanim_tail::<E>(s)?;
             let wearpos = pop_wearpos(s)?;
@@ -1898,6 +1668,30 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
                 player.delay(engine::<E>().clock() + 100);
                 s.execution = ExecutionState::MapBuildPending;
             }
+        });
+
+        // 2191
+        #[cfg(since_530)]
+        active_player_mut!(m, CAM_FORCEANGLE => |s, player| {
+            let yaw = s.pop_int_as::<u16>()?;
+            let pitch = s.pop_int_as::<u16>()?;
+            player.cam_forceangle(pitch, yaw);
+        });
+
+        // 2192
+        #[cfg(since_647)]
+        active_player_mut!(m, SOUND_VORBIS => |s, player| {
+            let rate = s.pop_int_as::<u16>()?;
+            let volume = s.pop_int_as::<u8>()?;
+            let delay = s.pop_int_as::<u16>()?;
+            let loops = s.pop_int_as::<u8>()?;
+            let sound = s.pop_int();
+            if sound == -1 {
+                return Ok(());
+            }
+            let sound = u16::try_from(sound)
+                .map_err(|_| ScriptError::Runtime(format!("Invalid vorbis: {sound}")))?;
+            player.sound_vorbis(sound, loops, delay, volume, rate);
         });
     }
 }

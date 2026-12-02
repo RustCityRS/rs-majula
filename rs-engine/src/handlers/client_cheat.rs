@@ -11,8 +11,8 @@ use rs_entity::StaffModLevel;
 use rs_grid::CoordGrid;
 use rs_info::Visibility;
 use rs_io::Packet;
-#[cfg(since_647)]
-use rs_io::cp1252::encode_string;
+#[cfg(since_530)]
+use rs_io::stringtools::utf8_to_cp1252;
 use rs_pack::cache::category::CategoryType;
 use rs_pack::cache::r#enum::EnumType;
 use rs_pack::cache::idk::IdkType;
@@ -37,12 +37,12 @@ use rs_protocol::network::game::client::move_gameclick::MoveGameClick;
 use rs_protocol::network::game::client::pack_coord;
 use rs_protocol::network::game::server::ServerProtMessage;
 use rs_protocol::network::game::server::if_settext::IfSetText;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_protocol::network::game::server::reflection_checker::ReflectionCheck;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_stat::get_exp_by_level;
 use rs_util::base37::{is_valid_userhash, to_screen_name, to_userhash};
-#[cfg(before_647)]
+#[cfg(before_530)]
 use rs_util::wordpack::pack;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
@@ -144,7 +144,7 @@ impl ClientGameHandler for ClientCheat {
 fn cheat_maintainer(
     cmd: &str,
     mut args: Split<'_, char>,
-    #[cfg_attr(before_647, expect(unused_variables))] input: &str,
+    #[cfg_attr(before_530, expect(unused_variables))] input: &str,
     active: &mut ActivePlayer,
 ) -> Result<(), ScriptError> {
     match cmd {
@@ -164,7 +164,7 @@ fn cheat_maintainer(
         "bots" => cheat_spawn_bots(active),
         "localbots" => cheat_spawn_local_bots(active),
         "readerstall" => cheat_reader_stall(active),
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         "reflect" => cheat_reflect(input, active),
         "locadd" => cheat_loc_add(&mut args, active),
         "npcadd" => cheat_npc_add(&mut args, active),
@@ -330,14 +330,18 @@ fn cheat_debugproc(
             ScriptVarType::NpcUid => {}
             ScriptVarType::DbRow => {}
             ScriptVarType::Midi => {}
+            #[cfg(since_530)]
+            ScriptVarType::Graphic
+            | ScriptVarType::Jingle
+            | ScriptVarType::ChatCat
+            | ScriptVarType::Model => {
+                let value = args.next().unwrap_or("0");
+                params.push(ScriptArgument::Int(value.parse::<i32>().unwrap_or(0)));
+            }
             #[cfg(since_647)]
             ScriptVarType::Cursor
             | ScriptVarType::MapArea
-            | ScriptVarType::Graphic
             | ScriptVarType::ChatPhrase
-            | ScriptVarType::Jingle
-            | ScriptVarType::ChatCat
-            | ScriptVarType::Model
             | ScriptVarType::Texture
             | ScriptVarType::Bas
             | ScriptVarType::Vorbis
@@ -497,6 +501,7 @@ fn cheat_loc_add(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<()
             loc_type.length,
             loc_type.blockwalk,
             loc_type.blockrange,
+            loc_type.breakroutefinding,
             500,
         );
         active.message_game(&format!(
@@ -561,25 +566,25 @@ fn cheat_give_crap(active: &mut ActivePlayer) -> Result<(), ScriptError> {
     Ok(())
 }
 
-/// Sets a player variable: a varbit when the name is one, otherwise a varp. For a
-/// protected varp (or a varbit of one), first closes any open modal and clears
+/// Sets a player variable: a varpbit when the name is one, otherwise a varp. For a
+/// protected varp (or a varpbit of one), first closes any open modal and clears
 /// interaction, aborting with a message if the player is busy.
 ///
-/// Usage: `::setvar <varp|varbit> <value>` (e.g. `::setvar testvar 5`).
+/// Usage: `::setvar <varp|varpbit> <value>` (e.g. `::setvar testvar 5`).
 fn cheat_setvar(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<(), ScriptError> {
     let name = args.next();
     #[cfg(since_254)]
-    if let Some(varbit) = name.and_then(|n| engine().varbits().get_by_debugname(n)) {
+    if let Some(varpbit) = name.and_then(|n| engine().varpbits().get_by_debugname(n)) {
         let varp = engine()
             .varps()
-            .get_by_id(TypeId::new(varbit.basevar))
-            .ok_or(ScriptError::VarpNotFound(varbit.basevar as i32))?;
+            .get_by_id(TypeId::new(varpbit.basevar))
+            .ok_or(ScriptError::VarpNotFound(varpbit.basevar as i32))?;
         if varp.protect && !take_protected_access(active) {
             return Ok(());
         }
         let value = args.next().unwrap_or("0").parse::<i32>().unwrap_or(0);
-        active.message_game(&format!("Set {}: to {:?}", varbit.debugname(), value));
-        active.set_varbit(varbit, value);
+        active.message_game(&format!("Set {}: to {:?}", varpbit.debugname(), value));
+        active.set_varpbit(varpbit, value);
         return Ok(());
     }
     parse_varp(name, |v| {
@@ -596,7 +601,7 @@ fn cheat_setvar(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<(),
 /// and clears interaction. Returns `false`, after telling the player, when they
 /// are busy.
 fn take_protected_access(active: &mut ActivePlayer) -> bool {
-    if let Err(e) = active.close_modal(true) {
+    if let Err(e) = ActivePlayer::close_modal(active, true) {
         error!("error closing modal during setvar: {e}");
     }
     if !active.can_access() {
@@ -622,16 +627,16 @@ fn build_var_value(v: &VarPlayerType, args: &mut Split<char>) -> VarValue {
     }
 }
 
-/// Reports a player variable back to the player as a game message: a varbit when
+/// Reports a player variable back to the player as a game message: a varpbit when
 /// the name is one, otherwise a varp.
 ///
-/// Usage: `::getvar <varp|varbit>` (e.g. `::getvar testvar`).
+/// Usage: `::getvar <varp|varpbit>` (e.g. `::getvar testvar`).
 fn cheat_getvar(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<(), ScriptError> {
     let name = args.next();
     #[cfg(since_254)]
-    if let Some(varbit) = name.and_then(|n| engine().varbits().get_by_debugname(n)) {
-        let value = active.varbit(varbit);
-        active.message_game(&format!("Get {}: {:?}", varbit.debugname(), value));
+    if let Some(varpbit) = name.and_then(|n| engine().varpbits().get_by_debugname(n)) {
+        let value = active.varpbit(varpbit);
+        active.message_game(&format!("Get {}: {:?}", varpbit.debugname(), value));
         return Ok(());
     }
     parse_varp(name, |v| {
@@ -715,10 +720,21 @@ fn cheat_reader_stall(active: &mut ActivePlayer) -> Result<(), ScriptError> {
     else {
         return Ok(());
     };
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     let com = com as u16;
-    let text = "x".repeat(MAX_PACKET_SIZE - IfSetText { com, text: "" }.sizeof());
-    let message = IfSetText { com, text: &text };
+    let empty = IfSetText {
+        com,
+        text: "",
+        #[cfg(all(since_530, before_647))]
+        verify: active.next_verify(),
+    };
+    let text = "x".repeat(MAX_PACKET_SIZE - empty.sizeof());
+    let message = IfSetText {
+        com,
+        text: &text,
+        #[cfg(all(since_530, before_647))]
+        verify: empty.verify,
+    };
     let mut body = Packet::new(message.sizeof());
     message.encode(&mut body);
     active.write_varshort_unchecked(ServerProt::IfSetText as u8, [&body.data[..body.pos], &[]]);
@@ -735,7 +751,7 @@ fn cheat_reader_stall(active: &mut ActivePlayer) -> Result<(), ScriptError> {
 ///
 /// Usage: `::reflect field <class> <field>`, `::reflect fieldmods <class>
 /// <field>` or `::reflect methodmods <class> <method> [<param class>...]`.
-#[cfg(since_647)]
+#[cfg(since_530)]
 fn cheat_reflect(input: &str, active: &mut ActivePlayer) -> Result<(), ScriptError> {
     let usage = "Usage: ::reflect field|fieldmods <class> <field>, or ::reflect methodmods <class> <method> [<param class>...]";
     let mut args = input.split(' ').skip(1);
@@ -797,7 +813,7 @@ pub(crate) fn spawn_bots(center: CoordGrid, count: u16, grid_size: u16) -> u16 {
         bot.player.pathing.tele = true;
         bot.player.pathing.jump = true;
 
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         {
             bot.player.info.readyanim = Some(TypeId::new(808));
             bot.player.info.turnanim = Some(TypeId::new(823));
@@ -853,15 +869,15 @@ pub(crate) fn bot_tick(active: &mut ActivePlayer) -> Result<(), ScriptError> {
     active.facesquare(CoordGrid::new(x, active.player.pathing.coord.y(), z));
 
     let name = active.player.uid.screen_name();
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     let chat = MessagePublic {
         colour: 0,
         effect: 0,
         bytes: pack(&name),
     };
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     let chat = {
-        let text = encode_string(&name);
+        let text = utf8_to_cp1252(&name);
         let mut bytes = vec![0; text.len() << 2];
         let len = engine().cache.huffman.encode(&text, &mut bytes);
         bytes.truncate(len);
@@ -1007,7 +1023,7 @@ fn cheat_tele(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<(), S
         return Ok(());
     }
 
-    if let Err(e) = active.close_modal(true) {
+    if let Err(e) = ActivePlayer::close_modal(active, true) {
         error!("error closing modal during tele: {e}");
     }
     if !active.can_access() {

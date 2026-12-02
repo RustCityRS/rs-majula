@@ -24,17 +24,17 @@
 //! hatch for regenerating from the cache after a rename.
 use crate::archive;
 use crate::cache::loader;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::util::placeholder_prefix;
 use anyhow::{Context, Result, ensure};
-use rs_io::js5::Js5Store;
+use rs_io::js5::Js5LocalCache;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::Path;
 use tracing::{info, warn};
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 fn placeholder_prefix(kind: &str) -> &str {
     kind
 }
@@ -67,7 +67,7 @@ impl DiscoveryReport {
 /// existing pack files are preserved.
 pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Result<DiscoveryReport> {
     info!("Opening cache at {:?}", cache_dir);
-    let mut cache = Js5Store::open(cache_dir)?;
+    let mut cache = Js5LocalCache::open(cache_dir)?;
 
     fs::create_dir_all(pack_dir)?;
     // String variables merge back in after the ints, wherever those now end.
@@ -200,7 +200,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
 
     // Game vars.
     report.record("varp", generate_varp_pack(&mut cache, pack_dir)?);
-    report.record("varpbit", generate_varbit_pack(&mut cache, pack_dir)?);
+    report.record("varpbit", generate_varpbit_pack(&mut cache, pack_dir)?);
 
     // Hardcoded enums.
     report.record("stat", generate_stat_pack(pack_dir)?);
@@ -215,18 +215,25 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("mesanim", "mesanim", archive::CONFIG_GROUP_MESANIM),
         ("vars", "varworld", archive::CONFIG_GROUP_VARS),
         ("varn", "varnpc", archive::CONFIG_GROUP_VARN),
+        #[cfg(since_647)]
         ("dbtable", "dbtable", archive::CONFIG_GROUP_DBTABLE),
+        #[cfg(since_647)]
         ("dbrow", "dbrow", archive::CONFIG_GROUP_DBROW),
         ("bas", "bas", archive::CONFIG_GROUP_BAS),
+        #[cfg(since_647)]
         ("cursor", "cursor", archive::CONFIG_GROUP_CURSOR),
+        #[cfg(since_647)]
         ("hitmark", "hitmark", archive::CONFIG_GROUP_HITMARK),
         #[cfg(since_742)]
         ("skybox", "skybox", archive::CONFIG_GROUP_SKYBOX),
         #[cfg(since_742)]
         ("headbar", "headbar", archive::CONFIG_GROUP_HEADBAR),
+        #[cfg(since_647)]
         ("light", "light", archive::CONFIG_GROUP_LIGHT),
+        #[cfg(since_647)]
         ("mel", placeholder_prefix("mel"), archive::CONFIG_GROUP_MEL),
         ("msi", "msi", archive::CONFIG_GROUP_MSI),
+        #[cfg(since_647)]
         ("quest", "quest", archive::CONFIG_GROUP_QUEST),
         (
             "varc",
@@ -236,14 +243,23 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("area", "area", archive::CONFIG_GROUP_AREA),
         ("varobj", "varobject", archive::CONFIG_GROUP_VAROBJ),
         ("varnbit", "varnpcbit", archive::CONFIG_GROUP_VARNBIT),
+        #[cfg(since_647)]
         ("config37", "config37", 37),
+        #[cfg(since_647)]
         ("config38", "config38", 38),
+        #[cfg(since_647)]
         ("config39", "config39", 39),
+        #[cfg(since_647)]
         ("controller", "controller", archive::CONFIG_GROUP_CONTROLLER),
+        #[cfg(since_647)]
         ("varcon", "config43", archive::CONFIG_GROUP_VARCON),
+        #[cfg(since_647)]
         ("varconbit", "varconbit", archive::CONFIG_GROUP_VARCONBIT),
+        #[cfg(since_647)]
         ("config45", "config45", 45),
+        #[cfg(since_647)]
         ("varclan", "varclan", archive::CONFIG_GROUP_VARCLAN),
+        #[cfg(since_647)]
         ("itemcode", "itemcode", archive::CONFIG_GROUP_ITEMCODE),
         #[cfg(since_742)]
         ("config49", "config49", 49),
@@ -257,6 +273,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("gamelogevent", "gamelogevent", 70),
         #[cfg(since_742)]
         ("config74", "config74", 74),
+        #[cfg(since_647)]
         (
             "varclansetting",
             "varclansetting",
@@ -278,6 +295,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         );
     }
 
+    #[cfg(since_647)]
     report.record(
         "billboard",
         generate_auto_pack_named(
@@ -291,6 +309,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
             force,
         )?,
     );
+    #[cfg(since_647)]
     for (name, group) in [("particleemitter", 0), ("particleeffector", 1)] {
         report.record(
             name,
@@ -355,6 +374,12 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
     report.record(
         "synth",
         generate_auto_pack_stride(&mut cache, pack_dir, "synth", archive::SYNTH, 1, force)?,
+    );
+    report.record("vorbis", generate_vorbis_pack(&cache, pack_dir, force)?);
+
+    report.record(
+        "sprites",
+        generate_auto_pack_stride(&mut cache, pack_dir, "sprites", archive::SPRITES, 1, force)?,
     );
 
     // Interface / component.
@@ -647,7 +672,11 @@ fn write_disambiguated_entity_pack(
 
 // ── entity pack generators ──────────────────────────────────────────────
 
-fn generate_obj_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Result<TypeReport> {
+fn generate_obj_pack(
+    cache: &mut Js5LocalCache,
+    pack_dir: &Path,
+    force: bool,
+) -> Result<TypeReport> {
     let items = loader::load_all_objs(cache, true)?;
     let mut entries: Vec<(u32, String)> = items
         .types
@@ -663,7 +692,11 @@ fn generate_obj_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Resu
     write_disambiguated_entity_pack(&pack_dir.join("obj.pack"), &entries, "obj", force)
 }
 
-fn generate_npc_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Result<TypeReport> {
+fn generate_npc_pack(
+    cache: &mut Js5LocalCache,
+    pack_dir: &Path,
+    force: bool,
+) -> Result<TypeReport> {
     let npcs = loader::load_all_npcs(cache)?;
     let mut entries: Vec<(u32, String)> = npcs
         .types
@@ -679,7 +712,11 @@ fn generate_npc_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Resu
     write_disambiguated_entity_pack(&pack_dir.join("npc.pack"), &entries, "npc", force)
 }
 
-fn generate_loc_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Result<TypeReport> {
+fn generate_loc_pack(
+    cache: &mut Js5LocalCache,
+    pack_dir: &Path,
+    force: bool,
+) -> Result<TypeReport> {
     let locs = loader::load_all_locs(cache)?;
     let mut entries: Vec<(u32, String)> = locs
         .types
@@ -697,7 +734,7 @@ fn generate_loc_pack(cache: &mut Js5Store, pack_dir: &Path, force: bool) -> Resu
 
 /// Generate a pack file with one entry per group (for archives where each group = one entity).
 fn generate_auto_pack_per_group(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     type_name: &str,
     archive_id: u8,
@@ -706,7 +743,7 @@ fn generate_auto_pack_per_group(
     let pack_path = pack_dir.join(format!("{}.pack", type_name));
     let existing = load_existing_pack(&pack_path);
     let mut file = File::create(&pack_path)?;
-    let group_count = cache.group_count(archive_id).unwrap_or(0);
+    let group_count = cache.group_id_limit(archive_id).unwrap_or(0);
     let mut report = TypeReport::default();
 
     for gid in 0..group_count {
@@ -756,7 +793,7 @@ fn generate_auto_pack_per_group(
 }
 
 fn generate_auto_pack_stride(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     type_name: &str,
     archive_id: u8,
@@ -766,7 +803,8 @@ fn generate_auto_pack_stride(
     let pack_path = pack_dir.join(format!("{}.pack", type_name));
     let existing = load_existing_pack(&pack_path);
     let mut file = File::create(&pack_path)?;
-    let group_count = cache.group_count(archive_id).unwrap_or(0);
+    let group_count = cache.group_id_limit(archive_id).unwrap_or(0);
+    let prefix = placeholder_prefix(type_name);
     let mut report = TypeReport::default();
 
     for gid in 0..group_count {
@@ -774,14 +812,14 @@ fn generate_auto_pack_stride(
             for entry in &group.entries {
                 let id = gid * stride + entry.id;
                 if let Some(name) = existing.get(&id) {
-                    if should_preserve(name, type_name, id, force) {
+                    if should_preserve(name, prefix, id, force) {
                         writeln!(file, "{}={}", id, name)?;
                         report.preserved += 1;
                         report.total += 1;
                         continue;
                     }
                 }
-                writeln!(file, "{}={}_{}", id, type_name, id)?;
+                writeln!(file, "{}={}_{}", id, prefix, id)?;
                 report.added += 1;
                 report.total += 1;
             }
@@ -790,7 +828,7 @@ fn generate_auto_pack_stride(
 
     // Preserve out-of-cache hand-added entries.
     for (id, name) in &existing {
-        if should_preserve(name, type_name, *id, force) {
+        if should_preserve(name, prefix, *id, force) {
             let already_written = (0..group_count).any(|gid| {
                 cache
                     .read_group(archive_id, gid)
@@ -819,16 +857,26 @@ fn generate_auto_pack_stride(
     Ok(report)
 }
 
+fn generate_vorbis_pack(cache: &Js5LocalCache, pack_dir: &Path, force: bool) -> Result<TypeReport> {
+    let index = cache
+        .index(archive::VORBIS)
+        .context("Missing Vorbis archive index")?;
+    write_auto_pack(
+        pack_dir,
+        "vorbis",
+        index.groups.iter().map(|group| group.id),
+        force,
+    )
+}
+
 /// Quickchat ids span both archives; the global ones start at `QUICKCHAT_GLOBAL_FIRST`.
 fn generate_quickchat_pack(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     type_name: &str,
     group_id: u32,
     force: bool,
 ) -> Result<TypeReport> {
-    let pack_path = pack_dir.join(format!("{type_name}.pack"));
-    let existing = load_existing_pack(&pack_path);
     let mut ids = Vec::new();
     for (archive_id, first) in [
         (archive::QUICKCHAT, 0),
@@ -842,6 +890,17 @@ fn generate_quickchat_pack(
         }
     }
     ids.sort_unstable();
+    write_auto_pack(pack_dir, type_name, ids, force)
+}
+
+fn write_auto_pack(
+    pack_dir: &Path,
+    type_name: &str,
+    ids: impl IntoIterator<Item = u32>,
+    force: bool,
+) -> Result<TypeReport> {
+    let pack_path = pack_dir.join(format!("{type_name}.pack"));
+    let existing = load_existing_pack(&pack_path);
     let mut file = File::create(&pack_path)?;
     let mut report = TypeReport::default();
     for id in ids {
@@ -865,7 +924,7 @@ fn generate_quickchat_pack(
 }
 
 fn generate_auto_pack_group(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     type_name: &str,
     archive_id: u8,
@@ -885,7 +944,7 @@ fn generate_auto_pack_group(
 }
 
 fn generate_auto_pack_named(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     type_name: &str,
     section: &str,
@@ -951,10 +1010,10 @@ fn generate_auto_pack_named(
 }
 
 /// Map squares by group id, named from their hashes: ids differ between revisions.
-fn generate_map_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeReport> {
+fn generate_map_pack(cache: &mut Js5LocalCache, pack_dir: &Path) -> Result<TypeReport> {
     let lookup = super::map::build_name_lookup();
     let mut groups: Vec<_> = cache
-        .reference_table(archive::MAPS)
+        .index(archive::MAPS)
         .context("Missing map table")?
         .groups
         .iter()
@@ -980,7 +1039,7 @@ fn generate_map_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeReport
     Ok(report)
 }
 
-fn generate_category_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeReport> {
+fn generate_category_pack(cache: &mut Js5LocalCache, pack_dir: &Path) -> Result<TypeReport> {
     let mut categories = BTreeSet::new();
 
     let items = loader::load_all_objs(cache, true)?;
@@ -1012,7 +1071,7 @@ fn generate_category_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeR
 
 /// Generate interface.pack from the interface archive.
 fn generate_interface_packs(
-    cache: &mut Js5Store,
+    cache: &mut Js5LocalCache,
     pack_dir: &Path,
     force: bool,
 ) -> Result<(TypeReport, TypeReport)> {
@@ -1020,10 +1079,10 @@ fn generate_interface_packs(
     let existing_iface = load_existing_pack(&iface_path);
     let existing_comps = load_existing_components(&iface_path);
 
-    let group_count = cache.group_count(archive::INTERFACES).unwrap_or(0);
+    let group_count = cache.group_id_limit(archive::INTERFACES).unwrap_or(0);
 
     let file_counts: HashMap<u32, u32> = cache
-        .reference_table(archive::INTERFACES)
+        .index(archive::INTERFACES)
         .map(|rt| rt.groups.iter().map(|g| (g.id, g.file_count)).collect())
         .unwrap_or_default();
 
@@ -1049,9 +1108,9 @@ fn generate_interface_packs(
 
         let fc = file_counts.get(&gid).copied().unwrap_or(0);
         for cid in 0..fc {
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             let auto_comp_name = format!("com{}", cid);
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             let auto_comp_name = format!("com_{}", cid);
             if let Some(name) = existing_comps.get(&(gid, cid)) {
                 if *name != auto_comp_name && !force {
@@ -1128,7 +1187,7 @@ fn merge_string_vars(pack_dir: &Path, kind: &str, strings: &str, first: u32) -> 
     Ok(())
 }
 
-fn generate_varp_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeReport> {
+fn generate_varp_pack(cache: &mut Js5LocalCache, pack_dir: &Path) -> Result<TypeReport> {
     let varps = loader::load_all_varps(cache)?;
     let path = pack_dir.join("varp.pack");
     let prefix = placeholder_prefix("varp");
@@ -1141,11 +1200,11 @@ fn generate_varp_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeRepor
     write_entity_pack(&path, &entries, prefix, false)
 }
 
-fn generate_varbit_pack(cache: &mut Js5Store, pack_dir: &Path) -> Result<TypeReport> {
-    let varbits = loader::load_all_varbits(cache)?;
+fn generate_varpbit_pack(cache: &mut Js5LocalCache, pack_dir: &Path) -> Result<TypeReport> {
+    let varpbits = loader::load_all_varpbits(cache)?;
     let path = pack_dir.join("varpbit.pack");
     let prefix = placeholder_prefix("varpbit");
-    let entries: Vec<(u32, String)> = (0..varbits.count() as u32)
+    let entries: Vec<(u32, String)> = (0..varpbits.count() as u32)
         .map(|id| (id, format!("{prefix}_{id}")))
         .collect();
     write_entity_pack(&path, &entries, prefix, false)
@@ -1195,8 +1254,8 @@ fn generate_stat_pack(pack_dir: &Path) -> Result<TypeReport> {
         (20, "runecraft"),
         (21, "hunter"),
         (22, "construction"),
-        (23, "summoning"),
-        (24, "dungeoneering"),
+        (23, "animallore"),
+        (24, "rand"),
     ];
     write_hardcoded(pack_dir, "stat", stats)
 }
@@ -1258,6 +1317,7 @@ fn generate_npc_mode_pack(pack_dir: &Path) -> Result<TypeReport> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rs_io::js5::index::{GroupInfo, Js5Index};
     use std::fs;
     use std::path::PathBuf;
 
@@ -1281,6 +1341,39 @@ mod tests {
         assert!(should_preserve("category_22", "category", 208, false));
         assert!(!should_preserve("category_208", "category", 208, false));
         assert!(!should_preserve("drawer", "category", 22, true));
+    }
+
+    #[test]
+    fn vorbis_registry_follows_the_archive_index() {
+        let dir = scratch("vorbis");
+        let mut cache = Js5LocalCache::create(&dir, &[archive::VORBIS]).unwrap();
+        let groups = [0, 4250, 4275].map(|id| GroupInfo {
+            id,
+            name_hash: -1,
+            crc: 0,
+            whirlpool: None,
+            version: 1,
+            size: 0,
+            file_count: 0,
+            files: vec![],
+        });
+        let index = Js5Index {
+            archive_id: archive::VORBIS,
+            format: 6,
+            index_version: 1,
+            named: false,
+            has_group_whirlpools: false,
+            groups: groups.into(),
+        };
+        cache.write_index(archive::VORBIS, &index).unwrap();
+        let path = dir.join("vorbis.pack");
+        fs::write(&path, "4=old_clip\n4250=drawer_open\n").unwrap();
+
+        generate_vorbis_pack(&cache, &dir, false).unwrap();
+        assert_eq!(
+            fs::read_to_string(path).unwrap(),
+            "0=vorbis_0\n4250=drawer_open\n4275=vorbis_4275\n"
+        );
     }
 
     #[test]

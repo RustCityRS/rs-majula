@@ -47,12 +47,13 @@ against unmodified cache content.
 | [`rs-pack/`](rs-pack/README.md)     | The content and cache compiler. The server also runs it at startup.                                                                 |
 | `rs-protocol/`                      | The wire codec, with no game logic in it.                                                                                           |
 | `rs-server/`                        | The game server: startup, sockets, the web client's HTTP server and the terminal dashboard.                                         |
+| `rs-lobby/`                         | The 647 and 742 lobby engine, session lifecycle and LS2 runtime.                                                                    |
 | `rs-db/`                            | The database layer and its migrations.                                                                                              |
 | `rs-web/`                           | The website.                                                                                                                        |
 | `rs-console/`                       | The staff console, plus `api/`, the admin API it shares with the worlds and the website.                                            |
 | `rs-ver/`                           | Picks the game revision at build time.                                                                                              |
 | [`rs-ether/`](rs-ether/README.md)   | An Elixir sidecar for cross-world social features. It's a **git submodule**, and logins need it.                                    |
-| `content/`, `.keys/`, `public/`     | Game content (packed at startup), the RSA key pairs (`classic/` for 225-289, `js5/` for 647 and 742) and the clients. All included. |
+| `content/`, `.keys/`, `public/`     | Game content (packed at startup), the RSA key pairs (`classic/` for 225-530, `js5/` for 647 and 742) and the clients. All included. |
 
 ----
 
@@ -63,7 +64,7 @@ against unmodified cache content.
 | **Rust** (via `rustup`) | stable, **1.95 or newer**, edition 2024 | `rust-toolchain.toml` pins it, so `rustup` installs the right one for you. Builds use `-C target-cpu=native`, so a binary is tuned to the machine that built it. |
 | **A C linker**          | any                                     | Every Rust build needs one: MSVC Build Tools on Windows, `cc` or `clang` on Linux and macOS.                                                                     |
 | **Docker** with Compose | any                                     | **Needed to log in.** It runs Postgres 17 (`docker-compose.yml`), where accounts live.                                                                           |
-| **Elixir** with `mix`   | `~> 1.15`                               | **Needed to log in.** It runs the `rs-ether` sidecar, which checks logins across worlds. The server starts it from source for you.                               |
+| **Elixir** with `mix`   | `~> 1.20`                               | **Needed to log in.** It runs the `rs-ether` sidecar, which checks logins across worlds. The server starts it from source for you.                               |
 | **Git**                 | any                                     | `rs-ether` is a submodule, so clone with `--recursive`.                                                                                                          |
 
 > [!NOTE]
@@ -125,7 +126,7 @@ See [`rs-ether/README.md`](rs-ether/README.md) for more on the sidecar.
 
 ## Playing
 
-**In a browser (225–289).** Open http://localhost:8080/ in any browser with WebAssembly, phones
+**In a browser (225–530).** Open http://localhost:8080/ in any browser with WebAssembly, phones
 included.
 
 **With the original Java client (225–289).** Find `public/<REV>/client.jar` for your revision and run:
@@ -136,15 +137,20 @@ java -cp client.jar client 10 0 highmem members 10
 
 The arguments are: node id, port offset, `lowmem` or `highmem`, `free` or `members`, store id.
 
+**With the original Java client (530).**
+
+```bash
+java -Xmx512m -jar public/530/launcher.jar 1 live english game0
+```
+
 **With the original Java client (647).**
 
 ```bash
 java --add-opens=java.base/java.lang=ALL-UNNAMED -Xmx512m \
-  -cp public/647/client.jar client 1 1 1 live english game0
+  -cp public/647/client.jar client 1 1001 1 live english game0
 ```
 
-The three `1`s are the world. The client connects to port `40000 + world` on localhost, so
-world 1 (node 10) is port 40001.
+This connects to world 1 at port 40001 and lobby 1001 at port 41001 on localhost.
 
 **With the original Java client (742).** The client is an applet, so start it from the world's
 `jav_config.ws`:
@@ -154,7 +160,10 @@ java --add-opens=java.base/java.lang=ALL-UNNAMED -Xmx512m \
   deploy/client/AppletLoader.java http://127.0.0.1:8080/jav_config.ws
 ```
 
-For world 2 (node 11), use port 8081 and add `18=2 8=2` after the URL (the world and lobby ids).
+**Lobbies for revisions 647 and 742.** Start the world and lobby in separate terminals with the
+same revision, content, login key, password pepper, cluster cookie and PostgreSQL database.
+
+For world 2 (node 11), use port 8081. Each world supplies its configured world and lobby endpoints.
 
 ----
 
@@ -577,14 +586,14 @@ before `migrate`).
 
 **Network**
 
-| Flag                      | Default                                                               | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|---------------------------|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--host <HOST>`           | `0.0.0.0`                                                             | Address the game and HTTP ports listen on.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `--http-port <PORT>`      | `8070 + node_id` (`8080`)                                             | The web client and cache files.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `--tcp-port <PORT>`       | `43584 + node_id` (`43594`); 647 and 742: `39991 + node_id` (`40001`) | The game protocol port.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `--private-key <PATH>`    | `.keys/classic/private.pem`; 647 and 742: `.keys/js5/private.pem`     | The RSA private key for the login handshake.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--real-ip-header <NAME>` | unset                                                                 | The header a reverse proxy puts the player's address in (e.g. `x-real-ip`), for per-address connection and login limits. Only set it when the proxy is the only way in, or players can fake their address. In a list such as `x-forwarded-for`, the last entry is used.                                                                                                                                                                                                                             |
-| `--site-origin <ORIGINS>` | unset (`RS_SITE_ORIGIN`)                                              | The website's addresses, space-separated (e.g. `"https://rustcity.org https://www.rustcity.org"`). Only these may frame the client page, and only these get the browser's game id from `/uid` (for the website's account recovery form). When unset, any site can frame it and `/uid` tells nobody. WebSockets always have to come from a page this world served. On 647, in-game links (the advisor's forums, the members' game warning and so on) open on the first, and open nothing when unset. |
+| Flag                      | Default                                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|---------------------------|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--host <HOST>`           | `0.0.0.0`                                                                  | Address the game and HTTP ports listen on.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `--http-port <PORT>`      | `8070 + node_id` (`8080`)                                                  | The web client and cache files.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `--tcp-port <PORT>`       | `43584 + node_id` (`43594`); 530, 647 and 742: `39991 + node_id` (`40001`) | The game protocol port.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `--private-key <PATH>`    | `.keys/classic/private.pem`; 647 and 742: `.keys/js5/private.pem`          | The RSA private key for the login handshake.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `--real-ip-header <NAME>` | unset                                                                      | The header a reverse proxy puts the player's address in (e.g. `x-real-ip`), for per-address connection and login limits. Only set it when the proxy is the only way in, or players can fake their address. In a list such as `x-forwarded-for`, the last entry is used.                                                                                                                                                                                                                             |
+| `--site-origin <ORIGINS>` | unset (`RS_SITE_ORIGIN`)                                                   | The website's addresses, space-separated (e.g. `"https://rustcity.org https://www.rustcity.org"`). Only these may frame the client page, and only these get the browser's game id from `/uid` (for the website's account recovery form). When unset, any site can frame it and `/uid` tells nobody. WebSockets always have to come from a page this world served. On 647, in-game links (the advisor's forums, the members' game warning and so on) open on the first, and open nothing when unset. |
 
 **Database**
 
@@ -610,12 +619,12 @@ The defaults match `docker-compose.yml`, so locally the server connects with no 
 
 **The ether cluster**
 
-| Flag                     | Default                      | What it does                                                                                                                      |
-|--------------------------|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| `--ether-port <PORT>`    | `5000 + node_id` (`5010`)    | The ether sidecar's port.                                                                                                         |
-| `--node-host <HOST>`     | `127.0.0.1` (`RS_NODE_HOST`) | The host part of this world's ether node name (`world<id>@<host>`). Other worlds must be able to reach it.                        |
-| `--cluster <LIST>`       | empty (`RS_CLUSTER_HOSTS`)   | The ether nodes, comma-separated (e.g. `world10@10.0.0.5,world11@10.0.0.6`). Empty means `world10` to `world20` on `--node-host`. |
-| `--ether-release <PATH>` | unset (`RS_ETHER_RELEASE`)   | A built ether release (`rs-ether/_build/prod/rel/rs_ether`) to run instead of `mix` from source.                                  |
+| Flag                     | Default                      | What it does                                                                                                                                                                                                                       |
+|--------------------------|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--ether-port <PORT>`    | `5000 + node_id` (`5010`)    | The ether sidecar's port.                                                                                                                                                                                                          |
+| `--node-host <HOST>`     | `127.0.0.1` (`RS_NODE_HOST`) | The host part of this process's ether node name (`world<id>@<host>` or `lobby<id>@<host>`). The other nodes must be able to reach it.                                                                                              |
+| `--cluster <LIST>`       | empty (`RS_CLUSTER_HOSTS`)   | The ether nodes, comma-separated (e.g. `world10@10.0.0.5,world11@10.0.0.6,lobby10@10.0.0.5`). Empty means `world10` to `world20` and `lobby10` to `lobby20` on `--node-host`. Each node retries the missing ones every 10 seconds. |
+| `--ether-release <PATH>` | unset (`RS_ETHER_RELEASE`)   | A built ether release (`rs-ether/_build/prod/rel/rs_ether`) to run instead of `mix` from source.                                                                                                                                   |
 
 ----
 
@@ -649,6 +658,7 @@ REV = "289"
 | **254**   | 7 Sep 2004  | [Quest Journals and Chompy Hats](https://runescape.wiki/w/Update:Quest_Journals_and_Chompy_Hats), [Agility, Potions and Parties!](https://runescape.wiki/w/Update:Agility,_Potions_and_Parties!), [New Random Events!](https://runescape.wiki/w/Update:New_Random_Events!), [Death Plateau](https://runescape.wiki/w/Update:Death_Plateau_Quest), [Troll Stronghold](https://runescape.wiki/w/Update:Troll_Stronghold_Quest), [Herblore Additions](https://runescape.wiki/w/Update:Herblore_Additions), [Situation in the Sands](https://runescape.wiki/w/Update:Situation_in_the_Sands)                                                                                                                                                                                                                                                                                                                                                                        |
 | **274**   | 24 Nov 2004 | [Tai Bwo Wannai Trio](https://runescape.wiki/w/Update:Tai_Bwo_Wannai_Trio), [Plague City Part 4](https://runescape.wiki/w/Update:Plague_City_Part_4_Released), [Skills, Duels and the Kalphite](https://runescape.wiki/w/Update:Skills,_Duels_and_the_Kalphite), [Eadgar's Ruse](https://runescape.wiki/w/Update:Eadgars_Ruse), [Morytania Expansion](https://runescape.wiki/w/Update:Morytania_Expansion), [Mort'ton, Shades and Mage Armour](https://runescape.wiki/w/Update:Mortton_Shades_and_Mage_Armour), [Mage Armour Updated](https://runescape.wiki/w/Update:Mage_Armour_Updated), [Treasure Trails and Changes](https://runescape.wiki/w/Update:Treasure_Trails_and_Changes), [The Fremennik Trials](https://runescape.wiki/w/Update:The_Fremennik_Trials), [Horror From The Deep](https://runescape.wiki/w/Update:Horror_From_The_Deep), [Burthorpe Games Room](https://runescape.wiki/w/Update:Burthorpe_Games_Room)                                |
 | **289**   | 17 Jan 2005 | [Throne Of Miscellania](https://runescape.wiki/w/Update:Throne_Of_Miscellania), [Monkey Madness](https://runescape.wiki/w/Update:Monkey_Madness), [Various Small Changes](https://runescape.wiki/w/Update:Various_Small_Changes.), [More Small Changes](https://runescape.wiki/w/Update:More_Small_Changes), [Castle Wars](https://runescape.wiki/w/Update:Castle_Wars), [Changes to Castle Wars](https://runescape.wiki/w/Update:Changes_to_Castle_Wars), [Santa, Flax and Castlewars](https://runescape.wiki/w/Update:Santa,_Flax_and_Castlewars), [The Haunted Mine](https://runescape.wiki/w/Update:The_Haunted_Mine), [Troll Romance, Banks and Chat](https://runescape.wiki/w/Update:Troll_Romance,_Banks_and_Chat), [In Search Of The Myreque](https://runescape.wiki/w/Update:In_Search_Of_The_Myreque), [Trawler Game Update](https://runescape.wiki/w/Update:Trawler_Game_Update), [Karamja Dungeon](https://runescape.wiki/w/Update:Karamja_Dungeon) |
+| **530**   | 1 Feb 2009  | The early 2009 game, from [OpenRS2 cache 254](https://archive.openrs2.org/caches/runescape/254), with 647's server content carried back to it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **647**   | 17 May 2011 | The 2011 game, from [OpenRS2 cache 786](https://archive.openrs2.org/caches/runescape/786), with 289's content ported to it and 2011's changes made where they are known.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **742**   | 7 Nov 2012  | The last RuneScape 2 game, from [OpenRS2 cache 544](https://archive.openrs2.org/caches/runescape/544), with 647's content ported to it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
@@ -746,7 +756,7 @@ node, and the nodes join into one cluster for cross-world social features.
     GRANT SELECT, INSERT, UPDATE (read_at) ON staff_messages TO rs_web;
     -- the account page (/account)
     GRANT SELECT, DELETE ON players TO rs_web;
-    GRANT SELECT ON login_logs, player_saves, save_history, hiscores, chat_logs, session_logs, wealth_events, snapshots TO rs_web;
+    GRANT SELECT ON account_details, login_logs, player_saves, save_history, hiscores, chat_logs, session_logs, wealth_events, snapshots TO rs_web;
     GRANT SELECT (id, player_id, node_id, started_at, ended_at, duration_ms) ON replays TO rs_web;
     GRANT SELECT (node_id) ON moderation_logs TO rs_web;
     GRANT SELECT, DELETE ON friends, ignores TO rs_web;

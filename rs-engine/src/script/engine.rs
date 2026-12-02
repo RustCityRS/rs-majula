@@ -1,9 +1,10 @@
 use crate::active_npc::ActiveNpc;
+use crate::active_player::ActivePlayer;
 #[cfg(since_647)]
 use crate::clients::client_db::DbRequest;
 use crate::core::{Engine, ObjDelayedRequest};
 use crate::counters::{self, COUNTERS};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::region::REGION_X;
 use crate::script::errors::{Context, Subject};
 use rs_entity::StaffModLevel;
@@ -33,23 +34,25 @@ use rs_pack::cache::script::Script;
 use rs_pack::cache::seq::SeqTypeProvider;
 use rs_pack::cache::spotanim::SpotAnimTypeProvider;
 use rs_pack::cache::r#struct::StructTypeProvider;
-#[cfg(since_254)]
-use rs_pack::cache::varbit::VarbitTypeProvider;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_pack::cache::varc::VarClientTypeProvider;
 #[cfg(since_647)]
 use rs_pack::cache::varcon::VarConTypeProvider;
 use rs_pack::cache::varn::VarnTypeProvider;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_pack::cache::varobj::VarObjTypeProvider;
 use rs_pack::cache::varp::VarPlayerTypeProvider;
+#[cfg(since_254)]
+use rs_pack::cache::varpbit::VarpBitTypeProvider;
 use rs_pack::cache::vars::VarsTypeProvider;
 use rs_pack::cache::wordenc::WordEncProvider;
 use rs_pack::types::{LocAngle, LocShape};
 #[cfg(since_647)]
-use rs_protocol::network::game::server::loc_merge::LocMerge;
-#[cfg(since_647)]
+use rs_protocol::network::game::server::loc_customise::LocCustomise;
+#[cfg(since_530)]
 use rs_protocol::network::game::server::map_projanim_halfsq::MapProjAnimHalfsq;
+#[cfg(all(since_530, before_647))]
+use rs_protocol::network::game::server::map_projanim_halfsq::MapProjAnimHalfsqSrc;
 #[cfg(since_289)]
 use rs_protocol::network::game::server::sound_area::SoundArea;
 #[cfg(since_647)]
@@ -59,15 +62,17 @@ use rs_protocol::network::game::server::text_coord::TextCoord;
 use rs_util::random::JavaRandom;
 use rs_var::VarSet;
 use rs_ver::TypeId;
-use rs_vm::ScriptError;
 #[cfg(since_647)]
+use rs_vm::ControllerUid;
+#[cfg(since_530)]
+use rs_vm::RegionUid;
+use rs_vm::ScriptError;
+#[cfg(since_530)]
 use rs_vm::engine::ProjAnimHalfsq;
-use rs_vm::engine::{ScriptEngine, ScriptFault, ScriptNpc, ScriptPlayer};
+use rs_vm::engine::{ScriptEngine, ScriptFault, ScriptNpc};
 use rs_vm::state::*;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
-#[cfg(since_647)]
-use rs_vm::{ControllerUid, RegionUid};
 #[cfg(since_647)]
 use rs_zone::ZoneEventType;
 use rs_zone::ZoneMessage;
@@ -77,6 +82,8 @@ use std::sync::Arc;
 use tracing::warn;
 
 impl ScriptEngine for Engine {
+    type Player = ActivePlayer;
+
     /// Returns the current game clock tick.
     ///
     /// # Call Stack
@@ -119,17 +126,17 @@ impl ScriptEngine for Engine {
         &self.cache.varps
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn varcs(&self) -> &VarClientTypeProvider {
         &self.cache.varcs
     }
 
     #[cfg(since_254)]
-    fn varbits(&self) -> &VarbitTypeProvider {
-        &self.cache.varbits
+    fn varpbits(&self) -> &VarpBitTypeProvider {
+        &self.cache.varpbits
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn varobjs(&self) -> &VarObjTypeProvider {
         &self.cache.varobjs
     }
@@ -140,7 +147,7 @@ impl ScriptEngine for Engine {
     }
 
     #[cfg(since_647)]
-    fn varconbits(&self) -> &VarbitTypeProvider {
+    fn varconbits(&self) -> &VarpBitTypeProvider {
         &self.cache.varconbits
     }
 
@@ -233,7 +240,7 @@ impl ScriptEngine for Engine {
             .flatten()
     }
 
-    #[cfg(all(since_254, before_647))]
+    #[cfg(all(since_254, before_530))]
     fn midi_length_ms(&self, id: i32) -> Option<u32> {
         self.cache
             .midi_lengths_ms
@@ -345,11 +352,11 @@ impl ScriptEngine for Engine {
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
-    fn get_player(&self, pid: u16) -> Option<&impl ScriptPlayer> {
+    fn get_player(&self, pid: u16) -> Option<&ActivePlayer> {
         self.player_list.get(pid)
     }
 
-    fn get_player_mut(&mut self, pid: u16) -> Option<&mut impl ScriptPlayer> {
+    fn get_player_mut(&mut self, pid: u16) -> Option<&mut ActivePlayer> {
         self.player_list.get_mut(pid)
     }
 
@@ -544,7 +551,7 @@ impl ScriptEngine for Engine {
         let mut active = ActiveNpc::new(id, 0, coord, npc_type.size, vars, self.cache);
         active.npc.lifecycle = EntityLifeTime::Despawn;
         active.npc.lifecycle_at = Some(duration.max(1) as u32);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         if duration == 0 && coord.x() >= REGION_X {
             active.npc.lifecycle_at = None;
         }
@@ -654,14 +661,14 @@ impl ScriptEngine for Engine {
             .obj_dropped_for(coord.x(), coord.z(), id, serial)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn obj_var(&self, coord: CoordGrid, id: TypeId, serial: ObjSerial) -> i32 {
         self.zones
             .zone(coord.x(), coord.y(), coord.z())
             .map_or(0, |zone| zone.obj_var(coord.x(), coord.z(), id, serial))
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn set_obj_var(&mut self, coord: CoordGrid, id: TypeId, serial: ObjSerial, var: i32) -> bool {
         self.zones.zone(coord.x(), coord.y(), coord.z()).is_some()
             && self
@@ -788,9 +795,19 @@ impl ScriptEngine for Engine {
         angle: LocAngle,
         duration: u64,
     ) -> rs_vm::Result<LocRef> {
-        let (width, length, blockwalk, blockrange) = self.placeable_loc_type(coord, id, angle)?;
+        let (width, length, blockwalk, blockrange, breakroutefinding) =
+            self.placeable_loc_type(coord, id, angle)?;
         let loc = self.add_or_change_loc(
-            coord, id, shape, angle, width, length, blockwalk, blockrange, duration,
+            coord,
+            id,
+            shape,
+            angle,
+            width,
+            length,
+            blockwalk,
+            blockrange,
+            breakroutefinding,
+            duration,
         );
         Ok(loc_ref(coord, &loc))
     }
@@ -808,10 +825,19 @@ impl ScriptEngine for Engine {
         duration: u64,
     ) -> rs_vm::Result<Option<LocRef>> {
         let live = self.live_loc(loc);
-        let (width, length, blockwalk, blockrange) =
+        let (width, length, blockwalk, blockrange, breakroutefinding) =
             self.placeable_loc_type(loc.coord, id, live.angle)?;
         let changed = self.change_loc(
-            loc.coord, loc.layer, loc.serial, id, width, length, blockwalk, blockrange, duration,
+            loc.coord,
+            loc.layer,
+            loc.serial,
+            id,
+            width,
+            length,
+            blockwalk,
+            blockrange,
+            breakroutefinding,
+            duration,
         );
         Ok(changed.map(|changed| loc_ref(loc.coord, &changed)))
     }
@@ -961,16 +987,16 @@ impl ScriptEngine for Engine {
         self.track_zone(x, y, z);
     }
 
-    /// Merges a look into the loc `loc` names, if it is still shown. The
-    /// client looks the lists' lengths up by the loc's type and the shape its
-    /// models are filed under.
+    /// Customises the loc `loc` names, if it is still shown. The client looks
+    /// the lists' lengths up by the loc's type and the shape its models are
+    /// filed under.
     ///
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
-    /// **Calls:** `Zone::loc_index`, `Zone::merge_loc`, `Engine::track_zone`
+    /// **Calls:** `Zone::loc_index`, `Zone::customise_loc`, `Engine::track_zone`
     #[cfg(since_647)]
-    fn loc_merge(
+    fn loc_customise(
         &mut self,
         loc: LocRef,
         models: Option<Box<[TypeId]>>,
@@ -986,7 +1012,7 @@ impl ScriptEngine for Engine {
         if !live.visible() {
             return;
         }
-        let merge = LocMerge {
+        let customise = LocCustomise {
             coord: live.packed_zone_coord(),
             id: live.id(),
             shape_angle: (live.shape().model_shape() as u8) << 2 | live.angle() as u8,
@@ -994,7 +1020,7 @@ impl ScriptEngine for Engine {
             recol,
             retex,
         };
-        zone.merge_loc(idx, merge);
+        zone.customise_loc(idx, customise);
         self.track_zone(x, y, z);
     }
 
@@ -1150,17 +1176,52 @@ impl ScriptEngine for Engine {
     }
 
     /// Queues a half-square projectile in the zone holding its start, whose
-    /// 16 by 16 half squares the coord byte indexes.
+    /// 16 by 16 half squares the coord byte indexes. The 530 client has no
+    /// source in MAP_PROJANIM_HALFSQ: one leaving a source's wear position
+    /// goes as its own zone message.
     ///
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
     /// **Calls:** `Zone::map_proj_anim`, `Engine::track_zone`
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn map_proj_anim_halfsq(&mut self, projectile: ProjAnimHalfsq) {
         let (x, y, z) = (projectile.x >> 1, projectile.level, projectile.z >> 1);
+        let coord = ((projectile.x & 0xF) << 4 | projectile.z & 0xF) as u8;
+        #[cfg(all(since_530, before_647))]
+        let message = match projectile.wearpos {
+            Some(wearpos) => ZoneMessage::MapProjAnimHalfsqSrc(MapProjAnimHalfsqSrc {
+                coord,
+                dx: projectile.dx,
+                dz: projectile.dz,
+                source: projectile.source,
+                wearpos,
+                target: projectile.target,
+                spotanim: projectile.spotanim,
+                src_height: projectile.src_height,
+                dst_height: projectile.dst_height,
+                start_delay: projectile.start,
+                end_delay: projectile.end,
+                peak: projectile.peak,
+                arc: projectile.arc,
+            }),
+            None => ZoneMessage::MapProjAnimHalfsq(MapProjAnimHalfsq {
+                coord,
+                dx: projectile.dx,
+                dz: projectile.dz,
+                target: projectile.target,
+                spotanim: projectile.spotanim,
+                src_height: projectile.src_height,
+                dst_height: projectile.dst_height,
+                start_delay: projectile.start,
+                end_delay: projectile.end,
+                peak: projectile.peak,
+                arc: projectile.arc,
+            }),
+        };
+        #[cfg(since_647)]
         let message = ZoneMessage::MapProjAnimHalfsq(MapProjAnimHalfsq {
-            coord: ((projectile.x & 0xF) << 4 | projectile.z & 0xF) as u8,
+            coord,
             ground: false,
             wearpos: projectile.wearpos,
             dx: projectile.dx,
@@ -1365,7 +1426,7 @@ impl ScriptEngine for Engine {
         Ok(self.multiway(coord))
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn inarea(&self, area: TypeId, coord: CoordGrid) -> bool {
         let coord = self.area_tile(coord);
         !area.is_null()
@@ -1376,29 +1437,29 @@ impl ScriptEngine for Engine {
                 .contains(&area)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_find(&self, coord: CoordGrid) -> Option<RegionUid> {
         self.regions
             .find(coord.x(), coord.z())
             .map(|region| region.uid)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_exists(&self, uid: RegionUid) -> bool {
         self.regions.get(uid).is_some()
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_coord(&self, uid: RegionUid, level: i32, x: i32, z: i32) -> rs_vm::Result<CoordGrid> {
         Engine::region_coord(self, uid, level, x, z)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_create(&mut self, levels: i32, east: i32, north: i32) -> rs_vm::Result<RegionUid> {
         Engine::region_create(self, levels, east, north)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_set(
         &mut self,
         uid: RegionUid,
@@ -1411,12 +1472,12 @@ impl ScriptEngine for Engine {
         Engine::region_set(self, uid, level, east, north, source, rotation)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_set_exit(&mut self, uid: RegionUid, exit: CoordGrid) -> rs_vm::Result<()> {
         Engine::region_set_exit(self, uid, exit)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn region_allows(&self, from: CoordGrid, to: CoordGrid, selected: Option<RegionUid>) -> bool {
         Engine::region_allows(self, from, to, selected)
     }

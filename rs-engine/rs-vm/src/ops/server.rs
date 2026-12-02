@@ -2,15 +2,16 @@
 use crate::ScriptError;
 use crate::engine::{ScriptEngine, engine, engine_mut};
 use crate::register::OpsRegistry;
+use crate::session::EngineHost;
 use crate::state::ExecutionState;
 #[cfg(since_274)]
 use crate::util::midi_tick_length;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::util::{halfsq, pop_projanim_tail};
 use crate::util::{pop_coord, pop_seq, pop_spotanim};
 use crate::{handlers, none};
 use rs_grid::CoordGrid;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_ver::TypeId;
 use runec::opcodes::*;
 
@@ -33,7 +34,7 @@ use runec::opcodes::*;
 ///
 /// **Called by:** `Engine::new` (in `rs-engine/src/engine.rs`) via `ops::server::build`
 /// **Calls:** `OpsRegistry::new`, `OpsRegistry::insert` via the `handlers!` / `none!` macros
-pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
+pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
     handlers! { |m|
         // 1000
         none!(m, COORDX => |s| {
@@ -304,7 +305,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 1025
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         none!(m, INAREA => |s| {
             let coord = pop_coord(s)?;
             let area = s.pop_int();
@@ -312,7 +313,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry {
         });
 
         // 1026
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         none!(m, PROJANIM_HALFSQ => |s| {
             let tail = pop_projanim_tail::<E>(s)?;
             let to_size = s.pop_int_as::<u8>()?;

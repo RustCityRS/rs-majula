@@ -17,7 +17,7 @@ pub struct OpLoc4 {
     pub ctrl: bool,
 }
 
-#[cfg(before_647)]
+#[cfg(before_530)]
 impl ClientProtMessage for OpLoc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpLoc4 {
@@ -25,6 +25,16 @@ impl ClientProtMessage for OpLoc4 {
             z: buf.g2(),
             loc: TypeId::from_g2(buf.g2()),
         }
+    }
+}
+
+#[cfg(all(since_530, before_647))]
+impl ClientProtMessage for OpLoc4 {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let z = buf.g2_alt1();
+        let x = buf.g2_alt3();
+        let loc = TypeId::from_g2(buf.g2());
+        OpLoc4 { x, z, loc }
     }
 }
 
@@ -44,7 +54,7 @@ impl ClientProtMessage for OpLoc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2();
         let z = buf.g2_alt1();
-        let loc = TypeId::from_int(buf.g4s_alt3());
+        let loc = TypeId::from_int(buf.g4_alt3());
         let ctrl = buf.g1_alt3() != 0;
         OpLoc4 { loc, x, z, ctrl }
     }

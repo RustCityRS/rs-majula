@@ -29,7 +29,7 @@ impl From<SeqTypeRaw> for SeqType {
     }
 }
 
-#[cfg_attr(since_647, derive(Debug, Clone))]
+#[cfg_attr(since_530, derive(Debug, Clone))]
 pub struct SeqTypeRaw {
     pub id: TypeId,
     pub frames: Option<Box<[u32]>>,
@@ -49,20 +49,20 @@ pub struct SeqTypeRaw {
     pub postanim_move: Option<u8>,
     #[cfg(since_244)]
     pub duplicatebehaviour: Option<u8>,
-    #[cfg(since_647)]
-    pub synths: Option<Box<[Option<SeqSynth>]>>,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
+    pub sounds: Option<Box<[Option<SeqSound>]>>,
+    #[cfg(since_530)]
     pub a_bool9: bool,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub tween: bool,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub a_bool8: bool,
     #[cfg(since_647)]
     pub sound_vorbis: bool,
     #[cfg(since_647)]
-    pub op19: Vec<(u8, u8)>,
+    pub sound_volumes: Vec<(u8, u8)>,
     #[cfg(since_647)]
-    pub op20: Vec<(u8, u16, u16)>,
+    pub sound_random_rates: Vec<(u8, u16, u16)>,
     #[cfg(since_742)]
     pub tertiaryvolumefactor: Option<u8>,
     #[cfg(since_742)]
@@ -71,9 +71,9 @@ pub struct SeqTypeRaw {
 }
 
 impl CacheType for SeqTypeRaw {
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     type Context = Box<[u8]>;
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     type Context = ();
 
     fn new(id: TypeId) -> Self {
@@ -96,20 +96,20 @@ impl CacheType for SeqTypeRaw {
             postanim_move: None,
             #[cfg(since_244)]
             duplicatebehaviour: None,
-            #[cfg(since_647)]
-            synths: None,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
+            sounds: None,
+            #[cfg(since_530)]
             a_bool9: false,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             tween: false,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             a_bool8: false,
             #[cfg(since_647)]
             sound_vorbis: false,
             #[cfg(since_647)]
-            op19: Vec::new(),
+            sound_volumes: Vec::new(),
             #[cfg(since_647)]
-            op20: Vec::new(),
+            sound_random_rates: Vec::new(),
             #[cfg(since_742)]
             tertiaryvolumefactor: None,
             #[cfg(since_742)]
@@ -128,7 +128,7 @@ impl CacheType for SeqTypeRaw {
                 for _ in 0..count {
                     walkmerge.push(buf.g1() as i32);
                 }
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 walkmerge.push(9999999);
                 self.walkmerge = Some(walkmerge.into_boxed_slice());
             }
@@ -144,7 +144,7 @@ impl CacheType for SeqTypeRaw {
             10 => self.postanim_move = Some(buf.g1()),
             #[cfg(since_244)]
             11 => self.duplicatebehaviour = Some(buf.g1()),
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             12 => {
                 let count = buf.g1() as usize;
                 self.iframes = Some(
@@ -154,10 +154,10 @@ impl CacheType for SeqTypeRaw {
                         .collect(),
                 );
             }
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             13 => {
                 let len = buf.g2() as usize;
-                let mut synths = Vec::with_capacity(len);
+                let mut sounds = Vec::with_capacity(len);
                 for _ in 0..len {
                     let size = buf.g1() as usize;
                     if size > 0 {
@@ -166,21 +166,21 @@ impl CacheType for SeqTypeRaw {
                         for _ in 0..(size - 1) {
                             tail.push(buf.g2());
                         }
-                        synths.push(Some(SeqSynth {
+                        sounds.push(Some(SeqSound {
                             head,
                             tail: tail.into_boxed_slice(),
                         }));
                     } else {
-                        synths.push(None);
+                        sounds.push(None);
                     }
                 }
-                self.synths = Some(synths.into_boxed_slice());
+                self.sounds = Some(sounds.into_boxed_slice());
             }
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             14 => self.a_bool9 = true,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             15 => self.tween = true,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             16 => self.a_bool8 = true,
             #[cfg(since_647)]
             18 => self.sound_vorbis = true,
@@ -188,14 +188,14 @@ impl CacheType for SeqTypeRaw {
             19 => {
                 let idx = buf.g1();
                 let val = buf.g1();
-                self.op19.push((idx, val));
+                self.sound_volumes.push((idx, val));
             }
             #[cfg(since_647)]
             20 => {
                 let idx = buf.g1();
                 let a = buf.g2();
                 let b = buf.g2();
-                self.op20.push((idx, a, b));
+                self.sound_random_rates.push((idx, a, b));
             }
             #[cfg(since_742)]
             22 => self.tertiaryvolumefactor = Some(buf.g1()),
@@ -212,7 +212,7 @@ impl CacheType for SeqTypeRaw {
 
     fn post_decode(types: &mut Vec<Self>, _frame_delays: &Self::Context) {
         for seq in types.iter_mut() {
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             if let (Some(frames), Some(delays)) = (&seq.frames, &mut seq.delays) {
                 let delays = delays.as_mut();
                 let mut duration = 0;
@@ -231,7 +231,7 @@ impl CacheType for SeqTypeRaw {
 
             #[cfg(since_244)]
             {
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 if seq.frames.is_none() {
                     seq.frames = Some(Box::new([u16::MAX as u32]));
                     seq.iframes = Some(Box::new([None]));
@@ -253,26 +253,26 @@ impl CacheType for SeqTypeRaw {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 #[derive(Debug, Clone)]
-pub struct SeqSynth {
+pub struct SeqSound {
     pub head: i32,
     pub tail: Box<[u16]>,
 }
 
 impl SeqTypeRaw {
     fn decode_frames(&mut self, buf: &mut Packet) {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let count = buf.g1() as usize;
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let count = buf.g2() as usize;
         let mut delays = Vec::with_capacity(count);
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let mut frames = Vec::with_capacity(count);
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let mut iframes = Vec::with_capacity(count);
         for _ in 0..count {
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             {
                 frames.push(buf.g2() as u32);
                 let iframe = buf.g2();
@@ -280,15 +280,15 @@ impl SeqTypeRaw {
             }
             delays.push(buf.g2());
         }
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let frames = frames.into_boxed_slice();
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         {
             self.iframes = Some(iframes.into_boxed_slice());
         }
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let frames = Self::read_frames(buf, count);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         {
             self.duration = delays.iter().map(|&delay| delay as u32).sum();
         }
@@ -296,7 +296,7 @@ impl SeqTypeRaw {
         self.delays = Some(delays.into_boxed_slice());
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     fn read_frames(buf: &mut Packet, count: usize) -> Box<[u32]> {
         let mut frames: Box<[u32]> = (0..count).map(|_| buf.g2() as u32).collect();
         for frame in &mut frames {

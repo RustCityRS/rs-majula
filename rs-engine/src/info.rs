@@ -1,13 +1,15 @@
 use crate::active_npc::ActiveNpc;
 use crate::active_player::ActivePlayer;
 use crate::build::ActiveBuildArea;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use crate::core::OtherPlayers;
 use crate::core::engine;
 use crate::watch::Target;
+#[cfg(since_530)]
+use rs_entity::MoveSpeed;
 use rs_entity::{BuildArea, MAX_NPCS, MAX_PLAYERS, Npc, PathingEntity, Player};
 #[cfg(since_647)]
-use rs_entity::{MoveSpeed, dir_delta, face_dir};
+use rs_entity::{dir_delta, face_dir};
 use rs_grid::CoordGrid;
 use rs_info::Visibility;
 use rs_info::{NpcRenderer, Observer, PlayerRenderer};
@@ -84,7 +86,10 @@ impl PlayerSnapshot {
 
     #[cfg(before_647)]
     fn movement(pathing: &PathingEntity) -> (u64, u8) {
+        #[cfg(before_530)]
         let (code, bits) = steps(pathing.walk_dir, pathing.run_dir);
+        #[cfg(all(since_530, before_647))]
+        let (code, bits) = crawl_steps(pathing, |dir| dir as u16);
         (code as u64, bits)
     }
 
@@ -326,29 +331,19 @@ impl NpcSnapshot {
         }
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     fn movement(pathing: &PathingEntity) -> (u16, u8) {
         steps(pathing.walk_dir, pathing.run_dir)
     }
 
-    /// A run, a crawl (a run of one step), or a walk.
+    #[cfg(all(since_530, before_647))]
+    fn movement(pathing: &PathingEntity) -> (u16, u8) {
+        crawl_steps(pathing, |dir| dir as u16)
+    }
+
     #[cfg(since_647)]
     fn movement(pathing: &PathingEntity) -> (u16, u8) {
-        if pathing.walk_dir == -1 {
-            return (0, 0);
-        }
-        let walk = NPC_DIR_MAP[pathing.walk_dir as usize] as u16;
-        if pathing.move_speed == MoveSpeed::Crawl {
-            // 1 + 2 + 1 + 3 = 7 bits
-            ((0b1100 << 3) | walk, 7)
-        } else if pathing.run_dir != -1 {
-            // 1 + 2 + 1 + 3 + 3 = 10 bits
-            let run = NPC_DIR_MAP[pathing.run_dir as usize] as u16;
-            ((0b1101 << 6) | (walk << 3) | run, 10)
-        } else {
-            // 1 + 2 + 3 = 6 bits
-            ((0b101 << 3) | walk, 6)
-        }
+        crawl_steps(pathing, |dir| NPC_DIR_MAP[dir as usize] as u16)
     }
 
     #[inline(always)]
@@ -368,8 +363,8 @@ impl NpcSnapshot {
     }
 }
 
-/// A run or a walk before 647, without the bit saying a block follows.
-#[cfg(before_647)]
+/// A run or a walk before 530, without the bit saying a block follows.
+#[cfg(before_530)]
 fn steps(walk_dir: i8, run_dir: i8) -> (u16, u8) {
     if run_dir != -1 {
         // 1 + 2 + 3 + 3 = 9 bits
@@ -382,6 +377,28 @@ fn steps(walk_dir: i8, run_dir: i8) -> (u16, u8) {
         ((((1 << 2) | 1) << 3) | walk_dir as u16, 6)
     } else {
         (0, 0)
+    }
+}
+
+/// A run, a crawl (a run of one step) or a walk, without the bit saying a
+/// block follows: 530's players and npcs, and 647's npcs, whose directions
+/// `dir` numbers.
+#[cfg(since_530)]
+#[inline(always)]
+fn crawl_steps(pathing: &PathingEntity, dir: impl Fn(i8) -> u16) -> (u16, u8) {
+    if pathing.walk_dir == -1 {
+        return (0, 0);
+    }
+    let walk = dir(pathing.walk_dir);
+    if pathing.move_speed == MoveSpeed::Crawl {
+        // 1 + 2 + 1 + 3 = 7 bits
+        ((0b1100 << 3) | walk, 7)
+    } else if pathing.run_dir != -1 {
+        // 1 + 2 + 1 + 3 + 3 = 10 bits
+        ((0b1101 << 6) | (walk << 3) | dir(pathing.run_dir), 10)
+    } else {
+        // 1 + 2 + 3 = 6 bits
+        ((0b101 << 3) | walk, 6)
     }
 }
 
@@ -504,10 +521,14 @@ pub struct PlayerInfo {
 }
 
 impl PlayerInfo {
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     const BITS_ADD: usize = 11 + 5 + 5 + 1 + 1;
-    #[cfg(before_647)]
+    #[cfg(all(since_530, before_647))]
+    const BITS_ADD: usize = 11 + 1 + 5 + 3 + 1 + 5;
+    #[cfg(before_530)]
     const BITS_RUN: usize = 1 + 2 + 3 + 3 + 1;
+    #[cfg(all(since_530, before_647))]
+    const BITS_RUN: usize = 1 + 2 + 1 + 3 + 3 + 1;
     #[cfg(before_647)]
     const BITS_EXTEND: usize = 1 + 2;
     #[cfg(before_647)]
@@ -783,8 +804,9 @@ impl PlayerInfo {
         }
     }
 
-    /// Encodes a player-add entry (23 bits) with position delta and jump flag,
-    /// followed by the low-definition update block.
+    /// Encodes a player-add entry (23 bits, 26 on 530 with the way it faces)
+    /// with position delta and jump flag, followed by the low-definition
+    /// update block.
     #[inline(always)]
     #[cfg(before_647)]
     fn add(
@@ -797,9 +819,21 @@ impl PlayerInfo {
         jump: bool,
     ) {
         // 11 + 5 + 5 + 1 + 1 = 23 bits
+        #[cfg(before_530)]
         self.bw.pbit::<23>(
             &mut self.buf,
             ((pid as i32) << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | ((jump as i32) << 1) | 1,
+        );
+        // 11 + 1 + 5 + 3 + 1 + 5 = 26 bits
+        #[cfg(all(since_530, before_647))]
+        self.bw.pbit::<26>(
+            &mut self.buf,
+            ((pid as i32) << 15)
+                | (1 << 14)
+                | ((x & 0x1F) << 9)
+                | ((renderer.add_direction(pid) as i32) << 6)
+                | ((jump as i32) << 5)
+                | (z & 0x1F),
         );
         renderer.ready_low(pid);
         let appearance = Self::low_appearance(renderer, active, pid);
@@ -831,6 +865,7 @@ impl PlayerInfo {
     #[cfg(before_647)]
     fn teleport(&mut self, x: i32, y: i32, z: i32, jump: bool, extend: bool) {
         // 1 + 2 + 2 + 7 + 7 + 1 + 1 = 21 bits
+        #[cfg(before_530)]
         self.bw.pbit::<21>(
             &mut self.buf,
             (((1 << 2) | 3) << 18)
@@ -840,10 +875,21 @@ impl PlayerInfo {
                 | ((jump as i32) << 1)
                 | (extend as i32),
         );
+        // 1 + 2 + 7 + 1 + 2 + 1 + 7 = 21 bits
+        #[cfg(all(since_530, before_647))]
+        self.bw.pbit::<21>(
+            &mut self.buf,
+            (((1 << 2) | 3) << 18)
+                | ((z & 0x7F) << 11)
+                | ((jump as i32) << 10)
+                | ((y & 0x3) << 8)
+                | ((extend as i32) << 7)
+                | (x & 0x7F),
+        );
     }
 
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     fn idle(&mut self) {
         self.bw.pbit::<1>(&mut self.buf, 0);
     }
@@ -878,7 +924,7 @@ impl PlayerInfo {
     /// [`BuildArea::forget_untracked_appearances`]).
     ///
     /// Reads the observer's state without changing it.
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     pub fn keyframe(
         renderer: &mut PlayerRenderer,
         players: OtherPlayers<'_>,
@@ -1181,11 +1227,13 @@ impl NpcInfo {
     const BITS_ADD: usize = 13 + 11 + 5 + 5 + 1;
     #[cfg(all(since_254, before_274))]
     const BITS_ADD: usize = 14 + 11 + 5 + 5 + 1;
-    #[cfg(all(since_274, before_647))]
+    #[cfg(all(since_274, before_530))]
     const BITS_ADD: usize = 14 + 11 + 5 + 5 + 1 + 1;
-    #[cfg(before_647)]
+    #[cfg(all(since_530, before_647))]
+    const BITS_ADD: usize = 15 + 1 + 3 + 1 + 5 + 14 + 5;
+    #[cfg(before_530)]
     const BITS_RUN: usize = 1 + 2 + 3 + 3 + 1;
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     const BITS_RUN: usize = 1 + 2 + 1 + 3 + 3 + 1;
     #[cfg(all(since_647, before_742))]
     const BITS_ADD: usize = 15 + 2 + 5 + 1 + 3 + 5 + 14 + 1;
@@ -1194,9 +1242,9 @@ impl NpcInfo {
     const BITS_EXTEND: usize = 1 + 2;
     #[cfg(before_254)]
     const BITS_END: usize = 13;
-    #[cfg(all(since_254, before_647))]
+    #[cfg(all(since_254, before_530))]
     const BITS_END: usize = 14;
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     const BITS_END: usize = 15;
 
     /// Creates a new `NpcInfo` encoder with pre-allocated buffers.
@@ -1383,13 +1431,28 @@ impl NpcInfo {
         #[cfg(before_254)]
         self.bw
             .pbit::<24>(&mut self.buf, ((nid as i32) << 11) | (ntype as i32));
-        #[cfg(all(since_254, before_647))]
+        #[cfg(all(since_254, before_530))]
         self.bw
             .pbit::<25>(&mut self.buf, ((nid as i32) << 11) | (ntype as i32));
         #[cfg(before_274)]
         self.bw
             .pbit::<11>(&mut self.buf, ((x & 0x1F) << 6) | ((z & 0x1F) << 1) | 1);
-        #[cfg(all(since_274, before_647))]
+        // 15 + 1 + 3 + 1 + 5 = 25 bits, then 14 + 5 = 19 bits
+        #[cfg(all(since_530, before_647))]
+        {
+            let jump = s.flags & NpcSnapshot::JUMP != 0;
+            self.bw.pbit::<25>(
+                &mut self.buf,
+                ((nid as i32) << 10)
+                    | ((jump as i32) << 9)
+                    | ((renderer.add_direction(nid) as i32) << 6)
+                    | (1 << 5)
+                    | (z & 0x1F),
+            );
+            self.bw
+                .pbit::<19>(&mut self.buf, ((ntype as i32) << 5) | (x & 0x1F));
+        }
+        #[cfg(all(since_274, before_530))]
         {
             let jump = s.flags & NpcSnapshot::JUMP != 0;
             self.bw.pbit::<12>(
@@ -1458,7 +1521,7 @@ impl NpcInfo {
     /// More than one when they don't all fit in one.
     ///
     /// Reads the observer's state without changing it.
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     pub fn keyframe(
         renderer: &mut NpcRenderer,
         npcs: &[Option<Box<ActiveNpc>>],
@@ -1564,10 +1627,14 @@ mod client_decode_tests {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_530)]
+            last_login_ip: None,
             last_report: None,
             last_social: None,
             friends: Vec::new(),
             ignores: Vec::new(),
+            #[cfg(since_647)]
+            social: Default::default(),
             watch: Box::default(),
             capture: None,
             pending_path: None,
@@ -1576,9 +1643,7 @@ mod client_decode_tests {
             #[cfg(since_647)]
             last_link: None,
             #[cfg(since_647)]
-            lobby: false,
-            #[cfg(since_647)]
-            world: 0,
+            client_session: 0,
         }
     }
 
@@ -1688,7 +1753,7 @@ mod client_decode_tests {
             let lo = (self.byte() - 128) & 0xFF;
             lo | (self.g1() << 8)
         }
-        fn g4s_alt3(&mut self) -> i32 {
+        fn g4_alt3(&mut self) -> i32 {
             let (a, b, c, d) = (self.g1(), self.g1(), self.g1(), self.g1());
             c | (b << 24) | (a << 16) | (d << 8)
         }
@@ -1705,7 +1770,7 @@ mod client_decode_tests {
             (hi << 16) | self.g2()
         }
         #[cfg(since_742)]
-        fn gsmart2or4null(&mut self) -> i32 {
+        fn gsmart2or4s(&mut self) -> i32 {
             if self.b[self.pos] < 128 {
                 let value = self.g2();
                 if value == 32767 { -1 } else { value }
@@ -1931,7 +1996,7 @@ mod client_decode_tests {
             "0x4 face coord, fine"
         );
         assert_eq!(r.g2_alt3(), 74, "0x20 spotanim id");
-        assert_eq!(r.g4s_alt3(), 92 << 16 | 5, "0x20 spotanim height and delay");
+        assert_eq!(r.g4_alt3(), 92 << 16 | 5, "0x20 spotanim height and delay");
         assert_eq!(r.g1_alt1() >> 3 & 0xF, 15, "0x20 no attachment");
         assert_eq!(r.g2_alt1(), 0x8000 + 12, "0x10 face entity");
         assert_eq!(r.gjstr(), "Moo", "0x40 say");
@@ -1995,7 +2060,7 @@ mod client_decode_tests {
         assert_eq!(r.g2_alt3(), 42, "0x10 face entity");
         assert_eq!(r.g2_alt2(), 90, "0x40 spotanim id");
         assert_eq!(
-            r.g4s_alt3(),
+            r.g4_alt3(),
             100 << 16 | 30,
             "0x40 spotanim height and delay"
         );
@@ -2250,18 +2315,18 @@ mod client_decode_tests {
     fn player_blocks_read_back_through_the_742_client() {
         let mut renderer = PlayerRenderer::new();
         let mut info = EntityMasks::new();
-        info.masks = PlayerInfoProt::MoveType as u16
+        info.masks = PlayerInfoProt::MoveSpeed as u16
             | PlayerInfoProt::Damage as u16
             | PlayerInfoProt::Damage2 as u16
             | PlayerInfoProt::Anim as u16
-            | PlayerInfoProt::TempMoveType as u16
+            | PlayerInfoProt::TempMoveSpeed as u16
             | PlayerInfoProt::Say as u16
             | PlayerInfoProt::FaceEntity as u16
             | PlayerInfoProt::FaceCoord as u16
             | PlayerInfoProt::SpotAnim as u16
             | PlayerInfoProt::ExactMove as u16;
-        info.move_type = Some(2);
-        info.temp_move_type = Some(3);
+        info.move_speed = Some(2);
+        info.temp_move_speed = Some(3);
         two_hits(&mut info);
         info.anim_id = Some(TypeId::new(879));
         info.anim_delay = Some(4);
@@ -2297,7 +2362,7 @@ mod client_decode_tests {
             0x80 | 0x4 | 0x40 | 0x8000 | 0x400 | 0x2 | 0x10 | 0x1 | 0x200,
             "mask bits"
         );
-        assert_eq!(r.g1_alt1(), 2, "0x80 move type");
+        assert_eq!(r.g1_alt1(), 2, "0x80 move speed");
         let count = r.g1_alt1();
         assert_eq!(
             r.hits_742(count, Reader::g1_alt3),
@@ -2311,10 +2376,10 @@ mod client_decode_tests {
             "0x4 the health bar at the last hit's health"
         );
         for channel in 0..4 {
-            assert_eq!(r.gsmart2or4null(), 879, "0x40 anim channel {channel}");
+            assert_eq!(r.gsmart2or4s(), 879, "0x40 anim channel {channel}");
         }
         assert_eq!(r.g1(), 4, "0x40 anim delay");
-        assert_eq!(r.g1_alt3(), 3, "0x8000 temp move type");
+        assert_eq!(r.g1_alt3(), 3, "0x8000 temp move speed");
         assert_eq!(r.gjstr(), "Hi", "0x400 say");
         assert_eq!(r.g2_alt1(), 11079, "0x2 face coord: atan2(-4, -2)");
         assert_eq!(r.g2(), 42, "0x10 face entity");
@@ -2393,7 +2458,7 @@ mod client_decode_tests {
         };
         assert_eq!(r.g1(), 0x1 | 0x4);
         assert_eq!((r.byte(), r.byte(), r.byte()), (-1, -1, 0));
-        assert_eq!((r.g2(), r.gsmart2or4null(), r.g1()), (65535, 4231, 0));
+        assert_eq!((r.g2(), r.gsmart2or4s(), r.g1()), (65535, 4231, 0));
         for colour in [1, 2, 3, 4, 5, 0, 0, 0, 0, 0] {
             assert_eq!(r.g1(), colour);
         }
@@ -2565,11 +2630,11 @@ mod client_decode_tests {
             "mask bits"
         );
         assert_eq!(r.g2_alt3(), 74, "0x40 spotanim id");
-        assert_eq!(r.g4s_alt3(), 92 << 16 | 5, "0x40 spotanim height and delay");
+        assert_eq!(r.g4_alt3(), 92 << 16 | 5, "0x40 spotanim height and delay");
         assert_eq!(r.g1_alt1() >> 3 & 0xF, 15, "0x40 no attachment");
         assert_eq!(r.gjstr(), "Moo", "0x10 say");
         for channel in 0..4 {
-            assert_eq!(r.gsmart2or4null(), 5577, "0x1 anim channel {channel}");
+            assert_eq!(r.gsmart2or4s(), 5577, "0x1 anim channel {channel}");
         }
         assert_eq!(r.g1(), 3, "0x1 anim delay");
         let count = r.g1_alt3();
@@ -2589,7 +2654,7 @@ mod client_decode_tests {
             (3222 * 2 + 1, 3218 * 2 + 1),
             "0x2 face coord, fine"
         );
-        assert_eq!(r.gsmart2or4null(), 4231, "0x80 change type");
+        assert_eq!(r.gsmart2or4s(), 4231, "0x80 change type");
         assert_eq!(r.g2(), 0x8000 + 12, "0x20 face entity");
         assert_eq!(r.pos, bytes.len(), "the client reads every byte written");
     }

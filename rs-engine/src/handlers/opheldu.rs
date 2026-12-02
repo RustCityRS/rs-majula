@@ -6,6 +6,7 @@ use crate::handlers::op_common::{
     action_target, held_component_ok, require_held, use_component_ok,
 };
 use crate::watch::{Target, Using};
+use rs_pack::cache::script::ScriptProvider;
 #[cfg(before_647)]
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_ver::TypeId;
@@ -19,14 +20,12 @@ use std::mem::swap;
 #[cfg(before_647)]
 impl ClientGameHandler for OpHeldU {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        #[cfg(before_530)]
+        let (com, com2) = (self.com.into(), self.com2.into());
+        #[cfg(since_530)]
+        let (com, com2) = (self.com, self.com2);
         handle(
-            self.com.into(),
-            self.slot,
-            self.obj,
-            self.com2.into(),
-            self.slot2,
-            self.obj2,
-            active,
+            com, self.slot, self.obj, com2, self.slot2, self.obj2, active,
         )
     }
 }
@@ -105,11 +104,11 @@ pub(super) fn handle(
 }
 
 fn obj_key(id: TypeId) -> i32 {
-    ServerTriggerType::OpHeldU as i32 | (0x2 << 8) | (id.int() << 10)
+    ScriptProvider::type_key(ServerTriggerType::OpHeldU as i32, id.int())
 }
 
 fn category_key(category: TypeId) -> i32 {
-    ServerTriggerType::OpHeldU as i32 | (0x1 << 8) | (category.int() << 10)
+    ScriptProvider::category_key(ServerTriggerType::OpHeldU as i32, category.int())
 }
 
 /// Looks up the `[opheldu]` script for `obj` (the target) and `obj2` (the

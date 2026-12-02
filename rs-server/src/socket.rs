@@ -1,26 +1,32 @@
+#[cfg(all(since_530, before_647))]
+use crate::SocketType;
 use crate::{ConnectionGuard, ConnectionPermit, ServerIO, Socket};
-#[cfg(since_647)]
-use crate::{REVISION, SocketType};
-#[cfg(since_647)]
-use anyhow::anyhow;
+#[cfg(since_530)]
+use crate::{Js5Service, REVISION};
 use anyhow::bail;
 use mpsc::{Sender, UnboundedReceiver, UnboundedSender};
 use num_enum::TryFromPrimitive;
 #[cfg(before_647)]
 use rand::RngExt;
 use rs_crypto::isaac::IsaacPair;
+#[cfg(before_647)]
+use rs_db::is_typeable_password;
 use rs_engine::{ClientIO, LoginRequest, MAX_UNSENT, create_io};
 use rs_io::Packet;
 use rs_protocol::LoginResponse;
+#[cfg(since_530)]
+use rs_protocol::js5::Js5Cache;
 #[cfg(since_244)]
 use rs_protocol::js5::{Js5Group, Js5Response};
 #[cfg(all(since_647, before_742))]
-use rs_protocol::login::{
-    CHECK_NAME_MAX_PAYLOAD, CREATE_ACCOUNT_MAX_PAYLOAD, CheckNameRequest, CreateAccountRequest,
-};
+use rs_protocol::login::ACCOUNT_SERVICE_MAX_PAYLOAD;
+#[cfg(all(since_530, before_742))]
+use rs_protocol::login::ACCOUNT_SERVICE_OFFLINE;
+#[cfg(all(since_530, before_647))]
+use rs_protocol::login::world_select_reply;
 use rs_protocol::login::{LOGIN_MAX_PAYLOAD, LoginBlock};
-#[cfg(all(since_647, before_742))]
-use rs_protocol::{CheckEmailResponse, CreateAccountResponse};
+#[cfg(all(since_530, before_647))]
+use rs_protocol::world_list::{WorldEntry, WorldList};
 #[cfg(since_244)]
 use std::collections::VecDeque;
 #[cfg(since_244)]
@@ -28,7 +34,7 @@ use std::future::ready;
 use std::mem::take;
 #[cfg(since_244)]
 use std::net::SocketAddr;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use std::sync::PoisonError;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
@@ -41,18 +47,28 @@ use tracing::{debug, warn};
 #[derive(TryFromPrimitive)]
 pub enum HandshakeType {
     #[cfg(since_244)]
-    New = 14,
+    InitGameConnection = 14,
     #[cfg(since_244)]
-    Js5 = 15,
-    Login = 16,
+    InitJs5RemoteConnection = 15,
+    GameLogin = 16,
     #[cfg(before_742)]
     Reconnect = 18,
     #[cfg(since_647)]
-    Lobby = 19,
+    LobbyLogin = 19,
+    #[cfg(all(since_530, before_647))]
+    CreateAccount = 36,
     #[cfg(all(since_647, before_742))]
     CreateAccount = 22,
+    #[cfg(all(since_530, before_647))]
+    CheckName = 186,
     #[cfg(all(since_647, before_742))]
     CheckName = 28,
+    #[cfg(all(since_530, before_647))]
+    Unknown147 = 147,
+    #[cfg(all(since_530, before_647))]
+    WorldSelect = 210,
+    #[cfg(all(since_530, before_647))]
+    WorldList = 255,
 }
 
 pub async fn serve(
@@ -124,7 +140,7 @@ async fn acquire_permit(
 /// `status`, 0 to go on with the login or a [`LoginResponse`] code. A code
 /// sent any sooner is skipped, and the client shows "Unexpected server
 /// response".
-#[cfg(all(since_244, before_647))]
+#[cfg(all(since_244, before_530))]
 const fn key_exchange_reply(status: u8) -> [u8; 9] {
     let mut reply = [0; 9];
     reply[8] = status;
@@ -136,18 +152,13 @@ const fn key_exchange_reply(status: u8) -> [u8; 9] {
 const PROCEED: u8 = 0;
 
 /// A login turned away for its address's limit.
-#[cfg(all(since_244, before_647))]
-const LIMIT_REACHED: [u8; 9] = key_exchange_reply(LoginResponse::TooManyConnections as u8);
+#[cfg(all(since_244, before_530))]
+const LIMIT_REACHED: [u8; 9] = key_exchange_reply(LoginResponse::IpLimit as u8);
 
 #[cfg(rev = "225")]
 pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
     client.write(&make_seed().data).await?;
-    let permit = acquire_permit(
-        &mut client,
-        false,
-        &[LoginResponse::TooManyConnections as u8],
-    )
-    .await?;
+    let permit = acquire_permit(&mut client, false, &[LoginResponse::IpLimit as u8]).await?;
     let bytes = timeout(HANDSHAKE_TIMEOUT, client.read_exact(1)).await??;
     let result = process_login(client, HandshakeType::try_from(bytes[0])?).await;
     drop(permit);
@@ -156,6 +167,13 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
 
 #[cfg(since_244)]
 pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
+    #[cfg(since_647)]
+    let mut permit = if matches!(client.server_io.content, Js5Service::Lobby(_)) {
+        Some(acquire_permit(&mut client, false, &[LoginResponse::IpLimit as u8]).await?)
+    } else {
+        None
+    };
+    #[cfg(before_647)]
     let mut permit = None;
     let mut key_exchanges = 0;
 
@@ -164,17 +182,22 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
         let kind = HandshakeType::try_from(bytes[0])?;
         if permit.is_none() {
             let refusal: &[u8] = match kind {
-                HandshakeType::Js5 => &[],
-                #[cfg(before_647)]
-                HandshakeType::New => &LIMIT_REACHED,
-                _ => &[LoginResponse::TooManyConnections as u8],
+                HandshakeType::InitJs5RemoteConnection => &[],
+                #[cfg(before_530)]
+                HandshakeType::InitGameConnection => &LIMIT_REACHED,
+                _ => &[LoginResponse::IpLimit as u8],
             };
             permit = Some(
-                acquire_permit(&mut client, matches!(kind, HandshakeType::Js5), refusal).await?,
+                acquire_permit(
+                    &mut client,
+                    matches!(kind, HandshakeType::InitJs5RemoteConnection),
+                    refusal,
+                )
+                .await?,
             );
         }
         match kind {
-            HandshakeType::New => {
+            HandshakeType::InitGameConnection => {
                 key_exchanges += 1;
                 if key_exchanges > 3 {
                     bail!("{}: repeated session-key exchanges", client.addr);
@@ -182,24 +205,27 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
                 #[cfg(before_647)]
                 {
                     timeout(HANDSHAKE_TIMEOUT, client.read_exact(1)).await??;
+                    #[cfg(before_530)]
                     let mut reply = key_exchange_reply(PROCEED).to_vec();
+                    #[cfg(since_530)]
+                    let mut reply = vec![PROCEED];
                     reply.extend_from_slice(&make_seed().data);
                     client.write(&reply).await?;
                 }
                 #[cfg(since_647)]
                 client.write(&[0]).await?;
             }
-            HandshakeType::Js5 => {
+            HandshakeType::InitJs5RemoteConnection => {
                 if key_exchanges > 0 {
                     bail!(
                         "{}: cache request after a session-key exchange",
                         client.addr
                     );
                 }
-                #[cfg(before_647)]
+                #[cfg(before_530)]
                 client.write(&[0; 8]).await?;
-                #[cfg(since_647)]
-                {
+                #[cfg(since_530)]
+                let js5 = {
                     #[cfg(before_742)]
                     let current = {
                         let bytes = timeout(HANDSHAKE_TIMEOUT, client.read_exact(4)).await??;
@@ -215,32 +241,55 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
                     };
                     if !current {
                         client
-                            .write(&[LoginResponse::RuneScapeUpdated as u8])
+                            .write(&[LoginResponse::OutOfDateClientVersion as u8])
                             .await?;
                         bail!("{}: js5 wrong revision", client.addr);
                     }
-                    client.server_io.js5 = client
-                        .server_io
-                        .js5_latest
-                        .read()
-                        .unwrap_or_else(PoisonError::into_inner)
-                        .clone();
-                    let prefetches = client.server_io.js5.prefetches();
-                    let mut reply = Packet::new(1 + size_of_val(&prefetches));
-                    reply.p1(0);
-                    for size in prefetches {
-                        reply.p4(size);
+                    let js5 = match &client.server_io.content {
+                        Js5Service::World(latest) => latest
+                            .read()
+                            .unwrap_or_else(PoisonError::into_inner)
+                            .clone(),
+                        #[cfg(since_647)]
+                        Js5Service::Lobby(_) => {
+                            bail!("{}: JS5 requires a content endpoint", client.addr)
+                        }
+                    };
+                    #[cfg(before_647)]
+                    client.write(&[0]).await?;
+                    #[cfg(since_647)]
+                    {
+                        let prefetches = js5.prefetches();
+                        let mut reply = Packet::new(1 + size_of_val(&prefetches));
+                        reply.p1(0);
+                        for size in prefetches {
+                            reply.p4(size);
+                        }
+                        client.write(&reply.data).await?;
                     }
-                    client.write(&reply.data).await?;
-                }
-                break js5_loop(client).await;
+                    js5
+                };
+                break js5_loop(
+                    client,
+                    #[cfg(since_530)]
+                    js5,
+                )
+                .await;
+            }
+            #[cfg(all(since_530, before_647))]
+            HandshakeType::CreateAccount | HandshakeType::CheckName | HandshakeType::Unknown147 => {
+                break refuse_account_service(&mut client, kind).await;
             }
             #[cfg(all(since_647, before_742))]
-            HandshakeType::CreateAccount => break create_account(&mut client).await,
-            #[cfg(all(since_647, before_742))]
-            HandshakeType::CheckName => break check_name(&mut client).await,
+            HandshakeType::CreateAccount | HandshakeType::CheckName => {
+                break refuse_account_service(&mut client).await;
+            }
+            #[cfg(all(since_530, before_647))]
+            HandshakeType::WorldSelect => break world_select(&mut client).await,
+            #[cfg(all(since_530, before_647))]
+            HandshakeType::WorldList => break world_list(&mut client).await,
             kind => {
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 if key_exchanges == 0 {
                     bail!("{}: login before service handshake", client.addr);
                 }
@@ -254,9 +303,9 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
 
 async fn read_login_block(client: &mut Socket, max: usize) -> anyhow::Result<Packet> {
     timeout(HANDSHAKE_TIMEOUT, async {
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let len = client.read_exact(1).await?[0] as usize;
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let len = {
             let bytes = client.read_exact(2).await?;
             u16::from_be_bytes([bytes[0], bytes[1]]) as usize
@@ -270,17 +319,42 @@ async fn read_login_block(client: &mut Socket, max: usize) -> anyhow::Result<Pac
 }
 
 async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Result<()> {
+    #[cfg(since_647)]
+    if matches!(kind, HandshakeType::LobbyLogin)
+        != matches!(client.server_io.content, Js5Service::Lobby(_))
+    {
+        client.write(&[LoginResponse::BadSession as u8]).await?;
+        return Ok(());
+    }
     let buf = read_login_block(&mut client, LOGIN_MAX_PAYLOAD).await?;
     let login = LoginBlock::decode(
         buf,
         client.server_io.rsa,
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         client.server_io.cache.read(|cache| cache.crc_buffer32),
         #[cfg(since_647)]
-        matches!(kind, HandshakeType::Lobby),
+        matches!(kind, HandshakeType::LobbyLogin),
     );
     #[cfg(since_647)]
-    let login = login.map_err(|_| LoginResponse::InvalidCredentials);
+    let login = login.map_err(|_| LoginResponse::BadCredentials);
+    #[cfg(since_530)]
+    let login = login.and_then(|login| {
+        let current = match &client.server_io.content {
+            Js5Service::World(latest) => login.archive_crcs_match(
+                latest
+                    .read()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .archive_crcs(),
+            ),
+            #[cfg(since_647)]
+            Js5Service::Lobby(crcs) => login.archive_crcs_match(crcs),
+        };
+        if current {
+            Ok(login)
+        } else {
+            Err(LoginResponse::OutOfDateClientVersion)
+        }
+    });
     let login = match login {
         Ok(login) => login,
         Err(response) => {
@@ -289,19 +363,12 @@ async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Resul
         }
     };
     #[cfg(before_647)]
-    if !rs_db::is_typeable_password(&login.password) {
-        client
-            .write(&[LoginResponse::InvalidCredentials as u8])
-            .await?;
+    if !is_typeable_password(&login.password) {
+        client.write(&[LoginResponse::BadCredentials as u8]).await?;
         bail!("{}: invalid password", client.addr);
     }
 
     let isaac = IsaacPair::from_client_seeds(&login.seed);
-    #[cfg(since_647)]
-    let lobby = matches!(kind, HandshakeType::Lobby);
-    #[cfg(since_647)]
-    let world = world_id(&client).or_else(|e| if lobby { Err(e) } else { Ok(0) })?;
-
     let ClientIO {
         handle,
         packet_tx,
@@ -325,12 +392,10 @@ async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Resul
             #[cfg(since_742)]
             reconnect: login.reconnect,
             device: take(&mut client.device),
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             display_mode: login.settings.window_mode,
             #[cfg(since_647)]
-            lobby,
-            #[cfg(since_647)]
-            world,
+            client_session: login.client_session,
         })
         .is_err()
     {
@@ -347,50 +412,67 @@ async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Resul
     .await
 }
 
-#[cfg(since_647)]
-fn world_id(client: &Socket) -> anyhow::Result<u16> {
-    let SocketType::Tcp(stream) = &client.socket_type else {
-        bail!("647 lobby requires a TCP connection");
-    };
-    stream
-        .local_addr()?
-        .port()
-        .checked_sub(40000)
-        .filter(|id| (1..=15535).contains(id))
-        .ok_or_else(|| anyhow!("invalid 647 world port"))
+#[cfg(all(since_530, before_647))]
+async fn skip_service_block(client: &mut Socket) -> anyhow::Result<()> {
+    timeout(HANDSHAKE_TIMEOUT, async {
+        let len = client.read_exact(1).await?[0] as usize;
+        client.read_exact(len).await
+    })
+    .await??;
+    Ok(())
 }
 
-#[cfg(all(since_647, before_742))]
-async fn create_account(client: &mut Socket) -> anyhow::Result<()> {
-    let request = async {
-        let payload = read_login_block(client, CREATE_ACCOUNT_MAX_PAYLOAD).await?;
-        CreateAccountRequest::decode(payload, client.server_io.rsa)
-            .map_err(|e| anyhow!("{}: create-account decode failed: {e:?}", client.addr))
+/// Accounts are made on the website, so every account service (530's 147
+/// is the date of birth and country check) is refused. The request is read
+/// first: closing over unread bytes resets the connection, and the client
+/// loses the reply.
+#[cfg(all(since_530, before_742))]
+async fn refuse_account_service(
+    client: &mut Socket,
+    #[cfg(before_647)] kind: HandshakeType,
+) -> anyhow::Result<()> {
+    #[cfg(before_647)]
+    match kind {
+        HandshakeType::CheckName => {
+            timeout(HANDSHAKE_TIMEOUT, client.read_exact(8)).await??;
+        }
+        HandshakeType::Unknown147 => {
+            timeout(HANDSHAKE_TIMEOUT, client.read_exact(6)).await??;
+        }
+        _ => skip_service_block(client).await?,
     }
-    .await;
+    #[cfg(since_647)]
+    read_login_block(client, ACCOUNT_SERVICE_MAX_PAYLOAD).await?;
+    client.write(&[ACCOUNT_SERVICE_OFFLINE]).await
+}
+
+/// Sends the client to this world. The login that follows checks its
+/// credentials.
+#[cfg(all(since_530, before_647))]
+async fn world_select(client: &mut Socket) -> anyhow::Result<()> {
+    skip_service_block(client).await?;
     client
-        .write(&[CreateAccountResponse::ServerOffline as u8])
-        .await?;
-    request?;
-    Ok(())
+        .write(&world_select_reply(client.server_io.world.id))
+        .await
 }
 
-#[cfg(all(since_647, before_742))]
-async fn check_name(client: &mut Socket) -> anyhow::Result<()> {
-    let request = async {
-        let payload = read_login_block(client, CHECK_NAME_MAX_PAYLOAD).await?;
-        CheckNameRequest::decode(payload, client.server_io.rsa)
-            .map_err(|e| anyhow!("{}: check-name decode failed: {e:?}", client.addr))
-    }
-    .await;
-    let response = if request.is_ok() {
-        CheckEmailResponse::ErrorContactingServer
-    } else {
-        CheckEmailResponse::UnexpectedServerResponse
+/// This world alone, at the address the client reached it on: the client
+/// logs in to the host and world the list gives.
+#[cfg(all(since_530, before_647))]
+async fn world_list(client: &mut Socket) -> anyhow::Result<()> {
+    let checksum = timeout(HANDSHAKE_TIMEOUT, client.read_exact(4)).await??;
+    let stream = match &client.socket_type {
+        SocketType::Tcp(stream) => stream,
+        SocketType::WebSocket(ws) => ws.get_ref(),
     };
-    client.write(&[response as u8]).await?;
-    request?;
-    Ok(())
+    let list = WorldList::new(&[WorldEntry {
+        address: stream.local_addr()?.ip().to_canonical().to_string(),
+        players: client.server_io.tick_stats.borrow().player_count as u16,
+        ..client.server_io.world.clone()
+    }]);
+    client
+        .write(&list.service_reply(Packet::from(checksum).g4s()))
+        .await
 }
 
 #[cfg(since_244)]
@@ -405,10 +487,10 @@ const REQUEST_LEN: usize = 4;
 const REQUEST_LEN: usize = 6;
 
 #[cfg(since_244)]
-async fn js5_loop(mut client: Socket) -> anyhow::Result<()> {
+async fn js5_loop(mut client: Socket, #[cfg(since_530)] js5: Js5Cache) -> anyhow::Result<()> {
     let mut queues: [VecDeque<(u8, Js5Group)>; 3] = Default::default();
     let mut partial = Vec::new();
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     let mut xor = 0;
     loop {
         let bytes = if queues.iter().all(|q| q.is_empty()) {
@@ -432,7 +514,7 @@ async fn js5_loop(mut client: Socket) -> anyhow::Result<()> {
                 &mut queues,
                 &mut partial,
                 &bytes,
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 &mut xor,
             )? {
                 return Ok(());
@@ -441,15 +523,17 @@ async fn js5_loop(mut client: Socket) -> anyhow::Result<()> {
         }
         if let Some(priority) = queues.iter().position(|q| !q.is_empty()) {
             let (archive, file) = queues[priority].pop_front().unwrap();
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             let urgent = priority == 0;
             let send = send_js5_file(
                 &mut client,
+                #[cfg(since_530)]
+                &js5,
                 archive,
                 file,
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 urgent,
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 xor,
             );
             match timeout(JS5_SEND_TIMEOUT, send).await {
@@ -466,13 +550,13 @@ fn enqueue_requests(
     queues: &mut [VecDeque<(u8, Js5Group)>; 3],
     partial: &mut Vec<u8>,
     bytes: &[u8],
-    #[cfg(since_647)] xor: &mut u8,
+    #[cfg(since_530)] xor: &mut u8,
 ) -> anyhow::Result<bool> {
     partial.extend_from_slice(bytes);
     let complete = partial.len() - partial.len() % REQUEST_LEN;
     for request in partial[..complete].as_chunks::<REQUEST_LEN>().0 {
         let (a, b) = (request[0], request[1]);
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let (archive, file, priority) = {
             let (c, d) = (request[2], request[3]);
             let priority = match d {
@@ -487,7 +571,7 @@ fn enqueue_requests(
             }
             (a, u16::from_be_bytes([b, c]), priority)
         };
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let (archive, file, priority) = match a {
             0 | 1 => (
                 b,
@@ -511,22 +595,25 @@ fn enqueue_requests(
     Ok(true)
 }
 
-#[cfg(since_647)]
+#[cfg(since_530)]
 async fn send_js5_file(
     client: &mut Socket,
+    js5: &Js5Cache,
     archive: u8,
     file: Js5Group,
     urgent: bool,
     xor: u8,
 ) -> anyhow::Result<()> {
-    let data = client.server_io.js5.get(archive, file).unwrap_or_else(|| {
-        warn!("JS5 missing: archive={archive} group={file}");
-        &[0; 5]
+    let data = js5.get(archive, file)?.unwrap_or_else(|| {
+        if !js5.is_absent(archive, file) {
+            warn!("JS5 missing: archive={archive} group={file}");
+        }
+        vec![0; 5]
     });
     let reply = Js5Response {
         archive,
         group: file,
-        data,
+        data: &data,
     };
     let mut buf = Packet::new(reply.encoded_size());
     reply.encode(&mut buf, urgent);
@@ -538,7 +625,7 @@ async fn send_js5_file(
     client.write(&buf.data[..buf.pos]).await
 }
 
-#[cfg(all(since_244, before_647))]
+#[cfg(all(since_244, before_530))]
 async fn send_js5_file(client: &mut Socket, archive: u8, file: u16) -> anyhow::Result<()> {
     let buf = client.server_io.cache.read(|cache| {
         let data = cache
@@ -618,11 +705,11 @@ mod tests {
     #[test]
     fn cache_requests_keep_priority_and_partial_frames() {
         let addr = "127.0.0.1:1".parse().unwrap();
-        #[cfg(before_647)]
+        #[cfg(before_530)]
         let bytes = [
             0, 0, 11, 0, 1, 0, 12, 2, 0, 0, 0, 10, 2, 0, 13, 1, 3, 0, 14, 2,
         ];
-        #[cfg(all(since_647, before_742))]
+        #[cfg(all(since_530, before_742))]
         let bytes = [
             0, 0, 0, 11, 1, 1, 0, 12, 2, 0, 0, 0, 4, 42, 0, 0, 1, 3, 0, 14,
         ];
@@ -634,7 +721,7 @@ mod tests {
         for size in 1..=bytes.len() {
             let mut queues = Default::default();
             let mut partial = Vec::new();
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             let mut xor = 0;
             for chunk in bytes.chunks(size) {
                 assert!(
@@ -643,7 +730,7 @@ mod tests {
                         &mut queues,
                         &mut partial,
                         chunk,
-                        #[cfg(since_647)]
+                        #[cfg(since_530)]
                         &mut xor,
                     )
                     .unwrap()
@@ -651,12 +738,12 @@ mod tests {
             }
             assert!(partial.is_empty());
             assert_eq!(queues[0], [(1, 12), (3, 14)]);
-            #[cfg(before_647)]
+            #[cfg(before_530)]
             {
                 assert_eq!(queues[1], [(2, 13)]);
                 assert_eq!(queues[2], [(0, 11)]);
             }
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             {
                 assert_eq!(queues[1], [(0, 11)]);
                 assert!(queues[2].is_empty());
@@ -678,7 +765,7 @@ mod tests {
         ] {
             let mut queues = Default::default();
             let mut partial = Vec::new();
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             let mut xor = 0;
             assert!(
                 enqueue_requests(
@@ -686,7 +773,7 @@ mod tests {
                     &mut queues,
                     &mut partial,
                     &bytes,
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     &mut xor,
                 )
                 .is_err()
