@@ -221,6 +221,10 @@ if_setevents(topstat_lore:spell_icon, 0, 0, ^no_op, $target, 0, false, false);
 // The orb's own "Follower Details" turns to tab 95 the same way (clientscript
 // lore_switchside_op(95, ...) sets the client's selected side).
 if_settabactive(95);
+// inv 530 goes to the client with the panel, which keeps it up to date while a familiar is out:
+// Items Kept on Death reads it (cache 786, [proc,script4592]). The panel's backdrop takes no
+// clicks.
+inv_transmit(lore_bob, lore_stats_side:com_0);
 
 // The familiar's clock: every 30 seconds, as the hourglass counts.
 // 2011's:
@@ -317,8 +321,9 @@ mes("You use your remaining pouch to renew your familiar.");
 // Call Follower: the familiar comes to the player's side.
 // 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): the familiar reappears at the
 // player's side.
-// Void's, unconfirmed: the line when it does not fit, and the summon graphic on a call
-// (Summoning.kt, callFollower).
+// 2011's: NeKyVDCaLpA 2011-04-27 @78: the line when it does not fit (a war tortoise called into a
+// small hut; that the click was Call Follower is inferred).
+// Void's, unconfirmed: the summon graphic on a call (Summoning.kt, callFollower).
 // Not here: a call in a multi-combat area also sets the familiar on the player's foe (KB, Nov
 // 2011); that is familiar combat, the skill's later work.
 [proc,lore_call]
@@ -330,7 +335,7 @@ if (npc_finduid(%follower_uid) = false) {
 }
 def_coord $to = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
 if ($to = null) {
-    mes("Your familiar is too large to fit in the area you are standing in. Move into a larger space and try again.");
+    mes("Your familiar is too large to fit into the area you are standing in. Move into a larger space and try again.");
     return;
 }
 npc_tele($to);
@@ -362,8 +367,12 @@ if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
 if (~lore_has_familiar = false) {
     return;
 }
+// A beast of burden's load falls where it stood (lore_bob.rs2).
 if (npc_finduid(%follower_uid) = true) {
+    ~lore_bob_drop(npc_coord);
     npc_del;
+} else {
+    ~lore_bob_drop(coord);
 }
 %follower_uid = null;
 // 2011's: cache 786: clientscript 2471 (lore_hide_topstat) hides the orb's special icon and
