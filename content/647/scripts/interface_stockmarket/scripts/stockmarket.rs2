@@ -18,6 +18,11 @@
 %varplayer_1113 = -1;
 ~stockmarket_transmit_collect(stockmarket:offersummary0, stockmarket:offersummary1, stockmarket:offersummary2, stockmarket:offersummary3, stockmarket:offersummary4, stockmarket:offersummary5);
 if_openmain(stockmarket);
+// The cache shows the box "Warning: You're trying to sell an item for far
+// less than its guide price!" (stockmarket:warning_layer) over the sell page
+// from the start. It shows only when Confirm triggers it
+// (stockmarket_offers.rs2), so it is hidden each time the exchange opens.
+~stockmarket_unwarn;
 // An offer page's two box spaces: their options are the client's
 // (proc 593, sm_updaterunninglayer); stockmarket_collect.rs2.
 if_setevents(stockmarket:offercollect_a, -1, -1, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);

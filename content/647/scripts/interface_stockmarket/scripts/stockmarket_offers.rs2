@@ -76,6 +76,7 @@ if (stockmarket_isofferempty($slot) = false) {
 %varplayer_1111 = 1;
 %varplayer_1110 = 0;
 %varplayer_1113 = $type;
+~stockmarket_unwarn;
 return(true);
 
 // Buy opens the item search with the empty buy page (2011 wiki
@@ -158,14 +159,46 @@ if (stockmarket_guideprice($obj) = -1) {
 // The page's obj: its examine text, its guide price, then the obj (the
 // window redraws on 1109, and reads 1114 then).
 [proc,stockmarket_setobj](obj $obj)
+~stockmarket_unwarn;
 if_settext(stockmarket:offeritem_desc, oc_desc($obj));
 %varplayer_1114 = stockmarket_guideprice($obj);
 %varplayer_1109 = $obj;
+
+// The box "Warning: You're trying to sell an item for far less than its
+// guide price!" (stockmarket:warning_layer), shown by Confirm on a sell
+// offer (above): its button, "Dismiss" (op "Ok"), closes it.
+[if_button1,stockmarket:dismiss_button]
+if_sethide(stockmarket:warning_layer, true);
+
+// The box closed, and the next Confirm free to warn: a new offer page, a
+// new obj on it, the summary, and the exchange opening.
+[proc,stockmarket_unwarn]
+%stockmarket_warned = 0;
+if_sethide(stockmarket:warning_layer, true);
+
+// Whether a sell at $price each is far below $obj's guide price, for the
+// warning: under half of it (RuneScape Wiki "Prices", from December 2012:
+// "If your selling price is less than 50% of the guide price, a message will
+// pop up before your sell order goes through"), for an obj whose guide price
+// is at least 10,000 gp. 2011 did not warn on a cheap obj: May 2011 sells
+// Pure essence at 1 gp, its guide price 104 gp, with no box (-Gn-5jo_nAI @
+// 118-120, 2011-05-22), and 2012's chat line says "an expensive item". The
+// 10,000 gp line is not sourced: no source gives 2011's.
+[proc,stockmarket_far_below_guide](obj $obj, int $price)(boolean)
+def_int $guide = stockmarket_guideprice($obj);
+if ($guide < 10000) {
+    return(false);
+}
+if (calc($guide - $price) > $price) {
+    return(true);
+}
+return(false);
 
 // Back (clientscript 591, stockmarket_choosecancel), to the summary.
 [if_button1,stockmarket:backbutton] ~stockmarket_summary;
 
 [proc,stockmarket_summary]
+~stockmarket_unwarn;
 ~stockmarket_closesearch;
 ~stockmarket_closeside;
 %varplayer_1112 = -1;
@@ -379,6 +412,17 @@ if (%varplayer_1113 = 0) {
         $noted = inv_total(inv, $cert);
     }
     if ($count > $held & calc($count - $held) > $noted) {
+        return;
+    }
+    if (%stockmarket_warned = 0 & ~stockmarket_far_below_guide($obj, $price) = true) {
+        // The offer is not placed. Dismiss closes the box, the page stays
+        // as it was, and Confirm again places the offer with no second
+        // warning (CRKhaGQVVBM @ 19-26, 2012-06-20: an Abyssal whip, guide
+        // price 614,074 gp, offered at 1 gp). 2012 also says in chat
+        // "Warning: you're trying to sell an expensive item for far less
+        // than it's worth."; no 2011 source has that line, so it isn't sent.
+        %stockmarket_warned = 1;
+        if_sethide(stockmarket:warning_layer, false);
         return;
     }
     def_int $from_obj = min($count, $held);
