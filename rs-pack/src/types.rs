@@ -1019,7 +1019,11 @@ impl IfEvents {
     ) -> Self {
         Self(
             ((ops as u32 & Self::OPS_MASK) << Self::OPS_SHIFT)
-                | if ops & Self::OPS_PAUSE != 0 { Self::PAUSE } else { 0 }
+                | if ops & Self::OPS_PAUSE != 0 {
+                    Self::PAUSE
+                } else {
+                    0
+                }
                 | ((targets as u32 & Self::TARGETS_MASK) << Self::TARGETS_SHIFT)
                 | ((depth as u32 & Self::DRAG_DEPTH_MASK) << Self::DRAG_DEPTH_SHIFT)
                 | if allow_drag { Self::DROP_TARGET } else { 0 }

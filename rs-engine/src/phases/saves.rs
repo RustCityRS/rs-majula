@@ -112,7 +112,10 @@ impl Engine {
                     #[cfg(all(since_647, before_742))]
                     if let Some(tx) = &self.db_tx {
                         let coins = crate::stockmarket::coins();
-                        let _ = tx.send(crate::clients::client_db::DbRequest::StockmarketMatchBook { coins });
+                        let _ =
+                            tx.send(crate::clients::client_db::DbRequest::StockmarketMatchBook {
+                                coins,
+                            });
                     }
                     let failed: Vec<u64> = self
                         .logout_saves

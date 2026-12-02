@@ -348,7 +348,13 @@ fn a_trade_shown_on_the_tick_a_script_takes_from_the_box_keeps_the_take() {
         assert_eq!(shown.collect, [Some((COAL, 10)), None]);
         assert_eq!(shown.offer.unwrap().completed_count, 40);
         let (row, file) = engine.harness_saved_stockmarket(client.pid).unwrap();
-        assert_eq!((row[0].collect, file[0].collect), (shown.collect, shown.collect));
-        assert!(engine.harness_stockmarket_save_due(client.pid), "the take, to save");
+        assert_eq!(
+            (row[0].collect, file[0].collect),
+            (shown.collect, shown.collect)
+        );
+        assert!(
+            engine.harness_stockmarket_save_due(client.pid),
+            "the take, to save"
+        );
     });
 }

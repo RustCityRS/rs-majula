@@ -136,7 +136,10 @@ impl Engine {
         {
             let mut book = active.stockmarket_book.clone();
             book.ops = active.stockmarket_ops_now(crate::stockmarket::collect_invs(self.cache));
-            book.last_op = book.ops.last().map_or(book.last_op, |(n, _)| (*n).max(book.last_op));
+            book.last_op = book
+                .ops
+                .last()
+                .map_or(book.last_op, |(n, _)| (*n).max(book.last_op));
             profile.stockmarket = book;
         }
         profile

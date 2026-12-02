@@ -104,7 +104,12 @@ fn box_empty(slot: &StockmarketSlot) -> bool {
 
 /// Applies one step to `slots` (the player's, any order). `coins` is the
 /// coins obj. A placed offer gets `seq`, its place in the book's order.
-pub fn apply(slots: &mut Vec<StockmarketSlot>, op: &StockmarketOp, coins: i32, seq: i64) -> Applied {
+pub fn apply(
+    slots: &mut Vec<StockmarketSlot>,
+    op: &StockmarketOp,
+    coins: i32,
+    seq: i64,
+) -> Applied {
     let at = slots.iter().position(|s| s.slot == op.slot());
     match *op {
         StockmarketOp::Place {
@@ -145,7 +150,10 @@ pub fn apply(slots: &mut Vec<StockmarketSlot>, op: &StockmarketOp, coins: i32, s
             let (obj, n) = if s.state & SELL == SELL {
                 (s.obj, left)
             } else {
-                (coins, (left as i64 * s.price as i64).min(i32::MAX as i64) as i32)
+                (
+                    coins,
+                    (left as i64 * s.price as i64).min(i32::MAX as i64) as i32,
+                )
             };
             if n > 0 && !put(&mut s.collect_objs, &mut s.collect_counts, obj, n) {
                 return Applied::Nothing;
@@ -187,7 +195,11 @@ pub fn crosses(new: &StockmarketSlot, resting: &StockmarketSlot) -> bool {
     if !trading(new) || !trading(resting) || new.obj != resting.obj || sell(new) == sell(resting) {
         return false;
     }
-    let (buy, sale) = if sell(new) { (resting, new) } else { (new, resting) };
+    let (buy, sale) = if sell(new) {
+        (resting, new)
+    } else {
+        (new, resting)
+    };
     buy.price >= sale.price && remaining(new) > 0 && remaining(resting) > 0
 }
 
@@ -261,7 +273,14 @@ mod tests {
     const COINS: i32 = 995;
     const COAL: i32 = 453;
 
-    fn place(slots: &mut Vec<StockmarketSlot>, slot: i16, sell: bool, count: i32, price: i32, seq: i64) {
+    fn place(
+        slots: &mut Vec<StockmarketSlot>,
+        slot: i16,
+        sell: bool,
+        count: i32,
+        price: i32,
+        seq: i64,
+    ) {
         let op = StockmarketOp::Place {
             slot,
             sell,
@@ -287,10 +306,23 @@ mod tests {
         place(&mut buyer, 0, false, 4, 214, 2);
         assert!(crosses(&buyer[0], &seller[0]));
         let t = trade(&mut buyer[0], &mut seller[0], COINS);
-        assert_eq!(t, Trade { count: 4, price: 200 });
+        assert_eq!(
+            t,
+            Trade {
+                count: 4,
+                price: 200
+            }
+        );
         assert_eq!(buyer[0].state, status::FINISHED);
-        assert_eq!((buyer[0].completed_count, buyer[0].completed_gold), (4, 800));
-        assert_eq!(boxed(&buyer[0]), [(COINS, 56), (COAL, 4)], "change, then the coal");
+        assert_eq!(
+            (buyer[0].completed_count, buyer[0].completed_gold),
+            (4, 800)
+        );
+        assert_eq!(
+            boxed(&buyer[0]),
+            [(COINS, 56), (COAL, 4)],
+            "change, then the coal"
+        );
         assert_eq!(seller[0].state, status::TRADING | SELL, "6 still to sell");
         assert_eq!(boxed(&seller[0]), [(COINS, 800), (-1, 0)]);
     }
@@ -311,7 +343,10 @@ mod tests {
         let (mut a, mut b) = (Vec::new(), Vec::new());
         place(&mut a, 0, true, 5, 300, 1);
         place(&mut b, 0, false, 5, 299, 2);
-        assert!(!crosses(&b[0], &a[0]), "buying for less than the seller asks");
+        assert!(
+            !crosses(&b[0], &a[0]),
+            "buying for less than the seller asks"
+        );
         place(&mut a, 1, false, 5, 300, 3);
         assert!(!crosses(&b[0], &a[1]), "two buys");
     }
@@ -321,7 +356,10 @@ mod tests {
         let mut s = Vec::new();
         place(&mut s, 2, false, 100, 200, 1);
         s[0].completed_count = 30;
-        assert_eq!(apply(&mut s, &StockmarketOp::Abort { slot: 2 }, COINS, 0), Applied::Changed);
+        assert_eq!(
+            apply(&mut s, &StockmarketOp::Abort { slot: 2 }, COINS, 0),
+            Applied::Changed
+        );
         assert_eq!(s[0].state, status::FINISHED);
         assert_eq!(boxed(&s[0]), [(COINS, 14_000), (-1, 0)]);
         assert_eq!(
@@ -336,8 +374,16 @@ mod tests {
         let mut s = Vec::new();
         place(&mut s, 1, true, 3, 100, 1);
         apply(&mut s, &StockmarketOp::Abort { slot: 1 }, COINS, 0);
-        let take = |count| StockmarketOp::Take { slot: 1, obj: COAL, count };
-        assert_eq!(apply(&mut s, &take(5), COINS, 0), Applied::Cleared, "takes only what is there");
+        let take = |count| StockmarketOp::Take {
+            slot: 1,
+            obj: COAL,
+            count,
+        };
+        assert_eq!(
+            apply(&mut s, &take(5), COINS, 0),
+            Applied::Cleared,
+            "takes only what is there"
+        );
         assert!(s.is_empty());
         assert_eq!(apply(&mut s, &take(1), COINS, 0), Applied::Nothing);
     }
@@ -350,12 +396,19 @@ mod tests {
         place(&mut book, 1, true, 3, 190, 2);
         place(&mut book, 2, false, 4, 220, 3);
         assert_eq!(match_offers(&mut book, COINS), [0, 1, 2]);
-        assert_eq!(book[0].completed_count, 3, "the older seller first, though dearer");
+        assert_eq!(
+            book[0].completed_count, 3,
+            "the older seller first, though dearer"
+        );
         assert_eq!(book[1].completed_count, 1);
         assert_eq!(book[2].completed_count, 4);
         assert_eq!(book[2].completed_gold, 3 * 210 + 190);
         assert_eq!(boxed(&book[2]), [(COINS, 3 * 10 + 30), (COAL, 4)]);
-        assert_eq!(match_offers(&mut book, COINS), Vec::<usize>::new(), "nothing left to cross");
+        assert_eq!(
+            match_offers(&mut book, COINS),
+            Vec::<usize>::new(),
+            "nothing left to cross"
+        );
     }
 
     #[test]

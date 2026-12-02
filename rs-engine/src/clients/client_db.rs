@@ -786,7 +786,10 @@ async fn serve(
             response_tx.clone(),
             listening_tx,
         ))));
-        if !matches!(timeout(Duration::from_secs(10), listening).await, Ok(Ok(()))) {
+        if !matches!(
+            timeout(Duration::from_secs(10), listening).await,
+            Ok(Ok(()))
+        ) {
             *stockmarket = None;
             return Served::Retry(Duration::from_secs(5));
         }
@@ -1086,7 +1089,11 @@ async fn run_requests(
                         if !logout
                             && (save.stockmarket.is_some() || !save.stockmarket_ops.is_empty()) =>
                     {
-                        db.stockmarket_state(user37).await.ok().flatten().map(Box::new)
+                        db.stockmarket_state(user37)
+                            .await
+                            .ok()
+                            .flatten()
+                            .map(Box::new)
                     }
                     _ => None,
                 };
@@ -1189,7 +1196,10 @@ async fn run_requests(
             DbRequest::StockmarketMatchBook { coins } => {
                 let traded = db.stockmarket_match_book(coins).await?;
                 if traded > 0 {
-                    info!("Grand Exchange: offers of {} objs traded at connect", traded);
+                    info!(
+                        "Grand Exchange: offers of {} objs traded at connect",
+                        traded
+                    );
                 }
             }
             DbRequest::MoreSuggestions { user37 } => {
@@ -2475,7 +2485,11 @@ mod tests {
             two.write_stockmarket(vec![abort], false).await,
             (SaveOutcome::NotOwner, None)
         );
-        assert_eq!(rows().await, [(2, 453, 0)], "world 2 changed world 1's offer");
+        assert_eq!(
+            rows().await,
+            [(2, 453, 0)],
+            "world 2 changed world 1's offer"
+        );
 
         // A world restarting writes nothing.
         drop(two.tx);
@@ -2500,11 +2514,17 @@ mod tests {
             stockmarket_coins: 995,
             ..PlayerSave::default()
         };
-        assert_eq!(db.store_save(77, 2, &buy).await.unwrap(), SaveResult::Stored);
+        assert_eq!(
+            db.store_save(77, 2, &buy).await.unwrap(),
+            SaveResult::Stored
+        );
         let (user37, traded) = one.notice().await;
         assert_eq!(user37, to_userhash(HOPPER));
         assert_eq!(
-            (traded.slots[0].completed_count, traded.slots[0].completed_gold),
+            (
+                traded.slots[0].completed_count,
+                traded.slots[0].completed_gold
+            ),
             (400, 400 * 228),
             "at hopper's price, the earlier offer's"
         );

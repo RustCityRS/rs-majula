@@ -120,7 +120,11 @@ pub(crate) async fn store_stockmarket(
 }
 
 /// Writes one slot, with a new `rev`.
-async fn write_slot(conn: &mut PgConnection, player_id: i64, s: &StockmarketSlot) -> Result<(), Error> {
+async fn write_slot(
+    conn: &mut PgConnection,
+    player_id: i64,
+    s: &StockmarketSlot,
+) -> Result<(), Error> {
     sqlx::query(
         "INSERT INTO stockmarket_slots (player_id, slot, state, obj, price, count,
              completed_count, completed_gold, seq, collect_objs, collect_counts, rev)
@@ -184,7 +188,9 @@ pub(crate) async fn apply_stockmarket(
     };
     if coins < 0 {
         // Refunds and trades pay in coins: never write a box without them.
-        return Err(Error::Protocol("stockmarket steps without the coins obj".into()));
+        return Err(Error::Protocol(
+            "stockmarket steps without the coins obj".into(),
+        ));
     }
 
     // The objs these steps touch, locked in order before any offer row is
@@ -225,7 +231,10 @@ pub(crate) async fn apply_stockmarket(
             // finished first: nothing to do.
             Applied::Nothing => continue,
             Applied::Changed | Applied::Placed => {
-                let row = rows.iter().find(|s| s.slot == op.slot()).expect("the slot stepped on");
+                let row = rows
+                    .iter()
+                    .find(|s| s.slot == op.slot())
+                    .expect("the slot stepped on");
                 write_slot(conn, player_id, row).await?;
             }
             Applied::Cleared => {
@@ -285,7 +294,10 @@ async fn match_obj(conn: &mut PgConnection, obj: i32, coins: i32) -> Result<BTre
 /// Tells every world that players `players`' offers have traded:
 /// `pg_notify('stockmarket', <name hash>)`, sent when the transaction
 /// commits. The world that holds a player reads their slots again.
-async fn notify(conn: &mut PgConnection, players: impl IntoIterator<Item = i64>) -> Result<(), Error> {
+async fn notify(
+    conn: &mut PgConnection,
+    players: impl IntoIterator<Item = i64>,
+) -> Result<(), Error> {
     for player_id in players {
         sqlx::query("SELECT pg_notify('stockmarket', name_hash::text) FROM players WHERE id = $1")
             .bind(player_id)
@@ -340,7 +352,10 @@ impl Db {
 
     /// The Grand Exchange slots of the player with `name_hash`, as the book
     /// has them now, or `None` for no such player.
-    pub async fn stockmarket_state(&self, name_hash: u64) -> Result<Option<StockmarketState>, Error> {
+    pub async fn stockmarket_state(
+        &self,
+        name_hash: u64,
+    ) -> Result<Option<StockmarketState>, Error> {
         // One snapshot: the slots and their revs as of one moment.
         let mut tx = self.pool.begin().await?;
         sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
@@ -363,7 +378,9 @@ impl Db {
     /// without matching). Returns how many objs traded.
     pub async fn stockmarket_match_book(&self, coins: i32) -> Result<usize, Error> {
         if coins < 0 {
-            return Err(Error::Protocol("stockmarket matching without the coins obj".into()));
+            return Err(Error::Protocol(
+                "stockmarket matching without the coins obj".into(),
+            ));
         }
         let objs: Vec<i32> = sqlx::query_scalar(
             "SELECT DISTINCT obj FROM stockmarket_slots WHERE state & 7 = $1 ORDER BY obj",

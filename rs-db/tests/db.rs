@@ -4705,25 +4705,45 @@ async fn a_players_steps_go_with_their_save(pool: PgPool) {
         (1, place(1, true, COAL, 1000, 228)),
         (2, place(4, false, 1333, 1, 15_000)),
     ];
-    assert_eq!(db.store_save(42, 1, &steps(&placed)).await.unwrap(), SaveResult::Stored);
+    assert_eq!(
+        db.store_save(42, 1, &steps(&placed)).await.unwrap(),
+        SaveResult::Stored
+    );
     let held = book(&db, 42).await;
     assert_eq!(held.op_seq, 2);
-    assert_eq!(held.slots.iter().map(|s| s.slot).collect::<Vec<_>>(), [1, 4]);
+    assert_eq!(
+        held.slots.iter().map(|s| s.slot).collect::<Vec<_>>(),
+        [1, 4]
+    );
     let coal = &held.slots[0];
-    assert_eq!((coal.state, coal.obj, coal.count, coal.price), (2 | 8, COAL, 1000, 228));
-    assert!(coal.seq >= 10_000_000_000_000, "the book's order, after any older offer");
+    assert_eq!(
+        (coal.state, coal.obj, coal.count, coal.price),
+        (2 | 8, COAL, 1000, 228)
+    );
+    assert!(
+        coal.seq >= 10_000_000_000_000,
+        "the book's order, after any older offer"
+    );
     assert!(held.slots[1].seq > coal.seq, "placed after");
-    assert_eq!(db.load_save(42).await.unwrap().unwrap().stockmarket, Some(held.slots.clone()));
+    assert_eq!(
+        db.load_save(42).await.unwrap().unwrap().stockmarket,
+        Some(held.slots.clone())
+    );
 
     // World 2 doesn't hold the session: refused, and nothing is applied.
     assert_eq!(
-        db.store_save(42, 2, &steps(&[(3, Abort { slot: 1 })])).await.unwrap(),
+        db.store_save(42, 2, &steps(&[(3, Abort { slot: 1 })]))
+            .await
+            .unwrap(),
         SaveResult::NotOwner
     );
     assert_eq!(book(&db, 42).await.slots, held.slots);
 
     // A save without steps leaves them, and the next login reads them.
-    assert_eq!(db.store_logout_save(42, 1, &save()).await.unwrap(), SaveResult::Stored);
+    assert_eq!(
+        db.store_logout_save(42, 1, &save()).await.unwrap(),
+        SaveResult::Stored
+    );
     match db.claim_session(42, 2, 60).await.unwrap() {
         Claim::Claimed {
             save: Some(save), ..
@@ -4737,26 +4757,47 @@ async fn a_players_steps_go_with_their_save(pool: PgPool) {
 
     // Sent again with a new step (its answer was lost): only the new step.
     let again = [placed[0], placed[1], (3, Abort { slot: 1 })];
-    assert_eq!(db.store_save(42, 2, &steps(&again)).await.unwrap(), SaveResult::Stored);
+    assert_eq!(
+        db.store_save(42, 2, &steps(&again)).await.unwrap(),
+        SaveResult::Stored
+    );
     let aborted = book(&db, 42).await;
     assert_eq!(aborted.op_seq, 3);
     assert_eq!(aborted.slots.len(), 2, "no offer placed twice");
     assert_eq!(aborted.slots[0].state, 5 | 8);
-    assert_eq!(boxed(&aborted.slots[0]), [(COAL, 1000), (-1, 0)], "the coal back");
+    assert_eq!(
+        boxed(&aborted.slots[0]),
+        [(COAL, 1000), (-1, 0)],
+        "the coal back"
+    );
     assert!(aborted.rev > held.rev);
     assert!(aborted.slots[0].rev > held.slots[0].rev);
     assert_eq!(aborted.slots[1], held.slots[1], "the other slot untouched");
 
     // Collected: the finished offer is gone.
-    let take = Take { slot: 1, obj: COAL, count: 1000 };
-    assert_eq!(db.store_save(42, 2, &steps(&[(4, take)])).await.unwrap(), SaveResult::Stored);
+    let take = Take {
+        slot: 1,
+        obj: COAL,
+        count: 1000,
+    };
+    assert_eq!(
+        db.store_save(42, 2, &steps(&[(4, take)])).await.unwrap(),
+        SaveResult::Stored
+    );
     assert_eq!(book(&db, 42).await.slots, [held.slots[1].clone()]);
 
     // Every step sent again (an old save's answer was lost): the emptied
     // slot stays empty. Placed a second time, the coal would be sold twice.
     let all = [placed[0], placed[1], (3, Abort { slot: 1 }), (4, take)];
-    assert_eq!(db.store_save(42, 2, &steps(&all)).await.unwrap(), SaveResult::Stored);
-    assert_eq!(book(&db, 42).await.slots, [held.slots[1].clone()], "applied once");
+    assert_eq!(
+        db.store_save(42, 2, &steps(&all)).await.unwrap(),
+        SaveResult::Stored
+    );
+    assert_eq!(
+        book(&db, 42).await.slots,
+        [held.slots[1].clone()],
+        "applied once"
+    );
 
     // An import writes a first save's slots whole.
     db.create_player(&player(43)).await.unwrap();
@@ -4785,29 +4826,55 @@ async fn crossing_offers_trade_at_the_earlier_offers_price(pool: PgPool) {
     let mut listener = db.stockmarket_listen().await.unwrap();
 
     // 10 coal on sale at 213; then 4 wanted at 214.
-    db.store_save(1, 1, &steps(&[(1, place(0, true, COAL, 10, 213))])).await.unwrap();
-    db.store_save(2, 1, &steps(&[(1, place(0, false, COAL, 4, 214))])).await.unwrap();
+    db.store_save(1, 1, &steps(&[(1, place(0, true, COAL, 10, 213))]))
+        .await
+        .unwrap();
+    db.store_save(2, 1, &steps(&[(1, place(0, false, COAL, 4, 214))]))
+        .await
+        .unwrap();
     let buy = &book(&db, 2).await.slots[0];
-    assert_eq!((buy.state, buy.completed_count, buy.completed_gold), (5, 4, 852));
-    assert_eq!(boxed(buy), [(COINS, 4), (COAL, 4)], "the change, then the coal");
+    assert_eq!(
+        (buy.state, buy.completed_count, buy.completed_gold),
+        (5, 4, 852)
+    );
+    assert_eq!(
+        boxed(buy),
+        [(COINS, 4), (COAL, 4)],
+        "the change, then the coal"
+    );
     let sale = &book(&db, 1).await.slots[0];
-    assert_eq!((sale.state, sale.completed_count, sale.completed_gold), (2 | 8, 4, 852));
+    assert_eq!(
+        (sale.state, sale.completed_count, sale.completed_gold),
+        (2 | 8, 4, 852)
+    );
     assert_eq!(boxed(sale), [(COINS, 852), (-1, 0)]);
     let told = tokio::time::timeout(std::time::Duration::from_secs(5), listener.recv())
         .await
         .expect("a notice")
         .unwrap();
-    assert_eq!(told, Some(1), "the seller's world is told; the buyer's has the answer");
+    assert_eq!(
+        told,
+        Some(1),
+        "the seller's world is told; the buyer's has the answer"
+    );
 
     // A cheaper sale placed later waits its turn: 8 wanted at 220 take the
     // first sale's 6 at 213, then 2 of the second's at 200.
-    db.store_save(3, 1, &steps(&[(1, place(0, true, COAL, 10, 200))])).await.unwrap();
-    db.store_save(2, 1, &steps(&[(2, place(1, false, COAL, 8, 220))])).await.unwrap();
+    db.store_save(3, 1, &steps(&[(1, place(0, true, COAL, 10, 200))]))
+        .await
+        .unwrap();
+    db.store_save(2, 1, &steps(&[(2, place(1, false, COAL, 8, 220))]))
+        .await
+        .unwrap();
     let buy = &book(&db, 2).await.slots[1];
     assert_eq!((buy.state, buy.completed_count), (5, 8));
     assert_eq!(buy.completed_gold, 6 * 213 + 2 * 200);
     assert_eq!(boxed(buy), [(COINS, 6 * 7 + 2 * 20), (COAL, 8)]);
-    assert_eq!(book(&db, 1).await.slots[0].state, 5 | 8, "the first sale is done");
+    assert_eq!(
+        book(&db, 1).await.slots[0].state,
+        5 | 8,
+        "the first sale is done"
+    );
     let second = &book(&db, 3).await.slots[0];
     assert_eq!((second.state, second.completed_count), (2 | 8, 2));
     let mut told = Vec::new();
@@ -4820,7 +4887,9 @@ async fn crossing_offers_trade_at_the_earlier_offers_price(pool: PgPool) {
     assert_eq!(told, [1, 3]);
 
     // A buy below every price waits.
-    db.store_save(1, 1, &steps(&[(2, place(1, false, COAL, 5, 199))])).await.unwrap();
+    db.store_save(1, 1, &steps(&[(2, place(1, false, COAL, 5, 199))]))
+        .await
+        .unwrap();
     let waiting = &book(&db, 1).await.slots[1];
     assert_eq!((waiting.state, waiting.completed_count), (2, 0));
 }
@@ -4833,7 +4902,7 @@ async fn crossing_offers_trade_at_the_earlier_offers_price(pool: PgPool) {
 async fn two_worlds_placing_crossing_offers_at_once_trade_each_coal_once(pool: PgPool) {
     use rs_db::StockmarketOp::{Abort, Take};
     let db = Db::from_pool(pool);
-    let world = |p: u64| if p % 2 == 0 { 2 } else { 1 };
+    let world = |p: u64| if p.is_multiple_of(2) { 2 } else { 1 };
     for p in 1..=4 {
         db.create_player(&player(p)).await.unwrap();
         db.claim_session(p, world(p), 60).await.unwrap();
@@ -4851,13 +4920,19 @@ async fn two_worlds_placing_crossing_offers_at_once_trade_each_coal_once(pool: P
         let sale = steps(&[(step(1), place(0, true, obj, 10, 200))]);
         let buy = steps(&[(step(2), place(0, false, obj, 7, 210))]);
         let (a, b) = join!(db.store_save(1, 1, &sale), db.store_save(2, 2, &buy));
-        assert_eq!((a.unwrap(), b.unwrap()), (SaveResult::Stored, SaveResult::Stored));
+        assert_eq!(
+            (a.unwrap(), b.unwrap()),
+            (SaveResult::Stored, SaveResult::Stored)
+        );
         let (buy3, buy4) = (
             steps(&[(step(3), place(0, false, obj, 7, 205))]),
             steps(&[(step(4), place(0, false, obj, 7, 205))]),
         );
         let (c, d) = join!(db.store_save(3, 1, &buy3), db.store_save(4, 2, &buy4));
-        assert_eq!((c.unwrap(), d.unwrap()), (SaveResult::Stored, SaveResult::Stored));
+        assert_eq!(
+            (c.unwrap(), d.unwrap()),
+            (SaveResult::Stored, SaveResult::Stored)
+        );
 
         let mut slots = Vec::new();
         for p in 1..=4 {
@@ -4874,14 +4949,22 @@ async fn two_worlds_placing_crossing_offers_at_once_trade_each_coal_once(pool: P
                 .map(|(_, n)| n as i64)
                 .sum()
         };
-        assert_eq!(in_boxes(obj), 10, "round {round}: the coal, in the buyers' boxes");
+        assert_eq!(
+            in_boxes(obj),
+            10,
+            "round {round}: the coal, in the buyers' boxes"
+        );
         // The buyers paid 7 x 210 and 2 x 7 x 205 up front: it is in the
         // boxes, or still held by the buys.
         let held: i64 = slots[1..]
             .iter()
             .map(|s| (s.count - s.completed_count) as i64 * s.price as i64)
             .sum();
-        assert_eq!(in_boxes(COINS) + held, 7 * 210 + 2 * 7 * 205, "round {round}: coins kept");
+        assert_eq!(
+            in_boxes(COINS) + held,
+            7 * 210 + 2 * 7 * 205,
+            "round {round}: coins kept"
+        );
         assert_eq!(
             slots[0].completed_gold,
             slots[1..].iter().map(|s| s.completed_gold).sum::<i32>(),
@@ -4892,12 +4975,32 @@ async fn two_worlds_placing_crossing_offers_at_once_trade_each_coal_once(pool: P
         for p in 1..=4 {
             let ops = [
                 (step(p), Abort { slot: 0 }),
-                (step(p), Take { slot: 0, obj: COINS, count: i32::MAX }),
-                (step(p), Take { slot: 0, obj, count: i32::MAX }),
+                (
+                    step(p),
+                    Take {
+                        slot: 0,
+                        obj: COINS,
+                        count: i32::MAX,
+                    },
+                ),
+                (
+                    step(p),
+                    Take {
+                        slot: 0,
+                        obj,
+                        count: i32::MAX,
+                    },
+                ),
             ];
             let p = p as u64;
-            assert_eq!(db.store_save(p, world(p), &steps(&ops)).await.unwrap(), SaveResult::Stored);
-            assert!(book(&db, p).await.slots.is_empty(), "round {round}: player {p} cleared");
+            assert_eq!(
+                db.store_save(p, world(p), &steps(&ops)).await.unwrap(),
+                SaveResult::Stored
+            );
+            assert!(
+                book(&db, p).await.slots.is_empty(),
+                "round {round}: player {p} cleared"
+            );
         }
     }
 }
@@ -4928,10 +5031,18 @@ async fn the_book_trades_offers_saved_before_it_matched(pool: PgPool) {
     }
     assert_eq!(db.stockmarket_match_book(COINS).await.unwrap(), 1);
     let sale = &book(&db, 1).await.slots[0];
-    assert_eq!((sale.state, sale.completed_gold), (5 | 8, 1000), "at the older sale's 200");
+    assert_eq!(
+        (sale.state, sale.completed_gold),
+        (5 | 8, 1000),
+        "at the older sale's 200"
+    );
     let buy = &book(&db, 2).await.slots[0];
     assert_eq!(boxed(buy), [(COINS, 150), (COAL, 5)]);
-    assert_eq!(db.stockmarket_match_book(COINS).await.unwrap(), 0, "nothing left");
+    assert_eq!(
+        db.stockmarket_match_book(COINS).await.unwrap(),
+        0,
+        "nothing left"
+    );
 }
 
 /// The Grand Exchange's guide prices are 2011-05-12's (migration 0053): one

@@ -1385,7 +1385,11 @@ fn a_banker_offers_2011s_four_options_and_the_pin_settings() {
             40,
         );
         // m1QiE5YwItY @33-41 (6 May 2011).
-        assert!(talk.said("Good day. How may I help you?"), "{:?}", talk.texts);
+        assert!(
+            talk.said("Good day. How may I help you?"),
+            "{:?}",
+            talk.texts
+        );
         for line in [
             "What would you like to say?",
             "I'd like to access my bank account, please.",
@@ -1393,7 +1397,11 @@ fn a_banker_offers_2011s_four_options_and_the_pin_settings() {
             "I'd like to see my collection box.",
             "What is this place?",
         ] {
-            assert!(talk.texts.iter().any(|t| t == line), "{line}: {:?}", talk.texts);
+            assert!(
+                talk.texts.iter().any(|t| t == line),
+                "{line}: {:?}",
+                talk.texts
+            );
         }
         assert!(is_open(engine, &client, SETTINGS), "the PIN settings");
         assert_eq!(pin_state(&talk.packets), Some(0), "No PIN set, 3 days");
@@ -1410,43 +1418,81 @@ fn a_new_pin_comes_in_7_days_then_the_bank_asks_for_it() {
         // No PIN: the bank offers "Set a Bank PIN" (varc 169).
         let packets = booth_again(engine, &mut client);
         assert!(is_open(engine, &client, BANK));
-        assert!(server::varcs(&packets).contains(&(169, 1)), "the PIN button");
+        assert!(
+            server::varcs(&packets).contains(&(169, 1)),
+            "the PIN button"
+        );
         client.if_button(1, com("bank_v2_main:bankpin_button"), NO_SLOT, TypeId::NULL);
         ticks(engine, &mut client, 2);
         assert!(is_open(engine, &client, SETTINGS), "its settings");
         // Set a PIN: the warning first (m1QiE5YwItY @44).
         let packets = pause(engine, &mut client, "bankpin_settings:button1");
-        assert!(pin_state(&packets).is_some_and(|s| s < 0), "the warning (bit 31)");
-        assert!(said_on(&packets, SETTINGS, "Do you really wish to set a PIN on your bank account?"));
-        assert!(said_on(&packets, SETTINGS, "Yes, I really want a Bank PIN. I will never forget it!"));
+        assert!(
+            pin_state(&packets).is_some_and(|s| s < 0),
+            "the warning (bit 31)"
+        );
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Do you really wish to set a PIN on your bank account?"
+        ));
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Yes, I really want a Bank PIN. I will never forget it!"
+        ));
         assert!(said_on(&packets, SETTINGS, "No, I might forget it!"));
         let packets = pause(engine, &mut client, "bankpin_settings:warning_yes");
         assert!(is_open(engine, &client, KEYPAD), "the keypad");
         assert!(said_on(&packets, KEYPAD, "Set new PIN"));
-        assert!(said_on(&packets, KEYPAD, "Please choose a new FOUR DIGIT PIN using the buttons below."));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Please choose a new FOUR DIGIT PIN using the buttons below."
+        ));
         let packets = type_pin(engine, &mut client, "2468");
         assert!(said_on(&packets, KEYPAD, "Confirm new PIN"));
-        assert!(said_on(&packets, KEYPAD, "Now please enter that number again."));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Now please enter that number again."
+        ));
         let packets = type_pin(engine, &mut client, "2468");
         assert!(is_open(engine, &client, SETTINGS), "back to the settings");
-        assert_eq!(pin_var(engine, &client, "bankpin_status"), 1, "PIN coming soon");
+        assert_eq!(
+            pin_var(engine, &client, "bankpin_status"),
+            1,
+            "PIN coming soon"
+        );
         assert_eq!(pin_state(&packets), Some(3));
         assert_eq!(pin_var(engine, &client, "bankpin_pin"), 2468);
         let due = pin_var(engine, &client, "bankpin_due") - now_minutes();
-        assert!((7 * 1440 - 2..=7 * 1440).contains(&due), "7 days, with a 3-day recovery delay: {due}");
+        assert!(
+            (7 * 1440 - 2..=7 * 1440).contains(&due),
+            "7 days, with a 3-day recovery delay: {due}"
+        );
         assert_eq!(
             settings_message(&packets).as_deref(),
-            Some("You have requested that a PIN be set on your bank account. This will take effect in 7 days.<br><br>If you wish to cancel this PIN, please use the button on the left.")
+            Some(
+                "You have requested that a PIN be set on your bank account. This will take effect in 7 days.<br><br>If you wish to cancel this PIN, please use the button on the left."
+            )
         );
         // Coming, the PIN keeps nobody out.
         booth_again(engine, &mut client);
-        assert!(is_open(engine, &client, BANK), "the bank, while the PIN is coming");
+        assert!(
+            is_open(engine, &client, BANK),
+            "the bank, while the PIN is coming"
+        );
         // The 7 days pass: the bank asks for it.
         set_pin_var(engine, &client, "bankpin_due", now_minutes() - 1);
         let packets = booth_again(engine, &mut client);
         assert!(is_open(engine, &client, KEYPAD) && !is_open(engine, &client, BANK));
         assert!(said_on(&packets, KEYPAD, "Bank of RuneScape"));
-        assert!(said_on(&packets, KEYPAD, "Please enter your PIN using the buttons below."));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Please enter your PIN using the buttons below."
+        ));
         let packets = type_pin(engine, &mut client, "2468");
         assert!(
             game_messages(&packets).contains(&"You have correctly entered your PIN.".to_string()),
@@ -1454,7 +1500,10 @@ fn a_new_pin_comes_in_7_days_then_the_bank_asks_for_it() {
             game_messages(&packets)
         );
         assert!(is_open(engine, &client, BANK), "then the bank");
-        assert!(server::varcs(&packets).contains(&(169, 0)), "with no PIN button now");
+        assert!(
+            server::varcs(&packets).contains(&(169, 0)),
+            "with no PIN button now"
+        );
         // Until logout, the bank doesn't ask again.
         booth_again(engine, &mut client);
         assert!(is_open(engine, &client, BANK));
@@ -1481,9 +1530,17 @@ fn too_easy_and_mismatched_pins_are_refused() {
             } else {
                 "Those numbers did not match.<br><br>Your PIN has not been set; please try again if you wish to set a new PIN."
             };
-            assert_eq!(settings_message(&packets).as_deref(), Some(want), "{first} {again}");
+            assert_eq!(
+                settings_message(&packets).as_deref(),
+                Some(want),
+                "{first} {again}"
+            );
             assert!(is_open(engine, &client, SETTINGS));
-            assert_eq!(pin_var(engine, &client, "bankpin_status"), 0, "{first}: no PIN");
+            assert_eq!(
+                pin_var(engine, &client, "bankpin_status"),
+                0,
+                "{first}: no PIN"
+            );
         }
         assert!(engine.script_errors.take().is_empty());
     });
@@ -1543,10 +1600,18 @@ fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
         // Being deleted, the keypad says when (ThIvC4efCw4 @22-30); the right PIN
         // stops it.
         let packets = booth_again(engine, &mut client);
-        assert!(said_on(&packets, KEYPAD, "Your Bank PIN will be deleted in 3 days."));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Your Bank PIN will be deleted in 3 days."
+        ));
         type_pin(engine, &mut client, "1357");
         assert!(is_open(engine, &client, BANK));
-        assert_eq!(pin_var(engine, &client, "bankpin_status"), 2, "not deleted now");
+        assert_eq!(
+            pin_var(engine, &client, "bankpin_status"),
+            2,
+            "not deleted now"
+        );
         // Forgotten again, and the days pass: the PIN goes.
         set_pin_var(engine, &client, "bankpin_status", 3);
         set_pin_var(engine, &client, "bankpin_due", now_minutes() - 1);
@@ -1573,21 +1638,26 @@ fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
         let packets = ticks(engine, &mut client, 2);
         assert!(is_open(engine, &client, SETTINGS));
         assert!(
-            settings_message(&packets).is_some_and(|m| m.contains("This will take effect in 5 days.")),
+            settings_message(&packets)
+                .is_some_and(|m| m.contains("This will take effect in 5 days.")),
             "{:?}",
             settings_message(&packets)
         );
         let packets = pause(engine, &mut client, "bankpin_settings:button1");
         assert_eq!(
             settings_message(&packets).as_deref(),
-            Some("The PIN has been cancelled and will NOT be set.<br><br>You still do not have a Bank PIN.")
+            Some(
+                "The PIN has been cancelled and will NOT be set.<br><br>You still do not have a Bank PIN."
+            )
         );
         assert_eq!(pin_var(engine, &client, "bankpin_status"), 0);
         // The recovery delay: 3 days, then 7 (GUmU9MGqUd0, 2012).
         let packets = pause(engine, &mut client, "bankpin_settings:button2");
         assert_eq!(
             settings_message(&packets).as_deref(),
-            Some("Your recovery delay has now been set to 7 days.<br><br>You would have to wait this long to delete your PIN if you set one and then forgot it.")
+            Some(
+                "Your recovery delay has now been set to 7 days.<br><br>You would have to wait this long to delete your PIN if you set one and then forgot it."
+            )
         );
         assert_eq!(pin_state(&packets), Some(1 << 10));
         // A set PIN: a banker's settings ask for it first, then change it (Old
@@ -1608,14 +1678,20 @@ fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
         type_pin(engine, &mut client, "1357");
         assert!(is_open(engine, &client, SETTINGS));
         let packets = pause(engine, &mut client, "bankpin_settings:button1");
-        assert!(said_on(&packets, SETTINGS, "Do you really wish to change your Bank PIN?"));
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Do you really wish to change your Bank PIN?"
+        ));
         pause(engine, &mut client, "bankpin_settings:warning_yes");
         let packets = type_pin(engine, &mut client, "8642");
         assert!(said_on(&packets, KEYPAD, "Confirm new PIN"));
         let packets = type_pin(engine, &mut client, "8642");
         assert_eq!(
             settings_message(&packets).as_deref(),
-            Some("Your PIN has been changed to the number you entered.<br><br>This takes effect immediately.<br><br>If you cannot remember your new PIN, you should delete it now.")
+            Some(
+                "Your PIN has been changed to the number you entered.<br><br>This takes effect immediately.<br><br>If you cannot remember your new PIN, you should delete it now."
+            )
         );
         assert_eq!(pin_var(engine, &client, "bankpin_pin"), 8642);
         assert_eq!(pin_var(engine, &client, "bankpin_status"), 2);

@@ -25,12 +25,12 @@ use crate::active_player::ActivePlayer;
 use crate::core::Engine;
 use rs_db::stockbook::{self, Applied};
 use rs_db::{StockmarketOp, StockmarketSlot, StockmarketState};
-use rustc_hash::FxHashMap;
 use rs_inv::{Inventory, StackMode};
 use rs_io::Packet;
 use rs_pack::cache::CacheStore;
 use rs_protocol::network::game::server::update_stockmarket_slot::UpdateStockmarketSlot;
 use rs_ver::TypeId;
+use rustc_hash::FxHashMap;
 use std::sync::OnceLock;
 
 /// Offer slots per player: the client's `SetMemberRank.offers` has six.
@@ -281,7 +281,10 @@ pub fn read_binary(sav: &mut Packet, version: u16) -> StockBook {
             ops.push((n, op));
         }
     }
-    let last_op = ops.last().map_or(state.op_seq, |(n, _)| *n).max(state.op_seq);
+    let last_op = ops
+        .last()
+        .map_or(state.op_seq, |(n, _)| *n)
+        .max(state.op_seq);
     StockBook {
         state,
         ops,
@@ -507,9 +510,10 @@ impl ActivePlayer {
             .get(slot)
             .and_then(|s| s.offer)
             .is_some_and(|o| o.state & 7 != status::FINISHED);
-        let aborting = self.stockmarket_book.ops.iter().any(|(_, op)| {
-            matches!(*op, StockmarketOp::Abort { slot: s } if s as usize == slot)
-        });
+        let aborting =
+            self.stockmarket_book.ops.iter().any(
+                |(_, op)| matches!(*op, StockmarketOp::Abort { slot: s } if s as usize == slot),
+            );
         if !trading || aborting {
             return false;
         }
@@ -600,7 +604,10 @@ impl LocalBook {
     /// Player `user37`'s slots at login: the book's copy, as the database
     /// would give; `saved` (their save's) if the book does not have them.
     pub fn login(&mut self, user37: u64, saved: &StockmarketState) -> StockmarketState {
-        self.players.entry(user37).or_insert_with(|| saved.clone()).clone()
+        self.players
+            .entry(user37)
+            .or_insert_with(|| saved.clone())
+            .clone()
     }
 
     /// Puts `state` in the book as player `user37`'s (for tests: what the
@@ -813,7 +820,7 @@ fn commas(n: i32) -> String {
     let digits = n.unsigned_abs().to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(c);
@@ -852,7 +859,10 @@ pub fn news(
             lines.push(if y.completed_count >= y.count {
                 let done = if sell { "selling" } else { "buying" };
                 let n = commas(y.count);
-                (0, format!("{FINISHED_COLOUR}Grand Exchange: Finished {done} {n} x {item}"))
+                (
+                    0,
+                    format!("{FINISHED_COLOUR}Grand Exchange: Finished {done} {n} x {item}"),
+                )
             } else {
                 let did = if sell { "Sold" } else { "Bought" };
                 let (n, of) = (commas(y.completed_count), commas(y.count));
@@ -950,7 +960,10 @@ mod tests {
         let size = 1 + SLOTS * SAV_STOCKMARKET_SLOT_BYTES + 18 + 3 * SAV_STOCKMARKET_OP_BYTES;
         let mut sav = Packet::new(size);
         write_binary(&mut sav, &book());
-        assert_eq!(sav.pos, 1 + 2 * SAV_STOCKMARKET_SLOT_BYTES + 18 + 3 * SAV_STOCKMARKET_OP_BYTES);
+        assert_eq!(
+            sav.pos,
+            1 + 2 * SAV_STOCKMARKET_SLOT_BYTES + 18 + 3 * SAV_STOCKMARKET_OP_BYTES
+        );
         sav.pos = 0;
         assert_eq!(read_binary(&mut sav, 12), book());
     }

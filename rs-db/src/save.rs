@@ -305,7 +305,13 @@ async fn upsert_save(
     .execute(&mut *conn)
     .await?;
     if !save.stockmarket_ops.is_empty() {
-        apply_stockmarket(conn, player_id, &save.stockmarket_ops, save.stockmarket_coins).await?;
+        apply_stockmarket(
+            conn,
+            player_id,
+            &save.stockmarket_ops,
+            save.stockmarket_coins,
+        )
+        .await?;
     }
     Ok(())
 }

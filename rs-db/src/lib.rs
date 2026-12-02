@@ -124,7 +124,9 @@ pub use staff::{
     WealthRecord,
 };
 pub use stockbook::StockmarketOp;
-pub use stockmarket::{STOCKMARKET_CHANNEL, StockmarketListener, StockmarketSlot, StockmarketState};
+pub use stockmarket::{
+    STOCKMARKET_CHANNEL, StockmarketListener, StockmarketSlot, StockmarketState,
+};
 pub use world::WorldStatus;
 
 use sqlx::PgConnection;
