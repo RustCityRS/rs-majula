@@ -5,6 +5,16 @@
 //   Using; Special move points), last edited 17 Apr 2011. Where that page and the familiars page
 //   disagree on a scroll's xp, the scrolls page is used.
 // - bob_slots: "Beast of Burden", last edited 17 Apr 2011.
+// - maxhit, xp_style: each familiar's own page, its infobox's "Maximum hit" and "Attack Style"
+//   (the style the 2011 wiki gives is the skill its hits train: Granite crab, 21 May 2011,
+//   "provides defence experience when it deals damage"; Bunyip, 27 Apr 2011, "gives attack
+//   experience when it inflicts damage"). Where a page gives several, the plain attack's
+//   (Karamthulhu overlord's "100 with ranged"; a minotaur's or titan's melee). The pages are
+//   dated 8 Mar - 22 May 2011. The hydra's ranged xp is its page's "its skill focus is Ranged"
+//   (2 May 2011). "(approx)" values are taken as given.
+//   No source found: the geyser titan's xp ("Ranged and melee"); it pays none.
+// - defend_only: "will only fight when attacked" or "to defend itself": Pack yak (21 May 2011),
+//   Unicorn stallion (5 May 2011), Bunyip (27 Apr 2011).
 // pouch, npc, npc_combat and scroll are cache 786's: enums 1320 and 1283, and the combat form is
 // the npc after the familiar's. Beaver, macaw, magpie, ibis and fruit bat have no combat form.
 // No source found: the phoenix's scroll xp and cost (the scrolls page has no row for it).
@@ -25,6 +35,8 @@ data=scroll,lore_howl
 data=scroll_create_xp,1
 data=scroll_use_xp,1
 data=special_cost,3
+data=maxhit,40
+data=xp_style,^style_melee_accurate
 
 // Dreadfowl, level 4.
 [lore_familiar_dreadfowl]
@@ -41,6 +53,8 @@ data=scroll,lore_dreadfowl_strike
 data=scroll_create_xp,1
 data=scroll_use_xp,1
 data=special_cost,3
+data=maxhit,40
+data=xp_style,^style_magic_normal
 
 // Spirit spider, level 10.
 [lore_familiar_spider]
@@ -57,6 +71,8 @@ data=scroll,lore_egg_spawn
 data=scroll_create_xp,2
 data=scroll_use_xp,2
 data=special_cost,6
+data=maxhit,30
+data=xp_style,^style_melee_controlled
 
 // Thorny snail, level 13.
 [lore_familiar_snail]
@@ -74,6 +90,8 @@ data=scroll_create_xp,2
 data=scroll_use_xp,2
 data=special_cost,3
 data=bob_slots,3
+data=maxhit,40
+data=xp_style,^style_ranged_accurate
 
 // Granite crab, level 16.
 [lore_familiar_rock_crab]
@@ -90,6 +108,8 @@ data=scroll,lore_stony_shell
 data=scroll_create_xp,2
 data=scroll_use_xp,2
 data=special_cost,12
+data=maxhit,40
+data=xp_style,^style_melee_defensive
 
 // Spirit mosquito, level 17.
 [lore_familiar_mosquito]
@@ -106,6 +126,8 @@ data=scroll,lore_mosquito_attack
 data=scroll_create_xp,5
 data=scroll_use_xp,5
 data=special_cost,3
+data=maxhit,40
+data=xp_style,^style_melee_accurate
 
 // Desert wyrm, level 18.
 [lore_familiar_desert_worm]
@@ -122,6 +144,8 @@ data=scroll,lore_electric_lash
 data=scroll_create_xp,4
 data=scroll_use_xp,4
 data=special_cost,6
+data=maxhit,40
+data=xp_style,^style_melee_aggressive
 
 // Spirit scorpion, level 19.
 [lore_familiar_scorpion]
@@ -138,6 +162,8 @@ data=scroll,lore_envenom_weapon
 data=scroll_create_xp,9
 data=scroll_use_xp,10
 data=special_cost,6
+data=maxhit,60
+data=xp_style,^style_melee_controlled
 
 // Spirit Tz-Kih, level 22.
 [lore_familiar_tz_kih]
@@ -154,6 +180,8 @@ data=scroll,lore_lava_assault
 data=scroll_create_xp,11
 data=scroll_use_xp,11
 data=special_cost,6
+data=maxhit,50
+data=xp_style,^style_magic_normal
 
 // Albino rat, level 23.
 [lore_familiar_giant_rat]
@@ -170,6 +198,8 @@ data=scroll,lore_cheese_feast
 data=scroll_create_xp,23
 data=scroll_use_xp,23
 data=special_cost,6
+data=maxhit,50
+data=xp_style,^style_melee_accurate
 
 // Spirit kalphite, level 25.
 [lore_familiar_kalphite]
@@ -187,6 +217,8 @@ data=scroll_create_xp,25
 data=scroll_use_xp,25
 data=special_cost,6
 data=bob_slots,6
+data=maxhit,50
+data=xp_style,^style_melee_defensive
 
 // Compost mound, level 28.
 [lore_familiar_compost_mound]
@@ -203,6 +235,8 @@ data=scroll,lore_generate_compost
 data=scroll_create_xp,6
 data=scroll_use_xp,6
 data=special_cost,12
+data=maxhit,50
+data=xp_style,^style_melee_aggressive
 
 // Giant chinchompa, level 29.
 [lore_familiar_chinchompa]
@@ -219,6 +253,8 @@ data=scroll,lore_explode
 data=scroll_create_xp,29
 data=scroll_use_xp,29
 data=special_cost,3
+data=maxhit,50
+data=xp_style,^style_ranged_accurate
 
 // Vampire bat, level 31.
 [lore_familiar_vampire_bat]
@@ -235,6 +271,8 @@ data=scroll,lore_vampire_touch
 data=scroll_create_xp,15
 data=scroll_use_xp,16
 data=special_cost,4
+data=maxhit,30
+data=xp_style,^style_melee_controlled
 
 // Honey badger, level 32.
 [lore_familiar_honey_badger]
@@ -251,6 +289,8 @@ data=scroll,lore_insane_ferocity
 data=scroll_create_xp,16
 data=scroll_use_xp,16
 data=special_cost,12
+data=maxhit,50
+data=xp_style,^style_melee_aggressive
 
 // Beaver, level 33.
 [lore_familiar_beaver]
@@ -281,6 +321,8 @@ data=scroll,lore_call_to_arms
 data=scroll_create_xp,7
 data=scroll_use_xp,7
 data=special_cost,3
+data=maxhit,50
+data=xp_style,^style_melee_defensive
 
 // Void torcher, level 34.
 [lore_familiar_torcher]
@@ -297,6 +339,8 @@ data=scroll,lore_call_to_arms
 data=scroll_create_xp,7
 data=scroll_use_xp,7
 data=special_cost,3
+data=maxhit,60
+data=xp_style,^style_magic_normal
 
 // Void shifter, level 34.
 [lore_familiar_shifter]
@@ -313,6 +357,8 @@ data=scroll,lore_call_to_arms
 data=scroll_create_xp,7
 data=scroll_use_xp,7
 data=special_cost,3
+data=maxhit,60
+data=xp_style,^style_melee_accurate
 
 // Void ravager, level 34.
 [lore_familiar_ravager]
@@ -329,6 +375,8 @@ data=scroll,lore_call_to_arms
 data=scroll_create_xp,7
 data=scroll_use_xp,7
 data=special_cost,3
+data=maxhit,60
+data=xp_style,^style_melee_aggressive
 
 // Bronze minotaur, level 36.
 [lore_familiar_minotaur]
@@ -345,6 +393,8 @@ data=scroll,lore_bull_rush
 data=scroll_create_xp,36
 data=scroll_use_xp,36
 data=special_cost,6
+data=maxhit,64
+data=xp_style,^style_melee_defensive
 
 // Bull ant, level 40.
 [lore_familiar_giant_ant]
@@ -362,6 +412,8 @@ data=scroll_create_xp,6
 data=scroll_use_xp,6
 data=special_cost,12
 data=bob_slots,9
+data=maxhit,90
+data=xp_style,^style_melee_controlled
 
 // Macaw, level 41.
 [lore_familiar_macaw]
@@ -392,6 +444,8 @@ data=scroll,lore_evil_flames
 data=scroll_create_xp,21
 data=scroll_use_xp,21
 data=special_cost,6
+data=maxhit,70
+data=xp_style,^style_ranged_accurate
 
 // Spirit cockatrice, level 43.
 [lore_familiar_cockatrice]
@@ -408,6 +462,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit guthatrice, level 43.
 [lore_familiar_cockatrice_2]
@@ -424,6 +480,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit saratrice, level 43.
 [lore_familiar_cockatrice_3]
@@ -440,6 +498,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit zamatrice, level 43.
 [lore_familiar_cockatrice_4]
@@ -456,6 +516,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit pengatrice, level 43.
 [lore_familiar_cockatrice_5]
@@ -472,6 +534,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit coraxatrice, level 43.
 [lore_familiar_cockatrice_6]
@@ -488,6 +552,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Spirit vulatrice, level 43.
 [lore_familiar_cockatrice_7]
@@ -504,6 +570,8 @@ data=scroll,lore_petrify
 data=scroll_create_xp,9
 data=scroll_use_xp,9
 data=special_cost,3
+data=maxhit,70
+data=xp_style,^style_magic_normal
 
 // Iron minotaur, level 46.
 [lore_familiar_minotaur_2]
@@ -520,6 +588,8 @@ data=scroll,lore_bull_rush_2
 data=scroll_create_xp,46
 data=scroll_use_xp,46
 data=special_cost,6
+data=maxhit,80
+data=xp_style,^style_melee_defensive
 
 // Pyrelord, level 46.
 [lore_familiar_pyrefiend]
@@ -536,6 +606,8 @@ data=scroll,lore_immense_heat
 data=scroll_create_xp,23
 data=scroll_use_xp,23
 data=special_cost,6
+data=maxhit,80
+data=xp_style,^style_melee_aggressive
 
 // Magpie, level 47.
 [lore_familiar_magpie]
@@ -566,6 +638,8 @@ data=scroll,lore_blood_drain
 data=scroll_create_xp,24
 data=scroll_use_xp,25
 data=special_cost,6
+data=maxhit,90
+data=xp_style,^style_melee_accurate
 
 // Spirit terrorbird, level 52.
 [lore_familiar_terrorbird]
@@ -583,6 +657,8 @@ data=scroll_create_xp,8
 data=scroll_use_xp,8
 data=special_cost,8
 data=bob_slots,12
+data=maxhit,70
+data=xp_style,^style_melee_controlled
 
 // Abyssal parasite, level 54.
 [lore_familiar_abyssal_leech]
@@ -600,6 +676,8 @@ data=scroll_create_xp,11
 data=scroll_use_xp,11
 data=special_cost,6
 data=bob_slots,7
+data=maxhit,100
+data=xp_style,^style_magic_normal
 
 // Spirit jelly, level 55.
 [lore_familiar_jelly]
@@ -616,6 +694,8 @@ data=scroll,lore_dissolve
 data=scroll_create_xp,55
 data=scroll_use_xp,55
 data=special_cost,6
+data=maxhit,100
+data=xp_style,^style_melee_aggressive
 
 // Steel minotaur, level 56.
 [lore_familiar_minotaur_3]
@@ -632,6 +712,8 @@ data=scroll,lore_bull_rush_3
 data=scroll_create_xp,56
 data=scroll_use_xp,56
 data=special_cost,6
+data=maxhit,109
+data=xp_style,^style_melee_defensive
 
 // Ibis, level 56.
 [lore_familiar_stork]
@@ -662,6 +744,8 @@ data=scroll,lore_rending
 data=scroll_create_xp,57
 data=scroll_use_xp,57
 data=special_cost,3
+data=maxhit,100
+data=xp_style,^style_melee_controlled
 
 // Spirit graahk, level 57.
 [lore_familiar_graahk]
@@ -678,6 +762,8 @@ data=scroll,lore_goad
 data=scroll_create_xp,57
 data=scroll_use_xp,57
 data=special_cost,6
+data=maxhit,100
+data=xp_style,^style_melee_aggressive
 
 // Spirit kyatt, level 57.
 [lore_familiar_kyatt]
@@ -694,6 +780,8 @@ data=scroll,lore_ambush
 data=scroll_create_xp,57
 data=scroll_use_xp,57
 data=special_cost,3
+data=maxhit,100
+data=xp_style,^style_melee_accurate
 
 // Karamthulhu overlord, level 58.
 [lore_familiar_karamthulhu]
@@ -710,6 +798,8 @@ data=scroll,lore_overwhelming_waters
 data=scroll_create_xp,58
 data=scroll_use_xp,58
 data=special_cost,3
+data=maxhit,100
+data=xp_style,^style_ranged_accurate
 
 // Smoke devil, level 61.
 [lore_familiar_dust_devil]
@@ -726,6 +816,8 @@ data=scroll,lore_dust_cloud
 data=scroll_create_xp,30
 data=scroll_use_xp,31
 data=special_cost,6
+data=maxhit,110
+data=xp_style,^style_magic_normal
 
 // Abyssal lurker, level 62.
 [lore_familiar_abyssal_lurker]
@@ -743,6 +835,8 @@ data=scroll_create_xp,19
 data=scroll_use_xp,19
 data=special_cost,20
 data=bob_slots,7
+data=maxhit,100
+data=xp_style,^style_melee_controlled
 
 // Spirit cobra, level 63.
 [lore_familiar_snake]
@@ -759,6 +853,8 @@ data=scroll,lore_ophedian_incubation
 data=scroll_create_xp,31
 data=scroll_use_xp,32
 data=special_cost,3
+data=maxhit,127
+data=xp_style,^style_melee_accurate
 
 // Stranger plant, level 64.
 [lore_familiar_stranger_plant]
@@ -775,6 +871,8 @@ data=scroll,lore_poisonous_blast
 data=scroll_create_xp,32
 data=scroll_use_xp,32
 data=special_cost,6
+data=maxhit,120
+data=xp_style,^style_melee_controlled
 
 // Mithril minotaur, level 66.
 [lore_familiar_minotaur_4]
@@ -791,6 +889,8 @@ data=scroll,lore_bull_rush_4
 data=scroll_create_xp,66
 data=scroll_use_xp,66
 data=special_cost,6
+data=maxhit,125
+data=xp_style,^style_melee_defensive
 
 // Barker toad, level 66.
 [lore_familiar_barker_toad]
@@ -807,6 +907,8 @@ data=scroll,lore_toad_bark
 data=scroll_create_xp,10
 data=scroll_use_xp,10
 data=special_cost,6
+data=maxhit,120
+data=xp_style,^style_melee_aggressive
 
 // War tortoise, level 67.
 [lore_familiar_war_turtle]
@@ -824,6 +926,8 @@ data=scroll_create_xp,7
 data=scroll_use_xp,7
 data=special_cost,20
 data=bob_slots,18
+data=maxhit,100
+data=xp_style,^style_melee_defensive
 
 // Bunyip, level 68.
 [lore_familiar_bunyip]
@@ -840,6 +944,9 @@ data=scroll,lore_swallow_whole
 data=scroll_create_xp,14
 data=scroll_use_xp,14
 data=special_cost,3
+data=maxhit,85
+data=xp_style,^style_melee_accurate
+data=defend_only,true
 
 // Fruit bat, level 69.
 [lore_familiar_fruit_bat]
@@ -871,6 +978,8 @@ data=scroll,lore_famine
 data=scroll_create_xp,15
 data=scroll_use_xp,15
 data=special_cost,12
+data=maxhit,130
+data=xp_style,^style_melee_accurate
 
 // Arctic bear, level 71.
 [lore_familiar_polar_bear]
@@ -887,6 +996,8 @@ data=scroll,lore_arctic_blast
 data=scroll_create_xp,11
 data=scroll_use_xp,11
 data=special_cost,6
+data=maxhit,130
+data=xp_style,^style_melee_controlled
 
 // Phoenix, level 72.
 [lore_familiar_phoenix]
@@ -900,6 +1011,8 @@ data=summon_xp,11
 data=create_xp,3010
 data=hitpoints,1530
 data=scroll,lore_rise_from_the_ashes
+data=maxhit,130
+data=xp_style,^style_magic_normal
 
 // Obsidian golem, level 73.
 [lore_familiar_obsidian_golem]
@@ -916,6 +1029,8 @@ data=scroll,lore_mountain_strength
 data=scroll_create_xp,73
 data=scroll_use_xp,73
 data=special_cost,12
+data=maxhit,140
+data=xp_style,^style_melee_aggressive
 
 // Granite lobster, level 74.
 [lore_familiar_rock_lobster]
@@ -932,6 +1047,8 @@ data=scroll,lore_crushing_claw
 data=scroll_create_xp,37
 data=scroll_use_xp,37
 data=special_cost,6
+data=maxhit,140
+data=xp_style,^style_melee_defensive
 
 // Praying mantis, level 75.
 [lore_familiar_praying_mantis]
@@ -948,6 +1065,8 @@ data=scroll,lore_mantis_strike
 data=scroll_create_xp,37
 data=scroll_use_xp,38
 data=special_cost,6
+data=maxhit,140
+data=xp_style,^style_melee_accurate
 
 // Adamant minotaur, level 76.
 [lore_familiar_minotaur_5]
@@ -964,6 +1083,8 @@ data=scroll,lore_bull_rush_5
 data=scroll_create_xp,76
 data=scroll_use_xp,76
 data=special_cost,6
+data=maxhit,140
+data=xp_style,^style_melee_defensive
 
 // Forge regent, level 76.
 [lore_familiar_flaming_prince]
@@ -980,6 +1101,8 @@ data=scroll,lore_inferno
 data=scroll_create_xp,15
 data=scroll_use_xp,15
 data=special_cost,6
+data=maxhit,140
+data=xp_style,^style_ranged_accurate
 
 // Talon beast, level 77.
 [lore_familiar_nail_beast]
@@ -996,6 +1119,8 @@ data=scroll,lore_deadly_claw
 data=scroll_create_xp,114
 data=scroll_use_xp,117
 data=special_cost,6
+data=maxhit,80
+data=xp_style,^style_melee_aggressive
 
 // Giant ent, level 78.
 [lore_familiar_ent]
@@ -1012,6 +1137,8 @@ data=scroll,lore_nesting
 data=scroll_create_xp,16
 data=scroll_use_xp,16
 data=special_cost,6
+data=maxhit,150
+data=xp_style,^style_melee_controlled
 
 // Fire titan, level 79.
 [lore_familiar_fire_titan]
@@ -1028,6 +1155,8 @@ data=scroll,lore_titans_constitution
 data=scroll_create_xp,79
 data=scroll_use_xp,79
 data=special_cost,20
+data=maxhit,150
+data=xp_style,^style_magic_normal
 
 // Moss titan, level 79.
 [lore_familiar_moss_titan]
@@ -1044,6 +1173,8 @@ data=scroll,lore_titans_constitution
 data=scroll_create_xp,79
 data=scroll_use_xp,79
 data=special_cost,20
+data=maxhit,150
+data=xp_style,^style_melee_aggressive
 
 // Ice titan, level 79.
 [lore_familiar_ice_titan]
@@ -1060,6 +1191,8 @@ data=scroll,lore_titans_constitution
 data=scroll_create_xp,79
 data=scroll_use_xp,79
 data=special_cost,20
+data=maxhit,150
+data=xp_style,^style_melee_accurate
 
 // Hydra, level 80.
 [lore_familiar_hydra]
@@ -1076,6 +1209,8 @@ data=scroll,lore_regrowth
 data=scroll_create_xp,16
 data=scroll_use_xp,16
 data=special_cost,6
+data=maxhit,150
+data=xp_style,^style_ranged_accurate
 
 // Spirit dagannoth, level 83.
 [lore_familiar_dagganoth]
@@ -1092,6 +1227,8 @@ data=scroll,lore_spike_shot
 data=scroll_create_xp,41
 data=scroll_use_xp,42
 data=special_cost,6
+data=maxhit,160
+data=xp_style,^style_melee_controlled
 
 // Lava titan, level 83.
 [lore_familiar_lava_titan]
@@ -1108,6 +1245,8 @@ data=scroll,lore_obsidian_thunder
 data=scroll_create_xp,83
 data=scroll_use_xp,83
 data=special_cost,4
+data=maxhit,140
+data=xp_style,^style_melee_aggressive
 
 // Swamp titan, level 85.
 [lore_familiar_swamp_titan]
@@ -1124,6 +1263,8 @@ data=scroll,lore_swamp_plague
 data=scroll_create_xp,41
 data=scroll_use_xp,42
 data=special_cost,6
+data=maxhit,160
+data=xp_style,^style_melee_accurate
 
 // Rune minotaur, level 86.
 [lore_familiar_minotaur_6]
@@ -1140,6 +1281,8 @@ data=scroll,lore_bull_rush_6
 data=scroll_create_xp,86
 data=scroll_use_xp,86
 data=special_cost,6
+data=maxhit,160
+data=xp_style,^style_melee_defensive
 
 // Unicorn stallion, level 88.
 [lore_familiar_unicorn]
@@ -1156,6 +1299,9 @@ data=scroll,lore_healing_aura
 data=scroll_create_xp,18
 data=scroll_use_xp,18
 data=special_cost,20
+data=maxhit,80
+data=xp_style,^style_melee_controlled
+data=defend_only,true
 
 // Geyser titan, level 89.
 [lore_familiar_geyser_titan]
@@ -1172,6 +1318,7 @@ data=scroll,lore_boil
 data=scroll_create_xp,89
 data=scroll_use_xp,89
 data=special_cost,6
+data=maxhit,210
 
 // Wolpertinger, level 92.
 [lore_familiar_wolpertinger]
@@ -1188,6 +1335,8 @@ data=scroll,lore_magic_might
 data=scroll_create_xp,46
 data=scroll_use_xp,46
 data=special_cost,20
+data=maxhit,220
+data=xp_style,^style_magic_normal
 
 // Abyssal titan, level 93.
 [lore_familiar_abyssal_titan]
@@ -1205,6 +1354,8 @@ data=scroll_create_xp,19
 data=scroll_use_xp,19
 data=special_cost,6
 data=bob_slots,7
+data=maxhit,229
+data=xp_style,^style_melee_accurate
 
 // Iron titan, level 95.
 [lore_familiar_iron_titan]
@@ -1221,6 +1372,8 @@ data=scroll,lore_iron_within
 data=scroll_create_xp,47
 data=scroll_use_xp,48
 data=special_cost,12
+data=maxhit,230
+data=xp_style,^style_melee_defensive
 
 // Pack yak, level 96.
 [lore_familiar_pack_yak]
@@ -1238,6 +1391,9 @@ data=scroll_create_xp,48
 data=scroll_use_xp,48
 data=special_cost,12
 data=bob_slots,30
+data=maxhit,180
+data=xp_style,^style_melee_aggressive
+data=defend_only,true
 
 // Steel titan, level 99.
 [lore_familiar_steel_titan]
@@ -1254,3 +1410,5 @@ data=scroll,lore_steel_of_legends
 data=scroll_create_xp,49
 data=scroll_use_xp,50
 data=special_cost,12
+data=maxhit,244
+data=xp_style,^style_ranged_accurate
