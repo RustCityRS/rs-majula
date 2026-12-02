@@ -283,6 +283,25 @@ data=title_text,"Congratulations! You've just advanced a Woodcutting level!"
 data=flash_bit,17
 data=icon,18
 
+// Slayer (stat 18). Every value is cache 786's: the title is enum 1477's line for menu index 20
+// with 289's "Congratulations! " before it, as the other rows; the flash bit is varbit 4751 (bit 19
+// of skill_stat_flash), which clientscript 970 reads for stats:lvl_icon_slayer; the icon is the
+// stat's index in enum 681 and clientscript skill_advance_guide_title's "Slayer" (case 20); the
+// jingles are cache jingles 61 and 62, `advance slayer` and `advance slayer2`. 289 has no Slayer
+// (it came on 26 January 2005: 2011 wiki, Slayer, revid 553885), so there is no 2004 message.
+[levelup_slayer]
+table=levelup
+data=stat,slayer
+data=interface,interface_740
+data=title,interface_740:text1
+data=body,interface_740:text3
+data=level_prefix,You have now reached level
+data=levelup_jingle,advance slayer
+data=unlocks_jingle,advance slayer2
+data=title_text,"Congratulations! You've just advanced a Slayer level!"
+data=flash_bit,19
+data=icon,20
+
 [levelup_fletching]
 table=levelup
 data=stat,fletching
