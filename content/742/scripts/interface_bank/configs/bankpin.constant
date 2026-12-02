@@ -1,0 +1,17 @@
+// Bank PIN states (varp bankpin_status). 2011's settings show the first three as
+// "No PIN set", "PIN coming soon" and "You have a PIN" (clientscript bankpin_settings_setup).
+^bankpin_none = 0
+^bankpin_coming = 1
+^bankpin_set = 2
+^bankpin_deleting = 3
+
+// What a keypad is for.
+^bankpin_for_bank = 0
+^bankpin_for_settings = 1
+
+// What a keypad returns when the player leaves it.
+^bankpin_exit = -1
+^bankpin_forgotten = -2
+
+// Minutes in a day: the delays are days (date_minutes).
+^bankpin_day = 1440

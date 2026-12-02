@@ -1,0 +1,386 @@
+// The Bank PIN, 2011: cache 786's keypad (bankpin_main with bankpin_numbers in
+// it) and settings (bankpin_settings), which no server script drove before.
+//
+// Sources, oldest first. Texts are word for word from them.
+// - RuneHQ "Bank Guide" (special report 0603, last edited 2009-04-29, Wayback
+//   2011-08-09): a too easy PIN, numbers that did not match.
+// - 4kju39lVcxg (YouTube, 2009-07-01) @100-162: a new account's recovery delay is
+//   3 days; cancelling a coming PIN, with no warning first.
+// - SK9MLPyzrMU (2011-02-24) @82-104: "Set new PIN", "Confirm new PIN", 7 days.
+// - m1QiE5YwItY (2011-05-06) @33-72: the banker, the settings, the warning before
+//   setting a PIN, the coming PIN's message: a new PIN waits 7 days.
+// - Wiki "Bank PIN" rev 520679 (2011-05-16): four digits; "I don't know" deletes it
+//   after the recovery delay, 3 or 7 days; the bank stays unlocked until logout;
+//   wrong PINs lock the keypad: 10 seconds after 2, 1 minute after 3, 10 minutes
+//   after 4, 20 after 6; no PIN of one digit four times, or four in a row up or down.
+// - ThIvC4efCw4 (2011-07-21) @22-30: "Your Bank PIN will be deleted in 6 days."
+// - htp3QCMT93U (2011-08-04) @60-70: "Bank of RuneScape", "Please enter your PIN
+//   using the buttons below.", "You have correctly entered your PIN.", and no
+//   "Bank PIN" button in the bank once a PIN is set.
+// Later, where no 2011 text was found (Tyler, 2026-12-01: use the closest; Old School
+// if nothing else):
+// - JI3Zd4XDnHA (2012-01-25) @22-31: "I don't know it."'s message, with no warning
+//   before it, in the chatbox.
+// - GUmU9MGqUd0 (2012-03-11) @324: the recovery delay's message, no warning first.
+// - Old School, OHx4usrDjGo (2023-02-06) @13-29: changing a PIN, its warning and
+//   message ("OSRS, 2011 text not found").
+// No source found, so these say nothing: a wrong PIN, a lockout, deleting a PIN, a
+// PIN starting or going when its days are up, a reminder at login, and the bank's
+// question while a PIN is coming (RuneHQ: it asks whether to go on).
+
+// A coming PIN starts, and a PIN being deleted goes, once its days are up.
+[proc,bankpin_update]
+if (%bankpin_status = ^bankpin_coming & date_minutes >= %bankpin_due) {
+    %bankpin_status = ^bankpin_set;
+    %bankpin_due = 0;
+} else if (%bankpin_status = ^bankpin_deleting & date_minutes >= %bankpin_due) {
+    ~bankpin_clear;
+}
+
+[proc,bankpin_clear]
+%bankpin_status = ^bankpin_none;
+%bankpin_pin = 0;
+%bankpin_due = 0;
+%bankpin_fails = 0;
+%bankpin_lockout = 0;
+%bankpin_lockout_clock = 0;
+
+// Whether the bank, or the settings, wait for the PIN: a set PIN, once a login.
+[proc,bankpin_asks]()(boolean)
+~bankpin_update;
+if (%bankpin_unlocked = 1) {
+    return(false);
+}
+if (%bankpin_status = ^bankpin_set | %bankpin_status = ^bankpin_deleting) {
+    return(true);
+}
+return(false);
+
+[proc,bankpin_recovery_days]()(int)
+if (%bankpin_long_recovery = 1) {
+    return(7);
+}
+return(3);
+
+[proc,bankpin_days_left]()(int)
+def_int $left = calc(%bankpin_due - date_minutes);
+if ($left <= 0) {
+    return(0);
+}
+return(calc(($left + ^bankpin_day - 1) / ^bankpin_day));
+
+[proc,bankpin_days](int $days)(string)
+if ($days = 1) {
+    return("1 day");
+}
+return("<tostring($days)> days");
+
+// 2011's client reads the PIN's state from varc 98 (clientscripts bankpin_buttonbox,
+// bankpin_settings_setup): bits 0-1 none 0, a PIN 1 or 2, coming 3; bit 10 a 7-day
+// recovery delay; bit 31 the settings' warning in place of its buttons.
+[proc,bankpin_send_state](boolean $warning)
+def_int $state = 0;
+if (%bankpin_status = ^bankpin_coming) {
+    $state = 3;
+} else if (%bankpin_status = ^bankpin_set) {
+    $state = 1;
+} else if (%bankpin_status = ^bankpin_deleting) {
+    $state = 2;
+}
+if (%bankpin_long_recovery = 1) {
+    $state = setbit($state, 10);
+}
+if ($warning = true) {
+    $state = setbit($state, 31);
+}
+%playerdesign2_client_skincol = $state;
+
+// Wrong PINs lock the keypad (wiki rev 520679). A lockout outlasts a logout: after
+// one it ends on the minute after (date_minutes); in the session, on its tick.
+[proc,bankpin_locked]()(boolean)
+if (%bankpin_lockout_clock > 0) {
+    if (map_clock < %bankpin_lockout_clock) {
+        return(true);
+    }
+    return(false);
+}
+if (date_minutes < %bankpin_lockout) {
+    return(true);
+}
+return(false);
+
+[proc,bankpin_wrong]
+%bankpin_fails = calc(%bankpin_fails + 1);
+def_int $seconds = 0;
+if (%bankpin_fails >= 6) {
+    $seconds = 1200;
+} else if (%bankpin_fails >= 4) {
+    $seconds = 600;
+} else if (%bankpin_fails = 3) {
+    $seconds = 60;
+} else if (%bankpin_fails = 2) {
+    $seconds = 10;
+}
+if ($seconds > 0) {
+    // Ticks of 0.6 seconds, rounded up.
+    %bankpin_lockout_clock = calc(map_clock + ($seconds * 5 + 2) / 3);
+    %bankpin_lockout = calc(date_minutes + ($seconds + 59) / 60 + 1);
+}
+
+// The digit a keypad button stands for, or -1. 2011's client moves the buttons
+// about (proc bankpin_shuffle); each digit keeps its own: enum 3554 for the first
+// three digits (bankpin_numbers, an op), enum 3555 for the fourth (bankpin_main, a
+// pause button).
+[proc,bankpin_digit](enum $buttons, component $com)(int)
+def_int $digit = 0;
+while ($digit < 10) {
+    if (enum(int, component, $buttons, $digit) = $com) {
+        return($digit);
+    }
+    $digit = calc($digit + 1);
+}
+return(-1);
+
+[proc,bankpin_resume_buttons](enum $buttons)
+def_int $digit = 0;
+while ($digit < 10) {
+    if_addresumebutton(enum(int, component, $buttons, $digit));
+    $digit = calc($digit + 1);
+}
+if_addresumebutton(bankpin_main:forgotten);
+if_addresumebutton(bankpin_main:cancel);
+
+// Opens the keypad and reads four digits. Returns them as one number, or
+// ^bankpin_exit (its Exit) or ^bankpin_forgotten ("I don't know it.").
+[proc,bankpin_keypad](string $title, string $message)(int)
+// The client counts the first three digits itself (clientscript bankpin_button);
+// it starts at 0.
+%bankpin_counter = 0;
+if_openmain(bankpin_main);
+if_opensub(bankpin_numbers, bankpin_main:numberbuttons);
+if_settext(bankpin_main:title, $title);
+if_settext(bankpin_main:message, $message);
+// The client makes "I don't know it." a pause button (bankpin_buttonbox).
+if_setevents(bankpin_main:forgotten, -1, -1, ^if_pause, 0, 0, false, false);
+def_int $pin = 0;
+def_int $count = 0;
+def_int $digit = -1;
+while ($count < 4) {
+    if ($count < 3) {
+        ~bankpin_resume_buttons(enum_3554);
+    } else {
+        ~bankpin_resume_buttons(enum_3555);
+    }
+    p_pausebutton;
+    if (last_com = bankpin_main:cancel) {
+        return(^bankpin_exit);
+    }
+    if (last_com = bankpin_main:forgotten) {
+        return(^bankpin_forgotten);
+    }
+    if ($count < 3) {
+        $digit = ~bankpin_digit(enum_3554, last_com);
+    } else {
+        $digit = ~bankpin_digit(enum_3555, last_com);
+    }
+    if ($digit >= 0) {
+        $pin = calc($pin * 10 + $digit);
+        $count = calc($count + 1);
+    }
+}
+// "Please wait..." (proc bankpin_shuffle, past the fourth digit).
+%bankpin_counter = 4;
+return($pin);
+
+// The PIN, before the bank (^bankpin_for_bank) or the settings.
+[label,bankpin_enter](int $for)
+if (~bankpin_locked = true) {
+    return;
+}
+~bankpin_send_state(false);
+def_string $title = "Bank of RuneScape";
+def_string $days = ~bankpin_days(~bankpin_days_left);
+if (%bankpin_status = ^bankpin_deleting) {
+    $title = "Your Bank PIN will be deleted in <$days>.";
+}
+def_int $pin = ~bankpin_keypad($title, "Please enter your PIN using the buttons below.");
+if ($pin = ^bankpin_exit) {
+    if_close;
+    return;
+}
+if ($pin = ^bankpin_forgotten) {
+    @bankpin_forgotten;
+}
+if ($pin ! %bankpin_pin) {
+    if_close;
+    ~bankpin_wrong;
+    return;
+}
+%bankpin_fails = 0;
+%bankpin_lockout = 0;
+%bankpin_lockout_clock = 0;
+%bankpin_unlocked = 1;
+mes("You have correctly entered your PIN.");
+// The right PIN stops its deletion (JI3Zd4XDnHA, 2012; Bank PIN FAQ, 2006).
+if (%bankpin_status = ^bankpin_deleting) {
+    %bankpin_status = ^bankpin_set;
+    %bankpin_due = 0;
+}
+if ($for = ^bankpin_for_settings) {
+    @bankpin_settings;
+}
+@openbank;
+
+[label,bankpin_forgotten]
+if_close;
+if (%bankpin_status = ^bankpin_set) {
+    %bankpin_status = ^bankpin_deleting;
+    %bankpin_due = calc(date_minutes + ~bankpin_recovery_days * ^bankpin_day);
+}
+def_string $days = ~bankpin_days(~bankpin_days_left);
+~mesbox("Since you don't know your PIN, it will be deleted <col=800000>in <$days></col>. If you wish to cancel this change, you may do so by entering your PIN correctly next time you attempt to use your bank.");
+
+// Four digits no PIN may be: one digit four times, or four in a row up or down
+// (wiki rev 520679).
+[proc,bankpin_too_easy](int $pin)(boolean)
+def_int $d1 = calc($pin / 1000);
+def_int $d2 = calc($pin / 100 % 10);
+def_int $d3 = calc($pin / 10 % 10);
+def_int $d4 = calc($pin % 10);
+if ($d2 = $d1 & $d3 = $d1 & $d4 = $d1) {
+    return(true);
+}
+if ($d2 = calc($d1 + 1) & $d3 = calc($d1 + 2) & $d4 = calc($d1 + 3)) {
+    return(true);
+}
+if ($d2 = calc($d1 - 1) & $d3 = calc($d1 - 2) & $d4 = calc($d1 - 3)) {
+    return(true);
+}
+return(false);
+
+// Reads a new PIN twice. Returns it, or -1 with the settings' message in
+// %bankpin_settings_message. $title is the first keypad's.
+[proc,bankpin_choose](string $title)(int)
+// "I don't know it." is for a PIN the player has.
+%playerdesign2_client_skincol = 0;
+def_int $pin = ~bankpin_keypad($title, "Please choose a new FOUR DIGIT PIN using the buttons below.");
+if ($pin < 0) {
+    return(-1);
+}
+if (~bankpin_too_easy($pin) = true) {
+    %bankpin_settings_message = "That number wouldn't be very hard to guess. Please try something different!";
+    return(-1);
+}
+if (~bankpin_keypad("Confirm new PIN", "Now please enter that number again.") ! $pin) {
+    %bankpin_settings_message = "Those numbers did not match.<br><br>Your PIN has not been set; please try again if you wish to set a new PIN.";
+    return(-1);
+}
+return($pin);
+
+// The settings' warning: yes or no.
+[proc,bankpin_warning](string $text, string $yes, string $no)(boolean)
+~bankpin_send_state(true);
+if_openmain(bankpin_settings);
+if_settext(bankpin_settings:warning_text, $text);
+if_settext(bankpin_settings:warning_yes_text, $yes);
+if_settext(bankpin_settings:warning_no_text, $no);
+if_addresumebutton(bankpin_settings:warning_yes);
+if_addresumebutton(bankpin_settings:warning_no);
+p_pausebutton;
+if (last_com = bankpin_settings:warning_yes) {
+    return(true);
+}
+return(false);
+
+[proc,bankpin_reminder]
+%bankpin_settings_message = "Customers are reminded that they should NEVER tell anyone their Bank PINs or passwords, nor should they ever enter their PINs on any website form.<br><br>Have you read the PIN guide on the website?";
+
+[proc,bankpin_coming_message]
+def_string $days = ~bankpin_days(~bankpin_days_left);
+%bankpin_settings_message = "You have requested that a PIN be set on your bank account. This will take effect in <$days>.<br><br>If you wish to cancel this PIN, please use the button on the left.";
+
+[proc,bankpin_toggle_recovery]
+%bankpin_long_recovery = calc(1 - %bankpin_long_recovery);
+def_int $days = ~bankpin_recovery_days;
+%bankpin_settings_message = "Your recovery delay has now been set to <tostring($days)> days.<br><br>You would have to wait this long to delete your PIN if you set one and then forgot it.";
+
+// The settings: a banker's "I'd like to check my PIN settings." or the bank's
+// "Set a Bank PIN". A set PIN is asked for first (Knowledge Base, 2008: "To access
+// your Bank PIN settings you must enter your existing Bank PIN").
+[label,bankpin_settings]
+if (~bankpin_asks = true) {
+    @bankpin_enter(^bankpin_for_settings);
+}
+if (%bankpin_status = ^bankpin_coming) {
+    ~bankpin_coming_message;
+} else {
+    ~bankpin_reminder;
+}
+def_int $pin = 0;
+while (true) {
+    ~bankpin_send_state(false);
+    if_openmain(bankpin_settings);
+    if_addresumebutton(bankpin_settings:button1);
+    if_addresumebutton(bankpin_settings:button2);
+    if_addresumebutton(bankpin_settings:button3);
+    p_pausebutton;
+    if (%bankpin_status = ^bankpin_none) {
+        if (last_com = bankpin_settings:button1) {
+            ~bankpin_reminder;
+            if (~bankpin_warning("Do you really wish to set a PIN on your bank account?", "Yes, I really want a Bank PIN. I will never forget it!", "No, I might forget it!") = true) {
+                $pin = ~bankpin_choose("Set new PIN");
+                if ($pin >= 0) {
+                    // A new PIN waits 7 days, whatever the recovery delay
+                    // (m1QiE5YwItY @72 with 3 days; SK9MLPyzrMU @104).
+                    %bankpin_pin = $pin;
+                    %bankpin_status = ^bankpin_coming;
+                    %bankpin_due = calc(date_minutes + 7 * ^bankpin_day);
+                    ~bankpin_coming_message;
+                }
+            }
+        } else {
+            ~bankpin_toggle_recovery;
+        }
+    } else if (%bankpin_status = ^bankpin_coming) {
+        // "Cancel the PIN", no warning (4kju39lVcxg @159-162).
+        ~bankpin_clear;
+        %bankpin_settings_message = "The PIN has been cancelled and will NOT be set.<br><br>You still do not have a Bank PIN.";
+    } else if (last_com = bankpin_settings:button1) {
+        ~bankpin_reminder;
+        // Old School's (OHx4usrDjGo, 2023): 2011 text not found.
+        if (~bankpin_warning("Do you really wish to change your Bank PIN?", "Yes, I am ready for a new one.", "No thanks, I'll stick with my present one.") = true) {
+            $pin = ~bankpin_choose("Choose new PIN");
+            if ($pin >= 0) {
+                %bankpin_pin = $pin;
+                %bankpin_status = ^bankpin_set;
+                %bankpin_due = 0;
+                %bankpin_settings_message = "Your PIN has been changed to the number you entered.<br><br>This takes effect immediately.<br><br>If you cannot remember your new PIN, you should delete it now.";
+            }
+        }
+    } else if (last_com = bankpin_settings:button2) {
+        // At once (Bank PIN FAQ, 2006). No source for a warning or a message.
+        ~bankpin_clear;
+        ~bankpin_reminder;
+    } else {
+        ~bankpin_toggle_recovery;
+    }
+}
+
+// 2011's bank offers "Set a Bank PIN" while there is no PIN (varc 169, clientscript
+// bank_v2_bankpinshow; wiki rev 520679; htp3QCMT93U @70: gone once one is set).
+[proc,bankpin_bank_button]
+~bankpin_update;
+if (%bankpin_status = ^bankpin_none) {
+    %varclient_169 = true;
+} else {
+    %varclient_169 = false;
+}
+
+[if_button,bank_v2_main:bankpin_button]
+if_close;
+@bankpin_settings;
+
+// Exit: the client closes the keypad itself (clientscript bankpin_cancel) and says
+// "Cancelled."; its op can come after the keypad's script has ended.
+[if_button,bankpin_main:cancel]
+if_close;
