@@ -12,12 +12,18 @@
 use rs_engine::Engine;
 #[cfg(since_647)]
 use rs_pack::ParamValue;
+#[cfg(since_647)]
+use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::server;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls};
+
+/// `%elemental_workshop_bits`: Elemental Workshop I's progress bits.
+#[cfg(since_647)]
+const ELEMENTAL_WORKSHOP_BITS: u16 = 299;
 
 fn id(engine: &Engine, name: &str) -> TypeId {
     engine
@@ -187,6 +193,9 @@ fn a_wielded_weapon_brings_its_2011_stance() {
 /// 289's `~equip` of the elemental shield (player/scripts/equip.rs2) takes it
 /// off for a tick and plays its shimmer: `shield_appear`, synth 1539 (647's
 /// synth.pack, the wire id), then puts it back on.
+/// The cache asks Elemental Workshop I (quest-list id 37, param_743) to wear
+/// it; the quest list counts it done at bit 20 of `%elemental_workshop_bits`
+/// (varp 299), which the player has.
 #[cfg(since_647)]
 #[test]
 fn wearing_the_elemental_shield_plays_its_shimmer() {
@@ -197,13 +206,11 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
         engine.cycle();
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
-        engine
-            .harness_player_mut(client.pid)
-            .unwrap()
-            .invs
-            .get_mut(&inv)
-            .expect("backpack")
-            .set(0, obj, 1);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player
+            .vars
+            .set(ELEMENTAL_WORKSHOP_BITS, VarValue::Int(1 << 20));
+        player.invs.get_mut(&inv).expect("backpack").set(0, obj, 1);
         engine.cycle();
         client.packets();
         client.if_button(2, BACKPACK, 0, obj);
