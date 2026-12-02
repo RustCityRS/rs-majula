@@ -12,6 +12,12 @@ table=prayers
 data=prayer,^prayer_strengthburst
 data=prayer_deactivate,^prayer_superhumanstrength
 data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Burst of Strength
 data=level,4
 data=sound,strength_burst
@@ -21,6 +27,12 @@ table=prayers
 data=prayer,^prayer_clarity
 data=prayer_deactivate,^prayer_improvedreflexes
 data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Clarity of Thought
 data=level,7
 data=sound,clarity
@@ -39,6 +51,12 @@ table=prayers
 data=prayer,^prayer_superhumanstrength
 data=prayer_deactivate,^prayer_strengthburst
 data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Superhuman Strength
 data=level,13
 data=sound,superhuman_strength
@@ -48,6 +66,12 @@ table=prayers
 data=prayer,^prayer_improvedreflexes
 data=prayer_deactivate,^prayer_clarity
 data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Improved Reflexes
 data=level,16
 data=sound,improved_reflexes
@@ -87,6 +111,12 @@ table=prayers
 data=prayer,^prayer_ultimatestrength
 data=prayer_deactivate,^prayer_strengthburst
 data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Ultimate Strength
 data=level,31
 data=sound,ultimate_strength
@@ -96,6 +126,12 @@ table=prayers
 data=prayer,^prayer_incrediblereflexes
 data=prayer_deactivate,^prayer_clarity
 data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
 data=name,Incredible Reflexes
 data=level,34
 data=sound,incredible_reflexes
@@ -126,3 +162,118 @@ data=prayer_deactivate,^prayer_protectfrommissiles
 data=name,Protect from Melee
 data=level,43
 data=sound,protect_from_melee
+
+// 2011's ranged and magic prayers (cache 786: enum 2279, structs 678-683).
+// Jagex's "Prayer - The Basics" (Wayback 2011-05-09): "you can only use one
+// attack-method prayer at a time (Attack and Strength combined count as
+// melee-style here)", so each puts out the attack, strength, ranged and magic
+// prayers; the wiki's Mystic Will (rev 544736) says the same. The attack and
+// strength prayers above put these out too.
+
+[prayer_sharp_eye]
+table=prayers
+data=prayer,^prayer_sharpeye
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
+data=name,Sharp Eye
+data=level,8
+data=sound,sharp_eye
+
+[prayer_mystic_will]
+table=prayers
+data=prayer,^prayer_mysticwill
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
+data=name,Mystic Will
+data=level,9
+data=sound,mystic_will
+
+[prayer_hawk_eye]
+table=prayers
+data=prayer,^prayer_hawkeye
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
+data=name,Hawk Eye
+data=level,26
+data=sound,hawk_eye
+
+[prayer_mystic_lore]
+table=prayers
+data=prayer,^prayer_mysticlore
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticmight
+data=name,Mystic Lore
+data=level,27
+data=sound,mystic_lore
+
+[prayer_eagle_eye]
+table=prayers
+data=prayer,^prayer_eagleeye
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=prayer_deactivate,^prayer_mysticmight
+data=name,Eagle Eye
+data=level,44
+data=sound,eagle_eye
+
+[prayer_mystic_might]
+table=prayers
+data=prayer,^prayer_mysticmight
+data=prayer_deactivate,^prayer_clarity
+data=prayer_deactivate,^prayer_improvedreflexes
+data=prayer_deactivate,^prayer_incrediblereflexes
+data=prayer_deactivate,^prayer_strengthburst
+data=prayer_deactivate,^prayer_superhumanstrength
+data=prayer_deactivate,^prayer_ultimatestrength
+data=prayer_deactivate,^prayer_sharpeye
+data=prayer_deactivate,^prayer_hawkeye
+data=prayer_deactivate,^prayer_eagleeye
+data=prayer_deactivate,^prayer_mysticwill
+data=prayer_deactivate,^prayer_mysticlore
+data=name,Mystic Might
+data=level,45
+data=sound,mystic_might

@@ -1,0 +1,34 @@
+// 2011's prayer book slot 11 (enum 2279); prayer.rs2's
+// [if_button1,prayer:prayer_buttons] comes here.
+[label,prayer_button_hawkeye]
+if_close;
+if (p_finduid(uid) = true) {
+    @activate_prayer_hawkeye;
+}
+%varplayerbit_5962 = %varplayerbit_5962;
+
+[label,activate_prayer_hawkeye]
+p_clearpendingaction;
+def_dbrow $data = ~get_prayer_data(^prayer_hawkeye);
+if ($data = null) {
+    return;
+}
+if (%varplayerbit_5962 = ^true) {
+    %varplayerbit_5962 = ^false;
+    ~prayer_deactivate(^prayer_hawkeye);
+    return;
+}
+if (~prayer_checks($data) = false) {
+    %varplayerbit_5962 = ^false;
+    return;
+}
+def_int $levelreq = db_getfield($data, prayers:level, 0);
+if (stat_base(prayer) < $levelreq){
+    %varplayerbit_5962 = ^false;
+    // 2011's client plays prayer_off itself (clientscript 2295).
+    // 2011's wording: the prayer's struct (enum 2279, param 738).
+    ~mesbox("You need a Prayer level of at least <tostring($levelreq)> to use <db_getfield($data, prayers:name, 0)>.");
+    return;
+}
+%varplayerbit_5962 = ^true;
+~prayer_activate($data);
