@@ -95,15 +95,21 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
 }
 
+/// A walkable square beside (x, z) with no wall between it and (x, z): each
+/// side with the wall flag it must not have on the side facing (x, z) (the
+/// flags as in regions.rs: north 0x2, east 0x8, south 0x20, west 0x80).
+/// Brother Omad wanders, and the square west of some of his tiles is behind
+/// a wall ("I can't reach that!").
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
     [
-        (x.wrapping_sub(1), z),
-        (x + 1, z),
-        (x, z.wrapping_sub(1)),
-        (x, z + 1),
+        (x.wrapping_sub(1), z, 0x8),
+        (x + 1, z, 0x80),
+        (x, z.wrapping_sub(1), 0x2),
+        (x, z + 1, 0x20),
     ]
     .into_iter()
-    .find(|&(x, z)| walkable(x, level, z))
+    .find(|&(x, z, wall)| walkable(x, level, z) && !rsmod::is_flagged(x, z, level, wall))
+    .map(|(x, z, _)| (x, z))
     .unwrap_or_else(|| panic!("a walkable square beside {x}, {z}"))
 }
 
