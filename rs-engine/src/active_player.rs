@@ -442,6 +442,11 @@ pub struct ActivePlayer {
     /// Rev-647: the slots changed since the last save.
     #[cfg(all(since_647, before_742))]
     pub(crate) stockmarket_save: bool,
+    /// Rev-647: the book's copy of the slots, and the player's steps it has
+    /// not applied ([`crate::stockmarket::StockBook`]); `stockmarket` is
+    /// what they show.
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_book: crate::stockmarket::StockBook,
     /// Rev-647: the tick a script last opened the count dialog itself, with
     /// its own prompt (`runclientscript(meslayer_mode7(...))`). A
     /// `p_countdialog` that tick only waits for the number, as
@@ -602,6 +607,8 @@ impl ActivePlayer {
             stockmarket: Default::default(),
             #[cfg(all(since_647, before_742))]
             stockmarket_save: false,
+            #[cfg(all(since_647, before_742))]
+            stockmarket_book: Default::default(),
             #[cfg(since_647)]
             count_prompt_tick: None,
             #[cfg(all(since_530, before_647))]
