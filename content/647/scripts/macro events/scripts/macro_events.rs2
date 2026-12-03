@@ -47,6 +47,7 @@ switch_int ($event) {
     // case ^macro_dwarf : ~macro_dwarf_spawn;
     // case ^macro_geni : ~macro_geni_spawn;
     case ^macro_mysterious_old_man, ^macro_cube, ^macro_mime, ^macro_maze : ~macro_mysterious_old_man_spawn($event);
+    case ^macro_evil_bob : ~macro_evil_bob_spawn;
 }
 
 [proc,macro_event_area](coord $coord)(boolean)
@@ -84,7 +85,10 @@ return(true);
 [queue,macro_event_login]
 def_int $macro_event = %macro_event;
 %macro_event = 0;
-if (nc_param(~macro_event_npc($macro_event), follow_player_on_logout) = ^true) {
+// An event's step (the Mime's answers, Evil Bob's island) is no event id,
+// and has no npc to follow the player.
+def_npc $npc = ~macro_event_npc($macro_event);
+if ($npc ! null & nc_param($npc, follow_player_on_logout) = ^true) {
     ~macro_event_general_spawn($macro_event);
 }
 
@@ -98,14 +102,19 @@ return(enum(int, npc, general_macro_events, $event));
 
 [proc,macro_event_set_random]()(int)
 // 2011: every random event is a teleport (2011 wiki, Random events), and of
-// 289's only the Maze and the Mime remain (2011 has others, not ported). 289
-// gave a rolled teleport event a quarter of the time and none above level 20
-// of the Wilderness; that is kept for these, with no 2011 source found for
-// the odds or the Wilderness limit.
+// 289's only the Maze and the Mime remain; 2011's Evil Bob is ported too
+// (others are not yet). 289 gave a rolled teleport event a quarter of the
+// time and none above level 20 of the Wilderness; that is kept for these,
+// with no 2011 source found for the odds or the Wilderness limit. No source
+// gives 2011's weights between events either: each is equally likely.
 if (random(4) ! 0 | ~wilderness_level(coord) > 20) {
     return(^no_macro_event);
 }
-return(~random_range(^macro_mime, ^macro_maze));
+def_int $event = ~random_range(^macro_mime, add(^macro_maze, 1));
+if ($event > ^macro_maze) {
+    return(^macro_evil_bob);
+}
+return($event);
 // def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
 
 // if ($random >= ^teleport_macro_start & (random(4) ! 0 | ~wilderness_level(coord) > 20)) {

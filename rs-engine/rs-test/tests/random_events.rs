@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -377,5 +379,324 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Evil Bob (macro_event_evil_bob.rs2): `~macro_event 12`.
+#[cfg(rev = "647")]
+const EVIL_BOB: &str = "~macro_event 12";
+
+/// Evil Bob's island, map square 53_74's south-west corner.
+#[cfg(rev = "647")]
+const ISLAND: (u16, u16) = (53 * 64, 74 * 64);
+
+/// A fishing spot (loc 8986) on each statue's beach: south, east, north, west.
+#[cfg(rev = "647")]
+const SPOTS: [(u16, u16); 4] = [(28, 28), (47, 40), (30, 55), (14, 38)];
+
+#[cfg(rev = "647")]
+fn nid_of(engine: &Engine, name: &str) -> u16 {
+    let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| n.npc.uid.nid())
+        .unwrap_or_else(|| panic!("no {name}"))
+}
+
+#[cfg(rev = "647")]
+fn slot_of(engine: &Engine, pid: u16, obj: TypeId) -> u16 {
+    inv(engine, pid, "inv")
+        .iter()
+        .position(|s| s.is_some_and(|(o, _)| o == obj))
+        .unwrap_or_else(|| panic!("no {obj:?} in the backpack")) as u16
+}
+
+#[cfg(rev = "647")]
+fn holds(engine: &Engine, pid: u16, name: &str) -> bool {
+    let o = obj(engine, name);
+    inv(engine, pid, "inv")
+        .iter()
+        .flatten()
+        .any(|&(i, _)| i == o)
+}
+
+/// The statue (1-4) whose spots hold Bob's fish, and the fish he still wants.
+#[cfg(rev = "647")]
+fn evil_bob_state(engine: &Engine, pid: u16) -> (usize, i32) {
+    let v = varp(engine, pid, "macro_event") - 300;
+    assert!(
+        (0..200).contains(&v),
+        "on the island: macro_event {}",
+        v + 300
+    );
+    ((v % 10) as usize, (v / 10) % 10)
+}
+
+/// Arrives on the island and hears the Servant; returns what was said.
+#[cfg(rev = "647")]
+fn evil_bob_arrive(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+) -> (talk::Conversation, talk::Conversation) {
+    cheat(client, EVIL_BOB);
+    let arrival = talk::converse(engine, client, &[], 20);
+    // The recording's two messages, in order.
+    let welcome = arrival
+        .messages
+        .iter()
+        .position(|m| m == "Welcome to ScapeRune.");
+    let song = arrival
+        .messages
+        .iter()
+        .position(|m| m == "<col=ff0000>You have unlocked a new music track: Evil Bob's Island.");
+    assert!(
+        welcome.is_some() && song > welcome,
+        "{:?}",
+        arrival.messages
+    );
+    let servant = nid_of(engine, "macro_evil_bob_female_servant");
+    talk::talk_to(client, servant);
+    let told = talk::converse(engine, client, &[], 40);
+    (arrival, told)
+}
+
+/// Cycles until the player holds one of `names` (at most `max` ticks); the
+/// game messages said. The statue is random, so the walks vary in length.
+#[cfg(rev = "647")]
+fn evil_bob_wait(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    names: &[&str],
+    max: usize,
+) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..max {
+        said.extend(ticks(engine, client, 1));
+        if names.iter().any(|n| holds(engine, client.pid, n)) {
+            break;
+        }
+    }
+    said
+}
+
+/// Takes a net from the beach by statue `statue`.
+#[cfg(rev = "647")]
+fn take_net(engine: &mut Engine, client: &mut HarnessClient, statue: usize) {
+    let net = obj(engine, "evil_bob_net");
+    let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
+    let (sx, sz) = [(29, 31), (42, 41), (30, 50), (18, 40)][statue - 1];
+    let (x, z) = (sx + ISLAND.0 - 3..=sx + ISLAND.0 + 3)
+        .flat_map(|x| (sz + ISLAND.1 - 3..=sz + ISLAND.1 + 3).map(move |z| (x, z)))
+        .find(|&(x, z)| {
+            engine
+                .zones
+                .find_obj(x, 0, z, net, Some(receiver))
+                .is_some()
+        })
+        .expect("a net by the statue");
+    client.op_obj(3, x, z, net);
+    evil_bob_wait(engine, client, &["evil_bob_net"], 80);
+    assert!(
+        holds(engine, client.pid, "evil_bob_net"),
+        "took the net by statue {statue}: at {:?}",
+        coord(engine, client.pid)
+    );
+}
+
+/// Nets a fish at statue `statue`'s spot and uncooks it at the pot.
+#[cfg(rev = "647")]
+fn catch_and_uncook(engine: &mut Engine, client: &mut HarnessClient, statue: usize) -> Vec<String> {
+    let (x, z) = SPOTS[statue - 1];
+    client.op_loc(1, ISLAND.0 + x, ISLAND.1 + z, TypeId::from_int(8986));
+    let cooked = [
+        "evil_bob_cooked_fish_correct",
+        "evil_bob_cooked_fish_incorrect",
+    ];
+    let mut said = evil_bob_wait(engine, client, &cooked, 120);
+    let cooked = cooked
+        .into_iter()
+        .find(|n| holds(engine, client.pid, n))
+        .unwrap_or_else(|| {
+            panic!(
+                "a fish-like thing from statue {statue}'s spot: at {:?}; {said:?}",
+                coord(engine, client.pid)
+            )
+        });
+    let o = obj(engine, cooked);
+    let slot = slot_of(engine, client.pid, o);
+    client.op_loc_t(
+        ISLAND.0 + 30,
+        ISLAND.1 + 38,
+        TypeId::from_int(8985),
+        BACKPACK,
+        slot,
+        o,
+    );
+    said.extend(evil_bob_wait(
+        engine,
+        client,
+        &[
+            "evil_bob_uncooked_fish_correct",
+            "evil_bob_uncooked_fish_incorrect",
+        ],
+        120,
+    ));
+    said
+}
+
+/// Uses the raw fish-like thing on Evil Bob; what was said.
+#[cfg(rev = "647")]
+fn feed_bob(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
+    let raw = [
+        "evil_bob_uncooked_fish_correct",
+        "evil_bob_uncooked_fish_incorrect",
+    ]
+    .into_iter()
+    .find(|n| holds(engine, client.pid, n))
+    .expect("a raw fish-like thing");
+    let o = obj(engine, raw);
+    let slot = slot_of(engine, client.pid, o);
+    let bob = nid_of(engine, "macro_evil_bob_island");
+    client.op_npc_t(bob, BACKPACK, slot, o);
+    // The walk from the pot comes first; converse stops once the talk ends.
+    talk::converse(engine, client, &[], 60)
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "slave");
+        let (arrival, told) = evil_bob_arrive(engine, &mut client);
+        assert_eq!(
+            mapsquare(engine, client.pid),
+            (53, 74),
+            "{:?}",
+            arrival.texts
+        );
+        for line in [
+            "This is my island in ScapeRune.",
+            "Now you are my slave!",
+            "I am not a slave, I am a free man!",
+            "My other slave will tell you what to do.",
+        ] {
+            assert!(arrival.said(line), "{line}: {:?}", arrival.texts);
+        }
+        for line in [
+            "I need help, I've been kidnapped by an evil cat!",
+            "he'll kill us all!",
+            "There must be something I can do!",
+            "give him the f-f-f-fish he likes",
+            "L-l-look b-b-b-by that statue!",
+            "You'll need a fishing net.",
+        ] {
+            assert!(told.said(line), "{line}: {:?}", told.texts);
+        }
+        let (statue, wanted) = evil_bob_state(engine, client.pid);
+        assert_eq!(wanted, 1);
+        // The statue's view (clientscripts 2114-2115): the camera ends looking
+        // at that statue once ame_evilbob_start (679) is set.
+        let (sx, sz) = [(29, 31), (42, 41), (30, 50), (18, 40)][statue - 1];
+        let packed = i32::from(ISLAND.0 + sx) << 14 | i32::from(ISLAND.1 + sz);
+        let varcs = rs_test::server::varcs(&told.packets);
+        assert!(varcs.contains(&(678, packed)), "lookat2: {varcs:?}");
+        assert!(varcs.contains(&(679, 1)), "start: {varcs:?}");
+        take_net(engine, &mut client, statue);
+        let said = catch_and_uncook(engine, &mut client, statue);
+        assert!(
+            said.iter().any(|s| s == "You cast out your net..."),
+            "{said:?}"
+        );
+        assert!(
+            holds(engine, client.pid, "evil_bob_uncooked_fish_correct"),
+            "{said:?}"
+        );
+        let fed = feed_bob(engine, &mut client);
+        for line in [
+            "Here, I've brought you some fish.",
+            "that's...mmm... delicious.",
+            "Now, let me take...a little...catnap.",
+        ] {
+            assert!(fed.said(line), "{line}: {:?}", fed.texts);
+        }
+        let servant = nid_of(engine, "macro_evil_bob_female_servant");
+        talk::talk_to(&mut client, servant);
+        let bye = talk::converse(engine, &mut client, &["But I love you!"], 30);
+        assert!(bye.said("Come? Come where?"), "{:?}", bye.texts);
+        assert!(bye.said("Our love can never be, sweet "), "{:?}", bye.texts);
+        client.op_loc(1, ISLAND.0 + 27, ISLAND.1 + 41, TypeId::from_int(8987));
+        let home = talk::converse(engine, &mut client, &[], 30);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; {:?}",
+            home.texts
+        );
+        assert!(
+            home.said("Now what was that all about?"),
+            "{:?}",
+            home.texts
+        );
+        assert!(!holds(engine, client.pid, "evil_bob_net"), "the net stays");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn evil_bob_wants_one_more_fish_for_each_wrong_one() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "fisher");
+        evil_bob_arrive(engine, &mut client);
+        let (statue, _) = evil_bob_state(engine, client.pid);
+        let wrong = statue % 4 + 1;
+        take_net(engine, &mut client, statue);
+        catch_and_uncook(engine, &mut client, wrong);
+        assert!(holds(
+            engine,
+            client.pid,
+            "evil_bob_uncooked_fish_incorrect"
+        ));
+        let fed = feed_bob(engine, &mut client);
+        assert!(
+            fed.said("What was that? That was absolutely disgusting!"),
+            "{:?}",
+            fed.texts
+        );
+        assert!(
+            fed.said("I can help you find the fish he wants."),
+            "{:?}",
+            fed.texts
+        );
+        assert_eq!(evil_bob_state(engine, client.pid), (statue, 2));
+        catch_and_uncook(engine, &mut client, statue);
+        let fed = feed_bob(engine, &mut client);
+        assert!(fed.said("But I'm still hungry."), "{:?}", fed.texts);
+        assert_eq!(evil_bob_state(engine, client.pid), (statue, 1));
+        // The portal does nothing until he sleeps.
+        client.op_loc(1, ISLAND.0 + 27, ISLAND.1 + 41, TypeId::from_int(8987));
+        ticks(engine, &mut client, 10);
+        assert_eq!(mapsquare(engine, client.pid), (53, 74));
+        assert!(engine.script_errors.take().is_empty());
     });
 }
