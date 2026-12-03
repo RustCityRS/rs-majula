@@ -162,6 +162,15 @@ pub struct Social {
     /// ([`crate::clan::settings_data`]).
     #[cfg(all(since_647, before_742))]
     pub clan_settings: Option<Vec<u8>>,
+    /// The clan the player belongs to, as last told to the client.
+    #[cfg(all(since_647, before_742))]
+    pub clan: Option<Box<rs_db::ClanRecord>>,
+    /// The clanmate whose details Clan Settings shows.
+    #[cfg(all(since_647, before_742))]
+    pub clan_selected: Option<crate::clan_settings::Selected>,
+    /// The invitation to a clan the player is shown.
+    #[cfg(all(since_647, before_742))]
+    pub invitation: Option<crate::clan_settings::Invitation>,
     pending: VecDeque<(u16, String)>,
     next_seq: u16,
 }
@@ -697,6 +706,10 @@ pub fn set_clan_settings<C: SocialClient>(client: &mut C, clan: Option<&rs_db::C
         None => return,
     };
     social.clan_settings = clan.map(|_| message.data.clone());
+    social.clan = clan.map(|clan| Box::new(clan.clone()));
+    if clan.is_none() {
+        social.clan_selected = None;
+    }
     client.write(message);
 }
 

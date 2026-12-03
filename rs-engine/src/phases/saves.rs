@@ -312,6 +312,10 @@ impl Engine {
                         crate::social::set_clan_settings(active, clan.as_deref());
                     }
                 }
+                #[cfg(all(since_647, before_742))]
+                DbResponse::ClanEdited { user37, edited } => {
+                    crate::clan_settings::apply_edited(user37, *edited);
+                }
                 #[cfg(since_647)]
                 DbResponse::MoreSuggestions {
                     user37,

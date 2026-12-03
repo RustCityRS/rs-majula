@@ -134,6 +134,11 @@ fn handle(
         )));
     }
 
+    #[cfg(all(since_647, before_742))]
+    if if3 && crate::clan_settings::button(active, op, com, slot) {
+        return Ok(());
+    }
+
     let inventory_click = if if3 {
         transmitted_inv(active, com).is_some() && slot != u16::MAX
     } else {
