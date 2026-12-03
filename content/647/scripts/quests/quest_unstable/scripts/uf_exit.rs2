@@ -328,7 +328,7 @@ if ($rocks = true) {
     }
     inv_add(inv, tutorial3_chippings_stone, 1);
     $level = stat_base(mining);
-    ~givexp_fixed(mining, 420);
+    stat_advance(mining, 420);
     if ($first = true) {
         queue(uf_chippings_line, 0, 0);
         ~mesbox("You break off some bits of rock, gaining 42 Mining experience.|Once more should suffice.");
@@ -347,7 +347,7 @@ if ($rocks = true) {
     }
     inv_add(inv, tutorial3_chippings_wood, 1);
     $level = stat_base(woodcutting);
-    ~givexp_fixed(woodcutting, 420);
+    stat_advance(woodcutting, 420);
     if ($first = true) {
         queue(uf_chippings_line, 0, 0);
         ~mesbox("You break off some bits of wood, gaining 42 Woodcutting experience.|Once more should suffice.");
