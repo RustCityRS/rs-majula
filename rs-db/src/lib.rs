@@ -66,6 +66,7 @@ mod script_error;
 mod session;
 mod snapshot;
 mod staff;
+pub mod stockbook;
 mod stockmarket;
 mod world;
 
@@ -120,7 +121,10 @@ pub use staff::{
     PlayerRecord, ReportRecord, SanctionRecord, TIMELINE_KINDS, TimelineCursor, TimelineRow,
     WealthRecord,
 };
-pub use stockmarket::StockmarketSlot;
+pub use stockbook::StockmarketOp;
+pub use stockmarket::{
+    STOCKMARKET_CHANNEL, StockmarketListener, StockmarketSlot, StockmarketState,
+};
 pub use world::WorldStatus;
 
 use sqlx::PgConnection;
