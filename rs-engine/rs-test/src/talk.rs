@@ -25,6 +25,9 @@ use std::collections::HashMap;
 const CHAT_BOXES: &[u16] = &[
     64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 241, 242, 243, 244, 519,
 ];
+/// Boxes with no "Click here to continue" (cache 786's chat_np1-4, message_np1-5 and
+/// npcchat_np1-4): the script goes on under them, so a conversation waits for them to close.
+const TIMED_BOXES: &[u16] = &[68, 69, 70, 71, 215, 216, 217, 218, 219, 245, 246, 247, 248];
 /// (interface, option count).
 const MULTI: &[(u16, u16)] = &[(228, 2), (230, 3), (232, 4), (234, 5)];
 const NO_SLOT: u16 = 0xFFFF;
@@ -36,6 +39,8 @@ pub struct Conversation {
     pub messages: Vec<String>,
     pub unanswered: Option<Vec<String>>,
     pub packets: Vec<(u16, Vec<u8>)>,
+    /// Each timed box (see [`TIMED_BOXES`]) that opened, and for how many ticks it stayed open.
+    pub timed: Vec<(u16, usize)>,
 }
 
 impl Conversation {
@@ -162,6 +167,7 @@ fn converse_to(
     let mut next = 0;
     let mut idle = 0;
     let mut seen = false;
+    let mut timed: Option<(u16, usize)> = None;
     for _ in 0..max {
         engine.cycle();
         let packets = client.packets();
@@ -178,6 +184,17 @@ fn converse_to(
         let Some(player) = engine.harness_player(client.pid) else {
             break;
         };
+        let open = TIMED_BOXES
+            .iter()
+            .copied()
+            .find(|i| player.is_interface_open(*i));
+        match (timed, open) {
+            (Some((was, n)), Some(now)) if was == now => timed = Some((was, n + 1)),
+            (was, now) => {
+                out.timed.extend(was);
+                timed = now.map(|i| (i, 1));
+            }
+        }
         if let Some(&(iface, n)) = MULTI.iter().find(|(i, _)| player.is_interface_open(*i)) {
             idle = 0;
             seen = true;
@@ -205,6 +222,9 @@ fn converse_to(
                 break;
             }
             resume(client, iface, continue_button(engine, iface));
+        } else if TIMED_BOXES.iter().any(|i| player.is_interface_open(*i)) {
+            idle = 0;
+            seen = true;
         } else if seen {
             idle += 1;
             if idle > 4 {
@@ -212,6 +232,7 @@ fn converse_to(
             }
         }
     }
+    out.timed.extend(timed);
     out
 }
 

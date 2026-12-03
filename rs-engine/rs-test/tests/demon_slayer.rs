@@ -17,7 +17,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::talk::explore;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -787,6 +787,24 @@ fn delrith_is_banished_with_the_player_s_incantation() {
         fight(engine, &mut client, nid, "the first fight");
         no_script_errors(engine, "the fight");
 
+        if CUTSCENES {
+            // No 2011 source gives Weakened Delrith a time limit (289's 100 ticks is OSRS's, per
+            // its script), and in the player's copy an npc added to it despawns when the
+            // morph's time is up: a Banish dialogue running past it lost Delrith and the answer
+            // (the play-test of 2026-12-03). He stays weakened until he is banished or revived.
+            for tick in 0..130 {
+                if tick % 20 == 0 {
+                    client.send(ClientProt::NoTimeout, &[]);
+                }
+                engine.cycle();
+                client.packets();
+            }
+            no_script_errors(engine, "waiting on Weakened Delrith");
+            assert!(
+                find(engine, weakened.g2()).is_some(),
+                "Weakened Delrith is still there after 130 ticks"
+            );
+        }
         talk_to(&mut client, find(engine, weakened.g2()).unwrap());
         let wrong = ["Aber", "Carlem", "Purchai", "Gabindo", "Camerinthum"];
         let talk = converse(engine, &mut client, &wrong, 200);
@@ -820,6 +838,67 @@ fn delrith_is_banished_with_the_player_s_incantation() {
             "{:?}",
             talk.texts
         );
+        if CUTSCENES {
+            // The 2011-04-20 recording (bHxrbaUN3AI, 556s-585s; frames at 30 fps).
+            let sets = settexts(&talk.packets);
+            let on = |iface: u32, text: &str| {
+                sets.iter()
+                    .any(|(com, t)| com >> 16 == iface && t.as_str() == text)
+            };
+            // 556s: the question, with a comma, in a player's box with its continue (chat1: 64).
+            assert!(
+                on(64, "Now, what was that incantation again?"),
+                "{:?}",
+                talk.texts
+            );
+            // 559s: the list's header is "Select a word:", not "Select an Option" (multi5: 234).
+            assert!(on(234, "Select a word:"), "{:?}", talk.texts);
+            assert!(!on(234, "Select an Option"), "{:?}", talk.texts);
+            // 569s-575s: each word is a player's box with no continue (chat_np1: 68) under the
+            // list, which comes back by itself; none of them waits for a click (chat1: 64).
+            for word in [
+                "Carlem...",
+                "Aber...",
+                "Purchai...",
+                "Gabindo...",
+                "Camerinthum!",
+            ] {
+                assert!(
+                    on(68, word),
+                    "{word} is a timed player box: {:?}",
+                    talk.texts
+                );
+                assert!(!on(64, word), "{word} has no continue: {:?}", talk.texts);
+            }
+            // 569s-575s: each word's box stays about two seconds (1.9 s measured at 10 fps over
+            // "Aber...": 3 ticks), the vortex box through his banishing (9 s, seq 4624: 15 ticks).
+            let words: Vec<usize> = talk
+                .timed
+                .iter()
+                .filter(|(i, _)| *i == 68)
+                .map(|&(_, n)| n)
+                .collect();
+            assert_eq!(words, [3; 5], "ticks each word's box stayed open");
+            let vortex: Vec<usize> = talk
+                .timed
+                .iter()
+                .filter(|(i, _)| *i == 215)
+                .map(|&(_, n)| n)
+                .collect();
+            assert_eq!(vortex, [15], "ticks the vortex box stayed open");
+            // 575s-585s: the vortex box has no continue either (message_np1: 215), over
+            // Delrith's 9 s of banishing, and the second box is "whence", with "and back".
+            assert!(
+                on(215, "Delrith is sucked into the vortex..."),
+                "{:?}",
+                talk.texts
+            );
+            assert!(
+                talk.said("...and back into the dark dimension from whence he came."),
+                "{:?}",
+                talk.texts
+            );
+        }
         let after = demon(engine, &client);
         assert_eq!(after.stage, 3, "the quest is complete");
         assert_eq!(after.words, [0; 5], "the incantation is forgotten");
@@ -836,5 +915,98 @@ fn delrith_is_banished_with_the_player_s_incantation() {
             1,
             "Silverlight is kept"
         );
+    });
+}
+
+/// Whether `(x, z)` is in the world's stone circle country, not in a copy of it.
+#[cfg(all(since_647, before_742))]
+fn in_world(x: u16, z: u16) -> bool {
+    x.abs_diff(CIRCLE.0) < 100 && z.abs_diff(CIRCLE.1) < 100
+}
+
+/// Walks a player with Silverlight from the circle's west edge in at (to_x, to_z) and returns how
+/// many times he crossed between the world and a copy in `ticks` ticks, the tick he first stood in
+/// a copy, and where he ended.
+#[cfg(all(since_647, before_742))]
+fn walk_into_circle(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    to: (u16, u16),
+    ticks: usize,
+) -> (usize, Option<usize>, (u16, u16)) {
+    client.move_gameclick(to.0, to.1);
+    let mut crossings = 0;
+    let mut first = None;
+    let mut was = true;
+    for tick in 0..ticks {
+        if tick % 20 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.cycle();
+        client.packets();
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        let world = in_world(at.x(), at.z());
+        if world != was {
+            crossings += 1;
+            was = world;
+            if !world && first.is_none() {
+                first = Some(tick);
+            }
+        }
+    }
+    let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (crossings, first, (at.x(), at.z()))
+}
+
+/// 2011 builds the player's own copy of the circle once, when he walks in. A later visit (the
+/// summoning already seen) built a new copy every 1.3 s and threw him back out, over and over
+/// (the play-test of 2026-12-03): his walk's waypoints, the world tile he clicked, outlived the
+/// teleport into the copy, so he walked on out of the ring, and the world's timer took him in
+/// again.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn walking_into_the_circle_builds_one_copy() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let silverlight = obj(engine, "silverlight");
+        for (visit, seen) in [("first", 0), ("later", 1)] {
+            let at = Demon {
+                stage: 2,
+                words: [2, 5, 1, 4, 3],
+                silverlight: 1,
+                summoned: seen,
+                ..Default::default()
+            };
+            // The ring spans x 3221-3234, z 3363-3376; the walk starts 8 tiles west of it.
+            let mut client = login(engine, "demon_slayer", (3213, 0, 3366), at, -1, &[]);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&worn).unwrap().set(3, silverlight, 1);
+            for skill in [0, 1, 2, 3] {
+                player.stats.levels[skill] = 99;
+                player.stats.base_levels[skill] = 99;
+                player.stats.xp[skill] = 130_344_310;
+            }
+            life::set(player, 99 * life::SCALE);
+            ticks(engine, &mut client, 12);
+            let (crossings, first, end) = walk_into_circle(engine, &mut client, (3228, 3368), 90);
+            no_script_errors(engine, &format!("the {visit} visit"));
+            assert_eq!(
+                crossings, 1,
+                "the {visit} visit crosses into the copy once and stays (ended at {end:?})"
+            );
+            let first = first.expect("he reaches the copy");
+            // The 2011 recording has the fade 2-3 s after he steps in (8:32-8:36): the ring is 8
+            // tiles on, so about 4 ticks of walking and the timer's next tick.
+            assert!(
+                first <= 12,
+                "the {visit} visit reaches the copy in {first} ticks"
+            );
+            assert!(
+                !in_world(end.0, end.1),
+                "the {visit} visit ends in the copy, at {end:?}"
+            );
+        }
     });
 }
