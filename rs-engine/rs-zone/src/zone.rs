@@ -1189,6 +1189,39 @@ impl Zone {
         self.remove_obj_at(idx, None);
     }
 
+    /// Moves the scheduled despawn of a private obj to `new_clock`, so the
+    /// delete event already queued for `expected_clock` finds nothing.
+    ///
+    /// Only an obj still private to its receiver is moved: a revealed obj's
+    /// despawn is left as it was.
+    ///
+    /// # Returns
+    ///
+    /// `true` if a private obj of this id with `expected_clock` stood at
+    /// (`x`, `z`) and now has `new_clock`.
+    ///
+    /// **Called by:** the zone phase's `ObjDelete` processing, for an obj
+    /// kept under a gravestone.
+    pub fn postpone_private_obj_delete(
+        &mut self,
+        x: u16,
+        z: u16,
+        id: TypeId,
+        expected_clock: u32,
+        new_clock: u32,
+    ) -> bool {
+        let Some(obj) = self.objs.iter_mut().find(|obj| {
+            obj.is_at(x, z)
+                && obj.id() == id
+                && obj.last_clock() == expected_clock
+                && obj.has_receiver()
+        }) else {
+            return false;
+        };
+        obj.set_last_clock(new_clock);
+        true
+    }
+
     /// Removes the obj with this [`serial`](Obj::serial), with an optional
     /// respawn clock.
     ///
@@ -1802,6 +1835,31 @@ mod tests {
             z.follows_events()
                 .any(|e| matches!(&e.message, ZoneMessage::ObjDel(_)))
         );
+    }
+
+    #[test]
+    fn postponing_a_private_obj_delete_moves_its_clock() {
+        let mut z = zone();
+        let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
+        obj.set_last_clock(200);
+        push_private_obj(&mut z, obj, 111);
+        assert!(z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 200, 900));
+        // The delete queued for tick 200 now finds nothing, the one for 900 finds it.
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        assert_eq!(z.objs.len(), 1);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 900);
+        assert!(z.objs.is_empty());
+    }
+
+    #[test]
+    fn postponing_leaves_a_revealed_obj_and_a_stale_clock_alone() {
+        let mut z = zone();
+        let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
+        obj.set_last_clock(200);
+        push_private_obj(&mut z, obj, 111);
+        assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 150, 900));
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 200, 900));
     }
 
     #[test]

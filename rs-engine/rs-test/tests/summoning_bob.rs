@@ -8,7 +8,8 @@
 //! `.claude/647-summoning-recordings.md` section 4: dated 2010-11 recordings, cache 786, the 2011
 //! wiki; lines with no 2011 source are marked where they are asserted.
 
-#![cfg(since_647)]
+// 647 only: the Summoning scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -664,6 +665,19 @@ fn a_death_drops_the_beasts_items() {
                 None,
             )
             .expect("death");
+        settle(engine, &mut client, 8);
+        // 647's death waits at its Items kept screen: confirming it (the close that queues the
+        // respawn) is what sends the familiar away and drops what it carried.
+        engine
+            .run_script_by_name(
+                "[queue,death_respawn]",
+                Some(ScriptSubject::Player(uid)),
+                None,
+                Some(true),
+                Some(true),
+                None,
+            )
+            .expect("respawn");
         settle(engine, &mut client, 8);
         assert!(familiar(engine, &client).is_none());
         assert_eq!(used(engine, &client), 0);

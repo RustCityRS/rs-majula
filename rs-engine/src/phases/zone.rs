@@ -75,6 +75,11 @@ impl Engine {
                         id,
                         receiver37,
                     } => {
+                        // Kept under its owner's gravestone: wait for the collapse.
+                        #[cfg(since_647)]
+                        if self.postpone_reveal_for_gravestone(coord, id, receiver37) {
+                            continue;
+                        }
                         let receiver_pid = self.find_pid_by_user37(receiver37).unwrap_or(0);
                         let (x, y, z) = (coord.x(), coord.y(), coord.z());
                         self.zones
@@ -84,6 +89,10 @@ impl Engine {
                         self.track_zone(x, y, z);
                     }
                     PendingZoneEvent::ObjDelete { coord, id, clock } => {
+                        #[cfg(since_647)]
+                        if self.postpone_delete_for_gravestone(coord, id, clock) {
+                            continue;
+                        }
                         let (x, y, z) = (coord.x(), coord.y(), coord.z());
                         self.zones
                             .zone_mut(x, y, z)

@@ -668,13 +668,19 @@ scope=perm
 scope=perm
 
 // 134
-[varplayer_134]
+[gravestone_coord]
+scope=perm
+type=coord
+// Server key: where the player's gravestone stands, for its timer at login (gravestone.rs2).
 
 // 135
 [itdigsitemulti]
 
 // 136
-[varplayer_136]
+[gravestone_death_clock]
+scope=perm
+// Server key: the tick of the player's last death with a gravestone, which that gravestone
+// npc's var gravestone_died holds too (gravestone.rs2).
 
 // 137
 [varplayer_137]
@@ -4316,6 +4322,7 @@ protect=no
 
 // 1146
 [gravestone]
+scope=perm
 transmit=yes
 
 // 1147
