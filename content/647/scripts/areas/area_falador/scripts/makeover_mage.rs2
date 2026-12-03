@@ -1,0 +1,127 @@
+// The Make-over Mage, SW of Falador. 289's talk, on 2011's interface (makeover_mage, 900).
+//
+// 2011 sources (2011 wiki mirror, "Make-over Mage" rev 541982 of 2011-05-18, "Makeover voucher" rev 541987
+// of 2011-03-25, "Makeover" rev 541985 of 2011-05-11):
+// - he or she changes gender or skin colour for 3,000 coins or the makeover voucher, a flat fee for all the
+//   changes made;
+// - the options start on the player's current gender and skin colour;
+// - switching to male always leaves the player clean shaven (the engine's setgender does that);
+// - the voucher (cache obj rd_makeover_ticket, "I can exchange this for one free makeover with the makeover
+//   mage.") pays for the change instead of the coins. No source says which of the two is taken first when the
+//   player has both; the voucher is.
+// The dialogue is 289's (its video sources are 2004/2005): no 2011 transcript or recording of it has been
+// found, so none of its lines is changed. The make-over mage's own gender change every ten minutes (the wiki's
+// "Aha!" and "Ooh!") is not here.
+//
+// The interface's clientscripts show the choice (makeover_gender_resynch and makeover_colour_resynch read the
+// two varp bits player_kit_mom_gender and varplayerbit_6099, the skin colour, 0-11); the server holds the
+// choice in the same two bits, so each button sets its bit and the client redraws from it.
+
+[opnpc1,make_over_mage] @makeover_mage_talk;
+[opnpc1,make_over_mage_2676] @makeover_mage_talk;
+[opnpc3,make_over_mage] @makeover_mage_makeover;
+[opnpc3,make_over_mage_2676] @makeover_mage_makeover;
+
+[label,makeover_mage_talk]
+~chatnpc("<p,happy>Hello there! I am known as the make-over mage! I have spent many years researching magics that can change your physical appearance!");
+~chatnpc("<p,happy>I can alter your physical form for a small fee of only 3000 gold coins! Would you like me to perform my magics upon you?");
+@multi3("Tell me more about this 'make-over'.", makeover_mage_tell_more, "Sure. Do it.", makeover_mage_sure, "No thanks.", makeover_mage_no);
+
+[label,makeover_mage_tell_more]
+~chatplayer("<p,quiz>Tell me more about this 'make-over'.");
+~chatnpc("<p,happy>Why, of course! Basically, and I will try and explain this so that you will understand it correctly,");
+~chatnpc("<p,happy>I use my secret magical technique to melt your body down into a puddle of its elements.");
+~chatnpc("<p,happy>When I have broken down all trace of your body, I then rebuild it into the form I am thinking of!");
+~chatnpc("<p,confused>Or, you know, somewhere vaguely close enough anyway.");
+~chatplayer("<p,quiz>Uh... that doesn't sound particularly safe to me...");
+~chatnpc("<p,happy>It's as safe as houses! Why, I have only had thirty-six major accidents this month!");
+~chatnpc("<p,quiz>So what do you say? Feel like a change? It's only 3000 coins.");
+@multi2("Sure. Do it.", makeover_mage_sure, "No thanks.", makeover_mage_no);
+
+[label,makeover_mage_sure]
+~chatplayer("<p,happy>Sure. Do it.");
+@makeover_mage_makeover;
+
+// The Makeover option skips the talk: it checks the fee and opens the interface.
+[label,makeover_mage_makeover]
+if (~makeover_mage_can_pay = false) {
+    ~chatnpc("<p,happy>Great. Come back with 3000 coins, and I'll get started.");
+    return;
+}
+~chatnpc("<p,happy>You of course agree that if by some accident you are turned into a frog you have no rights for compensation or refund.");
+// The two bits start on what the player is now. buildappearance first mirrors the player's kits and colours
+// into the playerdesign3 varcs, whose skin colour is read here.
+buildappearance(worn);
+%player_kit_mom_gender = gender;
+%varplayerbit_6099 = %playerdesign3_skincol;
+if_openmain(makeover_mage);
+
+[label,makeover_mage_no]
+~chatplayer("<p,angry>No thanks. I'm happy as Saradomin made me.");
+~chatnpc("<p,sad>Ehhh... suit yourself.");
+
+[proc,makeover_mage_can_pay]()(boolean)
+return(calc(inv_total(inv, rd_makeover_ticket) > 0 | inv_total(inv, coins) >= 3000));
+
+[if_button,makeover_mage:choosemale] %player_kit_mom_gender = 0;
+[if_button,makeover_mage:choosemale2] %player_kit_mom_gender = 0;
+[if_button,makeover_mage:choosefemale] %player_kit_mom_gender = 1;
+[if_button,makeover_mage:choosefemale2] %player_kit_mom_gender = 1;
+
+// colourN is skin colour N (the interface lists them 9, 8, 7, 0 to 6, 10, 11 from the top, as enum_748).
+[if_button,makeover_mage:colour0] %varplayerbit_6099 = 0;
+[if_button,makeover_mage:colour1] %varplayerbit_6099 = 1;
+[if_button,makeover_mage:colour2] %varplayerbit_6099 = 2;
+[if_button,makeover_mage:colour3] %varplayerbit_6099 = 3;
+[if_button,makeover_mage:colour4] %varplayerbit_6099 = 4;
+[if_button,makeover_mage:colour5] %varplayerbit_6099 = 5;
+[if_button,makeover_mage:colour6] %varplayerbit_6099 = 6;
+[if_button,makeover_mage:colour7] %varplayerbit_6099 = 7;
+[if_button,makeover_mage:colour8] %varplayerbit_6099 = 8;
+[if_button,makeover_mage:colour9] %varplayerbit_6099 = 9;
+[if_button,makeover_mage:colour10] %varplayerbit_6099 = 10;
+[if_button,makeover_mage:colour11] %varplayerbit_6099 = 11;
+
+[if_button,makeover_mage:confirm]
+def_int $gender = %player_kit_mom_gender;
+def_int $skin = %varplayerbit_6099;
+// Nothing changed: no fee, and the interface stays open (no 2011 source for a message).
+if ($gender = gender & $skin = %playerdesign3_skincol) {
+    return;
+}
+if_close;
+if (inv_total(inv, rd_makeover_ticket) > 0) {
+    inv_del(inv, rd_makeover_ticket, 1);
+} else if (inv_total(inv, coins) >= 3000) {
+    inv_del(inv, coins, 3000);
+} else {
+    // 289's line for a player who cannot pay.
+    if (npc_find(coord, make_over_mage_2676, 5, 0) = true | npc_find(coord, make_over_mage, 5, 0) = true) {
+        ~chatnpc("<p,happy>Great. Come back with 3000 coins, and I'll get started.");
+    }
+    return;
+}
+if ($gender ! gender) {
+    setgender($gender);
+}
+setskincolour($skin);
+buildappearance(worn);
+if (npc_find(coord, make_over_mage_2676, 5, 0) = false & npc_find(coord, make_over_mage, 5, 0) = false) {
+    return;
+}
+switch_int(random(4)) {
+    case 0 :
+        ~chatnpc("<p,shock>Whew! That was lucky!");
+        ~chatplayer("<p,neutral>What was?");
+        ~chatnpc("<p,happy>Nothing! It's all fine! You seem alive anyway!");
+    case 1 :
+        ~chatnpc("<p,shock>Woah!");
+        ~chatplayer("<p,quiz>What?");
+        ~chatnpc("<p,shock>You still look human!");
+    case 2 :
+        ~chatnpc("<p,quiz>Hmm... you didn't feel any unexpected growths anywhere around your head just then did you?");
+        ~chatplayer("<p,quiz>Uh... no...?");
+        ~chatnpc("<p,happy>Good, good! I was worried for a second there!");
+    case 3 : ~chatnpc("<p,happy>Two arms... two legs... one head... it seems that spell finally worked okay!");
+}
+~chatplayer("<p,confused>Uh... Thanks, I guess.");
