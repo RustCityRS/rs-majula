@@ -1,0 +1,63 @@
+// The Clan Camp's Scribe (cache npc clan_camp_scribe) at 647. Every line is
+// from the dated 2011 Clan Camp videos (NClemKJS390, 2011-04-17; roylQDDWgQk,
+// 2011-04-13): see the PR for what is left out. The player's lines repeat the
+// option they chose, as Jagex's menus do.
+[opnpc1,clan_camp_scribe]
+if (inv_total(inv, clan_charter) > 0) {
+    ~chatnpc("<p,neutral>How wonderful to see you again, <text_gender("my lord", "my lady")>. Are you here to discuss clans?");
+    @clan_scribe_menu_chartered;
+}
+~chatnpc("<p,neutral>Good day, <text_gender("my lord", "my lady")>. Are you here to discuss clans?");
+@clan_scribe_menu;
+
+[label,clan_scribe_menu]
+switch_int (~p_choice3_header("Who are you?", 1, "Tell me about clans.", 2, "How do I start a clan?", 3, "What would you like to say?")) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,neutral>I keep a record of all clans, and distribute clan charters to those who wish to start a clan.");
+    case 2 : @clan_scribe_about_clans;
+    case 3 : @clan_scribe_how_to_start;
+}
+
+[label,clan_scribe_menu_chartered]
+switch_int (~p_choice2_header("Tell me about clans.", 1, "I've got to go now.", 2, "What would you like to say?")) {
+    case 1 : @clan_scribe_about_clans;
+    case 2 : ~chatplayer("<p,neutral>I've got to go now.");
+}
+
+[label,clan_scribe_about_clans]
+~chatplayer("<p,quiz>Tell me about clans.");
+~chatnpc("<p,neutral>A clan allows you to form a group with other adventurers who share your outlook or interests.");
+~chatnpc("<p,neutral>If you prefer to develop your skills, then maybe a skilling clan suits your needs better.");
+switch_int (~p_choice2_header("How do I start a clan?", 1, "Let's talk about something else.", 2, "Select an Option")) {
+    case 1 : @clan_scribe_how_to_start;
+    case 2 :
+        ~chatplayer("<p,neutral>Let's talk about something else.");
+        @clan_scribe_menu;
+}
+
+[label,clan_scribe_how_to_start]
+~chatplayer("<p,quiz>How do I start a clan?");
+~chatnpc("<p,neutral>Ah, fancy yourself as a leader, <text_gender("sir", "madam")>? Well, the clan charter requires the names of a leader and four other founders.");
+~chatnpc("<p,neutral>A prospective clan leader will have to obtain a clan charter from me, and then obtain the signatures of four founders by using the charter on them directly.");
+~chatnpc("<p,neutral>You will have to assemble your fellow clan founders in the Clan Camp area to do this. You cannot start a clan anywhere else.");
+~chatnpc("<p,neutral>Make sure you get four founders to sign, mind. I cannot abide incomplete charters; you would not believe the number of times...");
+~chatnpc("<p,neutral>Ahem, anyway, once I receive a fully completed charter, I will register the clan for you.");
+~chatnpc("<p,neutral>But do not forget that you and your four founders are just the start. To make the most of a clan, you'll want to start recruiting more and more players.");
+~chatnpc("<p,neutral>Once registered, you may recruit other players using your clan vexillum, which I shall also provide you with.");
+~chatnpc("<p,neutral>Would you like me to provide you with a charter?");
+switch_int (~p_choice2_header("Yes.", 1, "No.", 2, "Select an Option")) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes.");
+        if (inv_freespace(inv) = 0) {
+            mes("You don't have enough room in your inventory.");
+            return;
+        }
+        inv_add(inv, clan_charter, 1);
+        ~chatnpc("<p,neutral>Your charter, <text_gender("sir", "madam")>, allows you to create your new clan.");
+        ~chatnpc("<p,neutral>Use your charter on someone to sign them up as a founder. Once you and four other founders are signed up on your charter, bring it back to me and I shall register you as a new clan.");
+        ~chatnpc("<p,neutral>In order to complete the process, all founders must remain nearby. Please ask your fellows to stay around the Clan Camp area.");
+        ~chatnpc("<p,neutral>Remember that you may only be part of one clan at a time, so if someone already belongs to another clan, you cannot recruit them into yours unless they leave that other clan first.");
+        ~chatnpc("<p,neutral>So, good luck to you, <text_gender("sir", "madam")>. Go forth and find the founders of your new clan!");
+    case 2 : ~chatplayer("<p,neutral>No.");
+}
