@@ -1,11 +1,11 @@
 use rs_db::{
     ACTIVITY_STEP_MS, AccountDeleted, AppealFiled, CROWDED_ADDRESS, CROWDED_BROWSER, ChatLog,
-    Claim, Db, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS, ModAction, NewAppeal,
-    NewPlayer, NewRecovery, NewReplay, NewSnapshot, PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS,
-    RECOVERIES_WAITING, RESET_LOCKED, Reconciled, RecoveryAnswers, RecoveryDecided, RecoveryFiled,
-    ReplayChunk, ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog,
-    SessionLog, TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal,
-    transfer,
+    Claim, Db, HISCORE_CATEGORIES, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS,
+    MIN_RANKED_LEVEL, ModAction, NewAppeal, NewPlayer, NewRecovery, NewReplay, NewSnapshot,
+    PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING, RESET_LOCKED, Reconciled,
+    RecoveryAnswers, RecoveryDecided, RecoveryFiled, ReplayChunk, ReplayReport, ReplayStore,
+    Sanctions, SavePoint, SaveResult, ScriptErrorLog, SessionLog, TimelineCursor, Turns,
+    WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal, transfer,
 };
 use rs_util::base37::to_userhash;
 use sqlx::postgres::PgPoolOptions;
@@ -1176,8 +1176,15 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     let db = Db::from_pool(pool.clone());
     // Attack 99 (13,034,431 XP) + Hitpoints 10.
     ranked(&db, 1, "Maxed", 0, &[(0, 130_344_310), (3, 11_540)]).await;
-    // Attack 40 + Runecrafting 2.
-    ranked(&db, 2, "Middle", 0, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    // Attack 40 + Runecrafting 30.
+    ranked(
+        &db,
+        2,
+        "Middle",
+        0,
+        &[(0, 372_240), (3, 11_540), (20, 133_630)],
+    )
+    .await;
     // Same Attack as Middle, reached later.
     ranked(&db, 3, "Second", 0, &[(0, 372_240), (3, 11_540)]).await;
     // Never ranked: a J-Mod, and a banned player.
@@ -1196,11 +1203,12 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     );
     assert_eq!(db.hiscores_count(1).await.unwrap(), 3);
 
-    // Overall: total level over the 19 skills (untrained ones count as 1).
+    // Overall: total level over every skill (untrained ones count as 1).
+    let skills = HISCORE_CATEGORIES.len() as i16 - 1;
     let overall = db.hiscores_page(0, 0, 10).await.unwrap();
     assert_eq!(names(&overall), ["Maxed", "Middle", "Second"]);
-    assert_eq!(overall[0].level, 99 + 10 + 17);
-    assert_eq!(overall[1].level, 40 + 10 + 2 + 16);
+    assert_eq!(overall[0].level, 99 + 10 + (skills - 2));
+    assert_eq!(overall[1].level, 40 + 10 + 30 + (skills - 3));
 
     // Untrained skills aren't ranked.
     assert_eq!(
@@ -1213,7 +1221,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert!(second.rank(21).is_none());
 
     // Saving unchanged XP keeps your place; gaining XP moves you.
-    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 133_630)]).await;
     assert_eq!(
         db.player_hiscores(2)
             .await
@@ -1238,7 +1246,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
 
     // An autosave doesn't touch the hiscores; the logout save does.
     db.claim_session(2, 1, 60).await.unwrap();
-    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 830)]);
+    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 133_630)]);
     assert_eq!(
         db.store_save(2, 1, &more).await.unwrap(),
         SaveResult::Stored
@@ -1261,7 +1269,42 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert_eq!(tail.iter().map(|e| e.rank).collect::<Vec<_>>(), [2, 3]);
 }
 
-/// The migration's SQL backfill builds the same rows a save does.
+/// From 2011 a skill's table starts at level 30, as runescape.com's did; the
+/// earlier sites rank any trained skill. Overall has no floor.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn hiscores_rank_skills_from_their_floor(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    // Attack 30 (13,363 XP) and Defence 29 (12,031 XP).
+    ranked(
+        &db,
+        1,
+        "Thirty",
+        0,
+        &[(0, 133_630), (1, 120_310), (3, 11_540)],
+    )
+    .await;
+    assert_eq!(
+        names(&db.hiscores_page(1, 0, 10).await.unwrap()),
+        ["Thirty"]
+    );
+    let defence = db.hiscores_page(2, 0, 10).await.unwrap();
+    let ranks = db.player_hiscores(1).await.unwrap().unwrap();
+    assert!(ranks.rank(0).is_some());
+    assert!(ranks.rank(1).is_some());
+    if MIN_RANKED_LEVEL == 30 {
+        assert!(defence.is_empty());
+        assert_eq!(db.hiscores_count(2).await.unwrap(), 0);
+        assert!(ranks.rank(2).is_none());
+    } else {
+        assert_eq!(names(&defence), ["Thirty"]);
+        assert_eq!(ranks.rank(2).unwrap().rank, 1);
+    }
+}
+
+/// The migration's SQL backfill builds the same rows a save does. It knows
+/// the 2004 skills only, as the database it ran on held 2004 saves.
+#[cfg(before_647)]
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn hiscores_backfill_matches_saves(pool: PgPool) {
@@ -3230,7 +3273,8 @@ async fn staff_keep_players_off_the_hiscores(pool: PgPool) {
     // Player moderators are ranked; Jagex moderators and maintainers aren't.
     ranked(&db, 3, "Jmod", 2, &[(0, 200_000_000)]).await;
     ranked(&db, 4, "Dev", 3, &[(0, 200_000_000)]).await;
-    ranked(&db, 5, "Pmod", 1, &[(0, 100)]).await;
+    // Level 30: 2011's tables start there.
+    ranked(&db, 5, "Pmod", 1, &[(0, 133_630)]).await;
     assert_eq!(
         names(&db.hiscores_page(1, 0, 10).await.unwrap()),
         ["Maxed", "Cheater", "Pmod"]

@@ -375,6 +375,100 @@ mod tests {
         assert!(logged_in.contains(">Log Out</span>"));
     }
 
+    /// The May 2011 hiscores: a table page keeps 2011's markup and classes,
+    /// carries its stylesheet unescaped, marks the picked row and pages as
+    /// 2011 did; the personal page writes "Not Ranked" for a table the player
+    /// isn't on.
+    #[test]
+    fn hiscores_render_as_in_may_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "http://localhost:8000",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let tables = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"name": "Overall", "icon": "skill_icon_overall1"},
+            {"name": "Attack", "icon": "skill_icon_attack1"},
+        ])));
+        let rows = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"rank": "1", "name": "Telmo\u{a0}Marques", "link": "Telmo+Marques",
+             "level": "2,496", "xp": "2,612,343,308", "selected": false},
+            {"rank": "23", "name": "Second", "link": "Second",
+             "level": "99", "xp": "13,034,431", "selected": true},
+        ])));
+        let table = render(
+            "views/hiscores2011/overall.html",
+            minijinja::context! {
+                activities => false, category_type => 0, table => 1, tables,
+                current => Value::from(minijinja::value::Serde(
+                    serde_json::json!({"name": "Attack", "icon": "skill_icon_attack1"}))),
+                rows, page => 2, pages => 3, friends => false,
+                navi_suffix => "&rank=22", placeholder => "No player found", user => (),
+            },
+        );
+        assert!(
+            table.contains("<h3 class=\"PageHeading \">RuneScape Hiscores</h3>"),
+            "{table}"
+        );
+        assert!(table.contains("<h4 class=\"PageHeading \">Attack</h4>"));
+        assert!(table.contains("url(/img/clan/hiscores/rankings/columnSpacer_bg.png)"));
+        assert!(table.contains("$(this).parents('form').find('.submit').click();"));
+        assert!(table.contains("<span>Telmo\u{a0}Marques</span>"));
+        assert!(table.contains("compare.ws?user1=Telmo+Marques\" class=\"tableRow\">"));
+        assert!(table.contains("class=\"tableRow tableRowSelected\""));
+        assert!(table.contains("placeholder=\"No player found\""));
+        assert!(table.contains("class=\"first\""));
+        assert!(table.contains("class=\"last\""));
+        assert!(table.contains("<span class=\"numpages\">of 3</span>"));
+        assert!(
+            table.contains("class=\"BoxNaviCategory BoxNaviCategoryLast BoxNaviCategorySelected\"")
+        );
+        assert!(table.contains("class=\"BoxNaviCategory Cat0 \""));
+        assert!(table.contains("table=0&amp;category_type=0&amp;rank=22\""));
+        assert!(table.contains(">Log In</span>"));
+
+        let standing =
+            |rank: &str| serde_json::json!({"rank": rank, "level": "99", "xp": "13,034,431"});
+        let personal = render(
+            "views/hiscores2011/compare.html",
+            minijinja::context! {
+                name1 => "5th Density", link1 => "5th+Density", name2 => (), link2 => (),
+                missing2 => false,
+                skills => Value::from(minijinja::value::Serde(serde_json::json!([
+                    {"table": 0, "name": "Overall", "icon": "skill_icon_overall1",
+                     "left": standing("245,378"), "right": null},
+                    {"table": 1, "name": "Attack", "icon": "skill_icon_attack1",
+                     "left": null, "right": null},
+                ]))),
+                activities => Value::from(minijinja::value::Serde(serde_json::json!([
+                    {"table": 0, "name": "Duel Tournament", "icon": "game_icon_dueltournament1",
+                     "left": null, "right": null},
+                ]))),
+                user => "Tyler",
+            },
+        );
+        assert!(
+            personal.contains("<span class=\"Olde\">5th Density</span>"),
+            "{personal}"
+        );
+        assert!(personal.contains(
+            "href=\"/services/m=hiscore/overall.ws?table=0&amp;user=5th+Density&amp;category_type=0\""
+        ));
+        assert!(personal.contains("<span>245,378</span>"));
+        assert_eq!(personal.matches("<span>Not Ranked</span>").count(), 2);
+        assert!(personal.contains("placeholder=\"No name given\""));
+        assert!(personal.contains(">Log Out</span>"));
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]
