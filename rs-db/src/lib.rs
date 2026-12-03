@@ -60,6 +60,7 @@ mod news;
 mod password;
 mod player;
 mod recovery;
+mod recovery_questions;
 mod recovery_request;
 mod replay;
 mod save;
@@ -101,6 +102,9 @@ pub use password::{
 };
 pub use player::{Credentials, NewPlayer, Sanctions, millis};
 pub use recovery::{CODE_ALPHABET, RESET_LOCKED, ResetCode, code_from_bits};
+pub use recovery_questions::{
+    PENDING_DAYS, QUESTIONS, RecoveryQuestionsSet, RecoveryQuestionsState,
+};
 pub use recovery_request::{
     NewRecovery, RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING, RecoveryAnswers, RecoveryDecided,
     RecoveryFacts, RecoveryFiled, RecoveryRecord,
