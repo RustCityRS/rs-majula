@@ -18,6 +18,7 @@ use axum::http::{HeaderName, HeaderValue, Response, header};
 use axum::response::Redirect;
 use axum::routing::{get, post};
 use axum::{Router, middleware};
+pub use play::Headline;
 use std::path::Path;
 use std::sync::Arc;
 use tower_http::services::ServeDir;

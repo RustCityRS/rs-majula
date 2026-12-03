@@ -59,6 +59,8 @@ pub async fn index(
         "views/news/index.html",
         context! {
             heading,
+            page,
+            category_id,
             categories => Serde(categories),
             news => Serde(news),
             prev_href => (page > 1).then(|| href(page - 1)),
