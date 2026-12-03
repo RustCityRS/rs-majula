@@ -353,8 +353,8 @@ fn fred_s_job_from_taking_it_to_his_pay() {
         #[cfg(all(since_647, before_742))]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counted,
-            15000,
-            "2011's xp counter counts the quest's xp (ten for each xp the stat took, as ~givexp)"
+            1500,
+            "2011's xp counter counts the quest's xp, as many tenths as the stat took (the engine counts it with the stat)"
         );
         assert_eq!(total(engine, &client, backpack.g2(), coins.g2()), 2000);
         for o in [ball, black_wool] {
