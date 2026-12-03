@@ -1,3 +1,13 @@
 ^sheepherder_not_started = 0
 ^sheepherder_tasked_with_talking_to_dr_orbon = 1
 ^sheepherder_tasked_with_disposing_of_sheep = 2
+
+// How long a prodded sheep stays where it stopped before it goes home. The 2011 wiki (Sheep
+// Herder, 2011-04-20): "Do not worry if the sheep get stuck behind rocks or trees, they will
+// reset to their original positions in a few minutes. This includes the sheep you are
+// herding!" No source gives the minutes: 300 ticks is 3.
+^sheepherder_sheep_hold = 300
+// How long after a prod another player is told someone else is prodding the sheep
+// (NJlTYOOVFW0, 2010-12-28). No source gives the time: 20 ticks, a prod and the run round to
+// the sheep's other side.
+^sheepherder_prod_lock = 20
