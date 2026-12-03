@@ -8,8 +8,8 @@ use rs_db::{
 use rs_engine::social::{self, SocialClient, checked_chat_filters};
 use rs_engine::{
     AuthResult, DB_FENCE, EtherInbound, EtherOutbound, EtherSession, LoginRequest,
-    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, MAX_PLAYING_PER_IP, TAKEOVER_AFTER_SECS, authenticate, is_email,
-    finish_resync, may_auto_register, mute_deadline, world_list,
+    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, MAX_PLAYING_PER_IP, TAKEOVER_AFTER_SECS, authenticate,
+    finish_resync, is_email, may_auto_register, mute_deadline, world_list,
 };
 use rs_pack::startup::LobbyAssets;
 use rs_protocol::LoginResponse;
