@@ -23,7 +23,11 @@
 // it for a player who comes in from the side, or who stands at the wall and clicks beyond it (the
 // wall keeps them where they are: the walktrigger catches that click). The guards open, and the
 // player is walked one tile a tick (a p_teleport step, which the 647 client draws as a walk) to
-// two tiles past the wall, or one where the second is blocked.
+// two tiles past the wall, or one where the second is blocked. Then the walk carries on to the tile
+// they clicked (DaXAVfCNmdc 113-116 s: "walking on to the clicked flag, no second click"): the
+// click's tile is read with last_coord in the timer (the engine keeps the tile of each walk click),
+// and a p_walk from there finds the rest of the route like any click. A click that is not past the
+// wall (an old one) is ignored.
 //
 // Leaving, a player under 60 total level is asked first (Starting area, 2011 wiki rev 555220,
 // 2011-05-17: "All players with a total level of under 60 will be asked if they are sure they want
@@ -32,7 +36,8 @@
 // message"; the only source for this). They walk on to the wall, which stops them; the guards
 // wait for the answer. Coming back in, nobody is asked.
 //
-// The timer's mode: 0 watching, 1 clicked while standing at the wall, 2 walking through to $dest.
+// The timer's mode: 0 watching, 1 clicked while standing at the wall, 2 walking through to $dest,
+// 3 through: carry on to the clicked tile.
 
 // The zones holding each gap's tiles, three deep on both sides, start the timer (a [zone]
 // trigger also runs at login), so it is already watching when a player steps onto the tile two
@@ -60,6 +65,11 @@ if (gettimer(starting_area_border) < 1) {
 [timer,starting_area_border](coord $last, int $mode, coord $dest)
 if ($mode = 2) {
     ~starting_area_border_step($dest);
+    return;
+}
+if ($mode = 3) {
+    ~starting_area_border_resume;
+    settimer(starting_area_border, 1, coord, 0, null);
     return;
 }
 def_int $gap;
@@ -96,12 +106,12 @@ if ($start = false) {
 if ($leaving = true & ~starting_area_border_ask = true) {
     // They walk on until the wall stops them; then they are asked.
     if ($back = 1) {
-        queue*(starting_area_border_leave, 0)($gap);
+        queue*(starting_area_border_leave, 0)($gap, last_coord);
     }
     settimer(starting_area_border, 1, coord, 0, null);
     return;
 }
-~starting_area_border_cross($gap, ~starting_area_border_dest(coord, $dx, $dz, $back));
+~starting_area_border_cross($gap, ~starting_area_border_dest(coord, $dx, $dz, $back, last_coord));
 
 // A click while standing next to the wall: whether the wall kept them there is seen next tick.
 [walktrigger,starting_area_border_click]
@@ -109,7 +119,7 @@ if (gettimer(starting_area_border) > 0) {
     settimer(starting_area_border, 1, coord, 1, null);
 }
 
-[queue,starting_area_border_leave](int $gap)
+[queue,starting_area_border_leave](int $gap, coord $click)
 def_int $at;
 def_int $dx;
 def_int $dz;
@@ -129,7 +139,7 @@ if (~p_choice2_header("Leave the starting area", 1, "Stay inside the starting ar
     settimer(starting_area_border, 1, coord, 0, null);
     return;
 }
-~starting_area_border_cross($gap, ~starting_area_border_dest(coord, $dx, $dz, $back));
+~starting_area_border_cross($gap, ~starting_area_border_dest(coord, $dx, $dz, $back, $click));
 
 // The guards open, and the first step through. The timer takes the rest, a tile a tick.
 [proc,starting_area_border_cross](int $gap, coord $dest)
@@ -139,8 +149,8 @@ facesquare($dest);
 
 // Each step drops the player's own route first: the route runs through the gap (the wall is
 // breakroutefinding), and a step of the route on top of a p_teleport step would carry them two
-// tiles in a tick. Content cannot read where the route went, so the player stops on $dest; in
-// DaXAVfCNmdc (113-116 s) they carried on to the clicked tile.
+// tiles in a tick. Content cannot read where the route went, so the walk on to the clicked tile
+// (DaXAVfCNmdc 113-116 s) starts again at the end (mode 3), from last_coord.
 
 // One tile toward $dest, through the wall; the 647 client draws a one-tile p_teleport as a walk.
 [proc,starting_area_border_step](coord $dest)
@@ -161,14 +171,42 @@ if ($sx ! 0 | $sz ! 0) {
     p_teleport(movecoord(coord, $sx, 0, $sz));
 }
 if (coord = $dest) {
-    settimer(starting_area_border, 1, coord, 0, null);
+    settimer(starting_area_border, 1, coord, 3, null);
     return;
 }
 settimer(starting_area_border, 1, coord, 2, $dest);
 
+// Through the gap, the walk goes on to the tile the player clicked: from the first or second tile
+// past the wall (the lane's $back is 1 or 2 there), unless the click is behind them. A click on the
+// first past tile, from the second, is one step back: that is where they wanted to stop.
+[proc,starting_area_border_resume]
+def_coord $click = last_coord;
+if ($click = null | $click = coord) {
+    return;
+}
+def_int $gap;
+def_int $dx;
+def_int $dz;
+def_int $back;
+def_boolean $leaving;
+$gap, $dx, $dz, $back, $leaving = ~starting_area_border_lane(coord);
+if ($gap = 0) {
+    return;
+}
+// ($dx, $dz) points at the wall from here: the click's step that way, more than $back - 1, is
+// on the other side of the wall.
+if (calc((coordx($click) - coordx(coord)) * $dx + (coordz($click) - coordz(coord)) * $dz) > calc($back - 1)) {
+    return;
+}
+p_walk($click);
+
 // Two tiles past the wall from a tile $back before it, going $dx/$dz; one past if the second is
-// blocked.
-[proc,starting_area_border_dest](coord $c, int $dx, int $dz, int $back)(coord)
+// blocked. A click on the first tile past the wall in the lane is where the carry stops.
+[proc,starting_area_border_dest](coord $c, int $dx, int $dz, int $back, coord $click)(coord)
+def_coord $first = movecoord($c, calc($dx * $back), 0, calc($dz * $back));
+if ($click = $first) {
+    return($first);
+}
 def_coord $dest = movecoord($c, calc($dx * ($back + 1)), 0, calc($dz * ($back + 1)));
 if (map_blocked($dest) = true) {
     return(movecoord($c, calc($dx * $back), 0, calc($dz * $back)));
