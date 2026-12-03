@@ -375,3 +375,89 @@ fn pay_fare_sails_after_pirate_s_treasure_only() {
         }
     });
 }
+
+/// The customs officer at Musa Point can be reached from the ship and sails the player back to
+/// Port Sarim. Cache 786's npc spawn (n46_49, "1 9 11: customs_officer") is at level 1 on a tile
+/// whose level-1 flag is the bridge flag (m46_49, "1 9 11: ... f10"), which is the pier at level
+/// 0, (2953,3147), where 289's own spawn stands too (0 9 11). The s5Bgc0pKRDc recording
+/// (2011-05-16, 1:49-1:58) shows the player cross the gangplank to the pier with the officer
+/// standing on it. The player lands on the ship's deck (2956,3143, level 1) and crosses the
+/// gangplank down to level 0.
+#[cfg(since_647)]
+#[test]
+fn the_customs_officer_at_musa_point_sails_the_player_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let plank = engine
+            .cache
+            .locs
+            .get_by_debugname("sarimshipplank_off")
+            .expect("loc.pack names sarimshipplank_off")
+            .id;
+        engine.harness_reset();
+        let mut client: HarnessClient = engine
+            .harness_login_returning("customs_passenger")
+            .expect("login");
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, coins, 30);
+        let (nid, _, level, _) = beside(engine, "customs_officer");
+        assert_eq!(level, 0, "the officer stands on the pier, not above it");
+
+        // Where the Port Sarim sailors' trip lands the player: the ship's deck, level 1.
+        engine.harness_telejump(client.pid, 2956, 1, 3143);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        let _ = engine.script_errors.take();
+
+        client.op_loc(1, 2956, 3144, plank);
+        for _ in 0..8 {
+            engine.cycle();
+            client.packets();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.y(), c.z()), (2956, 0, 3146), "down the gangplank");
+
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &[
+                "Can I journey on this ship?",
+                "Search away, I have nothing to hide.",
+                "Ok.",
+            ],
+            80,
+        );
+        assert!(talk.said("Can I help you?"), "{:?}", talk.texts);
+        assert!(
+            talk.messages
+                .iter()
+                .any(|m| m == "You pay 30 coins and board the ship."),
+            "{:?} {:?}",
+            talk.texts,
+            talk.messages
+        );
+        for _ in 0..12 {
+            engine.cycle();
+            client.packets();
+        }
+        let player = engine.harness_player(client.pid).unwrap();
+        let c = player.pathing.coord;
+        assert_eq!((c.x(), c.z()), (3032, 3217), "back in Port Sarim");
+        assert_eq!(player.invs.get(&inv).unwrap().total(coins), 0, "the fare");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
