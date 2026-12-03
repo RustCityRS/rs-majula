@@ -248,3 +248,97 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
         }
     });
 }
+
+/// Pay-fare (op3) on the three sailors: after Pirate's Treasure it skips the questions and takes
+/// the 30 coins at once ("Ability to use the payfare option to go to and from Karamja", 2011 wiki,
+/// Pirate's Treasure rev 547320, 2011-04-17; "completing Pirate's Treasure quest will speed up
+/// banking, by being able to use the Pay-fare option", Banana rev 520496). Before the quest no
+/// 2011 source says what it does, so it does what an op with no script does. A purse under 30
+/// coins keeps the player on the dock.
+#[cfg(since_647)]
+#[test]
+fn pay_fare_sails_after_pirate_s_treasure_only() {
+    use rs_pack::cache::VarValue;
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let hunt = engine.cache.varps.get_by_debugname("hunt").unwrap().id;
+        // (quest state, coins held, whether the boat sails)
+        for (quest, purse, sails) in [
+            (4, 30, true),
+            (3, 30, false),
+            (0, 30, false),
+            (4, 29, false),
+        ] {
+            for npc in [
+                "captain_tobias_11703",
+                "seaman_lorris_11704",
+                "seaman_thresnor_11705",
+            ] {
+                engine.harness_reset();
+                let mut client: HarnessClient = engine
+                    .harness_login_returning("sailor_fare_payer")
+                    .expect("login");
+                for _ in 0..10 {
+                    engine.cycle();
+                }
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.vars.set(hunt.g2(), VarValue::Int(quest));
+                player.invs.get_mut(&inv).unwrap().set(0, coins, purse);
+                let (nid, x, y, z) = beside(engine, npc);
+                engine.harness_telejump(client.pid, x, y, z);
+                for _ in 0..3 {
+                    engine.cycle();
+                }
+                client.packets();
+                let _ = engine.script_errors.take();
+
+                client.op_npc(3, nid);
+                let talk = converse(engine, &mut client, &[], 40);
+                let label = format!("{npc} (quest {quest}, {purse} coins)");
+                assert!(
+                    !talk.said("Do you want to go on a trip"),
+                    "{label}: Pay-fare skips the questions: {:?}",
+                    talk.texts
+                );
+                for _ in 0..12 {
+                    engine.cycle();
+                    client.packets();
+                }
+                let player = engine.harness_player(client.pid).unwrap();
+                let c = player.pathing.coord;
+                let left = player.invs.get(&inv).unwrap().total(coins);
+                if sails {
+                    assert_eq!((c.x(), c.z()), (2956, 3143), "{label}: at Musa Point");
+                    assert_eq!(left, 0, "{label}: the 30-coin fare");
+                } else {
+                    assert!(
+                        c.x().abs_diff(x) <= 2 && c.z().abs_diff(z) <= 2,
+                        "{label}: stays on the dock, at {},{}",
+                        c.x(),
+                        c.z()
+                    );
+                    assert_eq!(left, purse, "{label}: keeps the coins");
+                    if quest == 4 {
+                        assert!(
+                            talk.said("Oh dear, I don't actually seem to have enough money."),
+                            "{label}: {:?}",
+                            talk.texts
+                        );
+                    } else {
+                        assert!(
+                            talk.messages
+                                .iter()
+                                .any(|m| m == "Nothing interesting happens."),
+                            "{label}: {:?}",
+                            talk.messages
+                        );
+                    }
+                }
+                let errors = engine.script_errors.take();
+                assert!(errors.is_empty(), "{label}: {errors:?}");
+            }
+        }
+    });
+}
