@@ -374,6 +374,24 @@ data=experience,2163
 data=successchance,1,202
 data=successchance_range,1,222
 
+// Rocktail (Living Rock Caverns items lrc_rocktail_*). Level 93 and 225 experience: 2011 wiki,
+// Cooking rev 526447 (2011-05-18) and Rocktail rev 550431 (2011-05-22). The burn chances are
+// void-634's (gap fill), data/skill/cooking/cooking.tables.toml raw_rocktail: chance_fire and
+// chance_range [1, 179], chance_gauntlet [1, 268]. They agree with the wiki's stop levels
+// (no level at which it stops burning on a fire or range, "Never"; in cooking gauntlets it
+// stops at 95: Cooking/Burn level rev 526485 and Cooking rev 526447). void-634 has level 92;
+// the wiki's 93 is used.
+[cooking_generic_rocktail]
+table=cooking_generic
+data=uncooked,lrc_rocktail_raw
+data=cooked,lrc_rocktail_cooked
+data=burnt,lrc_rocktail_burnt
+data=levelrequired,93
+data=experience,2250
+data=successchance,1,179
+data=successchance_range,1,179
+data=successchance_gauntlets,1,268
+
 [cooking_generic_seaturtle]
 table=cooking_generic
 data=uncooked,raw_seaturtle
