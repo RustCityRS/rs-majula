@@ -1072,6 +1072,11 @@ impl AntiCheat {
         );
     }
 
+    /// How many requests the world turned down.
+    pub fn rejected_requests(&self) -> u32 {
+        self.rejected
+    }
+
     /// A request the world turned down as one the client wouldn't make.
     pub fn rejected(&mut self) {
         self.rejected += 1;

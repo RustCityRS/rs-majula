@@ -1,5 +1,9 @@
 use crate::active_player::ActivePlayer;
+#[cfg(since_647)]
+use crate::core::engine;
 use crate::handlers::ClientGameHandler;
+#[cfg(since_647)]
+use crate::handlers::op_common::modal_interfaces;
 use rs_protocol::network::game::client::close_modal::CloseModal;
 use rs_vm::ScriptError;
 
@@ -35,6 +39,11 @@ impl ClientGameHandler for CloseModal {
         // Another test is to send close modal and open a new interface same
         // tick. In this case the new interface will also end up closed.
         active.player.request_modal_close = true;
+        // What it closes, for the button click the client sends after it.
+        #[cfg(since_647)]
+        {
+            active.player.client_closed = Some((engine().clock, modal_interfaces(active)));
+        }
 
         Ok(())
     }
