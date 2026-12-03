@@ -159,7 +159,7 @@ if (%scorpcatcher = ^scorpcatcher_complete) {
 if (%zanaris = ^zanaris_complete) {
     $questpoints = add($questpoints, ^zanaris_questpoints); 
 }
-if (%phoenixgang = ^blackarmgang_complete | %blackarmgang = ^phoenixgang_complete) {
+if (%blackarmgang = ^blackarmgang_complete | %phoenixgang = ^phoenixgang_complete) {
     $questpoints = add($questpoints, ^blackarmgang_questpoints); 
 }
 if (%elenaquest >= ^elena_complete) {

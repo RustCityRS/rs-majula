@@ -1,11 +1,11 @@
 [opnpc1,katrine]
-if(%blackarmgang >= ^phoenixgang_joined) {
+if(%phoenixgang >= ^phoenixgang_joined) {
     ~chatnpc("<p,angry>You've got some guts coming here,|Phoenix <text_gender("guy", "gal")>!");
     ~mesbox("Katrine spits.");
     ~chatnpc("<p,angry>Now get lost!");
     return;
 }
-switch_int(%phoenixgang) {
+switch_int(%blackarmgang) {
     case ^blackarmgang_spoken_katrine : @katrine_got_yet;
     case ^blackarmgang_joined, ^blackarmgang_complete : @katrine_blackarmmember;
     case default : @katrine_standard;
@@ -21,7 +21,7 @@ switch_int(%phoenixgang) {
 ~chatplayer("<p,quiz>What is this place?");
 ~chatnpc("<p,neutral>It's a private business. Can I help you at all?");
 def_int $option;
-if(%phoenixgang = ^blackarmgang_started) {
+if(%blackarmgang = ^blackarmgang_started) {
     $option = ~p_choice3("I've heard you're the Black Arm Gang.", 3, "What sort of business?", 1, "I'm looking for fame and riches.", 2);
 } else {
     $option = ~p_choice2("What sort of business?", 1, "I'm looking for fame and riches.", 2);
@@ -83,7 +83,7 @@ switch_int (~p_choice2("Well, you can give me a try can't you?", 1, "Well, peopl
 switch_int (~p_choice2("Ok, no problem.", 1, "Sounds a little tricky. Got anything easier?", 2)) {
     case 1 :
         ~chatplayer("<p,happy>Ok, no problem.");
-        %phoenixgang = ^blackarmgang_spoken_katrine;
+        %blackarmgang = ^blackarmgang_spoken_katrine;
         ~chatnpc("<p,neutral>Great! You'll find the Phoenix gang's weapon stash just next to a temple, due east of here.");
     case 2 :
         ~chatplayer("<p,confused>Sounds a little tricky...");
@@ -107,7 +107,7 @@ if(inv_total(inv,phoenix_crossbow) >= 2) {
     ~chatplayer("<p,happy>Yes, I have.");
     ~mesbox("You give the crossbows to Katrine.");
     inv_del(inv, phoenix_crossbow, 2);
-    %phoenixgang = ^blackarmgang_joined;
+    %blackarmgang = ^blackarmgang_joined;
     ~chatnpc("<p,neutral>Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse.");
     return;
 } else if(inv_total(inv,phoenix_crossbow) = 1) {
