@@ -10,11 +10,20 @@
 // [if_button,controls:com_4]
 // [if_button,controls:com_5]
 
-// 289's emotes on 2011's buttons. 2011's tab has more (Shrug, Jump for Joy,
-// Yawn, ...), which 289 does not: they do nothing here yet. The animations
-// are 289's (the seq ids are 2011's same; 289's emote_blow_kiss is 1374,
-// unnamed in 647's seq.pack). void-634 adds a spotanim to the blow kiss
-// (emotes.gfx.toml, 1702) that 289 does not have; no 2011 source found.
+// 289's emotes on 2011's buttons, and the rest of 2011's free ones below
+// (Shrug, Jump for Joy, Yawn, Jig, Twirl, Headbang, Panic, Raspberry, Salute,
+// Curtsy and, once Lost Tribe is done, the two goblin ones). The tab's other
+// emotes are not here yet: Skillcape, the Stronghold of Security's four, and
+// the holiday and reward ones.
+//
+// The old emotes' animations are 289's (the seq ids are 2011's same; 289's
+// emote_blow_kiss is 1374, unnamed in 647's seq.pack). The new ones are
+// sequences 2105-2113, 2127, 2128 and 12418. Cache 786 puts every one of
+// those in the same animation archive (2424) as 289's emotes (855-866,
+// 1128-1131, 1374), so they are emote animations. Which button plays which is
+// from void-634 only (data/entity/player/modal/tab/emote/emotes.anims.toml):
+// no 2011 source gives the ids. void-634 also adds a spotanim to the blow
+// kiss (emotes.gfx.toml, 1702) that 289 does not have; no 2011 source found.
 // [if_button,controls:com_13] cry
 [if_button,emotes:emote_cry] @controls_emote(emote_cry);
 // [if_button,controls:com_14] think
@@ -22,7 +31,21 @@
 // [if_button,controls:com_15] wave
 [if_button,emotes:emote_wave] @controls_emote(emote_wave);
 // [if_button,controls:com_16] bow
-[if_button,emotes:emote_bow] @controls_emote(emote_bow);
+// Bow and Curtsy share one button. Cache 786's clientscript 1626 puts Bow on
+// op1 and Curtsy on op2 for a male character, and the other way round for a
+// female one (gender > 0).
+[if_button1,emotes:emote_bow] @controls_bow_or_curtsy(0);
+[if_button2,emotes:emote_bow] @controls_bow_or_curtsy(1);
+
+// $curtsy is 1 for op2 (Curtsy on the tab's male button), 0 for op1.
+[label,controls_bow_or_curtsy](int $curtsy)
+if (gender > 0) {
+    $curtsy = calc(1 - $curtsy);
+}
+if ($curtsy = 1) {
+    @controls_emote(seq_12418);
+}
+@controls_emote(emote_bow);
 // [if_button,controls:com_17] angry
 [if_button,emotes:emote_angry] @controls_emote(emote_angry);
 // [if_button,controls:com_18] dance
@@ -72,6 +95,30 @@ if(testbit(%emote_access, ^macro_mime_lean) = ^false) {
 
 // [if_button,controls:com_45] blow kiss
 [if_button,emotes:emote_blow_kiss] @controls_emote(seq_1374);
+
+// 2011's other free emotes. Ids: see the note at the top.
+[if_button,emotes:emote_shrug] @controls_emote(seq_2113);
+[if_button,emotes:emote_jump_with_joy] @controls_emote(seq_2109);
+[if_button,emotes:emote_yawn] @controls_emote(seq_2111);
+[if_button,emotes:emote_dance_scottish] @controls_emote(seq_2106);
+[if_button,emotes:emote_dance_spin] @controls_emote(seq_2107);
+[if_button,emotes:emote_dance_headbang] @controls_emote(seq_2108);
+[if_button,emotes:emote_panic] @controls_emote(seq_2105);
+[if_button,emotes:emote_ya_boo_sucks] @controls_emote(seq_2110);
+[if_button,emotes:emote_fremmenik_salute] @controls_emote(seq_2112);
+
+// The goblin pair unlock with Lost Tribe's reward (cache 786's clientscript
+// emote_unlock lights them at %lost_tribe_quest >= 7). Locked, the click does
+// nothing: no source gives 2011's text for it.
+[if_button,emotes:emote_goblin_bow]
+if (%lost_tribe_quest >= 7) {
+    @controls_emote(seq_2127);
+}
+
+[if_button,emotes:emote_goblin_salute]
+if (%lost_tribe_quest >= 7) {
+    @controls_emote(seq_2128);
+}
 
 [label,controls_emote](seq $anim)
 if_close;
