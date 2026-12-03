@@ -17,8 +17,8 @@
 //!   takes 289's damage (a tenth of the current life points times 12/100,
 //!   plus 3 hitpoints) as life points.
 //!
-//! Thieving pays through `~givexp`, so 2011's xp counter (varp 1801, in tenths
-//! of the xp) counts each award.
+//! Thieving pays through `~givexp`, so 2011's xp counter (varp 1801, in tenths of xp
+//! like the stat) counts each award.
 //!
 //! The PR's 289 marks a robbed stall on the cache's `marketthief` varpbits
 //! (786's 158-170 on varp 174, bits 1-13, as 289's), lets Miscellania's and
@@ -119,7 +119,7 @@ fn xp(engine: &Engine, pid: u16) -> i32 {
     engine.harness_player(pid).unwrap().stats.xp[THIEVING]
 }
 
-/// 2011's xp counter, which counts ten times what `~givexp` pays. 530 has none.
+/// 2011's xp counter, which counts what a stat is paid, in tenths of xp. 530 has none.
 #[cfg(since_647)]
 fn counted(engine: &Engine, pid: u16) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(1801).as_int()
@@ -156,7 +156,7 @@ fn a_lumbridge_man_s_pocket_pays_three_coins() {
         );
         assert_eq!(xp(engine, client.pid), 80, "8 xp");
         #[cfg(since_647)]
-        assert_eq!(counted(engine, client.pid), 800, "the xp counter counts it");
+        assert_eq!(counted(engine, client.pid), 80, "the xp counter counts it");
         assert_eq!(
             said.iter().map(String::as_str).collect::<Vec<_>>(),
             [
@@ -211,11 +211,7 @@ fn the_bakers_stall_hides_a_thief_from_the_baker() {
         assert_eq!(goods, 1, "one of the stall's goods; the game said {said:?}");
         assert_eq!(xp(engine, client.pid), 160, "16 xp");
         #[cfg(since_647)]
-        assert_eq!(
-            counted(engine, client.pid),
-            1600,
-            "the xp counter counts it"
-        );
+        assert_eq!(counted(engine, client.pid), 160, "the xp counter counts it");
         assert!(said.iter().any(|s| s.starts_with("You steal ")), "{said:?}");
         let marketthief = engine
             .harness_player(client.pid)
@@ -273,7 +269,7 @@ fn a_chest_opened_unsearched_springs_its_trap_and_a_searched_one_pays() {
         );
         assert_eq!(xp(engine, client.pid), 78, "7.8 xp");
         #[cfg(since_647)]
-        assert_eq!(counted(engine, client.pid), 780, "the xp counter counts it");
+        assert_eq!(counted(engine, client.pid), 78, "the xp counter counts it");
         assert!(
             said.contains(&"You find treasure inside!".to_string()),
             "{said:?}"

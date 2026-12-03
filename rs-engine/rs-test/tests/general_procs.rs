@@ -238,8 +238,8 @@ fn the_lamp_advances_the_stat_picked_on_2011_s_lamp() {
         );
         assert_eq!(
             varp(engine, &client, "xp_counter") - counted,
-            1000,
-            "2011's xp counter counts the lamp's xp (ten for each xp the stat took, as ~givexp)"
+            100,
+            "2011's xp counter counts the lamp's xp, as many tenths as the stat took (the engine counts it with the stat)"
         );
         assert_eq!(
             inv_total(engine, &client, lamp.g2()),

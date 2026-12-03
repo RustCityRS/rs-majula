@@ -153,7 +153,7 @@ if_close;
 // ── Completion ──────────────────────────────────────────────────────────────
 [queue,priest_quest_complete]
 %prieststart = ^priest_complete;
-~givexp_fixed(prayer, 1250);
+stat_advance(prayer, 1250);
 if (inv_freespace(inv) >= 5) {
     inv_add(inv, restless_bones, 5);
 } else {

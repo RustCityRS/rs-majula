@@ -182,7 +182,7 @@ minimap_toggle(0);
 
 [queue,goblin_diplomacy_complete_quest]
 %gobdip_main = ^gobdip_complete;
-~givexp_fixed(crafting, 2000);
+stat_advance(crafting, 2000);
 inv_add(inv, gold_bar, 1);
 session_log(^log_adventure, "Quest complete: Goblin Diplomacy");
 // 2011's scroll (2011-06-14, 419s): goblin mail pictured, "5 Quest Points", "200 Crafting XP",

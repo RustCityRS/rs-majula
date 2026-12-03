@@ -87,7 +87,7 @@ if ($loc ! null) {
 
 [queue,junglepotion_quest_complete]
 %junglepotion = ^junglepotion_complete;
-~givexp_fixed(herblore, 7750);
+stat_advance(herblore, 7750);
 session_log(^log_adventure, "Quest complete: Jungle Potion");
 // R's scroll (425s): "You have completed the Jungle Potion Quest!" on one line, "1 Quest Point",
 // "775 Herblore XP", a green herb beside them (289's is its marrentill). W lists the same two.

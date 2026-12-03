@@ -9,7 +9,7 @@
 
 [queue,druid_quest_complete]
 %druidquest = ^druid_complete;
-~givexp_fixed(herblore, 2500);
+stat_advance(herblore, 2500);
 session_log(^log_adventure, "Quest complete: Druidic Ritual");
 // R's scroll: "You have completed the Druidic Ritual quest!", "4 Quest Points", "250 Herblore
 // XP", "Access to Herblore skill", a green herb beside them (289's is its marrentill).

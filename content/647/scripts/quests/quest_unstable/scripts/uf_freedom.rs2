@@ -139,11 +139,11 @@ if_settext(questscroll_ver3:quest_awardedtext_ver3, "You gain:");
 // practised past level 2 ends a little above 276, still level 4 below 388.
 if (%tutorial3_tool >= 2) {
     if (stat_base(woodcutting) < 4) {
-        ~givexp_fixed(woodcutting, 1920);
+        stat_advance(woodcutting, 1920);
     }
 } else {
     if (stat_base(mining) < 4) {
-        ~givexp_fixed(mining, 1920);
+        stat_advance(mining, 1920);
     }
 }
 // TASK COMPLETE! To Freedom! pops once the scroll is closed, with the level-up's line before it

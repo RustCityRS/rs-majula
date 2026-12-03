@@ -108,7 +108,7 @@ fn a_2011_spot_gives_shrimps() {
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counter,
-            1000,
+            100,
             "2011's xp counter counts the shrimps"
         );
         assert_eq!(

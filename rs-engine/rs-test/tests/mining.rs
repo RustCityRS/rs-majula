@@ -15,7 +15,7 @@ use rs_ver::TypeId;
 use std::sync::Mutex;
 
 const MINING: usize = 14;
-/// 2011's xp counter (varp 1801): `~givexp` adds ten to it for each xp it pays.
+/// 2011's xp counter (varp 1801): the engine adds what a stat is paid, in tenths of xp.
 #[cfg(since_647)]
 const XP_COUNTER: u16 = 1801;
 #[cfg(before_742)]
@@ -135,7 +135,7 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counter,
-            exp * 10,
+            exp,
             "2011's xp counter counts the {ore_name}"
         );
         assert_eq!(

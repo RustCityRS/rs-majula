@@ -132,7 +132,7 @@ fn cutting_logs_through_2011s_make_x() {
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counted,
-            750,
+            75,
             "the xp counter counts the cut"
         );
 
@@ -215,6 +215,6 @@ fn a_knife_cuts_achey_logs_into_ogre_arrow_shafts() {
         let paid = player.stats.xp[FLETCHING] - xp;
         assert_eq!(paid, 18 * cut as i32);
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, paid * 10);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, paid);
     });
 }

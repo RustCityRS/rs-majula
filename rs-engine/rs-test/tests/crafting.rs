@@ -223,7 +223,7 @@ fn wool_on_lumbridge_castle_s_wheel_spins_a_ball_of_wool() {
         assert_eq!(backpack.total(wool), 0);
         assert_eq!(player.stats.xp[CRAFTING] - xp, 25, "2.5 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 250);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 25);
         assert_eq!(said, ["You spin the wool into a nice ball of wool."]);
     });
 }
@@ -258,7 +258,7 @@ fn sand_and_soda_ash_on_lumbridge_s_furnace_make_molten_glass() {
         assert_eq!(backpack.total(sand) + backpack.total(ash), 0);
         assert_eq!(player.stats.xp[CRAFTING] - xp, 200, "20 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 2000);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 200);
         assert_eq!(
             said,
             ["You heat the sand and soda ash in the furnace to make glass."]
@@ -401,7 +401,7 @@ fn a_gold_bar_on_lumbridge_s_furnace_makes_a_sapphire_ring() {
         assert_eq!(backpack.total(mould), 1);
         assert_eq!(player.stats.xp[CRAFTING] - xp, 400, "40 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 4000);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 400);
         assert_eq!(said, ["You make a sapphire ring."]);
         assert!(!player.is_interface_open(446), "the interface closes");
     });
