@@ -76,8 +76,15 @@ while ($tries < 40) {
             if (inv_getobj(macro_certer, $slot) = coal & $slot ! 2) {
                 test_fail("coal in slot <tostring($slot)>")
             }
-            if ($slot >= 10 & $slot ! 24) {
+            // 10 the XP item (a lamp), 24 Other, 25 the Surprise (a mystery box).
+            if ($slot >= 10 & $slot ! 10 & $slot ! 24 & $slot ! 25) {
                 test_fail("a reward in slot <tostring($slot)>")
+            }
+            if (inv_getobj(macro_certer, $slot) = macro_genilamp & $slot ! 10) {
+                test_fail("the lamp in slot <tostring($slot)>")
+            }
+            if (inv_getobj(macro_certer, $slot) = macro_quiz_mystery_box & $slot ! 25) {
+                test_fail("the mystery box in slot <tostring($slot)>")
             }
         }
         $slot = add($slot, 1);
