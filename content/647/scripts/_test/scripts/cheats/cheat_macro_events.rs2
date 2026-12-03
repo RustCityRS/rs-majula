@@ -1,5 +1,5 @@
 // A random event on demand: `::~macro_event <event>` (macro_events.constant:
-// 7 the Mime, 8 the Maze) brings its npc as the event timer's roll would.
+// 7 the Mime, 8 the Maze, 14 Prison Pete) brings its npc as the event timer's roll would.
 [debugproc,macro_event](int $event)
 if_close;
 if (p_finduid(uid) = true) {
@@ -13,6 +13,18 @@ if (p_finduid(uid) = true) {
 [debugproc,macro_event_gift](int $event)
 if (p_finduid(uid) = true) {
     ~macro_event_give_gift($event);
+} else {
+    @please_finish;
+}
+
+// A log out from Prison Pete's prison `$minutes` minutes ago and a log in
+// again, as the harness cannot log a player out: `::~prison_pete_relog <n>`.
+[debugproc,prison_pete_relog](int $minutes)
+if_close;
+if (p_finduid(uid) = true) {
+    ~macro_event_logout;
+    %prison_pete_logout = sub(%prison_pete_logout, $minutes);
+    queue(macro_event_login, 0, 0);
 } else {
     @please_finish;
 }
