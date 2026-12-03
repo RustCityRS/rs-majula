@@ -1253,6 +1253,7 @@ mod tests {
         ] {
             assert!(page(path).is_none(), "{path}");
         }
+    }
 
     /// May 2011's world pages: world1 (free) `worldflags` 0, the members worlds 1; the main
     /// site's `affid` 0 and `sitesettings_member` 0. 647's jav_config shipped Miniclip's affid 13,
