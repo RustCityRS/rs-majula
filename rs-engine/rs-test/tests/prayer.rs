@@ -1,5 +1,6 @@
 //! Prayer ported from 289: burying bones, praying at an altar, and 289's
-//! fifteen prayers on 2011's prayer book.
+//! fifteen prayers on 2011's prayer book, with 2011's ranged and magic
+//! prayers.
 //!
 //! Each case drives the engine as the client would: Bury is the backpack's
 //! first op (IF_BUTTON1), praying is OPLOC1 on the altar, and a prayer is
@@ -34,6 +35,29 @@ const THICK_SKIN: (u16, u32) = (0, 0);
 const ROCK_SKIN: (u16, u32) = (5, 3);
 #[cfg(since_647)]
 const PROTECT_FROM_MELEE: (u16, u32) = (19, 14);
+#[cfg(since_647)]
+const BURST_OF_STRENGTH: (u16, u32) = (1, 1);
+#[cfg(since_647)]
+const CLARITY_OF_THOUGHT: (u16, u32) = (2, 2);
+/// 2011's ranged and magic prayers: book slots (enum 2279) and the bits of
+/// varp 1395 the client reads for them (clientscript 2296: varbits
+/// 5960-5965, bits 18-23).
+#[cfg(since_647)]
+const SHARP_EYE: (u16, u32) = (3, 18);
+#[cfg(since_647)]
+const MYSTIC_WILL: (u16, u32) = (4, 19);
+#[cfg(since_647)]
+const HAWK_EYE: (u16, u32) = (11, 20);
+#[cfg(since_647)]
+const EAGLE_EYE: (u16, u32) = (20, 22);
+#[cfg(since_647)]
+const MYSTIC_MIGHT: (u16, u32) = (21, 23);
+#[cfg(since_647)]
+const DEFENCE: usize = 1;
+#[cfg(since_647)]
+const RANGED: usize = 4;
+#[cfg(since_647)]
+const MAGIC: usize = 6;
 /// Synths: 289's thick_skin and cancel_prayer at void-634's ids, and
 /// prayer_off (2673, which clientscript 2295 plays).
 #[cfg(since_647)]
@@ -203,10 +227,11 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
     packets
 }
 
-/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen.
+/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen and
+/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21).
 #[cfg(since_647)]
 #[test]
-fn the_book_unlocks_289s_prayers() {
+fn the_book_unlocks_the_ported_prayers() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("praybook").expect("login");
@@ -228,7 +253,7 @@ fn the_book_unlocks_289s_prayers() {
             })
             .collect();
         slots.sort();
-        assert_eq!(slots, [(0, 2), (5, 10), (13, 15), (17, 19)]);
+        assert_eq!(slots, [(0, 15), (17, 21)]);
     });
 }
 
@@ -361,5 +386,159 @@ fn no_points_says_recharge_at_an_altar() {
                 "You need to recharge your Prayer at an altar.".to_string()
             )]
         );
+    });
+}
+
+/// The value of a varp by its name.
+#[cfg(since_647)]
+fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
+}
+
+/// Jagex's "Prayer - The Basics" (Wayback 2011-05-09): one attack-method
+/// prayer at a time, Attack and Strength together counting as melee. Sharp
+/// Eye puts out Clarity, Burst and Mystic Will, and keeps Thick Skin; Clarity
+/// then puts Sharp Eye out.
+#[cfg(since_647)]
+#[test]
+fn a_ranged_prayer_puts_out_the_melee_and_magic_prayers() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "sharpeye", 45);
+        for slot in [
+            THICK_SKIN.0,
+            BURST_OF_STRENGTH.0,
+            CLARITY_OF_THOUGHT.0,
+        ] {
+            click(engine, &mut client, slot);
+        }
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << BURST_OF_STRENGTH.1 | 1 << CLARITY_OF_THOUGHT.1
+        );
+        click(engine, &mut client, MYSTIC_WILL.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << MYSTIC_WILL.1,
+            "Mystic Will puts out Burst and Clarity"
+        );
+        let packets = click(engine, &mut client, SHARP_EYE.0);
+        assert_eq!(active(engine, &client), 1 << THICK_SKIN.1 | 1 << SHARP_EYE.1);
+        // sharp_eye (2685), as named in the synth pack and played by void-634.
+        assert_eq!(synths(&packets), [2685]);
+
+        click(engine, &mut client, HAWK_EYE.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << HAWK_EYE.1,
+            "no stacking with a better version"
+        );
+        click(engine, &mut client, CLARITY_OF_THOUGHT.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << CLARITY_OF_THOUGHT.1
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Below Eagle Eye's level: its struct's line (struct 682, param 738).
+#[cfg(since_647)]
+#[test]
+fn eagle_eye_needs_level_44() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "loweagle", 43);
+        client.packets();
+        let packets = click(engine, &mut client, EAGLE_EYE.0);
+        assert_eq!(active(engine, &client), 0);
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains("You need a Prayer level of at least 44 to use Eagle Eye."),
+            "{said:?}"
+        );
+    });
+}
+
+/// Sharp Eye drains 1 point per 12 seconds (20 ticks) at a Prayer bonus of 0
+/// (wiki Prayer rev 547940's table).
+#[cfg(since_647)]
+#[test]
+fn sharp_eye_drains_a_point_every_twelve_seconds() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "sharpdrain", 8);
+        assert_eq!(varp(engine, &client, "prayer_drain_resistance"), 60);
+        click(engine, &mut client, SHARP_EYE.0);
+        let mut ticks = 0;
+        while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 8 {
+            engine.cycle();
+            ticks += 1;
+            assert!(ticks < 40, "never drained");
+        }
+        // The prayer is on from the click's first tick; settimer(prayer_drain,
+        // 5) first runs 5 ticks later and adds 15 a run, so the counter reaches
+        // 60 on the 4th run, 20 ticks after the click: the 19th after click()'s
+        // two.
+        assert_eq!(ticks, 19);
+        let start = ticks;
+        while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 7 {
+            engine.cycle();
+            ticks += 1;
+            assert!(ticks < 80, "never drained again");
+        }
+        assert_eq!(ticks - start, 20, "a point per 20 ticks");
+    });
+}
+
+/// Eagle Eye and Mystic Might raise Ranged and Magic by 15% (clientscript
+/// 1709's stat adjustments) in the attack rolls: (level * 115 / 100 + 8 +
+/// style) * (bonus + 64). Mystic Might also lifts the magic defence roll,
+/// (7 * magic + 3 * defence) / 10 + 8, and nothing else.
+#[cfg(since_647)]
+#[test]
+fn eagle_eye_and_mystic_might_raise_ranged_and_magic_rolls() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "eagle", 99);
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        if let Some(worn) = player.invs.get_mut(&worn) {
+            worn.clear();
+        }
+        for (stat, level) in [(RANGED, 99), (MAGIC, 99), (DEFENCE, 1)] {
+            player.stats.base_levels[stat] = level;
+            player.stats.levels[stat] = level;
+        }
+        // Clarity's own recalculation sets the bare rolls; it adds nothing to
+        // Ranged or Magic.
+        click(engine, &mut client, CLARITY_OF_THOUGHT.0);
+        let ranged = varp(engine, &client, "com_rangeattack");
+        assert_eq!(varp(engine, &client, "com_magicattack"), (99 + 8 + 1) * 64);
+        assert_eq!(
+            varp(engine, &client, "com_magicdef"),
+            ((7 * 99 + 3) / 10 + 8) * 64
+        );
+
+        click(engine, &mut client, EAGLE_EYE.0);
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack") - ranged,
+            (99 * 115 / 100 - 99) * 64
+        );
+        assert_eq!(varp(engine, &client, "com_magicattack"), (99 + 8 + 1) * 64);
+
+        click(engine, &mut client, MYSTIC_MIGHT.0);
+        assert_eq!(varp(engine, &client, "com_rangeattack"), ranged, "Eagle Eye is out");
+        assert_eq!(
+            varp(engine, &client, "com_magicattack"),
+            (99 * 115 / 100 + 8 + 1) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_magicdef"),
+            ((7 * (99 * 115 / 100) + 3) / 10 + 8) * 64
+        );
+        assert!(engine.script_errors.take().is_empty());
     });
 }
