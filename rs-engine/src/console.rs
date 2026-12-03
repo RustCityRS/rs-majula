@@ -101,7 +101,8 @@ const LISTED_INVS: [&str; 3] = ["inv", "worn", "bank"];
 /// The name of a stat [`PlayerStat`] doesn't name, from 530 on: Slayer and
 /// Farming (289's two unused slots) and the four after Runecraft (`stat.pack`
 /// in `content/530`, `647` and `742`: slayer, farming, hunter, construction,
-/// animallore, rand).
+/// animallore, rand). Dungeoneering (`rand`) came out on 12 April 2010 (2011
+/// wiki, Dungeoneering, revid 529724), after 530, so only from 647.
 #[cfg(since_530)]
 fn later_stat_name(id: u8) -> Option<&'static str> {
     match id {
@@ -110,6 +111,7 @@ fn later_stat_name(id: u8) -> Option<&'static str> {
         21 => Some("Hunter"),
         22 => Some("Construction"),
         23 => Some("Summoning"),
+        #[cfg(since_647)]
         24 => Some("Dungeoneering"),
         _ => None,
     }
@@ -765,16 +767,20 @@ mod tests {
 
     #[cfg(since_530)]
     #[test]
-    fn from_rev_530_all_25_stats_are_named() {
+    fn from_rev_530_the_released_stats_are_named() {
+        // The client keeps 25 slots; Dungeoneering (24) is listed from 647.
         assert_eq!(STAT_COUNT, 25);
-        assert_eq!(stats().count(), 25);
+        assert_eq!(stats().count(), if cfg!(since_647) { 25 } else { 24 });
         assert_eq!(stat_name(18).as_deref(), Ok("Slayer"));
         assert_eq!(stat_name(19).as_deref(), Ok("Farming"));
         assert_eq!(stat_name(20).as_deref(), Ok("Runecraft"));
         assert_eq!(stat_name(21).as_deref(), Ok("Hunter"));
         assert_eq!(stat_name(22).as_deref(), Ok("Construction"));
         assert_eq!(stat_name(23).as_deref(), Ok("Summoning"));
+        #[cfg(since_647)]
         assert_eq!(stat_name(24).as_deref(), Ok("Dungeoneering"));
+        #[cfg(before_647)]
+        assert_eq!(stat_name(24), Err("There's no stat 24.".to_owned()));
         assert_eq!(stat_name(25), Err("There's no stat 25.".to_owned()));
     }
 }
