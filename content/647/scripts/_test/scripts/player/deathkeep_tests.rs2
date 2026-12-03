@@ -206,7 +206,7 @@ assert_eq(inv_total(inv, rune_full_helm), 0)
 assert_eq(inv_total(worn, rune_full_helm), 0)
 assert_true(obj_find(0_38_53_42_44, rune_full_helm))
 
-// In the Wilderness the dearest objs are kept whatever the player chose, and
+// In the Wilderness the dearest objs are kept, not the player's choice, and
 // what is kept automatically is dropped with the rest (wiki, Items Kept on
 // Death: "if you are in the wilderness (and are not skulled) runescape will
 // automatically keep the highest priced items").
@@ -222,8 +222,11 @@ inv_add(inv, vial_water, 1)
 queue(damage_player, 0, 100)
 test_tick(10)
 assert_true(~wilderness_level(coord) > 0)
-~deathkeep_unprotect(0)
-~deathkeep_protect(calc(inv_size(worn) + 4))
+// The Wilderness's screen sets no events on its lists (deathkeep_select_open),
+// so the player can click no choice there; the slots show the dearest three.
+assert_true(~deathkeep_obj(%varplayerbit_9222) = abyssal_whip)
+assert_true(~deathkeep_obj(%varplayerbit_9223) = rune_platebody)
+assert_true(~deathkeep_obj(%varplayerbit_9224) = rune_scimitar)
 if_close;
 test_tick(4)
 assert_eq(inv_total(inv, abyssal_whip), 1)
