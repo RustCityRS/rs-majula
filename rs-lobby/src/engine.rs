@@ -43,6 +43,9 @@ const RELEASE_RETRY: Duration = Duration::from_secs(1);
 
 type Visit = (LobbyVisit, IpAddr, Option<u8>);
 
+#[cfg(all(test, before_742))]
+mod tests;
+
 pub struct LobbyConfig {
     pub id: u8,
     pub instance: i64,
@@ -126,6 +129,9 @@ pub struct LobbyEngine {
     next_attempt: u64,
     auth_jobs: usize,
     worlds: WorldList,
+    /// 742's auto world, the first world listed: see the login reply in
+    /// [`Self::complete`].
+    #[cfg(since_742)]
     preferred: Option<(u16, String)>,
     account_vars: AccountVars,
     logs: LogBatch,
@@ -182,6 +188,7 @@ impl LobbyEngine {
             next_attempt: 0,
             auth_jobs: 0,
             worlds: world_list(Vec::new()),
+            #[cfg(since_742)]
             preferred: None,
             account_vars,
             logs: LogBatch::default(),
@@ -220,7 +227,10 @@ impl LobbyEngine {
     }
 
     fn set_worlds(&mut self, worlds: Vec<LobbyWorld>) {
-        self.preferred = worlds.first().map(|w| (w.id as u16, w.address.clone()));
+        #[cfg(since_742)]
+        {
+            self.preferred = worlds.first().map(|w| (w.id as u16, w.address.clone()));
+        }
         self.worlds = world_list(worlds);
     }
 
@@ -469,6 +479,24 @@ impl LobbyEngine {
                         } else {
                             let p = self.pending.remove(&name).unwrap();
                             let account = p.account.as_ref().unwrap();
+                            // The reply's world is the client's "auto world"
+                            // (its `::autoworld` command answers "auto world
+                            // selected"). A 647 client still on the world of
+                            // the page that loaded it (jav_config `worldid`)
+                            // moves to it at login; 65535, `None`, keeps the
+                            // page's world (rs-client-java-647 SeqType.java:
+                            // 295-307, Class257.java:27-31; client.jar
+                            // jba.a(Z)). In 2011 "Click Here To Play" put a
+                            // player who picked no world "in a suggested
+                            // world" (2011 wiki "RuneScape Lobby", revid
+                            // 551370), but no source says how it was picked
+                            // or that it beat a world chosen on the website,
+                            // and the lobby login names no world. So 647
+                            // suggests none. 742 is unchanged: no 742 client
+                            // source here shows how it reads the field.
+                            #[cfg(before_742)]
+                            let world = None;
+                            #[cfg(since_742)]
                             let world = self
                                 .preferred
                                 .as_ref()
