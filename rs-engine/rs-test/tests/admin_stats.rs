@@ -36,6 +36,8 @@ fn blank_profile() -> PlayerProfile {
         exit: None,
         #[cfg(since_647)]
         display_name: None,
+        #[cfg(all(since_647, before_742))]
+        stockmarket: Default::default(),
     }
 }
 
