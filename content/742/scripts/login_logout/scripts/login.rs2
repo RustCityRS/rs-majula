@@ -253,9 +253,9 @@ if_setevents(combat_side:button4, -1, -1, ^if_op1, 0, 0, ^false, ^false)
 // slot in enum 2279's order (clientscript 1236); Activate is op1. 2011's
 // client offers it on all thirty (void-634 unlocks 0-29): here on the
 // ported ones, 289's fifteen, 2011's ranged and magic prayers (3, 4, 11,
-// 12, 20, 21) and Retribution, Redemption and Smite (22-24).
-if_setevents(prayer:prayer_buttons, 0, 15, ^if_op1, 0, 0, ^false, ^false)
-if_setevents(prayer:prayer_buttons, 17, 24, ^if_op1, 0, 0, ^false, ^false)
+// 12, 20, 21), Protect from Summoning (16) and Retribution, Redemption and
+// Smite (22-24).
+if_setevents(prayer:prayer_buttons, 0, 24, ^if_op1, 0, 0, ^false, ^false)
 
 // The music player's list (music_v3, 187) is com1's children, two a track
 // for its 980 places (clientscript 828: the name at index * 2, the playlist

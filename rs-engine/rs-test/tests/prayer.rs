@@ -62,6 +62,9 @@ const REDEMPTION: (u16, u32) = (23, 16);
 const SMITE: (u16, u32) = (24, 17);
 #[cfg(since_647)]
 const PROTECT_FROM_MAGIC: (u16, u32) = (17, 12);
+/// Protect from Summoning: book slot 16, varbit 5966 (bit 24 of varp 1395).
+#[cfg(since_647)]
+const PROTECT_FROM_SUMMONING: (u16, u32) = (16, 24);
 #[cfg(since_647)]
 const DEFENCE: usize = 1;
 #[cfg(since_647)]
@@ -238,8 +241,8 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
 }
 
 /// 2011's book draws all thirty prayers; Activate goes to 289's fifteen,
-/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21) and
-/// Retribution, Redemption and Smite (22-24).
+/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21),
+/// Protect from Summoning (16) and Retribution, Redemption and Smite (22-24).
 #[cfg(since_647)]
 #[test]
 fn the_book_unlocks_the_ported_prayers() {
@@ -264,7 +267,7 @@ fn the_book_unlocks_the_ported_prayers() {
             })
             .collect();
         slots.sort();
-        assert_eq!(slots, [(0, 15), (17, 24)]);
+        assert_eq!(slots, [(0, 24)]);
     });
 }
 
@@ -653,5 +656,43 @@ fn a_free_world_refuses_retribution() {
                 "You need to be on a members' server to use this Prayer.".to_string()
             )]
         );
+    });
+}
+
+/// Protect from Summoning stacks with the protect prayers and not with
+/// Retribution, Redemption or Smite (Prayer rev 547940). Its icon is
+/// headicons_prayer frame 7, or 8, 9 or 10 with Protect from Melee, Missiles
+/// or Magic.
+#[cfg(since_647)]
+#[test]
+fn protect_from_summoning_stacks_with_the_protect_prayers() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "summonpray", 52);
+        let packets = click(engine, &mut client, PROTECT_FROM_SUMMONING.0);
+        assert_eq!(active(engine, &client), 1 << PROTECT_FROM_SUMMONING.1);
+        assert_eq!(prayer_icon(engine, &client), 7, "the wolf alone");
+        // lore_wolf_howl2 (4265), the sound void-634 plays for it.
+        assert_eq!(synths(&packets), [4265]);
+
+        click(engine, &mut client, PROTECT_FROM_MELEE.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << PROTECT_FROM_SUMMONING.1 | 1 << PROTECT_FROM_MELEE.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 8, "wolf and sword");
+        click(engine, &mut client, PROTECT_FROM_MAGIC.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << PROTECT_FROM_SUMMONING.1 | 1 << PROTECT_FROM_MAGIC.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 10, "wolf and staff");
+
+        click(engine, &mut client, SMITE.0);
+        assert_eq!(active(engine, &client), 1 << SMITE.1, "Smite puts both out");
+        assert_eq!(prayer_icon(engine, &client), 4);
+        click(engine, &mut client, PROTECT_FROM_SUMMONING.0);
+        assert_eq!(active(engine, &client), 1 << PROTECT_FROM_SUMMONING.1);
+        assert_eq!(prayer_icon(engine, &client), 7);
+        assert!(engine.script_errors.take().is_empty());
     });
 }
