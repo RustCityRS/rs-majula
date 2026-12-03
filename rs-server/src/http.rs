@@ -567,7 +567,10 @@ async fn route(
             match fs::read(format!("public/{}/{file}", env!("REV"))).await {
                 Ok(bytes) => (
                     "200 OK",
-                    format!("Content-Type: {kind}\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n", bytes.len()),
+                    format!(
+                        "Content-Type: {kind}\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
+                        bytes.len()
+                    ),
                     Body::Owned(bytes),
                 ),
                 Err(_) => not_found(),
