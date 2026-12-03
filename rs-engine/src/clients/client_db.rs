@@ -1503,6 +1503,11 @@ pub(crate) fn to_save(profile: &PlayerProfile) -> PlayerSave {
         exit_y: profile.exit.map_or(-1, |exit| exit.y() as i16),
         ..Default::default()
     };
+    // Rev-647: the Grand Exchange slots go in the save's transaction.
+    #[cfg(all(since_647, before_742))]
+    {
+        save.stockmarket = Some(crate::stockmarket::to_rows(&profile.stockmarket));
+    }
     for inv in &profile.invs {
         for &(slot, obj_id, count) in &inv.items {
             save.inv_types.push(inv.inv_type as i32);
@@ -1591,6 +1596,8 @@ pub fn profile_from_save(save: PlayerSave) -> PlayerProfile {
         // save; the load fills it in (`with_display_name`).
         #[cfg(since_647)]
         display_name: None,
+        #[cfg(all(since_647, before_742))]
+        stockmarket: crate::stockmarket::from_rows(save.stockmarket.as_deref().unwrap_or_default()),
     }
 }
 
@@ -1735,6 +1742,8 @@ mod tests {
             exit: Some(CoordGrid::new(3221, 0, 3218)),
             #[cfg(since_647)]
             display_name: None,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
         };
 
         let back = profile_from_save(to_save(&profile));
@@ -1992,6 +2001,41 @@ mod tests {
                 }
             }
         }
+
+        /// Saves hopper with Grand Exchange slots `slots` as the engine does:
+        /// in the save (a logout save with `logout`). Returns the outcome.
+        #[cfg(all(since_647, before_742))]
+        async fn write_stockmarket(
+            &mut self,
+            slots: Vec<rs_db::StockmarketSlot>,
+            logout: bool,
+        ) -> SaveOutcome {
+            let mut profile = profile_from_save(PlayerSave::default());
+            profile.stockmarket = crate::stockmarket::from_rows(&slots);
+            let _ = self.tx.send(DbRequest::Save {
+                user37: to_userhash(HOPPER),
+                username: HOPPER.to_owned(),
+                profile: Box::new(profile),
+                binary: Vec::new(),
+                logout,
+            });
+            match self.next().await {
+                DbResponse::SaveAck { outcome, .. } => outcome,
+                _ => panic!("expected a save ack"),
+            }
+        }
+
+        /// Hopper's Grand Exchange slots as a login here loads them.
+        #[cfg(all(since_647, before_742))]
+        async fn loaded_stockmarket(&mut self) -> Vec<rs_db::StockmarketSlot> {
+            match self.load().await {
+                LoadResult::Loaded {
+                    profile: Some(profile),
+                    ..
+                } => crate::stockmarket::to_rows(&profile.stockmarket),
+                _ => panic!("expected hopper's save"),
+            }
+        }
     }
 
     fn loaded_x(result: LoadResult) -> Option<u16> {
@@ -2097,6 +2141,82 @@ mod tests {
                 .any(|w| w.node_id == 2)
         );
         assert_eq!(loaded_x(one.load().await), Some(3200));
+    }
+
+    /// Rev-647: two worlds on one database never overwrite each other's Grand
+    /// Exchange rows. World 1 holds hopper and writes their offer; world 2,
+    /// which does not hold them, writes its own (empty) copy of their slots
+    /// and then restarts; world 1's offer is still there, and goes to world
+    /// 2 when hopper moves there.
+    #[cfg(all(since_647, before_742))]
+    #[sqlx::test(migrator = "rs_db::MIGRATOR")]
+    #[ignore = "needs DATABASE_URL"]
+    async fn two_worlds_never_overwrite_each_others_stockmarket_rows(pool: sqlx::PgPool) {
+        let db = Db::from_pool(pool.clone());
+        let hash = Passwords::new(AUTH_PEPPER).hash("secret").unwrap();
+        db.create_player(&NewPlayer {
+            name_hash: to_userhash(HOPPER),
+            display_name: "Hopper",
+            password_hash: &hash,
+            staff_mod_level: 0,
+            registration_ip: None,
+        })
+        .await
+        .unwrap();
+        // Selling 1000 coal at 228 each, 400 sold so far.
+        let coal = rs_db::StockmarketSlot {
+            slot: 2,
+            state: 2 | 8,
+            obj: 453,
+            price: 228,
+            count: 1000,
+            completed_count: 400,
+            completed_gold: 91_200,
+            seq: 7,
+            collect_objs: vec![-1, 995],
+            collect_counts: vec![0, 91_200],
+        };
+        let rows = || async {
+            sqlx::query_as::<_, (i16, i32, i32)>(
+                "SELECT slot, obj, completed_count FROM stockmarket_slots ORDER BY slot",
+            )
+            .fetch_all(&pool)
+            .await
+            .unwrap()
+        };
+
+        let mut one = World::start(&pool, 1).await;
+        let mut two = World::start(&pool, 2).await;
+        assert!(matches!(one.auth().await, AuthResult::Accepted { .. }));
+        assert_eq!(loaded_x(one.load().await), Some(0));
+        assert!(one.heartbeat_online().await.is_empty());
+
+        one.write_stockmarket(vec![coal.clone()], false).await;
+        assert_eq!(rows().await, [(2, 453, 400)]);
+
+        // World 2 doesn't hold hopper.
+        two.write_stockmarket(Vec::new(), false).await;
+        assert_eq!(
+            rows().await,
+            [(2, 453, 400)],
+            "world 2 overwrote world 1's offer"
+        );
+
+        // A world restarting writes nothing.
+        drop(two.tx);
+        while two.rx.recv().await.is_some() {}
+        let mut two = World::start(&pool, 2).await;
+        assert!(one.heartbeat_online().await.is_empty());
+        assert_eq!(
+            rows().await,
+            [(2, 453, 400)],
+            "a restart overwrote the offer"
+        );
+
+        // World 1's logout save hands hopper and their offer to world 2.
+        one.write_stockmarket(vec![coal.clone()], true).await;
+        assert!(matches!(two.auth().await, AuthResult::Accepted { .. }));
+        assert_eq!(two.loaded_stockmarket().await, [coal]);
     }
 
     /// A flood of logins never holds up a save, and a login past the queue

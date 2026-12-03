@@ -4554,3 +4554,78 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
     assert!(!db.name_taken(&held).await.unwrap());
     assert!(db.claim_display_name(43, &held).await.unwrap());
 }
+
+/// A player's Grand Exchange slots go with their save: written only by the
+/// world that holds their session, read back by the login that claims it,
+/// left alone by a save that carries none, and cleared by an empty list.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn stockmarket_slots_go_with_the_save(pool: PgPool) {
+    use rs_db::StockmarketSlot;
+    let db = Db::from_pool(pool);
+    db.create_player(&player(42)).await.unwrap();
+    let coal = StockmarketSlot {
+        slot: 1,
+        state: 2 | 8,
+        obj: 453,
+        price: 228,
+        count: 1000,
+        completed_count: 400,
+        completed_gold: 91_200,
+        seq: 7,
+        collect_objs: vec![995, -1],
+        collect_counts: vec![91_200, 0],
+    };
+    let scimitar = StockmarketSlot {
+        slot: 4,
+        state: 5,
+        obj: 1333,
+        price: 15_000,
+        count: 1,
+        completed_count: 1,
+        completed_gold: 14_800,
+        seq: 3,
+        collect_objs: vec![1333, 995],
+        collect_counts: vec![1, 200],
+    };
+    let with = |slots: &[StockmarketSlot]| PlayerSave {
+        stockmarket: Some(slots.to_vec()),
+        ..save()
+    };
+    let both = Some(vec![coal.clone(), scimitar.clone()]);
+
+    db.claim_session(42, 1, 60).await.unwrap();
+    assert_eq!(
+        db.store_save(42, 1, &with(&[coal.clone(), scimitar.clone()]))
+            .await
+            .unwrap(),
+        SaveResult::Stored
+    );
+    assert_eq!(db.load_save(42).await.unwrap().unwrap().stockmarket, both);
+
+    // World 2 doesn't hold the session: refused, and the slots stay.
+    assert_eq!(
+        db.store_save(42, 2, &with(&[])).await.unwrap(),
+        SaveResult::NotOwner
+    );
+    assert_eq!(db.load_save(42).await.unwrap().unwrap().stockmarket, both);
+
+    // A save without them leaves them, and the next login reads them.
+    assert_eq!(
+        db.store_logout_save(42, 1, &save()).await.unwrap(),
+        SaveResult::Stored
+    );
+    match db.claim_session(42, 2, 60).await.unwrap() {
+        Claim::Claimed {
+            save: Some(save), ..
+        } => assert_eq!(save.stockmarket, both),
+        _ => panic!("expected the save"),
+    }
+
+    // An empty list clears them.
+    assert_eq!(
+        db.store_save(42, 2, &with(&[])).await.unwrap(),
+        SaveResult::Stored
+    );
+    assert_eq!(db.load_save(42).await.unwrap().unwrap().stockmarket, None);
+}
