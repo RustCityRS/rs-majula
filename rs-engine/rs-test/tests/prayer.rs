@@ -419,7 +419,10 @@ fn bones_bury_for_2011s_xp() {
             // (levelup.rs2's "You've just advanced a Prayer level!").
             said.retain(|(_, m)| !m.starts_with("You've just advanced"));
             let player = engine.harness_player(client.pid).unwrap();
-            assert!(player.invs.get(&inv).unwrap().get(0).is_none(), "{name} buried");
+            assert!(
+                player.invs.get(&inv).unwrap().get(0).is_none(),
+                "{name} buried"
+            );
             assert_eq!(player.stats.xp[PRAYER] - before, xp, "{name}");
             assert_eq!(
                 said,
