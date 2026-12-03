@@ -695,6 +695,81 @@ fn sinew_roots_and_yak_hair_spin_at_their_levels() {
     });
 }
 
+/// Spin on a wheel asks "What would you like to spin?" in 2011's make-X with all six entries,
+/// whatever is carried (Vqz6CMU9UPQ, 2010-12-24 @100, a backpack of flax only; E0VS9SdFhEA,
+/// 2010-04-10 @111): Ball of wool (Wool), Bow string (Flax), C'bow string (Sinew), C'bow string
+/// (Tree roots), Magic string (Magic roots), Rope (Yak hair), in that order; each spins what it
+/// names.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn spin_on_a_wheel_offers_all_six_strings() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let flax = obj(engine, "flax");
+        let mut client = beside(engine, "spinmenu", (3209, 1, 3213), &[flax.g2()]);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.levels[CRAFTING] = 40;
+        player.stats.base_levels[CRAFTING] = 40;
+        client.op_loc(2, 3209, 3212, TypeId::from_int(36970));
+        let mut names = Vec::new();
+        for _ in 0..4 {
+            engine.cycle();
+            let packets = client.packets();
+            names.extend(
+                server::varcstrs(&packets)
+                    .into_iter()
+                    .filter(|(id, _)| (132..=137).contains(id)),
+            );
+        }
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(905),
+            "make-X is open"
+        );
+        let mut texts: Vec<_> = names.iter().map(|(id, t)| (*id, t.as_str())).collect();
+        texts.sort();
+        assert_eq!(
+            texts,
+            [
+                (132, "Ball of wool<br>(Wool)"),
+                (133, "Bow string<br>(Flax)"),
+                (134, "C'bow string<br>(Sinew)"),
+                (135, "C'bow string<br>(Tree roots)"),
+                (136, "Magic string<br>(Magic roots)"),
+                (137, "Rope<br>(Yak hair)"),
+            ]
+        );
+        // Each entry spins what it names, here from a backpack of that one fibre.
+        for (entry, raw, product) in [
+            ("skillmulti2010:c", "xbows_sinew", "xbows_crossbow_string"),
+            ("skillmulti2010:d", "willow_roots", "xbows_crossbow_string"),
+            ("skillmulti2010:e", "magic_roots", "magic_string"),
+            ("skillmulti2010:f", "yak_hair", "rope"),
+        ] {
+            let (raw, product) = (obj(engine, raw), obj(engine, product));
+            let mut client = beside(engine, "spinpick", (3209, 1, 3213), &[raw.g2()]);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[CRAFTING] = 40;
+            player.stats.base_levels[CRAFTING] = 40;
+            client.op_loc(2, 3209, 3212, TypeId::from_int(36970));
+            ticks(engine, &mut client, 4);
+            client.resume_pausebutton(com(entry), NONE as u16);
+            let said = ticks(engine, &mut client, 8);
+            let backpack = engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&inv)
+                .unwrap();
+            assert_eq!(backpack.total(product), 1, "{entry}: {said:?}");
+            assert_eq!(backpack.total(raw), 0, "{entry}");
+        }
+    });
+}
+
 /// A needle on snakeskin asks in the make-X dialogue and makes the first of the five, the
 /// boots (45, 30 xp, six snakeskins); with five it says it has too few.
 #[cfg(all(since_647, before_742))]
