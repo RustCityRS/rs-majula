@@ -46,5 +46,13 @@ if (%romcom_quest = ^romcom_tell_gudrun) {
     return(append($text, "@dbl@Gunthor was not accommodating. He told me to ask @dre@Gudrun|@dbl@in the @dre@barbarian village @dbl@what someone called Gunnar would think.|"));
 }
 $text = append($text, "@str@Gunthor was not accommodating. He told me to ask Gudrun|@str@in the barbarian village what someone called Gunnar would think.|");
-// Later steps come with the poem.
-return(append($text, "@dbl@Gudrun suggested I see if @dre@Dororan, @dbl@outside the|@dre@barbarian village, @dbl@can think of anything to help convince Gunthor.|"));
+if (%romcom_quest = ^romcom_tell_dororan) {
+    return(append($text, "@dbl@Gudrun suggested I see if @dre@Dororan, @dbl@outside the|@dre@barbarian village, @dbl@can think of anything to help convince Gunthor.|"));
+}
+$text = append($text, "@str@Gudrun suggested I see if Dororan, outside the|@str@barbarian village, can think of anything to help convince Gunthor.|");
+if (%romcom_quest < ^romcom_poem) {
+    return(append($text, "@dre@Dororan, @dbl@outside the @dre@barbarian village, @dbl@is going to try to write|@dbl@a poem to convince Gunthor. I should check how he's getting on.|"));
+}
+$text = append($text, "@str@Dororan, outside the barbarian village, is going to try to write|@str@a poem to convince Gunthor. I should check how he's getting on.|");
+// Later steps come with the recital.
+return(append($text, "@dbl@I need to take the poem to @dre@Gudrun @dbl@in the @dre@barbarian village|@dbl@and ask her to read it to her father."));
