@@ -9,6 +9,11 @@
 //! twice goes to the confirm screens (interface_639 and interface_626) and
 //! accepting those takes both into an arena, where a 3-2-1 countdown ends in
 //! "FIGHT!".
+//!
+//! A fight ends in 2011's win screens (interface_633 for a friendly duel,
+//! interface_634 with the spoils for a staked one) for the one who stands, and
+//! the lobby for both; a trapdoor's Forfeit and a logout mid-fight end it for
+//! the one who leaves; the scoreboard (632) lists the fight.
 //! An IF_BUTTON{n} is `p4(com) p2_alt3(obj) p2_alt1(slot)`.
 
 #![cfg(since_647)]
@@ -20,6 +25,7 @@ use rs_test::runner;
 use rs_test::server;
 use rs_util::base37::to_screen_name;
 use rs_ver::TypeId;
+use rs_vm::subject::ScriptSubject;
 
 const SELECT_TYPE: u16 = 640;
 const FRIENDLY: u16 = 637;
@@ -450,5 +456,168 @@ fn a_locked_slot_is_taken_off_and_stays_off_in_the_arena() {
             "sent {:?}",
             messages(&pa)
         );
+    });
+}
+
+const FRIENDLY_WIN: u16 = 633;
+const STAKED_WIN: u16 = 634;
+const SCOREBOARD: u16 = 632;
+
+/// Both players through the setup and confirm screens, into a fight: friendly,
+/// or staked with `a`'s 10 coins against `b`'s bone.
+fn fight(
+    engine: &mut Engine,
+    a: &mut HarnessClient,
+    b: &mut HarnessClient,
+    staked: bool,
+) -> (u16, u16) {
+    let coins = obj(engine, "coins").g2();
+    let bones = obj(engine, "bones").g2();
+    let (setup, confirm) = if staked {
+        put(engine, a.pid, INV, 0, coins, 1000);
+        put(engine, b.pid, INV, 0, bones, 1);
+        challenge(engine, a, b, "duel2_select_type:staked_duel");
+        answer(engine, a, b);
+        button(a, 3, com("duel2_side:side_lay"), coins, 0);
+        button(b, 1, com("duel2_side:side_lay"), bones, 0);
+        ticks(engine, a, b, 1);
+        ("interface_631", "interface_626")
+    } else {
+        challenge(engine, a, b, "duel2_select_type:friendly_duel");
+        answer(engine, a, b);
+        ("interface_637", "interface_639")
+    };
+    press(a, &format!("{setup}:duel_acceptlayer"));
+    press(b, &format!("{setup}:duel_acceptlayer"));
+    ticks(engine, a, b, 2);
+    press(a, &format!("{confirm}:accept"));
+    press(b, &format!("{confirm}:accept"));
+    for _ in 0..14 {
+        ticks(engine, a, b, 1);
+    }
+    for pid in [a.pid, b.pid] {
+        assert!(in_arena(engine, pid), "taken into an arena");
+        assert_eq!(varp(engine, pid, VARP_STATUS), STATUS_START, "fighting");
+    }
+    (coins, bones)
+}
+
+/// `pid`'s own `script` (a trigger's name), run as if the player did it.
+fn run(engine: &mut Engine, pid: u16, script: &str) {
+    let uid = engine.harness_player(pid).unwrap().uid;
+    engine
+        .run_script_by_name(
+            script,
+            Some(ScriptSubject::Player(uid)),
+            None,
+            Some(true),
+            Some(true),
+            None,
+        )
+        .unwrap_or_else(|e| panic!("{script}: {e:?}"));
+}
+
+#[test]
+fn a_friendly_win_shows_the_win_screen_and_both_are_back_in_the_lobby() {
+    runner::on_loaded_engine(|engine| {
+        let (mut a, mut b) = duelists(engine);
+        fight(engine, &mut a, &mut b, false);
+        run(engine, a.pid, "[queue,player_death]");
+        let (pa, pb) = ticks(engine, &mut a, &mut b, 12);
+        assert!(open(engine, b.pid, FRIENDLY_WIN), "the winner's screen");
+        assert!(!open(engine, a.pid, FRIENDLY_WIN));
+        assert!(
+            said(&pb)
+                .iter()
+                .any(|m| m.starts_with("Well done! You have defeated")),
+            "sent {:?}",
+            messages(&pb)
+        );
+        assert!(said(&pa).contains(&"Oh dear, you are dead!".into()));
+        for pid in [a.pid, b.pid] {
+            assert!(!in_arena(engine, pid), "back in the lobby");
+            assert_eq!(varp(engine, pid, VARP_STATUS), 0, "reset");
+        }
+    });
+}
+
+#[test]
+fn a_staked_win_lists_the_spoils_and_claiming_moves_them_to_the_winner() {
+    runner::on_loaded_engine(|engine| {
+        let (mut a, mut b) = duelists(engine);
+        let (coins, bones) = fight(engine, &mut a, &mut b, true);
+        run(engine, a.pid, "[queue,player_death]");
+        ticks(engine, &mut a, &mut b, 12);
+        assert!(open(engine, b.pid, STAKED_WIN), "the spoils screen");
+        assert_eq!(count(engine, b.pid, 136, coins), 10, "the spoils");
+        assert_eq!(count(engine, b.pid, INV, bones), 1, "own stake back");
+        press(&mut b, "interface_634:duel_claim");
+        ticks(engine, &mut a, &mut b, 2);
+        assert!(!open(engine, b.pid, STAKED_WIN));
+        assert_eq!(count(engine, b.pid, INV, coins), 10, "claimed");
+        assert_eq!(count(engine, b.pid, 136, coins), 0);
+        assert_eq!(count(engine, a.pid, INV, coins), 990, "lost only the stake");
+        assert_eq!(count(engine, a.pid, DUELOFFER, coins), 0);
+        assert!(!in_arena(engine, a.pid) && !in_arena(engine, b.pid));
+    });
+}
+
+#[test]
+fn the_scoreboard_lists_the_fight_with_both_combat_levels() {
+    runner::on_loaded_engine(|engine| {
+        let (mut a, mut b) = duelists(engine);
+        fight(engine, &mut a, &mut b, false);
+        run(engine, a.pid, "[queue,player_death]");
+        ticks(engine, &mut a, &mut b, 12);
+        run(engine, b.pid, "[oploc1,duel_arena_scoreboard]");
+        let (_, pb) = ticks(engine, &mut a, &mut b, 2);
+        assert!(open(engine, b.pid, SCOREBOARD));
+        let lines: Vec<String> = server::varcstrs(&pb).into_iter().map(|(_, s)| s).collect();
+        assert!(
+            lines
+                .iter()
+                .any(|l| l.contains("(3) beat") && l.ends_with("(3)")),
+            "sent {lines:?}"
+        );
+    });
+}
+
+#[test]
+fn forfeiting_through_a_trapdoor_gives_the_win_to_the_other() {
+    runner::on_loaded_engine(|engine| {
+        let (mut a, mut b) = duelists(engine);
+        fight(engine, &mut a, &mut b, false);
+        run(engine, a.pid, "[oploc1,arena_trapdoor]");
+        ticks(engine, &mut a, &mut b, 2);
+        a.resume_pausebutton(com("multi2:multi2a"), 0xFFFF);
+        let (_, pb) = ticks(engine, &mut a, &mut b, 10);
+        assert!(open(engine, b.pid, FRIENDLY_WIN), "the other wins");
+        assert!(
+            said(&pb).iter().any(|m| m.ends_with("resigned!")),
+            "sent {:?}",
+            messages(&pb)
+        );
+        assert!(!in_arena(engine, a.pid) && !in_arena(engine, b.pid));
+    });
+}
+
+#[test]
+fn logging_out_mid_fight_forfeits_the_stake_to_the_other() {
+    runner::on_loaded_engine(|engine| {
+        let (mut a, mut b) = duelists(engine);
+        let (coins, _) = fight(engine, &mut a, &mut b, true);
+        engine
+            .harness_player_mut(a.pid)
+            .unwrap()
+            .logout_idle_requested = true;
+        let (_, pb) = ticks(engine, &mut a, &mut b, 12);
+        assert!(open(engine, b.pid, STAKED_WIN), "the other wins");
+        assert!(
+            said(&pb).iter().any(|m| m.ends_with("resigned!")),
+            "sent {:?}",
+            messages(&pb)
+        );
+        assert_eq!(count(engine, b.pid, 136, coins), 10, "the stake");
+        assert!(!in_arena(engine, b.pid));
     });
 }
