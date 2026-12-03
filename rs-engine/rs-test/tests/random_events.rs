@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -377,5 +379,148 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Sandwich lady (macro_event_sandwich_lady.rs2): `~macro_event 9`.
+#[cfg(rev = "647")]
+const SANDWICH_LADY: &str = "~macro_event 9";
+
+/// Her cafe's exit portal (cache 786 loc 11373, map square 29_80 at 61,6).
+#[cfg(rev = "647")]
+const CAFE_PORTAL: (i32, u16, u16) = (11373, 29 * 64 + 61, 80 * 64 + 6);
+
+/// The tray's slot of the food she offered, from %macro_event
+/// (`1000 + order * 7 + food`, the order a Lehmer code over her 7 foods);
+/// and one slot with another food.
+#[cfg(rev = "647")]
+fn sandwich_slots(engine: &Engine, pid: u16) -> (u16, u16) {
+    let v = varp(engine, pid, "macro_event");
+    assert!(v >= 1000, "she waits for a choice: macro_event {v}");
+    let food = (v - 1000) % 7;
+    let mut order = (v - 1000) / 7;
+    let mut free: Vec<i32> = (0..7).collect();
+    let mut slots = Vec::new();
+    for left in (1..=7).rev() {
+        slots.push(free.remove((order % left) as usize));
+        order /= left;
+    }
+    let right = slots.iter().position(|&f| f == food).unwrap() as u16;
+    (right, (right + 1) % 7)
+}
+
+/// `sandwich_tray:button_<slot>` (297:10, 12, 14, ... 22).
+#[cfg(rev = "647")]
+fn tray_button(slot: u16) -> i32 {
+    (297 << 16) | (10 + 2 * slot as i32)
+}
+
+/// Whether the backpack holds an obj named "Random event gift" (6183 or
+/// 2011's 14664, random_event_gift.rs2).
+#[cfg(rev = "647")]
+fn holds_a_gift(engine: &Engine, pid: u16) -> bool {
+    inv(engine, pid, "inv").iter().flatten().any(|&(o, _)| {
+        engine
+            .cache
+            .objs
+            .get_by_id(o)
+            .and_then(|t| t.name.clone())
+            .as_deref()
+            == Some("Random event gift")
+    })
+}
+
+#[cfg(rev = "647")]
+fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
+    cheat(client, SANDWICH_LADY);
+    let conversation = talk::converse(engine, client, &[], 20);
+    assert_eq!(
+        mapsquare(engine, client.pid),
+        (29, 80),
+        "in her cafe; {conversation:?}"
+    );
+    conversation
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_a_gift() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "peckish");
+        let arrival = to_the_cafe(engine, &mut client);
+        assert!(
+            arrival.said("I'm sure you're a busy boy, but you look hungry. I tell you what -"),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(297),
+            "the tray opens after her line"
+        );
+        let (right, _) = sandwich_slots(engine, client.pid);
+        button1(&mut client, tray_button(right), -1, -1);
+        let after = talk::converse(engine, &mut client, &[], 20);
+        assert!(
+            after.said("That's right. Enjoy your snack, dearie."),
+            "{:?}",
+            after.texts
+        );
+        assert!(after.said("Thanks! Can I go now?"), "{:?}", after.texts);
+        assert!(
+            after.said("The exit portal's just over there."),
+            "{:?}",
+            after.texts
+        );
+        let held = inv(engine, client.pid, "inv");
+        let foods: Vec<TypeId> = [
+            "baguette",
+            "triangle_sandwich",
+            "square_sandwich",
+            "roll",
+            "meat_pie",
+            "donut",
+            "chocolate_bar",
+        ]
+        .iter()
+        .map(|n| obj(engine, n))
+        .collect();
+        assert!(
+            held.iter().flatten().any(|(o, _)| foods.contains(o)),
+            "the food she offered"
+        );
+
+        let (loc, x, z) = CAFE_PORTAL;
+        client.op_loc(1, x, z, TypeId::from_int(loc));
+        let said = ticks(engine, &mut client, 12);
+        let (hx, _, hz) = coord(engine, client.pid);
+        assert!(
+            hx.abs_diff(HOME.0) <= 2 && hz.abs_diff(HOME.1) <= 2,
+            "back where they were: at {hx},{hz}; said {said:?}"
+        );
+        assert!(
+            holds_a_gift(engine, client.pid),
+            "a Random event gift; said {said:?}"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "picky");
+        to_the_cafe(engine, &mut client);
+        let (_, wrong) = sandwich_slots(engine, client.pid);
+        button1(&mut client, tray_button(wrong), -1, -1);
+        ticks(engine, &mut client, 8);
+        let square = mapsquare(engine, client.pid);
+        assert_ne!(square, (29, 80), "out of the cafe");
+        assert!(!holds_a_gift(engine, client.pid), "no gift");
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
     });
 }
