@@ -410,11 +410,7 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 fn a_ranged_prayer_puts_out_the_melee_and_magic_prayers() {
     runner::on_loaded_engine(|engine| {
         let mut client = prayer_player(engine, "sharpeye", 45);
-        for slot in [
-            THICK_SKIN.0,
-            BURST_OF_STRENGTH.0,
-            CLARITY_OF_THOUGHT.0,
-        ] {
+        for slot in [THICK_SKIN.0, BURST_OF_STRENGTH.0, CLARITY_OF_THOUGHT.0] {
             click(engine, &mut client, slot);
         }
         assert_eq!(
@@ -428,7 +424,10 @@ fn a_ranged_prayer_puts_out_the_melee_and_magic_prayers() {
             "Mystic Will puts out Burst and Clarity"
         );
         let packets = click(engine, &mut client, SHARP_EYE.0);
-        assert_eq!(active(engine, &client), 1 << THICK_SKIN.1 | 1 << SHARP_EYE.1);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << SHARP_EYE.1
+        );
         // sharp_eye (2685), as named in the synth pack and played by void-634.
         assert_eq!(synths(&packets), [2685]);
 
@@ -530,7 +529,11 @@ fn eagle_eye_and_mystic_might_raise_ranged_and_magic_rolls() {
         assert_eq!(varp(engine, &client, "com_magicattack"), (99 + 8 + 1) * 64);
 
         click(engine, &mut client, MYSTIC_MIGHT.0);
-        assert_eq!(varp(engine, &client, "com_rangeattack"), ranged, "Eagle Eye is out");
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack"),
+            ranged,
+            "Eagle Eye is out"
+        );
         assert_eq!(
             varp(engine, &client, "com_magicattack"),
             (99 * 115 / 100 + 8 + 1) * 64
