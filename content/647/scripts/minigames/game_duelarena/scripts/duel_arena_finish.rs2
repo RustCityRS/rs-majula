@@ -10,6 +10,8 @@
 if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
     %duelstatus = ^duelstatus_lost;
     ~player_death;
+    // 647's player_death leaves %death set for the death screen, which a duel death skips.
+    %death = ^false;
 
     ~combat_clearqueue;
     clearqueue(duel_finish);
