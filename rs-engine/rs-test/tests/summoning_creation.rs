@@ -9,7 +9,8 @@
 //! - Obelisk placements are the cache's maps (`.claude/647-summoning-inventory.md`, generated
 //!   tables).
 
-#![cfg(since_647)]
+// 647 only: the Summoning scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -67,7 +68,8 @@ const SMALL: [(&str, u16, u8, u16); 59] = [
     ("lore_mini_obelisk_rocky", 2674, 0, 3640),
     // Draynor, south of the bank, in the ring of boulders: build 645's l48_50 (v58, 2 May
     // 2011; the map #92 restores) has it at 3094,3220. 3094,3221 is where the 25 May 2011
-    // rework (build 648 on) moved it; main's map is that rework until #92.
+    // rework (build 648 on) moved it; main's map is that rework until #92. The test takes
+    // whichever tile the loaded map has it on (`placed`).
     ("lore_mini_obelisk_rocky", 3094, 0, 3220),
     ("lore_mini_obelisk_rocky", 3112, 0, 9956),
     ("lore_mini_obelisk_rocky2", 2415, 0, 3796),
@@ -120,6 +122,29 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
         _ => unreachable!(),
     };
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+/// The tile `loc` stands on in the loaded map: the table's, or for Draynor's rocky obelisk
+/// either of the two tiles the map revisions put it on (see `SMALL`).
+fn placed(engine: &Engine, loc: TypeId, name: &str, x: u16, level: u8, z: u16) -> (u16, u16) {
+    let tiles: &[u16] = if (x, z) == (3094, 3220) {
+        &[3220, 3221]
+    } else {
+        &[z]
+    };
+    tiles
+        .iter()
+        .copied()
+        .find(|&tz| {
+            engine
+                .zones
+                .zone(x, level, tz)
+                .is_some_and(|zone| zone.get_loc(x, tz, loc).is_some())
+        })
+        .map_or_else(
+            || panic!("no {name} at {x},{level},{z} in the loaded map"),
+            |tz| (x, tz),
+        )
 }
 
 fn obj_name(engine: &Engine, obj: TypeId) -> String {
@@ -778,6 +803,7 @@ fn renew_points_at_every_obelisk() {
             .chain(SMALL.iter().map(|&(n, x, l, z)| (n, x, l, z, 1u8, 1u16)));
         for (name, x, level, z, op, size) in all {
             let loc = id(engine, "loc", name);
+            let (x, z) = placed(engine, loc, name, x, level, z);
             let (bx, bz) = beside(x, level, z, size);
             // Some obelisks stand among aggressive monsters (lore_mini_obelisk_rocky4, in a
             // dungeon at 2705,9479, killed a level-3 player). A strong player at full

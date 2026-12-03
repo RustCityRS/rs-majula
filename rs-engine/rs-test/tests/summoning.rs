@@ -3,7 +3,8 @@
 //!
 //! Messages are the dated recordings' (`target/refs/wolf_whistle/.claude/647-wolf-whistle-states.md`, section 5).
 
-#![cfg(since_647)]
+// 647 only: the Summoning and Wolf Whistle scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 

@@ -5,7 +5,8 @@
 //! 17 recordings from 2009-09 to 2011-10) and the 2011 wiki's (Wolf Whistle, 23 May 2011). The
 //! stage values between 10 and 110 are content's own (`quests/quest_wolf`).
 
-#![cfg(since_647)]
+// 647 only: the Summoning and Wolf Whistle scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 
