@@ -24,3 +24,50 @@ param=productmessage,You spin the wool into a nice ball of wool.
 param=product,black_ball_of_wool
 param=productexp,25
 param=ingredient,black_wool
+
+// Members' spinning (2011 wiki, Crafting rev 526889, "Spinning and Weaving"): sinew and tree
+// roots to a crossbow string (10, 15 xp), magic roots to a magic string (19, 30 xp), yak hair
+// to rope (30, 25 xp). Their products are the cache's items; void-634's spinning.tables.toml
+// agrees on every level, xp and product. No source gives a message for any of them
+// (void-634's spinning says none), so they say none.
+[xbows_sinew]
+param=product,xbows_crossbow_string
+param=levelrequire,10
+param=productexp,150
+param=ingredient,xbows_sinew
+
+[oak_roots]
+param=product,xbows_crossbow_string
+param=levelrequire,10
+param=productexp,150
+param=ingredient,oak_roots
+
+[willow_roots]
+param=product,xbows_crossbow_string
+param=levelrequire,10
+param=productexp,150
+param=ingredient,willow_roots
+
+[maple_roots]
+param=product,xbows_crossbow_string
+param=levelrequire,10
+param=productexp,150
+param=ingredient,maple_roots
+
+[yew_roots]
+param=product,xbows_crossbow_string
+param=levelrequire,10
+param=productexp,150
+param=ingredient,yew_roots
+
+[magic_roots]
+param=product,magic_string
+param=levelrequire,19
+param=productexp,300
+param=ingredient,magic_roots
+
+[yak_hair]
+param=product,rope
+param=levelrequire,30
+param=productexp,250
+param=ingredient,yak_hair

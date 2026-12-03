@@ -23,6 +23,14 @@ switch_obj (last_useitem)
             return;
         }
         @craft_spinning(last_useitem);
+    // Members' spinning (2011 wiki, Crafting rev 526889): sinew, tree roots, magic roots and
+    // yak hair, on any wheel that takes flax.
+    case xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots, magic_roots, yak_hair :
+        if (map_members = ^false) {
+            mes(^mes_members_feature);
+            return;
+        }
+        @craft_spinning(last_useitem);
     case viking_golden_fleece : // this still delays after other objs were changed to use weakqueue, also not weakqueueable until after 2007
         if (map_members = ^false) {
             mes(^mes_members_feature);
@@ -146,6 +154,9 @@ loc_anim(seq_466);
 sound_synth(spinning, 1, 0);
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
-mes(struct_param($struct, productmessage));
+// The members' items have no message (see spinning.struct).
+if (string_length(struct_param($struct, productmessage)) > 0) {
+    mes(struct_param($struct, productmessage));
+}
 ~givexp(crafting, struct_param($struct, productexp));
 p_delay(2);

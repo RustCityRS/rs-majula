@@ -203,3 +203,72 @@ table=dhide_interface_table
 data=color,Black
 data=leather,dragon_leather_black
 data=interface_items,black_dragonhide_body,black_dragon_vambraces,black_dragonhide_chaps
+
+// Snakeskin and yak-hide armour (members). Levels, experience and how many hides each takes:
+// 2011 wiki, Crafting rev 526889 ("Snakeskin (members)", "Yak hide (members)"); void-634's
+// leather.recipes.toml agrees on all five snakeskin rows and says each "You make a pair of
+// snakeskin boots." (gap fill: the same line shape as 289's). The yak-hide names are the wiki's
+// ("Yak-hide legs", "Yak-hide body"); cache 786 names both items "Yak-hide armour".
+
+[craft_snakeskin_boots]
+table=craft_leather_table
+data=members,true
+data=levelrequired,45
+data=name,a pair of snakeskin boots
+data=leather,village_snake_skin,6
+data=product,snakeskin_boots
+data=productexp,300
+
+[craft_snakeskin_vambraces]
+table=craft_leather_table
+data=members,true
+data=levelrequired,47
+data=name,a pair of snakeskin vambraces
+data=leather,village_snake_skin,8
+data=product,snakeskin_vambraces
+data=productexp,350
+
+[craft_snakeskin_bandana]
+table=craft_leather_table
+data=members,true
+data=levelrequired,48
+data=name,a snakeskin bandana
+data=leather,village_snake_skin,5
+data=product,snakeskin_bandana
+data=productexp,450
+
+[craft_snakeskin_chaps]
+table=craft_leather_table
+data=members,true
+data=levelrequired,51
+data=name,a pair of snakeskin chaps
+data=leather,village_snake_skin,12
+data=product,snakeskin_chaps
+data=productexp,500
+
+[craft_snakeskin_body]
+table=craft_leather_table
+data=members,true
+data=levelrequired,53
+data=name,a snakeskin body
+data=leather,village_snake_skin,15
+data=product,snakeskin_body
+data=productexp,550
+
+[craft_yakhide_legs]
+table=craft_leather_table
+data=members,true
+data=levelrequired,43
+data=name,some Yak-hide legs
+data=leather,yak_hide_cured,1
+data=product,yak_hide_armour_greaves
+data=productexp,320
+
+[craft_yakhide_body]
+table=craft_leather_table
+data=members,true
+data=levelrequired,46
+data=name,a Yak-hide body
+data=leather,yak_hide_cured,2
+data=product,yak_hide_armour_body
+data=productexp,320
