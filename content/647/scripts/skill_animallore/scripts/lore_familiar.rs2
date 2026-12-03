@@ -324,8 +324,10 @@ mes("You use your remaining pouch to renew your familiar.");
 // 2011's: NeKyVDCaLpA 2011-04-27 @78: the line when it does not fit (a war tortoise called into a
 // small hut; that the click was Call Follower is inferred).
 // Void's, unconfirmed: the summon graphic on a call (Summoning.kt, callFollower).
-// Not here: a call in a multi-combat area also sets the familiar on the player's foe (KB, Nov
-// 2011); that is familiar combat, the skill's later work.
+// 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): "While in combat when called it will
+// engage in the fight provided it is a multi-way combat zone." (the KB's "Summoning - The
+// Basics", Nov 2011, says the same). The player's foe is the npc fighting them, within combat's
+// eight ticks (npc_combat.rs2, npc_check_notcombat); lore_combat.rs2 sets the familiar on it.
 [proc,lore_call]
 if (~lore_has_familiar = false) {
     return;
@@ -341,6 +343,9 @@ if ($to = null) {
 npc_tele($to);
 npc_setmode(playerfollow);
 ~lore_summon_graphic(npc_type);
+if (add(%lastcombat, 8) > map_clock & %aggressive_npc ! null & ~lore_familiar_fights(false) = true) {
+    ~lore_familiar_set_on(%aggressive_npc);
+}
 
 // The familiar keeps up with its owner: one left on another level or far behind (a teleport,
 // stairs) is put back beside them.
@@ -358,6 +363,9 @@ if (%follower_uid ! npc_uid) {
 }
 if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
     npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
+    npc_setmode(playerfollow);
+} else if (npc_getmode = null) {
+    // Its fight over (its foe dead or gone: lore_combat.rs2), it follows again.
     npc_setmode(playerfollow);
 }
 

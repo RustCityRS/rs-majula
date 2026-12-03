@@ -21,3 +21,9 @@ column=scroll_use_xp,int
 column=special_cost,int
 // Slots a beast of burden carries.
 column=bob_slots,int
+// Fighting (lore_combat.rs2): the familiar's max hit in life points, the style whose xp its hits
+// pay its owner (a ^style_ constant, as a player's), and whether it fights only when attacked.
+// A familiar with no max hit does not fight.
+column=maxhit,int
+column=xp_style,int
+column=defend_only,boolean
