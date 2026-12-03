@@ -1,0 +1,14 @@
+// 2011's Mystery box (2011 wiki, Mystery box, revid 544717, 22 May 2011, "Rewards
+// list"; opened by mystery_box.rs2). A row per reward the wiki lists, but for
+// "Nothing" (no text for it in any source) and "1-5000 Coins", which the
+// script draws. `found` is the text of the game message, "Inside the box you
+// find <found>! <ending>" (recording HZuLWxRZvJw, uploaded 23 October 2010,
+// 25 boxes opened). `excellent` picks the ending: 1 "Excellent!", 0 "Better
+// luck next time!". `members` marks the rewards the wiki gives a members' world
+// only ("Old boot (Members only)", "Half key (Members only)").
+[mystery_box_reward]
+column=reward,namedobj,REQUIRED
+column=count,int,REQUIRED
+column=found,string,REQUIRED
+column=excellent,boolean,REQUIRED
+column=members,boolean,INDEXED,REQUIRED

@@ -27,6 +27,55 @@ fn gift_choices() -> i32 {
     com("ame_rewards:menu")
 }
 
+/// `ame_rewards:accept`, the layer the Confirm button of the chosen reward is
+/// drawn on, in the component slot of its choice.
+#[cfg(since_647)]
+fn gift_confirm() -> i32 {
+    com("ame_rewards:accept")
+}
+
+/// Chooses reward `slot` as 2011's two clicks do: Choose only marks it on the
+/// client (nothing is given, the gift stays and the screen stays open), then
+/// Confirm gives it. 742 is not era-checked and gives it on the Choose click.
+#[cfg(rev = "647")]
+fn pick_reward(engine: &mut Engine, client: &mut HarnessClient, slot: i32) {
+    pick_reward_of(engine, client, slot, GIFT);
+}
+
+/// `pick_reward` for a gift of obj `held`.
+#[cfg(rev = "647")]
+fn pick_reward_of(engine: &mut Engine, client: &mut HarnessClient, slot: i32, held: &str) {
+    let gift = obj(engine, held);
+    button1(client, gift_choices(), slot * 7, -1);
+    let said = ticks(engine, client, 2);
+    assert!(
+        !said.iter().any(|m| m == "Enjoy your gift.")
+            && inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == gift),
+        "Choose gives nothing; said {said:?}"
+    );
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(202),
+        "the screen stays open"
+    );
+    button1(client, gift_confirm(), slot, -1);
+}
+
+#[cfg(all(since_647, not(rev = "647")))]
+fn pick_reward(engine: &mut Engine, client: &mut HarnessClient, slot: i32) {
+    pick_reward_of(engine, client, slot, GIFT);
+}
+
+#[cfg(all(since_647, not(rev = "647")))]
+fn pick_reward_of(_engine: &mut Engine, client: &mut HarnessClient, slot: i32, _held: &str) {
+    button1(client, gift_choices(), slot * 7, -1);
+}
+
 /// The Random event gift a solved event gives: 2011's is obj 14664
 /// (`ame_reward_item`, the 2011 wiki's value 100), 6183 being the frog token
 /// that the 2009 update converted (random_event_gift.rs2). 742 is not
@@ -302,18 +351,21 @@ fn a_gift_offers_2011_s_choices_and_gives_the_one_chosen() {
             "the emote and the costume point"
         );
         let rewards = choices[..26].iter().flatten().count();
-        assert!((2..=11).contains(&rewards), "{rewards} rewards");
+        assert!((2..=12).contains(&rewards), "{rewards} rewards");
 
-        // The first reward offered: its choice is its slot (the category).
-        let slot = choices[..26].iter().position(Option::is_some).unwrap();
+        // The first plain reward offered (not the lamp, whose Genie speaks, nor
+        // the mystery box): its choice is its slot (the category).
+        let slot = (0..26)
+            .position(|i| choices[i].is_some() && i != 10 && i != 25)
+            .unwrap();
         let (reward, count) = choices[slot].unwrap();
-        button1(&mut client, gift_choices(), slot as i32 * 7, -1);
+        let gift = obj(engine, GIFT);
+        pick_reward(engine, &mut client, slot as i32);
         let said = ticks(engine, &mut client, 2);
         assert!(
             said.iter().any(|m| m == "Enjoy your gift."),
             "said {said:?}"
         );
-        let gift = obj(engine, GIFT);
         let held = inv(engine, client.pid, "inv");
         assert!(
             !held.iter().flatten().any(|&(o, _)| o == gift),
@@ -350,7 +402,7 @@ fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
         open_gift(engine, &mut client);
         let choices = inv(engine, client.pid, "macro_certer");
         assert!(choices[26].is_some(), "the emote is offered");
-        button1(&mut client, gift_choices(), 26 * 7, -1);
+        pick_reward(engine, &mut client, 26);
         let said = ticks(engine, &mut client, 2);
         // Dec 2010 recording vt02eG04yIM: a game message, no "Enjoy your gift.".
         #[cfg(rev = "647")]
@@ -441,8 +493,10 @@ fn a_converted_frog_token_opens_as_a_gift_too() {
             "ame_rewards opens; said {said:?}"
         );
         let choices = inv(engine, client.pid, "macro_certer");
-        let slot = choices[..26].iter().position(Option::is_some).unwrap();
-        button1(&mut client, gift_choices(), slot as i32 * 7, -1);
+        let slot = (0..26)
+            .position(|i| choices[i].is_some() && i != 10 && i != 25)
+            .unwrap();
+        pick_reward_of(engine, &mut client, slot as i32, "macro_frog_token");
         let said = ticks(engine, &mut client, 2);
         assert!(
             said.iter().any(|m| m == "Enjoy your gift."),
@@ -456,5 +510,274 @@ fn a_converted_frog_token_opens_as_a_gift_too() {
             "the token is used up"
         );
         assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Like `developer`, but logging in at `x`,`z` on level 0, as a player who
+/// logged out there.
+#[cfg(rev = "647")]
+fn developer_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine
+        .harness_login_returning_at(name, x, z)
+        .expect("login");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Maintainer;
+    for _ in 0..14 {
+        engine.cycle();
+    }
+    client.packets();
+    forget_calls();
+    client
+}
+
+/// Puts `name` in choice `slot` of the open gift, as its fill might have.
+#[cfg(rev = "647")]
+fn offer(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
+    let o = obj(engine, name);
+    let id = engine
+        .cache
+        .invs
+        .get_by_debugname("macro_certer")
+        .unwrap()
+        .id;
+    engine
+        .harness_player_mut(pid)
+        .unwrap()
+        .invs
+        .get_mut(&id)
+        .expect("macro_certer, made when the gift opened")
+        .set(slot, o, 1);
+}
+
+/// 2011's XP item is a lamp, and the Genie brings it: recording
+/// QJQxD2dJT_k (26 June 2010), at the Confirm of "XP item: Lamp".
+#[cfg(rev = "647")]
+#[test]
+fn a_gift_s_xp_item_is_a_lamp_that_the_genie_brings() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "wisher");
+        open_gift(engine, &mut client);
+        offer(engine, client.pid, 10, "macro_genilamp");
+        pick_reward(engine, &mut client, 10);
+        ticks(engine, &mut client, 1);
+        let lamp = obj(engine, "macro_genilamp");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == lamp),
+            "the lamp is in the backpack at once"
+        );
+        let genie = engine.cache.npcs.get_by_debugname("macro_geni").unwrap().id;
+        let genies = |engine: &Engine| {
+            engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| n.npc.base_type == genie)
+                .count()
+        };
+        assert_eq!(genies(engine), 1, "the Genie stands by the player");
+        ticks(engine, &mut client, 6);
+        assert_eq!(genies(engine), 0, "and leaves");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// "XP item: XP lamp" and "Surprise: Mystery box" are among the choices a
+/// gift offers (recording LOm7RqevNTk, 8 May 2011).
+#[cfg(rev = "647")]
+#[test]
+fn a_gift_offers_the_lamp_and_the_mystery_box_among_its_choices() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "browser");
+        open_gift(engine, &mut client);
+        let (mut lamp, mut mystery) = (false, false);
+        for _ in 0..80 {
+            let choices = inv(engine, client.pid, "macro_certer");
+            lamp |= choices[10].is_some();
+            mystery |= choices[25].is_some();
+            if lamp && mystery {
+                break;
+            }
+            engine.harness_close_modal(client.pid);
+            ticks(engine, &mut client, 1);
+            open_held(engine, &mut client, GIFT);
+        }
+        assert!(lamp && mystery, "lamp {lamp}, mystery box {mystery}");
+    });
+}
+
+/// The Surprise is a Mystery box, which opens to a reward with the message
+/// of recording HZuLWxRZvJw (23 October 2010).
+#[cfg(rev = "647")]
+#[test]
+fn a_gift_s_surprise_is_a_mystery_box_that_opens_to_a_reward() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "gambler");
+        open_gift(engine, &mut client);
+        offer(engine, client.pid, 25, "macro_quiz_mystery_box");
+        pick_reward(engine, &mut client, 25);
+        ticks(engine, &mut client, 1);
+        let pid = client.pid;
+        let held = |engine: &Engine| -> Vec<(TypeId, u32)> {
+            inv(engine, pid, "inv").into_iter().flatten().collect()
+        };
+        let boxed = obj(engine, "macro_quiz_mystery_box");
+        assert!(held(engine).iter().any(|&(o, _)| o == boxed), "the box");
+        let before = held(engine).len();
+        let said = open_held(engine, &mut client, "macro_quiz_mystery_box");
+        let found: Vec<&String> = said
+            .iter()
+            .filter(|m| m.starts_with("Inside the box you find "))
+            .collect();
+        assert_eq!(found.len(), 1, "said {said:?}");
+        assert!(
+            found[0].ends_with("! Excellent!")
+                || found[0].ends_with("! Better luck next time!")
+                || found[0].ends_with(" coins! Well, it could have been worse."),
+            "{}",
+            found[0]
+        );
+        let after = held(engine);
+        assert!(!after.iter().any(|&(o, _)| o == boxed), "the box is opened");
+        assert!(after.len() >= before, "and its reward is in the backpack");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// "If you have a full inventory upon completing the random event, the gift
+/// will appear on the ground beneath you" (2011 wiki, Random event gift).
+#[cfg(rev = "647")]
+#[test]
+fn a_gift_for_a_full_backpack_lies_on_the_ground() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "packrat");
+        let logs = obj(engine, "logs");
+        let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for slot in 0..28 {
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&backpack)
+                .unwrap()
+                .set(slot, logs, 1);
+        }
+        cheat(&mut client, "~macro_event_gift 7");
+        let said = ticks(engine, &mut client, 2);
+        assert!(
+            said.iter()
+                .any(|m| m == "A random event gift has been placed on the ground for you to take!"),
+            "said {said:?}"
+        );
+        let gift = obj(engine, GIFT);
+        assert!(
+            !inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == gift),
+            "it is not in the backpack"
+        );
+        let (x, y, z) = coord(engine, client.pid);
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        assert!(
+            engine.zones.find_obj(x, y, z, gift, Some(me)).is_some(),
+            "it lies beneath the player"
+        );
+    });
+}
+
+/// "...he or she might end up finding themselves atop the Wizard's Tower or
+/// Ice Mountain" (2011 wiki, Random events, revid 549062): Ice Mountain is
+/// among the places a failed event sends a player, a walkable tile by the
+/// Oracle on its northern peak.
+#[cfg(rev = "647")]
+#[test]
+fn a_failed_event_can_send_a_player_atop_ice_mountain() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "ignorer");
+        let oracle = (3013u16, 3501u16);
+        assert!(
+            !rsmod::is_flagged(oracle.0, oracle.1 - 2, 0, 0x100 | 0x200000),
+            "the tile two south of the Oracle is walkable"
+        );
+        let mut atop = false;
+        for _ in 0..400 {
+            cheat(&mut client, "~macro_event_fail");
+            ticks(engine, &mut client, 4);
+            let (x, y, z) = coord(engine, client.pid);
+            if y == 0 && x.abs_diff(oracle.0) <= 4 && z.abs_diff(oracle.1) <= 4 {
+                atop = true;
+                break;
+            }
+            engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
+            ticks(engine, &mut client, 1);
+        }
+        assert!(atop, "sent atop Ice Mountain");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// A walkable tile with room around it in the squares `(x0..=x1, z0..=z1)`.
+#[cfg(rev = "647")]
+fn open_ground(squares: (u16, u16, u16, u16)) -> (u16, u8, u16) {
+    for level in 0..4u8 {
+        for x in squares.0 * 64 + 3..(squares.1 + 1) * 64 - 3 {
+            for z in squares.2 * 64 + 3..(squares.3 + 1) * 64 - 3 {
+                let clear = (0..25u16).all(|i| {
+                    !rsmod::is_flagged(x + i % 5 - 2, z + i / 5 - 2, level, 0x100 | 0x200000)
+                });
+                if clear {
+                    return (x, level, z);
+                }
+            }
+        }
+    }
+    panic!("no open ground in {squares:?}");
+}
+
+/// "Random events can't appear in certain locations" (2011 wiki, Random
+/// events, revid 549062): the God Wars Dungeon and Kuradal's Dungeon.
+#[cfg(rev = "647")]
+#[test]
+fn the_god_wars_dungeon_and_kuradal_s_dungeon_have_no_random_events() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "delver");
+        for (name, squares) in [("godwars", (44, 45, 82, 83)), ("kuradal", (26, 27, 82, 83))] {
+            let (x, y, z) = open_ground(squares);
+            engine.harness_telejump(client.pid, x, y, z);
+            ticks(engine, &mut client, 2);
+            cheat(&mut client, "~macro_event 7");
+            let said = ticks(engine, &mut client, 8);
+            assert_eq!(
+                coord(engine, client.pid),
+                (x, y, z),
+                "{name}: no event takes the player; said {said:?}"
+            );
+        }
+    });
+}
+
+/// A player who logs in on the Mime's stage is in his event: `%macro_event`
+/// is not saved, and the stage is where the roll must not bring a second.
+#[cfg(rev = "647")]
+#[test]
+fn logging_in_on_the_mime_s_stage_brings_no_second_event() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer_at(engine, "relogger", 31 * 64 + 24, 74 * 64 + 28);
+        assert_eq!(mapsquare(engine, client.pid), (31, 74), "on the stage");
+        assert_eq!(varp(engine, client.pid, "macro_event"), 7, "in the Mime");
+        cheat(&mut client, "~macro_event 8");
+        let said = ticks(engine, &mut client, 8);
+        assert_eq!(
+            mapsquare(engine, client.pid),
+            (31, 74),
+            "the Maze does not take a player off the stage; said {said:?}"
+        );
     });
 }

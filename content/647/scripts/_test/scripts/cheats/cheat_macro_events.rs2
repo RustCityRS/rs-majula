@@ -16,3 +16,12 @@ if (p_finduid(uid) = true) {
 } else {
     @please_finish;
 }
+
+// Failing or ignoring an event: `::~macro_event_fail` sends the player to a
+// random safe place, as the Mysterious Old Man's fail does.
+[debugproc,macro_event_fail]
+if (p_finduid(uid) = true) {
+    queue(macro_event_fail_teleport, 0, 0);
+} else {
+    @please_finish;
+}

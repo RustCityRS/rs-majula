@@ -62,6 +62,21 @@ if (~inzone_coord_pair_table(trawler_game_zones, $coord) = true | ~inzone_coord_
 if (~in_tutorial_island($coord) = true) {
     return(false);
 }
+// 2011 wiki, Random events (revid 549062), "Places where random events can't
+// occur": the God Wars Dungeon and Kuradal's Dungeon are in macro_events.dbrow;
+// the others on the list (the TzHaar Fight Cave, Pest Control, Soul Wars,
+// Pyramid Plunder, the Great Orb Project's altars, Fist of Guthix, Daemonheim,
+// the While Guthix Sleeps cavern, banking, the Castle Wars lobby, the Big Top,
+// Clan Wars, Ape Atoll with a greegree on, the Waterbirth Island Dungeon) are
+// not: see the pull request.
+if (~inzone_coord_pair_table(macro_event_no_zones, $coord) = true) {
+    return(false);
+}
+// A player who logs in inside an event (%macro_event is not saved) is in it
+// still: no second one comes on top.
+if (~inzone_coord_pair_table(random_event_mime_zones, $coord) = true | ~inzone_coord_pair_table(random_event_maze_zones, $coord) = true) {
+    return(false);
+}
 // 2011: random events come in the games room again ("Were updated to be
 // allowed in 2009", 289's note below); the 2011 wiki's places where random
 // events can't occur do not name it (Random events).
