@@ -8,9 +8,10 @@ p_delay(3);
 %death = ^false;
 
 [queue,player_death]
-// 289 first hands a death in a duel to the arena (@player_death_duel, from
-// duel_arena_finish.rs2), which comes with the duel arena's port: until then
-// nothing sets %duel2accept.
+// A death in the arena ends the duel (duel_arena_finish.rs2).
+if (.finduid(%duel2accept) = true & ~.in_duel_arena(.coord) = true) {
+    @player_death_duel;
+}
 ~player_death;
 // 289's death jingle. 647's midi.pack names 2011's jingle 90 death2; void-634
 // plays jingle 90 (its `death`, player.jingles.toml) on a player's death too
