@@ -49,6 +49,7 @@ switch_int ($event) {
     case ^macro_mysterious_old_man, ^macro_cube, ^macro_mime, ^macro_maze : ~macro_mysterious_old_man_spawn($event);
     case ^macro_quiz_master : ~macro_mysterious_old_man_spawn($event);
     case ^macro_gravedigger : ~macro_gravedigger_spawn;
+    case ^macro_evil_twin : ~macro_evil_twin_spawn;
 }
 
 [proc,macro_event_area](coord $coord)(boolean)
@@ -92,6 +93,10 @@ if (~quiz_master_in_room = true) {
 if (~gravedigger_in_graveyard = true) {
     @gravedigger_login;
 }
+// 2011's Evil Twin: a log out in Molly's rooms (macro_event_evil_twin.rs2).
+if (~evil_twin_in_rooms = true) {
+    @evil_twin_login;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers) is no event id, and has no npc to
@@ -111,20 +116,23 @@ return(enum(int, npc, general_macro_events, $event));
 
 [proc,macro_event_set_random]()(int)
 // 2011: every random event is a teleport (2011 wiki, Random events), and of
-// 289's only the Maze and the Mime remain; 2011's Quiz Master and Gravedigger
-// are ported too (others are not yet). 289 gave a rolled teleport event a quarter of the
+// 289's only the Maze and the Mime remain; 2011's Quiz Master, Gravedigger
+// and Evil Twin are ported too (others are not yet). 289 gave a rolled teleport event a quarter of the
 // time and none above level 20 of the Wilderness; that is kept for these,
 // with no 2011 source found for the odds or the Wilderness limit. No source
 // gives 2011's weights between events either: each is equally likely.
 if (random(4) ! 0 | ~wilderness_level(coord) > 20) {
     return(^no_macro_event);
 }
-def_int $event = ~random_range(^macro_mime, add(^macro_maze, 2));
+def_int $event = ~random_range(^macro_mime, add(^macro_maze, 3));
 if ($event = add(^macro_maze, 1)) {
     return(^macro_quiz_master);
 }
 if ($event = add(^macro_maze, 2)) {
     return(^macro_gravedigger);
+}
+if ($event = add(^macro_maze, 3)) {
+    return(^macro_evil_twin);
 }
 return($event);
 // def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
