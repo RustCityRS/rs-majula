@@ -7,7 +7,8 @@
 //! What dated footage shows (DaXAVfCNmdc, 2009-09-17; brWg6J4IOiI, 2011-04-03): standing next to
 //! the gap does nothing; a walk heading through it opens both guards' halberds about 1-2 tiles
 //! before the wall, and the player carries on through at walking pace, facing the way they go,
-//! about 2-3 tiles; several players cross at once with no queue; no message. Leaving, a player
+//! about 2-3 tiles, and then walks on to the tile they clicked with no second click (DaXAVfCNmdc
+//! 113-116 s); several players cross at once with no queue; no message. Leaving, a player
 //! under 60 total level on an account less than 3 days old is asked first (Starting area, 2011
 //! wiki rev 555220, 2011-05-17; Border Guard, rev 522942, 2011-04-17); coming back in, nobody is
 //! asked.
@@ -62,6 +63,20 @@ impl Gap {
             (self.inside.0 as i16 + self.out.0 * n) as u16,
             (self.inside.1 as i16 + self.out.1 * n) as u16,
         )
+    }
+
+    /// The walkable tile nearest `n` steps out (or in, when negative) on the way to the wall:
+    /// a click on a blocked tile would end beside it, not on it.
+    fn clear(&self, n: i16) -> (u16, u16) {
+        let step = if n < 0 { 1 } else { -1 };
+        let mut n = n;
+        loop {
+            let (x, z) = self.tile(n);
+            if !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {
+                return (x, z);
+            }
+            n += step;
+        }
     }
 }
 
@@ -276,14 +291,15 @@ fn messages(track: &Track, c: usize) -> Vec<String> {
 
 /// A walk out through the gap east of Varrock, from four tiles back: the guards open when the
 /// player is on the tile two before the wall, the player is walked on through without stopping,
-/// one tile a tick, and ends two tiles past the wall, facing out. No message.
+/// one tile a tick, and carries on to the tile they clicked, six past the wall's inside tile,
+/// facing out. No message.
 #[test]
 fn a_walk_out_opens_the_guards_two_tiles_back_and_carries_on_through() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "borderwalk", EAST.tile(-3), 1, false);
         client.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
-        let track = ticks(engine, &mut [&mut client], 14);
+        let track = ticks(engine, &mut [&mut client], 16);
         let path = path(&track, 0);
         let opened = openings(&track, 0, EAST);
         assert_eq!(
@@ -305,7 +321,7 @@ fn a_walk_out_opens_the_guards_two_tiles_back_and_carries_on_through() {
                 walked.push(c);
             }
         }
-        let expected: Vec<_> = (-3..=2).map(|n| EAST.tile(n)).collect();
+        let expected: Vec<_> = (-3..=6).map(|n| EAST.tile(n)).collect();
         assert_eq!(walked, expected, "the tiles walked: {path:?}");
         let arrived = path.iter().position(|&c| c == EAST.tile(2)).unwrap();
         assert_eq!(arrived, 4, "one tile a tick: {path:?}");
@@ -314,12 +330,18 @@ fn a_walk_out_opens_the_guards_two_tiles_back_and_carries_on_through() {
             o + 2,
             "three tiles in three ticks from two back: {path:?}"
         );
-        assert!(
-            path[arrived..].iter().all(|&c| c == EAST.tile(2)),
+        // No pause on the way on to the click: one tile a tick the whole way.
+        assert_eq!(
+            path.iter().position(|&c| c == EAST.tile(6)),
+            Some(8),
             "{path:?}"
         );
+        assert!(
+            path[8..].iter().all(|&c| c == EAST.tile(6)),
+            "stops on the clicked tile: {path:?}"
+        );
         let player = engine.harness_player(client.pid).unwrap();
-        let (x, z) = EAST.tile(3);
+        let (x, z) = EAST.tile(7);
         assert_eq!(
             player.info.orientation_x.zip(player.info.orientation_z),
             Some((CoordGrid::fine(x, 1), CoordGrid::fine(z, 1))),
@@ -363,10 +385,10 @@ fn a_player_standing_at_the_gap_who_clicks_out_goes_through() {
         let mut client = login(engine, "borderclick", EAST.tile(0), 1, false);
         ticks(engine, &mut [&mut client], 3);
         client.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
-        let track = ticks(engine, &mut [&mut client], 8);
+        let track = ticks(engine, &mut [&mut client], 14);
         let path = path(&track, 0);
         assert_eq!(openings(&track, 0, EAST).len(), 1, "{path:?}");
-        assert_eq!(at(engine, &client), EAST.tile(2), "{path:?}");
+        assert_eq!(at(engine, &client), EAST.tile(6), "{path:?}");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -391,7 +413,9 @@ fn a_new_player_is_stopped_asked_and_leaves() {
         assert!(t.said("What would you like to do?"), "{:?}", t.texts);
         assert!(t.said(STAY), "{:?}", t.texts);
         assert!(guard_opens(&t.packets, EAST, 0) && guard_opens(&t.packets, EAST, 1));
-        assert_eq!(at(engine, &client), EAST.tile(2));
+        // Leaving is the click's walk, finished: on to the tile they clicked, no second click.
+        ticks(engine, &mut [&mut client], 10);
+        assert_eq!(at(engine, &client), EAST.tile(6), "on to the clicked tile");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -411,7 +435,11 @@ fn a_new_player_who_stays_stays_inside() {
         // A second click out asks again.
         let t = walk(engine, &mut client, EAST.tile(6), &[LEAVE]);
         assert!(t.said(LEAVING), "{:?}", t.texts);
-        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
+        assert_eq!(
+            at(engine, &client),
+            EAST.tile(6),
+            "outside, on the clicked tile"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -424,7 +452,11 @@ fn sixty_total_level_passes_without_asking() {
         let mut client = login(engine, "border60", EAST.tile(-3), 1, false);
         let t = walk(engine, &mut client, EAST.tile(6), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
-        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
+        assert_eq!(
+            at(engine, &client),
+            EAST.tile(6),
+            "outside, on the clicked tile"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -436,7 +468,11 @@ fn an_account_three_days_old_passes_without_asking() {
         let mut client = login(engine, "borderold", EAST.tile(-3), 0, true);
         let t = walk(engine, &mut client, EAST.tile(6), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
-        assert_eq!(at(engine, &client), EAST.tile(2), "outside");
+        assert_eq!(
+            at(engine, &client),
+            EAST.tile(6),
+            "outside, on the clicked tile"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -446,10 +482,14 @@ fn coming_in_needs_no_prompt() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "borderin", EAST.tile(4), 0, false);
-        let t = walk(engine, &mut client, EAST.tile(-5), &[]);
+        let t = walk(engine, &mut client, EAST.clear(-5), &[]);
         assert!(!t.said(LEAVING), "{:?}", t.texts);
         assert!(any_guard_anim(&t.packets, EAST));
-        assert_eq!(at(engine, &client), EAST.tile(-1), "inside");
+        assert_eq!(
+            at(engine, &client),
+            EAST.clear(-5),
+            "inside, on the clicked tile"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -465,13 +505,15 @@ fn two_players_cross_on_the_same_tick() {
         let mut b = login_more(engine, "borderpairb", b_from, 1, false);
         a.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
         b.move_gameclick(EAST.tile(6).0 + 1, EAST.tile(6).1);
-        let track = ticks(engine, &mut [&mut a, &mut b], 14);
+        let track = ticks(engine, &mut [&mut a, &mut b], 16);
         let (pa, pb) = (path(&track, 0), path(&track, 1));
-        let end_b = (EAST.tile(2).0 + 1, EAST.tile(2).1);
-        assert_eq!(*pa.last().unwrap(), EAST.tile(2), "{pa:?}");
+        let end_b = (EAST.tile(6).0 + 1, EAST.tile(6).1);
+        assert_eq!(*pa.last().unwrap(), EAST.tile(6), "{pa:?}");
         assert_eq!(*pb.last().unwrap(), end_b, "{pb:?}");
         let arrived_a = pa.iter().position(|&c| c == EAST.tile(2));
-        let arrived_b = pb.iter().position(|&c| c == end_b);
+        let arrived_b = pb
+            .iter()
+            .position(|&c| c == (EAST.tile(2).0 + 1, EAST.tile(2).1));
         assert_eq!(arrived_a, Some(4), "{pa:?}");
         assert_eq!(arrived_a, arrived_b, "{pa:?} {pb:?}");
         assert!(!openings(&track, 0, EAST).is_empty());
@@ -480,7 +522,26 @@ fn two_players_cross_on_the_same_tick() {
     });
 }
 
-/// Every walled gap, out and back in, with both guards opening each way.
+/// Whether a walk to `to` through `gap` ended at `end` well on its way: on the clicked side of
+/// the wall, further than the two tiles the guards carry them (3 out, 2 in), and within three
+/// tiles of the click.
+fn went_on(gap: &Gap, end: (u16, u16), to: (u16, u16)) -> bool {
+    // Tiles on from the inside tile next to the wall, out positive.
+    let on = |c: (u16, u16)| {
+        (c.0 as i16 - gap.inside.0 as i16) * gap.out.0
+            + (c.1 as i16 - gap.inside.1 as i16) * gap.out.1
+    };
+    let (end_on, to_on) = (on(end), on(to));
+    if to_on > 0 {
+        end_on >= 3 && end_on >= to_on - 3
+    } else {
+        end_on <= -2 && end_on <= to_on + 3
+    }
+}
+
+/// Every walled gap, out and back in, with both guards opening each way, and the walk going on
+/// well past the wall toward the clicked tile (the cache's land beyond some gaps is rough: the
+/// exact tile is the Varrock gap's case, `the_walk_goes_on_to_the_clicked_tile`).
 #[test]
 fn every_gap_lets_a_player_out_and_back_in() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -488,13 +549,14 @@ fn every_gap_lets_a_player_out_and_back_in() {
         for (i, gap) in GAPS.iter().enumerate() {
             let mut client = login(engine, &format!("bordergap{i}"), gap.tile(-2), 1, false);
             let mut ways = vec![];
-            for (to, end) in [(6, 2), (-6, -1)] {
-                client.move_gameclick(gap.tile(to).0, gap.tile(to).1);
-                let track = ticks(engine, &mut [&mut client], 14);
+            for to in [6, -6] {
+                let to = gap.clear(to);
+                client.move_gameclick(to.0, to.1);
+                let track = ticks(engine, &mut [&mut client], 20);
                 ways.push((
                     path(&track, 0),
                     openings(&track, 0, gap).len(),
-                    at(engine, &client) == gap.tile(end),
+                    went_on(gap, at(engine, &client), to),
                 ));
             }
             assert!(
@@ -519,7 +581,7 @@ fn the_guards_stay_open_while_players_keep_crossing() {
         let mut b = login_more(engine, "bordersecond", b_from, 1, false);
         a.move_gameclick(EAST.tile(6).0, EAST.tile(6).1);
         b.move_gameclick(EAST.tile(6).0 + 1, EAST.tile(6).1);
-        let track = ticks(engine, &mut [&mut a, &mut b], 16);
+        let track = ticks(engine, &mut [&mut a, &mut b], 20);
         let opened: Vec<usize> = (0..track.len())
             .filter(|&i| guard_opens(&track[i][0].1, EAST, 0))
             .collect();
@@ -529,8 +591,59 @@ fn the_guards_stay_open_while_players_keep_crossing() {
         assert_eq!(opened.len(), 2, "opened {opened:?} closed {closed:?}");
         assert_eq!(opened[1], opened[0] + 2, "{opened:?}");
         assert_eq!(closed, [opened[1] + 2], "opened {opened:?}");
-        assert_eq!(at(engine, &a), EAST.tile(2));
-        assert_eq!(at(engine, &b), (EAST.tile(2).0 + 1, EAST.tile(2).1));
+        assert_eq!(at(engine, &a), EAST.tile(6));
+        assert_eq!(at(engine, &b), (EAST.tile(6).0 + 1, EAST.tile(6).1));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The walk goes on to the clicked tile wherever it is past the gap (DaXAVfCNmdc 113-116 s: no
+/// second click): a click far past it, from far before it (the route was made long before the
+/// timer started watching), one off the lane, the same walking back in, a click on the first tile
+/// past the wall (the carry stops there, not two tiles on) and on the second.
+#[test]
+fn the_walk_goes_on_to_the_clicked_tile() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "borderdest", EAST.clear(-8), 1, false);
+        let beside = EAST.clear(5);
+        let beside = (beside.0 + 2, beside.1);
+        let clicks = [
+            EAST.clear(7),
+            beside,
+            EAST.clear(-6),
+            EAST.tile(1),
+            EAST.tile(2),
+            EAST.clear(7),
+            EAST.clear(-4),
+        ];
+        for to in clicks {
+            let from = at(engine, &client);
+            client.move_gameclick(to.0, to.1);
+            let track = ticks(engine, &mut [&mut client], 26);
+            assert_eq!(
+                at(engine, &client),
+                to,
+                "from {from:?}: {:?}",
+                path(&track, 0)
+            );
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// A click made before the walk does not follow a later one: a second click while walking
+/// through, to another tile past the gap, is the one walked to.
+#[test]
+fn a_second_click_while_walking_through_is_the_one_walked_to() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "borderretarget", EAST.tile(-3), 1, false);
+        client.move_gameclick(EAST.tile(7).0, EAST.tile(7).1);
+        ticks(engine, &mut [&mut client], 3);
+        client.move_gameclick(EAST.tile(4).0 + 2, EAST.tile(4).1);
+        ticks(engine, &mut [&mut client], 16);
+        assert_eq!(at(engine, &client), (EAST.tile(4).0 + 2, EAST.tile(4).1));
         assert!(engine.script_errors.take().is_empty());
     });
 }
