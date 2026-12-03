@@ -116,6 +116,18 @@ if_settext(music_v3:now_playing_text, db_getfield($song, music:name, 0));
 %varplayer_415 = midi_length(%currentsong);
 midi_song(%currentsong);
 
+// A track a square unlocks that 2011's musicregion table does not name: the unlock and its message,
+// and the song playing is interrupted for it, only when it was not unlocked yet (the header's
+// system); nothing otherwise. Wolf Whistle's cave: Animal Apogee.
+[proc,music_unlock_area](dbrow $song)
+def_int $unlock;
+def_int $bit;
+$unlock, $bit = db_getfield($song, music:unlock, 0);
+if ($unlock = null | ~music_unlockbit($unlock, $bit) = ^true) {
+    return;
+}
+~music_unlock_play($song);
+
 [proc,music_jingle](midi $jingle)
 // we only offset for music looping
 // the client will handle playing the last song after this jingle ends
