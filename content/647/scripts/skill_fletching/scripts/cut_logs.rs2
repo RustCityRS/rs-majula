@@ -3,6 +3,7 @@
 switch_obj(last_useitem) {
     case knife : @fletch_log(last_item);
     case tinderbox : @light_logs_inv(last_slot);
+    case gnomish_firelighter_red, gnomish_firelighter_green, gnomish_firelighter_blue, trail_gnomish_firelighter_purple, trail_gnomish_firelighter_white : @coat_logs(last_useitem, last_item, last_slot);
     case default : 
         if (oc_category(last_item) = category_111 & last_useitem ! achey_tree_logs) {
             if(%morttonquest < ^mortton_created_sacred_oil) {

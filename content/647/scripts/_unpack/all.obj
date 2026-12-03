@@ -572,6 +572,8 @@ recol1d=2114
 name=Black candle
 cursor1=3,cursor_take
 desc=A spooky candle.
+category=light_source_unlit
+param=product,lit_black_candle
 
 // 39
 [bronze_arrowheads]
@@ -9126,6 +9128,8 @@ name=Unlit torch
 certlink=cert_torch_unlit
 cursor1=3,cursor_take
 desc=An unlit home-made torch.
+category=light_source_unlit
+param=product,torch_lit
 
 // 597
 [cert_torch_unlit]
@@ -50117,6 +50121,8 @@ cursor2=4,cursor_firemaking
 desc=These logs are longer than normal.
 category=category_22
 weight=3lb
+param=levelrequire,1
+param=productexp,400
 
 // 2863
 [cert_achey_tree_logs]
@@ -78179,6 +78185,8 @@ param=param_771,12
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Not the genie sort.
+category=light_source_unlit
+param=product,oil_lamp_lit
 
 // 4523
 [cert_oil_lamp_unlit]
@@ -78264,6 +78272,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_lit
 
 // 4530
 [cert_candle_lantern_unlit]
@@ -78304,6 +78314,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_black_lit
 
 // 4533
 [cert_candle_lantern_black_unlit]
@@ -78366,6 +78378,8 @@ param=param_771,26
 param=param_1397,1
 cursor1=3,cursor_take
 desc=An unlit oil lantern.
+category=light_source_unlit
+param=product,oil_lantern_lit
 
 // 4538
 [cert_oil_lantern_unlit]
@@ -78486,6 +78500,8 @@ param=param_771,49
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A sturdy steel lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit
 
 // 4549
 [cert_bullseye_lantern_unlit]
@@ -80857,6 +80873,8 @@ name=Sapphire lantern
 cursor1=3,cursor_take
 tradeable=no
 desc=A bullseye lantern with a sapphire for a lens.
+category=light_source_unlit
+param=product,tog_sapphire_lantern_lit
 
 // 4702
 [tog_sapphire_lantern_lit]
@@ -87252,6 +87270,8 @@ cursor1=3,cursor_take
 desc=A helmet with an unlit lamp on it.
 wearpos=hat
 param=param_0,equip_helmet
+category=light_source_unlit
+param=product,cave_goblin_mining_helmet_lit
 
 // 5015
 [cert_cave_goblin_mining_helmet_unlit]
@@ -106962,6 +106982,9 @@ certlink=cert_mahogany_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut mahogany logs.
+category=category_22
+param=levelrequire,50
+param=productexp,1575
 
 // 6333
 [teak_logs]
@@ -106986,6 +107009,9 @@ certlink=cert_teak_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut teak logs.
+category=category_22
+param=levelrequire,35
+param=productexp,1050
 
 // 6334
 [cert_teak_logs]
@@ -118215,6 +118241,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A lantern to aid attacking Harpie bugs.
 wearpos=lefthand
+category=light_source_unlit
+param=product,slayer_buglan_on
 
 // 7052
 [cert_slayer_buglan_off]
@@ -123417,6 +123445,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7405
 [green_logs]
@@ -123443,6 +123474,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7406
 [blue_logs]
@@ -123469,6 +123503,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7407
 [cert_dragon_2h_sword]
@@ -148946,6 +148983,8 @@ param=param_1397,1
 cursor1=3,cursor_take
 tradeable=no
 desc=A mystical lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit_lunar_quest
 
 // 9065
 [bullseye_lantern_lit_lunar_quest]
@@ -171876,6 +171915,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical-covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10329
 [trail_logs_purple]
@@ -171897,6 +171939,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical- covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10330
 [trail_ranger_torso]
@@ -180794,6 +180839,9 @@ certlink=cert_arctic_pine_log
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Log cut from an arctic pine.
+category=category_22
+param=levelrequire,42
+param=productexp,1250
 
 // 10811
 [cert_arctic_pine_log]
@@ -208528,6 +208576,9 @@ certlink=cert_eucalyptus_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Logs cut from a eucalyptus tree.
+category=category_22
+param=levelrequire,58
+param=productexp,1935
 
 // 12582
 [cert_eucalyptus_logs]
