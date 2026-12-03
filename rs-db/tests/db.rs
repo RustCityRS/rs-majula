@@ -4634,7 +4634,7 @@ async fn clans_are_founded_and_read_with_their_members(pool: PgPool) {
 /// The rules of Clan Settings (2011 wiki: Clan Settings rev 525637, Clan Chat
 /// rev 525625, Clan Camp rev 525622): admins and above change the settings and
 /// the clanmates they outrank, recruiters bring in Recruits, and an owner who
-/// leaves hands the clan to its deputy.
+/// leaves or demotes themselves hands the clan to its deputy.
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
@@ -4714,7 +4714,7 @@ async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
         );
     }
 
-    // Clanmates: an admin changes a lower rank, to a rank below their own.
+    // Clanmates: an admin changes a lower rank, to any rank the list offers.
     let member = |target: u64, rank: i16| ClanEdit::Member {
         target,
         rank,
@@ -4736,13 +4736,24 @@ async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
         (3, "Elder", true, true)
     );
     assert!(
-        !db.clan_edit(72, &member(73, 100)).await.unwrap().applied,
-        "not their own rank"
-    );
-    assert!(!db.clan_edit(72, &member(73, 125)).await.unwrap().applied);
-    assert!(
         !db.clan_edit(72, &member(73, -1)).await.unwrap().applied,
         "no such rank"
+    );
+    assert!(
+        !db.clan_edit(72, &member(73, 50)).await.unwrap().applied,
+        "no such rank"
+    );
+    assert!(
+        !db.clan_edit(72, &member(73, 126)).await.unwrap().applied,
+        "never an owner"
+    );
+    // No source limits an admin to ranks below their own: Admin and Deputy
+    // Owner are on the list the client offers.
+    let done = db.clan_edit(72, &member(73, 125)).await.unwrap();
+    assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(125));
+    assert!(
+        !db.clan_edit(72, &member(73, 0)).await.unwrap().applied,
+        "an admin cannot change a deputy owner"
     );
     assert!(
         !db.clan_edit(72, &member(71, 5)).await.unwrap().applied,
@@ -4756,7 +4767,9 @@ async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
         !db.clan_edit(72, &member(75, 0)).await.unwrap().applied,
         "not in the clan"
     );
-    // The owner gives any rank, a Deputy Owner too.
+    // The owner changes any rank on the list.
+    let done = db.clan_edit(71, &member(73, 100)).await.unwrap();
+    assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(100));
     let done = db.clan_edit(71, &member(73, 125)).await.unwrap();
     assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(125));
 
@@ -4805,8 +4818,8 @@ async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
     assert!(!db.clan_join(clan, 76, 78).await.unwrap().applied);
     assert_eq!(db.clan_of(78).await.unwrap(), None);
 
-    // The owner leaves: the deputy owner (73) is promoted. With none left, the
-    // new owner cannot leave.
+    // The owner leaves: the deputy owner (73) is promoted. The new owner has no
+    // deputy, and no source says what happens then: nothing is done.
     let left = db.clan_edit(71, &ClanEdit::Leave).await.unwrap();
     assert!(left.applied);
     assert_eq!(left.departed, [71]);
@@ -4815,8 +4828,24 @@ async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
     assert_eq!(rank_of(&record, 71), None);
     assert_eq!(db.clan_of(71).await.unwrap(), None);
     assert!(!db.clan_edit(73, &ClanEdit::Leave).await.unwrap().applied);
+    assert!(
+        !db.clan_edit(73, &member(73, 100)).await.unwrap().applied,
+        "no deputy owner to hand the clan to"
+    );
+    // The owner demotes themselves to Admin or below ("Changing Clan Owner",
+    // Clan Chat rev 525625): the deputy owner (74) becomes the owner.
+    assert!(db.clan_edit(73, &member(74, 125)).await.unwrap().applied);
+    assert!(
+        !db.clan_edit(73, &member(73, 125)).await.unwrap().applied,
+        "no source for a demotion to Deputy Owner"
+    );
+    let done = db.clan_edit(73, &member(73, 100)).await.unwrap();
+    assert!(done.applied);
+    let record = done.clan.unwrap();
+    assert_eq!(rank_of(&record, 74), Some(126));
+    assert_eq!(rank_of(&record, 73), Some(100));
     // Anyone else leaves.
-    let left = db.clan_edit(74, &ClanEdit::Leave).await.unwrap();
+    let left = db.clan_edit(73, &ClanEdit::Leave).await.unwrap();
     assert!(left.applied);
-    assert_eq!(db.clan_of(74).await.unwrap(), None);
+    assert_eq!(db.clan_of(73).await.unwrap(), None);
 }

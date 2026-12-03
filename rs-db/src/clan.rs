@@ -377,22 +377,31 @@ impl Db {
             } => match member_rank(&mut tx, clan, *target).await? {
                 Some(target_rank)
                     if may_edit_clanmate(rank, target_rank)
-                        && may_assign(rank, target_rank, *new_rank) =>
+                        && may_assign(target_rank, *new_rank) =>
                 {
-                    sqlx::query(
-                        "UPDATE clan_members SET rank = $3, job = $4, recruiter = $5, rcw_leader = $6
-                         WHERE clan_id = $1
-                           AND player_id = (SELECT id FROM players WHERE name_hash = $2)",
-                    )
-                    .bind(clan)
-                    .bind(*target as i64)
-                    .bind(*new_rank)
-                    .bind(job)
-                    .bind(*recruiter)
-                    .bind(*rcw_leader)
-                    .execute(&mut *tx)
-                    .await?;
-                    true
+                    // The owner who demotes themselves hands the clan to the
+                    // deputy owner (Clan Chat, 2011 wiki rev 525625).
+                    if target_rank == RANK_OWNER
+                        && *new_rank != RANK_OWNER
+                        && !hand_over_to_deputy(&mut tx, clan).await?
+                    {
+                        false
+                    } else {
+                        sqlx::query(
+                            "UPDATE clan_members SET rank = $3, job = $4, recruiter = $5, rcw_leader = $6
+                             WHERE clan_id = $1
+                               AND player_id = (SELECT id FROM players WHERE name_hash = $2)",
+                        )
+                        .bind(clan)
+                        .bind(*target as i64)
+                        .bind(*new_rank)
+                        .bind(job)
+                        .bind(*recruiter)
+                        .bind(*rcw_leader)
+                        .execute(&mut *tx)
+                        .await?;
+                        true
+                    }
                 }
                 _ => false,
             },
@@ -406,29 +415,10 @@ impl Db {
             },
             ClanEdit::Leave => {
                 // "If the clan owner leaves the clan, the deputy owner will be
-                // promoted to owner" (Clan Settings, 2011 wiki rev 525637). With
-                // none, no source says what becomes of the clan.
-                let handed_over = if rank == RANK_OWNER {
-                    let deputy: Option<(i64,)> = sqlx::query_as(
-                        "SELECT player_id FROM clan_members
-                         WHERE clan_id = $1 AND rank = $2
-                         ORDER BY joined_at, player_id LIMIT 1",
-                    )
-                    .bind(clan)
-                    .bind(RANK_DEPUTY_OWNER)
-                    .fetch_optional(&mut *tx)
-                    .await?;
-                    if let Some((deputy,)) = deputy {
-                        sqlx::query("UPDATE clan_members SET rank = $2 WHERE player_id = $1")
-                            .bind(deputy)
-                            .bind(RANK_OWNER)
-                            .execute(&mut *tx)
-                            .await?;
-                    }
-                    deputy.is_some()
-                } else {
-                    true
-                };
+                // promoted to owner" (Clan Settings, 2011 wiki rev 525637). No
+                // source says what becomes of a clan whose owner has no
+                // deputy owner, so nothing is done for that case.
+                let handed_over = rank != RANK_OWNER || hand_over_to_deputy(&mut tx, clan).await?;
                 if handed_over {
                     remove_member(&mut tx, clan, actor).await?;
                     departed.push(actor);
@@ -498,15 +488,43 @@ impl ClanEdited {
     }
 }
 
-/// Whether `actor` may give a clanmate `new`: one of the ranks the drop-down
-/// offers, none above their own (the owner may give any, the Deputy Owner
-/// included), and the owner's own rank stays (no source says how the owner
-/// demotes themselves).
-fn may_assign(actor: i16, target: i16, new: i16) -> bool {
+/// Whether a clanmate of rank `target` may be given `new`: one of the ranks the
+/// rank drop-down offers (cache enum 3714; the client offers all of them to any
+/// viewer who may edit the clanmate, and no source limits an admin to ranks
+/// below their own). The owner's rank is never given. An owner's own rank
+/// changes only by handing the clan over ([`hand_over_to_deputy`]): "the
+/// current clan owner can ... demote themselves to a rank admin or below"
+/// (Clan Chat, 2011 wiki rev 525625); no source covers a demotion to more.
+fn may_assign(target: i16, new: i16) -> bool {
     if target == RANK_OWNER {
-        return new == RANK_OWNER && actor == RANK_OWNER;
+        return new == RANK_OWNER || (ASSIGNABLE_RANKS.contains(&new) && new <= RANK_ADMIN);
     }
-    ASSIGNABLE_RANKS.contains(&new) && (actor == RANK_OWNER || new < actor)
+    ASSIGNABLE_RANKS.contains(&new)
+}
+
+/// The deputy owner becomes the clan's owner: "To transfer the ownership of a
+/// clan to another member, the future owner must first be ranked deputy owner"
+/// (Clan Chat, 2011 wiki rev 525625). `false` if the clan has no deputy owner:
+/// no source says what happens then.
+async fn hand_over_to_deputy(tx: &mut Tx<'_>, clan: i64) -> Result<bool, Error> {
+    let deputy: Option<(i64,)> = sqlx::query_as(
+        "SELECT player_id FROM clan_members
+         WHERE clan_id = $1 AND rank = $2
+         ORDER BY joined_at, player_id LIMIT 1",
+    )
+    .bind(clan)
+    .bind(RANK_DEPUTY_OWNER)
+    .fetch_optional(&mut **tx)
+    .await?;
+    let Some((deputy,)) = deputy else {
+        return Ok(false);
+    };
+    sqlx::query("UPDATE clan_members SET rank = $2 WHERE player_id = $1")
+        .bind(deputy)
+        .bind(RANK_OWNER)
+        .execute(&mut **tx)
+        .await?;
+    Ok(true)
 }
 
 type Tx<'a> = sqlx::Transaction<'a, sqlx::Postgres>;
@@ -672,15 +690,24 @@ mod tests {
     }
 
     #[test]
-    fn a_rank_given_is_one_the_list_offers_and_below_the_givers() {
-        assert!(may_assign(RANK_ADMIN, 0, 5));
-        assert!(!may_assign(RANK_ADMIN, 0, RANK_ADMIN), "not their own rank");
-        assert!(!may_assign(RANK_ADMIN, 0, RANK_DEPUTY_OWNER));
-        assert!(may_assign(RANK_OWNER, 0, RANK_DEPUTY_OWNER));
-        assert!(!may_assign(RANK_OWNER, 0, RANK_OWNER), "never an owner");
-        assert!(!may_assign(RANK_OWNER, 0, -1), "never a guest");
-        assert!(!may_assign(RANK_OWNER, 0, 50), "no such rank");
-        assert!(may_assign(RANK_OWNER, RANK_OWNER, RANK_OWNER));
-        assert!(!may_assign(RANK_OWNER, RANK_OWNER, 5), "the owner stays");
+    fn a_rank_given_is_one_the_list_offers() {
+        assert!(may_assign(0, 5));
+        assert!(
+            may_assign(0, RANK_DEPUTY_OWNER),
+            "no source limits an admin to ranks below theirs"
+        );
+        assert!(may_assign(0, RANK_ADMIN));
+        assert!(!may_assign(0, RANK_OWNER), "never an owner");
+        assert!(!may_assign(0, -1), "never a guest");
+        assert!(!may_assign(0, 50), "no such rank");
+    }
+
+    #[test]
+    fn an_owner_stays_one_or_demotes_to_admin_or_below() {
+        assert!(may_assign(RANK_OWNER, RANK_OWNER));
+        assert!(may_assign(RANK_OWNER, RANK_ADMIN));
+        assert!(may_assign(RANK_OWNER, 3));
+        assert!(!may_assign(RANK_OWNER, RANK_DEPUTY_OWNER));
+        assert!(!may_assign(RANK_OWNER, -1));
     }
 }
