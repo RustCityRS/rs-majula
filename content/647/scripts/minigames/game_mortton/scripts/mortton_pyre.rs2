@@ -41,7 +41,7 @@ if($doses = $doses_req) {
     inv_setslot(inv, $oil_slot, sacred_oil1, 1);
 }
 inv_setslot(inv, $logs_slot, $product, 1);
-stat_advance(firemaking, struct_param($struct, pyre_create_experience));
+~givexp(firemaking, struct_param($struct, pyre_create_experience));
 
 [oplocu,temple_pyre]
 if(last_useitem = hollow_bark) {
