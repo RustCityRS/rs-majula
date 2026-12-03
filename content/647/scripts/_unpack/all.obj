@@ -226067,6 +226067,14 @@ tradeable=no
 desc=risk of fire.
 wearpos=righthand
 param=param_0,equip_axe
+// Server params. 2011's wiki (Inferno adze, rev 537911): it cuts as a dragon hatchet, which
+// needs 61 Woodcutting, and mines as a rune pickaxe, which needs 41 Mining (and 92 Firemaking:
+// pickaxe_checker). Its chop is seq 10251 and its mining swing seq 10341, the adze's
+// own seqs in cache 786 (void-634 names them inferno_adze_chop and inferno_adze_swing_medium).
+param=levelrequire,41
+param=mining_rate,2
+param=mining_animation,human_mining_firedup_adze
+param=woodcutting_anim,human_woodcutting_firedup_adze
 
 // 13662
 [firedup_beacon_icon_dummy]
@@ -250697,6 +250705,13 @@ cursor1=3,cursor_take
 desc=Used for mining.
 wearpos=righthand
 param=param_0,equip_baxe
+// Server params, as the other pickaxes have. 2011's wiki (Pickaxe, rev 547123; Dragon pickaxe,
+// rev 529227): Mining 61 to use, the fastest pickaxe. Its rate and the 1 in 6 swing that
+// takes a tick less are void-634's (Mining.kt, mining_delay 3, 2 on a 1 in 6, on rune's 3;
+// here on 289's scale, rune 2). Its swing is seq 12189, void-634's dragon_pickaxe_swing_low.
+param=levelrequire,61
+param=mining_rate,2
+param=mining_animation,human_mining_dragon_pickaxe
 
 // 15260
 [cert_dragon_pickaxe]
