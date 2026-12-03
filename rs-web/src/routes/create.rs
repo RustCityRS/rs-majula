@@ -1,3 +1,4 @@
+use super::sign_in::game_password;
 use crate::app::{App, AppError};
 use axum::Form;
 use axum::extract::{ConnectInfo, State};
@@ -82,7 +83,7 @@ pub async fn submit(
                 return page(&app, "views/create/password.html", username, Some(error));
             }
 
-            let password = form.password;
+            let password = game_password(&form.password);
             let Some(password_hash) = app.with_passwords(move |p| p.hash(&password)).await? else {
                 return Err(anyhow::anyhow!("password hashing failed").into());
             };

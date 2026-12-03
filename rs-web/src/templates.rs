@@ -313,6 +313,68 @@ mod tests {
         assert!(post.contains("href=\"&#x2f;news&#x2f;4\""));
     }
 
+    /// The 2011 Secure Login page keeps the module, SSL flag and page it was
+    /// opened for, and shows a failed login's message; the menu ends with
+    /// "Log In", or "Log Out" on a page that knows who is logged in.
+    #[test]
+    fn weblogin_renders_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "http://localhost:8000",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let form = render(
+            "views/weblogin/loginform.html",
+            minijinja::context! {
+                module => "forum", ssl => "0", dest => "login.ws",
+                message => "The information you entered is incorrect.",
+            },
+        );
+        assert!(
+            form.contains("<h1 class=\"plaque\"> Secure Login </h1>"),
+            "{form}"
+        );
+        assert!(form.contains("action=\"/secure/m=weblogin/login.ws\" method=\"post\""));
+        assert!(form.contains("<input type=\"hidden\" name=\"mod\" value=\"forum\"/>"));
+        assert!(form.contains("<input type=\"hidden\" name=\"dest\" value=\"login.ws\"/>"));
+        assert!(
+            form.contains("<div id=\"message\">The information you entered is incorrect.</div>")
+        );
+        assert!(form.contains("@import url(/css/weblogin-9.css)"));
+        assert!(form.contains("<body id=\"navlogin\""));
+        assert!(form.contains(">Log In</span>"));
+        assert!(!form.contains(">Log Out</span>"));
+
+        let quiet = render(
+            "views/weblogin/loginform.html",
+            minijinja::context! { module => "www", ssl => "0", dest => "index.ws", message => () },
+        );
+        assert!(quiet.contains("<div id=\"message\"></div>"));
+
+        let logged_in = render(
+            "views/news/index.html",
+            minijinja::context! {
+                heading => "Latest News", page => 1, category_id => (),
+                categories => Vec::<Value>::new(), news => Vec::<Value>::new(),
+                prev_href => (), next_href => (), user => "Tyler",
+            },
+        );
+        assert!(
+            logged_in.contains("href=\"/secure/m=weblogin/logout.ws\""),
+            "{logged_in}"
+        );
+        assert!(logged_in.contains(">Log Out</span>"));
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]

@@ -35,6 +35,9 @@ pub struct App {
     pub latest_news: Cached<Vec<Headline>>,
     /// The Message Centre's sign-ins, carried from page to page.
     pub tokens: SignInTokens,
+    /// The 2011 site's login cookie (`m=weblogin`).
+    #[cfg(since_647)]
+    pub sessions: SignInTokens,
     /// Registration's person check; `None` leaves it off.
     pub turnstile: Option<Turnstile>,
     /// `/create` submissions, each of which checks a username.
