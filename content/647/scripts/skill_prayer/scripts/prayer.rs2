@@ -28,6 +28,7 @@ switch_int (last_slot) {
     case 22 : @prayer_button_retribution;
     case 23 : @prayer_button_redemption;
     case 24 : @prayer_button_smite;
+    case 16 : @prayer_button_protectfromsummoning;
 }
 
 [proc,prayer_checks](dbrow $data)(boolean)
@@ -168,6 +169,9 @@ switch_int($prayer) {
     case ^prayer_smite :
         if (%varplayerbit_5959 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
         %varplayerbit_5959 = ^false;
+    case ^prayer_protectfromsummoning :
+        if (%varplayerbit_5966 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5966 = ^false;
 }
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
 if ($headicon > 0) {
@@ -202,6 +206,7 @@ if (%varplayerbit_5965 = ^true) return (true);
 if (%varplayerbit_5957 = ^true) return (true);
 if (%varplayerbit_5958 = ^true) return (true);
 if (%varplayerbit_5959 = ^true) return (true);
+if (%varplayerbit_5966 = ^true) return (true);
 return (false);
 
 [proc,prayer_deactivate_all]
@@ -229,12 +234,14 @@ return (false);
 %varplayerbit_5957 = ^false;
 %varplayerbit_5958 = ^false;
 %varplayerbit_5959 = ^false;
+%varplayerbit_5966 = ^false;
 ~headicon_del(^headicon_prayer_protectfrommelee);
 ~headicon_del(^headicon_prayer_protectfromrange);
 ~headicon_del(^headicon_prayer_protectfrommagic);
 ~headicon_del(^headicon_prayer_retribution);
 ~headicon_del(^headicon_prayer_redemption);
 ~headicon_del(^headicon_prayer_smite);
+~headicon_del(^headicon_prayer_protectfromsummoning);
 %prayer_drain_effect = 0;
 %prayer_drain_counter = 0;
 cleartimer(prayer_drain);
