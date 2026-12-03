@@ -79,6 +79,7 @@ use rs_protocol::network::game::client::opobj6::OpObj6;
 use rs_protocol::network::game::client::opobjt::OpObjT;
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::client::opobju::OpObjU;
+use rs_protocol::network::game::client::opplayer1::OpPlayer1;
 use rs_protocol::network::game::client::opplayer4::OpPlayer4;
 use rs_protocol::network::game::client::opplayer6::OpPlayer6;
 use rs_protocol::network::game::client::opplayer7::OpPlayer7;
@@ -499,6 +500,7 @@ impl HarnessClient {
             };
         }
         match op {
+            1 => op!(OpPlayer1),
             4 => op!(OpPlayer4),
             6 => op!(OpPlayer6),
             7 => op!(OpPlayer7),
