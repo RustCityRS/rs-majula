@@ -301,6 +301,7 @@ data=prayer_deactivate,^prayer_protectfrommissiles
 data=prayer_deactivate,^prayer_protectfrommelee
 data=prayer_deactivate,^prayer_redemption
 data=prayer_deactivate,^prayer_smite
+data=prayer_deactivate,^prayer_protectfromsummoning
 data=members,^true
 data=name,Retribution
 data=level,46
@@ -314,6 +315,7 @@ data=prayer_deactivate,^prayer_protectfrommissiles
 data=prayer_deactivate,^prayer_protectfrommelee
 data=prayer_deactivate,^prayer_retribution
 data=prayer_deactivate,^prayer_smite
+data=prayer_deactivate,^prayer_protectfromsummoning
 data=members,^true
 data=name,Redemption
 data=level,49
@@ -327,7 +329,24 @@ data=prayer_deactivate,^prayer_protectfrommissiles
 data=prayer_deactivate,^prayer_protectfrommelee
 data=prayer_deactivate,^prayer_retribution
 data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_protectfromsummoning
 data=members,^true
 data=name,Smite
 data=level,52
 data=sound,smite
+
+// Protect from Summoning (cache 786: enum 2279 slot 16, struct 684, members).
+// It "can't be used at same time as Smite, Redemption or Retribution, but
+// stacks with any other Protect Prayer" (Prayer rev 547940; its own page, rev
+// 548477, says the same of the protect prayers). void-634 groups it the same.
+
+[prayer_protect_from_summoning]
+table=prayers
+data=prayer,^prayer_protectfromsummoning
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_smite
+data=members,^true
+data=name,Protect from Summoning
+data=level,35
+data=sound,lore_wolf_howl2
