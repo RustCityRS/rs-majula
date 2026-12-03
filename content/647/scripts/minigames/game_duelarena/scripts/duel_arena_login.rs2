@@ -1,0 +1,34 @@
+// 289's login and logout hooks for the arena. The 2011 update ("Duel Arena
+// Tournaments and Changes", kept in the 2011 wiki): "Logging out of a staked
+// duel will mean that you have forfeited the match, and the staked items will
+// go to your opponent."
+[proc,duel_arena_login]
+if (~in_duel_arena(coord) = false) {
+    return;
+}
+~duel_reset_all;
+
+[proc,duel_arena_logout]
+if (~in_duel_arena(coord) = false) {
+    return;
+}
+if (.finduid(%duel2accept) = true) {
+    if (%duelstatus = ^duelstatus_start) {
+        // Forfeited by leaving: the stake goes to the opponent.
+        session_log(^log_moderator, "Lost a duel by logging out against <.name>");
+        both_moveinv(dueloffer, duelwinnings);
+        ~duel_adjust_scoreboard(.displayname, ~.player_combat_level, displayname, ~player_combat_level);
+        .%varclient_1793 = displayname;
+        .%duelstatus = ^duelstatus_opponent_resigned;
+        .queue(duel_win_by_logout, 0, ~player_combat_level);
+    } else {
+        // Before the fight starts, it is as if it never was.
+        .%duelstatus = ^duelstatus_reset;
+        .%duel2accept = null;
+        .if_close;
+        .queue(duel_arena_disconnect, 0, 0);
+    }
+}
+%duelstatus = ^duelstatus_reset;
+%duel2accept = null;
+~moveallinv(dueloffer, inv);
