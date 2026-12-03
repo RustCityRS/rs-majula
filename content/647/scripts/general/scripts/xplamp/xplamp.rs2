@@ -16,6 +16,7 @@
 
 [opheld1,macro_genilamp]
 %if1 = ^xplamp_none;
+%temp = ^xplamp_lamp_genie;
 if_openmain(interface_134);
 
 [if_button,interface_134:attack] @xplamp_select(attack);
@@ -137,6 +138,9 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
     return;
 }
 
+if (%temp = ^xplamp_lamp_romcom) {
+    @romcom_lamp_confirm($stat);
+}
 if_close;
 inv_del(inv, macro_genilamp, 1);
 %if1 = ^xplamp_none;
