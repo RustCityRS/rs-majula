@@ -376881,6 +376881,9 @@ name=Large door
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// large_door_33060 open (the Wizards' Tower basement's doors).
+category=door_opened
+param=next_loc_stage,large_door_33060
 
 // 31829
 [di2_cave_door_metal_open]
@@ -394478,6 +394481,11 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// The Wizards' Tower basement's three doors (l48_149). Cache 786's large_door_31828 is this door
+// open: the same model (616), recolours, name and examine, with op1 Close. 2011 wiki, Rune
+// Mysteries rev 550888: Sedridor, behind the 3108,9570 door, is to be found in the basement.
+category=door_closed
+param=next_loc_stage,large_door_31828
 
 // 33061
 [mirror_33061]
