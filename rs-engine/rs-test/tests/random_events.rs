@@ -13,6 +13,8 @@ use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::npc_info::add_direction;
+#[cfg(rev = "647")]
+use rs_protocol::network::game::server_prot::ServerProt;
 #[cfg(since_647)]
 use rs_test::names::BACKPACK;
 #[cfg(since_647)]
@@ -635,6 +637,16 @@ fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
             x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
             "back where they were: at {x},{z}; {:?}",
             home.texts
+        );
+        // 2011's raspberry emote at the sleeping Bob (seq 2110, carried four
+        // times by PLAYER_INFO's anim block).
+        let raspberry = 2110u16.to_be_bytes().repeat(4);
+        assert!(
+            home.packets
+                .iter()
+                .any(|(op, body)| *op == ServerProt::PlayerInfo as u16
+                    && body.windows(8).any(|w| w == raspberry)),
+            "the raspberry emote on the way out"
         );
         assert!(
             home.said("Now what was that all about?"),
