@@ -50,6 +50,9 @@ if (%tutorial = 0) {
 }
 ~open_game_frame()
 ~login_finish()
+// A familiar kept over the logout comes back, and the special move bar fills
+// (skill_animallore/scripts/lore_familiar.rs2).
+~lore_login;
 if (%tutorial < 1000) {
     // Where 2011 put a player who logged out mid-tutorial: no source found. A fresh cellar.
     ~uf_start;
