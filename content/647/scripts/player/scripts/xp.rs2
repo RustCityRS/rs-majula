@@ -20,16 +20,15 @@
 // orb counter sees the amount actually awarded. $xp is the base award in the engine's
 // XP units (e.g. firemaking productexp); the counter is fed the multiplied total.
 //
-// Bonus-XP edge cases — wiki "Bonus XP Weekend/March 2011" — and how each is honoured:
-//  * Fixed/bulk XP (lamps, quest rewards): NOT routed through givexp. They call
-//    stat_advance directly, so they receive NO bonus. This split is givexp's whole
-//    purpose, and is the rev-647 rule ("experience lamps, quest rewards ... did not
-//    receive a bonus"). Such a grant does not move the orb counter either; when that
-//    content lands, the orb total it should show has to be added here — 647 counts
-//    lamp/quest XP on the orb, it just does not multiply it.
+// Bonus-XP edge cases — wiki "Bonus XP Weekend/March 2011" (rev 522847) — and how each is honoured:
+//  * Fixed/bulk XP (lamps, quest rewards): NOT routed through givexp, so they
+//    receive NO bonus. They go through ~givexp_fixed below instead: no bonus,
+//    but the orb counts them (wiki "XP Counter" rev 562201: "every time a player
+//    has the counter out and receives experience (from any skill), experience is
+//    added to the count").
 //  * Methods that already grant their own bonus (Goldsmith gauntlets, Sacred clay,
 //    Gilded Altar, Ectofuntus, …): when that content lands it computes its award and
-//    calls stat_advance directly — no double-dip. (None exist in our content yet.)
+//    calls ~givexp_fixed directly — no double-dip. (None exist in our content yet.)
 //  * Summoning pouch-making is floored at 1.1x while summoning the familiars gets the
 //    full bonus: when Summoning is ported, pouch-making must grant via a 1.1x path,
 //    NOT plain givexp. (No Summoning yet — TODO.)
@@ -63,6 +62,12 @@ stat_advance($stat, $total);
 // components). 647 itself refreshed this on re-hover (onmouseover); this is a
 // server-push equivalent so it stays live while training.
 runclientscript("script776()");
+
+// Fixed/bulk XP: lamps, quest rewards and the like. No Bonus XP (see above), but the
+// orb counts it, on the same scale as ~givexp's. Same PROTECTED-context rule.
+[proc,givexp_fixed](stat $stat, int $xp)
+stat_advance($stat, $xp);
+%xp_counter = calc(%xp_counter + $xp * 10);
 
 // Bonus-XP multiplier (x1000), mirroring clientscript 338 EXACTLY so the server grant
 // equals the multiplier the client displays. Time-based decay 2.7x -> 1.1x over 10h of

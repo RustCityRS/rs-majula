@@ -18,6 +18,9 @@ use std::sync::Mutex;
 
 const CRAFTING: usize = 12;
 const SHEEP: u16 = 179;
+/// 2011's xp counter (varp 1801).
+#[cfg(all(since_647, before_742))]
+const XP_COUNTER: u16 = 1801;
 /// Lumbridge Castle's spinning wheel, first floor, and the tile used from.
 const WHEEL: (u16, u16, u16) = (36970, 3209, 3212);
 const AT_WHEEL: (u16, u8, u16) = (3209, 1, 3213);
@@ -319,6 +322,13 @@ fn fred_s_job_from_taking_it_to_his_pay() {
         held.set(1, black_wool, 3);
         held.set(2, shears, 1);
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        #[cfg(all(since_647, before_742))]
+        let counted = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .vars
+            .get(XP_COUNTER)
+            .as_int();
         let talk = talk_to_fred(
             engine,
             &mut client,
@@ -340,6 +350,12 @@ fn fred_s_job_from_taking_it_to_his_pay() {
             "done (cache quest 173)"
         );
         assert_eq!(player.stats.xp[CRAFTING] - xp, 1500, "150 Crafting xp");
+        #[cfg(all(since_647, before_742))]
+        assert_eq!(
+            player.vars.get(XP_COUNTER).as_int() - counted,
+            15000,
+            "2011's xp counter counts the quest's xp (ten for each xp the stat took, as ~givexp)"
+        );
         assert_eq!(total(engine, &client, backpack.g2(), coins.g2()), 2000);
         for o in [ball, black_wool] {
             assert_eq!(
