@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -388,20 +390,26 @@ fn the_mime_s_audience_faces_the_stage() {
 
 /// 2011's random events that take a player off the world map, each by the tile its event puts
 /// them on: the Sandwich lady's café, Pinball, Prison Pete's prison, the Freaky Forester's
-/// clearing, the Drill Demon's camp and Evil Bob's island. Their squares are in
-/// `maps/free2play_server.csv`, which says why each is free-to-play.
+/// clearing, the Drill Demon's camp, Evil Bob's island and the Quiz Master's room (level 1).
+/// Their squares are in `maps/free2play_server.csv`, which says why each is free-to-play.
 #[cfg(rev = "647")]
-const ARENAS: [(&str, &str); 6] = [
+const ARENAS: [(&str, &str); 7] = [
     ("the Sandwich lady", "0_29_80_59_6"),
     ("Pinball", "0_30_78_52_51"),
     ("Prison Pete", "0_32_69_34_50"),
     ("the Freaky Forester", "0_40_74_39_37"),
     ("the Drill Demon", "0_49_75_28_18"),
     ("Evil Bob", "0_53_74_29_41"),
+    ("the Quiz Master", "1_30_74_32_28"),
 ];
 
+/// Of [`ARENAS`], those whose tile holds the player: the Quiz Master's
+/// contestant's spot is a pen of inviswalls (cache 786's map) with no step out.
+#[cfg(rev = "647")]
+const HELD: [&str; 1] = ["the Quiz Master"];
+
 /// Each of [`ARENAS`] takes a player teleported there, on a free world too, where none of their
-/// squares is in free2play.csv, and the player can walk there.
+/// squares is in free2play.csv, and the player can walk there (or is held there: [`HELD`]).
 #[cfg(rev = "647")]
 #[test]
 fn each_random_event_s_arena_takes_a_player_who_can_walk_there() {
@@ -409,25 +417,235 @@ fn each_random_event_s_arena_takes_a_player_who_can_walk_there() {
         let mut client = developer(engine, "arenas");
         for (event, tile) in ARENAS {
             let parts: Vec<u16> = tile.split('_').map(|p| p.parse().unwrap()).collect();
-            let (x, z) = ((parts[1] << 6) + parts[3], (parts[2] << 6) + parts[4]);
+            let (level, x, z) = (
+                parts[0] as u8,
+                (parts[1] << 6) + parts[3],
+                (parts[2] << 6) + parts[4],
+            );
             cheat(&mut client, &format!("~tele {tile}"));
             let said = ticks(engine, &mut client, 2);
             assert_eq!(
                 coord(engine, client.pid),
-                (x, 0, z),
+                (x, level, z),
                 "{event}: on {tile}; said {said:?}"
             );
-            let (to_x, to_z) =
-                rs_test::world::beside(0, x, z).unwrap_or_else(|| panic!("{event}: a tile beside"));
+            if HELD.contains(&event) {
+                assert_eq!(rs_test::world::beside(level, x, z), None, "{event}: held");
+                continue;
+            }
+            let (to_x, to_z) = rs_test::world::beside(level, x, z)
+                .unwrap_or_else(|| panic!("{event}: a tile beside"));
             client.move_gameclick(to_x, to_z);
             let said = ticks(engine, &mut client, 3);
             assert_eq!(
                 coord(engine, client.pid),
-                (to_x, 0, to_z),
+                (to_x, level, to_z),
                 "{event}: walked a step; said {said:?}"
             );
         }
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// 2011's Quiz Master (macro_event_quiz_master.rs2): `~macro_event 15`.
+#[cfg(rev = "647")]
+const QUIZ_MASTER: &str = "~macro_event 15";
+
+/// The quiz's items by kind, as RSBot's 2011 solver groups them: fish,
+/// jewelry, weapons, farming.
+#[cfg(rev = "647")]
+const QUIZ_KINDS: [[&str; 2]; 4] = [
+    ["macro_quiz_food1", "macro_quiz_food2"],
+    ["macro_quiz_jewel1", "macro_quiz_jewel2"],
+    ["macro_quiz_weapon2", "macro_quiz_armour2"],
+    ["macro_quiz_tool1", "macro_quiz_tool2"],
+];
+
+/// The three items the question shows, left to right, from its packets.
+#[cfg(rev = "647")]
+fn quiz_items(packets: &[(u16, Vec<u8>)]) -> [i32; 3] {
+    let shown = rs_test::server::objects(packets);
+    ["com_6", "com_7", "com_8"].map(|c| {
+        let c = com(&format!("macro_quizshow:{c}"));
+        shown
+            .iter()
+            .rev()
+            .find(|&&(at, _)| at == c)
+            .map(|&(_, o)| o)
+            .unwrap_or_else(|| panic!("an item at {c}: {shown:?}"))
+    })
+}
+
+/// The place (0-2) of the odd one out: the item whose kind the others lack.
+#[cfg(rev = "647")]
+fn quiz_odd(engine: &Engine, items: [i32; 3]) -> usize {
+    let kind = |o: i32| {
+        QUIZ_KINDS
+            .iter()
+            .position(|k| k.iter().any(|n| obj(engine, n).raw() as i32 == o))
+            .unwrap_or_else(|| panic!("obj {o} is no quiz item"))
+    };
+    let kinds = items.map(kind);
+    let odd: Vec<_> = (0..3)
+        .filter(|&i| kinds.iter().filter(|&&k| k == kinds[i]).count() == 1)
+        .collect();
+    assert_eq!(odd.len(), 1, "two of one kind, one of another: {kinds:?}");
+    odd[0]
+}
+
+/// Clicks the button under place `place` (0-2).
+#[cfg(rev = "647")]
+fn quiz_answer(client: &mut HarnessClient, place: usize) {
+    client.resume_pausebutton(
+        com(&format!("macro_quizshow:rollover{}", place + 1)),
+        0xFFFF,
+    );
+}
+
+/// The Old Man takes the player to the quiz; what was said.
+#[cfg(rev = "647")]
+fn quiz_arrive(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
+    cheat(client, QUIZ_MASTER);
+    let told = talk::converse(engine, client, &[], 40);
+    let (x, level, z) = coord(engine, client.pid);
+    assert_eq!(
+        (x / 64, level, z / 64),
+        (30, 1, 74),
+        "in the quiz: {:?}",
+        told.texts
+    );
+    told
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_quiz_master_gives_a_gift_for_four_odd_ones_out_in_a_row() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "contestant");
+        let told = quiz_arrive(engine, &mut client);
+        for line in [
+            "WELCOME to the GREATEST QUIZ SHOW in the whole of RuneScape:",
+            "O D D   O N E   O U T",
+            "Please welcome our newest contestant",
+            "Just pick the ODD ONE OUT",
+            "Four questions right, and then you win!",
+        ] {
+            assert!(told.said(line), "{line}: {:?}", told.texts);
+        }
+        // Its song, from the quiz square's music.
+        assert!(
+            told.messages
+                .iter()
+                .any(|m| m == "<col=ff0000>You have unlocked a new music track: The Quiz Master."),
+            "{:?}",
+            told.messages
+        );
+        let mut packets = told.packets;
+        for right in 1..=4 {
+            let place = quiz_odd(engine, quiz_items(&packets));
+            quiz_answer(&mut client, place);
+            let said = talk::converse(engine, &mut client, &[], 30);
+            let line = match right {
+                1 | 2 => "YES! You're RIGHT! Okay, next question!",
+                3 => "Hey, you're good at this! CORRECT! Okay, next question!",
+                _ => "CONGRATULATIONS! You are a WINNER! Take your PRIZE and off you go!",
+            };
+            assert!(said.said(line), "{right}: {:?}", said.texts);
+            if right < 4 {
+                assert_eq!(varp(engine, client.pid, "macro_event"), 700 + right);
+            }
+            packets = said.packets;
+        }
+        let home = ticks(engine, &mut client, 10);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; {home:?}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_wrong_answer_starts_the_quiz_master_s_count_again() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "loser");
+        let mut packets = quiz_arrive(engine, &mut client).packets;
+        for _ in 0..2 {
+            let place = quiz_odd(engine, quiz_items(&packets));
+            quiz_answer(&mut client, place);
+            packets = talk::converse(engine, &mut client, &[], 30).packets;
+        }
+        assert_eq!(varp(engine, client.pid, "macro_event"), 702);
+        let place = quiz_odd(engine, quiz_items(&packets));
+        quiz_answer(&mut client, (place + 1) % 3);
+        let said = talk::converse(engine, &mut client, &[], 10);
+        assert_eq!(
+            varp(engine, client.pid, "macro_event"),
+            700,
+            "none right in a row: {:?}",
+            said.texts
+        );
+        // Still in the quiz, with a new question.
+        quiz_items(&said.packets);
+        let (x, level, z) = coord(engine, client.pid);
+        assert_eq!((x / 64, level, z / 64), (30, 1, 74));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The quiz room's contestant spot, map square 30_74 at 32,28 on level 1.
+#[cfg(rev = "647")]
+const QUIZ_SPOT: (u16, u16) = (30 * 64 + 32, 74 * 64 + 28);
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_the_quiz_master_s_room_starts_the_quiz_again() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        // A relog, or a world restart, in the quiz room: the saved tile is
+        // there, and %macro_event, which is not saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_saved_at(
+                "quizzer",
+                rs_grid::CoordGrid::new(QUIZ_SPOT.0, 1, QUIZ_SPOT.1),
+                None,
+            )
+            .expect("login");
+        let asked = talk::converse(engine, &mut client, &[], 10);
+        assert_eq!(
+            varp(engine, client.pid, "macro_event"),
+            700,
+            "{:?}",
+            asked.texts
+        );
+        let place = quiz_odd(engine, quiz_items(&asked.packets));
+        quiz_answer(&mut client, place);
+        let said = talk::converse(engine, &mut client, &[], 30);
+        assert!(
+            said.said("YES! You're RIGHT! Okay, next question!"),
+            "{:?}",
+            said.texts
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 701);
+        assert!(engine.script_errors.take().is_empty());
     });
 }
