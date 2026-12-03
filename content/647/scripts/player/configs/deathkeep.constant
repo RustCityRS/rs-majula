@@ -1,0 +1,16 @@
+// What cache 786's param 1397 says of an obj (read on the obj's uncertified
+// form by the client's Items Kept on Death scripts, deathkeep_select_update
+// and script4592): 1 "kept automatically", -1 "always lost", anything else
+// (the param's default is 0) one the player may choose.
+^deathkeep_lost = -1
+^deathkeep_choose = 0
+^deathkeep_auto = 1
+
+// The slots of varplayer 1747, as cache 786's varbits 9222 to 9225 hold them
+// (6 bits each): the combined index (below) of each obj the player protects,
+// 0 for none. The client's scripts only ever read four.
+^deathkeep_max_slots = 4
+
+// The client lists what is worn and then what is carried as one run of
+// indexes starting at 1 (script750 and script1393): worn slot s is s + 1,
+// backpack slot s is the worn size + s + 1. 0 is none.

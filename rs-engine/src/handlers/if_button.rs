@@ -154,7 +154,13 @@ fn handle(
             if !held {
                 return Ok(());
             }
-        } else if !obj.is_null() {
+        } else if cfg!(before_647) && !obj.is_null() {
+            // From 647 a clientscript's own objs (cc_setobject) can sit on a
+            // component the server enabled the op on, as the Items Kept on
+            // Death screen's lists, built from the backpack and worn items:
+            // the click carries the obj and no inv backs the component. The
+            // op was checked against the events above; the script checks
+            // the obj.
             return Err(ScriptError::Client(format!(
                 "No inv transmit for interface with id: {com}"
             )));
