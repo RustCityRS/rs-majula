@@ -1,3 +1,28 @@
+// Pay-fare (op3): Pirate's Treasure's reward is the "ability to use the payfare option to go to
+// and from Karamja" (2011 wiki, Pirate's Treasure rev 547320, 2011-04-17; the quest's reward scroll,
+// dig.rs2, says the same), and "completing Pirate's Treasure quest will speed up banking, by being
+// able to use the Pay-fare option" (Banana rev 520496, 2011-05-21). So after the quest it skips the
+// questions and takes the 30 coins at once (2011 wiki, Musa Point rev 544526: 30 coins).
+// No 2011 source says what Pay-fare does before the quest, so that stays what an op with no script
+// does, "Nothing interesting happens." The fare message and the empty-purse line are the Talk-to
+// dialogue's own, as no source gives Pay-fare any other.
+[opnpc3,_sailor]
+if (%hunt < ^hunt_complete) {
+    mes("Nothing interesting happens.");
+    return;
+}
+@karamja_sailor_fare("Karamja", 1_46_49_12_7, ^sail_port_sarim_to_karamja);
+
+[label,karamja_sailor_fare](string $dest, coord $coord, int $ship_dest)
+if (inv_total(inv, coins) < 30) {
+    ~chatplayer("<p,sad>Oh dear, I don't actually seem to have enough money.");
+    return;
+}
+
+inv_del(inv, coins, 30);
+mes("You pay the 30 coins..."); // https://imgur.com/myiOU5N may 2004
+~set_sail($dest, "and board the ship.", $coord, $ship_dest, 7);
+
 [opnpc1,_sailor]
 if(map_members = ^true & npc_type = captain_tobias_11703) {
     if(inv_total(inv, trail_clue_easy_vague012) > 0) {
@@ -21,14 +46,7 @@ if (%dragonquest >= ^quest_dragon_spoken_to_oziach & %dragonquest < ^dragon_comp
 switch_int ($option) {
     case 1 :
         ~chatplayer("<p,happy>Yes please.");
-        if (inv_total(inv, coins) < 30) {
-            ~chatplayer("<p,sad>Oh dear, I don't actually seem to have enough money.");
-            return;
-        }
-
-        inv_del(inv, coins, 30);
-        mes("You pay the 30 coins..."); // https://imgur.com/myiOU5N may 2004
-        ~set_sail($dest, "and board the ship.", $coord, $ship_dest, 7); 
+        @karamja_sailor_fare($dest, $coord, $ship_dest);
     case 2 :
         ~chatplayer("<p,neutral>No, thank you.");
     case 3 :
