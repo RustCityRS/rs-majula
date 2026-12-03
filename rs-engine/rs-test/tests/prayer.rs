@@ -52,6 +52,16 @@ const HAWK_EYE: (u16, u32) = (11, 20);
 const EAGLE_EYE: (u16, u32) = (20, 22);
 #[cfg(since_647)]
 const MYSTIC_MIGHT: (u16, u32) = (21, 23);
+/// Retribution, Redemption and Smite: book slots 22-24, varbits 5957-5959
+/// (bits 15-17 of varp 1395).
+#[cfg(since_647)]
+const RETRIBUTION: (u16, u32) = (22, 15);
+#[cfg(since_647)]
+const REDEMPTION: (u16, u32) = (23, 16);
+#[cfg(since_647)]
+const SMITE: (u16, u32) = (24, 17);
+#[cfg(since_647)]
+const PROTECT_FROM_MAGIC: (u16, u32) = (17, 12);
 #[cfg(since_647)]
 const DEFENCE: usize = 1;
 #[cfg(since_647)]
@@ -227,8 +237,9 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
     packets
 }
 
-/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen and
-/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21).
+/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen,
+/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21) and
+/// Retribution, Redemption and Smite (22-24).
 #[cfg(since_647)]
 #[test]
 fn the_book_unlocks_the_ported_prayers() {
@@ -253,7 +264,7 @@ fn the_book_unlocks_the_ported_prayers() {
             })
             .collect();
         slots.sort();
-        assert_eq!(slots, [(0, 15), (17, 21)]);
+        assert_eq!(slots, [(0, 15), (17, 24)]);
     });
 }
 
@@ -543,5 +554,104 @@ fn eagle_eye_and_mystic_might_raise_ranged_and_magic_rolls() {
             ((7 * (99 * 115 / 100) + 3) / 10 + 8) * 64
         );
         assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The appearance's prayer head icon: flags, title, skull, prayer on 647;
+/// flags, skull, prayer on 742.
+#[cfg(since_647)]
+fn prayer_icon(engine: &Engine, client: &HarnessClient) -> i8 {
+    #[cfg(before_742)]
+    const PRAYER_ICON: usize = 3;
+    #[cfg(since_742)]
+    const PRAYER_ICON: usize = 2;
+    let player = engine.harness_player(client.pid).unwrap();
+    let block = player
+        .info
+        .last_appearance_info
+        .as_ref()
+        .expect("appearance");
+    block[PRAYER_ICON] as i8
+}
+
+/// One overhead prayer at a time (the 2011 Prayer page, rev 547940: Smite
+/// puts out Protect from Melee), each with its headicons_prayer frame:
+/// Retribution 3, Smite 4, Redemption 5 (the sheet at 647 and 742).
+#[cfg(since_647)]
+#[test]
+fn the_overhead_prayers_put_each_other_out_with_their_icons() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "overhead", 52);
+        click(engine, &mut client, PROTECT_FROM_MELEE.0);
+        click(engine, &mut client, THICK_SKIN.0);
+        let packets = click(engine, &mut client, SMITE.0);
+        assert_eq!(active(engine, &client), 1 << THICK_SKIN.1 | 1 << SMITE.1);
+        assert_eq!(prayer_icon(engine, &client), 4, "Smite's");
+        // smite (2686), as the synth pack names it and void-634 plays it.
+        assert_eq!(synths(&packets), [2686]);
+
+        click(engine, &mut client, RETRIBUTION.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << RETRIBUTION.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 3, "Retribution's");
+
+        click(engine, &mut client, REDEMPTION.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << REDEMPTION.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 5, "Redemption's");
+
+        click(engine, &mut client, PROTECT_FROM_MAGIC.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << PROTECT_FROM_MAGIC.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 2, "Protect from Magic's");
+
+        click(engine, &mut client, PROTECT_FROM_MAGIC.0);
+        assert_eq!(prayer_icon(engine, &client), -1, "none");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Smite needs 52 Prayer: its struct's line (struct 677, param 738).
+#[cfg(since_647)]
+#[test]
+fn smite_needs_level_52() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "lowsmite", 51);
+        client.packets();
+        let packets = click(engine, &mut client, SMITE.0);
+        assert_eq!(active(engine, &client), 0);
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains("You need a Prayer level of at least 52 to use Smite."),
+            "{said:?}"
+        );
+    });
+}
+
+/// The three are members' prayers (structs 675-677, param 739): a free world
+/// refuses them.
+#[cfg(since_647)]
+#[test]
+fn a_free_world_refuses_retribution() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "freeret", 99);
+        engine.members = false;
+        client.packets();
+        let packets = click(engine, &mut client, RETRIBUTION.0);
+        engine.members = true;
+        assert_eq!(active(engine, &client), 0);
+        assert_eq!(
+            HarnessClient::game_messages(&packets),
+            [(
+                0,
+                "You need to be on a members' server to use this Prayer.".to_string()
+            )]
+        );
     });
 }

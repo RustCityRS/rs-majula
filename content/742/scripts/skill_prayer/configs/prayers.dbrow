@@ -141,6 +141,9 @@ table=prayers
 data=prayer,^prayer_protectfrommagic
 data=prayer_deactivate,^prayer_protectfrommissiles
 data=prayer_deactivate,^prayer_protectfrommelee
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_smite
 data=name,Protect from Magic
 data=level,37
 data=sound,protect_from_magic
@@ -150,6 +153,9 @@ table=prayers
 data=prayer,^prayer_protectfrommissiles
 data=prayer_deactivate,^prayer_protectfrommagic
 data=prayer_deactivate,^prayer_protectfrommelee
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_smite
 data=name,Protect from Missiles
 data=level,40
 data=sound,protect_from_missiles
@@ -159,6 +165,9 @@ table=prayers
 data=prayer,^prayer_protectfrommelee
 data=prayer_deactivate,^prayer_protectfrommagic
 data=prayer_deactivate,^prayer_protectfrommissiles
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_smite
 data=name,Protect from Melee
 data=level,43
 data=sound,protect_from_melee
@@ -277,3 +286,48 @@ data=prayer_deactivate,^prayer_mysticlore
 data=name,Mystic Might
 data=level,45
 data=sound,mystic_might
+
+// 2011's other overhead prayers (cache 786: enum 2279 slots 22-24, structs
+// 675-677, members). The Prayer page (rev 547940) shades them with the protect
+// prayers: one overhead prayer at a time ("activating the "Smite" Prayer while
+// the "Protect From Melee" Prayer is active will automatically deactivate
+// "Protect from Melee""); void-634 groups them the same (prayers.toml).
+
+[prayer_retribution]
+table=prayers
+data=prayer,^prayer_retribution
+data=prayer_deactivate,^prayer_protectfrommagic
+data=prayer_deactivate,^prayer_protectfrommissiles
+data=prayer_deactivate,^prayer_protectfrommelee
+data=prayer_deactivate,^prayer_redemption
+data=prayer_deactivate,^prayer_smite
+data=members,^true
+data=name,Retribution
+data=level,46
+data=sound,retribution
+
+[prayer_redemption]
+table=prayers
+data=prayer,^prayer_redemption
+data=prayer_deactivate,^prayer_protectfrommagic
+data=prayer_deactivate,^prayer_protectfrommissiles
+data=prayer_deactivate,^prayer_protectfrommelee
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_smite
+data=members,^true
+data=name,Redemption
+data=level,49
+data=sound,redemption
+
+[prayer_smite]
+table=prayers
+data=prayer,^prayer_smite
+data=prayer_deactivate,^prayer_protectfrommagic
+data=prayer_deactivate,^prayer_protectfrommissiles
+data=prayer_deactivate,^prayer_protectfrommelee
+data=prayer_deactivate,^prayer_retribution
+data=prayer_deactivate,^prayer_redemption
+data=members,^true
+data=name,Smite
+data=level,52
+data=sound,smite

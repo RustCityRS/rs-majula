@@ -1885,6 +1885,10 @@ mod client_decode_tests {
                 (32, -1, 2),
                 (56, -1, 2),
                 (1 | 16, 0, 1),
+                (256, -1, 3),
+                (512, -1, 4),
+                (1024, -1, 5),
+                (1 | 1024, 0, 5),
             ] {
                 active.player.headicons = headicons;
                 active.generateappearance(17);
