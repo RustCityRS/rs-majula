@@ -1,7 +1,12 @@
 name: CI
 
+# Pull requests build and test only 647, 742, 530 and the revisions whose own files they
+# change (.github/scripts/select-revs.sh). Pushes to main and manual runs build all of them.
 on:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -16,20 +21,41 @@ jobs:
   revs:
     runs-on: ubuntu-latest
     outputs:
-      list: ${{ steps.read.outputs.list }}
+      list: ${{ steps.select.outputs.list }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A pull request checks out its merge commit; its first parent is the base branch.
+          fetch-depth: 2
 
       - id: read
         name: Read supported revisions from rs-ver
         run: |
-          revs=$(sed -n '/REVS/s/.*= *&\[\(.*\)\].*/\1/p' rs-ver/src/revision.rs | tr -d ' ')
+          revs=$(sed -n '/REVS/s/.*= *&\[\(.*\)\].*/\1/p' rs-ver/src/revision.rs | tr -d ' "')
           if [ -z "$revs" ]; then
             echo "::error file=rs-ver/src/revision.rs::could not parse REVS list"
             exit 1
           fi
-          echo "Revisions: [$revs]"
-          echo "list=[$revs]" >> "$GITHUB_OUTPUT"
+          echo "Supported revisions: $revs"
+          echo "all=$revs" >> "$GITHUB_OUTPUT"
+
+      - name: Test the revision selection
+        run: .github/scripts/test-select-revs.sh
+
+      - id: select
+        name: Select revisions to build
+        env:
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ steps.read.outputs.all }}
+        run: |
+          changed=""
+          if [ "$EVENT" = pull_request ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD) || changed=""
+          fi
+          echo "Changed files:"; echo "$changed"
+          list=$(printf '%s' "$changed" | .github/scripts/select-revs.sh "$EVENT" "$ALL")
+          echo "Building: $list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
