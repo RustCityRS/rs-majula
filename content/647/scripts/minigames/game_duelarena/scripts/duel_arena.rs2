@@ -1,0 +1,494 @@
+// 289's duel_arena.rs2 on 2011's Duel Arena (cache 786; the 2011 wiki's Duel
+// Arena, revid 529635, 2011-05-17).
+//
+// What 2011 changes from 289:
+//   - "Challenge" first opens duel2_select_type (640): the challenger picks a
+//     Friendly or a Staked duel (varplayerbit_4157, which that screen's
+//     radio buttons read) and sends the challenge with "Challenge!". The wiki:
+//     "The player must then select whether it is a friendly or staked duel.
+//     This will tell that player that someone wishes to duel with them, and
+//     they accept by challenging that player in return." The accepter takes
+//     the challenger's type: the wiki has no second choice for them.
+//   - The challenge is the chat request of type 101 ("Accept challenge",
+//     clientscript rebuildchatbox), as the trade's is type 100.
+//   - A friendly duel is interface_637 (options, worn slots), a staked duel
+//     interface_631 beside duel2_side (the backpack). Their confirm screens
+//     are interface_639 and interface_626.
+//   - The Duel Arena is open to free players (wiki: "As of 10 December 2007,
+//     the Duel Arena is now open to both free players and members"), so 289's
+//     "members only" refusal on a free world is gone.
+//   - Games Room challenges (289's draughts and runelinks) and the gnomeball
+//     pitch's pass wait for their own ports.
+
+[applayer1,_]
+p_aprange(0);
+
+[opplayer1,_]
+p_stopaction;
+if (.busy = true) {
+    mes("Other player is busy at the moment."); // https://youtu.be/YkJQDvB14-U?t=26 (2006)
+    return;
+}
+
+// prevent people from dueling in a duel or if you arent in the duel area
+if (~in_duel_arena(coord) = true | ~inzone_coord_pair_table(duel_arena_zones, coord) = false) {
+    mes("You can't do that here."); // https://youtu.be/nUwvlFkcsqA?t=17
+    return;
+}
+// if the other player isnt in the duel area
+if (~inzone_coord_pair_table(duel_arena_zones, .coord) = false) {
+    mes("That player is not in the duel challenge area."); // https://youtu.be/YlnPnlfgMQ4?t=51
+    return;
+}
+
+%duel2accept = .uid;
+if (.%duel2accept = uid & %duelstatus = ^duelstatus_received) {
+    // Answering a challenge: the screens open for both, with the type the
+    // challenger chose.
+    mes("Sending duel offer...");
+    %varplayerbit_4157 = .%varplayerbit_4157;
+    ~duel_open_setup;
+} else {
+    %varplayerbit_4157 = ^duel_type_none;
+    %duelstatus = ^duelstatus_reset;
+    if_openmain(duel2_select_type);
+}
+
+// 2011's type screen: Friendly Duel and Staked Duel, each a label and a radio
+// button, then "Challenge!" (to_options; its op reads "Next-Screen").
+[if_button,duel2_select_type:friendly_duel] %varplayerbit_4157 = ^duel_type_friendly;
+[if_button,duel2_select_type:friendly_duel2] %varplayerbit_4157 = ^duel_type_friendly;
+// Op 1 of the Staked Duel label is [if_button1]: a compiled [if_button] on
+// 640:19 shares its lookup key with the stats tab's agility button (320:19, the
+// key keeps the interface id's low 6 bits only), whose skill guide would run.
+[if_button1,duel2_select_type:staked_duel] %varplayerbit_4157 = ^duel_type_staked;
+[if_button,duel2_select_type:staked_duel2] %varplayerbit_4157 = ^duel_type_staked;
+[if_button,duel2_select_type:duel_close] if_close;
+
+[if_button,duel2_select_type:to_options]
+// Nothing is picked until one of the two is: no 2011 source has a message for
+// pressing "Challenge!" without a choice.
+if (%varplayerbit_4157 = ^duel_type_none) {
+    return;
+}
+if (.finduid(%duel2accept) = false) {
+    if_close;
+    return;
+}
+if_close;
+mes("Sending duel offer...");
+.%duelstatus = ^duelstatus_received;
+.mes("<displayname>:duelreq:");
+
+// Closing the type screen without "Challenge!" sends nothing: the other's
+// request only exists once it is sent, so there is nothing to take back.
+
+// ---- the setup screens, both players' ----
+
+// Opens the friendly (637) or staked (631 beside duel2_side) screen for both:
+// this player is the one answering, `.` the challenger.
+[proc,duel_open_setup]
+if (.p_finduid(.uid) = true) {
+    .p_stopaction;
+}
+.%varplayerbit_4157 = %varplayerbit_4157;
+%dueloptions = 0;
+.%dueloptions = 0;
+%duelstatus = ^duelstatus_reset;
+.%duelstatus = ^duelstatus_reset;
+// 2011's screens take the opponent's name as varcstr 1793 and show their
+// combat level in duelcombat.
+%varclient_1793 = .displayname;
+.%varclient_1793 = displayname;
+if (%varplayerbit_4157 = ^duel_type_staked) {
+    if_settext(interface_631:duelstatus, "");
+    .if_settext(interface_631:duelstatus, "");
+    if_settext(interface_631:duelcombat, tostring(~.player_combat_level));
+    .if_settext(interface_631:duelcombat, tostring(~player_combat_level));
+    inv_transmit(dueloffer, interface_631:your_stake);
+    invother_transmit(.uid, dueloffer, interface_631:opponent_stake);
+    inv_transmit(inv, duel2_side:side_lay);
+    .inv_transmit(dueloffer, interface_631:your_stake);
+    .invother_transmit(uid, dueloffer, interface_631:opponent_stake);
+    .inv_transmit(inv, duel2_side:side_lay);
+    if_openmain_side(interface_631, duel2_side);
+    .if_openmain_side(interface_631, duel2_side);
+    ~duel_stake_grids;
+    ~.duel_stake_grids;
+} else {
+    if_settext(interface_637:duelstatus, "");
+    .if_settext(interface_637:duelstatus, "");
+    if_settext(interface_637:duelcombat, tostring(~.player_combat_level));
+    .if_settext(interface_637:duelcombat, tostring(~player_combat_level));
+    if_openmain(interface_637);
+    .if_openmain(interface_637);
+}
+
+// The grids 2011's staked screen needs once it is open (as the trade's, the
+// events follow the opens). Its own stake and the other's are drawn by the
+// cache's duel_stake_init from inv 134 (own: Remove 1, 5, 10, All, X, then
+// Examine at op 10; the other's: Examine at op 1); the backpack beside them
+// is the server's, as the trade's is.
+[proc,duel_stake_grids]
+if_setevents(interface_631:your_stake, 0, 8, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+if_setevents(interface_631:opponent_stake, 0, 8, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+runclientscript("interface_inv_init_big(duel2_side:side_lay, inv, 4, 7, 0, null, \"Stake 1\", \"Stake 5\", \"Stake 10\", \"Stake All\", \"Stake X\", \"\", \"\", \"\", \"\")");
+if_setevents(duel2_side:side_lay, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+
+[proc,.duel_stake_grids]
+.if_setevents(interface_631:your_stake, 0, 8, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+.if_setevents(interface_631:opponent_stake, 0, 8, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+.runclientscript("interface_inv_init_big(duel2_side:side_lay, inv, 4, 7, 0, null, \"Stake 1\", \"Stake 5\", \"Stake 10\", \"Stake All\", \"Stake X\", \"\", \"\", \"\", \"\")");
+.if_setevents(duel2_side:side_lay, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+
+// The status line under the setup and confirm screens, whichever is open.
+[proc,duel_status](string $text)
+if (%duelstatus >= ^duelstatus_accept) {
+    if (%varplayerbit_4157 = ^duel_type_staked) {
+        if_settext(interface_626:duel2status, $text);
+    } else {
+        if_settext(interface_639:duel2status, $text);
+    }
+} else if (%varplayerbit_4157 = ^duel_type_staked) {
+    if_settext(interface_631:duelstatus, $text);
+} else {
+    if_settext(interface_637:duelstatus, $text);
+}
+
+[proc,.duel_status](string $text)
+if (.%duelstatus >= ^duelstatus_accept) {
+    if (.%varplayerbit_4157 = ^duel_type_staked) {
+        .if_settext(interface_626:duel2status, $text);
+    } else {
+        .if_settext(interface_639:duel2status, $text);
+    }
+} else if (.%varplayerbit_4157 = ^duel_type_staked) {
+    .if_settext(interface_631:duelstatus, $text);
+} else {
+    .if_settext(interface_637:duelstatus, $text);
+}
+
+// Anything changed on the setup screen takes both players' acceptance back.
+[proc,duel_changed]
+%duelstatus = ^duelstatus_reset;
+~duel_status("");
+if (.finduid(%duel2accept) = true) {
+    .%duelstatus = ^duelstatus_reset;
+    ~.duel_status("");
+}
+
+// ---- Decline, close ----
+
+[if_button,interface_631:com_51] if_close;
+[if_button,interface_631:com_36] if_close;
+[if_button,interface_637:com_22] if_close;
+[if_button,interface_637:com_14] if_close;
+[if_button,interface_626:decline] if_close;
+[if_button,interface_626:com_7] if_close;
+[if_button,interface_639:decline] if_close;
+[if_button,interface_639:com_10] if_close;
+
+[if_close,interface_631]
+inv_stoptransmit(interface_631:your_stake);
+inv_stoptransmit(interface_631:opponent_stake);
+inv_stoptransmit(duel2_side:side_lay);
+~duel_setup_closed;
+
+[if_close,interface_637]
+~duel_setup_closed;
+
+[proc,duel_setup_closed]
+if (.finduid(%duel2accept) = true) {
+    .%duel2accept = null;
+    .if_close;
+    if (%duelstatus ! ^duelstatus_pending_accept & .%duelstatus ! ^duelstatus_pending_accept) {
+        .mes("Other player declined stake and duel options."); // 2006 https://youtu.be/HFp6hOkiCns?t=304
+    }
+}
+~moveallinv(dueloffer, inv);
+%duel2accept = null;
+
+[if_close,interface_626]
+inv_stoptransmit(interface_626:minigamefools);
+inv_stoptransmit(interface_626:opponent_text_layer);
+~duel_confirm_closed;
+
+[if_close,interface_639]
+~duel_confirm_closed;
+
+[proc,duel_confirm_closed]
+if (%duelstatus >= ^duelstatus_confirm) {
+    return; // duel accepted
+}
+if (.finduid(%duel2accept) = true) {
+    .%duel2accept = null;
+    .if_close;
+    .mes("Other player declined stake and duel options."); // 2006 https://youtu.be/HFp6hOkiCns?t=304
+}
+~moveallinv(dueloffer, inv);
+%duel2accept = null;
+
+// ---- Accept: setup to confirm ----
+
+[if_button,interface_631:duel_acceptlayer] ~duel_accept_setup;
+[if_button,interface_637:duel_acceptlayer] ~duel_accept_setup;
+
+[proc,duel_accept_setup]
+%duelstatus = ^duelstatus_pending_accept;
+if (.finduid(%duel2accept) = true & ~enough_duel_space = true) { // https://youtu.be/WHpZQ5fbr5w
+    if (.%duelstatus = ^duelstatus_pending_accept & ~.enough_duel_space = true) {
+        // Accept stake and move onto second screen!
+        ~duel_to_confirm;
+    } else {
+        ~.duel_status("Other player has accepted.");
+        ~duel_status("Waiting for other player...");
+    }
+}
+
+[proc,duel_to_confirm]
+inv_stoptransmit(interface_631:your_stake);
+inv_stoptransmit(interface_631:opponent_stake);
+inv_stoptransmit(duel2_side:side_lay);
+.inv_stoptransmit(interface_631:your_stake);
+.inv_stoptransmit(interface_631:opponent_stake);
+.inv_stoptransmit(duel2_side:side_lay);
+
+walktrigger(duel_arena_no_move); // run every time to allow this bug: https://youtu.be/XeLm7FRoYIA
+.walktrigger(duel_arena_no_move);
+
+cam_reset;
+.cam_reset;
+
+~inv_remove_leading_empty_slots(dueloffer);
+~.inv_remove_leading_empty_slots(dueloffer);
+
+// 2011's confirm screens list the rules (before and during the duel) and,
+// for a staked one, both stakes from inv 134, themselves (clientscripts
+// duel2_confirm_options and duel_confirm_text): there are no 289 rule lines
+// to fill.
+if (%varplayerbit_4157 = ^duel_type_staked) {
+    inv_transmit(dueloffer, interface_626:minigamefools);
+    invother_transmit(.uid, dueloffer, interface_626:opponent_text_layer);
+    .inv_transmit(dueloffer, interface_626:minigamefools);
+    .invother_transmit(uid, dueloffer, interface_626:opponent_text_layer);
+    if_openmain(interface_626);
+    .if_openmain(interface_626);
+} else {
+    if_openmain(interface_639);
+    .if_openmain(interface_639);
+}
+// The screens' text starts as "Waiting for other player...": it only says so
+// once this player has accepted.
+%duelstatus = ^duelstatus_accept;
+.%duelstatus = ^duelstatus_accept;
+~duel_status("");
+~.duel_status("");
+
+// ---- Accept: confirm to the fight ----
+
+[if_button,interface_626:accept] ~duel_accept_confirm;
+[if_button,interface_639:accept] ~duel_accept_confirm;
+
+[proc,duel_accept_confirm]
+%duelstatus = ^duelstatus_pending_confirm;
+
+if (.finduid(%duel2accept) = true) {
+    if (.%duelstatus = ^duelstatus_pending_confirm) {
+        mes("Accepted stake and duel options.");
+        .mes("Accepted stake and duel options.");
+
+        %duelstatus = ^duelstatus_confirm;
+        .%duelstatus = ^duelstatus_confirm;
+
+        if_close;
+        .if_close;
+        queue(duel_arena_prepare_start, 0, 0);
+        .queue(duel_arena_prepare_start, 0, 0);
+    } else {
+        ~.duel_status("Other player has accepted."); // https://youtu.be/HFp6hOkiCns?t=481
+        ~duel_status("Waiting for other player...");
+    }
+}
+
+// ---- Stakes ----
+
+[if_button1,duel2_side:side_lay] @movetoduel(last_slot, 1);
+[if_button2,duel2_side:side_lay] @movetoduel(last_slot, 5);
+[if_button3,duel2_side:side_lay] @movetoduel(last_slot, 10);
+[if_button4,duel2_side:side_lay] @movetoduel(last_slot, ^max_32bit_int);
+[if_button5,duel2_side:side_lay] @movetoduel(last_slot, null);
+[if_button10,duel2_side:side_lay] ~inv_examine(last_slot);
+
+[if_button1,interface_631:your_stake] @removefromduel(last_slot, 1);
+[if_button2,interface_631:your_stake] @removefromduel(last_slot, 5);
+[if_button3,interface_631:your_stake] @removefromduel(last_slot, 10);
+[if_button4,interface_631:your_stake] @removefromduel(last_slot, ^max_32bit_int);
+[if_button5,interface_631:your_stake] @removefromduel(last_slot, null);
+[if_button10,interface_631:your_stake]
+def_obj $obj = inv_getobj(dueloffer, last_slot);
+if ($obj ! null) {
+    mes(oc_desc($obj));
+}
+[if_button1,interface_631:opponent_stake]
+if (.finduid(%duel2accept) = true) {
+    def_obj $obj = .inv_getobj(dueloffer, last_slot);
+    if ($obj ! null) {
+        mes(oc_desc($obj));
+    }
+}
+
+[label,removefromduel](int $slot, int $amount)
+if ($amount <= 0) {
+    p_countdialog;
+    if (last_int <= 0) return;
+    $amount = last_int;
+}
+
+def_obj $obj = inv_getobj(dueloffer, $slot);
+if ($obj = null) {
+    return;
+}
+def_int $total = inv_total(dueloffer, $obj);
+if ($amount < $total) $total = $amount;
+inv_moveitem(dueloffer, inv, $obj, $total);
+
+~duel_changed;
+if (.finduid(%duel2accept) = true) {
+    session_log(^log_moderator, "Removed stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
+}
+
+[label,movetoduel](int $slot, int $amount)
+if ($amount <= 0) {
+    p_countdialog;
+    if (last_int <= 0) return;
+    $amount = last_int;
+}
+
+def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) {
+    return;
+}
+
+if (oc_tradeable($obj) = false) {
+    mes("You can't stake that item."); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+
+if (oc_members($obj) = true & map_members = ^false) {
+    mes("You can't stake that item."); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+
+def_int $total = inv_total(inv, $obj);
+if ($amount < $total) $total = $amount;
+inv_moveitem(inv, dueloffer, $obj, $total);
+
+~duel_changed;
+if (.finduid(%duel2accept) = true) {
+    session_log(^log_moderator, "Added stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
+}
+
+// ---- Space ----
+
+// 289's enough_duel_space on 2011's worn slots: every item in a slot the duel
+// locks is taken off at the start and needs backpack space, then both stakes.
+[proc,enough_duel_space]()(boolean)
+def_int $space_needed = ~duel_worn_space;
+if ($space_needed > inv_freespace(inv)) {
+    ~duel_status("You do not have enough space for the items removed.");
+    return(false);
+}
+$space_needed = add($space_needed, ~moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~both_moveallinv_itemspace2(dueloffer, inv));
+if ($space_needed > inv_freespace(inv)) {
+    ~duel_status("You do not have enough space for the stake.");
+    return(false);
+}
+return(true);
+
+[proc,.enough_duel_space]()(boolean)
+def_int $space_needed = ~.duel_worn_space;
+if ($space_needed > .inv_freespace(inv)) {
+    ~.duel_status("You do not have enough space for the items removed.");
+    return(false);
+}
+$space_needed = add($space_needed, ~.moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~.both_moveallinv_itemspace2(dueloffer, inv));
+if ($space_needed > .inv_freespace(inv)) {
+    ~.duel_status("You do not have enough space for the stake.");
+    return(false);
+}
+return(true);
+
+// The backpack slots the worn items in the locked slots need.
+[proc,duel_worn_space]()(int)
+def_int $space_needed = 0;
+def_int $slot = 0;
+while ($slot < 14) {
+    if (testbit(%dueloptions, add(^duel_worn_bits, $slot)) = ^true) {
+        def_obj $obj = inv_getobj(worn, $slot);
+        if ($obj ! null) {
+            if (oc_stackable($obj) = true) {
+                if (inv_total(inv, $obj) < 1) {
+                    $space_needed = add($space_needed, 1);
+                } else if (inv_itemspace(inv, $obj, inv_getnum(worn, $slot), inv_size(inv)) = false) {
+                    return(add(inv_size(inv), 1)); // fail
+                }
+            } else {
+                $space_needed = add($space_needed, 1);
+            }
+        }
+    }
+    $slot = add($slot, 1);
+}
+return($space_needed);
+
+[proc,.duel_worn_space]()(int)
+def_int $space_needed = 0;
+def_int $slot = 0;
+while ($slot < 14) {
+    if (testbit(.%dueloptions, add(^duel_worn_bits, $slot)) = ^true) {
+        def_obj $obj = .inv_getobj(worn, $slot);
+        if ($obj ! null) {
+            if (oc_stackable($obj) = true) {
+                if (.inv_total(inv, $obj) < 1) {
+                    $space_needed = add($space_needed, 1);
+                } else if (.inv_itemspace(inv, $obj, .inv_getnum(worn, $slot), .inv_size(inv)) = false) {
+                    return(add(.inv_size(inv), 1)); // fail
+                }
+            } else {
+                $space_needed = add($space_needed, 1);
+            }
+        }
+    }
+    $slot = add($slot, 1);
+}
+return($space_needed);
+
+[proc,in_duel_arena_challenge_area]()(boolean)
+if (~inzone_coord_pair_table(duel_arena_zones, coord) = true & ~in_duel_arena(coord) = false) {
+    return(true);
+}
+return(false);
+
+[queue,check_duel_arena_challenge_area]
+if (~in_duel_arena_challenge_area = true) {
+    ~toggle_duel_challenge_on;
+} else if (~in_duel_arena(coord) = true) {
+    if_openoverlay(duel2_challengeoverlay);
+    set_player_op(null, 1, ^false);
+} else {
+    ~toggle_duel_challenge_off;
+}
+
+// 2011's overlay is the cache's duel2_challengeoverlay (638), the duel icon:
+// on in the challenge area and, as the wiki has it ("A skull is shown in the
+// bottom of the screen"), in the fight.
+[proc,toggle_duel_challenge_on]
+if_openoverlay(duel2_challengeoverlay);
+set_player_op("Challenge", 1, ^false);
+set_player_op(null, 2, ^false);
+
+[proc,toggle_duel_challenge_off]
+if_openoverlay(null);
+set_player_op(null, 1, ^false);

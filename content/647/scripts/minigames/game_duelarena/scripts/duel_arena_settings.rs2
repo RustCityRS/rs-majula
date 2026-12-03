@@ -1,0 +1,218 @@
+// 289's duel_arena_settings.rs2 on 2011's setup screens: the twelve rules
+// (interface_631 for a staked duel, interface_637 for a friendly one, the same
+// components in each) and the worn slots a duel can lock. The client draws the
+// ticks from dueloptions itself (clientscripts 4166 and 4170), so a toggle only
+// changes the bit and tells the other player's screen the same.
+//
+// 289's combination refusals (no ranged, melee and magic together; no forfeit
+// or no movement with no melee) are kept with their messages. The 2011 wiki
+// (Duel Arena, revid 529635): "Some of the options can't be combined; for
+// instance, having no ranged, melee, or magic makes it impossible to fight."
+//
+// Left out, as no 2011 source gives it: "Previous options" (631:67 and
+// 637:37, which need a per-player saved copy of the last duel's rules).
+
+[if_button,interface_631:no_forfeit] ~duel_option_no_forfeit;
+[if_button,interface_637:no_forfeit] ~duel_option_no_forfeit;
+[if_button,interface_631:no_movement] ~duel_option_no_movement;
+[if_button,interface_637:no_movement] ~duel_option_no_movement;
+[if_button,interface_631:no_ranged] ~duel_option_no_ranged;
+[if_button,interface_637:no_ranged] ~duel_option_no_ranged;
+[if_button,interface_631:no_melee] ~duel_option_no_melee;
+[if_button,interface_637:no_melee] ~duel_option_no_melee;
+[if_button,interface_631:no_magic] ~duel_option_no_magic;
+[if_button,interface_637:no_magic] ~duel_option_no_magic;
+[if_button,interface_631:no_drinks] ~toggle_duel_setting(^no_potions);
+[if_button,interface_637:no_drinks] ~toggle_duel_setting(^no_potions);
+[if_button,interface_631:no_food] ~toggle_duel_setting(^no_food);
+[if_button,interface_637:no_food] ~toggle_duel_setting(^no_food);
+[if_button,interface_631:no_prayer] ~toggle_duel_setting(^no_prayer);
+[if_button,interface_637:no_prayer] ~toggle_duel_setting(^no_prayer);
+[if_button,interface_631:obstacles] ~toggle_duel_setting(^obstacles);
+[if_button,interface_637:obstacles] ~toggle_duel_setting(^obstacles);
+[if_button,interface_631:funweapons] ~duel_option_fun_weapons;
+[if_button,interface_637:funweapons] ~duel_option_fun_weapons;
+[if_button,interface_631:com_65] ~toggle_duel_setting(^summoning);
+[if_button,interface_637:com_35] ~toggle_duel_setting(^summoning);
+[if_button,interface_631:com_66] ~toggle_duel_setting(^no_specs);
+[if_button,interface_637:com_36] ~toggle_duel_setting(^no_specs);
+
+[proc,duel_option_no_forfeit]
+if (testbit(%dueloptions, ^no_melee) = ^true) {
+    mes("You can't have No Forfeit and No Melee - you could run out of ammo."); // RS3 message https://archive.org/details/runelibris
+    return;
+}
+~toggle_duel_setting(^no_forfeit);
+
+[proc,duel_option_no_movement]
+if (testbit(%dueloptions, ^no_melee) = ^true) {
+    mes("You can't have No Movement and No Melee - you could run out of ammo."); // RS3 message https://archive.org/details/runelibris
+    return;
+}
+~toggle_duel_setting(^no_movement);
+
+[proc,duel_option_no_ranged]
+if (testbit(%dueloptions, ^no_melee) = ^true & testbit(%dueloptions, ^no_magic) = ^true) {
+    mes("You can't have No Ranged, No Melee and No Magic - how would you fight?"); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+~toggle_duel_setting(^no_ranged);
+
+[proc,duel_option_no_melee]
+if (testbit(%dueloptions, ^flower_power) = ^true) {
+    mes("You can't have No Melee and Fun Weapons."); // 289's "guess based on osrs pvp arena", worded for 2011's name
+    return;
+}
+if (testbit(%dueloptions, ^no_forfeit) = ^true) {
+    mes("You can't have No Forfeit and No Melee - you could run out of ammo."); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+if (testbit(%dueloptions, ^no_movement) = ^true) {
+    mes("You can't have No Movement and No Melee, you could run out of ammo."); // guess based on osrs pvp arena
+    return;
+}
+if (testbit(%dueloptions, ^no_ranged) = ^true & testbit(%dueloptions, ^no_magic) = ^true) {
+    mes("You can't have No Ranged, No Melee and No Magic - how would you fight?"); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+~toggle_duel_setting(^no_melee);
+
+[proc,duel_option_no_magic]
+if (testbit(%dueloptions, ^no_ranged) = ^true & testbit(%dueloptions, ^no_melee) = ^true) {
+    mes("You can't have No Ranged, No Melee and No Magic - how would you fight?"); // RS3 message: https://archive.org/details/runelibris
+    return;
+}
+~toggle_duel_setting(^no_magic);
+
+// 2011's Fun Weapons (the wiki: "The only allowed Weapons are the Rubber
+// chicken, Flowers, Mouse toy, and other items that have very negative combat
+// bonuses"). Switching it on needs both players to wield one already.
+[proc,duel_option_fun_weapons]
+if (testbit(%dueloptions, ^flower_power) = ^false) {
+    if (testbit(%dueloptions, ^no_melee) = ^true) {
+        mes("You can't have No Melee and Fun Weapons."); // 289's "guess based on osrs pvp arena", worded for 2011's name
+        return;
+    }
+    if (testbit(%dueloptions, add(^duel_worn_bits, ^wearpos_rhand)) = ^true) {
+        mes("You can't have Fun Weapons and no weapon slot."); // 289's "guess based on osrs pvp arena" for No Weapons and Flower Power
+        return;
+    }
+    if (~duel_fun_weapon_worn = false) {
+        mes("You need to be wielding a fun weapon for this setting."); // 289's "guess", worded for 2011's name
+        return;
+    }
+    if (.finduid(%duel2accept) = true & ~.duel_fun_weapon_worn = false) {
+        mes("Other player needs to be wielding a fun weapon for this setting."); // 289's "guess", worded for 2011's name
+        return;
+    }
+}
+~toggle_duel_setting(^flower_power);
+
+[proc,duel_fun_weapon_worn]()(boolean)
+return(~duel_fun_weapon(inv_getobj(worn, ^wearpos_rhand)));
+
+[proc,.duel_fun_weapon_worn]()(boolean)
+return(~duel_fun_weapon(.inv_getobj(worn, ^wearpos_rhand)));
+
+[proc,duel_fun_weapon](obj $obj)(boolean)
+if ($obj = null) {
+    return(false);
+}
+if (oc_category($obj) = flowers | $obj = rubber_chicken | $obj = twocats_mouse_toy) {
+    return(true);
+}
+return(false);
+
+[proc,toggle_duel_setting](int $setting)
+%dueloptions = togglebit(%dueloptions, $setting);
+if (.finduid(%duel2accept) = true) {
+    .%dueloptions = %dueloptions;
+}
+~duel_changed;
+
+// The worn slots: "If selected, neither player can wear items on their heads."
+// and so on, one bit per wearpos from bit 14 of dueloptions.
+[if_button,interface_631:slot0] ~toggle_duel_worn(^wearpos_hat);
+[if_button,interface_637:slot0] ~toggle_duel_worn(^wearpos_hat);
+[if_button,interface_631:slot1] ~toggle_duel_worn(^wearpos_back);
+[if_button,interface_637:slot1] ~toggle_duel_worn(^wearpos_back);
+[if_button,interface_631:slot2] ~toggle_duel_worn(^wearpos_front);
+[if_button,interface_637:slot2] ~toggle_duel_worn(^wearpos_front);
+[if_button,interface_631:slot3] ~toggle_duel_worn(^wearpos_rhand);
+[if_button,interface_637:slot3] ~toggle_duel_worn(^wearpos_rhand);
+[if_button,interface_631:slot4] ~toggle_duel_worn(^wearpos_torso);
+[if_button,interface_637:slot4] ~toggle_duel_worn(^wearpos_torso);
+[if_button,interface_631:slot5] ~toggle_duel_worn(^wearpos_lhand);
+[if_button,interface_637:slot5] ~toggle_duel_worn(^wearpos_lhand);
+[if_button,interface_631:slot7] ~toggle_duel_worn(^wearpos_legs);
+[if_button,interface_637:slot7] ~toggle_duel_worn(^wearpos_legs);
+[if_button,interface_631:slot9] ~toggle_duel_worn(^wearpos_hands);
+[if_button,interface_637:slot9] ~toggle_duel_worn(^wearpos_hands);
+[if_button,interface_631:slot10] ~toggle_duel_worn(^wearpos_feet);
+[if_button,interface_637:slot10] ~toggle_duel_worn(^wearpos_feet);
+[if_button,interface_631:slot12] ~toggle_duel_worn(^wearpos_ring);
+[if_button,interface_637:slot12] ~toggle_duel_worn(^wearpos_ring);
+[if_button,interface_631:slot13] ~toggle_duel_worn(^wearpos_quiver);
+[if_button,interface_637:slot13] ~toggle_duel_worn(^wearpos_quiver);
+
+[proc,toggle_duel_worn](int $wearpos)
+if ($wearpos = ^wearpos_rhand & testbit(%dueloptions, ^flower_power) = ^true) {
+    mes("You can't have No Weapons and Fun Weapons."); // 289's "guess based on osrs pvp arena"
+    return;
+}
+~toggle_duel_setting(add(^duel_worn_bits, $wearpos));
+
+// ---- Enforcement in the fight ----
+
+// A worn slot the duel locked cannot be filled again in the arena.
+[proc,duel_arena_equip_check](obj $obj)(boolean)
+if (~in_duel_arena(coord) = false | oc_wearpos($obj) < 0) {
+    return(true);
+}
+if (testbit(%dueloptions, add(^duel_worn_bits, oc_wearpos($obj))) = ^true) {
+    mes("You can't equip that during this duel."); // https://storage.googleapis.com/tannerdino/images/Duel59.png
+    return(false);
+}
+return(true);
+
+[proc,duel_arena_obstacles_check]()(int)
+return(testbit(%dueloptions, ^obstacles));
+
+[proc,duel_arena_forfeit_check]()(boolean)
+if (~in_duel_arena(coord) = false) {
+    return(true);
+}
+if (testbit(%dueloptions, ^no_forfeit) = ^true) {
+    ~mesbox("This duel cannot be forfeited."); // RS3 message: https://archive.org/details/runelibris
+    return(false);
+}
+return(true);
+
+[proc,duel_arena_flower_power_equip_check](obj $obj)(boolean)
+if (oc_wearpos($obj) ! ^wearpos_rhand) {
+    return(true);
+}
+if (~duel_fun_weapon($obj) = true) {
+    return(true);
+}
+if (~in_duel_arena(coord) = false) {
+    return(true);
+}
+if (testbit(%dueloptions, ^flower_power) = ^true) {
+    mes("This is a 'fun weapon' duel. You can only use flowers or a rubber chicken."); // 2006: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+    return(false);
+}
+return(true);
+
+[proc,duel_arena_flower_power_unequip_check](int $slot)(boolean)
+if ($slot ! ^wearpos_rhand) {
+    return(true);
+}
+if (~in_duel_arena(coord) = false) {
+    return(true);
+}
+if (testbit(%dueloptions, ^flower_power) = ^true) {
+    mes("This is a 'fun weapon' duel. You can only use flowers or a rubber chicken."); // 2006: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+    return(false);
+}
+return(true);
