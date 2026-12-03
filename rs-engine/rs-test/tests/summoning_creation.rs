@@ -65,7 +65,10 @@ const SMALL: [(&str, u16, u8, u16); 59] = [
     ("lore_mini_obelisk_rocky", 2593, 0, 3423),
     ("lore_mini_obelisk_rocky", 2606, 0, 3854),
     ("lore_mini_obelisk_rocky", 2674, 0, 3640),
-    ("lore_mini_obelisk_rocky", 3094, 0, 3221),
+    // Draynor, south of the bank, in the ring of boulders: build 645's l48_50 (v58, 2 May
+    // 2011; the map #92 restores) has it at 3094,3220. 3094,3221 is where the 25 May 2011
+    // rework (build 648 on) moved it; main's map is that rework until #92.
+    ("lore_mini_obelisk_rocky", 3094, 0, 3220),
     ("lore_mini_obelisk_rocky", 3112, 0, 9956),
     ("lore_mini_obelisk_rocky2", 2415, 0, 3796),
     ("lore_mini_obelisk_rocky2", 2849, 0, 10211),
@@ -846,7 +849,12 @@ fn pikkupstix_sells_summoning_supplies() {
         );
         // 2011's: the 2011 wiki's Pikkupstix (18 May 2011): pouches 5,000, spirit shards
         // 65,000, antlers 10, lizard skulls 10, spirit shard packs 65,000.
-        let stock = engine.invs.get(&shop).expect("the shop's stock");
+        // The player's own copy: 2011's shops are per player (scope=temp), so the world has none.
+        let stock = engine
+            .harness_player(client.pid)
+            .and_then(|p| p.invs.get(&shop))
+            .or_else(|| engine.invs.get(&shop))
+            .expect("the shop's stock");
         for (obj, n) in [
             ("lore_pouch", 5000),
             ("lore_spirit_shard", 65000),

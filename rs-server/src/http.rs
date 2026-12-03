@@ -206,6 +206,17 @@ async fn handle_connection(
     debug!("HTTP {:?} connected", addr);
 
     if raw.to_ascii_lowercase().contains("upgrade: websocket") {
+        // The web client opens its lobby socket at this world's `/lobby`.
+        // The request head was only peeked, so the lobby reads it unchanged.
+        #[cfg(since_647)]
+        if let Some(lobby) = LOBBY_HTTP.get()
+            && (raw.starts_with("GET /lobby ") || raw.starts_with("GET /lobby?"))
+        {
+            if let Ok(mut upstream) = TcpStream::connect(lobby.as_str()).await {
+                let _ = tokio::io::copy_bidirectional(&mut stream, &mut upstream).await;
+            }
+            return;
+        }
         #[allow(clippy::result_large_err)]
         let upgrade = accept_hdr_async_with_config(
             stream,
@@ -327,6 +338,10 @@ async fn handle_connection(
         }
     }
 }
+
+/// The lobby's HTTP listener, set by a world (never by the lobby itself).
+#[cfg(since_647)]
+pub static LOBBY_HTTP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// The rev-647 desktop client bootstraps from `/jav_config.ws` and fetches the
 /// cache over JS5 — the jag-era cache/CRC endpoints don't exist in that era.
@@ -541,6 +556,26 @@ async fn route(
             ),
             Body::Owned(config.as_bytes().to_vec()),
         ),
+        // The web client, built into public/<REV> by client-ts's `build:majula`.
+        // The website frames `/rs2.cgi`; the page passes its query to the client.
+        #[cfg(since_647)]
+        "/" | "/rs2.cgi" | "/client.js" => {
+            let (file, kind) = match path {
+                "/client.js" => ("client.js", "application/javascript"),
+                _ => ("client.html", "text/html; charset=UTF-8"),
+            };
+            match fs::read(format!("public/{}/{file}", env!("REV"))).await {
+                Ok(bytes) => (
+                    "200 OK",
+                    format!(
+                        "Content-Type: {kind}\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
+                        bytes.len()
+                    ),
+                    Body::Owned(bytes),
+                ),
+                Err(_) => not_found(),
+            }
+        }
         #[cfg(since_647)]
         "/client.jar" => match fs::read(concat!("public/", env!("REV"), "/client.jar")).await {
             Ok(bytes) => {
@@ -789,11 +824,18 @@ fn route_client(
             // header and in the page's JavaScript.
             let plugin = query_number(&params, "plugin");
             let lowmem = query_number(&params, "lowmem") != 0;
-            if !params.contains_key("plugin") || !params.contains_key("lowmem") {
+            // The world's own applet parameters ride along: the web client reads its parameters
+            // from the page's address (its node id, and `free=1` on a free-to-play world).
+            let free = if members { "0" } else { "1" };
+            if !params.contains_key("plugin")
+                || !params.contains_key("lowmem")
+                || params.get("nodeid").map(String::as_str) != Some(nodeid)
+                || params.get("free").map(String::as_str) != Some(free)
+            {
                 return Some((
                     "302 Found",
                     format!(
-                        "Location: /rs2.cgi?lowmem={}&plugin={}\r\nContent-Length: 0\r\n",
+                        "Location: /rs2.cgi?lowmem={}&plugin={}&nodeid={nodeid}&free={free}\r\nContent-Length: 0\r\n",
                         u8::from(lowmem),
                         plugin
                     ),
@@ -836,6 +878,13 @@ fn render_client(nodeid: &str, lowmem: bool, members: bool, version: Option<u32>
         .replace("{{nodeid}}", nodeid)
         .replace("{{lowmem}}", if lowmem { "1" } else { "0" })
         .replace("{{members}}", if members { "true" } else { "false" });
+    // The web client's page starts "client.js" in a worker, named relative to the page: here it is
+    // this revision's static asset.
+    let client = match version {
+        Some(v) => format!("\"/{REVISION}/client.js?v={v:08x}\""),
+        None => format!("\"/{REVISION}/client.js\""),
+    };
+    let html = html.replace("\"client.js\"", &client);
     match version {
         Some(v) => html.replace("client.js'", &format!("client.js?v={v:08x}'")),
         None => html,
@@ -1158,14 +1207,61 @@ mod tests {
     fn bare_game_url_redirects_to_its_canonical_query() {
         let (status, headers, _) = route_client("/rs2.cgi", "", "10", true, || None, None).unwrap();
         assert_eq!(status, "302 Found");
-        assert!(headers.contains("Location: /rs2.cgi?lowmem=0&plugin=0\r\n"));
+        assert!(headers.contains("Location: /rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=0\r\n"));
+    }
+
+    #[cfg(before_530)]
+    #[test]
+    fn game_url_carries_the_worlds_node_and_membership() {
+        let route = |query, nodeid, members| {
+            route_client("/rs2.cgi", query, nodeid, members, || None, None).unwrap()
+        };
+        assert_eq!(
+            route("lowmem=1&plugin=0&nodeid=10&free=0", "10", true).0,
+            "200 OK"
+        );
+        assert_eq!(
+            route("lowmem=1&plugin=0&nodeid=11&free=1", "11", false).0,
+            "200 OK"
+        );
+        // The website frames the bare address; another world's or a stale membership is replaced.
+        for (query, nodeid, members, location) in [
+            (
+                "plugin=0&world=1&lowmem=0",
+                "10",
+                false,
+                "/rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=1",
+            ),
+            (
+                "lowmem=1&plugin=0&nodeid=10&free=0",
+                "11",
+                true,
+                "/rs2.cgi?lowmem=1&plugin=0&nodeid=11&free=0",
+            ),
+            (
+                "lowmem=0&plugin=0&nodeid=10&free=0",
+                "10",
+                false,
+                "/rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=1",
+            ),
+        ] {
+            let (status, headers, _) = route(query, nodeid, members);
+            assert_eq!(status, "302 Found");
+            assert!(
+                headers.contains(&format!("Location: {location}\r\n")),
+                "{query} -> {headers}"
+            );
+        }
     }
 
     #[cfg(before_530)]
     #[test]
     fn client_page_fills_every_marker() {
         let html = render_client("10", true, false, None);
-        assert!(html.contains("new Client(10, 1, false);"));
+        // A page that takes its parameters from its address (the web client's) has no markers.
+        if CLIENT_HTML.contains("{{nodeid}}") {
+            assert!(html.contains("new Client(10, 1, false);"));
+        }
         assert!(!html.contains("{{"));
     }
 
@@ -1176,7 +1272,8 @@ mod tests {
         let html = render_client("10", true, false, None);
         let script = format!("/device.js?v={}", DEVICE_SCRIPT.version);
         let device = html.find(&script).expect("no device.js");
-        let client = html.find("import { Client }").unwrap();
+        // The page's script, which imports the client (or starts it in a worker).
+        let client = html.find("<script type=\"module\">").unwrap();
         assert!(device < client);
         assert_eq!(html.matches("device.js").count(), 1);
     }
@@ -1233,7 +1330,9 @@ mod tests {
     #[test]
     fn client_page_versions_its_client_js() {
         let html = render_client("10", true, false, Some(0xab12));
-        assert_eq!(html.matches("/client.js?v=0000ab12'").count(), 1);
+        // An imported client.js ('…/client.js') or the web client's worker ("/<rev>/client.js").
+        assert_eq!(html.matches("/client.js?v=0000ab12").count(), 1);
+        assert!(!html.contains("\"client.js\""));
         assert!(!render_client("10", true, false, None).contains("client.js?v="));
     }
 
