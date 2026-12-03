@@ -81,8 +81,7 @@ return(true);
 def_npc_uid $bunny = npc_uid;
 cleartimer(wolf_attic);
 // @414.5-415.5: fade to black, about 2.5 s of it.
-if_openoverlay(fade_to_black);
-p_delay(3);
+~wolf_fade_out;
 ~wolf_cutscene_open;
 p_telejump(^wolf_cs3_player);
 facesquare(^wolf_cam_c_to);
@@ -100,10 +99,8 @@ if (npc_finduid($bunny) = true) {
 p_delay(0);
 cam_moveto(^wolf_cam_c_from, ^wolf_cam_c_from_height, 0, 100);
 cam_lookat(^wolf_cam_c_to, ^wolf_cam_c_to_height, 0, 100);
-// @418.5: fade in.
+// @418.5: fade in, the wolf growling over it.
 if_openoverlay(fade_from_black);
-p_delay(1);
-if_openoverlay(null);
 // @420.0: over the wolf (HemCMqn3Y3E @216.3, read by eye).
 if (npc_finduid(%follower_uid) = true) {
     npc_say("Grrrrrrrrrrrr...");
@@ -113,7 +110,9 @@ p_delay(1);
 if (npc_finduid($bunny) = true) {
     npc_say("Whiiiiine!");
 }
-p_delay(1);
+// The fade in is 3 ticks long (wolf_attic.rs2).
+p_delay(2);
+if_openoverlay(null);
 // 2011's: c3_01: QlQ_p-MBxJ8 2011-02-09 @300; JQZnlZk0KqE 2011-05-24 @422.
 ~chatplayer("<p,neutral>Get that thing!");
 // @424.0: the wolf raises its head and howls; the wolpertinger flips onto its back.
@@ -145,8 +144,9 @@ p_delay(1);
 // 2011's: c3_04: 2EfU5Mrh8Kc 2011-05-24 @268; EADAootOI24 2010-07-09 @365.
 ~chatplayer("<p,neutral>They both vanished! I'm sure Pikkupstix will be able to explain this to me.");
 // @437.0-441.0: fade to black, about 3 s of it; @441.5 fade in downstairs next to Pikkupstix.
-if_openoverlay(fade_to_black);
-p_delay(4);
+~wolf_fade_out;
+// No source found: the hold in ticks, the rest of 2011's 3 s of black; one.
+p_delay(1);
 p_telejump(^wolf_house_coord);
 ~wolf_cutscene_close;
 // 2011's: afterwards the Summoning orb shows 0 points (g06-g11, "a drain on your rather
@@ -155,6 +155,4 @@ p_telejump(^wolf_house_coord);
 stat_sub(animallore, stat(animallore), 0);
 ~wolf_set_progress(^wolf_banished);
 p_delay(0);
-if_openoverlay(fade_from_black);
-p_delay(1);
-if_openoverlay(null);
+~wolf_fade_in;
