@@ -1,6 +1,7 @@
 // The Elemental Workshop's journal (289's quests/quest_elemental_workshop/scripts/
-// elemental_workshop_journal.rs2), View on the quest list's row (quest_list.rs2). No 2011
-// recording or page found shows the journal, so every stage is 289's.
+// elemental_workshop_journal.rs2), View on the quest list's row (quest_list.rs2). Only the title
+// is 2010's: a dated 2010 recording (youtube UD6DF3fgDC4, uploaded 2010-07-20, @0:25) heads the
+// journal "Elemental Workshop I". No source found shows its stages in 2010/2011, so those are 289's.
 [label,questlist_elemental_workshop]
 def_string $text;
 
@@ -88,4 +89,4 @@ if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^true) {
 
 }
 
-~quest_journal("Elemental Workshop", $text);
+~quest_journal("Elemental Workshop I", $text);
