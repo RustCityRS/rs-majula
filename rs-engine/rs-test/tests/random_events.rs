@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -377,5 +379,194 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Freaky Forester (macro_event_freaky_forester.rs2): `~macro_event 11`.
+#[cfg(rev = "647")]
+const FREAKY_FORESTER: &str = "~macro_event 11";
+
+/// The pheasants by tail feathers (cache 786 npcs; their tail model 8840-8843).
+#[cfg(rev = "647")]
+const PHEASANTS: [[u16; 2]; 4] = [[4277, 7445], [7446, 13246], [13247, 13248], [13249, 13250]];
+
+/// The nid of a pheasant with `tails` tail feathers, or with any other count.
+#[cfg(rev = "647")]
+fn pheasant(engine: &Engine, tails: usize, matching: bool) -> u16 {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let id = n.npc.uid.id().raw() as u16;
+            let is = PHEASANTS[tails - 1].contains(&id);
+            PHEASANTS.iter().flatten().any(|&p| p == id) && is == matching
+        })
+        .map(|n| n.npc.uid.nid())
+        .expect("a pheasant")
+}
+
+#[cfg(rev = "647")]
+fn freaky_forester_tails(engine: &Engine, pid: u16) -> usize {
+    let v = varp(engine, pid, "macro_event");
+    assert!((201..=204).contains(&v), "hunting: macro_event {v}");
+    (v - 200) as usize
+}
+
+/// Attacks pheasant `nid` and takes its meat from where it died; what the
+/// forester said meanwhile.
+#[cfg(rev = "647")]
+fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> talk::Conversation {
+    client.op_npc(2, nid);
+    let mut last = None;
+    let mut out = talk::Conversation::default();
+    for _ in 0..30 {
+        if let Some(n) = engine.get_npc(nid) {
+            last = Some((n.npc.pathing.coord.x(), n.npc.pathing.coord.z()));
+        }
+        let c = talk::converse(engine, client, &[], 1);
+        out.texts.extend(c.texts);
+        if engine.get_npc(nid).is_none() {
+            break;
+        }
+    }
+    let c = talk::converse(engine, client, &[], 10);
+    out.texts.extend(c.texts);
+    let (x, z) = last.expect("the pheasant was seen");
+    let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
+    let meat = ["raw_macro_pheasant_good", "raw_macro_pheasant_bad"].map(|n| obj(engine, n));
+    let found = (x - 3..=x + 3)
+        .flat_map(|x| (z - 3..=z + 3).map(move |z| (x, z)))
+        .flat_map(|(x, z)| meat.map(|m| (x, z, m)))
+        .find(|&(x, z, m)| engine.zones.find_obj(x, 0, z, m, Some(receiver)).is_some());
+    let (x, z, m) = found.expect("the raw pheasant on the ground");
+    client.op_obj(3, x, z, m);
+    ticks(engine, client, 12);
+    out
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_freaky_forester_wants_the_pheasant_he_names_and_gives_a_gift() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "hunter");
+        cheat(&mut client, FREAKY_FORESTER);
+        let arrival = talk::converse(engine, &mut client, &[], 20);
+        assert_eq!(
+            mapsquare(engine, client.pid),
+            (40, 74),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(
+            arrival.said("Thank you for coming, ") && arrival.said("I won't keep you long."),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(arrival.said("So what do you want?"), "{:?}", arrival.texts);
+        let tails = freaky_forester_tails(engine, client.pid);
+        let name = ["one", "two", "three", "four"][tails - 1];
+        assert!(
+            arrival.said(&format!("Can you kill a {name}-tailed pheasant, please?")),
+            "{:?}",
+            arrival.texts
+        );
+
+        let nid = pheasant(engine, tails, true);
+        let kill = kill_and_take(engine, &mut client, nid);
+        assert!(
+            kill.said("Collect the raw pheasant and bring it to me, please."),
+            "{:?}",
+            kill.texts
+        );
+        let good = obj(engine, "raw_macro_pheasant_good");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == good),
+            "the right raw pheasant"
+        );
+        let forester = engine
+            .cache
+            .npcs
+            .get_by_debugname("freaky_forester")
+            .unwrap()
+            .id;
+        let fid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == forester)
+            .map(|n| n.npc.uid.nid())
+            .expect("the forester");
+        talk::talk_to(&mut client, fid);
+        let done = talk::converse(engine, &mut client, &[], 30);
+        assert!(done.said("that's correct. Thank you."), "{:?}", done.texts);
+        client.op_loc(1, 40 * 64 + 52, 74 * 64 + 40, TypeId::from_int(15645));
+        let said = ticks(engine, &mut client, 20);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; said {said:?}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_freaky_forester_sends_away_a_player_with_the_wrong_pheasant() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "poacher");
+        cheat(&mut client, FREAKY_FORESTER);
+        talk::converse(engine, &mut client, &[], 20);
+        let tails = freaky_forester_tails(engine, client.pid);
+        let nid = pheasant(engine, tails, false);
+        kill_and_take(engine, &mut client, nid);
+        let bad = obj(engine, "raw_macro_pheasant_bad");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == bad),
+            "the wrong raw pheasant"
+        );
+        let forester = engine
+            .cache
+            .npcs
+            .get_by_debugname("freaky_forester")
+            .unwrap()
+            .id;
+        let fid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == forester)
+            .map(|n| n.npc.uid.nid())
+            .expect("the forester");
+        talk::talk_to(&mut client, fid);
+        ticks(engine, &mut client, 20);
+        assert_ne!(mapsquare(engine, client.pid), (40, 74), "sent away");
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
     });
 }
