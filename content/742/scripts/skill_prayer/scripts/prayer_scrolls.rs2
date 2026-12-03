@@ -3,27 +3,28 @@
 // the permanent ability to use its prayer (wiki Scroll of renewal rev 552599,
 // Scroll of rigour rev 552600, Scroll of augury rev 552594: "Once used, this
 // scroll will disappear, giving you the ability to use the ... prayer").
-// The wiki quotes only the Rapid Renewal message ("The secret is yours! You
-// read the scroll and unlock the ability to use the Rapid Renewal prayer.");
-// the other two scrolls say the same with their own prayer, which no source
-// confirms.
+// The wiki quotes only the Rapid Renewal message (Scroll of renewal rev
+// 552599); no source gives one for the Scroll of rigour or the Scroll of augury
+// (their pages, revs 552600 and 552594, and Dungeoneering/Rewards/Full, rev
+// 529824, say nothing of one), so those two send none.
 [opheld1,rand_reward_rapid_renewal_unlocker]
-@read_prayer_scroll(last_slot, rand_reward_rapid_renewal_unlocker, "Rapid Renewal");
+@read_prayer_scroll(last_slot, rand_reward_rapid_renewal_unlocker);
 
 [opheld1,rand_artifact_scroll_of_rigour]
-@read_prayer_scroll(last_slot, rand_artifact_scroll_of_rigour, "Rigour");
+@read_prayer_scroll(last_slot, rand_artifact_scroll_of_rigour);
 
 [opheld1,rand_reward_augury_unlocker]
-@read_prayer_scroll(last_slot, rand_reward_augury_unlocker, "Augury");
+@read_prayer_scroll(last_slot, rand_reward_augury_unlocker);
 
-[label,read_prayer_scroll](int $slot, obj $scroll, string $prayer)
+[label,read_prayer_scroll](int $slot, obj $scroll)
 if (inv_getobj(inv, $slot) ! $scroll) {
     return;
 }
 inv_delslot(inv, $slot);
 switch_obj ($scroll) {
-    case rand_reward_rapid_renewal_unlocker : %prayer_rapid_renewal_unlocked = ^true;
+    case rand_reward_rapid_renewal_unlocker :
+        %prayer_rapid_renewal_unlocked = ^true;
+        mes("The secret is yours! You read the scroll and unlock the ability to use the Rapid Renewal prayer.");
     case rand_artifact_scroll_of_rigour : %prayer_rigour_unlocked = ^true;
     case rand_reward_augury_unlocker : %prayer_augury_unlocked = ^true;
 }
-mes("The secret is yours! You read the scroll and unlock the ability to use the <$prayer> prayer.");

@@ -1048,13 +1048,19 @@ fn reading_a_prayer_scroll_unlocks_its_prayer() {
                     .is_none(),
                 "the scroll disappears"
             );
-            assert_eq!(said.len(), 1, "{said:?}");
-            assert!(
-                said[0].1.starts_with(
-                    "The secret is yours! You read the scroll and unlock the ability to use the "
-                ),
-                "{said:?}"
-            );
+            // Only the Scroll of renewal's message is sourced (wiki rev 552599).
+            if scroll == "rand_reward_rapid_renewal_unlocker" {
+                assert_eq!(
+                    said,
+                    [(
+                        0,
+                        "The secret is yours! You read the scroll and unlock the ability to use the Rapid Renewal prayer."
+                            .to_string()
+                    )]
+                );
+            } else {
+                assert!(said.is_empty(), "no sourced message: {said:?}");
+            }
             click(engine, &mut client, prayer.0);
             assert_eq!(active(engine, &client), 1 << prayer.1);
             click(engine, &mut client, prayer.0);
