@@ -1009,6 +1009,10 @@ impl Engine {
         {
             self.controllers = Controllers::default();
         }
+        #[cfg(all(since_647, before_742))]
+        {
+            self.stockmarket_local = Default::default();
+        }
         self.clock = 0;
     }
 
@@ -1021,14 +1025,25 @@ impl Engine {
         slots: &[(usize, crate::stockmarket::StockSlot)],
     ) -> Option<HarnessClient> {
         let mut profile = self.returning_profile(CoordGrid::new(3094, 0, 3106), None)?;
+        let mut held: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS] =
+            Default::default();
         for &(slot, value) in slots {
-            profile.stockmarket[slot] = value;
+            held[slot] = value;
         }
+        let state = rs_db::StockmarketState {
+            slots: crate::stockmarket::to_rows(&held),
+            ..Default::default()
+        };
+        // The book has them, as the database would.
+        self.stockmarket_local
+            .put(rs_util::base37::to_userhash(username), state.clone());
+        profile.stockmarket = crate::stockmarket::StockBook::new(state);
         self.harness_login_with(username, Some(profile))
     }
 
-    /// Sets Grand Exchange slot `slot` of the player named `username`, as
-    /// the exchange does. Returns whether they are online here.
+    /// Sets Grand Exchange slot `slot` of the player named `username`, as a
+    /// trade does: in the world's own book, which tells them on the next
+    /// tick. Returns whether they are online here.
     #[cfg(all(since_647, before_742))]
     pub fn harness_stockmarket_set(
         &mut self,
@@ -1037,6 +1052,33 @@ impl Engine {
         value: crate::stockmarket::StockSlot,
     ) -> bool {
         self.stockmarket_update(rs_util::base37::to_userhash(username), slot, value)
+    }
+
+    /// Gives the player named `username` the book's copy of their Grand
+    /// Exchange slots with slot `slot` as `value`, as the database's answer
+    /// after a trade does: at once, wherever the tick is.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_traded(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) {
+        let user37 = rs_util::base37::to_userhash(username);
+        let Some(active) = self
+            .find_pid_by_user37(user37)
+            .and_then(|pid| self.get_player(pid))
+        else {
+            return;
+        };
+        let mut state = active.stockmarket_book.state.clone();
+        let rev = state.slots.iter().map(|s| s.rev).max().unwrap_or(0) + 1;
+        state.slots.retain(|s| s.slot != slot as i16);
+        let mut row = value.to_row(slot);
+        row.rev = rev;
+        state.slots.push(row);
+        state.slots.sort_by_key(|s| s.slot);
+        with_engine(self, |engine| engine.stockmarket_state_read(user37, state));
     }
 
     /// Gives the world the Grand Exchange guide prices `prices`, (obj,
@@ -1062,8 +1104,9 @@ impl Engine {
             .is_some_and(|active| active.stockmarket_save)
     }
 
-    /// The Grand Exchange slots player `pid` would save now, read back from
-    /// the database rows and from the `.sav` file.
+    /// The Grand Exchange slots player `pid` would save now: as the database
+    /// would have them once it applied the save's steps, and as the `.sav`
+    /// file shows them.
     #[cfg(all(since_647, before_742))]
     #[allow(clippy::type_complexity)]
     pub fn harness_saved_stockmarket(
@@ -1074,10 +1117,16 @@ impl Engine {
         [crate::stockmarket::StockSlot; 6],
     )> {
         let profile = self.profile_of(self.get_player(pid)?);
-        let row = profile_from_save(to_save(&profile)).stockmarket;
+        let save = to_save(&profile);
+        let mut rows = save.stockmarket.clone().unwrap_or_default();
+        for (_, op) in &save.stockmarket_ops {
+            rs_db::stockbook::apply(&mut rows, op, save.stockmarket_coins, 0);
+        }
+        let row = crate::stockmarket::from_rows(&rows);
         let file = load_binary(&save_binary(&profile, self.cache))
             .ok()?
-            .stockmarket;
+            .stockmarket
+            .shown();
         Some((row, file))
     }
 
