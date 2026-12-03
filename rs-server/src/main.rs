@@ -498,8 +498,12 @@ struct Args {
         help = "Client lobby number. The lobby listens on 40000 plus this number")]
     lobby_id: u16,
     #[cfg(since_647)]
-    #[arg(long, env = "RS_LOBBY_HTTP", default_value = "127.0.0.1:8380",
-        help = "The lobby's HTTP listener, where this world forwards the web client's /lobby WebSocket")]
+    #[arg(
+        long,
+        env = "RS_LOBBY_HTTP",
+        default_value = "127.0.0.1:8380",
+        help = "The lobby's HTTP listener, where this world forwards the web client's /lobby WebSocket"
+    )]
     lobby_http: String,
     #[cfg(since_647)]
     #[arg(long, env = "RS_DIRECT_WORLD_LOGIN", default_value_t = cfg!(debug_assertions), action = ArgAction::Set,
