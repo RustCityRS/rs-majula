@@ -649,3 +649,132 @@ fn red_and_yellow_dye_make_orange_which_dyes_a_cape() {
         );
     });
 }
+
+/// Members' spinning (2011 wiki, Crafting rev 526889): each of sinew, a tree's roots, magic
+/// roots and yak hair spins on Lumbridge castle's wheel at its level for its experience, with
+/// nothing said; one level short leaves it unspun.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn sinew_roots_and_yak_hair_spin_at_their_levels() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        // (raw, product, level, tenths of experience)
+        for (raw, product, level, xp) in [
+            ("xbows_sinew", "xbows_crossbow_string", 10, 150),
+            ("oak_roots", "xbows_crossbow_string", 10, 150),
+            ("willow_roots", "xbows_crossbow_string", 10, 150),
+            ("maple_roots", "xbows_crossbow_string", 10, 150),
+            ("yew_roots", "xbows_crossbow_string", 10, 150),
+            ("magic_roots", "magic_string", 19, 300),
+            ("yak_hair", "rope", 30, 250),
+        ] {
+            let (raw, product) = (obj(engine, raw), obj(engine, product));
+            for (at, short) in [(level, false), (level - 1, true)] {
+                let mut client = beside(engine, "spinner", (3209, 1, 3213), &[raw.g2()]);
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.stats.levels[CRAFTING] = at as _;
+                player.stats.base_levels[CRAFTING] = at as _;
+                let before = player.stats.xp[CRAFTING];
+
+                use_on(&mut client, raw.g2(), 0, (36970, 3209, 3212));
+                let said = ticks(engine, &mut client, 8);
+                let player = engine.harness_player(client.pid).unwrap();
+                let backpack = player.invs.get(&inv).unwrap();
+                if short {
+                    assert_eq!(backpack.total(raw), 1, "level {at}: {said:?}");
+                    assert_eq!(player.stats.xp[CRAFTING], before);
+                } else {
+                    assert_eq!(backpack.total(product), 1, "level {at}: {said:?}");
+                    assert_eq!(backpack.total(raw), 0);
+                    assert_eq!(player.stats.xp[CRAFTING] - before, xp);
+                    assert!(said.is_empty(), "{said:?}");
+                }
+            }
+        }
+    });
+}
+
+/// A needle on snakeskin asks in the make-X dialogue and makes the first of the five, the
+/// boots (45, 30 xp, six snakeskins); with five it says it has too few.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn a_needle_on_snakeskin_makes_boots_from_six() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let needle = obj(engine, "needle");
+        let thread = obj(engine, "thread");
+        let skin = obj(engine, "village_snake_skin");
+        let boots = obj(engine, "snakeskin_boots");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let mut objs = vec![needle.g2(), thread.g2()];
+        objs.extend([skin.g2(); 7]);
+        let (mut client, xp) = crafter(engine, "snakeskinner", &objs, 45, 0);
+
+        use_on_obj(&mut client, (needle.g2(), 0), (skin.g2(), 2));
+        let said = ticks(engine, &mut client, 3);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(905),
+            "make-X asks which; the game said {said:?}"
+        );
+        client.resume_pausebutton(first_item(), NONE as u16);
+        let said = ticks(engine, &mut client, 6);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(boots), 1, "the game said {said:?}");
+        assert_eq!(backpack.total(skin), 1, "six used of seven");
+        assert_eq!(player.stats.xp[CRAFTING] - xp, 300, "30 xp");
+        assert_eq!(said, ["You make a pair of snakeskin boots."]);
+
+        let mut objs = vec![needle.g2(), thread.g2()];
+        objs.extend([skin.g2(); 5]);
+        let (mut client, xp) = crafter(engine, "snakeskinner", &objs, 45, 0);
+        use_on_obj(&mut client, (needle.g2(), 0), (skin.g2(), 2));
+        ticks(engine, &mut client, 3);
+        client.resume_pausebutton(first_item(), NONE as u16);
+        let said = ticks(engine, &mut client, 6);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(boots), 0, "{said:?}");
+        assert_eq!(backpack.total(skin), 5);
+        assert_eq!(player.stats.xp[CRAFTING], xp);
+        assert_eq!(
+            said,
+            ["You don't have enough leather to make a pair of snakeskin boots."]
+        );
+    });
+}
+
+/// A needle on cured yak-hide: the second of the two is the body (46, 32 xp, two hides).
+#[cfg(all(since_647, before_742))]
+#[test]
+fn a_needle_on_cured_yak_hide_makes_a_body_from_two() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let needle = obj(engine, "needle");
+        let thread = obj(engine, "thread");
+        let hide = obj(engine, "yak_hide_cured");
+        let body = obj(engine, "yak_hide_armour_body");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let (mut client, xp) = crafter(
+            engine,
+            "yakker",
+            &[needle.g2(), thread.g2(), hide.g2(), hide.g2(), hide.g2()],
+            46,
+            0,
+        );
+
+        use_on_obj(&mut client, (needle.g2(), 0), (hide.g2(), 2));
+        ticks(engine, &mut client, 3);
+        client.resume_pausebutton(com("skillmulti2010:b"), NONE as u16);
+        let said = ticks(engine, &mut client, 6);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(body), 1, "the game said {said:?}");
+        assert_eq!(backpack.total(hide), 1, "two used of three");
+        assert_eq!(player.stats.xp[CRAFTING] - xp, 320, "32 xp");
+    });
+}
