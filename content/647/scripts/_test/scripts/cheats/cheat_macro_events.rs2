@@ -1,5 +1,5 @@
 // A random event on demand: `::~macro_event <event>` (macro_events.constant:
-// 7 the Mime, 8 the Maze) brings its npc as the event timer's roll would.
+// 7 the Mime, 8 the Maze, 13 Pinball) brings its npc as the event timer's roll would.
 [debugproc,macro_event](int $event)
 if_close;
 if (p_finduid(uid) = true) {
@@ -13,6 +13,18 @@ if (p_finduid(uid) = true) {
 [debugproc,macro_event_gift](int $event)
 if (p_finduid(uid) = true) {
     ~macro_event_give_gift($event);
+} else {
+    @please_finish;
+}
+
+// A log out and in again, as the harness cannot log a player out: what is not
+// saved (%macro_event) goes, and the login queue runs: `::~macro_event_relog`.
+[debugproc,macro_event_relog]
+if_close;
+if (p_finduid(uid) = true) {
+    ~macro_event_logout;
+    %macro_event = 0;
+    queue(macro_event_login, 0, 0);
 } else {
     @please_finish;
 }
