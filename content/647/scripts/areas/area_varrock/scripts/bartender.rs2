@@ -63,7 +63,19 @@ p_delay(2);
 ~chatplayer("<p,confused>Thanksh very mush...");
 
 
-[opnpc1,bluemoon_bartender]
+[opnpc1,bluemoon_bartender] @bluemoon_bartender_talk;
+
+// 647's Blue Moon Inn bar is closed behind its counter and a rope barrier (cache 786's map:
+// the rope is vampire_slayer_qip_pub_red_rope at l50_53 0 26 5, over a blocked tile), so no tile
+// beside the bartender can be walked to. He is spoken to across the counter, as death_barman is.
+[apnpc1,bluemoon_bartender]
+if (npc_range(coord) > 3) {
+    p_aprange(3);
+    return;
+}
+@bluemoon_bartender_talk;
+
+[label,bluemoon_bartender_talk]
 //Treasure Trails
 if(map_members = ^true & inv_total(inv, trail_clue_easy_simple010) = 1) {
     @trail_bluemoon_bartender;
@@ -108,7 +120,16 @@ if($option = 1) {
     @bluemoon_barcrawl;
 }
 
-[opnpcu,bluemoon_bartender]
+[opnpcu,bluemoon_bartender] @bluemoon_bartender_card;
+
+[apnpcu,bluemoon_bartender]
+if (npc_range(coord) > 3) {
+    p_aprange(3);
+    return;
+}
+@bluemoon_bartender_card;
+
+[label,bluemoon_bartender_card]
 if(testbit(%barcrawl, ^bluemoon_index) = ^false & last_useitem = barcrawl_card) {
     @bluemoon_barcrawl;
 }
