@@ -1,0 +1,81 @@
+// What Retribution, Redemption and Smite do (2011 wiki, revs 549918, 549718
+// and 554091). Life points are ten to a hitpoint, so the wiki's "250% of the
+// base prayer level" and "2.5x of the player's Prayer level" are life points.
+
+// Retribution, from [queue,player_death]: "if active at the time of a player's
+// death, will damage any monsters or players in a 3x3 area [...] for up to
+// 250% of the dead player's base prayer level", more than one only in a
+// multicombat area, and only for a death in combat ("if you die from
+// Thieving, there will be no effect"). In combat here is what keeps a player
+// from logging out: hit in the last 8 ticks (%lastcombat). The page gives no
+// splat; the hits use 2011's plain one. Spotanim 437 and the splash 438 sent
+// to each square around are void-634's (PlayerDeath.kt, prayer.gfx.toml),
+// which also hits at once.
+[proc,prayer_retribution]
+if (%varplayerbit_5957 ! ^true | add(%lastcombat, 8) <= map_clock) {
+    return;
+}
+def_int $max = calc(stat_base(prayer) * 25 / 10);
+spotanim_pl(retribution_spotanim, 0, 0);
+def_int $dx = -1;
+def_int $dz = -1;
+while ($dx <= 1) {
+    $dz = -1;
+    while ($dz <= 1) {
+        if ($dx ! 0 | $dz ! 0) {
+            projanim_map(coord, movecoord(coord, $dx, 0, $dz), retfirebreath_travel, 30, 30, 10, 20, 0, 0);
+        }
+        $dz = add($dz, 1);
+    }
+    $dx = add($dx, 1);
+}
+def_boolean $multi = map_multiway(coord);
+npc_huntall(coord, 1, ^vis_lineofsight);
+while (npc_findnext = true) {
+    if (npc_stat(hitpoints) > 0 & ($multi = true | npc_uid = %aggressive_npc)) {
+        // A bare damage paints the plain hitmark (hitmark.rs2).
+        npc_queue(2, randominc($max), 0);
+    }
+}
+huntall(coord, 1, ^vis_lineofsight);
+while (.huntnext = true) {
+    if (.uid ! uid & .%life_points > 0 & ($multi = true | .uid = %pk_predator1)) {
+        .queue(damage_player, 0, randominc($max));
+    }
+}
+
+// Redemption, from ~damage_self_hitmark: "if active when a player's life
+// points fall below 10%, will heal a number of life points equal to 2.5x of
+// the player's Prayer level", and "causes the player to instantly use up all
+// of his or her Prayer points". A hit from over 10% to 0 kills first. It heals
+// before a Ring of life saves (the page's trivia). Spotanim 436 and the
+// redemption_heal sound are void-634's (Redemption.kt) and 647's synth names.
+// With no Prayer points left the prayers go out as when they drain to 0.
+[proc,prayer_redemption]
+if (%varplayerbit_5958 ! ^true | %life_points = 0) {
+    return;
+}
+if (%life_points >= scale(10, 100, multiply(stat_base(hitpoints), 10))) {
+    return;
+}
+stat_sub(prayer, stat(prayer), 0);
+~heal_lifepoints(calc(stat_base(prayer) * 25 / 10));
+spotanim_pl(redemption_spotanim, 0, 0);
+sound_synth(redemption_heal, 1, 0);
+sound_synth(prayer_drain, 1, 0);
+mes("You have run out of Prayer points; you can recharge at an altar.");
+~prayer_deactivate_all;
+
+// Smite, from [queue,pvp_damage] on the player hit: "attacking another player
+// will cause 1/40 of the damage done to be drained from his or her Prayer
+// Skill" (damage in life points, rounded down as void-634's Smite.kt). The
+// attacker is the player that last attacked (%pk_predator1, as the ring of
+// recoil takes it).
+[proc,prayer_smite](int $damage)
+if ($damage < 40 | .finduid(%pk_predator1) = false) {
+    return;
+}
+if (.%varplayerbit_5959 ! ^true) {
+    return;
+}
+stat_sub(prayer, divide($damage, 40), 0);
