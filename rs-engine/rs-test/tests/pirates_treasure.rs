@@ -532,11 +532,16 @@ fn the_banana_crate_s_fill_packs_every_banana_up_to_ten() {
             give(engine, &client, slot, "banana", 1);
         }
         fill(&mut client);
-        let said = messages(engine, &mut client, 6);
+        // A box with Click here to continue, as 2011's recordings show it (YouTube wRuNyfSJLG0,
+        // 2011-02-27, 2:10.5-2:11.6; s5Bgc0pKRDc, 2011-05-16, 3:41.1), not a chat line.
+        let t = converse(engine, &mut client, &[], 20);
+        says(&t, &["You pack all your bananas into the crate."]);
         assert!(
-            said.iter()
+            !t.messages
+                .iter()
                 .any(|m| m == "You pack all your bananas into the crate."),
-            "{said:?}"
+            "{:?}",
+            t.messages
         );
         assert_eq!(var(engine, &client, "crate_bananas"), 4);
         assert_eq!(held(engine, &client, "banana"), 0);

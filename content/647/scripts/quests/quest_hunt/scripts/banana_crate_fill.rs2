@@ -3,7 +3,10 @@
 // the crate and choose Fill Crate)". Every banana in the backpack goes in, up to the crate's ten.
 // 289's refusals for the crate stand: no job, "Why would I want to do that?" (its use-banana
 // refusal; void-634 says "I don't know what goes in there."), and "The crate is already full.".
-// Void's, unconfirmed: the three other lines (void-634 Luthas.kt, the Fill op).
+// "You pack all your bananas into the crate." is a box with Click here to continue, like the other
+// pack messages of this crate: YouTube wRuNyfSJLG0 (2011-02-27) at 2:10.5-2:11.6 and s5Bgc0pKRDc
+// (2011-05-16) at 3:41.1; chat gets no line for it.
+// Void's, unconfirmed: the other two lines (void-634 Luthas.kt, the Fill op).
 [oploc2,bananacrate]
 if (testbit(%hunt_store_employed, ^hunt_not_started) = ^false) {
     mes("Why would I want to do that?");
@@ -23,7 +26,7 @@ inv_del(inv, banana, $count);
 sound_synth(put_down, 1, 0);
 anim(human_pickuptable, 0);
 if (inv_total(inv, banana) = 0) {
-    mes("You pack all your bananas into the crate.");
+    ~mesbox("You pack all your bananas into the crate.");
 } else {
     mes("You pack bananas into the crate until it is full.");
 }
