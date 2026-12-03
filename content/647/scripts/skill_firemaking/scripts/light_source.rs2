@@ -20,25 +20,32 @@ def_int $level = oc_param($unlit_source, param_771);
 switch_obj($unlit_source) {
     case tog_sapphire_lantern_unlit, bullseye_lantern_unlit_lunar_quest : $level = 49;
 }
-// No source for this line: the logs' "You need a Firemaking level of N to burn X." with
-// the verb of this action.
+// void-634 (gap fill; no 2011 source gives this line): "You need to have a Firemaking level of N."
+// (engine Level.kt Player.has, which LightSource.kt calls for every light source).
 if (stat(firemaking) < $level) {
-    mes("You need a Firemaking level of <tostring($level)> to light the <~light_source_name($unlit_source)>.");
+    mes("You need to have a Firemaking level of <tostring($level)>.");
     return;
 }
 inv_del(inv, $unlit_source, 1);
 inv_add(inv, $product, 1);
 if($product ! lit_black_candle & $product ! lit_candle) {
-    mes("You light the <~light_source_name($unlit_source)>.");
+    // void-634 (gap fill): "You light the " + the row's type (lamp, lantern, candle, helmet, torch),
+    // data/skill/firemaking/light_source.tables.toml. 289's torch line is the same.
+    mes("You light the <~light_source_type($unlit_source)>.");
 }
 
-// 289's candle line, for every light source that has an Extinguish option in cache 786
-// (the iop on each lit item). The wording for the others has no source.
+// The candle's line is 289's. For the other light sources that have an Extinguish option in
+// cache 786 (the iop on each lit item) the wording is void-634's (gap fill, LightSource.kt):
+// "You extinguish the flame."
 [label,extinguish_light_source](obj $lit_source)
 def_namedobj $unlit = ~unlit_light_source($lit_source);
 inv_del(inv, $lit_source, 1);
 inv_add(inv, $unlit, 1);
-mes("You extinguish the <~light_source_name($unlit)>.");
+if(compare(~light_source_type($unlit), "candle") = 0) {
+    mes("You extinguish the candle.");
+} else {
+    mes("You extinguish the flame.");
+}
 
 [opheld1,lit_candle] @extinguish_light_source(last_item);
 [opheld1,lit_black_candle] @extinguish_light_source(last_item);
@@ -70,15 +77,13 @@ switch_obj($lit) {
 }
 return(null);
 
-// The item's name without lit or unlit, as 289 says it ("You light the torch.").
-[proc,light_source_name](obj $source)(string)
+// The light source's type word, from void-634's data/skill/firemaking/light_source.tables.toml
+// (gap fill): lamp, lantern, candle, helmet or torch.
+[proc,light_source_type](obj $source)(string)
 switch_obj($source) {
     case torch_lit, torch_unlit : return("torch");
-    case lit_candle, unlit_candle : return("candle");
-    case lit_black_candle, unlit_black_candle : return("black candle");
-    case slayer_buglan_on, slayer_buglan_off : return("bug lantern");
-    case candle_lantern_black_lit, candle_lantern_black_unlit : return("black candle lantern");
-    case tog_sapphire_lantern_lit, tog_sapphire_lantern_unlit : return("sapphire lantern");
-    case bullseye_lantern_lit_lunar_quest, bullseye_lantern_unlit_lunar_quest : return("emerald lantern");
+    case lit_candle, unlit_candle, lit_black_candle, unlit_black_candle : return("candle");
+    case oil_lamp_lit, oil_lamp_unlit : return("lamp");
+    case cave_goblin_mining_helmet_lit, cave_goblin_mining_helmet_unlit : return("helmet");
 }
-return(lowercase(oc_name($source)));
+return("lantern");
