@@ -7,7 +7,7 @@ if(testbit(%elemental_workshop_bits, ^elemental_workshop_read_book) = ^false) {
     %elemental_workshop_bits = setbit(%elemental_workshop_bits, ^elemental_workshop_read_book);
     ~send_quest_progress(^questlist_elemental_workshop, %elemental_workshop_bits, multiply(2, ^elemental_workshop_complete));
 }
-mes("The book has two parts an introduction and an instruction section.");
+mes("The book has two parts: an introduction and an instruction section.");
 mes("You flip the book open to the introduction and start reading.");
 @open_elemental_workshop_shield_book;
 
@@ -15,7 +15,7 @@ mes("You flip the book open to the introduction and start reading.");
 if(testbit(%elemental_workshop_bits, ^elemental_workshop_read_book) = ^true & inv_total(inv, elemental_workshop_key) = 0 & (last_useitem = knife | oc_param(last_useitem, slashattack_anim) ! human_unarmedpunch)) { 
     mes("You make a small cut in the spine of the book.");
     // https://web.archive.org/web/20041214093302im_/http://img.photobucket.com/albums/v289/MrFlibble/ScreenHunter_038.bmp
-    mes("Inside you find a small old battered key.");
+    mes("Inside you find a small, old, battered key.");
     inv_add(inv, elemental_workshop_key, 1);
     // 289 (2004) has no slashed book. 2011 has: the Battered book "becomes a slashed book when a
     // knife is used on it in order to retrieve the battered key from its spine" (the 2011 wiki,
@@ -33,7 +33,7 @@ mes("You don't want to damage the book.");
 [opheld1,elemental_workshop_shield_book_slashed]
 %book_page = 0;
 %open_book = elemental_workshop_shield_book_slashed;
-mes("The book has two parts an introduction and an instruction section.");
+mes("The book has two parts: an introduction and an instruction section.");
 mes("You flip the book open to the introduction and start reading.");
 @open_elemental_workshop_shield_book;
 

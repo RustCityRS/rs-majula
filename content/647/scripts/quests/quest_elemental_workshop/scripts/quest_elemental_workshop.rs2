@@ -8,8 +8,10 @@ if(inv_total(inv, elemental_workshop_shield_book) > 0 | inv_total(inv, elemental
     mes("You search the bookcase but find nothing of interest.");
     return;
 }
-// https://web.archive.org/web/20041214093302im_/http://img.photobucket.com/albums/v289/MrFlibble/ScreenHunter_037.bmp
-mes("You find a book titled 'The elemental shield'.");
+// 289's was a chat line (https://web.archive.org/web/20041214093302im_/http://img.photobucket.com/albums/v289/MrFlibble/ScreenHunter_037.bmp);
+// a dated 2010 recording (youtube UD6DF3fgDC4, uploaded 2010-07-20, @1:33) shows an item box
+// (the book, "Click here to continue") reading: You find a book titled 'The Elemental Shield'.
+~objbox(elemental_workshop_shield_book, "You find a book titled 'The Elemental Shield'.", 250, 0, 0);
 if(inv_freespace(inv) = 0) {
     mes("However, you don't have enough room to take it.");
     return;
@@ -50,6 +52,10 @@ p_teleport(0_42_154_28_32);
 // https://youtu.be/3_KOiy-ZK4c?si=FYslHGEOo-ZF5cTB&t=82
 if(testbit(%elemental_workshop_bits, ^elemental_workshop_entered) = ^false) {
     %elemental_workshop_bits = setbit(%elemental_workshop_bits, ^elemental_workshop_entered);
+    // A dated 2010 recording (youtube UD6DF3fgDC4, uploaded 2010-07-20, @2:03) has the player
+    // say this on the way down. It shows only the first descent, so repeats are not known; this
+    // one is the first (the bit above).
+    ~chatplayer("<p,neutral>Now to explore this area thoroughly, to find what forgotten secrets it contains.");
 }
 
 [oploc1,elemental_workshop_spiralstairs]
@@ -231,7 +237,7 @@ p_delay(1);
 [oplocu,elemental_workshop_furnace]
 def_obj $last_useitem = last_useitem;
 if($last_useitem = elemental_workshop_lava_bowl_full) {
-    mes("You empty the lava in the furnace.");
+    mes("You empty the lava into the furnace.");
     inv_del(inv, elemental_workshop_lava_bowl_full, 1);
     inv_add(inv, elemental_workshop_lava_bowl, 1);
     p_delay(4);
@@ -239,7 +245,7 @@ if($last_useitem = elemental_workshop_lava_bowl_full) {
         mes("The lava makes little difference to the furnace's searing heat.");
         return;
     }
-    mes("The furnace bursts in to life.");
+    mes("The furnace bursts to life.");
     %elemental_workshop_bits = setbit(%elemental_workshop_bits, ^elemental_workshop_furnace_lit);
 }
 if(testbit(%elemental_workshop_bits, ^elemental_workshop_furnace_lit) = ^false) {
@@ -262,8 +268,9 @@ if($last_useitem = elemental_workshop_ore) {
     p_delay(3);
     stat_advance(smithing, 80);
     inv_add(inv, elemental_workshop_bar, 1);
+    // 289 adds "The furnace is so hot it will destroy almost anything put in it." here; the
+    // dated 2010 recording (youtube UD6DF3fgDC4, @5:12) ends on this line, so it is not here.
     mes("You retrieve a bar of elemental metal.");
-    mes("The furnace is so hot it will destroy almost anything put in it."); // todo: does this mean anything functionally?
 }
 
 [oplocu,elemental_workshop_workbench]
@@ -283,7 +290,7 @@ if(last_useitem = elemental_workshop_bar) {
         return;
     }
     // https://youtu.be/3_KOiy-ZK4c?si=iMaWOSMTw2ZrjG4r&t=429
-    mes("You make an Elemental Shield.");
+    mes("Following the instructions in the book you make an elemental shield.");
     inv_del(inv, elemental_workshop_bar, 1);
     anim(seq_896, 0); // 289's human_cooking by id
     p_delay(3);
@@ -301,6 +308,9 @@ stat_advance(smithing, 50000);
 session_log(^log_adventure, "Quest complete: Elemental Workshop");
 // The 2011 wiki (The Elemental Workshop I) and Sal's Realm's guide (captured 2011-06-06): 1 quest
 // point, 5,000 Crafting and 5,000 Smithing experience, as 289. The quest is "The Elemental
-// Workshop I" in cache 786's quest list; no source found shows 2011's scroll, so its sentence
-// is 289's.
-~send_quest_complete2(^questlist_elemental_workshop, elemental_shield, 250, ^elemental_workshop_questpoints, "You have completed the<br>Elemental Workshop Quest!", "5,000 Crafting XP|5,000 Smithing XP|The ability to make|elemental shields");
+// Workshop I" in cache 786's quest list, and the dated 2010 recording (youtube UD6DF3fgDC4,
+// uploaded 2010-07-20, @5:24) has its scroll read "You have completed the Elemental Workshop I
+// Quest!" on one line. That scroll's rewards read "1 Quest Point,", "5000 Crafting XP,",
+// "5000 Smithing XP,", "The ability to make", "elemental shields." (the older scroll's list
+// style); 2011's ver3 scroll is not shown by it, so the rewards stay 289's.
+~send_quest_complete2(^questlist_elemental_workshop, elemental_shield, 250, ^elemental_workshop_questpoints, "You have completed the Elemental Workshop I Quest!", "5,000 Crafting XP|5,000 Smithing XP|The ability to make|elemental shields");

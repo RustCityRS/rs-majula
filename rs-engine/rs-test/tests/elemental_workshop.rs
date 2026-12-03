@@ -13,8 +13,9 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{Conversation, settexts, talk_to};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -234,6 +235,25 @@ fn search(
     watch(engine, client, ticks)
 }
 
+/// As [`at`] for a loc that opens a box: its texts and chat, the box answered and the script run
+/// to its end.
+fn at_boxed(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> Conversation {
+    stand_by(engine, client, (x, z), 0);
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32)
+        .p2_alt1(loc.int())
+        .p1(0)
+        .p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    converse(engine, client, &[], 30)
+}
+
 /// Uses the backpack's `obj` on a loc (`OPLOCT`: `p2_alt2(obj) p2_alt2(slot) p2(z)
 /// p4_alt2(component) p2_alt2(x) p1_alt1(ctrl) p2_alt1(loc)`), and what the chat is told over
 /// `ticks`.
@@ -323,14 +343,18 @@ fn the_battered_book_hides_a_key() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ew_book", 0);
-        let t = at(
-            engine,
-            &mut client,
-            "elemental_workshop_bookcase",
-            BOOKCASE,
-            5,
+        // An item box, as the dated 2010 recording (UD6DF3fgDC4, @1:33) shows it, not a chat line.
+        let t = at_boxed(engine, &mut client, "elemental_workshop_bookcase", BOOKCASE);
+        assert!(
+            t.said("You find a book titled 'The Elemental Shield'."),
+            "the item box; texts {:?}",
+            t.texts
         );
-        tells(&t, "You find a book titled 'The elemental shield'.");
+        assert!(
+            !t.messages.iter().any(|m| m.contains("You find a book")),
+            "not also a chat line: {:?}",
+            t.messages
+        );
         assert_eq!(held(engine, &client, "elemental_workshop_shield_book"), 1);
 
         // Unread, the book is not to be damaged.
@@ -351,7 +375,7 @@ fn the_battered_book_hides_a_key() {
         let t = watch(engine, &mut client, 4);
         tells(
             &t,
-            "The book has two parts an introduction and an instruction section.",
+            "The book has two parts: an introduction and an instruction section.",
         );
         assert_eq!(bits(engine, &client), READ_BOOK);
         engine.harness_close_modal(client.pid);
@@ -363,7 +387,7 @@ fn the_battered_book_hides_a_key() {
             "knife",
             "elemental_workshop_shield_book",
         );
-        tells(&t, "Inside you find a small old battered key.");
+        tells(&t, "Inside you find a small, old, battered key.");
         assert_eq!(held(engine, &client, "elemental_workshop_key"), 1);
         assert_eq!(held(engine, &client, "elemental_workshop_shield_book"), 0);
         assert_eq!(
@@ -384,13 +408,7 @@ fn the_battered_book_hides_a_key() {
         tells(&t, "You search the bookcase but find nothing of interest.");
         let slot = slot_of(engine, &client, "elemental_workshop_shield_book_slashed") as u16;
         give(engine, &client, slot, "bread");
-        at(
-            engine,
-            &mut client,
-            "elemental_workshop_bookcase",
-            BOOKCASE,
-            5,
-        );
+        at_boxed(engine, &mut client, "elemental_workshop_bookcase", BOOKCASE);
         assert_eq!(
             held(engine, &client, "elemental_workshop_shield_book_slashed"),
             1
@@ -433,12 +451,19 @@ fn the_battered_book_hides_a_key() {
             "through the odd wall"
         );
 
-        search(
+        // The player speaks on the way down (the dated 2010 recording, @2:03), the first time.
+        let t = at_boxed(
             engine,
             &mut client,
             "elemental_workshop_spiralstairstop",
             STAIRS_TOP,
-            6,
+        );
+        assert!(
+            t.said(
+                "Now to explore this area thoroughly, to find what forgotten secrets it contains."
+            ),
+            "the player's line; texts {:?}",
+            t.texts
         );
         assert_eq!(coord(engine, &client), WORKSHOP);
         assert_eq!(bits(engine, &client), READ_BOOK | SLASHED_BOOK | ENTERED);
@@ -607,7 +632,8 @@ fn the_workshop_is_set_going() {
             FURNACE,
             10,
         );
-        tells(&t, "The furnace bursts in to life.");
+        tells(&t, "You empty the lava into the furnace.");
+        tells(&t, "The furnace bursts to life.");
         assert_eq!(
             bits(engine, &client),
             air | FURNACE_LIT,
@@ -713,6 +739,13 @@ fn the_elemental_shield_is_made() {
             10,
         );
         tells(&t, "You retrieve a bar of elemental metal.");
+        assert!(
+            !t.messages
+                .iter()
+                .any(|m| m.contains("will destroy almost anything")),
+            "the 2010 recording's smelt ends on the bar line: {:?}",
+            t.messages
+        );
         assert_eq!(held(engine, &client, "elemental_workshop_bar"), 1);
         assert_eq!(held(engine, &client, "coal"), 0, "four coal go in");
 
@@ -726,7 +759,15 @@ fn the_elemental_shield_is_made() {
             WORKBENCH,
             10,
         );
-        tells(&t, "You make an Elemental Shield.");
+        tells(
+            &t,
+            "Following the instructions in the book you make an elemental shield.",
+        );
+        assert!(
+            t.said("You have completed the Elemental Workshop I Quest!"),
+            "the scroll's sentence (2010 recording @5:24); texts {:?}",
+            t.texts
+        );
         assert_eq!(held(engine, &client, "elemental_shield"), 1);
         assert_eq!(bits(engine, &client), going | COMPLETE);
         assert_eq!(
@@ -738,6 +779,30 @@ fn the_elemental_shield_is_made() {
             xp(engine, &client, SMITHING) - smithing,
             50_200,
             "5,000 Smithing xp and the shield's 20"
+        );
+        no_errors(engine);
+    });
+}
+
+/// View on the quest list's Elemental Workshop I row opens its journal headed "Elemental
+/// Workshop I", as the dated 2010 recording (UD6DF3fgDC4, @0:25) has it.
+#[test]
+fn the_journal_is_headed_elemental_workshop_i() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ew_journal", 0);
+        client.if_button(1, com("questlist_v4:quests"), 37, TypeId::NULL);
+        let mut texts = Vec::new();
+        for _ in 0..3 {
+            engine.cycle();
+            texts.extend(settexts(&client.packets()));
+        }
+        let name = com("questjournal_scroll:death_ifquestname") as u32;
+        assert!(
+            texts
+                .iter()
+                .any(|(c, t)| *c == name && t == "<col=800000>Elemental Workshop I"),
+            "the journal's name; sent {texts:?}"
         );
         no_errors(engine);
     });
