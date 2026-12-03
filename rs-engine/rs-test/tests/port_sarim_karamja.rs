@@ -235,6 +235,32 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
                 "{npc}: {:?}",
                 talk.texts
             );
+            // Talk-to in 2011-02-27's recording (YouTube wRuNyfSJLG0, 0:54-0:58) asks, shows the
+            // fare in a box of its own, and then says the one chat line "You pay 30 coins and
+            // board the ship." (the same line in GTgKzVezVDo, 2011-04-26, and s5Bgc0pKRDc,
+            // 2011-05-16).
+            assert!(
+                talk.texts
+                    .iter()
+                    .any(|t| t == "The trip will cost you 30 coins."),
+                "{npc}: {:?}",
+                talk.texts
+            );
+            assert!(
+                talk.messages
+                    .iter()
+                    .any(|m| m == "You pay 30 coins and board the ship."),
+                "{npc}: {:?}",
+                talk.messages
+            );
+            assert!(
+                !talk
+                    .messages
+                    .iter()
+                    .any(|m| m == "You pay the 30 coins..." || m == "and board the ship."),
+                "{npc}: 289's two-line message: {:?}",
+                talk.messages
+            );
             // The voyage: 289's set_sail waits 7 ticks before the landing.
             for _ in 0..12 {
                 engine.cycle();
@@ -312,6 +338,13 @@ fn pay_fare_sails_after_pirate_s_treasure_only() {
                 if sails {
                     assert_eq!((c.x(), c.z()), (2956, 3143), "{label}: at Musa Point");
                     assert_eq!(left, 0, "{label}: the 30-coin fare");
+                    assert!(
+                        talk.messages
+                            .iter()
+                            .any(|m| m == "You pay 30 coins and board the ship."),
+                        "{label}: {:?}",
+                        talk.messages
+                    );
                 } else {
                     assert!(
                         c.x().abs_diff(x) <= 2 && c.z().abs_diff(z) <= 2,
