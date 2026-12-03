@@ -498,6 +498,14 @@ struct Args {
         help = "Client lobby number. The lobby listens on 40000 plus this number")]
     lobby_id: u16,
     #[cfg(since_647)]
+    #[arg(
+        long,
+        env = "RS_LOBBY_HTTP",
+        default_value = "127.0.0.1:8380",
+        help = "The lobby's HTTP listener, where this world forwards the web client's /lobby WebSocket"
+    )]
+    lobby_http: String,
+    #[cfg(since_647)]
     #[arg(long, env = "RS_DIRECT_WORLD_LOGIN", default_value_t = cfg!(debug_assertions), action = ArgAction::Set,
         help = "Permit a fresh world login without a lobby visit")]
     direct_world_login: bool,
@@ -1257,7 +1265,7 @@ async fn bootstrap(
     drop(jaggrab_guard);
 
     info!("Accepting HTTP connections on: {}:{}", host, http);
-    #[cfg(before_647)]
+    #[cfg(not(rev = "742"))]
     info!("Webclient available at: http://localhost:{}/rs2.cgi", http);
     #[cfg(before_530)]
     if !cache.static_assets.contains_key("/mapview.js") {
@@ -1277,6 +1285,8 @@ async fn bootstrap(
         "Client config available at: http://localhost:{}/jav_config.ws",
         http
     );
+    #[cfg(since_647)]
+    let _ = http::LOBBY_HTTP.set(args.lobby_http.clone());
     spawn(http::serve(
         host.to_string(),
         http,
