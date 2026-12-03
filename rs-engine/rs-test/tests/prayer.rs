@@ -1,6 +1,5 @@
 //! Prayer ported from 289: burying bones, praying at an altar, and 289's
-//! fifteen prayers on 2011's prayer book, with 2011's ranged and magic
-//! prayers.
+//! fifteen prayers on 2011's prayer book, with 2011's other fifteen.
 //!
 //! Each case drives the engine as the client would: Bury is the backpack's
 //! first op (IF_BUTTON1), praying is OPLOC1 on the altar, and a prayer is
@@ -10,6 +9,10 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+#[cfg(since_647)]
+use rs_pack::cache::VarValue;
+#[cfg(since_647)]
+use rs_test::life;
 use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
@@ -62,6 +65,25 @@ const REDEMPTION: (u16, u32) = (23, 16);
 const SMITE: (u16, u32) = (24, 17);
 #[cfg(since_647)]
 const PROTECT_FROM_MAGIC: (u16, u32) = (17, 12);
+#[cfg(since_647)]
+const PROTECT_ITEMS: (u16, u32) = (10, 8);
+/// Chivalry, Rapid Renewal, Piety, Rigour and Augury: book slots 25-29 and
+/// the bits of varp 1395 the client reads for them (clientscript 2296:
+/// varbits 5967, 7768, 5968, 7381 and 7769).
+#[cfg(since_647)]
+const CHIVALRY: (u16, u32) = (25, 25);
+#[cfg(since_647)]
+const RAPID_RENEWAL: (u16, u32) = (26, 27);
+#[cfg(since_647)]
+const PIETY: (u16, u32) = (27, 26);
+#[cfg(since_647)]
+const RIGOUR: (u16, u32) = (28, 29);
+#[cfg(since_647)]
+const AUGURY: (u16, u32) = (29, 28);
+#[cfg(since_647)]
+const ATTACK: usize = 0;
+#[cfg(since_647)]
+const STRENGTH: usize = 2;
 /// Protect from Summoning: book slot 16, varbit 5966 (bit 24 of varp 1395).
 #[cfg(since_647)]
 const PROTECT_FROM_SUMMONING: (u16, u32) = (16, 24);
@@ -240,9 +262,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
     packets
 }
 
-/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen,
-/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21),
-/// Protect from Summoning (16) and Retribution, Redemption and Smite (22-24).
+/// 2011's book draws all thirty prayers and Activate goes to every one.
 #[cfg(since_647)]
 #[test]
 fn the_book_unlocks_the_ported_prayers() {
@@ -267,7 +287,7 @@ fn the_book_unlocks_the_ported_prayers() {
             })
             .collect();
         slots.sort();
-        assert_eq!(slots, [(0, 24)]);
+        assert_eq!(slots, [(0, 29)]);
     });
 }
 
@@ -693,6 +713,470 @@ fn protect_from_summoning_stacks_with_the_protect_prayers() {
         click(engine, &mut client, PROTECT_FROM_SUMMONING.0);
         assert_eq!(active(engine, &client), 1 << PROTECT_FROM_SUMMONING.1);
         assert_eq!(prayer_icon(engine, &client), 7);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The player's level in a stat, base and current.
+#[cfg(since_647)]
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u16) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.base_levels[stat] = level;
+    player.stats.levels[stat] = level;
+}
+
+/// Sets a varp by its name.
+#[cfg(since_647)]
+fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id.g2(), VarValue::Int(value));
+}
+
+/// King's Ransom's Knight Waves reward: `kr_knightwaves_state` (kr_varp2 bits
+/// 1-4) is 8 once it is done, as clientscript 2295 checks.
+#[cfg(since_647)]
+fn knight_waves_done(engine: &mut Engine, client: &HarnessClient) {
+    set_varp(engine, client, "kr_varp2", 8 << 1);
+}
+
+/// Chivalry needs Prayer 60, Defence 65 (its struct's text and Chivalry's
+/// page, rev 525424; clientscript 2295 checks 55) and the Knight Waves reward;
+/// Piety Prayer 70, Defence 70 and the same. Each refusal is the struct's
+/// text (param 738), and a free world refuses both (members, param 739).
+#[cfg(since_647)]
+#[test]
+fn chivalry_and_piety_need_their_levels_and_the_knight_waves_reward() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "chivalry", 70);
+        set_level(engine, &client, DEFENCE, 70);
+        client.packets();
+        let packets = click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), 0, "the reward is not done");
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains(
+                "You need a Prayer level of 60, a Defence level of 65 and have completed the King's Ransom quest's Knight Wave reward to use Chivalry."
+            ),
+            "{said:?}"
+        );
+        let packets = click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), 0);
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains(
+                "You need a Prayer level of 70, a Defence level of 70 and to have completed the King's Ransom quest's Knight Wave reward to use Piety."
+            ),
+            "{said:?}"
+        );
+
+        knight_waves_done(engine, &client);
+        set_level(engine, &client, DEFENCE, 64);
+        click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), 0, "Defence 64 is short of 65");
+        set_level(engine, &client, DEFENCE, 65);
+        let packets = click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), 1 << CHIVALRY.1);
+        // kr_chivalry (3826), the synth the cache names for it.
+        assert_eq!(synths(&packets), [3826]);
+        click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), 0);
+
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), 0, "Defence 65 is short of 70");
+        set_level(engine, &client, DEFENCE, 70);
+        let packets = click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), 1 << PIETY.1);
+        // kr_piety (3825).
+        assert_eq!(synths(&packets), [3825]);
+
+        set_level(engine, &client, PRAYER, 59);
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), 0);
+        let packets = click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), 0, "Prayer 59 is short of 60");
+        assert!(texts(&packets).join(" ").contains("Prayer level of 60"));
+
+        set_level(engine, &client, PRAYER, 70);
+        engine.members = false;
+        client.packets();
+        let packets = click(engine, &mut client, PIETY.0);
+        engine.members = true;
+        assert_eq!(active(engine, &client), 0);
+        assert_eq!(
+            HarnessClient::game_messages(&packets),
+            [(
+                0,
+                "You need to be on a members' server to use this Prayer.".to_string()
+            )]
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Jagex's "Prayer - The Basics" (Wayback 2011-05-09): one attack-method
+/// prayer and one Defence prayer at a time, and no stacking with better
+/// versions. Chivalry, Piety, Rigour and Augury raise Defence and an attack
+/// style, so each puts out every other attack, strength, defence, ranged and
+/// magic prayer and the other three; Protect Item and the protect prayers stay.
+#[cfg(since_647)]
+#[test]
+fn chivalry_piety_rigour_and_augury_put_the_other_boosts_out() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "boosts", 99);
+        set_level(engine, &client, DEFENCE, 99);
+        knight_waves_done(engine, &client);
+        set_varp(engine, &client, "prayer_rigour_unlocked", 1);
+        set_varp(engine, &client, "prayer_augury_unlocked", 1);
+        for slot in [
+            PROTECT_ITEMS.0,
+            PROTECT_FROM_MAGIC.0,
+            THICK_SKIN.0,
+            BURST_OF_STRENGTH.0,
+            CLARITY_OF_THOUGHT.0,
+        ] {
+            click(engine, &mut client, slot);
+        }
+        let kept = 1 << PROTECT_ITEMS.1 | 1 << PROTECT_FROM_MAGIC.1;
+        assert_eq!(
+            active(engine, &client),
+            kept | 1 << THICK_SKIN.1 | 1 << BURST_OF_STRENGTH.1 | 1 << CLARITY_OF_THOUGHT.1
+        );
+        click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(active(engine, &client), kept | 1 << CHIVALRY.1);
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), kept | 1 << PIETY.1);
+        click(engine, &mut client, RIGOUR.0);
+        assert_eq!(active(engine, &client), kept | 1 << RIGOUR.1);
+        click(engine, &mut client, AUGURY.0);
+        assert_eq!(active(engine, &client), kept | 1 << AUGURY.1);
+        click(engine, &mut client, EAGLE_EYE.0);
+        assert_eq!(active(engine, &client), kept | 1 << EAGLE_EYE.1);
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(active(engine, &client), kept | 1 << PIETY.1);
+        // And the other way: each of the fifteen puts the boosts out.
+        for slot in [
+            THICK_SKIN.0,
+            BURST_OF_STRENGTH.0,
+            CLARITY_OF_THOUGHT.0,
+            SHARP_EYE.0,
+            MYSTIC_WILL.0,
+        ] {
+            click(engine, &mut client, CHIVALRY.0);
+            click(engine, &mut client, slot);
+            assert_eq!(
+                active(engine, &client) & (1 << CHIVALRY.1),
+                0,
+                "slot {slot} puts Chivalry out"
+            );
+            click(engine, &mut client, RIGOUR.0);
+            click(engine, &mut client, slot);
+            assert_eq!(
+                active(engine, &client) & (1 << RIGOUR.1),
+                0,
+                "slot {slot} puts Rigour out"
+            );
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Chivalry (+15% Attack, +18% Strength, +20% Defence) and Piety (+20%, +23%,
+/// +25%) in the melee rolls, as clientscript 1709's stat adjustments show:
+/// (level * percent / 100 + 8 + style) * (bonus + 64) for the attack and
+/// defence rolls, and (the strength roll + 320) / 64 for the maximum hit.
+#[cfg(since_647)]
+#[test]
+fn chivalry_and_piety_raise_the_melee_rolls() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "melee", 99);
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        if let Some(worn) = engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&worn)
+        {
+            worn.clear();
+        }
+        for stat in [ATTACK, STRENGTH, DEFENCE] {
+            set_level(engine, &client, stat, 99);
+        }
+        knight_waves_done(engine, &client);
+        // Protect Item changes none of the rolls.
+        click(engine, &mut client, PROTECT_ITEMS.0);
+        let attack = varp(engine, &client, "com_stabattack");
+        let defence = varp(engine, &client, "com_stabdef");
+        let max_hit = varp(engine, &client, "com_maxhit");
+
+        click(engine, &mut client, CHIVALRY.0);
+        assert_eq!(
+            varp(engine, &client, "com_stabattack") - attack,
+            (99 * 115 / 100 - 99) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_stabdef") - defence,
+            (99 * 120 / 100 - 99) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_maxhit") - max_hit,
+            99 * 118 / 100 - 99
+        );
+
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(
+            varp(engine, &client, "com_stabattack") - attack,
+            (99 * 120 / 100 - 99) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_stabdef") - defence,
+            (99 * 125 / 100 - 99) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_maxhit") - max_hit,
+            99 * 123 / 100 - 99
+        );
+
+        click(engine, &mut client, PIETY.0);
+        assert_eq!(varp(engine, &client, "com_stabattack"), attack);
+        assert_eq!(varp(engine, &client, "com_stabdef"), defence);
+        assert_eq!(varp(engine, &client, "com_maxhit"), max_hit);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Rapid Renewal (65), Rigour (74) and Augury (77) need their scroll read
+/// and their Prayer level: the struct's text (param 738) for either lack.
+#[cfg(since_647)]
+#[test]
+fn rapid_renewal_rigour_and_augury_need_their_scroll_and_level() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "scrolls", 99);
+        for (prayer, level, text) in [
+            (
+                RAPID_RENEWAL,
+                65,
+                "You can buy this prayer from Daemonheim. You also need a Prayer level of 65.",
+            ),
+            (
+                RIGOUR,
+                74,
+                "You can buy this prayer from Daemonheim. You also need a Prayer level of 74.",
+            ),
+            (
+                AUGURY,
+                77,
+                "You can buy this prayer from Daemonheim. You also need a Prayer level of 77.",
+            ),
+        ] {
+            client.packets();
+            let packets = click(engine, &mut client, prayer.0);
+            assert_eq!(active(engine, &client), 0, "no scroll read");
+            assert!(texts(&packets).join(" ").contains(text), "{level}");
+        }
+        for (name, prayer, level) in [
+            ("prayer_rapid_renewal_unlocked", RAPID_RENEWAL, 65),
+            ("prayer_rigour_unlocked", RIGOUR, 74),
+            ("prayer_augury_unlocked", AUGURY, 77),
+        ] {
+            set_varp(engine, &client, name, 1);
+            set_level(engine, &client, PRAYER, level - 1);
+            click(engine, &mut client, prayer.0);
+            assert_eq!(active(engine, &client), 0, "Prayer {} is short", level - 1);
+            set_level(engine, &client, PRAYER, level);
+            let packets = click(engine, &mut client, prayer.0);
+            assert_eq!(active(engine, &client), 1 << prayer.1);
+            // None has a synth the cache names, so none is played.
+            assert!(synths(&packets).is_empty(), "{:?}", synths(&packets));
+            click(engine, &mut client, prayer.0);
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Reading a scroll makes it disappear and unlocks its prayer (wiki Scroll of
+/// renewal, rev 552599, with its message).
+#[cfg(since_647)]
+#[test]
+fn reading_a_prayer_scroll_unlocks_its_prayer() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "reader", 99);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (scroll, flag, prayer) in [
+            (
+                "rand_reward_rapid_renewal_unlocker",
+                "prayer_rapid_renewal_unlocked",
+                RAPID_RENEWAL,
+            ),
+            (
+                "rand_artifact_scroll_of_rigour",
+                "prayer_rigour_unlocked",
+                RIGOUR,
+            ),
+            (
+                "rand_reward_augury_unlocker",
+                "prayer_augury_unlocked",
+                AUGURY,
+            ),
+        ] {
+            let obj = engine.cache.objs.get_by_debugname(scroll).unwrap().id;
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .set(0, obj, 1);
+            assert_eq!(varp(engine, &client, flag), 0);
+            client.packets();
+            client.if_button(1, BACKPACK, 0, obj);
+            engine.cycle();
+            engine.cycle();
+            let said = HarnessClient::game_messages(&client.packets());
+            assert_eq!(varp(engine, &client, flag), 1, "{scroll}");
+            assert!(
+                engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .invs
+                    .get(&inv)
+                    .unwrap()
+                    .get(0)
+                    .is_none(),
+                "the scroll disappears"
+            );
+            // Only the Scroll of renewal's message is sourced (wiki rev 552599).
+            if scroll == "rand_reward_rapid_renewal_unlocker" {
+                assert_eq!(
+                    said,
+                    [(
+                        0,
+                        "The secret is yours! You read the scroll and unlock the ability to use the Rapid Renewal prayer."
+                            .to_string()
+                    )]
+                );
+            } else {
+                assert!(said.is_empty(), "no sourced message: {said:?}");
+            }
+            click(engine, &mut client, prayer.0);
+            assert_eq!(active(engine, &client), 1 << prayer.1);
+            click(engine, &mut client, prayer.0);
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Rigour (+20% Ranged, +25% Defence) and Augury (+20% Magic, +25% Defence),
+/// clientscript 1709's stat adjustments: the Ranged and Magic attack rolls,
+/// the magic defence roll, which the magic level feeds, and the defence rolls.
+#[cfg(since_647)]
+#[test]
+fn rigour_and_augury_raise_ranged_magic_and_defence() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "rigour", 99);
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        if let Some(worn) = engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&worn)
+        {
+            worn.clear();
+        }
+        for stat in [DEFENCE, RANGED, MAGIC] {
+            set_level(engine, &client, stat, 99);
+        }
+        set_varp(engine, &client, "prayer_rigour_unlocked", 1);
+        set_varp(engine, &client, "prayer_augury_unlocked", 1);
+        click(engine, &mut client, PROTECT_ITEMS.0);
+        let ranged = varp(engine, &client, "com_rangeattack");
+        let magic = varp(engine, &client, "com_magicattack");
+        let magic_def = varp(engine, &client, "com_magicdef");
+        let defence = varp(engine, &client, "com_rangedef");
+
+        click(engine, &mut client, RIGOUR.0);
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack") - ranged,
+            (99 * 120 / 100 - 99) * 64
+        );
+        assert_eq!(varp(engine, &client, "com_magicattack"), magic);
+        assert_eq!(
+            varp(engine, &client, "com_rangedef") - defence,
+            (99 * 125 / 100 - 99) * 64
+        );
+
+        click(engine, &mut client, AUGURY.0);
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack"),
+            ranged,
+            "Rigour is out"
+        );
+        assert_eq!(
+            varp(engine, &client, "com_magicattack") - magic,
+            (99 * 120 / 100 - 99) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_rangedef") - defence,
+            (99 * 125 / 100 - 99) * 64
+        );
+        assert!(varp(engine, &client, "com_magicdef") > magic_def);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Ticks between two life points coming back, with `prayer` on (or none).
+#[cfg(since_647)]
+fn regen_ticks(engine: &mut Engine, client: &mut HarnessClient, slot: Option<u16>) -> u32 {
+    if let Some(slot) = slot {
+        click(engine, client, slot);
+    }
+    life::set(engine.harness_player_mut(client.pid).unwrap(), 30);
+    let mut gaps = Vec::new();
+    let mut last = 30;
+    let mut since = 0;
+    for _ in 0..200 {
+        engine.cycle();
+        since += 1;
+        let now = life::get(engine, client.pid);
+        if now > last {
+            gaps.push(since);
+            since = 0;
+            last = now;
+        }
+        if gaps.len() == 3 {
+            break;
+        }
+    }
+    // The first gap runs from a set timer of any phase: take the last two.
+    assert_eq!(gaps[1], gaps[2], "{gaps:?}");
+    gaps[2]
+}
+
+/// Life points come back one per 10 ticks (stat.rs2); Rapid Heal doubles the
+/// rate and Rapid Renewal makes it five times (wiki Prayer rev 547940), and
+/// putting either out goes back to 10. (289's Rapid Heal set 50 and 100 ticks
+/// on 289's 100-tick regeneration.)
+#[cfg(since_647)]
+#[test]
+fn rapid_heal_and_rapid_renewal_set_the_life_point_rate() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "regen", 99);
+        set_level(engine, &client, 3, 20);
+        set_varp(engine, &client, "prayer_rapid_renewal_unlocked", 1);
+        assert_eq!(regen_ticks(engine, &mut client, None), 10);
+        assert_eq!(regen_ticks(engine, &mut client, Some(9)), 5);
+        assert_eq!(regen_ticks(engine, &mut client, Some(RAPID_RENEWAL.0)), 2);
+        click(engine, &mut client, RAPID_RENEWAL.0);
+        assert_eq!(
+            regen_ticks(engine, &mut client, None),
+            5,
+            "Rapid Heal again"
+        );
+        click(engine, &mut client, 9);
+        assert_eq!(regen_ticks(engine, &mut client, None), 10);
         assert!(engine.script_errors.take().is_empty());
     });
 }

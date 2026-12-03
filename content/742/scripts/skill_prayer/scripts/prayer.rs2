@@ -29,6 +29,11 @@ switch_int (last_slot) {
     case 23 : @prayer_button_redemption;
     case 24 : @prayer_button_smite;
     case 16 : @prayer_button_protectfromsummoning;
+    case 25 : @prayer_button_chivalry;
+    case 26 : @prayer_button_rapidrenewal;
+    case 27 : @prayer_button_piety;
+    case 28 : @prayer_button_rigour;
+    case 29 : @prayer_button_augury;
 }
 
 [proc,prayer_checks](dbrow $data)(boolean)
@@ -56,7 +61,12 @@ return(true);
 
 [proc,prayer_activate](dbrow $data)
 ~prayer_deactivate_conflicting($data);
-sound_synth(db_getfield($data, prayers:sound, 0), 0, 0);
+// Rapid Renewal, Rigour and Augury have no synth the cache names for them
+// (prayers.dbrow), so no sound plays.
+def_synth $sound = db_getfield($data, prayers:sound, 0);
+if ($sound ! null) {
+    sound_synth($sound, 0, 0);
+}
 // activate headicon
 def_int $headicon = enum(int, int, prayer_headicons, db_getfield($data, prayers:prayer, 0));
 if ($headicon > 0) {
@@ -70,6 +80,9 @@ if (gettimer(prayer_drain) < 1) {
     settimer(prayer_drain, 5);
 }
 %prayer_drain_effect = add(max(%prayer_drain_effect, 0), enum(int, int, prayer_drain_effects, db_getfield($data, prayers:prayer, 0)));
+if (db_getfield($data, prayers:prayer, 0) = ^prayer_rapidheal | db_getfield($data, prayers:prayer, 0) = ^prayer_rapidrenewal) {
+    ~prayer_health_regen;
+}
 
 ~player_combat_stat; // THIS IS VERY IMPORTANT
 
@@ -82,6 +95,9 @@ if (~prayers_are_active = false) {
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
 if ($headicon > 0) {
     ~headicon_del($headicon);
+}
+if ($prayer = ^prayer_rapidheal | $prayer = ^prayer_rapidrenewal) {
+    ~prayer_health_regen;
 }
 
 ~player_combat_stat; // THIS IS VERY IMPORTANT
@@ -172,6 +188,24 @@ switch_int($prayer) {
     case ^prayer_protectfromsummoning :
         if (%varplayerbit_5966 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
         %varplayerbit_5966 = ^false;
+    case ^prayer_chivalry :
+        if (%varplayerbit_5967 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5967 = ^false;
+    case ^prayer_rapidrenewal :
+        if (%varplayerbit_7768 = ^true) {
+            %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+            %varplayerbit_7768 = ^false;
+            ~prayer_health_regen;
+        }
+    case ^prayer_piety :
+        if (%varplayerbit_5968 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5968 = ^false;
+    case ^prayer_rigour :
+        if (%varplayerbit_7381 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_7381 = ^false;
+    case ^prayer_augury :
+        if (%varplayerbit_7769 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_7769 = ^false;
 }
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
 if ($headicon > 0) {
@@ -207,6 +241,11 @@ if (%varplayerbit_5957 = ^true) return (true);
 if (%varplayerbit_5958 = ^true) return (true);
 if (%varplayerbit_5959 = ^true) return (true);
 if (%varplayerbit_5966 = ^true) return (true);
+if (%varplayerbit_5967 = ^true) return (true);
+if (%varplayerbit_7768 = ^true) return (true);
+if (%varplayerbit_5968 = ^true) return (true);
+if (%varplayerbit_7381 = ^true) return (true);
+if (%varplayerbit_7769 = ^true) return (true);
 return (false);
 
 [proc,prayer_deactivate_all]
@@ -235,6 +274,11 @@ return (false);
 %varplayerbit_5958 = ^false;
 %varplayerbit_5959 = ^false;
 %varplayerbit_5966 = ^false;
+%varplayerbit_5967 = ^false;
+%varplayerbit_7768 = ^false;
+%varplayerbit_5968 = ^false;
+%varplayerbit_7381 = ^false;
+%varplayerbit_7769 = ^false;
 ~headicon_del(^headicon_prayer_protectfrommelee);
 ~headicon_del(^headicon_prayer_protectfromrange);
 ~headicon_del(^headicon_prayer_protectfrommagic);
@@ -245,6 +289,7 @@ return (false);
 %prayer_drain_effect = 0;
 %prayer_drain_counter = 0;
 cleartimer(prayer_drain);
+~prayer_health_regen;
 
 [proc,get_prayer_data](int $prayer)(dbrow)
 db_find(prayers:prayer, $prayer);
