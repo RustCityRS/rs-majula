@@ -275,6 +275,107 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
     });
 }
 
+/// Pay-fare (op3) on the three sailors. After Pirate's Treasure it takes the 30 coins at once
+/// ("Ability to use the payfare option to go to and from Karamja", 2011 wiki, Pirate's Treasure
+/// rev 547320, 2011-04-17; "travel without any additional dialogue", Port Sarim rev 547782,
+/// 2011-05-21). Before it, the recordings show one box, "The trip to Karamja will cost you 30
+/// coins.", then "Yes please." / "No, thank you." (YouTube s5Bgc0pKRDc 2011-05-16 1:22, and
+/// GTgKzVezVDo 2011-04-26 1:49). A purse under 30 coins keeps the player on the dock.
+#[cfg(since_647)]
+#[test]
+fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
+    use rs_pack::cache::VarValue;
+    const FARE_BOX: &str = "The trip to Karamja will cost you 30 coins.";
+    const SHORT: &str = "Oh dear, I don't actually seem to have enough money.";
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let hunt = engine.cache.varps.get_by_debugname("hunt").unwrap().id;
+        // (quest state, coins held, options clicked, whether the fare box shows, whether the boat sails)
+        let cases: [(i32, u32, &[&str], bool, bool); 6] = [
+            (4, 30, &[], false, true),
+            (3, 30, &["Yes please."], true, true),
+            (0, 30, &["Yes please."], true, true),
+            (3, 30, &["No, thank you."], true, false),
+            (3, 29, &["Yes please."], true, false),
+            (4, 29, &[], false, false),
+        ];
+        for (quest, purse, choices, boxed, sails) in cases {
+            for npc in [
+                "captain_tobias_11703",
+                "seaman_lorris_11704",
+                "seaman_thresnor_11705",
+            ] {
+                engine.harness_reset();
+                let mut client: HarnessClient = engine
+                    .harness_login_returning("sailor_fare_payer")
+                    .expect("login");
+                for _ in 0..10 {
+                    engine.cycle();
+                }
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.vars.set(hunt.g2(), VarValue::Int(quest));
+                player.invs.get_mut(&inv).unwrap().set(0, coins, purse);
+                let (nid, x, y, z) = beside(engine, npc);
+                engine.harness_telejump(client.pid, x, y, z);
+                for _ in 0..3 {
+                    engine.cycle();
+                }
+                client.packets();
+                let _ = engine.script_errors.take();
+
+                client.op_npc(3, nid);
+                let talk = converse(engine, &mut client, choices, 40);
+                let label = format!("{npc} (quest {quest}, {purse} coins, {choices:?})");
+                assert!(
+                    !talk.said("Do you want to go on a trip"),
+                    "{label}: Pay-fare never asks the Talk-to question: {:?}",
+                    talk.texts
+                );
+                assert_eq!(talk.said(FARE_BOX), boxed, "{label}: {:?}", talk.texts);
+                assert!(
+                    !talk
+                        .messages
+                        .iter()
+                        .any(|m| m == "Nothing interesting happens."),
+                    "{label}: Pay-fare has a script: {:?}",
+                    talk.messages
+                );
+                for _ in 0..12 {
+                    engine.cycle();
+                    client.packets();
+                }
+                let player = engine.harness_player(client.pid).unwrap();
+                let c = player.pathing.coord;
+                let left = player.invs.get(&inv).unwrap().total(coins);
+                if sails {
+                    assert_eq!((c.x(), c.z()), (2956, 3143), "{label}: at Musa Point");
+                    assert_eq!(left, 0, "{label}: the 30-coin fare");
+                    assert!(
+                        talk.messages
+                            .iter()
+                            .any(|m| m == "You pay 30 coins and board the ship."),
+                        "{label}: {:?}",
+                        talk.messages
+                    );
+                } else {
+                    assert!(
+                        c.x().abs_diff(x) <= 2 && c.z().abs_diff(z) <= 2,
+                        "{label}: stays on the dock, at {},{}",
+                        c.x(),
+                        c.z()
+                    );
+                    assert_eq!(left, purse, "{label}: keeps the coins");
+                    assert_eq!(talk.said(SHORT), purse < 30, "{label}: {:?}", talk.texts);
+                }
+                let errors = engine.script_errors.take();
+                assert!(errors.is_empty(), "{label}: {errors:?}");
+            }
+        }
+    });
+}
+
 /// The customs officer at Musa Point can be reached from the ship and sails the player back to
 /// Port Sarim. Cache 786's npc spawn (n46_49, "1 9 11: customs_officer") is at level 1 on a tile
 /// whose level-1 flag is the bridge flag (m46_49, "1 9 11: ... f10"), which is the pier at level
