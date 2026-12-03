@@ -275,28 +275,33 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
     });
 }
 
-/// Pay-fare (op3) on the three sailors: after Pirate's Treasure it skips the questions and takes
-/// the 30 coins at once ("Ability to use the payfare option to go to and from Karamja", 2011 wiki,
-/// Pirate's Treasure rev 547320, 2011-04-17; "completing Pirate's Treasure quest will speed up
-/// banking, by being able to use the Pay-fare option", Banana rev 520496). Before the quest no
-/// 2011 source says what it does, so it does what an op with no script does. A purse under 30
-/// coins keeps the player on the dock.
+/// Pay-fare (op3) on the three sailors. After Pirate's Treasure it takes the 30 coins at once
+/// ("Ability to use the payfare option to go to and from Karamja", 2011 wiki, Pirate's Treasure
+/// rev 547320, 2011-04-17; "travel without any additional dialogue", Port Sarim rev 547782,
+/// 2011-05-21). Before it, the recordings show one box, "The trip to Karamja will cost you 30
+/// coins.", then "Yes please." / "No, thank you." (YouTube s5Bgc0pKRDc 2011-05-16 1:22, and
+/// GTgKzVezVDo 2011-04-26 1:49). A purse under 30 coins keeps the player on the dock.
 #[cfg(since_647)]
 #[test]
-fn pay_fare_sails_after_pirate_s_treasure_only() {
+fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
     use rs_pack::cache::VarValue;
+    const FARE_BOX: &str = "The trip to Karamja will cost you 30 coins.";
+    const SHORT: &str = "Oh dear, I don't actually seem to have enough money.";
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let hunt = engine.cache.varps.get_by_debugname("hunt").unwrap().id;
-        // (quest state, coins held, whether the boat sails)
-        for (quest, purse, sails) in [
-            (4, 30, true),
-            (3, 30, false),
-            (0, 30, false),
-            (4, 29, false),
-        ] {
+        // (quest state, coins held, options clicked, whether the fare box shows, whether the boat sails)
+        let cases: [(i32, u32, &[&str], bool, bool); 6] = [
+            (4, 30, &[], false, true),
+            (3, 30, &["Yes please."], true, true),
+            (0, 30, &["Yes please."], true, true),
+            (3, 30, &["No, thank you."], true, false),
+            (3, 29, &["Yes please."], true, false),
+            (4, 29, &[], false, false),
+        ];
+        for (quest, purse, choices, boxed, sails) in cases {
             for npc in [
                 "captain_tobias_11703",
                 "seaman_lorris_11704",
@@ -321,12 +326,21 @@ fn pay_fare_sails_after_pirate_s_treasure_only() {
                 let _ = engine.script_errors.take();
 
                 client.op_npc(3, nid);
-                let talk = converse(engine, &mut client, &[], 40);
-                let label = format!("{npc} (quest {quest}, {purse} coins)");
+                let talk = converse(engine, &mut client, choices, 40);
+                let label = format!("{npc} (quest {quest}, {purse} coins, {choices:?})");
                 assert!(
                     !talk.said("Do you want to go on a trip"),
-                    "{label}: Pay-fare skips the questions: {:?}",
+                    "{label}: Pay-fare never asks the Talk-to question: {:?}",
                     talk.texts
+                );
+                assert_eq!(talk.said(FARE_BOX), boxed, "{label}: {:?}", talk.texts);
+                assert!(
+                    !talk
+                        .messages
+                        .iter()
+                        .any(|m| m == "Nothing interesting happens."),
+                    "{label}: Pay-fare has a script: {:?}",
+                    talk.messages
                 );
                 for _ in 0..12 {
                     engine.cycle();
@@ -353,21 +367,7 @@ fn pay_fare_sails_after_pirate_s_treasure_only() {
                         c.z()
                     );
                     assert_eq!(left, purse, "{label}: keeps the coins");
-                    if quest == 4 {
-                        assert!(
-                            talk.said("Oh dear, I don't actually seem to have enough money."),
-                            "{label}: {:?}",
-                            talk.texts
-                        );
-                    } else {
-                        assert!(
-                            talk.messages
-                                .iter()
-                                .any(|m| m == "Nothing interesting happens."),
-                            "{label}: {:?}",
-                            talk.messages
-                        );
-                    }
+                    assert_eq!(talk.said(SHORT), purse < 30, "{label}: {:?}", talk.texts);
                 }
                 let errors = engine.script_errors.take();
                 assert!(errors.is_empty(), "{label}: {errors:?}");

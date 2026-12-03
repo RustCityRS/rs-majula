@@ -1,15 +1,24 @@
 // Pay-fare (op3): Pirate's Treasure's reward is the "ability to use the payfare option to go to
 // and from Karamja" (2011 wiki, Pirate's Treasure rev 547320, 2011-04-17; the quest's reward scroll,
 // dig.rs2, says the same), and "completing Pirate's Treasure quest will speed up banking, by being
-// able to use the Pay-fare option" (Banana rev 520496, 2011-05-21). So after the quest it skips the
-// questions and takes the 30 coins at once (2011 wiki, Musa Point rev 544526: 30 coins).
-// No 2011 source says what Pay-fare does before the quest, so that stays what an op with no script
-// does, "Nothing interesting happens." The fare message and the empty-purse line are the Talk-to
-// dialogue's own, as no source gives Pay-fare any other.
+// able to use the Pay-fare option" (Banana rev 520496, 2011-05-21). Port Sarim (rev 547782,
+// 2011-05-21): "a right-click option on any of the sailors, to 'Pay fare' and travel without any
+// additional dialogue". So after the quest it takes the 30 coins at once (Musa Point rev 544526: 30 coins).
+// Before the quest it opens a fare box and a yes/no: YouTube s5Bgc0pKRDc (2011-05-16), Pay-fare on
+// Seaman Lorris at 1:19-1:22 shows one box, "The trip to Karamja will cost you 30 coins.", then
+// "Yes please." / "No, thank you.", the player says "Yes please." and the fare line follows (1:35);
+// GTgKzVezVDo (2011-04-26) 1:49 shows the same box and options on Seaman Thresnor. Both players are
+// mid-quest. No recording shows the Crandor option, a "No" reply or a short purse on Pay-fare, so
+// those are the Talk-to dialogue's own lines.
 [opnpc3,_sailor]
 if (%hunt < ^hunt_complete) {
-    mes("Nothing interesting happens.");
-    return;
+    ~chatnpc("<p,neutral>The trip to Karamja will cost you 30 coins.");
+    def_int $option = ~p_choice2("Yes please.", 1, "No, thank you.", 2);
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>No, thank you.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes please.");
 }
 @karamja_sailor_fare("Karamja", 1_46_49_12_7, ^sail_port_sarim_to_karamja);
 
