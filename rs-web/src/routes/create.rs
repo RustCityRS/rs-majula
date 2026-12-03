@@ -1,3 +1,4 @@
+use super::sign_in::game_password;
 use crate::app::{App, AppError};
 use axum::Form;
 use axum::extract::{ConnectInfo, State};
@@ -98,7 +99,7 @@ pub async fn submit(
                 return again(error);
             }
 
-            let password = form.password.clone();
+            let password = game_password(&form.password);
             let Some(password_hash) = app.with_passwords(move |p| p.hash(&password)).await? else {
                 return Err(anyhow::anyhow!("password hashing failed").into());
             };

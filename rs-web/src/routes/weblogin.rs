@@ -296,6 +296,22 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn the_login_forms_post_reaches_sign_in() {
+        use axum::extract::FromRequest;
+        let body = "username=qa647c&password=Pass%20word1&rem=1&mod=hiscore&ssl=0&dest=hiscorefriends_all.ws";
+        let request = axum::http::Request::post("/secure/m=weblogin/login.ws")
+            .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(axum::body::Body::from(body))
+            .unwrap();
+        let Form(form) = Form::<LoginForm>::from_request(request, &()).await.unwrap();
+        assert_eq!(form.sign_in.username, "qa647c");
+        assert_eq!(form.sign_in.password, "Pass word1");
+        assert_eq!(form.rem.as_deref(), Some("1"));
+        assert_eq!(form.module.as_deref(), Some("hiscore"));
+        assert_eq!(form.dest.as_deref(), Some("hiscorefriends_all.ws"));
+    }
+
+    #[tokio::test]
     async fn redirect_ws_keeps_a_dest_with_its_own_query() {
         let to = |q: &str| {
             let q = q.to_owned();
