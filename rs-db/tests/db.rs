@@ -4555,6 +4555,73 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
     assert!(db.claim_display_name(43, &held).await.unwrap());
 }
 
+/// Founding a clan from a full charter: the owner and four co-founders join in
+/// one go, the co-founders as Recruits, and a refused founding leaves nothing.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn a_clan_is_founded_with_its_four_co_founders(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for hash in [81, 82, 83, 84, 85, 86, 87] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    assert!(!db.clan_name_taken("Spoons").await.unwrap());
+    // One of the co-founders is in a clan already: nothing is founded.
+    let ClanFounded::Founded(other) = db.found_clan(86, "Forks").await.unwrap() else {
+        panic!("founded");
+    };
+    assert!(db.clan_name_taken("forks").await.unwrap());
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 86])
+            .await
+            .unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+    assert_eq!(db.clan_of(81).await.unwrap(), None);
+    assert!(!db.clan_name_taken("Spoons").await.unwrap());
+    // A taken name, whatever its case.
+    assert_eq!(
+        db.found_clan_with(81, "FORKS", &[82, 83, 84, 85])
+            .await
+            .unwrap(),
+        ClanFounded::NameTaken
+    );
+    assert_eq!(db.clan_of(82).await.unwrap(), None);
+    // Not registered, and the same player twice.
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 99])
+            .await
+            .unwrap(),
+        ClanFounded::Unregistered
+    );
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 82])
+            .await
+            .unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+
+    let ClanFounded::Founded(clan) = db
+        .found_clan_with(81, "Spoons", &[82, 83, 84, 85])
+        .await
+        .unwrap()
+    else {
+        panic!("founded");
+    };
+    assert_ne!(clan, other);
+    let record = db.clan_of(83).await.unwrap().expect("in the clan");
+    assert_eq!(record.name, "Spoons");
+    let members: Vec<(u64, i16)> = record
+        .members
+        .iter()
+        .map(|m| (m.name_hash, m.rank))
+        .collect();
+    assert_eq!(
+        members,
+        [(81, 126), (82, 0), (83, 0), (84, 0), (85, 0)],
+        "the owner, then the co-founders as Recruits, as they signed"
+    );
+}
+
 /// A clan is founded by one player, who owns it; no two share a name (whatever
 /// its case) and a player is in one at most. Its members, ban list and
 /// settings read back in the order the client lists them.

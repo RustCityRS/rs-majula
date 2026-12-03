@@ -5017,4 +5017,9 @@ impl SocialClient for ActivePlayer {
     fn shown_name(&self) -> String {
         self.player.shown_name()
     }
+
+    #[cfg(all(since_647, before_742))]
+    fn clan_changed(&mut self, in_clan: bool) {
+        crate::clan_founding::clan_changed(self, in_clan);
+    }
 }
