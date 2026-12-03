@@ -67,8 +67,10 @@ mes("You've found a secret door");
 inv_del(inv, scorpioncagefull, 1);
 %scorpcatcher = ^scorpcatcher_complete;
 session_log(^log_adventure, "Quest complete: Scorpion Catcher");
-// W: "1 Quest Point", "6,625 Strength experience", as 289. No source found shows 2011's scroll
-// (W's picture of it is not on the local wiki): the sentence is 289's on one line (2011's scroll
-// wraps its own), the reward line is W's.
-~send_quest_complete2(^questlist_scorpcatcher, scorpioncagefull, 250, ^scorpcatcher_questpoints, "You have completed the Scorpion Catcher Quest!", "6,625 Strength XP");
+// W: "1 Quest Point", "6,625 Strength experience", as 289. The scroll's reward line is
+// "6625 Strength XP" in the 2010-01-22 recording (YouTube AoXHejjaDB8, 480s), with no comma: 2011's
+// scrolls drop it at four digits and keep it from five ("1300 Mining XP", 2011-04-19 ycSbSwi-IPk;
+// "2500 Coins", "4825 Attack XP", 2011-05-04; "12,725 Smithing XP", "18,650 Strength XP",
+// 2011-05-04), so 2010's line stands. The sentence is 289's on one line (2011's scroll wraps its own).
+~send_quest_complete2(^questlist_scorpcatcher, scorpioncagefull, 250, ^scorpcatcher_questpoints, "You have completed the Scorpion Catcher Quest!", "6625 Strength XP");
 stat_advance(strength, 66250);

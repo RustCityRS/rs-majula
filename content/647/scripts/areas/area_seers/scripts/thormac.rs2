@@ -22,7 +22,7 @@ switch_int (%scorpcatcher) {
 //    ~mesbox("You do not meet all of the requirements to start|the Scorpion Catcher quest.");
 //    return;
 //}
-~chatnpc("<p,neutral>Hello I am Thormac the sorcerer.|I don't suppose you could be of assistance to me?");
+~chatnpc("<p,neutral>Hello I am Thormac the Sorcerer.|I don't suppose you could be of assistance to me?");
 switch_int(~p_choice2("What do you need assistance with?", 1, "I'm a little busy.", 2)) {
     case 1 :
         ~chatplayer("<p,quiz>What do you need assistance with?");

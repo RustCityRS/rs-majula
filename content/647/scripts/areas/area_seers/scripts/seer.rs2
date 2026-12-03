@@ -1,9 +1,25 @@
-// The seers (289's areas/area_seers/scripts/seer.rs2), line for line. The 2011 wiki's Scorpion
-// Catcher page (2011-05-12) quotes two of their hints in other words than 289's: the first
-// scorpion "In a dark place, between a lake and a holy island", the second "has been spirited
-// away by a brute of a man. He runs a shop in a village two canoe trips from lumbridge". They
-// are fragments: no source found has the 2011 lines whole, so 289's stand.
+// The seers (289's areas/area_seers/scripts/seer.rs2), as 2010's recording has them (YouTube
+// AoXHejjaDB8, 2010-01-22; no 2011 source shows these lines changed, so 2010's stand at 647,
+// as the 2011 wiki's Scorpion Catcher page (2011-05-12) quotes its second hint in the same words):
+// - while the quest is under way (stages started to second hint) every talk opens with a menu
+//   "Talk about Scorpion Catcher." / "Talk about Achievement Diary." (128s, 262s). The diary is
+//   the Seers' Village Tasks, which are not ported and whose Seer dialogue no source gives, so
+//   that option ends the talk;
+// - the report of the first scorpion: the player says "Hi, I've retrieved the first scorpion." (264s)
+//   and the second scorpion's hint is one box, "Well, I've checked my looking glass. The second
+//   Kharid Scorpion has been spirited away by a brute of a man. He runs a shop in a village two
+//   canoe trips from Lumbridge. That's all I can tell you about that scorpion." (266s);
+// - the last scorpion's hint, "There's some brown clothing lying on a table nearby.", goes on
+//   with the player's "Come on now! Brown clothing? That's not a clue!" to the monks (276-288s).
+// The 2010 hint for the first scorpion (120-140s: "There by the entrance shall you find it. So
+// close and yet so far.") is not 289's; the 2011 wiki quotes a third wording ("In a dark place,
+// between a lake and a holy island"), so 289's stands there until a source settles the three.
 [opnpc1,seer]
+if (%scorpcatcher >= ^scorpcatcher_started & %scorpcatcher <= ^scorpcatcher_second_hint) {
+    if (~p_choice2("Talk about Scorpion Catcher.", 1, "Talk about Achievement Diary.", 2) = 2) {
+        return;
+    }
+}
 switch_int (%scorpcatcher) {
     case ^scorpcatcher_started :
         ~seers_greetings;
@@ -77,12 +93,12 @@ p_delay(3);
 @seer_looking_glass;
 
 [label,seer_first_scorp]
-~chatplayer("<p,happy>Hi, I've retrieved the scorpion from near the spiders.");
-~chatnpc("<p,confused>Well, I've checked my looking glass.|There seems to be a kharid scorpion in a little village in the east,|surrounded by lots of uncivilised-looking warriors.|Some kind of merchant there seems to have picked it up.");
-~chatnpc("<p,confused>That's all I can tell you about that scorpion.");
+~chatplayer("<p,happy>Hi, I've retrieved the first scorpion.");
+~chatnpc("<p,confused>Well, I've checked my looking glass. The second Kharid Scorpion has been spirited away by a brute of a man. He runs a shop in a village two canoe trips from Lumbridge. That's all I can tell you about that scorpion.");
 %scorpcatcher = ^scorpcatcher_second_hint;
 ~chatplayer("<p,happy>Any more scorpions?");
-~chatnpc("<p,neutral>It's good that you should ask.|I have information on the last scorpion for you.");
+~chatnpc("<p,neutral>It's good that you should ask.");
+~chatnpc("<p,neutral>I have information on the last scorpion for you.");
 @seer_last_scorp;
 
 [label,seer_second_scorp]
@@ -91,4 +107,12 @@ p_delay(3);
 @seer_last_scorp;
 
 [label,seer_last_scorp] 
-~chatnpc("<p,confused>It seems to be in some sort of upstairs room.|There seems to be some sort of brown clothing lying on a table.");
+~chatnpc("<p,confused>It seems to be in some sort of upstairs room.|There's some brown clothing lying on a table nearby.");
+~chatplayer("<p,angry>Come on now! Brown clothing? That's not a clue!");
+~chatnpc("<p,angry>Alright alright!");
+~chatnpc("<p,neutral>The clothing is adorned with a golden four-pointed star.");
+~chatnpc("<p,neutral>Happy now?");
+~chatplayer("<p,neutral>Not really.");
+~chatnpc("<p,angry>Fine! You should go to where monks reside.");
+~chatplayer("<p,quiz>Up a tree?");
+~chatnpc("<p,angry>MONKS! NOT MONKEYS!!!");
