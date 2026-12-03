@@ -640,3 +640,93 @@ fn the_other_barmaids_serve_and_the_gossip_starts_nothing() {
         no_errors(engine);
     });
 }
+
+/// The pub side of the Blue Moon Inn's bar: the floor in front of the stools, three tiles from
+/// the bartender's spawn (cache 786's map l50_53/n50_53: the bar is x 3224 to 3227, the
+/// bartender 0 26 7 behind it, the rope barrier at 0 26 5 closing the end of the bar). The
+/// player is put on the bartender's row, where a player at the bar stands, and clicks: nothing
+/// beside the bartender can be walked to, so it is the approach range that reaches him.
+fn from_the_pub(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    card: bool,
+    choices: &[&str],
+) -> Conversation {
+    let (nid, x, z, level) = keeper(engine, "bluemoon_bartender");
+    let at = (x - 3, z);
+    assert!(walkable(at.0, level, at.1), "the pub floor at {at:?}");
+    tele(engine, client, at, level);
+    if card {
+        let slot = slot_of(engine, client, "barcrawl_card");
+        let obj = id(engine, "obj", "barcrawl_card");
+        let mut p = ClientPacket::new();
+        p.p2_alt2(obj.int())
+            .p2_alt2(slot)
+            .p2_alt1(nid as i32)
+            .p4_alt3(BACKPACK)
+            .p1_alt2(0);
+        client.send(ClientProt::OpNpcT, &p.finish());
+    } else {
+        talk_to(client, nid);
+    }
+    let mut all = converse(engine, client, choices, 40);
+    assert!(all.unanswered.is_none(), "{:?}", all.unanswered);
+    for _ in 0..3 {
+        let more = converse(engine, client, &[], 12);
+        all.texts.extend(more.texts);
+        all.messages.extend(more.messages);
+    }
+    engine.harness_close_modal(client.pid);
+    all
+}
+
+/// 647's Blue Moon Inn bar is shut behind its counter and rope: a click on the bartender from
+/// the pub floor said "I can't reach that!" (play-test, World 2).
+#[test]
+fn the_blue_moon_bartender_is_spoken_to_across_the_bar() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "bm_talk", 0);
+        let t = from_the_pub(
+            engine,
+            &mut client,
+            false,
+            &["Do you know where I can get some good equipment?"],
+        );
+        assert!(
+            !t.messages.iter().any(|m| m == "I can't reach that!"),
+            "{:?}",
+            t.messages
+        );
+        says(
+            &t,
+            &[
+                "What can I do yer for?",
+                "Well, there's the sword shop across the road,",
+            ],
+        );
+        no_errors(engine);
+    });
+}
+
+/// The card used on him from the pub floor is the same walk to the bar.
+#[test]
+fn the_card_is_used_on_the_blue_moon_bartender_across_the_bar() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "bm_card", STARTED);
+        give(engine, &client, 0, "barcrawl_card");
+        give_n(engine, &client, 1, "coins", 50);
+        hardy(engine, &client);
+        let t = from_the_pub(engine, &mut client, true, &[]);
+        assert!(
+            !t.messages.iter().any(|m| m == "I can't reach that!"),
+            "{:?}",
+            t.messages
+        );
+        says(&t, &["You're going to have to pay 50 gold"]);
+        assert_eq!(coins(engine, &client), 0);
+        assert_ne!(var(engine, &client, "barcrawl") & (1 << 3), 0);
+        no_errors(engine);
+    });
+}
