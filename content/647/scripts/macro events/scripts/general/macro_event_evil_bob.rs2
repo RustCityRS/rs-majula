@@ -39,8 +39,7 @@
 // Evil Bob's "meow" text, the player's tile and Bob's and the Servant's on the
 // island, where the nets lie, the camera's tiles, how long a cast takes, the
 // player's animation at the pot, what talking to Bob without a fish or the
-// portal before he sleeps does, the raspberry emote (647 has no raspberry emote
-// yet), and the island's deposit box (loc 32930, at 35,41; 647 has no deposit
+// portal before he sleeps does, and the island's deposit box (loc 32930, at 35,41; 647 has no deposit
 // box interface yet).
 
 // %macro_event on the island: ^macro_evil_bob_island + 100 once the Servant
@@ -338,9 +337,14 @@ if (%macro_event = ^macro_evil_bob_asleep) {
 }
 ~evil_bob_take_items;
 // 2011's: recording N0OaCs61f6Q @ 3:54, the player's public chat "Be seeing
-// you!"; the wiki's raspberry emote, 647 does not have yet.
+// you!", and 2011 wiki, Random events (revid 549062) and Evil Bob (random
+// event) (revid 531181): "When you leave, you make a raspberry emote at the
+// sleeping Evil Bob shouting "Be seeing you!"". The emote is seq 2110, emote_raspberry:
+// 86 of the seq's 20 ms units, three ticks. No source gives whether the
+// player faces Bob.
 say("Be seeing you!");
-p_delay(1);
+anim(emote_raspberry, 0);
+p_delay(3);
 ~macro_return_teleport;
 ~macro_events_varps_reset;
 // @ 3:58-4:06.
