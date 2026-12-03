@@ -1,0 +1,115 @@
+#testscript
+
+// Retribution, Redemption and Smite (skill_prayer/scripts/prayer_effects.rs2).
+
+// Redemption: a hit that leaves under a tenth of the life points heals 2.5
+// times the Prayer level and spends every Prayer point: 99 Prayer heals 247.
+[label,test_redemption_heals_under_a_tenth_and_spends_the_prayer]
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+%life_points = 200
+%varplayerbit_5958 = ^true
+queue(damage_player, 0, 150)
+test_tick(2)
+assert_eq(%life_points, 297)
+assert_eq(stat(prayer), 0)
+assert_eq(%varplayerbit_5958, ^false)
+
+// Over a tenth left, nothing happens.
+[label,test_redemption_waits_for_a_tenth]
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+%life_points = 990
+%varplayerbit_5958 = ^true
+queue(damage_player, 0, 50)
+test_tick(2)
+assert_eq(%life_points, 940)
+assert_eq(stat(prayer), 99)
+assert_eq(%varplayerbit_5958, ^true)
+
+// A hit from over a tenth straight to 0 kills before it can heal.
+[label,test_redemption_does_not_save_from_one_killing_hit]
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+%life_points = 200
+%varplayerbit_5958 = ^true
+queue(damage_player, 0, 200)
+test_tick(1)
+assert_eq(stat(prayer), 99)
+
+// Smite: the player hit loses 1/40 of the damage (in life points) from
+// Prayer when the one attacking prays Smite.
+[label,test_smite_drains_a_fortieth_of_the_hit]
+def_playeruid $smiter = setup_player("smiter")
+%varplayerbit_5959 = ^true
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+%life_points = 990
+%pk_predator1 = $smiter
+queue(pvp_damage, 0, 400)
+test_tick(2)
+assert_eq(%life_points, 590)
+assert_eq(stat(prayer), 89)
+// Under 40 drains nothing.
+queue(pvp_damage, 0, 39)
+test_tick(2)
+assert_eq(stat(prayer), 89)
+
+[label,test_no_smite_no_drain]
+def_playeruid $hitter = setup_player("hitter")
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+%life_points = 990
+%pk_predator1 = $hitter
+queue(pvp_damage, 0, 400)
+test_tick(2)
+assert_eq(stat(prayer), 99)
+
+// Retribution, dying in combat outside a multicombat area: the npc fighting
+// the player takes hits of up to 250% of the base Prayer level (247 at 99),
+// another npc beside them none.
+[label,test_retribution_hits_the_attacker_up_to_247]
+setup_player("test_player")
+stat_advance(hitpoints, 130344310)
+stat_advance(prayer, 130344310)
+assert_eq(map_multiway(coord), false)
+npc_add(movecoord(coord, 1, 0, 0), horror_dagganoth_jr, 500)
+def_npc_uid $attacker = npc_uid
+npc_add(movecoord(coord, -1, 0, 0), horror_dagganoth_jr, 500)
+def_npc_uid $bystander = npc_uid
+%aggressive_npc = $attacker
+%varplayerbit_5957 = ^true
+%life_points = 990
+%lastcombat = map_clock
+// Twenty deaths' worth of hits in one tick: one hit can roll 0.
+def_int $i = 0
+while ($i < 20) {
+    ~prayer_retribution
+    $i = add($i, 1)
+}
+test_tick(2)
+npc_finduid($attacker)
+def_int $lost = sub(1200, npc_stat(hitpoints))
+assert_gt($lost, 0)
+assert_lte($lost, multiply(20, 247))
+npc_finduid($bystander)
+assert_eq(npc_stat(hitpoints), 1200)
+
+// Out of combat (no hit in 8 ticks), no Retribution.
+[label,test_retribution_needs_a_death_in_combat]
+setup_player("test_player")
+stat_advance(prayer, 130344310)
+npc_add(movecoord(coord, 1, 0, 0), horror_dagganoth_jr, 500)
+def_npc_uid $npc = npc_uid
+%aggressive_npc = $npc
+%varplayerbit_5957 = ^true
+%lastcombat = sub(map_clock, 8)
+~prayer_retribution
+test_tick(2)
+npc_finduid($npc)
+assert_eq(npc_stat(hitpoints), 1200)

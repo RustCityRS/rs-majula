@@ -25,6 +25,12 @@ val=^prayer_hawkeye,6
 val=^prayer_mysticlore,6
 val=^prayer_eagleeye,12
 val=^prayer_mysticmight,12
+// Retribution 12 s, Redemption 6 s (their 2011 pages, revs 549918 and
+// 549718, and the Prayer table); Smite 1.8 s by the Prayer table (rev
+// 547940), though its own page (rev 554091) says 2 s.
+val=^prayer_retribution,3
+val=^prayer_redemption,6
+val=^prayer_smite,20
 
 [prayer_headicons]
 inputtype=int
@@ -32,3 +38,7 @@ outputtype=int
 val=^prayer_protectfrommagic,5
 val=^prayer_protectfrommissiles,4
 val=^prayer_protectfrommelee,3
+// headicon.constant's retribution, redemption and smite bits.
+val=^prayer_retribution,8
+val=^prayer_redemption,10
+val=^prayer_smite,9
