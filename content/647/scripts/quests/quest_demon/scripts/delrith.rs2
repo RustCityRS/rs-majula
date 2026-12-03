@@ -273,6 +273,9 @@ if (npc_find(~demon_slayer_circle_coord(3226, 3368), dark_wizard_8873, 1, 0) = t
 // south of the table, Denath where he fled to.
 [label,demon_slayer_circle_enter]
 def_coord $from = coord;
+// The walk's waypoints are world tiles: left in, they walk him on out of the ring in the copy,
+// and the timer takes him in again (as the first visit's p_stopaction below stops it).
+p_stopaction;
 if (%delrith_seen_summoning_cutscene = ^true) {
     ~demon_slayer_circle_build(0_50_52_22_39);
     p_telejump(~demon_slayer_circle_coord(coordx($from), coordz($from)));
@@ -283,7 +286,6 @@ if (%delrith_seen_summoning_cutscene = ^true) {
     ~demon_slayer_circle_attack;
     return;
 }
-p_stopaction;
 if_openoverlay(fade_to_black);
 p_delay(2);
 ~demon_slayer_circle_build(0_50_52_22_39);
@@ -376,13 +378,17 @@ if (npc_find(~demon_slayer_circle_coord(3227, 3367), delrith, 3, 0) = true) {
 }
 
 // 289's: at no life points he is not killed but weakened (2011's Weakened
-// Delrith, whose only op is Banish), for 100 ticks, then himself again.
+// Delrith, whose only op is Banish). 289's 100 ticks of it are OSRS's ("lasts
+// 100 ticks in osrs", main's delrith.rs2) and no 2011 source has a limit; in
+// the player's copy his npc_add also despawns when the morph's time is up, so
+// a Banish dialogue running past it lost him and the player's answer. He stays
+// weakened until he is banished or revived.
 [ai_queue3,delrith]
 if (finduid(%npc_aggressive_player) = false) {
     npc_statheal(hitpoints, 0, 100);
     return;
 }
-npc_changetype(weakened_delrith, 100);
+npc_changetype(weakened_delrith, ^max_32bit_int);
 npc_setmode(none);
 npc_walk(npc_coord);
 queue(demon_slayer_delrith_weakened, 0, 0);
@@ -394,24 +400,29 @@ p_stopaction;
 if (%demonslayer_main ! ^demon_key_hunt | %delrith_silverlight_case = ^false) {
     return;
 }
-~chatplayer("<p,angry>Now what was that incantation again?");
+// 2011-04-20 recording (bHxrbaUN3AI, 556s): with a comma.
+~chatplayer("<p,angry>Now, what was that incantation again?");
 def_boolean $correct = true;
 def_int $place = 1;
 def_int $option;
 def_string $word;
 while ($place <= 5) {
-    $option = ~p_choice5("Carlem", 1, "Aber", 2, "Camerinthum", 3, "Purchai", 4, "Gabindo", 5);
+    // 559s: the header reads "Select a word:" over the wide swords.
+    $option = ~p_choice5_header("Carlem", 1, "Aber", 2, "Camerinthum", 3, "Purchai", 4, "Gabindo", 5, "Select a word:");
     $word = ~demon_slayer_banish_word($option);
     if (~demon_slayer_banish_place($option) ! $place) {
         $correct = false;
     }
+    // 569s-575s: the word over his head and in a player's box with no continue, for about
+    // two seconds, then the list again.
     if ($place = 5) {
         say("<$word>!");
-        ~chatplayer("<p,neutral><$word>!");
+        ~chatplayer_np("<p,neutral><$word>!");
     } else {
         say("<$word>...");
-        ~chatplayer("<p,neutral><$word>...");
+        ~chatplayer_np("<p,neutral><$word>...");
     }
+    p_delay(2);
     $place = calc($place + 1);
 }
 if ($correct = false) {
@@ -427,9 +438,12 @@ if ($correct = false) {
 }
 npc_anim(qip_ds_delrith_banished, 0); // void-634: delrith_death (4624)
 sound_synth(synth_2981, 1, 0); // void-634: demon_slayer_delrith_banished
-~mesbox("Delrith is sucked into the vortex...");
+// 575s-585s: the vortex box has no continue and stays through his banishing (seq 4624, 9 s),
+// then the second box, "whence".
+~mesbox_np("Delrith is sucked into the vortex...");
+p_delay(14);
 npc_del;
-~mesbox("...back into the dark dimension from which he came.");
+~mesbox("...and back into the dark dimension from whence he came.");
 // 2011 wiki: "the player will do a victory cheer by raising Silverlight".
 anim(seq_12625, 0); // void-634: silverlight_showoff
 spotanim_pl(spotanim_778, 0, 0); // void-634: silverlight_sparkle
