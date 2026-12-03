@@ -18,6 +18,8 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+#[cfg(rev = "647")]
+use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -377,5 +379,200 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Drill Demon (macro_event_drill_demon.rs2): `~macro_event 10`.
+#[cfg(rev = "647")]
+const DRILL_DEMON: &str = "~macro_event 10";
+
+/// The exercise on post `post` (1-4): cache 786's varbits
+/// macro_drilldemon_post_1-4, bits 0-2, 3-5, 6-8, 9-11 of varp macro_transmit.
+#[cfg(rev = "647")]
+fn drill_sign(engine: &Engine, pid: u16, post: i32) -> i32 {
+    (varp(engine, pid, "macro_transmit") >> (3 * (post - 1))) & 7
+}
+
+/// (exercises done, the exercise ordered), from %macro_event
+/// (`2000 + done * 4 + ordered - 1`).
+#[cfg(rev = "647")]
+fn drill_state(engine: &Engine, pid: u16) -> (i32, i32) {
+    let v = varp(engine, pid, "macro_event");
+    assert!(v >= 2000, "in the drill: macro_event {v}");
+    ((v - 2000) / 4, (v - 2000) % 4 + 1)
+}
+
+/// Use on mat `mat` (1-4): barrack_mat_1-4, map square 49_75 at x 24, 26,
+/// 28, 30 and z 19.
+#[cfg(rev = "647")]
+fn use_mat(engine: &mut Engine, client: &mut HarnessClient, mat: i32) -> talk::Conversation {
+    let loc = 10076 + mat - 1;
+    let x = 49 * 64 + 24 + 2 * (mat as u16 - 1);
+    client.op_loc(1, x, 75 * 64 + 19, TypeId::from_int(loc));
+    talk::converse(engine, client, &[], 40)
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_drill_demon_orders_five_exercises_and_then_gives_a_gift() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "private");
+        cheat(&mut client, DRILL_DEMON);
+        let arrival = talk::converse(engine, &mut client, &[], 20);
+        assert_eq!(
+            mapsquare(engine, client.pid),
+            (49, 75),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(
+            arrival.said("You can get back to your business in a minute, private."),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(148),
+            "the order box"
+        );
+        assert!(
+            arrival
+                .texts
+                .iter()
+                .any(|t| t.starts_with("Go to <col=800000>this mat</col> and ")),
+            "{:?}",
+            arrival.texts
+        );
+        let mut said = Vec::new();
+        for n in 0..5 {
+            let (done, ordered) = drill_state(engine, client.pid);
+            assert_eq!(done, n, "exercises done; said {said:?}");
+            let mut signs: Vec<i32> = (1..=4).map(|p| drill_sign(engine, client.pid, p)).collect();
+            let mat = signs
+                .iter()
+                .position(|&s| s == ordered)
+                .expect("a sign for the order") as i32
+                + 1;
+            signs.sort();
+            assert_eq!(signs, vec![1, 2, 3, 4], "one sign each");
+            let c = use_mat(engine, &mut client, mat);
+            said.extend(c.texts);
+            if n < 4 {
+                assert_eq!(mapsquare(engine, client.pid), (49, 75));
+            }
+        }
+        ticks(engine, &mut client, 4);
+        assert!(
+            said.iter()
+                .any(|t| t.contains("Well I'll be, you actually did it, private.")),
+            "{said:?}"
+        );
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_drill_demon_s_wrong_mat_earns_a_worm_and_does_not_count() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "worm");
+        cheat(&mut client, DRILL_DEMON);
+        talk::converse(engine, &mut client, &[], 20);
+        let (_, ordered) = drill_state(engine, client.pid);
+        let wrong = (1..=4)
+            .find(|&p| drill_sign(engine, client.pid, p) != ordered)
+            .unwrap();
+        let c = use_mat(engine, &mut client, wrong);
+        assert!(
+            c.said("Wrong mat, worm! Look at the signs on the posts next time, and use the right mat for the exercise you're supposed to be doing."),
+            "{:?}",
+            c.texts
+        );
+        assert_eq!(drill_state(engine, client.pid).0, 0, "it does not count");
+        assert_eq!(mapsquare(engine, client.pid), (49, 75));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Does the five exercises the Drill Demon orders, from where the drill is.
+#[cfg(rev = "647")]
+fn drill_to_the_end(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..5 {
+        let (_, ordered) = drill_state(engine, client.pid);
+        let mat = (1..=4)
+            .find(|&p| drill_sign(engine, client.pid, p) == ordered)
+            .expect("a sign for the order");
+        said.extend(use_mat(engine, client, mat).texts);
+    }
+    said.extend(ticks(engine, client, 4));
+    said
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
+    runner::on_loaded_engine(|engine| {
+        // A relog, or a world restart, in the yard: the saved tile is there,
+        // and %macro_event, which is not saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning_at("deserter", 49 * 64 + 28, 75 * 64 + 18)
+            .expect("login");
+        let told = talk::converse(engine, &mut client, &[], 30);
+        assert_eq!(mapsquare(engine, client.pid), (49, 75));
+        assert_eq!(drill_state(engine, client.pid).0, 0, "{:?}", told.texts);
+        assert!(
+            told.texts
+                .iter()
+                .any(|t| t.starts_with("Go to <col=800000>this mat</col> and ")),
+            "the order again: {:?}",
+            told.texts
+        );
+        let said = drill_to_the_end(engine, &mut client);
+        assert!(
+            said.iter()
+                .any(|t| t.contains("Well I'll be, you actually did it, private.")),
+            "{said:?}"
+        );
+        assert_ne!(mapsquare(engine, client.pid), (49, 75), "out of the yard");
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert!(engine.script_errors.take().is_empty());
     });
 }
