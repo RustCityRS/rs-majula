@@ -8,7 +8,8 @@
 //! 2011 wiki and the 2009-11 recordings; Void's lines where nothing older has one.
 //! Per-familiar values are `lore_familiar`'s, read here from its dbrow file.
 
-#![cfg(since_647)]
+// 647 only: the Summoning scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::collections::HashMap;
 use std::sync::Mutex;

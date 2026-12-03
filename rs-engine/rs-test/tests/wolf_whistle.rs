@@ -5,7 +5,8 @@
 //! 17 recordings from 2009-09 to 2011-10) and the 2011 wiki's (Wolf Whistle, 23 May 2011). The
 //! stage values between 10 and 110 are content's own (`quests/quest_wolf`).
 
-#![cfg(since_647)]
+// 647 only: the Summoning and Wolf Whistle scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 
@@ -424,6 +425,56 @@ fn the_first_climb_shows_the_wolpertinger_and_ends_downstairs() {
 }
 
 #[test]
+fn the_first_climb_fades_out_for_a_full_fade_and_back_in_under_the_first_box() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "wolf_fader", 10);
+        client.op_loc(
+            1,
+            LADDER.0,
+            LADDER.1,
+            id(engine, "loc", "wolf_druid_quest_ladder"),
+        );
+        // Every overlay opened (an interface mounted on the overlay slot) or closed, by tick, up
+        // to the first chat box.
+        let mut opened: Vec<(usize, u16, i32)> = Vec::new();
+        let mut closed: Vec<(usize, i32)> = Vec::new();
+        let mut first_box = None;
+        for tick in 0..20 {
+            engine.cycle();
+            let packets = client.packets();
+            for (sub, parent) in server::subs(&packets) {
+                opened.push((tick, sub, parent));
+            }
+            for parent in server::closes(&packets) {
+                closed.push((tick, parent));
+            }
+            if packets
+                .iter()
+                .any(|(_, p)| String::from_utf8_lossy(p).contains("Come on then little"))
+            {
+                first_box = Some(tick);
+                break;
+            }
+        }
+        let first_box = first_box.expect("the first box opens");
+        // 120 is fade_to_black and 170 fade_from_black (overlayinterface.pack). 2011's fade is
+        // 17 frames of 5 client ticks, 3 game ticks (QlQ_p-MBxJ8 2011-02-09 @96-101): the fade in
+        // comes 3 ticks after the fade out, and the overlay is not closed before the first box,
+        // which opens while the screen is still lighting.
+        let out = opened.iter().find(|o| o.1 == 120).expect("fade out");
+        let back = opened.iter().find(|o| o.1 == 170).expect("fade in");
+        assert!(back.0 >= out.0 + 3, "fade out {out:?}, in {back:?}");
+        assert!(first_box >= back.0, "box at {first_box}, fade in {back:?}");
+        assert!(
+            !closed.iter().any(|(_, parent)| *parent == back.2),
+            "overlay closed before the first box: {closed:?}"
+        );
+        no_script_errors(engine, "the first climb's fade");
+    });
+}
+
+#[test]
 fn pikkupstix_asks_for_two_lots_of_wolf_bones() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
@@ -606,6 +657,37 @@ fn pikkupstix_hands_over_the_kit_for_two_wolf_bones() {
 }
 
 #[test]
+fn a_full_backpack_leaves_the_kit_at_the_players_feet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "wolf_overloaded", 30);
+        give(engine, &client, 0, "wolf_bones", 1);
+        give(engine, &client, 1, "wolf_bones", 1);
+        for slot in 2..28 {
+            give(engine, &client, slot, "bronze_sword", 1);
+        }
+        talk(engine, &mut client, &["Talk about Wolf Whistle quest."]);
+        assert_eq!(stage(engine, &client), 40, "kit handed over");
+        // No source found: 2011 with no room for the kit (none of the 17 recordings or the 2011
+        // wiki shows it). Content gives it with inv_add, whose overflow lies on the floor beneath
+        // the player, for the player alone, as with any item the engine gives; so the key is not
+        // lost, and talking again gives another while the trapdoor is locked.
+        assert_eq!(held(engine, &client, "wolf_key"), 0, "no room in the pack");
+        let (x, level, z) = at(engine, &client);
+        let key = id(engine, "obj", "wolf_key");
+        let owner = engine.harness_player(client.pid).unwrap().uid.username37();
+        assert!(
+            engine
+                .zones
+                .find_obj(x, level, z, key, Some(owner))
+                .is_some(),
+            "the key on the player's tile ({x}, {z})"
+        );
+        no_script_errors(engine, "the full backpack");
+    });
+}
+
+#[test]
 fn the_trapdoor_is_locked_until_the_key_opens_it() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
@@ -627,13 +709,30 @@ fn the_trapdoor_is_locked_until_the_key_opens_it() {
             2,
             "open: the multiloc shows 28676"
         );
+        // 2011 wiki, Trapdoor key (revid 558936, 8 Mar 2011): the key disappears when the trapdoor
+        // is unlocked and opened.
+        assert_eq!(held(engine, &client, "wolf_key"), 0, "the key is used up");
 
-        // Climb-down, to the obelisk's cave.
-        op_loc(engine, &mut client, 1, TRAPDOOR, "wolf_multi_trapdoor", 6);
+        // Climb-down, to the obelisk's cave, where Animal Apogee unlocks on arrival
+        // (oqiSERsUHZU 2010-08-25 @2:44; HemCMqn3Y3E 2009-11-20 @164).
+        let down = op_loc(engine, &mut client, 1, TRAPDOOR, "wolf_multi_trapdoor", 6);
         let (x, _, z) = at(engine, &client);
         assert!(
             x.abs_diff(OBELISK.0) < 10 && z.abs_diff(OBELISK.1) < 10,
             "in the cellar: {x}, {z}"
+        );
+        let unlocked = "You have unlocked a new music track: Animal Apogee.";
+        assert!(
+            down.iter().any(|m| m.ends_with(unlocked)),
+            "2011 shows {unlocked:?}; {down:?}"
+        );
+        // Only the first arrival unlocks it.
+        engine.harness_telejump(client.pid, TRAPDOOR.0, 0, TRAPDOOR.1 - 1);
+        settle(engine, &mut client, 3);
+        let again = op_loc(engine, &mut client, 1, TRAPDOOR, "wolf_multi_trapdoor", 6);
+        assert!(
+            !again.iter().any(|m| m.contains("new music track")),
+            "{again:?}"
         );
         no_script_errors(engine, "the trapdoor");
     });

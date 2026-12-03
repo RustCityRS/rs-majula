@@ -8,7 +8,8 @@
 //! `.claude/647-summoning-recordings.md` section 4: dated 2010-11 recordings, cache 786, the 2011
 //! wiki; lines with no 2011 source are marked where they are asserted.
 
-#![cfg(since_647)]
+// 647 only: the Summoning scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::collections::HashMap;
 use std::sync::Mutex;
