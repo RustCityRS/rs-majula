@@ -301,6 +301,25 @@ impl ActivePlayer {
 }
 
 impl Engine {
+    /// Takes the guide prices the database sent, (obj, price), in place of
+    /// any it sent before.
+    pub(crate) fn stockmarket_prices_read(&mut self, prices: Vec<(u16, i32)>) {
+        tracing::info!("{} Grand Exchange guide prices read", prices.len());
+        self.stockmarket_prices = prices.into_iter().collect();
+    }
+
+    /// The Grand Exchange's guide price of `obj`: its price on 2011-05-12, the
+    /// 647 client's build (the database's `stockmarket_prices`). A note's is
+    /// its obj's (`certlink`, as `oc_uncert`). `None` for an obj not on the exchange, or before the world
+    /// has read the prices.
+    pub fn guide_price(&self, obj: TypeId) -> Option<i32> {
+        let obj = match self.cache.objs.get_by_id(obj) {
+            Some(o) if o.certtemplate.is_some() => o.certlink.unwrap_or(obj),
+            _ => obj,
+        };
+        self.stockmarket_prices.get(&obj.g2()).copied()
+    }
+
     /// Copies this tick's changes to the collection boxes of the player in
     /// slot `pid` back to their slots, to be saved on the next tick.
     pub(crate) fn stockmarket_sync(&mut self, pid: u16) {

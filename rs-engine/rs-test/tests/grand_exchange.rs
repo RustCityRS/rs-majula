@@ -678,3 +678,29 @@ fn the_lesson_is_kept_in_varp_1117() {
         }
     });
 }
+
+/// The Grand Exchange's guide prices, as the database sends them when the
+/// world connects: 2011-05-12's (migration 0053). A note has its obj's
+/// price; coins, which are not on the exchange, have none.
+#[test]
+fn a_note_has_its_objs_guide_price() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        engine.harness_stockmarket_prices(&[(COAL, 214), (1333, 15_300)]);
+        let obj = |n: u16| rs_ver::TypeId::new(n);
+        assert_eq!(engine.guide_price(obj(COAL)), Some(214), "coal");
+        assert_eq!(engine.guide_price(obj(454)), Some(214), "noted coal");
+        assert_eq!(
+            engine.guide_price(obj(1334)),
+            Some(15_300),
+            "a noted rune scimitar"
+        );
+        assert_eq!(engine.guide_price(obj(COINS)), None, "coins");
+
+        // A reconnect's prices replace the last.
+        engine.harness_stockmarket_prices(&[(COAL, 228)]);
+        assert_eq!(engine.guide_price(obj(COAL)), Some(228));
+        assert_eq!(engine.guide_price(obj(1333)), None);
+    });
+}
