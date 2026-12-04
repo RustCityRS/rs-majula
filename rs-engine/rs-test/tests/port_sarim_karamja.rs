@@ -9,6 +9,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
+#[cfg(since_647)]
+use rs_test::talk::converse;
 use rs_test::talk::{explore, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -173,5 +175,188 @@ fn gerrant_rommik_and_peksa_open_their_shops() {
                     .collect::<Vec<_>>()
             );
         }
+    });
+}
+
+/// Port Sarim's three sailors take a free player to Karamja for 30 coins (2011 wiki, Musa Point
+/// rev 544526, 2011-04-29: "look for the three sailors, Seaman Lorris, Seaman Thresnor, and Captain
+/// Tobias. They will ask if the player wants to go to Karamja. However, it costs 30 coins to
+/// sail"). Cache 786's map spawns the healthy sailors, 11703-11705 (n47_50), and the trip lands on
+/// 289's tile at Musa Point.
+#[cfg(since_647)]
+#[test]
+fn port_sarim_s_sailors_take_the_player_to_karamja() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for npc in [
+            "captain_tobias_11703",
+            "seaman_lorris_11704",
+            "seaman_thresnor_11705",
+        ] {
+            engine.harness_reset();
+            let mut client: HarnessClient = engine
+                .harness_login_returning("sailor_passenger")
+                .expect("login");
+            for _ in 0..10 {
+                engine.cycle();
+            }
+            let purse = |engine: &mut Engine, client: &HarnessClient| {
+                engine
+                    .harness_player_mut(client.pid)
+                    .unwrap()
+                    .invs
+                    .get_mut(&inv)
+                    .unwrap()
+                    .total(coins)
+            };
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .set(0, coins, 30);
+            let (nid, x, y, z) = beside(engine, npc);
+            engine.harness_telejump(client.pid, x, y, z);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let _ = engine.script_errors.take();
+
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &["Yes please."], 40);
+            assert!(
+                talk.texts
+                    .iter()
+                    .any(|t| t == "Do you want to go on a trip to Karamja?"),
+                "{npc}: {:?}",
+                talk.texts
+            );
+            // Talk-to in 2011-02-27's recording (YouTube wRuNyfSJLG0, 0:54-0:58) asks, shows the
+            // fare in a box of its own, and then says the one chat line "You pay 30 coins and
+            // board the ship." (the same line in GTgKzVezVDo, 2011-04-26, and s5Bgc0pKRDc,
+            // 2011-05-16).
+            assert!(
+                talk.texts
+                    .iter()
+                    .any(|t| t == "The trip will cost you 30 coins."),
+                "{npc}: {:?}",
+                talk.texts
+            );
+            assert!(
+                talk.messages
+                    .iter()
+                    .any(|m| m == "You pay 30 coins and board the ship."),
+                "{npc}: {:?}",
+                talk.messages
+            );
+            assert!(
+                !talk
+                    .messages
+                    .iter()
+                    .any(|m| m == "You pay the 30 coins..." || m == "and board the ship."),
+                "{npc}: 289's two-line message: {:?}",
+                talk.messages
+            );
+            // The voyage: 289's set_sail waits 7 ticks before the landing.
+            for _ in 0..12 {
+                engine.cycle();
+                client.packets();
+            }
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert_eq!((c.x(), c.z()), (2956, 3143), "{npc}: at Musa Point");
+            assert_eq!(purse(engine, &client), 0, "{npc}: the 30-coin fare");
+            let errors = engine.script_errors.take();
+            assert!(errors.is_empty(), "{npc}: {errors:?}");
+        }
+    });
+}
+
+/// The customs officer at Musa Point can be reached from the ship and sails the player back to
+/// Port Sarim. Cache 786's npc spawn (n46_49, "1 9 11: customs_officer") is at level 1 on a tile
+/// whose level-1 flag is the bridge flag (m46_49, "1 9 11: ... f10"), which is the pier at level
+/// 0, (2953,3147), where 289's own spawn stands too (0 9 11). The s5Bgc0pKRDc recording
+/// (2011-05-16, 1:49-1:58) shows the player cross the gangplank to the pier with the officer
+/// standing on it. The player lands on the ship's deck (2956,3143, level 1) and crosses the
+/// gangplank down to level 0.
+#[cfg(since_647)]
+#[test]
+fn the_customs_officer_at_musa_point_sails_the_player_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let plank = engine
+            .cache
+            .locs
+            .get_by_debugname("sarimshipplank_off")
+            .expect("loc.pack names sarimshipplank_off")
+            .id;
+        engine.harness_reset();
+        let mut client: HarnessClient = engine
+            .harness_login_returning("customs_passenger")
+            .expect("login");
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, coins, 30);
+        let (nid, _, level, _) = beside(engine, "customs_officer");
+        assert_eq!(level, 0, "the officer stands on the pier, not above it");
+
+        // Where the Port Sarim sailors' trip lands the player: the ship's deck, level 1.
+        engine.harness_telejump(client.pid, 2956, 1, 3143);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        let _ = engine.script_errors.take();
+
+        client.op_loc(1, 2956, 3144, plank);
+        for _ in 0..8 {
+            engine.cycle();
+            client.packets();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.y(), c.z()), (2956, 0, 3146), "down the gangplank");
+
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &[
+                "Can I journey on this ship?",
+                "Search away, I have nothing to hide.",
+                "Ok.",
+            ],
+            80,
+        );
+        assert!(talk.said("Can I help you?"), "{:?}", talk.texts);
+        assert!(
+            talk.messages
+                .iter()
+                .any(|m| m == "You pay 30 coins and board the ship."),
+            "{:?} {:?}",
+            talk.texts,
+            talk.messages
+        );
+        for _ in 0..12 {
+            engine.cycle();
+            client.packets();
+        }
+        let player = engine.harness_player(client.pid).unwrap();
+        let c = player.pathing.coord;
+        assert_eq!((c.x(), c.z()), (3032, 3217), "back in Port Sarim");
+        assert_eq!(player.invs.get(&inv).unwrap().total(coins), 0, "the fare");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
     });
 }

@@ -1,5 +1,5 @@
 [opnpc1,_sailor]
-if(map_members = ^true & npc_type = vkq2_captain_tobias_sick) {
+if(map_members = ^true & npc_type = captain_tobias_11703) {
     if(inv_total(inv, trail_clue_easy_vague012) > 0) {
         // https://youtu.be/o3Hvw7cqXv8?si=LqxAoPuaPZNpijxq&t=129
         ~chatnpc("<p,happy>Well done, matey! Here you go!");
@@ -27,8 +27,10 @@ switch_int ($option) {
         }
 
         inv_del(inv, coins, 30);
-        mes("You pay the 30 coins..."); // https://imgur.com/myiOU5N may 2004
-        ~set_sail($dest, "and board the ship.", $coord, $ship_dest, 7); 
+        // One chat line, "You pay 30 coins and board the ship." (the 2011 recordings: YouTube
+        // wRuNyfSJLG0 2011-02-27 0:57, GTgKzVezVDo 2011-04-26 1:53, s5Bgc0pKRDc 2011-05-16 1:35; 289 had
+        // two lines, https://imgur.com/myiOU5N, May 2004). The customs officer's fare says the same.
+        ~set_sail($dest, "You pay 30 coins and board the ship.", $coord, $ship_dest, 7);
     case 2 :
         ~chatplayer("<p,neutral>No, thank you.");
     case 3 :
