@@ -1,13 +1,14 @@
 ---
 name: recordings-matrix
-description: Find every dated 2010-11 YouTube recording of a piece of RuneScape content and decode them into a state matrix - every dialogue line, menu, message, task step and option players took, with branches and first sightings. Use before porting or checking content, or when asked what 2011 players saw.
+description: Find dated 2010-11 YouTube recordings of RuneScape content and decode them into a state matrix (dialogue lines, menus, messages, task steps, options taken). Use when a spec line has no recording match yet, or when asked what 2011 players saw.
 ---
 
 # Recordings → state matrix
 
 No single recording shows every state, so decode all of them and merge the results. Everything
-here lives in this skill's `scripts/` folder (`S=.claude/skills/recordings-matrix/scripts`). It
-needs yt-dlp, ffmpeg, Python with opencv-python and numpy, and an OCR engine (`winocr.ps1` uses
+here lives in this skill's `scripts/` folder (`S=.claude/skills/recordings-matrix/scripts`, run from the repo root). It
+needs yt-dlp, ffmpeg, Python with opencv-python and numpy (`PY=~/src/rs-majula-refs/bin/python`;
+plain `python3` has no cv2, so run every script with `$PY`), and an OCR engine (`winocr.ps1` uses
 Windows' built-in one).
 
 ## Steps
@@ -33,28 +34,28 @@ Windows' built-in one).
    ```sh
    yt-dlp -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]" -o "<dir>/%(id)s.%(ext)s" -- <id>
    ```
-6. **Find each video's dialogue box.** `python $S/detect_box.py check.png <videos...>` guesses
+6. **Find each video's dialogue box.** `$PY $S/detect_box.py check.png <videos...>` guesses
    them; look at `check.png`. Fix wrong guesses by reading a gridded frame. Then write
    `<work>/boxes.tsv`: `label<TAB>video<TAB>x0 y0 x1 y1`.
 7. **Write `<work>/canon.tsv`**, the lines you already know, in story order:
    `id<TAB>kind<TAB>speaker<TAB>text`.
    - Kinds: chatnpc, chatplayer, mesbox, objbox, menu, hint, game.
    - Use `PLAYER` as the player's speaker.
-   - For a generated spec: `python3 $S/spec_canon.py docs/spec/647/quests/<quest>.toml > <work>/canon.tsv`.
+   - For a generated spec: `$PY $S/spec_canon.py docs/spec/647/quests/<quest>.toml > <work>/canon.tsv`.
 8. **Run `bash $S/matrix.sh <work>`.** It cuts the dialogue states, OCRs them, matches them to the
    canon, and writes `out/matrix.md`, `out/edges.md` and `STATES.md`.
 9. **Read the leftovers by eye.**
-   - `python $S/tile_review.py <work>/out <work>/manifest.tsv sheet.png r001 r002 ...` tiles
+   - `$PY $S/tile_review.py <work>/out <work>/manifest.tsv sheet.png r001 r002 ...` tiles
      chosen review crops.
    - Add each new line with its exact punctuation, then run step 8 again. Repeat until the
      review list is only noise.
    - A line the spec lacks but the code has means the generator missed it: fix gen_spec, not the canon.
-   - **Check exact endings with the game font:** `~/src/rs-majula-refs/bin/python -I $S/font_check.py <work>`
+   - **Check exact endings with the game font:** `$PY -I $S/font_check.py <work>`
      renders each matched line's last row in the cache dialogue font (q8_full) and reads which ending
      (none . ! ? ... ,) the frame shows. Output: `out/endings.tsv`. A "?" means the frame can't tell
      (small videos often can't see a full stop): look at the crop and write what you see in
      `<work>/reads.tsv` (`label<TAB>id<TAB>seen text`). Check every disagreement by eye too.
-   - **Cite the matches in the spec:** `python3 $S/recording_matches.py <work> <quest>` writes
+   - **Cite the matches in the spec:** `$PY $S/recording_matches.py <work> <quest>` writes
      `docs/spec/647/recordings/matches/<quest>.tsv` (keyed by text) with what each video shows (`seen`)
      and how that was read (`ocr`, `font`, `eye`). `gen_spec.py` cites a video only where it shows the
      spec's text; where videos differ the line becomes a `conflict` with each text and its videos.
@@ -68,47 +69,9 @@ Windows' built-in one).
 11. **Record the result.** Put STATES.md's lines, branches and sources into the content's design
     note in `docs/`.
 
-## Beyond dialogue: closing the other gaps from the same recordings
+## Beyond dialogue
 
-- **Where a player stands.** Use this for start tiles, item spots and arrival tiles.
-  `python $S/minimap_match.py <ours.mp4>@<s> <cx,cy> <recording>@<s> <cx,cy> dbg.png --tile x,z`
-  - It fits the recording's minimap (rotation, scale, shift) onto our north-up minimap recorded
-    at a known tile.
-  - `cx,cy` are the player's dot in each video.
-  - A ground item's tile is where the player stands as it enters the inventory.
-  - Confirm the answer by recording ours at that tile: the shift comes back (0,0).
-- **Where npcs and items stand.** With the fit's theta and scale,
-  `python $S/minimap_dots.py <recording>@<s> <cx,cy> <theta> <scale> --tile x,z` turns the
-  recording's minimap north-up at our scale and lists each yellow (npc) dot's tile.
-  - Use offsets from the player's dot. Item dots (red) are drawn at tile corners, so check them
-    against an item whose tile you know.
-  - Fit the frame where the player stops beside an npc to talk: the npc is one tile away, and the
-    3D view shows which npc is which.
-- **Cutscene beats.**
-  - `python $S/shots.py <video> <t0> <t1> <x0,y0,x1,y1> sheet.png` finds cuts and fades.
-  - `python $S/frames_at.py out.png <video>@<s>@<label> ...` tiles chosen frames. Tile one
-    frame a second, so pans show too.
-  - Overhead lines (yellow text over heads) turn up in the whole-frame OCR (`frames.sh`).
-- **Music.** Record each candidate track from our client, audio only. Then run
-  `python $S/music_match.py <video> <t0> <t1> name=ref.wav ...`.
-  - Chroma tells tunes apart; `--spectrum` tells two arrangements of one tune apart.
-  - Self-test first: each reference against itself should score about 0.9.
-  - Expect many recordings to carry the uploader's own music. Use one where character creation
-    or another known track scores high.
-- **Voice-over.**
-  - The cache's vorbis clips (`content/647/vorbis/vorbis_<id>.ogg`) are the voiced lines.
-  - Enums with `outputtype=vorbis` list each speaker's lines alphabetically, one clip each: the
-    take the game used.
-  - Transcribe with `python $S/whisper_clips.py <wav dir> <out.tsv>`: Whisper through
-    transformers. The model download needs the user's go-ahead.
-  - `python $S/voice_table.py <all.enum> <canon.tsv> <out.md> <transcripts...>` lays out every
-    enum with its transcripts and the matching recorded lines.
-  - Recordings rarely carry the voices: the client plays speech only when the player's voice
-    volume is on.
-- **Forced line breaks.** Run `python $S/br_check.py <q8_full.fontmetrics> <canon.tsv> <states.tsv>
-  <high-res labels>`, and check every line it can't settle by eye. A break where the next word
-  would still fit is a `<br>`.
-  - Chat and item boxes wrap at 380 px; message boxes at 470.
+Start tiles, npc and item tiles, cutscene beats, music, voice-over and forced line breaks from the same recordings: see `references/beyond-dialogue.md`.
 
 ## Reading the output
 
