@@ -1,10 +1,10 @@
 [[checks]]
 fact = "reward-qp"
 claim_hash = "d3da1fba0e"
-result = "unresolved"  # orchestrator: was alt-1; cache 0 vs wiki 5 and no third source, so unresolved
-detail = "Conflict. Cache quest:romeo_and_juliet (all.quest line 119) has questpoints=0, which supports alternative 1 (0 quest points). wiki Romeo & Juliet revid 550541 (2011-05-21) line 63 says it gave 5 quest points, which contradicts the cache and supports alternative 2 only as wiki prose. The cache is the shipped data, so alt-1 is the one the sources support."
+result = "alt-1"
+detail = "Settled by a third source (orchestrator, replacing the unresolved entry). wiki Romeo & Juliet revid 550541 (2011-05-21) is tagged {{Historical article}}: 'It has been removed from the game and replaced with Gunnar's Ground', removed in September 2010 (trivia, citing Behind the Scenes 01-Sep-2010). Its '5 Quest points' reward is the pre-removal quest. wiki Gunnar's Ground revid 535977 (2011-05-21): released 21 September 2010, replaced Romeo and Juliet; players who had completed Romeo and Juliet keep those quest points and get none from Gunnar's Ground. So in 647 the quest cannot be done and awards 0, matching cache all.quest questpoints=0. Tyler recalled the removal (2026-12-04)."
 checked = "2026-12-04"
-by = "haiku-5.5"
+by = "opus-5.5"
 
 [[checks]]
 fact = "req-members"

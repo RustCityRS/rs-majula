@@ -98,9 +98,26 @@ def quest_page(name):
     return page if page and re.search(r"\{\{\s*Quest details", page[3], re.I) else None
 
 
+def ordinal(n):
+    """Template:Ordinal, revid 592475 (2011-05-03): number + st/nd/rd/th, 11-13 take th."""
+    return f"{n}{'th' if n % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def floor_number(m):
+    """Template:FloorNumber, revid 592062 (2010-05-30), as shown by default (the UK span; the US
+    span is display:none): 1 -> ground floor ("Ground" with caps), N -> ordinal(N-1) floor. The
+    superscript "help" link it adds is left out."""
+    args = [a.strip() for a in (m.group(1) or "").split("|")]
+    n = int(args[0]) if args and args[0].isdigit() else 1
+    if n == 1:
+        return ("G" if len(args) > 1 and args[1] == "caps" else "g") + "round floor"
+    return ordinal(n - 1) + " floor"
+
+
 def strip_wiki(s):
     s = re.sub(r"\[\[File:[^\]]*(\[\[[^\]]*\]\][^\]]*)*\]\]", "", s)
     s = re.sub(r"\{\{Skill clickpic\|([^}|]+)[^}]*\}\}", r"\1", s)
+    s = re.sub(r"\{\{\s*FloorNumber\s*(?:\|([^{}]*))?\}\}", floor_number, s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", s)
