@@ -5,10 +5,15 @@ usage: recording_matches.py <work dir> <spec stem> [--min 0.80]
 Reads <work dir>/canon.tsv and out/states.tsv (from matrix.sh), writes
 docs/spec/647/recordings/matches/<spec stem>.tsv:
 
-    speaker  text  video_id  upload_date  seconds  score
+    speaker  text  video_id  upload_date  seconds  score  seen  read
 
-One row per line per video: the first time it shows with the best score. Keyed by text, not by
-dialogue id, because ids move when lines are added. Video folders are named <upload_date>_<id>.
+One row per line per video: the frame with the best OCR score. Keyed by text, not by dialogue id,
+because ids move when lines are added. Video folders are named <upload_date>_<id>.
+seen is the text the video shows, and read says how its exact form was settled:
+  ocr   - only matched; seen is the spec text, its ending unchecked
+  font  - out/endings.tsv (font_check.py) read the ending
+  eye   - <work>/reads.tsv, written by a person looking at the crop: label<TAB>id<TAB>seen text
+gen_spec.py cites a video for a line only when seen equals the spec text, else makes a conflict.
 """
 import pathlib
 import sys
@@ -34,15 +39,31 @@ def main():
         key = (cid, label)
         if key not in best or float(s) > best[key][1]:
             best[key] = (float(t), float(s))
-    rows = ["speaker\ttext\tvideo_id\tupload_date\tseconds\tscore"]
+    seen = {}
+    if (work / "out/endings.tsv").exists():
+        for line in open(work / "out/endings.tsv", encoding="utf-8"):
+            label, t, cid, _, ending, _, text = line.rstrip("\n").split("\t")
+            if ending != "?" and (cid, label) in best and abs(best[(cid, label)][0] - float(t)) < 0.01:
+                seen[(cid, label)] = (text, "font")
+    if (work / "reads.tsv").exists():
+        for line in open(work / "reads.tsv", encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                label, cid, text = line.rstrip("\n").split("\t")
+                seen[(cid, label)] = (text, "eye")
+    rows = ["speaker\ttext\tvideo_id\tupload_date\tseconds\tscore\tseen\tread"]
     for (cid, label), (t, s) in sorted(best.items()):
         date, vid = label.split("_", 1)
         who, text = canon[cid]
-        rows.append(f"{who}\t{text}\t{vid}\t{date[:4]}-{date[4:6]}-{date[6:]}\t{t:.0f}\t{s:.2f}")
+        st, how = seen.get((cid, label), (text, "ocr"))
+        rows.append(f"{who}\t{text}\t{vid}\t{date[:4]}-{date[4:6]}-{date[6:]}\t{t:.0f}\t{s:.2f}\t{st}\t{how}")
     out = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(rows) + "\n")
     print(f"{stem}: {len(rows) - 1} line sightings, {len({k[0] for k in best})} lines -> {out.relative_to(ROOT)}")
+    for r in rows[1:]:
+        f = r.split("\t")
+        if f[6] != f[1]:
+            print(f"  differs ({f[7]}): {f[2]} {f[4]}s shows {f[6]!r}")
 
 
 if __name__ == "__main__":

@@ -49,9 +49,17 @@ Windows' built-in one).
    - Add each new line with its exact punctuation, then run step 8 again. Repeat until the
      review list is only noise.
    - A line the spec lacks but the code has means the generator missed it: fix gen_spec, not the canon.
+   - **Check exact endings with the game font:** `~/src/rs-majula-refs/bin/python -I $S/font_check.py <work>`
+     renders each matched line's last row in the cache dialogue font (q8_full) and reads which ending
+     (none . ! ? ... ,) the frame shows. Output: `out/endings.tsv`. A "?" means the frame can't tell
+     (small videos often can't see a full stop): look at the crop and write what you see in
+     `<work>/reads.tsv` (`label<TAB>id<TAB>seen text`). Check every disagreement by eye too.
    - **Cite the matches in the spec:** `python3 $S/recording_matches.py <work> <quest>` writes
-     `docs/spec/647/recordings/matches/<quest>.tsv` (keyed by text). `gen_spec.py` adds each video as a
-     `recording` source with its second and OCR score in the note. Commit the TSV, then delete the videos.
+     `docs/spec/647/recordings/matches/<quest>.tsv` (keyed by text) with what each video shows (`seen`)
+     and how that was read (`ocr`, `font`, `eye`). `gen_spec.py` cites a video only where it shows the
+     spec's text; where videos differ the line becomes a `conflict` with each text and its videos.
+     A conflict stays until the footage is dated on screen (sources-2011): the newest footage before
+     the build date decides. Commit the TSV, then delete the videos.
 10. **For task steps and options**, run `bash $S/frames.sh <work> <tasks.txt>`. It writes
     `streams/tasks.md` (which task each video shows, and when) and `streams/ops.md` (options
     players pointed at).

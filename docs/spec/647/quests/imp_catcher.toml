@@ -190,7 +190,7 @@ text = "Give me a quest!"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:24"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 118s (OCR 1.00); rec-d1_wE03EGF0 127s (OCR 1.00); rec-53ESXPMNMfg 100s (OCR 0.90)"
+note = "rec-pwZp0zd82QI 118s (OCR 1.00, font read); rec-d1_wE03EGF0 127s (OCR 1.00, font read); rec-53ESXPMNMfg 100s (OCR 0.90, font read)"
 status = "settled"
 
 [[dialogue]]
@@ -201,7 +201,7 @@ text = "Give me a quest what?"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:25"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 120s (OCR 1.00); rec-d1_wE03EGF0 130s (OCR 1.00); rec-53ESXPMNMfg 102s (OCR 0.95)"
+note = "rec-pwZp0zd82QI 120s (OCR 1.00, ocr read); rec-d1_wE03EGF0 130s (OCR 1.00, ocr read); rec-53ESXPMNMfg 102s (OCR 0.95, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -211,7 +211,7 @@ text = "Give me a quest please. | Give me a quest or else! | Just stop messing a
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:26"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 123s (OCR 0.93); rec-d1_wE03EGF0 131s (OCR 0.99); rec-53ESXPMNMfg 103s (OCR 0.91)"
+note = "rec-pwZp0zd82QI 123s (OCR 0.93, ocr read); rec-d1_wE03EGF0 131s (OCR 0.99, ocr read); rec-53ESXPMNMfg 103s (OCR 0.91, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -222,7 +222,7 @@ text = "Give me a quest please."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:28"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 126s (OCR 0.88); rec-d1_wE03EGF0 134s (OCR 1.00); rec-53ESXPMNMfg 107s (OCR 0.88)"
+note = "rec-pwZp0zd82QI 126s (OCR 0.88, font read); rec-d1_wE03EGF0 134s (OCR 1.00, font read); rec-53ESXPMNMfg 107s (OCR 0.88, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -233,7 +233,7 @@ text = "Well seeing as you asked nicely... I could do with some help."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:29"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 127s (OCR 1.00); rec-d1_wE03EGF0 135s (OCR 1.00); rec-53ESXPMNMfg 108s (OCR 0.85)"
+note = "rec-pwZp0zd82QI 127s (OCR 1.00, font read); rec-d1_wE03EGF0 135s (OCR 1.00, ocr read); rec-53ESXPMNMfg 108s (OCR 0.85, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -243,9 +243,15 @@ expression = "sad"
 text = "The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:30"
-sources = ["void-WizardMizgog", "rec-unknown-2011-05-18", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "2011-05-18 recording: no full stop; rec-pwZp0zd82QI 130s (OCR 0.95); rec-d1_wE03EGF0 136s (OCR 0.99); rec-53ESXPMNMfg 110s (OCR 0.84)"
-status = "settled"
+sources = []
+note = "2011-05-18 recording: no full stop; rec-pwZp0zd82QI 130s (OCR 0.95, font read) shows \"The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps.\"; rec-d1_wE03EGF0 136s (OCR 0.99, eye read); rec-53ESXPMNMfg 110s (OCR 0.84, eye read) shows \"The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps"
+sources = ["void-WizardMizgog", "rec-unknown-2011-05-18", "rec-d1_wE03EGF0"]
+[[dialogue.alternatives]]
+claim = "The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps."
+sources = ["rec-pwZp0zd82QI", "rec-53ESXPMNMfg"]
 
 [[dialogue]]
 id = "d007"
@@ -255,7 +261,7 @@ text = "These imps stole all sorts of my things. Most of these things I don't re
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:31"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 133s (OCR 0.96); rec-d1_wE03EGF0 137s (OCR 0.98); rec-53ESXPMNMfg 112s (OCR 0.92)"
+note = "rec-pwZp0zd82QI 133s (OCR 0.96, font read); rec-d1_wE03EGF0 137s (OCR 0.98, ocr read); rec-53ESXPMNMfg 112s (OCR 0.92, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -266,7 +272,7 @@ text = "But they stole my four magical beads. There was a red one, a yellow one,
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:32"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 136s (OCR 0.99); rec-d1_wE03EGF0 138s (OCR 1.00); rec-53ESXPMNMfg 113s (OCR 0.91)"
+note = "rec-pwZp0zd82QI 136s (OCR 0.99, font read); rec-d1_wE03EGF0 138s (OCR 1.00, ocr read); rec-53ESXPMNMfg 113s (OCR 0.91, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -277,7 +283,7 @@ text = "These imps have now spread out all over the kingdom. Could you get my be
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:33"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 138s (OCR 0.99); rec-d1_wE03EGF0 139s (OCR 0.97); rec-53ESXPMNMfg 115s (OCR 0.93)"
+note = "rec-pwZp0zd82QI 138s (OCR 0.99, ocr read); rec-d1_wE03EGF0 139s (OCR 0.97, ocr read); rec-53ESXPMNMfg 115s (OCR 0.93, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -287,7 +293,7 @@ text = "I'll try. | I've better things to do than chase imps."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:35"
 sources = ["void-WizardMizgog", "rec-unknown-2011-05-18", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "2011-05-18 recording: \"Select an Option\", not void's \"Start the Imp Catcher quest?\"; rec-pwZp0zd82QI 140s (OCR 0.95); rec-d1_wE03EGF0 139s (OCR 0.93); rec-53ESXPMNMfg 116s (OCR 0.94)"
+note = "2011-05-18 recording: \"Select an Option\", not void's \"Start the Imp Catcher quest?\"; rec-pwZp0zd82QI 140s (OCR 0.95, ocr read); rec-d1_wE03EGF0 139s (OCR 0.93, ocr read); rec-53ESXPMNMfg 116s (OCR 0.94, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -379,7 +385,7 @@ text = "I'll try."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:52"
 sources = ["void-WizardMizgog", "rec-d1_wE03EGF0"]
-note = "rec-d1_wE03EGF0 142s (OCR 1.00)"
+note = "rec-d1_wE03EGF0 142s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -390,7 +396,7 @@ text = "That's great, thank you."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:53"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 143s (OCR 1.00); rec-d1_wE03EGF0 143s (OCR 1.00); rec-53ESXPMNMfg 119s (OCR 0.95)"
+note = "rec-pwZp0zd82QI 143s (OCR 1.00, font read); rec-d1_wE03EGF0 143s (OCR 1.00, ocr read); rec-53ESXPMNMfg 119s (OCR 0.95, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -456,7 +462,7 @@ text = "So how are you doing finding my beads?"
 branch = "label,mizgog_started"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:66"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0"]
-note = "rec-pwZp0zd82QI 150s (OCR 1.00); rec-d1_wE03EGF0 146s (OCR 1.00)"
+note = "rec-pwZp0zd82QI 150s (OCR 1.00, ocr read); rec-d1_wE03EGF0 146s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -467,7 +473,7 @@ text = "I've got all four beads. It was hard work I can tell you."
 branch = "label,mizgog_started"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:68"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 151s (OCR 1.00); rec-d1_wE03EGF0 147s (OCR 1.00); rec-53ESXPMNMfg 126s (OCR 0.98)"
+note = "rec-pwZp0zd82QI 151s (OCR 1.00, font read); rec-d1_wE03EGF0 147s (OCR 1.00, ocr read); rec-53ESXPMNMfg 126s (OCR 0.98, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -590,7 +596,7 @@ text = "Give them here and I'll check that they really are MY beads, before I gi
 branch = "label,mizgog_cutscene"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:114"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 153s (OCR 0.99); rec-d1_wE03EGF0 149s (OCR 0.95); rec-53ESXPMNMfg 127s (OCR 0.93)"
+note = "rec-pwZp0zd82QI 153s (OCR 0.99, font read); rec-d1_wE03EGF0 149s (OCR 0.95, ocr read); rec-53ESXPMNMfg 127s (OCR 0.93, ocr read)"
 status = "settled"
 
 [[dialogue]]
@@ -600,5 +606,5 @@ text = "You give four coloured beads to Wizard Mizgog."
 branch = "label,mizgog_cutscene"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:115"
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
-note = "rec-pwZp0zd82QI 156s (OCR 1.00); rec-d1_wE03EGF0 150s (OCR 1.00); rec-53ESXPMNMfg 129s (OCR 0.83)"
+note = "rec-pwZp0zd82QI 156s (OCR 1.00, font read); rec-d1_wE03EGF0 150s (OCR 1.00, ocr read); rec-53ESXPMNMfg 129s (OCR 0.83, ocr read)"
 status = "settled"

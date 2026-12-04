@@ -284,6 +284,8 @@ class Spec:
     def dia(self, e):
         srcs = [self.sources[s] for s in e["sources"]]
         e["status"] = spec_check.expected_status(srcs)
+        if e.get("alternatives"):  # recordings disagree with the code's text
+            e["sources"], e["status"] = [], "conflict"
         if e["status"] == "unknown":
             e["needs"] = "Line not found in Void or a recording: find its origin or a recording."
         e["id"] = self._id(e["id"])
@@ -316,13 +318,15 @@ class Spec:
 
 # ---------- the generator ----------
 def load_matches(stem):
-    """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score)]."""
+    """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score, seen text, read)]."""
     p = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
     m = {}
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines()[1:]:
-            _, text, vid, date, sec, score = line.split("\t")
-            m.setdefault(text, []).append((vid, date, sec, score))
+            f = line.split("\t")
+            _, text, vid, date, sec, score = f[:6]
+            seen, read = (f[6], f[7]) if len(f) >= 8 else (text, "ocr")
+            m.setdefault(text, []).append((vid, date, sec, score, seen, read))
     return m
 
 
@@ -518,17 +522,26 @@ def gen_quest(debugname, C):
                 for d in RECDATE.findall(comment):
                     srcs.append(S.src(f"rec-unknown-{d}", kind="recording", ref="unknown", date=d,
                                       note="Cited in code comments without a video id."))
-            for vid, date, sec, score in rec_matches.get(text, []):
-                srcs.append(S.src(f"rec-{vid}", kind="recording", ref=vid, date=date,
-                                  url=f"https://www.youtube.com/watch?v={vid}",
-                                  note="date is the upload date; footage not dated on screen yet"))
-                comment = (comment + ("; " if comment else "") + f"rec-{vid} {sec}s (OCR {score})").strip()
+            other = {}  # text a video shows instead -> its sources
+            for vid, date, sec, score, seen, read in rec_matches.get(text, []):
+                sid = S.src(f"rec-{vid}", kind="recording", ref=vid, date=date,
+                            url=f"https://www.youtube.com/watch?v={vid}",
+                            note="date is the upload date; footage not dated on screen yet")
+                comment = (comment + ("; " if comment else "") + f"rec-{vid} {sec}s (OCR {score}, {read} read)"
+                           + ("" if seen == text else f" shows {seen!r}")).strip()
+                if seen == text:
+                    srcs.append(sid)
+                else:
+                    other.setdefault(seen, []).append(sid)
             e = {"id": f"d{n:03d}", "speaker": speaker}
             if expr:
                 e["expression"] = expr
             e.update({"text": text, "branch": branch, "impl": f"{rel(p)}:{i}", "sources": srcs})
             if comment:
                 e["note"] = comment
+            if other:
+                e["alternatives"] = [{"claim": text, "sources": srcs}] + [
+                    {"claim": t, "sources": v} for t, v in other.items()]
             S.dia(e)
             comment = ""
     return feature, S
