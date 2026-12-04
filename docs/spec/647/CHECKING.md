@@ -36,3 +36,77 @@ Notes:
 | Sonnet | 35 | 9 | 10 | about $0.53 |
 
 About $5 at list prices for one checking pass over all 191 quest specs.
+
+## Full Haiku run, 4 December 2026
+Run headless on the Claude subscription with `scripts/check_specs.py --model haiku --jobs 3`
+over all 191 quest specs: 3,564 checks appended for **$2.60** (the estimate was $4.40), about
+$0.0007 per entry.
+
+| Result | Count |
+|---|---|
+| ok | 3,548 |
+| wrong | 116 |
+| unresolved (conflict left open) | 11 |
+| unsupported (source could not be opened or does not say) | 4 |
+| alt-1 | 1 |
+
+Most "wrong" results were a generator bug, not a 2011 fact: `gen_spec.py` dropped
+`{{Skillreq}}` and `{{Questreq}}` lines from the wiki's requirements (68 step-walkthrough and
+36 wiki-requirements results), and it merged the wiki's "Recommended" items into `items`. Both
+are fixed: Skillreq renders as the template did ("25 Agility"), Questreq as the quest list
+Template:Questreq showed for that quest (cited as a second source), and recommended items are
+their own `wiki-recommended` fact. The specs were regenerated and the changed facts re-checked.
+
+## Rechecks, 4 December 2026
+Every non-ok result was read by hand. Most were generator or brief bugs, fixed in
+`gen_spec.py` and `verify_brief.py`. After each fix the specs were regenerated, and only facts
+whose claim changed, or whose check was a checker error, were checked again.
+
+Generator fixes (`gen_spec.py`):
+- links in step headings are stripped (`[[X|Y]]` → `Y`);
+- the duplicate "Quest details" section is dropped;
+- live price templates (`{{GEPrice}}`, `{{GEP}}`, `{{#expr}}`, formatnum) are shown as
+  `[GE price]`, since they are not 2011 facts;
+- a Skill clickpic that runs over several lines is read whole;
+- `|extendedReq=` becomes its own `wiki-extendedreq` fact, and `wiki-requirements` notes where
+  it differs from Template:Questreq;
+- Template:Questreq bullets written as bare `*` are read as well as `:*` (Fairy Tale I lost
+  Lost City before);
+- nested Questreq bullets are written as "A (which needs B (which needs C)), D".
+
+Brief fixes (`verify_brief.py`):
+- for a Template:Questreq source, the quest's whole `#switch` entry is printed;
+- one rule line explains the templates: `{{FloorNumber|N}}` is the (N-1)th floor (1 = ground
+  floor), `{{Skillreq|Agility|25}}` is "25 Agility", Questreq nesting reads "which needs", and
+  `[GE price]` matches any live price template.
+
+Cost of the rechecks: $1.11 + $0.33 + $0.004 + $0.47 + $0.014 + $0.003. **Haiku total for the
+whole pass: about $4.53.**
+
+Results now (the latest check of each fact whose claim has not changed since):
+
+| Result | Count |
+|---|---|
+| ok | 3,619 |
+| unresolved (the sources disagree) | 11 |
+| wrong | 1 |
+| alt-1 | 1 |
+
+- **wrong:** haunted_mine `wiki-items`. The page contradicts itself: the crate is "west of the
+  Level 3 water valve" (line 35), but lines 98 and 139-141 put the valve and the chisel on
+  level 4 (revid 536696).
+- **unresolved:** black_knights_fortress `wiki-start` (2nd vs 3rd floor), digsite_quest
+  `message-6` and `message-7` (two wordings on one page), fairy_tale_part_3 `wiki-kills` (Orks
+  level 56 vs 54), in_aid_of_the_myreque `wiki-start` (ladder vs trapdoor), monkey_madness
+  `wiki-items` (Karamja-only monkey bones vs any), perils `wiki-items` (2 planks of one type vs
+  any), quest_187 and romeo_and_juliet `reward-qp` (cache vs wiki), scabaras (700 vs 500
+  damage), while_guthix_sleeps `wiki-requirements` (extendedReq vs Template:Questreq).
+
+In 8 specs (a_first_resort, devious_minds, kennithsconcerns, roving_elves, searchformyreque, shilo_village,
+undergroundpass, wanted_quest), Haiku split a requirements list into made-up fact ids such as
+`req-quest-biohazard` (204 checks). They were removed; each real fact also had its own check.
+`check_specs.py` now rejects a check unless its fact id and `claim_hash` match an entry in the
+spec.
+
+Older checks of a fact whose claim has since changed (689) stay in the `.checks.toml` files as
+history. They no longer count, because their `claim_hash` no longer matches the claim.

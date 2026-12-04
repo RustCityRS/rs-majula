@@ -47,14 +47,6 @@ checked = "2026-12-04"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "step-walkthrough"
-claim_hash = "94b1298c17"
-result = "ok"
-detail = "wiki revid 537783 (2011-05-16) Walkthrough section: every sentence matches. Caveat: the claim text drops the floor number; the source says 'go up to the {{FloorNumber|3}}', i.e. floor 3, and the claim reads 'go up to the .'"
-checked = "2026-12-04"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "step-obtaining-beads"
 claim_hash = "2ab0858e63"
 result = "ok"
@@ -79,81 +71,42 @@ checked = "2026-12-04"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "d001"
-claim_hash = "ef8c5a019a"
+fact = "reward-2"
+claim_hash = "1320d65c9d"
 result = "ok"
-detail = "53ESXPMNMfg 99.90s and pwZp0zd82QI 117.58s dialogue crops show \"Give me a quest!\" (player)"
+detail = "wiki revid 537783, 2011-05-16, line 88: '* 875 {{Skill clickpic|Magic}} experience'. This matches the claim of 875 Magic experience, and the revision date is before the 2011-05-23 build date."
 checked = "2026-12-04"
-by = "sonnet-5.5"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "d002"
-claim_hash = "91a7b12919"
+fact = "required-for"
+claim_hash = "06c90163ba"
 result = "ok"
-detail = "53ESXPMNMfg 101.50s and d1_wE03EGF0 130.20s crops show Wizard Mizgog \"Give me a quest what?\""
+detail = "wiki-quest revid 537783 (2011-05-16, before build 2011-05-23, not source-late). Line 92: '*[[Quiet Before the Swarm]]' under the required-for list. Line 99 says the quest was not a prerequisite for any other quest until Quiet Before the Swarm; the date was judged from the revid only, not from that text."
 checked = "2026-12-04"
-by = "sonnet-5.5"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "d003"
-claim_hash = "8926bc3282"
+fact = "step-walkthrough"
+claim_hash = "c1a211365c"
 result = "ok"
-detail = "53ESXPMNMfg 102.80s and pwZp0zd82QI 122.99s crops show Select an Option with these three lines, same punctuation"
+detail = "wiki Imp Catcher revid 537783, dated 2011-05-16 (before build 2011-05-23). Lines 54-60 say every part of the claim: Wizards' Tower south of Draynor Village over a stone bridge; level 9 Wizards; don't attack them unless high combat; climb to the 2nd floor; talk to Wizard Mizgog, who says Grayzag's imps stole his beads; the four beads are black, yellow, red and white; beads come from killing imps, which are found almost anywhere in the free-to-play world."
 checked = "2026-12-04"
-by = "sonnet-5.5"
+by = "haiku-5.5"
 
 [[checks]]
-fact = "d004"
-claim_hash = "324d8f2306"
+fact = "wiki-items"
+claim_hash = "50ee6f7ee9"
 result = "ok"
-detail = "53ESXPMNMfg 106.70s crop shows player \"Give me a quest please.\""
+detail = "wiki-quest revid 537783 (2011-05-16, before build 2011-05-23). Lines 45-48 list A black bead, A yellow bead, A red bead, A white bead. Line 49: 'All can be bought from the Grand Exchange.' Line 71 confirms all four beads can be bought in the Grand Exchange."
 checked = "2026-12-04"
-by = "sonnet-5.5"
+by = "haiku-5.5"
+
 
 [[checks]]
-fact = "d005"
-claim_hash = "507f331ba8"
+fact = "step-obtaining-beads"
+claim_hash = "cad712a0cc"
 result = "ok"
-detail = "53ESXPMNMfg 108.10s and pwZp0zd82QI 127.29s crops show \"Well seeing as you asked nicely... I could do with some help.\" (wrapped before help.)"
+detail = "Source wiki-quest: wiki Imp Catcher revid 537783, dated 2011-05-16 (before build 2011-05-23, so not source-late). Full wikitext covers every part of the claim: Musa Point volcano, many imps and scorpions, dangerous below level 29 (line 63); Tower of Life to Kandarin Monastery, 5-6 imps, no dangerous monsters, wooded, lots of running (line 63); south entrance of Falador, free-to-play, around 3 imp respawns, multi-combat, a friend could help (line 65); outskirts of Lumbridge (line 65); keep killing until all four beads (line 65); imps sometimes teleport short distances and are annoying (line 65); Al Kharid mining area in the desert, free-to-play, imps often and respawn often, level 14 aggressive scorpions (line 67); Karamja Volcano resource dungeon, Dungeoneering level 25, up to eleven imps and fourteen Lesser Demons (line 69); beads tradeable and sellable to stores, and buyable on the Grand Exchange via a GEP/#expr price template, which matches the [GE price] placeholder (line 71); start before other quests and kill imps seen on your travels if you do not want to buy the beads (line 73)."
 checked = "2026-12-04"
-by = "sonnet-5.5"
-
-[[checks]]
-fact = "d006"
-claim_hash = "5960ab7cc9"
-result = "ok"
-detail = "53ESXPMNMfg 109.80s and pwZp0zd82QI 129.70s crops show the text ending \"hundreds of imps.\" with full stop; claim matches (impl lacks the full stop, as the spec note says)"
-checked = "2026-12-04"
-by = "sonnet-5.5"
-
-[[checks]]
-fact = "d007"
-claim_hash = "d2d3d95a31"
-result = "ok"
-detail = "53ESXPMNMfg 112.10s and pwZp0zd82QI 132.70s crops show \"These imps stole all sorts of my things. Most of these things I don't really care about, just eggs and balls of string and things.\""
-checked = "2026-12-04"
-by = "sonnet-5.5"
-
-[[checks]]
-fact = "d008"
-claim_hash = "4fd8cdb740"
-result = "ok"
-detail = "53ESXPMNMfg 113.40s and pwZp0zd82QI 135.70s crops show \"But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one.\""
-checked = "2026-12-04"
-by = "sonnet-5.5"
-
-[[checks]]
-fact = "d009"
-claim_hash = "a2f2a18430"
-result = "ok"
-detail = "53ESXPMNMfg 114.60s and pwZp0zd82QI 137.60s crops show \"These imps have now spread out all over the kingdom. Could you get my beads back for me?\""
-checked = "2026-12-04"
-by = "sonnet-5.5"
-
-[[checks]]
-fact = "d010"
-claim_hash = "7137329afc"
-result = "ok"
-detail = "53ESXPMNMfg 116.10s and pwZp0zd82QI 139.51s crops show Select an Option with \"I'll try.\" and \"I've better things to do than chase imps.\""
-checked = "2026-12-04"
-by = "sonnet-5.5"
+by = "haiku-5.5"

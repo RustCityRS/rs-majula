@@ -21,7 +21,7 @@ Use the ranking in the `sources-2011` skill. In a spec each source has a `kind`:
 |---|---|---|
 | cache | the 647 cache (`content/647/scripts/_unpack/all.<file>`) | `ref = "<file>:<key>"`, e.g. `obj:cook_egg` (checked to exist) |
 | recording | a dated video | `ref` = video id (or `"unknown"`), `date`, `url`; timestamps go in the fact's `note` |
-| wiki | the 2011 wiki mirror | `ref` = "Title, revid N", `date` = the revision's date, `url` = `http://138.197.104.72:8090/index.php?oldid=N` |
+| wiki | the 2011 wiki mirror | `ref` = "Title, revid N", `date` = the revision's date, `url` = `https://wiki.runescape.tylertelis.com/index.php?oldid=N` |
 | wayback, runehq, devblog, forum | dated web pages | `ref`, `date`, `url` |
 | void | ~/src/void (634), gap fill only | `ref` = path at a commit |
 | 289 | the 289 tree | `ref` = path |
@@ -93,4 +93,5 @@ What a spec must cover (layers per element, world specs, the coverage rule): `do
    - `--model sonnet` briefs go to Sonnet 5.5, only because recordings need video frames.
    The agent appends one `[[checks]]` entry per fact to `<spec>.checks.toml`: `fact`, `claim_hash`, `result` (ok / wrong / unsupported / source-late / alt-N / unresolved), `detail`, `checked`, `by`. It never edits the spec, and it ends after the one brief.
 3. `spec_check.py` reports `checked=N ok/N bad/N stale`; a check goes stale when the claim changes. `wrong` and `unsupported` results become fixes to the spec (by a person or the orchestrator), then a re-check.
-4. Before checking many specs, pilot on 2 (romeo_and_juliet, imp_catcher): record tokens and cost per checked fact per model in `docs/spec/647/CHECKING.md`, then size the full run from that.
+4. Run it headless, many specs at once, with `scripts/check_specs.py --model haiku --jobs 3 <specs>`. It loops brief → `claude -p` → appends the parsed `[[checks]]` to each `.checks.toml`, and resumes where it stopped. Each checker runs locked down: `--strict-mcp-config --setting-sources "" --tools Read,Grep,Glob --no-session-persistence`, reading only the wiki dump and the void checkout (`--add-dir` adds recording frames for `--model sonnet`). It uses the subscription, not an API key (`--bare` would need one). Costs are in `docs/spec/647/CHECKING.md`.
+5. Before checking many specs, pilot on 2 (romeo_and_juliet, imp_catcher): record tokens and cost per checked fact per model in `docs/spec/647/CHECKING.md`, then size the full run from that.

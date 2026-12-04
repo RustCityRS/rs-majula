@@ -2,7 +2,7 @@
 """Print the 2011 wiki mirror's revision of a page: newest revision before the cutoff.
 usage: wiki_rev.py "<Title>" [--before 2011-05-23] [--meta]   (--meta: only revid/timestamp/length)"""
 import json, sys, urllib.parse, urllib.request
-API = "http://138.197.104.72:8090/api.php"
+API = "https://wiki.runescape.tylertelis.com/api.php"
 args = sys.argv[1:]
 before = "2011-05-23"
 if "--before" in args:

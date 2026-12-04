@@ -1,0 +1,119 @@
+[[checks]]
+fact = "req-f2p"
+claim_hash = "00c786b250"
+result = "ok"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 101 '* 1 Quest Point', line 122 'Category:Free-to-play quests'. cache all.quest:38-42 [cook_quest] questpoints=1, with no requirement fields."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-items"
+claim_hash = "15f1c325ba"
+result = "wrong"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 26 and line 71: the cook needs 'a bucket of top-quality milk, a pot of fine flour and a super large egg'. Line 74 gives the bucket for milk and the pot for flour. The claim lists only a bucket and a pot and omits the super large egg."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "unlocks"
+claim_hash = "fabdca2cd9"
+result = "ok"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 111 '*Recipe for Disaster' and line 112 '*Medium and Hard Lumbridge and Draynor Tasks'. The list heading ('Required for') is not in the shown lines."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-inv-full"
+claim_hash = "66459b3549"
+result = "ok"
+detail = "void ~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/castle/Cook.kt lines 88-92: if (inventory.spaces < 2) the cook says \"Ah, I have some rewards for you but your inventory seems to be full.\" and questComplete() is not called. The else branch (lines 90-92) is the only path to questComplete(), which sets cooks_assistant to \"completed\" (line 122). So with fewer than 2 free spaces the quest stays open. Void is an undated gap-fill source, so the fact stays gap and needs a 2011 source."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "typo-foe"
+claim_hash = "0a187b4cf6"
+result = "wrong"
+detail = "void ~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/farm/GillieGroats.kt line 55: the \"foe Duke Horacio\" line is the player's line, player<Happy>(\"Most certainly! It's for the cook to make a cake foe Duke Horacio!\"), not Gillie's. Gillie's line at line 56 (\"Wow, it's quite an honour...\") has no typo. The claim places the typo in a Gillie dialogue line. Void is undated, so no source-late applies. MillieMiller.kt and MilkCow.kt were not checked because the claim is about Gillie's line only."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-flour"
+claim_hash = "fc94824d42"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28) lines 86-87: pick wheat in the field north-west of Fred the Farmer's farm; go north to Mill Lane Mill and talk to Millie Miller about extra fine flour; go up to the top floor, put the grain in the hopper and pull the lever; on the ground floor, with a pot in inventory, use it on the flour bin. wiki-flour revid 531379 has no full text in the dump and no lines shown; the claim is settled by wiki-quest."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-milk"
+claim_hash = "c3aed194ff"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28), dump line 79: 'Just left-click on the cow with a bucket in your inventory'; line 81: cow field east of River Lum, talk to Gillie Groats, her prized cow is east of her by the fence, bucket beside the cow. wiki-cow revid 548236 (2011-05-19), line 17: cow 'attached to a red rope east of Gillie Groats'. wiki-milk revid 558646 (2011-05-19), line 19: cow field 'located across River Lum near the Lumbridge Furnace'. Dates are as recorded in the spec; the dump files carry no timestamps."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-cow-not-on-quest"
+claim_hash = "4b8b2de429"
+result = "ok"
+detail = "wiki-cow revid 548236 (2011-05-19), line 17: 'The Prized dairy cow is only used during the Cook's Assistant quest.' ... 'You may not otherwise milk this cow.' (the lines shown were truncated; the sentence is in the full text)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spawn-bucket"
+claim_hash = "496e6ec820"
+result = "ok"
+detail = "wiki-cow revid 548236 (2011-05-19), line 17: 'There is a bucket respawn point near the [[Cow]].' The sentence sits in the Prized dairy cow article. The link target is the Cow race, not the prized cow, and no tile is given. Dated 2011-05-19 per the spec."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-egg"
+claim_hash = "f417ea5cd4"
+result = "ok"
+detail = "wiki-egg revid 556337 (2011-05-13), line 18: 'It is on the floor, but players cannot pick it up if they aren't doing the quest Cook's Assistant' and the item 'respawns at the Fred the Farmer's house chicken yard'. The pick-up is implied by the quest restriction, not stated outright. wiki-quest revid 526409 (2011-04-28), lines 91-92: one super large egg respawn at Fred's farm and one at the chicken farm north-east."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spawn-egg"
+claim_hash = "cd6e8a421c"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28), line 91: 'Fred the Farmer's farm ... There is one super large egg respawn here.' Line 92: 'The farm to the north-east of Lumbridge, east of the River Lum ... chicken farm on the west side of the path. There is one super large egg respawn in this farm.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "msg-egg-not-on-quest"
+claim_hash = "33674c43f5"
+result = "ok"
+detail = "wiki-egg revid 556337 (2011-05-13), line 18: 'players cannot pick it up if they aren't doing the quest Cook's Assistant, even with tele-grab. If a player tries, they will receive the message, \"You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.\"' The wording matches the claim exactly. 'tele-grab' is the wiki's name for Telekinetic Grab."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "journal"
+claim_hash = "5635b0b6da"
+result = "ok"
+detail = "void source (read from the working tree at ~/src/void; I did not confirm it is commit e235f58). game/src/main/kotlin/content/quest/free/cooks_assistant/CooksAssistant.kt: not started (else branch, lines 78-81) is 'I can start this quest by speaking to the Cook in the kitchen of Lumbridge Castle.'; in progress (started, lines 26-77) each given ingredient (cooks_assistant_milk/flour/egg == 1, lines 33-34, 43-44, 53-54) is written with the <str> tag, which is strikethrough; completed (lines 14-25) ends with 'QUEST COMPLETE!'. This is Void code, not 2011 evidence, so the spec's gap status still stands."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-items"
+claim_hash = "b80b6dc7e5"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28, before build 2011-05-23): line 26 says the cook needs 'a bucket of top-quality milk, a pot of fine flour and a super large egg'. Line 71 says he wants those items brought back. Line 79 says milking the cow needs 'a bucket' in inventory, line 87 says 'if you have a pot in your inventory, use it on the flour bin', and lines 64-65 list Bucket and Pot as required items."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "typo-foe"
+claim_hash = "c6942abc9c"
+result = "ok"
+detail = "void ~/src/void game/src/main/kotlin/content/area/misthalin/lumbridge/farm/GillieGroats.kt:55 has player<Happy>(\"Most certainly! It's for the cook to make a cake foe Duke Horacio!\"), so the code uses the 'foe' spelling. This only shows Void's line; the 2011 line is not established by any source here. MillieMiller.kt:26 uses 'Duke Horacio' without 'foe'; MilkCow.kt was not checked."
+checked = "2026-12-04"
+by = "haiku-5.5"

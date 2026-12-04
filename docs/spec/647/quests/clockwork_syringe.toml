@@ -127,7 +127,14 @@ id = "wiki-quest"
 kind = "wiki"
 ref = "A Clockwork Syringe, revid 517198"
 date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=517198"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517198"
+
+[[sources]]
+id = "wiki-questreq"
+kind = "wiki"
+ref = "Template:Questreq, revid 592591"
+date = "2011-04-30"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=592591"
 
 [[facts]]
 id = "varp-progress"
@@ -155,7 +162,15 @@ needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on
 [[facts]]
 id = "wiki-requirements"
 section = "requirements"
-claim = "Requirements: (Boosts cannot be used) (Boosts cannot be used) (Boosts cannot be used) (Boosts cannot be used)"
+claim = "Requirements: Quests: Rocking Out (which needs The Great Brain Robbery (which needs Recipe for Disaster (Freeing Pirate Pete); Creature of Fenkenstrain (which needs Priest in Peril; The Restless Ghost); Cabin Fever (which needs Pirate's Treasure; Rum Deal (which needs Zogre Flesh Eaters (which needs Druidic Ritual; Big Chompy Bird Hunting; Jungle Potion))))); 50 Dungeoneering; 61 Slayer; 62 Construction; 65 Summoning (Boosts cannot be used); 74 Smithing (Boosts cannot be used); 74 Thieving (Boosts cannot be used); 76 Defence (Boosts cannot be used)"
+sources = ["wiki-quest", "wiki-questreq"]
+status = "single"
+needs = "A dated recording, or a second dated source of a different kind."
+
+[[facts]]
+id = "wiki-recommended"
+section = "requirements"
+claim = "Recommended: Combat gear; Prayer potions; Super set or extreme set; Antipoison; Food; Ectophial"
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -163,7 +178,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 [[facts]]
 id = "wiki-items"
 section = "requirements"
-claim = "Items: Combat gear; Prayer potions; Super set or extreme set; Antipoison; Food; Ectophial"
+claim = "Items: None"
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -171,7 +186,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 [[facts]]
 id = "wiki-kills"
 section = "requirements"
-claim = "Kills: Defeat: Barrelchest Mk II, a level 188 foe that uses melee and ranged and can drain your Constitution. Kill/evade: Aggressive monsters ranging from level 65 to 91 in the Braindeath Island 'Rum'geon."
+claim = "Kills: Defeat: Barrelchest Mk II, a level 188 foe that uses melee and ranged and can drain your Constitution.; Kill/evade: Aggressive monsters ranging from level 65 to 91 in the Braindeath Island 'Rum'geon."
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -180,14 +195,6 @@ needs = "A dated recording, or a second dated source of a different kind."
 id = "wiki-start"
 section = "steps"
 claim = "Start: Enter the portal to your player-owned house"
-sources = ["wiki-quest"]
-status = "single"
-needs = "A dated recording, or a second dated source of a different kind."
-
-[[facts]]
-id = "step-walkthrough"
-section = "steps"
-claim = "{{Quest details |start=Enter the portal to your player-owned house |difficulty=Master |wdifficulty=4 |members=Yes |length=Long |requirements= (Boosts cannot be used) (Boosts cannot be used) (Boosts cannot be used) (Boosts cannot be used) |items=None Recommended: *Combat gear *Prayer potions *Super set or extreme set *Antipoison *Food *Ectophial |kills=Defeat: Barrelchest Mk II, a level 188 foe that uses melee and ranged and can drain your Constitution. Kill/evade: Aggressive monsters ranging from level 65 to 91 in the Braindeath Island 'Rum'geon. }}"
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -211,7 +218,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 [[facts]]
 id = "step-warning-bill-teach"
 section = "steps"
-claim = "Warning Bill Teach: Travel to Port Phasmatys and speak to Bill Teach in The Green Ghost or aboard his ship. Port Phasmatys may be quickly reached using an ectophial or using the fairy ring code A-L-Q. Players who do not have access to either method of transportation may charter a ship to the dock. Bill will tell you that something this important must be spoken of only in utmost privacy. He will direct you to Harpoon Joe's House of 'Rum' in Mos Le'Harmless. Required items: Zombie head Take Bill's ship from the dock in Port Phasmatys to Mos Le'Harmless and head to Harpoon Joe's pub, just north west from the bank. Sit in the chair in the corner of the room and ask Joe for a \"Long Drop\". When he asks if you're sure, tell him \"Aye, drop me.\", and he will drop you. thumb|right|250px|The chair in Joe's Pub that you have to ask for a Long Drop at. Bill Teach will be waiting for you in the basement of the pub. Talk to him and explain what happened in your player-owned house. When he asks for evidence, place the zombie head on the table. After a short discussion, he will hand you a teleport scroll and ask you to retrieve a twiblik night special from Captain Braindeath on Braindeath Island. Recommended items: Combat gear, food, prayer potions, antipoison, emergency teleport Exit the basement of the pub and use the teleport scroll's option to travel to Braindeath Island after preparing for combat. Note however that you will not be allowed to summon familiars or equip items to your helmet and cape slots for the next portion of the quest. After arriving on Braindeath Island, speak to Captain Braindeath and ask him for the twiblik night special. He will ruefully inform you that several of his workers have recently gone missing. Offer to find out what became of them, and he will suggest you look near the dungeon entrance near the volcano. As the dungeon is submerged, Captain Braindeath will give you a diving apparatus and a fishbowl helmet if you do not have one with you."
+claim = "Warning Bill Teach: Travel to Port Phasmatys and speak to Bill Teach in The Green Ghost or aboard his ship. Port Phasmatys may be quickly reached using an ectophial or using the fairy ring code A-L-Q. Players who do not have access to either method of transportation may charter a ship to the dock. Bill will tell you that something this important must be spoken of only in utmost privacy. He will direct you to Harpoon Joe's House of 'Rum' in Mos Le'Harmless. Required items: Zombie head Take Bill's ship from the dock in Port Phasmatys to Mos Le'Harmless and head to Harpoon Joe's pub, just north west from the bank. Sit in the chair in the corner of the room and ask Joe for a \"Long Drop\". When he asks if you're sure, tell him \"Aye, drop me.\", and he will drop you. Bill Teach will be waiting for you in the basement of the pub. Talk to him and explain what happened in your player-owned house. When he asks for evidence, place the zombie head on the table. After a short discussion, he will hand you a teleport scroll and ask you to retrieve a twiblik night special from Captain Braindeath on Braindeath Island. Recommended items: Combat gear, food, prayer potions, antipoison, emergency teleport Exit the basement of the pub and use the teleport scroll's option to travel to Braindeath Island after preparing for combat. Note however that you will not be allowed to summon familiars or equip items to your helmet and cape slots for the next portion of the quest. After arriving on Braindeath Island, speak to Captain Braindeath and ask him for the twiblik night special. He will ruefully inform you that several of his workers have recently gone missing. Offer to find out what became of them, and he will suggest you look near the dungeon entrance near the volcano. As the dungeon is submerged, Captain Braindeath will give you a diving apparatus and a fishbowl helmet if you do not have one with you."
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."

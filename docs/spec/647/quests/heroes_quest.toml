@@ -36,7 +36,14 @@ id = "wiki-quest"
 kind = "wiki"
 ref = "Heroes' Quest, revid 537017"
 date = "2011-05-12"
-url = "http://138.197.104.72:8090/index.php?oldid=537017"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=537017"
+
+[[sources]]
+id = "wiki-questreq"
+kind = "wiki"
+ref = "Template:Questreq, revid 592591"
+date = "2011-04-30"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=592591"
 
 [[sources]]
 id = "void-Necrovarus"
@@ -83,8 +90,8 @@ needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on
 [[facts]]
 id = "wiki-requirements"
 section = "requirements"
-claim = "Requirements: Note: Temporary boosts may be used to reach the skill level requirements."
-sources = ["wiki-quest"]
+claim = "Requirements: Quests:; Quests: 56 Quest points, Shield of Arrav, Lost City, Dragon Slayer, Merlin's Crystal, Druidic Ritual; Skills:; 53 Cooking (50 with Chef's Delight); 53 Fishing (48 with Admiral pie); 25 Herblore; 50 Mining (48 with Mature Dwarven Stout); 70 Agility (Optional, to use the Taverley dungeon shortcut); Note: Temporary boosts may be used to reach the skill level requirements."
+sources = ["wiki-quest", "wiki-questreq"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
 
@@ -99,7 +106,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 [[facts]]
 id = "wiki-kills"
 section = "requirements"
-claim = "Kills: Entrana Fire Bird (level 2); Grip (level 22) (Phoenix gang only, range); Jailer (level 47) (to obtain the Dusty key); Ice Queen (level 111); See Shield of Arrav for more information."
+claim = "Kills: Entrana Fire Bird (level 2); Grip (level 22) (Phoenix gang only, range); Jailer (level 47) (to obtain the Dusty key); Ice Queen (level 111); Note: You must have a partner who is the opposite gang member to you in order to finish the quest, and who must be able to start the quest, too - your partner may already have completed the quest!; See Shield of Arrav for more information."
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -108,14 +115,6 @@ needs = "A dated recording, or a second dated source of a different kind."
 id = "wiki-start"
 section = "steps"
 claim = "Start: Outside the Heroes' Guild, north of Taverley. Speak with Achietties."
-sources = ["wiki-quest"]
-status = "single"
-needs = "A dated recording, or a second dated source of a different kind."
-
-[[facts]]
-id = "step-walkthrough"
-section = "steps"
-claim = "{{Quest details | description = Prove you are worthy to enter the Heroes' Guild. To prove your status as a hero you will need to obtain a number of items. There are many challenges standing between you and these items. | released = 27 February 2002 | update = Latest RuneScape News (27 February 2002) | start = Outside the Heroes' Guild, north of Taverley. Speak with Achietties. | wdifficulty=3 |difficulty = Experienced | length = Medium – Long | members = Yes | requirements = Quests: Skills: (50 with Chef's Delight) (48 with Admiral pie) (48 with Mature Dwarven Stout) (Optional, to use the Taverley dungeon shortcut) * Note: Temporary boosts may be used to reach the skill level requirements. | items = * Fishing rod * Fishing bait * Harralander Potion (unf) * Pickaxe * Anti-dragon shield (for when in Taverley Dungeon) * Ice gloves (obtained during quest) * Dusty key (obtained during the quest) or 70 agility using the obstacle pipe (can use boost) * For Black Arm Gang members: Black full helmet, Black platebody, and Black platelegs * For Phoenix Gang members: any bow and any arrows or crossbow and bolts or Mage equipment * Food (preferably high-healing); Swordfish or higher recommended. *30 coins for the trip to Karamja, though it is not neccesary for players with the Ring of Charos (a). | kills = * Entrana Fire Bird (level 2) * Grip (level 22) (Phoenix gang only, range) * Jailer (level 47) (to obtain the Dusty key) * Ice Queen (level 111) Note: You must have a partner who is the opposite gang member to you in order to finish the quest, and who must be able to start the quest, too - your partner may already have completed the quest! * See Shield of Arrav for more information. }}"
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
@@ -235,10 +234,10 @@ needs = "A dated recording, or a second dated source of a different kind."
 [[facts]]
 id = "reward-6"
 section = "rewards"
-claim = "3,075 Skill = defence Experience"
+claim = "3,075 defence Experience"
 sources = ["wiki-quest"]
 status = "single"
-note = "IMPL GAP?: no inv_add(inv, *, 3075) in the quest's scripts"
+note = "IMPL GAP: no stat_advance(defence, 30750)"
 needs = "A dated recording, or a second dated source of a different kind."
 
 [[facts]]

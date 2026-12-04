@@ -36,7 +36,7 @@ id = "wiki-quest"
 kind = "wiki"
 ref = "Witch's Potion, revid 561677"
 date = "2011-04-18"
-url = "http://138.197.104.72:8090/index.php?oldid=561677"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561677"
 
 [[sources]]
 id = "void-Hetty"
@@ -68,9 +68,17 @@ status = "settled"
 impl = "content/647/scripts/quests/quest_hetty/scripts/quest_hetty.rs2:9"
 
 [[facts]]
+id = "status-miniquest"
+section = "other"
+claim = "A miniquest, not a quest: the page is in Category:Miniquests; it says \"As of Thursday, 24 June 2010, this quest and Sheep Shearer were retired as quests to become miniquests.\""
+sources = ["wiki-quest"]
+status = "single"
+needs = "A dated recording, or a second dated source of a different kind."
+
+[[facts]]
 id = "req-members"
 section = "requirements"
-claim = "Free-to-play quest."
+claim = "Free-to-play miniquest."
 sources = ["wiki-quest"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."

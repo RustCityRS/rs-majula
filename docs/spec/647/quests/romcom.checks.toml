@@ -5,3 +5,155 @@ result = "unresolved"
 detail = "Neither alternative is the whole answer. wiki Gunnar's Ground revid 535977 (2011-05-21) line 101: '5 Quest points (only if Romeo and Juliet has not been completed)'; lines 18, 118, 121: players who completed Romeo and Juliet get no quest points, but the completion scroll still says 5. Cache all.quest [romcom] has questpoints=0, consistent with the 5 points being granted by the quest script on that condition rather than by the quest config. wiki Quest point revid 548822 (2011-05-14): free players reach 43 quest points with Gunnar's Ground. Spec should read: 5 quest points unless Romeo and Juliet was completed (then 0, scroll still shows 5); questpoints=0 in the cache."
 checked = "2026-12-04"
 by = "opus-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "13b8a221c9"
+result = "ok"
+detail = "revid 535977 (2011-05-21, before build 2011-05-23): line 8 '| members = No', line 39 '|members= No', line 138 'third free to play quest released since the start of RuneScape 2'. Category line 151 'Free-to-play quests'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "revid 535977 (2011-05-21): line 40 '|requirements = {{Skillreq|Crafting|5}}'. The source lists a Crafting level 5 requirement; the claim gives no requirement."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "d2c2737572"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 41 '|items= *[[Chisel]] (obtained during quest)'; line 43 'Amulet of glory (Charged, to quickly teleport to Edgeville)'. The source files the amulet under 'Optional items:' (line 42); the claim does not say required."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "84382ecd95"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 44 '|kills= None'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "29358a62a2"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 35 '|start= Speak to Dororan at the Gunnarsgrunn gate'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-getting-the-ring"
+claim_hash = "d51bab457a"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 49 (Dororan east of Barbarian Village near fishing spot, Gudrun, gold ring from Jeffery in Edgeville, love poem scroll); line 51 (speak to Jeffery near furnace, Amulet of glory / Home Teleport / Paddewwa Teleport / canoe / walk north, trade scroll for gold ring, return ring, engrave 'Gudrun the fair, Gudrun the fiery', chisel, show Gudrun); line 53 (chisel from him or Edgeville general store for 14gp)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-promoting-the-courtship"
+claim_hash = "e10811f454"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 57 matches the claim: Gudrun south-west of the mine, do not reveal dwarf, Gunthor in longhall refuses outsider, praises Gunnar founder of Gunnarsgrunn, return to Gudrun who suggests asking 'your mystery man' (Dororan)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-poem"
+claim_hash = "ef2dc7a171"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 60 matches the claim: Dororan writes poem to Gunthor praising Gunnar, gets stuck, asks for help; trial-and-error word game, first choices incorrect, different words after a choice, for all 3 parts."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-solution"
+claim_hash = "5665141822"
+result = "ok"
+detail = "revid 535977 (2011-05-21): line 62 'The answers are as follows:', line 63 '*Stray', line 64 '*Threat', line 65 '*Swept to war'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-gunnar-ground"
+claim_hash = "486bbd1a02"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), wikitext lines 70-83 'Gunnar ground' block. All 14 poem lines match the claim word for word, including 'Gunthor's peace' at line 83."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-sending-the-poem"
+claim_hash = "ae381f86c6"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), lines 86 and 88. Line 86 gives the poem handover, Gudrun reading it to Gunthor, the cutscene where Gunthor accepts the settlement, the Gudrun/Dororan hug cutscene, and talking to Dororan to complete. Line 88 gives the post-quest Juliet's house, engraving for up to 32K Crafting, and the 42 Crafting condition."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "330225e4b2"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 101: '* 300 Crafting experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "bed3ffb5a2"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 102: 'Antique lamp granting 200xp in a chosen skill over 5'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "6537e70c9f"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 103: 'Swanky boots'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "7e7db5a5e7"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 104: 'Ability to get further Crafting tasks from Dororan (requiring up to level 90 Crafting, boosts allowed)'. Lines 107 and 110 support the level 90 and boosts context."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "410669f7ce"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 57: Gudrun 'will suggest asking if your mystery man ([[Dororan]]) has an idea'. The quoted phrase 'your mystery man' appears verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "d3be114b1e"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977, dated 2011-05-21 (before build date 2011-05-23). Line 40: |requirements = {{Skillreq|Crafting|5}} (renders as 5 Crafting)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "5c01eaa679"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977, dated 2011-05-21 (before build date 2011-05-23). Line 41: |items= *[[Chisel]] (obtained during quest). Line 42: '''Optional items:'''. Line 43: *[[Amulet of glory]] (Charged, to quickly teleport to Edgeville)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-promoting-the-courtship"
+claim_hash = "408224d3fb"
+result = "ok"
+detail = "wiki Gunnar's Ground revid 535977 (2011-05-21, before build 2011-05-23), line 57 of the full text. The wikitext says the same as the claim: speak to Gudrun SW of the mine, don't tell her Dororan is a dwarf, she says her father Gunthor won't allow an outsider relationship, talk to Gunthor in the longhall, he refuses and praises Gunnar, founder of Gunnarsgrunn, return to Gudrun, she suggests asking 'your mystery man' (Dororan) for an idea."
+checked = "2026-12-04"
+by = "haiku-5.5"

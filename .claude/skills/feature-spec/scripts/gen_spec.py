@@ -35,8 +35,8 @@ C647 = ROOT / "content/647"
 UNPACK = C647 / "scripts/_unpack"
 VOID = pathlib.Path.home() / "src/void"
 CACHE_DIR = pathlib.Path.home() / ".cache/majula-spec"
-API = "http://138.197.104.72:8090/api.php"
-WIKI_URL = "http://138.197.104.72:8090/index.php?oldid="
+API = "https://wiki.runescape.tylertelis.com/api.php"
+WIKI_URL = "https://wiki.runescape.tylertelis.com/index.php?oldid="
 CUTOFF = "2011-05-23"
 
 _spec = importlib.util.spec_from_file_location("spec_check", HERE / "spec_check.py")
@@ -75,7 +75,9 @@ def wiki_page(title):
     if "revisions" not in p:
         return None
     r = p["revisions"][0]
-    return p["title"], r["revid"], r["timestamp"][:10], r["slots"]["main"]["content"]
+    # a skill icon written over several lines ({{Skill clickpic\n|Skill = Strength\n}}) breaks line parsing
+    text = re.sub(r"\{\{\s*Skill clickpic\s*\|\s*(?:Skill\s*=\s*)?([^{}|]+?)\s*\}\}", r"{{Skill clickpic|\1}}", r["slots"]["main"]["content"])
+    return p["title"], r["revid"], r["timestamp"][:10], text
 
 
 QUEST_CONSTANTS = (C647 / "scripts/general/configs/quest.constant").read_text(errors="replace") \
@@ -114,9 +116,56 @@ def floor_number(m):
     return ordinal(n - 1) + " floor"
 
 
+def drop_files(s):
+    """Remove [[File:...]] and [[Image:...]] links whole, captions with nested links included."""
+    out, k = [], 0
+    for m in re.finditer(r"\[\[\s*(?:File|Image):", s, re.I):
+        if m.start() < k:
+            continue
+        out.append(s[k:m.start()])
+        depth, j = 0, m.start()
+        while j < len(s):
+            if s.startswith("[[", j):
+                depth += 1; j += 2
+            elif s.startswith("]]", j):
+                depth -= 1; j += 2
+                if depth == 0:
+                    break
+            else:
+                j += 1
+        k = j
+    return "".join(out) + s[k:]
+
+
+def drop_template(s, name, repl=""):
+    """Replace every {{name ...}} call whole (nested templates included) with repl."""
+    out, k = [], 0
+    for m in re.finditer(r"\{\{\s*" + re.escape(name) + r"\s*[|}:]", s, re.I):
+        if m.start() < k:
+            continue
+        out.append(s[k:m.start()] + repl)
+        depth, j = 0, m.start()
+        while j < len(s):
+            if s.startswith("{{", j):
+                depth += 1; j += 2
+            elif s.startswith("}}", j):
+                depth -= 1; j += 2
+                if depth == 0:
+                    break
+            else:
+                j += 1
+        k = j
+    return "".join(out) + s[k:]
+
+
 def strip_wiki(s):
-    s = re.sub(r"\[\[File:[^\]]*(\[\[[^\]]*\]\][^\]]*)*\]\]", "", s)
+    s = drop_files(s)
+    # live Grand Exchange prices and sums of them: today's numbers, not 2011's
+    for t in ("formatnum", "#expr", "GEPrice"):
+        s = drop_template(s, t, "[GE price]")
     s = re.sub(r"\{\{Skill clickpic\|([^}|]+)[^}]*\}\}", r"\1", s)
+    # Template:Skillreq, revid 594342 (2010-12-10): "{{{2}}} {{Skill clickpic|{{{1}}}}} [[{{{1}}}]]"
+    s = re.sub(r"\{\{\s*Skillreq\s*\|\s*([^|}]+?)\s*\|\s*([^|}]+?)\s*(?:\|[^{}]*)?\}\}", r"\2 \1", s, flags=re.I)
     s = re.sub(r"\{\{\s*FloorNumber\s*(?:\|([^{}]*))?\}\}", floor_number, s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
@@ -167,6 +216,42 @@ def sections(text):
     for i in range(1, len(parts), 3):
         out.append((len(parts[i]), parts[i + 1], parts[i + 2]))
     return out
+
+
+def questreq(name):
+    """Template:Questreq (newest revision before the cutoff): the quest list its #switch shows for
+    `name`, flattened in page order, or None when the template has no entry for it."""
+    page = wiki_page("Template:Questreq")
+    if not page:
+        return None, None, ""
+    m = re.search(r"^\|" + re.escape(name) + r"\s*=(.*?)(?=^\|[^-*:\n][^=\n]*=|^\}\})", page[3], re.M | re.S)
+    if not m:
+        return None, page, ""
+    # ":*" bullets, and the odd bare "*" one (Fairy Tale I's Lost City), which still renders as a bullet
+    items = [(len(d), strip_wiki(x)) for d, x in re.findall(r"^:?(\*+)\s*(.+)$", m.group(1), re.M)]
+    items = [(d, n) for d, n in items if n]
+    return [n for _, n in items], page, render_tree(items)
+
+
+def render_tree(items):
+    """The template's nesting in words: a sub-bullet is a requirement of the bullet above it.
+    [(1, A), (2, B), (3, C), (1, D)] -> "A (which needs B (which needs C)), D"."""
+    def walk(i, depth):
+        out = []
+        while i < len(items) and items[i][0] >= depth:
+            d, n = items[i]
+            i += 1
+            if i < len(items) and items[i][0] > d:
+                sub, i = walk(i, items[i][0])
+                n += f" (which needs {'; '.join(sub)})"
+            out.append(n)
+        return out, i
+    return ", ".join(walk(0, items[0][0])[0]) if items else ""
+
+
+def value_lines(v):
+    """An infobox value one line per entry: bullets and plain lines alike, wiki markup stripped."""
+    return [x for x in (strip_wiki(re.sub(r"^[*:#]+\s*", "", ln)) for ln in v.splitlines()) if x]
 
 
 def bullets(body):
@@ -417,6 +502,12 @@ def gen_quest(debugname, C):
         w = S.src("wiki-quest", kind="wiki", ref=f"{title}, revid {revid}", date=date, url=f"{WIKI_URL}{revid}")
         info = {**template(text, "Infobox quest"), **template(text, "Quest details")}
         wm = info.get("members", "").strip().lower()
+        # a quest retired to a miniquest (Witch's Potion, Sheep Shearer: 24 June 2010) says so on its page
+        mini = re.search(r"\[\[\s*Category\s*:\s*Miniquests\s*[\]|]", text, re.I)
+        if mini:
+            said = re.search(r"[^.\n]*\b(?:bec[oa]me|discontinued)\b[^.\n]*(?:mini)?quests?\b[^.\n]*\.", text, re.I)
+            S.fact("status-miniquest", "other", "A miniquest, not a quest: the page is in Category:Miniquests"
+                   + (f'; it says "{strip_wiki(said.group(0)).lstrip("*#: ")}"' if said else "."), [w])
         if wm in ("yes", "no"):
             feature["members"] = wm == "yes"
             if members_cache and wm == "no":
@@ -426,13 +517,44 @@ def gen_quest(debugname, C):
             elif members_cache:
                 S.fact("req-members", "requirements", "Members quest.", [cq, w])
             else:
-                S.fact("req-members", "requirements", "Members quest." if wm == "yes" else "Free-to-play quest.", [w],
+                kind = "miniquest" if mini else "quest"
+                S.fact("req-members", "requirements", f"Members {kind}." if wm == "yes" else f"Free-to-play {kind}.", [w],
                        needs="A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag.")
         for key, sec in (("requirements", "requirements"), ("items", "requirements"), ("kills", "requirements"), ("start", "steps")):
             v = info.get(key, "").strip()
-            if v:
-                parts = bullets(v) or [strip_wiki(v)]
-                S.fact(f"wiki-{key}", sec, f"{key.capitalize()}: " + "; ".join(parts), [w])
+            if not v:
+                continue
+            srcs = [w]
+            if key == "items":
+                # a "Recommended:" line starts a second list in the same value
+                v, *rest = re.split(r"^\W*recommended(?: items)?\W*$", v, maxsplit=1, flags=re.I | re.M)
+                rec = rest[0] if rest else ""
+                if value_lines(rec):
+                    S.fact("wiki-recommended", sec, "Recommended: " + "; ".join(value_lines(rec)), [w])
+            kw = {}
+            if key == "requirements":
+                for qm in re.finditer(r"\{\{\s*Questreq\s*\|\s*([^|}]+?)\s*(?:\|[^{}]*)?\}\}", v, re.I):
+                    qs, tpage, tree = questreq(qm.group(1))
+                    ext = [x for x in value_lines(info.get("extendedreq", "")) if not re.match(r"\d", x)]
+                    if ext:
+                        # the page's own flattened list (Quest details |extendedReq=), next to the template's
+                        S.fact("wiki-extendedreq", sec, "Quests (the page's extendedReq list): " + ", ".join(ext), [w])
+                        qnorm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+                        tq = {qnorm(x) for x in qs or []}
+                        only_page = [x for x in ext if qnorm(x) not in tq]
+                        only_tpl = [x for x in qs or [] if qnorm(x) not in {qnorm(y) for y in ext} and not re.match(r"\d", x)]
+                        if only_page or only_tpl:
+                            kw["note"] = ("The page's extendedReq list differs from Template:Questreq."
+                                          + (f" Only on the page: {', '.join(only_page)}." if only_page else "")
+                                          + (f" Only in the template: {', '.join(only_tpl)}." if only_tpl else ""))
+                    if qs:
+                        srcs.append(S.src("wiki-questreq", kind="wiki", ref=f"{tpage[0]}, revid {tpage[1]}",
+                                          date=tpage[2], url=f"{WIKI_URL}{tpage[1]}"))
+                    shown = "Quests: " + tree if qs else f"Quests: the Questreq list for {qm.group(1)} (no entry found)"
+                    v = v.replace(qm.group(0), shown)
+            parts = value_lines(v)
+            if parts:
+                S.fact(f"wiki-{key}", sec, f"{key.capitalize()}: " + "; ".join(parts), srcs, **kw)
         secs = sections(text)
         in_walk, walk_text = False, []
         for lvl, head, body in secs:
@@ -441,6 +563,8 @@ def gen_quest(debugname, C):
                 in_walk = h in ("walkthrough", "quick guide")
             if in_walk:
                 walk_text.append(body)
+                # the Quest details box has its own wiki-* facts; keep it out of the step text
+                body = drop_template(body, "Quest details")
             if h in ("rewards", "reward"):
                 for b in bullets(body):
                     m_qp = re.match(r"^(\d+) Quest Points?", b, re.I)
@@ -485,12 +609,22 @@ def gen_quest(debugname, C):
                     S.fact("required-for", "other", f"Required for: {b}", [w])
             elif in_walk and lvl >= 3:
                 claim = strip_wiki(body)
+                # headings can hold links, files and templates too: ====[[Sir Leye]]====
+                shead = strip_wiki(head) or head
                 if claim:
-                    S.fact("step-" + re.sub(r"[^a-z0-9]+", "-", h).strip("-")[:40], "steps", f"{head}: {claim}", [w])
+                    S.fact("step-" + re.sub(r"[^a-z0-9]+", "-", shead.lower()).strip("-")[:40], "steps", f"{shead}: {claim}", [w])
             elif in_walk and lvl == 2 and strip_wiki(body):
                 S.fact("step-walkthrough", "steps", strip_wiki(body), [w])
         # quoted game messages in the walkthrough (trivia and history quotes are not game text)
-        for msg in sorted(set(re.findall(r'"([^"\n]{15,240})"', "\n".join(walk_text)))):
+        quoted = set()
+        for ln in "\n".join(walk_text).splitlines():
+            if re.match(r"\s*(\{\||\||!)", ln) or "style=" in ln:  # table markup, not game text
+                continue
+            for qm in re.finditer(r'"([^"\n]{15,240})"', ln):
+                if re.search(r"(latin|translat\w*|means?)\W*(for|as)?\W*$", ln[:qm.start()], re.I):
+                    continue  # an English rendering of the line, not the line itself
+                quoted.add(qm.group(1))
+        for msg in sorted(quoted):
             m = strip_wiki(msg)
             impl = next((f"{rel(p)}:{i}" for p, ls in code.items() for i, l in enumerate(ls, 1) if norm(m) in norm(l)), "")
             kw = {"impl": impl} if impl else ({"note": "IMPL GAP?: not found in the quest's scripts"} if files else {})
