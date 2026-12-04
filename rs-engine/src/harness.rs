@@ -777,6 +777,13 @@ impl Engine {
         self.harness_login_with(username, Some(profile))
     }
 
+    /// A save as [`harness_login_returning`](Self::harness_login_returning)
+    /// logs in with, for tests of what is done to a save (the admin API's
+    /// offline edits), so they don't build a profile field by field.
+    pub fn harness_returning_profile(&self) -> Option<PlayerProfile> {
+        self.returning_profile(CoordGrid::new(3094, 0, 3106), None)
+    }
+
     /// A save at `coord` with `exit`, of a player past the tutorial with
     /// default appearance and empty inventories.
     fn returning_profile(
