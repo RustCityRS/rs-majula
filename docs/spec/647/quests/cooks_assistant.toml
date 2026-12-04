@@ -1,0 +1,1599 @@
+# Cook's Assistant at 647 (May 2011): what the game did, fact by fact, with sources.
+# Rules: .claude/skills/feature-spec/SKILL.md. Check: python3 .claude/skills/feature-spec/scripts/spec_check.py <this file>
+# The cache is the truth for what it holds; this file points at cache keys instead of copying them.
+
+[feature]
+id = "quest-cooks-assistant"
+name = "Cook's Assistant"
+category = "quest"
+members = false
+build_date = "2011-05-23"
+status = "draft"
+code = "content/647/scripts/quests/quest_cook/scripts"
+summary = "The 15 December 2009 rework: the Lumbridge cook needs a super large egg, top-quality milk and extra fine flour for the Duke's birthday cake."
+
+# ---------- sources ----------
+[[sources]]
+id = "cache-quest"
+kind = "cache"
+ref = "quest:cook_quest"
+note = "questpoints=1, masterquestvarp=cookquest,1,2, no members flag"
+
+[[sources]]
+id = "cache-varp-cookquest"
+kind = "cache"
+ref = "varp:cookquest"
+
+[[sources]]
+id = "cache-varp-milk"
+kind = "cache"
+ref = "varp:cookquest_milk"
+
+[[sources]]
+id = "cache-varp-flour"
+kind = "cache"
+ref = "varp:cookquest_flour"
+
+[[sources]]
+id = "cache-varp-egg"
+kind = "cache"
+ref = "varp:cookquest_egg"
+
+[[sources]]
+id = "cache-varp-millie"
+kind = "cache"
+ref = "varp:cookquest_millie"
+
+[[sources]]
+id = "cache-obj-egg"
+kind = "cache"
+ref = "obj:cook_egg"
+
+[[sources]]
+id = "cache-obj-milk"
+kind = "cache"
+ref = "obj:cook_milk"
+
+[[sources]]
+id = "cache-obj-flour"
+kind = "cache"
+ref = "obj:cook_flour"
+
+[[sources]]
+id = "cache-obj-manual"
+kind = "cache"
+ref = "obj:cookrange_manual"
+
+[[sources]]
+id = "cache-loc-cow"
+kind = "cache"
+ref = "loc:prized_dairy_cow"
+
+[[sources]]
+id = "cache-npc-cook"
+kind = "cache"
+ref = "npc:cook"
+
+[[sources]]
+id = "cache-npc-gillie"
+kind = "cache"
+ref = "npc:gillie_the_milkmaid"
+
+[[sources]]
+id = "cache-npc-millie"
+kind = "cache"
+ref = "npc:millie_the_miller"
+
+[[sources]]
+id = "wiki-quest"
+kind = "wiki"
+ref = "Cook's Assistant, revid 526409"
+date = "2011-04-28"
+url = "http://138.197.104.72:8090/index.php?oldid=526409"
+
+[[sources]]
+id = "wiki-egg"
+kind = "wiki"
+ref = "Super large egg, revid 556337"
+date = "2011-05-13"
+url = "http://138.197.104.72:8090/index.php?oldid=556337"
+
+[[sources]]
+id = "wiki-milk"
+kind = "wiki"
+ref = "Top-quality milk, revid 558646"
+date = "2011-05-19"
+url = "http://138.197.104.72:8090/index.php?oldid=558646"
+
+[[sources]]
+id = "wiki-flour"
+kind = "wiki"
+ref = "Extra fine flour, revid 531379"
+date = "2011-05-19"
+url = "http://138.197.104.72:8090/index.php?oldid=531379"
+
+[[sources]]
+id = "wiki-cow"
+kind = "wiki"
+ref = "Prized dairy cow, revid 548236"
+date = "2011-05-19"
+url = "http://138.197.104.72:8090/index.php?oldid=548236"
+
+[[sources]]
+id = "rec-20110520"
+kind = "recording"
+ref = "unknown"
+date = "2011-05-20"
+note = "Cited in quest_cook.rs2 comments (82.1s, 83.4s, 84-86s, 88.1s, 91.1s, 395.1-399.5s, 404s); the video id is not in the repo. Find it, then set ref."
+
+[[sources]]
+id = "rec-A-JAsglDtjE"
+kind = "recording"
+ref = "A-JAsglDtjE"
+date = "2011-05-23"
+url = "https://www.youtube.com/watch?v=A-JAsglDtjE"
+note = "Quest complete scroll at 211s, task message at 213s, as cited in quest_cook.rs2. Not yet re-watched for this spec."
+
+[[sources]]
+id = "void-cook"
+kind = "void"
+ref = "~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/castle/Cook.kt"
+
+[[sources]]
+id = "void-farm"
+kind = "void"
+ref = "~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/farm/GillieGroats.kt, lumbridge/windmill/MillieMiller.kt, content/entity/obj/MilkCow.kt"
+
+[[sources]]
+id = "void-journal"
+kind = "void"
+ref = "~/src/void@e235f58 CooksAssistant quest journal"
+
+# ---------- facts ----------
+[[facts]]
+id = "req-f2p"
+section = "requirements"
+claim = "Free-to-play quest, no skill or quest requirements, worth 1 quest point."
+sources = ["cache-quest", "wiki-quest"]
+status = "settled"
+
+[[facts]]
+id = "req-items"
+section = "requirements"
+claim = "Items needed: a bucket and a pot (for the milk and the flour)."
+sources = ["wiki-quest"]
+status = "single"
+needs = "A dated recording or Wayback quest guide (RuneHQ) before 2011-05-23."
+
+[[facts]]
+id = "varp-progress"
+section = "varps"
+claim = "Progress is varp cookquest: 0 not started, 1 started, 2 complete (masterquestvarp cookquest,1,2). It is transmitted to the client."
+sources = ["cache-quest", "cache-varp-cookquest"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:52"
+
+[[facts]]
+id = "varp-ingredients"
+section = "varps"
+claim = "Each ingredient handed in is kept in its own perm varp: cookquest_milk, cookquest_flour, cookquest_egg. Talking to Millie about the flour sets cookquest_millie."
+sources = ["cache-varp-milk", "cache-varp-flour", "cache-varp-egg", "cache-varp-millie"]
+status = "settled"
+note = "The cache gives the varps and their scope; which action sets each one is read from their names and from the code."
+
+[[facts]]
+id = "step-start"
+section = "steps"
+claim = "Start by talking to the Cook in the kitchen of Lumbridge Castle."
+sources = ["wiki-quest", "rec-20110520"]
+status = "settled"
+note = "rec-20110520 has an unknown id, so it counts as a dated source, not a top one."
+
+[[facts]]
+id = "step-map-markers"
+section = "steps"
+claim = "Asking the cook where to find the ingredients marks places on the world map in red."
+sources = ["wiki-quest", "rec-20110520"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:65"
+note = "IMPL GAP: the code only says the line; nothing marks the world map. How 647 drew the marks (map elements, varp/varbit) is not yet found."
+
+[[facts]]
+id = "step-milk"
+section = "steps"
+claim = "Top-quality milk: talk to Gillie Groats in the Lumbridge cow field (across the River Lum, by the furnace), then milk the prized dairy cow, tied with a red rope east of Gillie, using a bucket."
+sources = ["wiki-quest", "wiki-milk", "wiki-cow"]
+status = "single"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:40"
+needs = "A recording of the milking (messages, animation) before 2011-05-23."
+
+[[facts]]
+id = "loc-cow"
+section = "locs"
+claim = "The prized dairy cow's options are Milk and (members) Steal-cowbell; it forces the approach from the east."
+sources = ["cache-loc-cow"]
+status = "settled"
+
+[[facts]]
+id = "step-cow-not-on-quest"
+section = "steps"
+claim = "The prized dairy cow can't be milked except during the quest."
+sources = ["wiki-cow"]
+status = "single"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:45"
+needs = "The exact message from a recording."
+note = "IMPL BUG: when %cookquest ! 1 the code shows its mesbox but has no return, so the player still milks the cow."
+
+[[facts]]
+id = "spawn-bucket"
+section = "spawns"
+claim = "A bucket respawns near the prized dairy cow."
+sources = ["wiki-cow"]
+status = "single"
+needs = "The tile, from a recording or a second source."
+
+[[facts]]
+id = "step-flour"
+section = "steps"
+claim = "Extra fine flour: pick wheat in the field north-west of Fred the Farmer's, talk to Millie Miller in Mill Lane Mill about extra fine flour, put the grain in the top-floor hopper, pull the lever, then take the flour from the ground-floor bin with a pot."
+sources = ["wiki-quest", "wiki-flour"]
+status = "single"
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:70"
+needs = "A recording of the mill steps and their messages."
+
+[[facts]]
+id = "step-egg"
+section = "steps"
+claim = "Super large egg: picked up from the ground in a chicken pen."
+sources = ["wiki-quest", "wiki-egg"]
+status = "single"
+needs = "A recording of the pick-up."
+
+[[facts]]
+id = "spawn-egg"
+section = "spawns"
+claim = "Super large egg spawns: one at Fred the Farmer's chicken pen and one at the chicken farm north-east, east of the River Lum."
+sources = ["wiki-quest"]
+status = "single"
+impl = "content/647/maps/o50_51.jm2:6"
+needs = "The tiles, from recordings. wiki-egg names only Fred's pen; the second spawn rests on wiki-quest alone."
+note = "The map has cook_egg at 0 27 35 of o50_51 and 0 55 12 of o49_51 (delay=100); their source is not recorded."
+
+[[facts]]
+id = "msg-egg-not-on-quest"
+section = "messages"
+claim = "Picking up the egg off the quest (even with Telekinetic Grab) fails with: \"You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.\""
+sources = ["wiki-egg"]
+status = "single"
+needs = "A recording of the message."
+note = "IMPL GAP: no script in content/647 has this message."
+
+[[facts]]
+id = "items-quest-objs"
+section = "items"
+claim = "The three quest items are the cache objs cook_egg, cook_milk and cook_flour (names, examines, destroy text and quest link from the cache)."
+sources = ["cache-obj-egg", "cache-obj-milk", "cache-obj-flour"]
+status = "settled"
+
+[[facts]]
+id = "npcs-talk"
+section = "npcs"
+claim = "The Cook, Gillie Groats and Millie Miller each have Talk-to as their first option."
+sources = ["cache-npc-cook", "cache-npc-gillie", "cache-npc-millie"]
+status = "settled"
+
+[[facts]]
+id = "step-handin"
+section = "steps"
+claim = "Ingredients can be handed to the cook one at a time; the cook keeps track of which are given and the journal strikes them through."
+sources = ["cache-varp-milk", "cache-varp-flour", "cache-varp-egg"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:67"
+note = "The cache settles that each ingredient has its own varp; the hand-in lines come from Void and are in [[dialogue]]."
+
+[[facts]]
+id = "reward-qp"
+section = "rewards"
+claim = "1 quest point."
+sources = ["cache-quest"]
+status = "settled"
+
+[[facts]]
+id = "reward-xp"
+section = "rewards"
+claim = "300 Cooking XP."
+sources = ["wiki-quest", "rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:252"
+
+[[facts]]
+id = "reward-coins"
+section = "rewards"
+claim = "500 coins."
+sources = ["wiki-quest", "rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:254"
+
+[[facts]]
+id = "reward-sardines"
+section = "rewards"
+claim = "20 sardines, noted."
+sources = ["wiki-quest", "rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:255"
+
+[[facts]]
+id = "reward-range"
+section = "rewards"
+claim = "Use of the cook's range in Lumbridge Castle (lower burn chance); before completion the cook stops you with \"Hey! Who said you could use that?\"."
+sources = ["wiki-quest", "rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:263"
+note = "The range-blocking line itself is Void's; see dialogue."
+
+[[facts]]
+id = "reward-scroll"
+section = "interfaces"
+claim = "The quest complete scroll shows a cake and lists: 300 Cooking XP, 500 coins, 20 sardines, Access to the cook's range."
+sources = ["rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:258"
+note = "From the existing code comment (211s); re-watch to confirm the exact list text and the cake."
+
+[[facts]]
+id = "reward-task"
+section = "rewards"
+claim = "Completing the quest completes Task 348, Cook's Assistant: \"You have completed the Task 'Cook's Assistant'!\""
+sources = ["rec-A-JAsglDtjE"]
+status = "settled"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:261"
+note = "From the existing code comment (213s); re-watch to confirm."
+
+[[facts]]
+id = "reward-manual"
+section = "items"
+claim = "After the quest the cook can give the cook's range manual (cookrange_manual)."
+sources = ["cache-obj-manual"]
+status = "settled"
+note = "The cache proves the item exists; when and how the cook hands it over is Void's dialogue."
+
+[[facts]]
+id = "reward-inv-full"
+section = "rewards"
+claim = "With fewer than 2 free inventory slots the cook says the rewards can't be given and the quest stays open."
+sources = ["void-cook"]
+status = "gap"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:106"
+needs = "Any 2011 source; otherwise it stays Void's."
+
+[[facts]]
+id = "unlocks"
+section = "other"
+claim = "Required for Recipe for Disaster and for the Medium and Hard Lumbridge & Draynor Tasks."
+sources = ["wiki-quest"]
+status = "single"
+needs = "The task and quest requirement lists from the cache (enums/structs) to settle this."
+
+[[facts]]
+id = "journal"
+section = "journal"
+claim = "The quest journal text for not started, in progress (each given ingredient struck through) and complete."
+sources = ["void-journal"]
+status = "gap"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_journal.rs2:4"
+needs = "Recording frames of the journal at each stage before 2011-05-23."
+
+[[facts]]
+id = "typo-foe"
+section = "dialogue"
+claim = "Gillie dialogue line says \"foe Duke Horacio\" (Void's spelling); 2011's line is not known."
+sources = ["void-farm"]
+status = "gap"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:17"
+needs = "A recording of the Gillie conversation; until then it may be Void's typo for \"for\"."
+
+# ---------- dialogue ----------
+# Stubs made with extract_dialogue.py from the code, then sources and status set per the rules.
+# "gap" = Void's text with no 2011 source yet; "single" = also matched in rec-20110520 (unknown id).
+
+[[dialogue]]
+id = "cook-001"
+speaker = "choice"
+text = "What's wrong? | Can you make me a cake? | You don't look very happy. | Nice hat!"
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:8"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-002"
+speaker = "player"
+expression = "happy"
+text = "Can you make me a cake?"
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:12"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-003"
+speaker = "cook"
+expression = "sad"
+text = "*sniff* Don't talk to me about cakes..."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:13"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-004"
+speaker = "player"
+expression = "neutral"
+text = "You don't look very happy."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:16"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-005"
+speaker = "cook"
+expression = "sad"
+text = "No, I'm not. The world is caving in around me - I am overcome by dark feelings of impending doom."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:17"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-006"
+speaker = "choice"
+text = "What's wrong? | I'd take the rest of the day off if I were you."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:18"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-007"
+speaker = "player"
+expression = "neutral"
+text = "I'd take the rest of the day off if I were you."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:22"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-008"
+speaker = "cook"
+expression = "sad"
+text = "No, that's the worst thing I could do. I'd get in terrible trouble."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:23"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-009"
+speaker = "player"
+expression = "neutral"
+text = "Well maybe you need to take a holiday..."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:24"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-010"
+speaker = "cook"
+expression = "sad"
+text = "That would be nice, but the Duke doesn't allow holidays for core staff."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:25"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-011"
+speaker = "player"
+expression = "neutral"
+text = "Hmm, why not run away to the sea and start a new life as a Pirate?"
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:26"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-012"
+speaker = "cook"
+expression = "sad"
+text = "My wife gets sea sick, and I have an irrational fear of eyepatches. I don't see it working myself."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:27"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-013"
+speaker = "player"
+expression = "neutral"
+text = "I'm afraid I've run out of ideas."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:28"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-014"
+speaker = "cook"
+expression = "sad"
+text = "I know I'm doomed."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:29"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-015"
+speaker = "player"
+expression = "happy"
+text = "Nice hat!"
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:32"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-016"
+speaker = "cook"
+expression = "sad"
+text = "Err thank you. It's a pretty ordinary cooks hat really."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:33"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-017"
+speaker = "player"
+expression = "happy"
+text = "Still, suits you. The trousers are pretty special too."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:34"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-018"
+speaker = "cook"
+expression = "sad"
+text = "Its all standard cook's issue uniform..."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:35"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-019"
+speaker = "player"
+expression = "happy"
+text = "The whole hat, apron, stripey trousers ensemble - it works. It make you looks like a real cook."
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:36"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-020"
+speaker = "cook"
+expression = "angry"
+text = "I am a real cook! I haven't got time to be chatting about Culinary Fashion. I am in desperate need of help!"
+branch = "label,cooks_assistant_start"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:37"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-021"
+speaker = "player"
+expression = "neutral"
+text = "What's wrong?"
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:42"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-022"
+speaker = "cook"
+expression = "scared"
+text = "Oh dear, oh dear, oh dear, I'm in a terrible, terrible mess! It's the Duke's birthday today, and I should be making him a lovely, big birthday cake using special ingredients..."
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:44"
+note = "2011-05-20 recording, 82.1s: \"terrible, terrible\" and \"lovely, big\" (void-634 has no commas)."
+sources = ["void-cook", "rec-20110520"]
+status = "single"
+
+[[dialogue]]
+id = "cook-023"
+speaker = "cook"
+expression = "scared"
+text = "...but I've forgotten to get the ingredients. I'll never get them in time now. He'll sack me! What ever will I do? I have four children and a goat to look after. Would you help me? Please?"
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:46"
+note = "83.4s: \"What ever will I do?\" (void-634 has \"What will I do?\")."
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-024"
+speaker = "player"
+expression = "happy"
+text = "I'm always happy to help a cook in distress."
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:51"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-025"
+speaker = "cook"
+expression = "happy"
+text = "Oh, thank you, thank you. I must tell you that this is no ordinary cake, though - only the best ingredients will do! I need a super large egg, top-quality milk and some extra fine flour."
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:55"
+note = "2011-05-20 recording, 88.1s: \"Oh, thank you\"."
+sources = ["void-cook", "rec-20110520"]
+status = "single"
+
+[[dialogue]]
+id = "cook-026"
+speaker = "player"
+expression = "quiz"
+text = "Where can I find those, then?"
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:56"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-027"
+speaker = "player"
+expression = "neutral"
+text = "No, I don't feel like it. Maybe later."
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:59"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-028"
+speaker = "cook"
+expression = "sad"
+text = "Fine. I always knew you Adventurer types were callous beasts. Go on your merry way!"
+branch = "label,cooks_assistant_whats_wrong"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:60"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-029"
+speaker = "cook"
+expression = "quiz"
+text = "That's the problem: I don't exactly know. I usually send my assistant to get them for me but he quit."
+branch = "label,cooks_assistant_where"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:63"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-030"
+speaker = "cook"
+expression = "neutral"
+text = "I've marked some places around the local area on your world map in red. You might want to consider investigating them."
+branch = "label,cooks_assistant_where"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:65"
+note = "2011-05-20 recording, 91.1s: \"around the local area\"."
+sources = ["void-cook", "rec-20110520"]
+status = "single"
+
+[[dialogue]]
+id = "cook-031"
+speaker = "cook"
+expression = "sad"
+text = "How are you getting on with finding the ingredients?"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:68"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-032"
+speaker = "objbox"
+text = "You give the top-quality milk to the cook."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:70"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-033"
+speaker = "player"
+expression = "happy"
+text = "Here's some top-quality milk."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:73"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-034"
+speaker = "objbox"
+text = "You give the extra fine flour to the cook."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:76"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-035"
+speaker = "player"
+expression = "happy"
+text = "Here's the extra fine flour."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:79"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-036"
+speaker = "objbox"
+text = "You give the super large egg to the cook."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:82"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-037"
+speaker = "player"
+expression = "happy"
+text = "Here's a super large egg."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:85"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-038"
+speaker = "player"
+expression = "neutral"
+text = "I've this egg."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:88"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-039"
+speaker = "cook"
+expression = "neutral"
+text = "No, I need a super large egg. You'll probably find one near the local chickens."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:89"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-040"
+speaker = "player"
+expression = "neutral"
+text = "I've this flour."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:92"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-041"
+speaker = "cook"
+expression = "neutral"
+text = "That's not fine enough. I imagine if you speak with Millie at the mill to the north she'll help you out."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:93"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-042"
+speaker = "player"
+expression = "neutral"
+text = "I've this milk."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:96"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-043"
+speaker = "cook"
+expression = "neutral"
+text = "Not bad, but not good enough. There's a milk maid that looks after the cows to the north-east. She might have some advice."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:97"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-044"
+speaker = "cook"
+expression = "happy"
+text = "You've brought me everything I need! I am saved! Thank you!"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:101"
+note = "2011-05-20 recording, 395.1-399.5s: \"need!\", \"So do\" and \"one day I'll\"."
+sources = ["void-cook", "rec-20110520"]
+status = "single"
+
+[[dialogue]]
+id = "cook-045"
+speaker = "player"
+expression = "happy"
+text = "So do I get to go to the Duke's party?"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:102"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-046"
+speaker = "cook"
+expression = "sad"
+text = "I'm afraid not. Only the big cheeses get to dine with the Duke."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:103"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-047"
+speaker = "player"
+expression = "neutral"
+text = "Well, maybe one day I'll be important enough to sit at the Duke's table."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:104"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-048"
+speaker = "cook"
+expression = "neutral"
+text = "Maybe, but I won't be holding my breath."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:105"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-049"
+speaker = "cook"
+expression = "neutral"
+text = "Ah, I have some rewards for you but your inventory seems to be full."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:107"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-050"
+speaker = "cook"
+expression = "sad"
+text = "Thanks for the ingredients you have got so far. Please get the rest quickly. I'm running out of time! The Duke will throw me out onto the street!"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:114"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-051"
+speaker = "player"
+expression = "neutral"
+text = "I haven't got any of them yet, I'm still looking."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:116"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-052"
+speaker = "cook"
+expression = "sad"
+text = "Please get the ingredients quickly. I'm running out of time! The Duke will throw me out onto the street!"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:117"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-053"
+speaker = "choice"
+text = "I'll get right on it. | Where can I find the ingredients?"
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:130"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-054"
+speaker = "player"
+expression = "happy"
+text = "I'll get right on it."
+branch = "label,cooks_assistant_inprogress"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:134"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-055"
+speaker = "cook"
+expression = "happy"
+text = "Hello, friend, how is the adventuring going?"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:137"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-056"
+speaker = "choice"
+text = "I'm getting strong and mighty. | I keep on dying. | Can I use your range?"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:138"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-057"
+speaker = "player"
+expression = "happy"
+text = "I'm getting strong and mighty. Grr."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:140"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-058"
+speaker = "cook"
+expression = "happy"
+text = "Glad to hear it."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:141"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-059"
+speaker = "player"
+expression = "sad"
+text = "I keep on dying."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:143"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-060"
+speaker = "cook"
+expression = "happy"
+text = "Ah, well, at least you keep coming back to life too!"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:144"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-061"
+speaker = "player"
+expression = "neutral"
+text = "Can I use your range?"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:146"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-062"
+speaker = "cook"
+expression = "happy"
+text = "Go ahead! It's very good range; it's better than most other ranges."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:147"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-063"
+speaker = "cook"
+expression = "happy"
+text = "It's called the Cook-o-Matic 25 and it uses a combination of state-of-the-art temperature regulation and magic."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:148"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-064"
+speaker = "player"
+expression = "neutral"
+text = "Will it mean my food will burn less often?"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:149"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-065"
+speaker = "cook"
+expression = "happy"
+text = "As long as the food is fairly easy to cook in the first place!"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:150"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-066"
+speaker = "cook"
+expression = "happy"
+text = "The manual you have in your inventory should tell you more."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:152"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-067"
+speaker = "cook"
+expression = "sad"
+text = "I'd give you the manual, but you don't have room to take it. Ask me again when you have some space."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:154"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-068"
+speaker = "cook"
+expression = "happy"
+text = "Here, take this manual. It should tell you everything you need to know about this range."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:156"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-069"
+speaker = "objbox"
+text = "The cook hands you a manual."
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:158"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-070"
+speaker = "player"
+expression = "neutral"
+text = "Thanks!"
+branch = "label,cooks_assistant_completed"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:160"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "cook-071"
+speaker = "cook"
+expression = "angry"
+text = "Hey! Who said you could use that?"
+branch = "oplocu,cooksquestrange"
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:266"
+sources = ["void-cook"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-001"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "Hello, I'm Gillie the Milkmaid. What can I do for you?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:7"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-002"
+speaker = "choice"
+text = "I'm after some Top-quality milk. | Who are you? | Can you tell me how to milk a cow? | I'm fine, thanks."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:10"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-003"
+speaker = "choice"
+text = "Who are you? | Can you tell me how to milk a cow? | I'm fine, thanks."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:12"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-004"
+speaker = "player"
+expression = "neutral"
+text = "I'm after some Top-quality milk."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:15"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-005"
+speaker = "gillie_the_milkmaid"
+expression = "neutral"
+text = "Really? Is it for something special?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:16"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-006"
+speaker = "player"
+expression = "happy"
+text = "Most certainly! It's for the cook to make a cake foe Duke Horacio!"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:17"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-007"
+speaker = "gillie_the_milkmaid"
+expression = "neutral"
+text = "Wow, it's quite an honour that you'd pick my cows. I'd suggest you get some milk from my prized cow."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:18"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-008"
+speaker = "player"
+expression = "quiz"
+text = "Which one's that?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:19"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-009"
+speaker = "gillie_the_milkmaid"
+expression = "neutral"
+text = "She's on the east side of the field, over by the cliff. Be gentle!"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:20"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-010"
+speaker = "player"
+expression = "neutral"
+text = "Who are you?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:22"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-011"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "My name's Gillie Groats. My father is a farmer and I milk the cows for him."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:23"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-012"
+speaker = "player"
+expression = "quiz"
+text = "Do you have any buckets of milk spare?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:24"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-013"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "I'm afraid not. We need all of our milk to sell to market, but you can milk the cow yourself if you need milk."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:25"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-014"
+speaker = "player"
+expression = "quiz"
+text = "Thanks."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:26"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-015"
+speaker = "player"
+expression = "quiz"
+text = "So how do you get milk from a cow then?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:28"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-016"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "It's very easy. First you need an empty bucket to hold the milk."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:29"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-017"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "Then find a dairy cow to milk - you can't milk just any cow."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:30"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-018"
+speaker = "player"
+expression = "quiz"
+text = "How do I find a dairy cow?"
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:31"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-019"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "They are easy to spot - they are dark brown and white, unlike beef cows, which are light brown and white. We also tether them to a post to stop them wandering around all over the place."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:32"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-020"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "There are a couple very near, in this field."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:33"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-021"
+speaker = "gillie_the_milkmaid"
+expression = "happy"
+text = "Then just milk the cow and your bucket will fill with tasty, nutritious milk."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:34"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-022"
+speaker = "player"
+expression = "happy"
+text = "I'm fine, thanks."
+branch = "opnpc1,gillie_the_milkmaid"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:36"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-023"
+speaker = "mesbox"
+text = "If you're after ordinary milk, you should use an ordinary dairy cow."
+branch = "oploc1,prized_dairy_cow"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:46"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-024"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Hello Adventurer. Welcome to Mill Lane Mill. Can I help you?"
+branch = "opnpc1,millie_the_miller"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:62"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-025"
+speaker = "choice"
+text = "I'm looking for extra fine flour. | Who are you? | What is this place? | How do I mill flour? | I'm fine, thanks."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:68"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-026"
+speaker = "choice"
+text = "Who are you? | What is this place? | How do I mill flour? | I'm fine, thanks."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:70"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-027"
+speaker = "player"
+expression = "neutral"
+text = "I'm looking for extra fine flour."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:73"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-028"
+speaker = "millie_the_miller"
+expression = "quiz"
+text = "What's wrong with ordinary flour?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:74"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-029"
+speaker = "player"
+expression = "neutral"
+text = "Well, I'm no expert chef, but apparently it makes better cakes. This cake, you see, is for Duke Horacio."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:75"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-030"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Really? How marvellous! Well, I can sure help you out there. Go ahead and use the mill and I'll realign the millstones to produce extra fine flour. Anything else?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:76"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-031"
+speaker = "choice"
+text = "How do I mill flour? | I'm fine, thanks."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:78"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-032"
+speaker = "player"
+expression = "quiz"
+text = "Who are you?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:81"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-033"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "I'm Miss Millicent Miller the Miller of Mill Lane Mill. Our family have been milling flour for generations."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:82"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-034"
+speaker = "player"
+expression = "quiz"
+text = "Don't you ever get fed up with flour?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:83"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-035"
+speaker = "millie_the_miller"
+expression = "neutral"
+text = "It's a good business to be in. People will always need flour."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:84"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-036"
+speaker = "player"
+expression = "quiz"
+text = "What is this place?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:87"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-037"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "This is Mill Lane Mill. Source of the finest flour in Gielinor, and home to the Miller family for many generations."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:88"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-038"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "We take wheat from the field nearby and mill into flour."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:89"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-039"
+speaker = "player"
+expression = "quiz"
+text = "How do I mill flour?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:92"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-040"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Making flour is pretty easy. First of all you need to get some wheat. You can pick some from wheat fields. There is one just outside the Mill, but there are many others scattered across the world."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:93"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-041"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Feel free to pick from our field! There always seems to be plenty of wheat there."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:94"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-042"
+speaker = "player"
+expression = "quiz"
+text = "Then I bring my wheat here?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:95"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-043"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Yes, or one of the other mills in Gielinor. They all work the same way."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:96"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-044"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Just take your wheat up two levels to the top floor of the mill and place some into the hopper."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:97"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-045"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "Then you need to start the grinding process by pulling the lever near the hopper. You add more wheat, but each time you add wheat you'll have to pull the hopper lever again."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:98"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-046"
+speaker = "player"
+expression = "quiz"
+text = "So where does the flour go then?"
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:99"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-047"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "The flour appears in this room here, you'll need an empty pot to put the flour into. One pot will hold the flour made by one load of wheat."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:100"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-048"
+speaker = "millie_the_miller"
+expression = "happy"
+text = "That's all there is to it and you'll have a pot of flour."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:101"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-049"
+speaker = "player"
+expression = "happy"
+text = "Great! Thanks for your help."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:102"
+sources = ["void-farm"]
+status = "gap"
+
+[[dialogue]]
+id = "farm-050"
+speaker = "player"
+expression = "happy"
+text = "I'm fine, thanks."
+branch = "label,millie_miller_menu"
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:105"
+sources = ["void-farm"]
+status = "gap"
+
