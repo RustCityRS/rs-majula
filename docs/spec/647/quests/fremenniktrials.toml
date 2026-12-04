@@ -1131,6 +1131,17 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
 id = "d006"
+speaker = "mesbox"
+text = "You don't have any <struct_param($struct, pottery_name)> which need firing."
+branch = "label,fire_pottery_interface"
+impl = "content/647/scripts/skill_crafting/scripts/pottery/pottery.rs2:129"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d007"
 speaker = "objbox"
 text = "You have already spun this wool."
 branch = "oplocu,_spinning_wheel"
@@ -1140,7 +1151,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d007"
+id = "d008"
 speaker = "objbox"
 text = "You have already spun this bow string."
 branch = "oplocu,_spinning_wheel"
@@ -1150,7 +1161,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d008"
+id = "d009"
 speaker = "objbox"
 text = "You have already spun this wool."
 branch = "oplocu,_spinning_wheel"
@@ -1160,7 +1171,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d009"
+id = "d010"
 speaker = "mesbox"
 text = "Only Fremenniks may use this spinning wheel."
 branch = "oploc2,_spinning_wheel"
@@ -1170,7 +1181,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d010"
+id = "d011"
 speaker = "mesbox"
 text = "You need level <tostring($level)> Crafting to make that."
 branch = "oploc2,_spinning_wheel"
@@ -1180,7 +1191,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d011"
+id = "d012"
 speaker = "mesbox"
 text = "You need level <tostring($level)> Crafting to make that."
 branch = "label,craft_spinning"
@@ -1190,7 +1201,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d012"
+id = "d013"
 speaker = "mesbox"
 text = "You need level <tostring($thieving_level)> thieving to pick the <$pocket>."
 branch = "label,attempt_pick_pocket"
@@ -1200,7 +1211,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d013"
+id = "d014"
 speaker = "mesbox"
 text = "The fishmonger is staring at you suspiciously. You cannot steal from his stall while he distrusts you."
 branch = "oploc2,viking_fish_market"
@@ -1210,7 +1221,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d014"
+id = "d015"
 speaker = "mesbox"
 text = "The fur trader is staring at you suspiciously. You cannot steal from his stall while he distrusts you."
 branch = "oploc2,viking_fur_market"
@@ -1220,7 +1231,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d015"
+id = "d016"
 speaker = "mesbox"
 text = "You need to be level <tostring($thieving_level)> to steal from the <$stall>."
 branch = "label,attempt_steal_from_stall"
@@ -1230,7 +1241,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d016"
+id = "d017"
 speaker = "mesbox"
 text = "Your inventory is too full to hold any more."
 branch = "label,attempt_steal_from_stall"

@@ -40,6 +40,7 @@ Windows' built-in one).
    `id<TAB>kind<TAB>speaker<TAB>text`.
    - Kinds: chatnpc, chatplayer, mesbox, objbox, menu, hint, game.
    - Use `PLAYER` as the player's speaker.
+   - For a generated spec: `python3 $S/spec_canon.py docs/spec/647/quests/<quest>.toml > <work>/canon.tsv`.
 8. **Run `bash $S/matrix.sh <work>`.** It cuts the dialogue states, OCRs them, matches them to the
    canon, and writes `out/matrix.md`, `out/edges.md` and `STATES.md`.
 9. **Read the leftovers by eye.**
@@ -47,6 +48,10 @@ Windows' built-in one).
      chosen review crops.
    - Add each new line with its exact punctuation, then run step 8 again. Repeat until the
      review list is only noise.
+   - A line the spec lacks but the code has means the generator missed it: fix gen_spec, not the canon.
+   - **Cite the matches in the spec:** `python3 $S/recording_matches.py <work> <quest>` writes
+     `docs/spec/647/recordings/matches/<quest>.tsv` (keyed by text). `gen_spec.py` adds each video as a
+     `recording` source with its second and OCR score in the note. Commit the TSV, then delete the videos.
 10. **For task steps and options**, run `bash $S/frames.sh <work> <tasks.txt>`. It writes
     `streams/tasks.md` (which task each video shows, and when) and `streams/ops.md` (options
     players pointed at).

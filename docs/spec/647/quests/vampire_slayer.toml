@@ -494,6 +494,18 @@ status = "single"
 id = "d032"
 speaker = "player"
 expression = "quiz"
+text = "I think you've had enough."
+branch = "opnpc1,dr_harlow"
+impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:12"
+sources = []
+note = "289's"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d033"
+speaker = "player"
+expression = "quiz"
 text = "Are you Dr Harlow, the famous vampire slayer?"
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:19"
@@ -502,7 +514,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d033"
+id = "d034"
 speaker = "dr_harlow"
 expression = "confused"
 text = "Dependsh whose ashking."
@@ -513,7 +525,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d034"
+id = "d035"
 speaker = "player"
 expression = "neutral"
 text = "Your friend Morgan sent me. He said you could teach me how to slay a vampire."
@@ -524,7 +536,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d035"
+id = "d036"
 speaker = "dr_harlow"
 expression = "confused"
 text = "Shure, I can teash you. I wash the best vampire shhlayer ever."
@@ -535,7 +547,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d036"
+id = "d037"
 speaker = "dr_harlow"
 expression = "confused"
 text = "Buy me a beer and I'll teash you."
@@ -546,7 +558,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d037"
+id = "d038"
 speaker = "player"
 expression = "angry"
 text = "Your good friend Morgan is living in fear of a vampire and all you can think about is beer?"
@@ -557,7 +569,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d038"
+id = "d039"
 speaker = "dr_harlow"
 expression = "confused"
 text = "Buy ush a drink anyway."
@@ -568,7 +580,30 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d039"
+id = "d040"
+speaker = "dr_harlow"
+expression = "confused"
+text = "Did you buy ush a drrink?"
+branch = "label,harlow_during_vampire_slayer_buy_beer"
+impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:30"
+sources = []
+note = "105.1s"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d041"
+speaker = "player"
+expression = "quiz"
+text = "I'll just go and buy one."
+branch = "label,harlow_during_vampire_slayer_buy_beer"
+impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:32"
+sources = ["void-DrHarlow"]
+note = "289's"
+status = "gap"
+
+[[dialogue]]
+id = "d042"
 speaker = "player"
 expression = "happy"
 text = "Okay, here you go."
@@ -578,7 +613,7 @@ sources = ["void-DrHarlow"]
 status = "gap"
 
 [[dialogue]]
-id = "d040"
+id = "d043"
 speaker = "objbox"
 text = "You give a beer to Dr Harlow"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
@@ -588,7 +623,7 @@ note = "107.6s: no full stop."
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d044"
 speaker = "dr_harlow"
 expression = "confused"
 text = "Cheersh, matey."
@@ -598,7 +633,7 @@ sources = ["void-DrHarlow"]
 status = "gap"
 
 [[dialogue]]
-id = "d042"
+id = "d045"
 speaker = "player"
 expression = "quiz"
 text = "So, tell me how to kill vampires then."
@@ -609,7 +644,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d043"
+id = "d046"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Yes, yes, vampires. I was very good at killing 'em once."
@@ -620,7 +655,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d044"
+id = "d047"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Vampire slaying is not to be undertaken lightly. You must go in prepared, or you will die."
@@ -631,7 +666,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d045"
+id = "d048"
 speaker = "dr_harlow"
 expression = "sad"
 text = "*Sigh*"
@@ -642,7 +677,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d046"
+id = "d049"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "A stake is an essential tool for any vampire slayer. The stake must be used in the final blow against the vampire or his dark magic will regenerate him to full health."
@@ -653,7 +688,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d047"
+id = "d050"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "I always carry a spare, so you can have one."
@@ -664,7 +699,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d048"
+id = "d051"
 speaker = "objbox"
 text = "Dr Harlow hands you a stake."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
@@ -674,7 +709,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d049"
+id = "d052"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "You'll need a special hammer as well, to drive it in properly."
@@ -685,7 +720,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d050"
+id = "d053"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Hmm, I think I have a spare hammer you can have."
@@ -696,7 +731,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d051"
+id = "d054"
 speaker = "objbox"
 text = "Dr Harlow hands you a strange hammer."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
@@ -706,7 +741,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d052"
+id = "d055"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "One last thing. It's wise to carry garlic with you; vampires are slightly weakened if they can smell garlic."
@@ -717,7 +752,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d053"
+id = "d056"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Garlic is pretty common, I know I always advised Morgan to keep a supply, so you might be able to get some from him. If not, I know they sell it in Port Sarim."
@@ -728,7 +763,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d054"
+id = "d057"
 speaker = "player"
 expression = "quiz"
 text = "Okay, so those are the supplies I need, but how I do I actually kill him?"
@@ -740,7 +775,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d055"
+id = "d058"
 speaker = "dr_harlow"
 expression = "happy"
 text = "You are an eager one."
@@ -751,7 +786,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d056"
+id = "d059"
 speaker = "dr_harlow"
 expression = "angry"
 text = "Killing a vampire is DANGEROUS! Never forget that. Go in prepared, with food and armour, but understand that you may die. It's a risk we all take in this business."
@@ -762,7 +797,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d057"
+id = "d060"
 speaker = "dr_harlow"
 expression = "sad"
 text = "I've seen many fine men and women die at the hands of vampires."
@@ -773,7 +808,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d058"
+id = "d061"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Enter the vampire's lair and attempt to open the coffin. He should be asleep in there, so try to use the stake on him. As you're new at this, you'll probably just wake him up and the real fight begins."
@@ -784,7 +819,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d059"
+id = "d062"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "Fight him until he's nearly dead, and, when the moment is right, stake him through the heart and hammer it in."
@@ -795,7 +830,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d060"
+id = "d063"
 speaker = "dr_harlow"
 expression = "neutral"
 text = "It's gruesome, but it's the only way. Once he's dead, speak to Morgan so he can notify the village."
@@ -806,7 +841,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d061"
+id = "d064"
 speaker = "player"
 expression = "happy"
 text = "Thank you very much!"
@@ -817,7 +852,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d062"
+id = "d065"
 speaker = "player"
 expression = "quiz"
 text = "No, you've had enough."
@@ -827,7 +862,7 @@ sources = ["void-DrHarlow"]
 status = "gap"
 
 [[dialogue]]
-id = "d063"
+id = "d066"
 speaker = "player"
 expression = "neutral"
 text = "I should tell Morgan that I've killed the vampire!"

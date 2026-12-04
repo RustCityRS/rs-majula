@@ -39,6 +39,30 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/wizards_tower/WizardMizgog.kt"
 
 [[sources]]
+id = "rec-pwZp0zd82QI"
+kind = "recording"
+ref = "pwZp0zd82QI"
+date = "2011-04-24"
+url = "https://www.youtube.com/watch?v=pwZp0zd82QI"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-d1_wE03EGF0"
+kind = "recording"
+ref = "d1_wE03EGF0"
+date = "2011-05-18"
+url = "https://www.youtube.com/watch?v=d1_wE03EGF0"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-53ESXPMNMfg"
+kind = "recording"
+ref = "53ESXPMNMfg"
+date = "2011-05-20"
+url = "https://www.youtube.com/watch?v=53ESXPMNMfg"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "rec-unknown-2011-05-18"
 kind = "recording"
 ref = "unknown"
@@ -165,8 +189,9 @@ expression = "neutral"
 text = "Give me a quest!"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:24"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 118s (OCR 1.00); rec-d1_wE03EGF0 127s (OCR 1.00); rec-53ESXPMNMfg 100s (OCR 0.90)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -175,8 +200,9 @@ expression = "happy"
 text = "Give me a quest what?"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:25"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 120s (OCR 1.00); rec-d1_wE03EGF0 130s (OCR 1.00); rec-53ESXPMNMfg 102s (OCR 0.95)"
+status = "settled"
 
 [[dialogue]]
 id = "d003"
@@ -184,8 +210,9 @@ speaker = "choice"
 text = "Give me a quest please. | Give me a quest or else! | Just stop messing around and give me a quest!"
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:26"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 123s (OCR 0.93); rec-d1_wE03EGF0 131s (OCR 0.99); rec-53ESXPMNMfg 103s (OCR 0.91)"
+status = "settled"
 
 [[dialogue]]
 id = "d004"
@@ -194,8 +221,9 @@ expression = "neutral"
 text = "Give me a quest please."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:28"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 126s (OCR 0.88); rec-d1_wE03EGF0 134s (OCR 1.00); rec-53ESXPMNMfg 107s (OCR 0.88)"
+status = "settled"
 
 [[dialogue]]
 id = "d005"
@@ -204,51 +232,66 @@ expression = "happy"
 text = "Well seeing as you asked nicely... I could do with some help."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:29"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 127s (OCR 1.00); rec-d1_wE03EGF0 135s (OCR 1.00); rec-53ESXPMNMfg 108s (OCR 0.85)"
+status = "settled"
 
 [[dialogue]]
 id = "d006"
 speaker = "wizard_mizgog"
 expression = "sad"
-text = "These imps stole all sorts of my things. Most of these things I don't really care about, just eggs and balls of string and things."
+text = "The wizard Grayzag next door decided he didn't like me so he enlisted an army of hundreds of imps"
 branch = "label,mizgog_unstarted"
-impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:31"
-sources = ["void-WizardMizgog"]
-status = "gap"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:30"
+sources = ["void-WizardMizgog", "rec-unknown-2011-05-18", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "2011-05-18 recording: no full stop; rec-pwZp0zd82QI 130s (OCR 0.95); rec-d1_wE03EGF0 136s (OCR 0.99); rec-53ESXPMNMfg 110s (OCR 0.84)"
+status = "settled"
 
 [[dialogue]]
 id = "d007"
 speaker = "wizard_mizgog"
 expression = "sad"
-text = "But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one."
+text = "These imps stole all sorts of my things. Most of these things I don't really care about, just eggs and balls of string and things."
 branch = "label,mizgog_unstarted"
-impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:32"
-sources = ["void-WizardMizgog"]
-status = "gap"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:31"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 133s (OCR 0.96); rec-d1_wE03EGF0 137s (OCR 0.98); rec-53ESXPMNMfg 112s (OCR 0.92)"
+status = "settled"
 
 [[dialogue]]
 id = "d008"
 speaker = "wizard_mizgog"
 expression = "sad"
-text = "These imps have now spread out all over the kingdom. Could you get my beads back for me?"
+text = "But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one."
 branch = "label,mizgog_unstarted"
-impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:33"
-sources = ["void-WizardMizgog"]
-status = "gap"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:32"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 136s (OCR 0.99); rec-d1_wE03EGF0 138s (OCR 1.00); rec-53ESXPMNMfg 113s (OCR 0.91)"
+status = "settled"
 
 [[dialogue]]
 id = "d009"
+speaker = "wizard_mizgog"
+expression = "sad"
+text = "These imps have now spread out all over the kingdom. Could you get my beads back for me?"
+branch = "label,mizgog_unstarted"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:33"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 138s (OCR 0.99); rec-d1_wE03EGF0 139s (OCR 0.97); rec-53ESXPMNMfg 115s (OCR 0.93)"
+status = "settled"
+
+[[dialogue]]
+id = "d010"
 speaker = "choice"
 text = "I'll try. | I've better things to do than chase imps."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:35"
-sources = ["void-WizardMizgog", "rec-unknown-2011-05-18"]
-note = "2011-05-18 recording: \"Select an Option\", not void's \"Start the Imp Catcher quest?\""
-status = "single"
+sources = ["void-WizardMizgog", "rec-unknown-2011-05-18", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "2011-05-18 recording: \"Select an Option\", not void's \"Start the Imp Catcher quest?\"; rec-pwZp0zd82QI 140s (OCR 0.95); rec-d1_wE03EGF0 139s (OCR 0.93); rec-53ESXPMNMfg 116s (OCR 0.94)"
+status = "settled"
 
 [[dialogue]]
-id = "d010"
+id = "d011"
 speaker = "player"
 expression = "neutral"
 text = "I've better things to do than chase imps."
@@ -258,7 +301,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d012"
 speaker = "wizard_mizgog"
 expression = "angry"
 text = "Well if you're not interested in the quests I have to give you, don't waste my time by asking me for them."
@@ -268,7 +311,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d013"
 speaker = "player"
 expression = "happy"
 text = "Well this is a surprising turn of events!"
@@ -278,7 +321,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d014"
 speaker = "wizard_mizgog"
 expression = "quiz"
 text = "What?"
@@ -289,7 +332,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d014"
+id = "d015"
 speaker = "player"
 expression = "happy"
 text = "Well I just so happen to have all of those beads on me!"
@@ -299,7 +342,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d016"
 speaker = "wizard_mizgog"
 expression = "angry"
 text = "Are you saying that you stole my beads all this time and I've been blaming these imps!?"
@@ -309,7 +352,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d017"
 speaker = "player"
 expression = "neutral"
 text = "No, not at all! I just found them throughout my travels and presumed somebody would need them at some point."
@@ -319,7 +362,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d017"
+id = "d018"
 speaker = "wizard_mizgog"
 expression = "angry"
 text = "Bah! Fine."
@@ -329,27 +372,29 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d019"
 speaker = "player"
 expression = "happy"
 text = "I'll try."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:52"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-d1_wE03EGF0"]
+note = "rec-d1_wE03EGF0 142s (OCR 1.00)"
+status = "settled"
 
 [[dialogue]]
-id = "d019"
+id = "d020"
 speaker = "wizard_mizgog"
 expression = "happy"
 text = "That's great, thank you."
 branch = "label,mizgog_unstarted"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:53"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 143s (OCR 1.00); rec-d1_wE03EGF0 143s (OCR 1.00); rec-53ESXPMNMfg 119s (OCR 0.95)"
+status = "settled"
 
 [[dialogue]]
-id = "d020"
+id = "d021"
 speaker = "player"
 expression = "sad"
 text = "Give me a quest or else!"
@@ -360,7 +405,7 @@ note = "289's lines: void-634 offers the option with no answer."
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d022"
 speaker = "wizard_mizgog"
 expression = "happy"
 text = "Or else what? You'll attack me?"
@@ -371,7 +416,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d022"
+id = "d023"
 speaker = "wizard_mizgog"
 expression = "laugh"
 text = "Hahaha!"
@@ -382,7 +427,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d023"
+id = "d024"
 speaker = "player"
 expression = "angry"
 text = "Just stop messing around and give me a quest!"
@@ -393,7 +438,7 @@ note = "289's lines: void-634 offers the option with no answer."
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d025"
 speaker = "wizard_mizgog"
 expression = "happy"
 text = "Ah now you're assuming I have one to give."
@@ -404,27 +449,29 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d025"
+id = "d026"
 speaker = "wizard_mizgog"
 expression = "happy"
 text = "So how are you doing finding my beads?"
 branch = "label,mizgog_started"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:66"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0"]
+note = "rec-pwZp0zd82QI 150s (OCR 1.00); rec-d1_wE03EGF0 146s (OCR 1.00)"
+status = "settled"
 
 [[dialogue]]
-id = "d026"
+id = "d027"
 speaker = "player"
 expression = "happy"
 text = "I've got all four beads. It was hard work I can tell you."
 branch = "label,mizgog_started"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:68"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 151s (OCR 1.00); rec-d1_wE03EGF0 147s (OCR 1.00); rec-53ESXPMNMfg 126s (OCR 0.98)"
+status = "settled"
 
 [[dialogue]]
-id = "d027"
+id = "d028"
 speaker = "player"
 expression = "happy"
 text = "I have found some of your beads."
@@ -434,7 +481,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d029"
 speaker = "wizard_mizgog"
 expression = "neutral"
 text = "Come back when you have them all. The colour of the four beads that I need are red, yellow, black, and white. Go chase some imps!"
@@ -444,7 +491,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d029"
+id = "d030"
 speaker = "player"
 expression = "sad"
 text = "I have not found any yet."
@@ -456,7 +503,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d030"
+id = "d031"
 speaker = "wizard_mizgog"
 expression = "neutral"
 text = "Well get on with it.|I've lost a white bead, a red bead,|a black bead, and a yellow bead.|Go kill some imps!"
@@ -467,7 +514,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d031"
+id = "d032"
 speaker = "wizard_mizgog"
 expression = "happy"
 text = "What can I do for you, adventurer?"
@@ -477,7 +524,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d032"
+id = "d033"
 speaker = "choice"
 text = "Got any more quests? | Do you know any interesting spells you could teach me? | Do you have any more amulets of accuracy?"
 branch = "label,mizgog_completed"
@@ -486,7 +533,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d033"
+id = "d034"
 speaker = "player"
 expression = "neutral"
 text = "Got any more quests?"
@@ -496,7 +543,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d034"
+id = "d035"
 speaker = "wizard_mizgog"
 expression = "neutral"
 text = "No, everything is good with the world today."
@@ -506,7 +553,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d035"
+id = "d036"
 speaker = "player"
 expression = "neutral"
 text = "Do you know any interesting spells you could teach me?"
@@ -516,7 +563,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d036"
+id = "d037"
 speaker = "wizard_mizgog"
 expression = "laugh"
 text = "I don't think so, the type of magic I study involves years of meditation and research."
@@ -526,7 +573,7 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d037"
+id = "d038"
 speaker = "player"
 expression = "quiz"
 text = "Do you have any more amulets of accuracy?"
@@ -536,20 +583,22 @@ sources = ["void-WizardMizgog"]
 status = "gap"
 
 [[dialogue]]
-id = "d038"
+id = "d039"
 speaker = "-"
 expression = "happy"
 text = "Give them here and I'll check that they really are MY beads, before I give you your reward. You'll like it, it's an amulet of accuracy."
 branch = "label,mizgog_cutscene"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:114"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 153s (OCR 0.99); rec-d1_wE03EGF0 149s (OCR 0.95); rec-53ESXPMNMfg 127s (OCR 0.93)"
+status = "settled"
 
 [[dialogue]]
-id = "d039"
+id = "d040"
 speaker = "mesbox"
 text = "You give four coloured beads to Wizard Mizgog."
 branch = "label,mizgog_cutscene"
 impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:115"
-sources = ["void-WizardMizgog"]
-status = "gap"
+sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+note = "rec-pwZp0zd82QI 156s (OCR 1.00); rec-d1_wE03EGF0 150s (OCR 1.00); rec-53ESXPMNMfg 129s (OCR 0.83)"
+status = "settled"

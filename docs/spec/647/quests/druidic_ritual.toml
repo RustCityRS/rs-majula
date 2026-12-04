@@ -227,6 +227,51 @@ needs = "A dated recording, or a second dated source of a different kind."
 
 [[dialogue]]
 id = "d001"
+speaker = "player"
+expression = "neutral"
+text = "Hello there."
+branch = "opnpc1,kaqemeex"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:13"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d002"
+speaker = "kaqemeex"
+expression = "quiz"
+text = "What brings you to our holy monument?"
+branch = "opnpc1,kaqemeex"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:15"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d003"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Hello again, adventurer. You will need to speak to my fellow druid Sanfew in the village south of here to continue in your quest."
+branch = "opnpc1,kaqemeex"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:18"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d004"
+speaker = "player"
+expression = "happy"
+text = "Ok, thanks."
+branch = "opnpc1,kaqemeex"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:19"
+sources = []
+note = "289"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d005"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Hello again. How is the Herblore going?"
@@ -237,7 +282,7 @@ note = "289, whose own note says the lines are RuneScape Classic's. V's are clos
 status = "gap"
 
 [[dialogue]]
-id = "d002"
+id = "d006"
 speaker = "choice"
 text = "Very well, thank you. | I need more practice at it. | Can you explain the fundamentals again?"
 branch = "opnpc1,kaqemeex"
@@ -246,7 +291,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d003"
+id = "d007"
 speaker = "player"
 expression = "neutral"
 text = "Very well, thank you."
@@ -256,7 +301,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d004"
+id = "d008"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "That is good to hear."
@@ -266,7 +311,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d005"
+id = "d009"
 speaker = "player"
 expression = "neutral"
 text = "I need more practice at it..."
@@ -276,7 +321,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d006"
+id = "d010"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Persistence is key to success."
@@ -286,7 +331,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d007"
+id = "d011"
 speaker = "player"
 expression = "confused"
 text = "Can you explain the fundamentals again?"
@@ -296,7 +341,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d008"
+id = "d012"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Indeed I will..."
@@ -306,7 +351,195 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d009"
+id = "d013"
+speaker = "player"
+expression = "quiz"
+text = "Who are you?"
+branch = "label,kaqemeex_who_are_you"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:41"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d014"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "We are the druids of Guthix.|We worship our god at our famous stone circles.|You will find them located throughout these lands."
+branch = "label,kaqemeex_who_are_you"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:42"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d015"
+speaker = "player"
+expression = "quiz"
+text = "Did you build this?"
+branch = "label,kaqemeex_did_you_build"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:46"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d016"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "What, personally? No, of course I didn't. However, our forefathers did. The first Druids of Guthix built many stone circles across these lands over eight hundred years ago."
+branch = "label,kaqemeex_did_you_build"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:47"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d017"
+speaker = "kaqemeex"
+expression = "sad"
+text = "Unfortunately we only know of two remaining, and of those only one is usable by us anymore."
+branch = "label,kaqemeex_did_you_build"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:48"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d018"
+speaker = "player"
+expression = "neutral"
+text = "Well, I'll be on my way now."
+branch = "label,kaqemeex_leaving_now"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:52"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d019"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Goodbye adventurer. I feel we shall meet again."
+branch = "label,kaqemeex_leaving_now"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:53"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d020"
+speaker = "player"
+expression = "quiz"
+text = "So what's so good about Guthix?"
+branch = "label,kaqemeex_about_guthix"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:56"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d021"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Guthix is the oldest and most powerful god in RuneScape. His existence is vital to this world. He is the god of balance, and nature; he is also a very part of this world."
+branch = "label,kaqemeex_about_guthix"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:57"
+sources = []
+note = "289"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d022"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "He exists in the trees, and the flowers, the water and the rocks. He is everywhere. His purpose is to ensure balance in everything in this world, and as such we worship him."
+branch = "label,kaqemeex_about_guthix"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:58"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d023"
+speaker = "player"
+expression = "confused"
+text = "He sounds kind of boring..."
+branch = "label,kaqemeex_about_guthix"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:59"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d024"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Some day when your mind achieves enlightenment you will see the true beauty of his power."
+branch = "label,kaqemeex_about_guthix"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:60"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d025"
+speaker = "player"
+expression = "neutral"
+text = "I'm in search of a quest."
+branch = "label,druidic_ritual_start_1"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:63"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d026"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Hmm. I think I may have a worthwhile quest for you actually. I don't know if you are familiar with the stone circle south of Varrock or not, but..."
+branch = "label,druidic_ritual_start_1"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:64"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d027"
+speaker = "player"
+expression = "quiz"
+text = "What about the stone circle full of dark wizards?"
+branch = "label,druidic_ritual_start_2"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:68"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d028"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "That used to be OUR stone circle. Unfortunately, many many years ago, dark wizards cast a wicked spell upon it so that they could corrupt its power for their own evil ends."
+branch = "label,kaqemeex_our_circle"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:72"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d029"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "When they cursed the rocks for their rituals they made them useless to us and our magics. We require a brave adventurer to go on a quest for us to help purify the circle of Varrock."
+branch = "label,kaqemeex_our_circle"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:73"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d030"
 speaker = "choice"
 text = "Ok, I will try and help. | No, that doesn't sound very interesting. | So... is there anything in this for me?"
 branch = "label,kaqemeex_our_circle"
@@ -317,7 +550,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d010"
+id = "d031"
 speaker = "player"
 expression = "quiz"
 text = "So... is there anything in this for me?"
@@ -329,7 +562,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d011"
+id = "d032"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "We druids value wisdom over wealth, so if you expect material gain, you will be disappointed. We are, however, very skilled in the art of Herblore, which we will share with you"
@@ -340,7 +573,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d012"
+id = "d033"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "if you can assist us with this task. You may find such wisdom a greater reward than mere money."
@@ -351,7 +584,75 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d013"
+id = "d034"
+speaker = "player"
+expression = "neutral"
+text = "Ok, I will try and help."
+branch = "label,druid_agree_to_help"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:90"
+sources = []
+note = "R: the option's own words (289 says \"try to help\")"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d035"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "Excellent. Go to the village south of this place and speak to my fellow Sanfew who is working on the purification ritual. He knows better than I what is required to complete it."
+branch = "label,druid_agree_to_help"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:93"
+sources = []
+note = "R"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d036"
+speaker = "player"
+expression = "neutral"
+text = "Will do."
+branch = "label,druid_agree_to_help"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:94"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d037"
+speaker = "player"
+expression = "confused"
+text = "No, that doesn't sound very interesting."
+branch = "label,druid_not_interested"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:97"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d038"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "I will not try and change your mind adventurer. Some day when you have matured you may reconsider your position. We will wait until then."
+branch = "label,druid_not_interested"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:98"
+sources = ["void-Kaqemeex"]
+note = "289"
+status = "gap"
+
+[[dialogue]]
+id = "d039"
+speaker = "kaqemeex"
+expression = "neutral"
+text = "I have word from Sanfew that you have been very helpful in assisting him with his preparations for the purification ritual. As promised I will now teach you the ancient arts of Herblore."
+branch = "label,druid_completion"
+impl = "content/647/scripts/areas/area_taverly/scripts/kaqemeex.rs2:101"
+sources = ["void-Kaqemeex"]
+note = "R"
+status = "gap"
+
+[[dialogue]]
+id = "d040"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Herblore is the skill of working with herbs and other ingredients, to make useful potions and poison."
@@ -361,7 +662,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d014"
+id = "d041"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "First you will need a vial, which can be found or made with the crafting skill."
@@ -371,7 +672,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d042"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Then you must gather the herbs needed to make the potion you want."
@@ -381,7 +682,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d043"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Refer to the Council's instructions in the Skills section of the website for the items needed to make a particular kind of potion."
@@ -392,7 +693,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d017"
+id = "d044"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "You must fill your vial with water and add the ingredients you need. There are normally 2 ingredients to each type of potion."
@@ -402,7 +703,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d045"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Bear in mind, you must first clean each herb before you can use it."
@@ -413,7 +714,7 @@ note = "V. 289: \"Bear in mind, you must first identify each herb, to see what i
 status = "gap"
 
 [[dialogue]]
-id = "d019"
+id = "d046"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "You may also have to grind some herbs before you can use them. You will need a pestle and mortar in order to do this."
@@ -424,7 +725,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d020"
+id = "d047"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Herbs can be found on the ground, and are also dropped by some monsters when you kill them."
@@ -434,7 +735,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d048"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Let's try an example Attack potion: The first ingredient is Guam leaf; the next is Eye of Newt."
@@ -444,7 +745,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d022"
+id = "d049"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Mix these in your water-filled vial, and you will produce an Attack potion."
@@ -454,7 +755,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d023"
+id = "d050"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Drink this potion to increase your Attack level."
@@ -465,7 +766,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d024"
+id = "d051"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Different potions also require different Herblore levels before you can make them."
@@ -475,7 +776,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d025"
+id = "d052"
 speaker = "kaqemeex"
 expression = "neutral"
 text = "Once again, check the instructions found on the Council's website for the levels needed to make a particular potion."
@@ -486,7 +787,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d026"
+id = "d053"
 speaker = "kaqemeex"
 expression = "happy"
 text = "Good luck with your Herblore practices, Good day adventurer."
@@ -497,7 +798,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d027"
+id = "d054"
 speaker = "player"
 expression = "happy"
 text = "Thanks for your help."
@@ -507,7 +808,7 @@ sources = ["void-Kaqemeex"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d055"
 speaker = "mesbox"
 text = "Your wish has been granted!|You have been awarded <tostring(multiply($base_level, 10))> <enum(stat, string, stat_names, $stat)> experience!"
 branch = "label,xplamp_confirm"

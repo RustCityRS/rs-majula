@@ -296,3 +296,36 @@ sources = []
 note = "https://youtu.be/VthR9A85TQU?t=159"
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d009"
+speaker = "mesbox"
+text = "You cannot teleport from Tutorial Island!"
+branch = "proc,pre_tele_checks"
+impl = "content/647/scripts/skill_magic/scripts/spells/teleport.rs2:142"
+sources = []
+note = "https://youtu.be/tt38tH6X30E?t=64"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d010"
+speaker = "mesbox"
+text = "Water and magic don't mix!|You can't teleport whilst swimming."
+branch = "proc,pre_tele_checks"
+impl = "content/647/scripts/skill_magic/scripts/spells/teleport.rs2:146"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d011"
+speaker = "mesbox"
+text = "You're too far from shore to teleport!"
+branch = "proc,pre_tele_checks"
+impl = "content/647/scripts/skill_magic/scripts/spells/teleport.rs2:150"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."

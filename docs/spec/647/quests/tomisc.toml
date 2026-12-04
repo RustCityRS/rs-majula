@@ -342,6 +342,17 @@ status = "gap"
 [[dialogue]]
 id = "d011"
 speaker = "mesbox"
+text = "You need a Mining level of <tostring($levelreq)> to mine this rock."
+branch = "label,mining_firstswing"
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:63"
+sources = []
+note = "https://www.youtube.com/watch?v=0U6sd3J_Ngo&t=64s"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d012"
+speaker = "mesbox"
 text = "You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use."
 branch = "label,mining_firstswing"
 impl = "content/647/scripts/skill_mining/scripts/mining.rs2:75"
@@ -350,7 +361,7 @@ note = "https://www.youtube.com/watch?v=rjQprrDDUfE"
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d013"
 speaker = "mesbox"
 text = "Your inventory is too full to hold any more <db_getfield($data, mining_table:ore_name, 0)>."
 branch = "label,mining_continue"
@@ -359,7 +370,18 @@ sources = ["void-EvilTree"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d014"
+speaker = "mesbox"
+text = "You need a Mining level of <tostring($levelreq)> to mine this rock."
+branch = "label,mining_continue"
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:106"
+sources = []
+note = "https://www.youtube.com/watch?v=0U6sd3J_Ngo&t=64s"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d015"
 speaker = "mesbox"
 text = "You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use."
 branch = "label,mining_continue"

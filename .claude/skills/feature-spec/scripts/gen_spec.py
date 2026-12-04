@@ -232,6 +232,17 @@ HEADER = re.compile(r"^\[([a-z0-9_]+),([a-z0-9_]+)\]")
 STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 EXPR = re.compile(r"^<p,([a-z_]+)>")
 VIDEO = re.compile(r"(\d{4}-\d{2}-\d{2})\s+([A-Za-z0-9_-]{11})\b")
+def split_comment(s):
+    """Split a line into code and a trailing // comment (outside strings)."""
+    q = False
+    for i, c in enumerate(s):
+        if c == '"' and (i == 0 or s[i - 1] != "\\"):
+            q = not q
+        elif not q and s.startswith("//", i):
+            return s[:i].rstrip(), s[i + 2:].strip()
+    return s, ""
+
+
 RECDATE = re.compile(r"(\d{4}-\d{2}-\d{2}) recording")
 
 
@@ -304,7 +315,19 @@ class Spec:
 
 
 # ---------- the generator ----------
+def load_matches(stem):
+    """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score)]."""
+    p = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
+    m = {}
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines()[1:]:
+            _, text, vid, date, sec, score = line.split("\t")
+            m.setdefault(text, []).append((vid, date, sec, score))
+    return m
+
+
 def gen_quest(debugname, C):
+    rec_matches = load_matches(debugname)
     qb = C["quest"].get(debugname)
     if qb is None:
         raise SystemExit(f"no [{debugname}] in all.quest")
@@ -464,6 +487,9 @@ def gen_quest(debugname, C):
             if s.startswith("//"):
                 comment = (comment + " " + s.lstrip("/ ")).strip()
                 continue
+            s, tail = split_comment(s)
+            if tail:
+                comment = (comment + " " + tail).strip()
             m = CALL.search(s)
             if not m:
                 comment = ""
@@ -492,6 +518,11 @@ def gen_quest(debugname, C):
                 for d in RECDATE.findall(comment):
                     srcs.append(S.src(f"rec-unknown-{d}", kind="recording", ref="unknown", date=d,
                                       note="Cited in code comments without a video id."))
+            for vid, date, sec, score in rec_matches.get(text, []):
+                srcs.append(S.src(f"rec-{vid}", kind="recording", ref=vid, date=date,
+                                  url=f"https://www.youtube.com/watch?v={vid}",
+                                  note="date is the upload date; footage not dated on screen yet"))
+                comment = (comment + ("; " if comment else "") + f"rec-{vid} {sec}s (OCR {score})").strip()
             e = {"id": f"d{n:03d}", "speaker": speaker}
             if expr:
                 e["expression"] = expr
@@ -542,12 +573,12 @@ def main():
             continue
         if f2p_only and (feature["members"] or not any(e["id"] == "req-members" for e in S.facts)):
             continue
-        if feature["id"] in hand and not force:
+        if feature["id"] in hand:  # never, even with --force
             print(f"{dn}: {feature['id']} has a hand-written spec ({hand[feature['id']]}); skipped", file=sys.stderr)
             continue
         f = out / f"{dn}.toml"
-        if f.exists() and not force and not f.read_text().startswith("# GENERATED"):
-            print(f"{dn}: {f} is hand-written; not overwritten (use --force)", file=sys.stderr)
+        if f.exists() and not f.read_text().startswith("# GENERATED"):
+            print(f"{dn}: {f} is hand-written; not overwritten", file=sys.stderr)
             continue
         f.write_text(S.dump(feature))
         written += 1

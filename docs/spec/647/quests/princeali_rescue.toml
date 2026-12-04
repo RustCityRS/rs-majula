@@ -1096,6 +1096,18 @@ status = "gap"
 id = "d069"
 speaker = "npc_5282"
 expression = "shifty"
+text = "You have the key, good."
+branch = "label,osman_still_need"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:109"
+sources = []
+note = "RSC"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d070"
+speaker = "npc_5282"
+expression = "shifty"
 text = "You can collect the key from Leela."
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:111"
@@ -1103,7 +1115,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d070"
+id = "d071"
 speaker = "npc_5282"
 expression = "shifty"
 text = "A print of the key in soft clay and a bronze bar.|Then, collect the key from Leela."
@@ -1113,7 +1125,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d071"
+id = "d072"
 speaker = "npc_5282"
 expression = "shifty"
 text = "The wig you have got, well done."
@@ -1123,7 +1135,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d072"
+id = "d073"
 speaker = "npc_5282"
 expression = "shifty"
 text = "You need to make a blonde wig somehow. Leela may help."
@@ -1133,7 +1145,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d073"
+id = "d074"
 speaker = "npc_5282"
 expression = "shifty"
 text = "You have got the skirt, good."
@@ -1143,7 +1155,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d074"
+id = "d075"
 speaker = "npc_5282"
 expression = "shifty"
 text = "You will need a skirt that looks the same as Keli's"
@@ -1153,7 +1165,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d075"
+id = "d076"
 speaker = "npc_5282"
 expression = "shifty"
 text = "You have the skin paint, well done.|I thought you would struggle to make that."
@@ -1163,7 +1175,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d076"
+id = "d077"
 speaker = "npc_5282"
 expression = "shifty"
 text = "Something to make the prince's skin appear lighter."
@@ -1173,7 +1185,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d077"
+id = "d078"
 speaker = "npc_5282"
 expression = "shifty"
 text = "Yes, you have the rope."
@@ -1184,7 +1196,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d078"
+id = "d079"
 speaker = "npc_5282"
 expression = "shifty"
 text = "A rope with which to tie Keli up."
@@ -1194,7 +1206,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d079"
+id = "d080"
 speaker = "npc_5282"
 expression = "shifty"
 text = "Once you have everything, go to Leela.|She must be ready to get the prince away."
@@ -1204,7 +1216,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d080"
+id = "d081"
 speaker = "player"
 expression = "neutral"
 text = "Thank you. I will try to find the other items."
@@ -1214,7 +1226,7 @@ sources = ["void-Osman"]
 status = "gap"
 
 [[dialogue]]
-id = "d081"
+id = "d082"
 speaker = "aggie"
 expression = "happy"
 text = "What can I help you with?"
@@ -1224,7 +1236,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d083"
 speaker = "choice"
 text = "Could you think of a way to make skin paste? | What could you make for me? | Cool, do you turn people into frogs? | You mad old witch, you can't help me. | Can you make dyes for me please?"
 branch = "opnpc1,aggie"
@@ -1233,7 +1245,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d083"
+id = "d084"
 speaker = "choice"
 text = "What could you make for me? | Cool, do you turn people into frogs? | You mad old witch, you can't help me. | Can you make dyes for me please?"
 branch = "opnpc1,aggie"
@@ -1242,7 +1254,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d084"
+id = "d085"
 speaker = "player"
 expression = "quiz"
 text = "What could you make for me?"
@@ -1252,7 +1264,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d085"
+id = "d086"
 speaker = "aggie"
 expression = "neutral"
 text = "I mostly just make what I find pretty. I sometimes make dye for the women's clothes, brighten the place up. I can make red, yellow and blue dyes. Would you like some?"
@@ -1263,7 +1275,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d086"
+id = "d087"
 speaker = "player"
 expression = "happy"
 text = "Cool, do you turn people into frogs?"
@@ -1273,7 +1285,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d087"
+id = "d088"
 speaker = "aggie"
 expression = "neutral"
 text = "Oh, not for years, but if you meet a talking chicken, you have probably met the professor in the manor north of here. A few years ago it was flying fish. That machine is a menace."
@@ -1283,7 +1295,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d088"
+id = "d089"
 speaker = "player"
 expression = "angry"
 text = "You mad old witch, you can't help me."
@@ -1293,7 +1305,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d089"
+id = "d090"
 speaker = "player"
 expression = "quiz"
 text = "Can you make dyes for me please?"
@@ -1303,7 +1315,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d090"
+id = "d091"
 speaker = "aggie"
 expression = "quiz"
 text = "What sort of dye would you like? Red, yellow or blue?"
@@ -1313,7 +1325,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d091"
+id = "d092"
 speaker = "player"
 expression = "quiz"
 text = "Could you think of a way to make skin paste?"
@@ -1323,7 +1335,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d092"
+id = "d093"
 speaker = "aggie"
 expression = "happy"
 text = "Yes I can, I see you already have the ingredients. Would you like me to mix some for you now?"
@@ -1333,7 +1345,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d093"
+id = "d094"
 speaker = "aggie"
 expression = "happy"
 text = "Why, it's one of my most popular potions. The women here, they like to have smooth looking skin. And I must admit, some of the men buy it as well."
@@ -1343,7 +1355,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d094"
+id = "d095"
 speaker = "aggie"
 expression = "happy"
 text = "I can make it for you, just get me what's needed."
@@ -1353,7 +1365,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d095"
+id = "d096"
 speaker = "player"
 expression = "quiz"
 text = "What do you need to make it?"
@@ -1363,7 +1375,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d096"
+id = "d097"
 speaker = "aggie"
 expression = "neutral"
 text = "Well dearie, you need a base for the paste.  That's a mix of ash and water. Then you need redberries to colour it as you want. Bring me those three items and I will make you some."
@@ -1374,7 +1386,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d097"
+id = "d098"
 speaker = "aggie"
 expression = "angry"
 text = "Oh, you like to call a witch names do you?"
@@ -1384,7 +1396,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d098"
+id = "d099"
 speaker = "objbox"
 text = "Aggie waves her hands about, and you seem to be 5 coins poorer."
 branch = "label,aggie_fine"
@@ -1394,7 +1406,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d099"
+id = "d100"
 speaker = "aggie"
 expression = "neutral"
 text = "That's a fine for insulting a witch. You should learn some respect."
@@ -1404,7 +1416,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d100"
+id = "d101"
 speaker = "aggie"
 expression = "angry"
 text = "Oh, you like to call a witch names do you?"
@@ -1414,7 +1426,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d101"
+id = "d102"
 speaker = "objbox"
 text = "Aggie waves her hands about, and you seem to be 20 coins poorer."
 branch = "label,aggie_fine"
@@ -1423,7 +1435,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d102"
+id = "d103"
 speaker = "aggie"
 expression = "neutral"
 text = "That's a fine for insulting a witch. You should learn some respect."
@@ -1433,7 +1445,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d103"
+id = "d104"
 speaker = "aggie"
 expression = "angry"
 text = "Oh, you like to call a witch names do you?"
@@ -1443,7 +1455,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d104"
+id = "d105"
 speaker = "objbox"
 text = "Aggie waves her hands near you, and you seem to have lost some flour."
 branch = "label,aggie_fine"
@@ -1453,7 +1465,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d105"
+id = "d106"
 speaker = "aggie"
 expression = "neutral"
 text = "Thank you for your kind present of flour.|I am sure you never meant to insult me."
@@ -1464,7 +1476,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d106"
+id = "d107"
 speaker = "aggie"
 expression = "angry"
 text = "You should be careful about insulting a witch. You never know what shape you could wake up in."
@@ -1474,7 +1486,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d107"
+id = "d108"
 speaker = "choice"
 text = "What do you need to make red dye? | What do you need to make yellow dye? | What do you need to make blue dye? | No thanks, I am happy the colour I am."
 branch = "label,aggie_dyes"
@@ -1483,7 +1495,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d108"
+id = "d109"
 speaker = "player"
 expression = "quiz"
 text = "What do you need to make red dye?"
@@ -1493,7 +1505,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d109"
+id = "d110"
 speaker = "aggie"
 expression = "neutral"
 text = "3 lots of redberries and 5 coins to you."
@@ -1504,7 +1516,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d110"
+id = "d111"
 speaker = "player"
 expression = "quiz"
 text = "What do you need to make yellow dye?"
@@ -1514,7 +1526,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d111"
+id = "d112"
 speaker = "aggie"
 expression = "neutral"
 text = "Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye."
@@ -1525,7 +1537,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d112"
+id = "d113"
 speaker = "player"
 expression = "quiz"
 text = "What do you need to make blue dye?"
@@ -1535,7 +1547,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d113"
+id = "d114"
 speaker = "aggie"
 expression = "neutral"
 text = "2 woad leaves and 5 coins to you."
@@ -1546,7 +1558,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d114"
+id = "d115"
 speaker = "player"
 expression = "neutral"
 text = "No thanks, I am happy the colour I am."
@@ -1556,7 +1568,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d115"
+id = "d116"
 speaker = "aggie"
 expression = "neutral"
 text = "You are easily pleased with yourself then.|When you need dyes, come to me."
@@ -1566,7 +1578,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d116"
+id = "d117"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some red dye, please?"
@@ -1576,7 +1588,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d117"
+id = "d118"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some blue dye, please?"
@@ -1586,7 +1598,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d118"
+id = "d119"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some yellow dye, please?"
@@ -1596,7 +1608,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d119"
+id = "d120"
 speaker = "mesbox"
 text = "You don't have enough coins to pay for the dye!"
 branch = "proc,aggie_can_make"
@@ -1605,7 +1617,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d120"
+id = "d121"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some yellow dye please."
@@ -1615,7 +1627,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d121"
+id = "d122"
 speaker = "objbox"
 text = "You hand the onions and payment to Aggie. Aggie produces a yellow bottle and hands it to you."
 branch = "label,aggie_give_yellow_dye"
@@ -1624,7 +1636,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d122"
+id = "d123"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some red dye please."
@@ -1634,7 +1646,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d123"
+id = "d124"
 speaker = "objbox"
 text = "You hand the berries and payment to Aggie.|Aggie takes a red bottle from nowhere and hands it to you."
 branch = "label,aggie_give_red_dye"
@@ -1644,7 +1656,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d124"
+id = "d125"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some blue dye please."
@@ -1654,7 +1666,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d125"
+id = "d126"
 speaker = "objbox"
 text = "You hand the woad leaves and payment to Aggie.|Aggie takes a blue bottle from nowhere and hands it to you."
 branch = "label,aggie_give_blue_dye"
@@ -1664,7 +1676,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d126"
+id = "d127"
 speaker = "player"
 expression = "confused"
 text = "I don't think I have all the ingredients yet."
@@ -1674,7 +1686,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d127"
+id = "d128"
 speaker = "-"
 expression = "neutral"
 text = "You know what you need to get now, come back when you have them. Goodbye for now."
@@ -1685,7 +1697,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d128"
+id = "d129"
 speaker = "player"
 expression = "angry"
 text = "I can do without dye at that price."
@@ -1695,7 +1707,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d129"
+id = "d130"
 speaker = "-"
 expression = "neutral"
 text = "That's your choice, but I would think you have killed for less. I can see it in your eyes."
@@ -1705,7 +1717,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d130"
+id = "d131"
 speaker = "player"
 expression = "happy"
 text = "Yes please. Mix me some skin paste."
@@ -1715,7 +1727,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d131"
+id = "d132"
 speaker = "-"
 expression = "happy"
 text = "That should be simple. Hand the things to Aggie then."
@@ -1725,7 +1737,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d132"
+id = "d133"
 speaker = "mesbox"
 text = "You hand the ash, water and redberries to Aggie.|Aggie tips the ingredients into a cauldron|and mutters some words."
 branch = "label,aggie_mix_paste"
@@ -1735,7 +1747,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d133"
+id = "d134"
 speaker = "-"
 expression = "confused"
 text = "Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch."
@@ -1746,7 +1758,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d134"
+id = "d135"
 speaker = "mesbox"
 text = "Aggie hands you the skin paste."
 branch = "label,aggie_mix_paste"
@@ -1755,7 +1767,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d135"
+id = "d136"
 speaker = "-"
 expression = "happy"
 text = "There you go dearie, your skin potion.|That will make you look good at the Varrock dances."
@@ -1766,7 +1778,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d136"
+id = "d137"
 speaker = "player"
 expression = "neutral"
 text = "No thank you, I don't need any skin paste right now."
@@ -1776,7 +1788,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d137"
+id = "d138"
 speaker = "-"
 expression = "neutral"
 text = "Okay dearie, that's always your choice."
@@ -1786,7 +1798,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d138"
+id = "d139"
 speaker = "player"
 expression = "neutral"
 text = "I don't see any need to give the guard my beer. I'll keep it for myself."
@@ -1796,7 +1808,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d139"
+id = "d140"
 speaker = "player"
 expression = "happy"
 text = "I have some beer here, fancy one?"
@@ -1806,7 +1818,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d140"
+id = "d141"
 speaker = "joe_916"
 expression = "happy"
 text = "Ah, that would be lovely,|just one now, just to wet my throat."
@@ -1817,7 +1829,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d141"
+id = "d142"
 speaker = "player"
 expression = "neutral"
 text = "Of course, it must be tough being here without a drink."
@@ -1827,7 +1839,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d142"
+id = "d143"
 speaker = "player"
 expression = "sad"
 text = "Oh dear, seems like I don't have any beer."
@@ -1838,7 +1850,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d143"
+id = "d144"
 speaker = "mesbox"
 text = "You hand a beer to the guard, he drinks it in seconds."
 branch = "label,joe_beer"
@@ -1847,7 +1859,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d144"
+id = "d145"
 speaker = "joe_916"
 expression = "happy"
 text = "That was perfect, I can't thank you enough."
@@ -1857,7 +1869,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d145"
+id = "d146"
 speaker = "player"
 expression = "happy"
 text = "How are you? Still ok? Not too drunk?"
@@ -1867,7 +1879,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d146"
+id = "d147"
 speaker = "joe_916"
 expression = "happy"
 text = "No, I don't get drunk with only one drink. You would need a few to do that. But thanks for the beer."
@@ -1878,7 +1890,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d147"
+id = "d148"
 speaker = "player"
 expression = "happy"
 text = "Would you care for another, my friend?"
@@ -1889,7 +1901,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d148"
+id = "d149"
 speaker = "joe_916"
 expression = "bored"
 text = "I better not, I don't want to be drunk on duty."
@@ -1900,7 +1912,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d149"
+id = "d150"
 speaker = "player"
 expression = "happy"
 text = "Here, just keep these for later,|I hate to see a thirsty guard."
@@ -1910,7 +1922,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d150"
+id = "d151"
 speaker = "mesbox"
 text = "You hand two more beers to the guard.|He takes a sip of one, and then he drinks them both."
 branch = "label,joe_beer"
@@ -1920,7 +1932,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d151"
+id = "d152"
 speaker = "joe_916"
 expression = "confused"
 text = "Franksh, that wash just what I need to shtay on guard. No more beersh, I don't want to get drunk."
@@ -1931,7 +1943,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d152"
+id = "d153"
 speaker = "mesbox"
 text = "The guard is drunk, and no longer a problem."
 branch = "label,joe_beer"
@@ -1941,7 +1953,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d153"
+id = "d154"
 speaker = "player"
 expression = "neutral"
 text = "Tell me about the life of a guard."
@@ -1951,7 +1963,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d154"
+id = "d155"
 speaker = "joe_916"
 expression = "happy"
 text = "Well, the hours are good....."
@@ -1962,7 +1974,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d155"
+id = "d156"
 speaker = "joe_916"
 expression = "sad"
 text = ".... But most of those hours are a drag. If only I had spent more time in Knight school when I was a young boy. Maybe I wouldn't be here now, scared of Keli."
@@ -1973,7 +1985,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d156"
+id = "d157"
 speaker = "player"
 expression = "neutral"
 text = "What did you want to be when you were a boy?"
@@ -1983,7 +1995,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d157"
+id = "d158"
 speaker = "joe_916"
 expression = "bored"
 text = "Well, I loved to sit by the lake, with my toes in the water and shoot the fish with my bow and arrow."
@@ -1994,7 +2006,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d158"
+id = "d159"
 speaker = "player"
 expression = "confused"
 text = "That was a strange hobby for a little boy."
@@ -2005,7 +2017,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d159"
+id = "d160"
 speaker = "joe_916"
 expression = "happy"
 text = "It kept us from goblin hunting, which was what most boys did. What are you here for?"
@@ -2015,7 +2027,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d160"
+id = "d161"
 speaker = "player"
 expression = "happy"
 text = "Hey, chill out, I won't cause you trouble. I was just wondering what you do to relax."
@@ -2025,7 +2037,7 @@ sources = ["void-DraynorJailGuard"]
 status = "gap"
 
 [[dialogue]]
-id = "d161"
+id = "d162"
 speaker = "joe_916"
 expression = "neutral"
 text = "You never relax with these people, but it's a good career for a young man and some of the shouting I rather like."
@@ -2035,7 +2047,7 @@ sources = ["void-DraynorJailGuard"]
 status = "gap"
 
 [[dialogue]]
-id = "d162"
+id = "d163"
 speaker = "joe_916"
 expression = "angry"
 text = "RESISTANCE IS USELESS!"
@@ -2045,7 +2057,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d163"
+id = "d164"
 speaker = "player"
 expression = "happy"
 text = "So what do you buy with these great wages?"
@@ -2056,7 +2068,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d164"
+id = "d165"
 speaker = "joe_916"
 expression = "bored"
 text = "Really, after working here, there's only time for a drink or three. All us guards go to the same bar and drink ourselves stupid."
@@ -2067,7 +2079,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d165"
+id = "d166"
 speaker = "joe_916"
 expression = "happy"
 text = "It's what I enjoy these days, that fade into unconciousness. I can't resist the sight of a really cold beer."
@@ -2078,7 +2090,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d166"
+id = "d167"
 speaker = "player"
 expression = "happy"
 text = "Would you be interested in making a little more money?"
@@ -2088,7 +2100,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d167"
+id = "d168"
 speaker = "joe_916"
 expression = "angry"
 text = "WHAT?! Are you trying to bribe me? I may not be a great guard, but I am loyal. How DARE you try to bribe me!"
@@ -2098,7 +2110,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d168"
+id = "d169"
 speaker = "player"
 expression = "shock"
 text = "No, no, you've got the wrong idea, totally. I just wondered if you wanted some part-time bodyguard work."
@@ -2108,7 +2120,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d169"
+id = "d170"
 speaker = "joe_916"
 expression = "neutral"
 text = "Oh... sorry. No, I don't need money. As long as you were not offering me a bribe."
@@ -2118,7 +2130,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d170"
+id = "d171"
 speaker = "player"
 expression = "neutral"
 text = "I had better leave, I don't want trouble."
@@ -2128,7 +2140,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d171"
+id = "d172"
 speaker = "joe_916"
 expression = "happy"
 text = "Thanks, I appreciate that. Talking on duty can be punishable by having your mouth stitched up. These are tough people, no mistake."
@@ -2138,7 +2150,7 @@ sources = ["void-DarkMage"]
 status = "gap"
 
 [[dialogue]]
-id = "d172"
+id = "d173"
 speaker = "joe_916"
 expression = "neutral"
 text = "Hi, I'm Joe, door guard for Lady Keli."
@@ -2149,7 +2161,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d173"
+id = "d174"
 speaker = "player"
 expression = "quiz"
 text = "Hi, who are you guarding here?"
@@ -2159,7 +2171,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d174"
+id = "d175"
 speaker = "joe_916"
 expression = "shifty"
 text = "Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard."
@@ -2170,7 +2182,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d175"
+id = "d176"
 speaker = "joe_916"
 expression = "confused"
 text = "Halt! Who goes there?"
@@ -2181,7 +2193,7 @@ note = "https://youtu.be/UHv5WzFKTsg?si=UAmcVfLQ5zi5_ngZ&t=657"
 status = "gap"
 
 [[dialogue]]
-id = "d176"
+id = "d177"
 speaker = "player"
 expression = "quiz"
 text = "Hello friend, I am just rescuing the prince, is that ok?"
@@ -2192,7 +2204,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d177"
+id = "d178"
 speaker = "joe_916"
 expression = "confused"
 text = "Thatsh a funny joke. You are lucky I am shober. Go in peace, friend."
@@ -2203,7 +2215,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d178"
+id = "d179"
 speaker = "joe_916"
 expression = "angry"
 text = "Halt! Who goes there? Friend or foe?"
@@ -2214,7 +2226,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d179"
+id = "d180"
 speaker = "player"
 expression = "neutral"
 text = "Hi friend, I am just checking out things here."
@@ -2224,7 +2236,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d180"
+id = "d181"
 speaker = "joe_916"
 expression = "shifty"
 text = "The Prince got away, I am in trouble. I better not talk to you, they are not sure I was drunk."
@@ -2234,7 +2246,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d181"
+id = "d182"
 speaker = "player"
 expression = "neutral"
 text = "I won't say anything, your secret is safe with me."
@@ -2244,7 +2256,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d182"
+id = "d183"
 speaker = "player"
 expression = "happy"
 text = "Are you the famous Lady Keli? Leader of the toughest gang of mercenary killers around?"
@@ -2254,7 +2266,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d183"
+id = "d184"
 speaker = "lady_keli"
 expression = "bored"
 text = "I am Keli, you have heard of me then?"
@@ -2264,7 +2276,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d184"
+id = "d185"
 speaker = "player"
 expression = "happy"
 text = "The great Lady Keli, of course I have heard of you. You are famous in RuneScape!"
@@ -2275,7 +2287,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d185"
+id = "d186"
 speaker = "lady_keli"
 expression = "happy"
 text = "That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail."
@@ -2285,7 +2297,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d186"
+id = "d187"
 speaker = "player"
 expression = "neutral"
 text = "I have heard rumours that you kill people."
@@ -2295,7 +2307,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d187"
+id = "d188"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There's always someone ready to spread rumours.|I hear all sort of ridiculous things these days."
@@ -2305,7 +2317,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d188"
+id = "d189"
 speaker = "player"
 expression = "happy"
 text = "You must have trained a lot for this work."
@@ -2315,7 +2327,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d189"
+id = "d190"
 speaker = "lady_keli"
 expression = "angry"
 text = "I have used a sword since I was a small girl.|I stabbed three people before I was 6 years old."
@@ -2326,7 +2338,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d190"
+id = "d191"
 speaker = "player"
 expression = "neutral"
 text = "No I have never really heard of you."
@@ -2336,7 +2348,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d191"
+id = "d192"
 speaker = "lady_keli"
 expression = "shock"
 text = "You must be new to this land then. EVERYONE knows of Lady Keli and her prowess with the sword."
@@ -2347,7 +2359,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d192"
+id = "d193"
 speaker = "player"
 expression = "confused"
 text = "No, still doesn't ring a bell."
@@ -2357,7 +2369,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d193"
+id = "d194"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well, you know of me now. I will wring your neck if you do not show respect."
@@ -2368,7 +2380,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d194"
+id = "d195"
 speaker = "player"
 expression = "happy"
 text = "I should not disturb someone as tough as you, great lady."
@@ -2378,7 +2390,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d195"
+id = "d196"
 speaker = "lady_keli"
 expression = "neutral"
 text = "I need to do a lot of work, goodbye. When you get a little tougher, maybe I will give you a job."
@@ -2389,7 +2401,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d196"
+id = "d197"
 speaker = "player"
 expression = "neutral"
 text = "I do not show respect to killers and hoodlums."
@@ -2400,7 +2412,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d197"
+id = "d198"
 speaker = "lady_keli"
 expression = "angry"
 text = "You should, you really should. I am wealthy enough to place a bounty on your head. Or just remove your head myself. Now go, I am busy, too busy to fight a would-be hoodlum."
@@ -2411,7 +2423,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d198"
+id = "d199"
 speaker = "player"
 expression = "neutral"
 text = "I have heard a little, but I think Katrine is tougher."
@@ -2421,7 +2433,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d199"
+id = "d200"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well you can think that all you like. I know those blackarm cowards dare not leave the city. Out here, I am the toughest. You can tell them that! Now get out of my sight, before I call my guards."
@@ -2432,7 +2444,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d200"
+id = "d201"
 speaker = "player"
 expression = "neutral"
 text = "I think Katrine is still tougher."
@@ -2443,7 +2455,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d201"
+id = "d202"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well you can think that all you like. I know those blackarm cowards dare not leave the city. Out here, I am the toughest. You can tell them that! Now get out of my sight, before I call my guards."
@@ -2454,7 +2466,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d202"
+id = "d203"
 speaker = "player"
 expression = "neutral"
 text = "What is your latest plan then? Of course, you need not go into specific details"
@@ -2464,7 +2476,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d203"
+id = "d204"
 speaker = "lady_keli"
 expression = "neutral"
 text = "Well, I can tell you I have a valuable prisoner here in my cells."
@@ -2474,7 +2486,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d204"
+id = "d205"
 speaker = "lady_keli"
 expression = "neutral"
 text = "I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now."
@@ -2484,7 +2496,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d205"
+id = "d206"
 speaker = "player"
 expression = "neutral"
 text = "You must have been very skillful."
@@ -2495,7 +2507,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d206"
+id = "d207"
 speaker = "lady_keli"
 expression = "neutral"
 text = "Yes. I did most of the work. We had to grab the Pr..."
@@ -2505,7 +2517,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d207"
+id = "d208"
 speaker = "lady_keli"
 expression = "neutral"
 text = "Er, we had to grab him without his ten bodyguards noticing. It was a stroke of genius."
@@ -2515,7 +2527,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d208"
+id = "d209"
 speaker = "player"
 expression = "quiz"
 text = "Are you sure they will pay?"
@@ -2525,7 +2537,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d209"
+id = "d210"
 speaker = "lady_keli"
 expression = "neutral"
 text = "They will pay, or we will cut his hair off and send it to them."
@@ -2535,7 +2547,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d210"
+id = "d211"
 speaker = "player"
 expression = "quiz"
 text = "How about trying something tougher? Maybe cut his finger off?"
@@ -2545,7 +2557,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d211"
+id = "d212"
 speaker = "lady_keli"
 expression = "neutral"
 text = "That's a good idea, I could use talented people like you. I may call on you if I need work doing."
@@ -2555,7 +2567,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d212"
+id = "d213"
 speaker = "player"
 expression = "neutral"
 text = "Can you be sure they will not try to get him out?"
@@ -2565,7 +2577,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d213"
+id = "d214"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There is no way to release him. The only key to the door is on a chain around my neck and the locksmith who made the lock died suddenly when he had finished."
@@ -2575,7 +2587,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d214"
+id = "d215"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There is not another key like this in the world."
@@ -2585,7 +2597,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d215"
+id = "d216"
 speaker = "player"
 expression = "neutral"
 text = "That is a good way to keep secrets."
@@ -2595,7 +2607,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d216"
+id = "d217"
 speaker = "lady_keli"
 expression = "neutral"
 text = "It is the best way I know.|Dead men tell no tales."
@@ -2605,7 +2617,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d217"
+id = "d218"
 speaker = "player"
 expression = "neutral"
 text = "I am glad I know none of your secrets, Keli."
@@ -2616,7 +2628,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d218"
+id = "d219"
 speaker = "player"
 expression = "neutral"
 text = "Could I see the key please? Just for a moment. It would be something I can tell my grandchildren. When you are even more famous than you are now."
@@ -2626,7 +2638,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d219"
+id = "d220"
 speaker = "lady_keli"
 expression = "happy"
 text = "As you put it that way I am sure you can see it. You cannot steal the key, it is on a Runite chain."
@@ -2636,7 +2648,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d220"
+id = "d221"
 speaker = "mesbox"
 text = "Keli shows you a small key on a strong looking chain."
 branch = "label,lady_keli_key_please"
@@ -2645,7 +2657,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d221"
+id = "d222"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There, run along now, I am very busy."
@@ -2656,7 +2668,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d222"
+id = "d223"
 speaker = "player"
 expression = "happy"
 text = "Could I touch the key a moment please?"
@@ -2667,7 +2679,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d223"
+id = "d224"
 speaker = "lady_keli"
 expression = "neutral"
 text = "Only for a moment then."
@@ -2677,7 +2689,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d224"
+id = "d225"
 speaker = "mesbox"
 text = "You put a piece of your soft clay in your hand. As you touch the key, you take an imprint of it."
 branch = "label,lady_keli_touch_key"
@@ -2686,7 +2698,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d225"
+id = "d226"
 speaker = "player"
 expression = "happy"
 text = "Thank you so much, you are too kind, o great Keli."
@@ -2696,7 +2708,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d226"
+id = "d227"
 speaker = "lady_keli"
 expression = "neutral"
 text = "You are welcome, run along now, I am very busy."
@@ -2706,7 +2718,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d227"
+id = "d228"
 speaker = "player"
 expression = "happy"
 text = "What are you waiting here for?"
@@ -2716,7 +2728,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d228"
+id = "d229"
 speaker = "leela_child"
 expression = "neutral"
 text = "That is no concern of yours, adventurer."
@@ -2726,7 +2738,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d229"
+id = "d230"
 speaker = "leela_child"
 expression = "happy"
 text = "Thank you, Al-Kharid will forever owe you for your help. I think that if there is ever anything that needs to be done, you will be someone they can rely on."
@@ -2736,7 +2748,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d230"
+id = "d231"
 speaker = "leela_child"
 expression = "neutral"
 text = "My father sent this key for you.|Be careful not to lose it."
@@ -2746,7 +2758,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d231"
+id = "d232"
 speaker = "mesbox"
 text = "Leela gives you a copy of the key to the prince's door."
 branch = "label,leela_help"
@@ -2755,7 +2767,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d232"
+id = "d233"
 speaker = "player"
 expression = "sad"
 text = "I'm afraid I lost that key you gave me."
@@ -2765,7 +2777,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d233"
+id = "d234"
 speaker = "leela_child"
 expression = "angry"
 text = "Foolish <text_gender("
@@ -2776,7 +2788,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d234"
+id = "d235"
 speaker = "player"
 expression = "sad"
 text = "I haven't got 15 coins with me."
@@ -2786,7 +2798,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d235"
+id = "d236"
 speaker = "leela_child"
 expression = "neutral"
 text = "Then come back to me when you do."
@@ -2796,7 +2808,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d236"
+id = "d237"
 speaker = "player"
 expression = "neutral"
 text = "Here, I have 15 coins."
@@ -2806,7 +2818,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d237"
+id = "d238"
 speaker = "mesbox"
 text = "Leela gives you another key."
 branch = "label,leela_help"
@@ -2816,7 +2828,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d238"
+id = "d239"
 speaker = "leela_child"
 expression = "neutral"
 text = "Great! The guard is now harmless. Now you just need to use the rope on Keli to remove her. Then you can go in and give everything to the prince."
@@ -2827,7 +2839,19 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d239"
+id = "d240"
+speaker = "leela_child"
+expression = "neutral"
+text = "You should carry on, get in and rescue the prince. Keli is sharp, she won't stay tied up long."
+branch = "label,leela_help"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:34"
+sources = []
+note = "from chisel"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d241"
 speaker = "leela_child"
 expression = "shifty"
 text = "Good, you have all the basic equipment. Next to deal with the guard on the door. He is talkative, try to find a weakness in him."
@@ -2838,7 +2862,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d240"
+id = "d242"
 speaker = "leela_child"
 expression = "neutral"
 text = "Ok now, you have all the basic equipment.|What are your plans to stop the guard interfering?"
@@ -2849,7 +2873,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d241"
+id = "d243"
 speaker = "player"
 expression = "neutral"
 text = "I haven't spoken to him yet."
@@ -2859,7 +2883,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d242"
+id = "d244"
 speaker = "leela_child"
 expression = "neutral"
 text = "Well, speaking to him may find a weakness he has.|See if there's something that could stop him bothering us."
@@ -2869,7 +2893,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d243"
+id = "d245"
 speaker = "player"
 expression = "neutral"
 text = "I was going to attack him."
@@ -2879,7 +2903,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d244"
+id = "d246"
 speaker = "leela_child"
 expression = "bored"
 text = "I don't think you should. If you do the rest of the gang and Keli would attack you. The door guard should be removed first, to make it easy."
@@ -2889,7 +2913,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d245"
+id = "d247"
 speaker = "player"
 expression = "neutral"
 text = "I hoped to get him drunk."
@@ -2899,7 +2923,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d246"
+id = "d248"
 speaker = "leela_child"
 expression = "neutral"
 text = "Well, that's possible. These guards do like a drink.|I would think it will take at least 3 beers to do it well.|You would probably have to do it all at the same time too.|The effects of the local beer wear off quickly."
@@ -2909,7 +2933,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d247"
+id = "d249"
 speaker = "player"
 expression = "neutral"
 text = "Maybe I could bribe him to leave."
@@ -2919,7 +2943,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d248"
+id = "d250"
 speaker = "leela_child"
 expression = "shifty"
 text = "You could try. I don't think the emir will pay anything towards it. And we did bribe one of their guards once."
@@ -2929,7 +2953,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d249"
+id = "d251"
 speaker = "leela_child"
 expression = "shifty"
 text = "Keli killed him in front of the other guards, as a deterrent. It would probably take a lot of gold."
@@ -2939,7 +2963,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d250"
+id = "d252"
 speaker = "leela_child"
 expression = "neutral"
 text = "Good luck with the guard. When the guard is out you can tie up Keli."
@@ -2949,7 +2973,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d251"
+id = "d253"
 speaker = "player"
 expression = "neutral"
 text = "I am here to help you free the prince."
@@ -2959,7 +2983,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d252"
+id = "d254"
 speaker = "leela_child"
 expression = "neutral"
 text = "Your employment is known to me. Now, do you know all that we need to make the break?"
@@ -2969,7 +2993,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d253"
+id = "d255"
 speaker = "player"
 expression = "quiz"
 text = "I must make a disguise. What do you suggest?"
@@ -2979,7 +3003,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d254"
+id = "d256"
 speaker = "leela_child"
 expression = "bored"
 text = "Only the lady Keli, can wander about outside the jail. The guards will shoot to kill if they see the prince out so we need a disguise good enough to fool them at a distance."
@@ -2989,7 +3013,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d255"
+id = "d257"
 speaker = "leela_child"
 expression = "neutral"
 text = "The wig you have got, well done."
@@ -2999,7 +3023,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d256"
+id = "d258"
 speaker = "leela_child"
 expression = "neutral"
 text = "You need a wig, maybe made from wool. If you find someone who can work with wool ask them about it. There's a witch nearby who may be able to help you dye it."
@@ -3009,7 +3033,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d257"
+id = "d259"
 speaker = "leela_child"
 expression = "neutral"
 text = "You have got the skirt, good."
@@ -3019,7 +3043,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d258"
+id = "d260"
 speaker = "leela_child"
 expression = "neutral"
 text = "You will need to get a pink skirt, same as Keli's."
@@ -3029,7 +3053,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d259"
+id = "d261"
 speaker = "leela_child"
 expression = "neutral"
 text = "You have the skin paint, well done.|I thought you would struggle to make that."
@@ -3039,7 +3063,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d260"
+id = "d262"
 speaker = "leela_child"
 expression = "neutral"
 text = "We still need something to colour the Prince's skin lighter. There's a witch close to here. She knows about many things. She may know some way to make the skin lighter."
@@ -3049,7 +3073,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d261"
+id = "d263"
 speaker = "leela_child"
 expression = "neutral"
 text = "You do have everything for the disguise."
@@ -3060,7 +3084,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d262"
+id = "d264"
 speaker = "leela_child"
 expression = "shifty"
 text = "You have rope I see, to tie up Keli.  That will be the most dangerous part of the plan."
@@ -3070,7 +3094,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d263"
+id = "d265"
 speaker = "leela_child"
 expression = "shifty"
 text = "You will still need some rope to tie up Keli, of course. I heard that there was a good rope maker around here..."
@@ -3081,7 +3105,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d264"
+id = "d266"
 speaker = "player"
 expression = "neutral"
 text = "I need to get the key made."
@@ -3091,7 +3115,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d265"
+id = "d267"
 speaker = "leela_child"
 expression = "neutral"
 text = "Yes, that is most important.  There is no way you can get the real key. It is on a chain around Keli's neck. Almost impossible to steal."
@@ -3101,7 +3125,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d266"
+id = "d268"
 speaker = "leela_child"
 expression = "shifty"
 text = "Get some soft clay and get her to show you the key somehow. Then take the print, with bronze, to my father."
@@ -3111,7 +3135,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d267"
+id = "d269"
 speaker = "player"
 expression = "neutral"
 text = "What can I do with the guards?"
@@ -3121,7 +3145,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d268"
+id = "d270"
 speaker = "leela_child"
 expression = "bored"
 text = "Most of the guards will be easy. The disguise will get past them. The only guard who will be a problem will be the one at the door."
@@ -3131,7 +3155,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d269"
+id = "d271"
 speaker = "leela_child"
 expression = "bored"
 text = "We can discuss this more when you have the rest of the escape kit."
@@ -3141,7 +3165,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d270"
+id = "d272"
 speaker = "player"
 expression = "neutral"
 text = "I will go and get the rest of the escape equipment."
@@ -3151,7 +3175,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d271"
+id = "d273"
 speaker = "leela_child"
 expression = "shifty"
 text = "Good, I shall await your return with everything."
@@ -3161,7 +3185,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d272"
+id = "d274"
 speaker = "ned"
 expression = "happy"
 text = "Well done!"
@@ -3173,7 +3197,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d273"
+id = "d275"
 speaker = "ned"
 expression = "happy"
 text = "Why, hello there, <text_gender("
@@ -3184,7 +3208,7 @@ note = "2011-04-22 recording (YouTube I7lbQxahe_w): see prince_fix_2011 in the c
 status = "single"
 
 [[dialogue]]
-id = "d274"
+id = "d276"
 speaker = "player"
 expression = "quiz"
 text = "Ned, could you make other things from wool?"
@@ -3195,7 +3219,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d275"
+id = "d277"
 speaker = "ned"
 expression = "happy"
 text = "I am sure I can. What are you thinking of?"
@@ -3206,7 +3230,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d276"
+id = "d278"
 speaker = "player"
 expression = "neutral"
 text = "Yes, I would like some rope."
@@ -3216,7 +3240,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d277"
+id = "d279"
 speaker = "ned"
 expression = "happy"
 text = "Well, I can sell you some rope for 15 coins.|Or I can be making you some if you gets me 4 balls of wool.|I strands them together I does, makes em strong."
@@ -3227,7 +3251,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d278"
+id = "d280"
 speaker = "mesbox"
 text = "You don't have enough coins to buy any rope!"
 branch = "label,ned_rope"
@@ -3236,7 +3260,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d279"
+id = "d281"
 speaker = "player"
 expression = "neutral"
 text = "Okay, please sell me some rope."
@@ -3246,7 +3270,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d280"
+id = "d282"
 speaker = "ned"
 expression = "happy"
 text = "There you go, finest rope in RuneScape."
@@ -3257,7 +3281,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d281"
+id = "d283"
 speaker = "mesbox"
 text = "You hand Ned 15 coins.|Ned gives you a coil of rope."
 branch = "label,ned_rope"
@@ -3266,7 +3290,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d282"
+id = "d284"
 speaker = "player"
 expression = "neutral"
 text = "No thanks, Ned, I don't need any."
@@ -3276,7 +3300,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d283"
+id = "d285"
 speaker = "ned"
 expression = "neutral"
 text = "Well, old Neddy is always here if you do.|Tell your friends. I can always be using the business."
@@ -3286,7 +3310,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d284"
+id = "d286"
 speaker = "player"
 expression = "neutral"
 text = "I will go and get some wool."
@@ -3296,7 +3320,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d285"
+id = "d287"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, you do that.|Remember, it takes 4 balls of wool to make strong rope."
@@ -3307,7 +3331,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d286"
+id = "d288"
 speaker = "player"
 expression = "neutral"
 text = "That's a little more than I want to pay."
@@ -3317,7 +3341,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d287"
+id = "d289"
 speaker = "ned"
 expression = "bored"
 text = "Well, if you ever need rope that's the price. Sorry.|An old sailor needs money for a little drop o' rum."
@@ -3327,7 +3351,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d288"
+id = "d290"
 speaker = "player"
 expression = "neutral"
 text = "I have some balls of wool.|Could you make me some rope?"
@@ -3337,7 +3361,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d289"
+id = "d291"
 speaker = "ned"
 expression = "happy"
 text = "Sure I can."
@@ -3347,7 +3371,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d290"
+id = "d292"
 speaker = "mesbox"
 text = "You hand over 4 balls of wool.|Ned gives you a coil of rope."
 branch = "label,ned_have_wool"
@@ -3357,7 +3381,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d291"
+id = "d293"
 speaker = "player"
 expression = "neutral"
 text = "Could you knit me a sweater?"
@@ -3367,7 +3391,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d292"
+id = "d294"
 speaker = "ned"
 expression = "angry"
 text = "Do I look like a member of a sewing circle?|Be off wi' you. I have fought monsters that would turn your hair blue."
@@ -3377,7 +3401,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d293"
+id = "d295"
 speaker = "ned"
 expression = "angry"
 text = "I don't need to be laughed at just 'cos I am getting a bit old."
@@ -3388,7 +3412,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d294"
+id = "d296"
 speaker = "player"
 expression = "quiz"
 text = "Could you repair the arrow holes in the back of my shirt?"
@@ -3398,7 +3422,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d295"
+id = "d297"
 speaker = "ned"
 expression = "neutral"
 text = "Ah yes, it's a tough world these days.|There's a few brave enough to attack from 10 metres away."
@@ -3409,7 +3433,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d296"
+id = "d298"
 speaker = "mesbox"
 text = "Ned pulls out a needle and attacks your shirt."
 branch = "label,ned_arrow_holes"
@@ -3418,7 +3442,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d297"
+id = "d299"
 speaker = "ned"
 expression = "happy"
 text = "There you go, good as new."
@@ -3428,7 +3452,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d298"
+id = "d300"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned. Maybe next time they will attack me face to face."
@@ -3438,7 +3462,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d299"
+id = "d301"
 speaker = "player"
 expression = "quiz"
 text = "How about some sort of a wig?"
@@ -3449,7 +3473,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d300"
+id = "d302"
 speaker = "ned"
 expression = "happy"
 text = "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
@@ -3460,7 +3484,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d301"
+id = "d303"
 speaker = "player"
 expression = "happy"
 text = "Great, I will get some. I think a wig would be useful."
@@ -3470,7 +3494,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d302"
+id = "d304"
 speaker = "player"
 expression = "neutral"
 text = "I have that now. Please, make me a wig."
@@ -3481,7 +3505,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d303"
+id = "d305"
 speaker = "ned"
 expression = "neutral"
 text = "Okay, I will have a go."
@@ -3492,7 +3516,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d304"
+id = "d306"
 speaker = "mesbox"
 text = "You hand Ned 3 balls of wool. Ned works with the wool.|His hands move with a speed you couldn't imagine."
 branch = "label,ned_make_wig"
@@ -3502,7 +3526,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d305"
+id = "d307"
 speaker = "ned"
 expression = "happy"
 text = "Here you go, how's that for a quick effort?|Not bad I think!"
@@ -3512,7 +3536,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d306"
+id = "d308"
 speaker = "mesbox"
 text = "Ned gives you a pretty good wig."
 branch = "label,ned_make_wig"
@@ -3521,7 +3545,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d307"
+id = "d309"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned! There's more to you than meets the eye."
@@ -3531,7 +3555,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d308"
+id = "d310"
 speaker = "player"
 expression = "neutral"
 text = "I will come back when I need you to make me one."
@@ -3542,7 +3566,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d309"
+id = "d311"
 speaker = "player"
 expression = "quiz"
 text = "You're a sailor? Could you take me to the island of Crandor?"
@@ -3553,7 +3577,7 @@ note = "Dragon Slayer's Ned as the 2011-05-04 recording has him (YouTube mYqjoMQ
 status = "single"
 
 [[dialogue]]
-id = "d310"
+id = "d312"
 speaker = "ned"
 expression = "sad"
 text = "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
@@ -3564,7 +3588,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d311"
+id = "d313"
 speaker = "ned"
 expression = "quiz"
 text = "Sorry, where was it you said you wanted to go?"
@@ -3575,7 +3599,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d312"
+id = "d314"
 speaker = "player"
 expression = "neutral"
 text = "To the island of Crandor."
@@ -3586,7 +3610,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d313"
+id = "d315"
 speaker = "ned"
 expression = "shock"
 text = "Crandor?"
@@ -3597,7 +3621,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d314"
+id = "d316"
 speaker = "ned"
 expression = "neutral"
 text = "But... It would be a chance to sail a ship once more. I'd sail anywhere if it was a chance to sail again."
@@ -3608,7 +3632,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d315"
+id = "d317"
 speaker = "ned"
 expression = "sad"
 text = "Then again, no captain in his right mind would sail to that island..."
@@ -3619,7 +3643,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d316"
+id = "d318"
 speaker = "ned"
 expression = "happy"
 text = "Ah, you only live once! I'll do it!"
@@ -3630,7 +3654,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d317"
+id = "d319"
 speaker = "ned"
 expression = "quiz"
 text = "So, where's your ship?"
@@ -3641,7 +3665,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d318"
+id = "d320"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -3653,7 +3677,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d319"
+id = "d321"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -3664,7 +3688,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d320"
+id = "d322"
 speaker = "player"
 expression = "happy"
 text = "I fixed her up!"
@@ -3675,7 +3699,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d321"
+id = "d323"
 speaker = "ned"
 expression = "happy"
 text = "You did? Excellent!"
@@ -3686,7 +3710,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d322"
+id = "d324"
 speaker = "ned"
 expression = "neutral"
 text = "Just show me the map and we can get ready to go!"
@@ -3697,7 +3721,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d323"
+id = "d325"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -3709,7 +3733,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d324"
+id = "d326"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -3720,7 +3744,43 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d325"
+id = "d327"
+speaker = "player"
+expression = "neutral"
+text = "Yes, good point. I'd better go and fix her up."
+branch = "label,ned_so_wheres_your_ship"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:179"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d328"
+speaker = "player"
+expression = "neutral"
+text = "Well, I don't actually have a ship yet."
+branch = "label,ned_so_wheres_your_ship"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:184"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d329"
+speaker = "ned"
+expression = "neutral"
+text = "Ah, well. Let me know when you do. The place to look would be Port Sarim."
+branch = "label,ned_so_wheres_your_ship"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:185"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d330"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -3731,7 +3791,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d326"
+id = "d331"
 speaker = "choice"
 text = "So are you going to take me to Crandor Island now then? | So are you still up to sailing this ship?"
 branch = "label,ned_dragon_slayer_hired"
@@ -3741,7 +3801,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d327"
+id = "d332"
 speaker = "player"
 expression = "quiz"
 text = "So are you going to take me to Crandor island now then?"
@@ -3753,7 +3813,19 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d328"
+id = "d333"
+speaker = "ned"
+expression = "neutral"
+text = "I said I would and old Ned is a man of his word!"
+branch = "label,ned_dragon_slayer_hired"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:197"
+sources = []
+note = "osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d334"
 speaker = "ned"
 expression = "quiz"
 text = "So where's your ship?"
@@ -3764,7 +3836,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d329"
+id = "d335"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word! I'll meet you on board the Lady Lumbridge in Port Sarim."
@@ -3775,7 +3847,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d330"
+id = "d336"
 speaker = "ned"
 expression = "neutral"
 text = "Ok, show me the map and we'll set sail now."
@@ -3786,7 +3858,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d331"
+id = "d337"
 speaker = "player"
 expression = "quiz"
 text = "So are you still up to sailing this ship?"
@@ -3797,7 +3869,19 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d332"
+id = "d338"
+speaker = "ned"
+expression = "neutral"
+text = "I said I would and old Ned is a man of his word!"
+branch = "label,ned_dragon_slayer_hired"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:212"
+sources = []
+note = "missing dialogue. So i took a part of his dialogue from osrs"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d339"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -3808,7 +3892,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d333"
+id = "d340"
 speaker = "player"
 expression = "confused"
 text = "How did you get back from Crandor?"
@@ -3820,7 +3904,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d334"
+id = "d341"
 speaker = "ned"
 expression = "neutral"
 text = "I got towed back by a passing friendly whale."
@@ -3831,7 +3915,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d335"
+id = "d342"
 speaker = "ned"
 expression = "quiz"
 text = "Anyway, would you like me to make some rope while you're here?"
@@ -3842,7 +3926,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d336"
+id = "d343"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -3852,7 +3936,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d337"
+id = "d344"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -3862,7 +3946,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d338"
+id = "d345"
 speaker = "player"
 expression = "quiz"
 text = "Can you take me to Crandor again?"
@@ -3873,7 +3957,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d339"
+id = "d346"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, that I could. I'll meet you at the Port Sarim docks again. I'll try to steer a little better this time!"
@@ -3884,7 +3968,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d340"
+id = "d347"
 speaker = "player"
 expression = "neutral"
 text = "Here you go."
@@ -3896,7 +3980,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d341"
+id = "d348"
 speaker = "objbox"
 text = "You hand the map to Ned."
 branch = "label,give_map_to_ned"
@@ -3906,7 +3990,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d342"
+id = "d349"
 speaker = "ned"
 expression = "happy"
 text = "Excellent! I'll meet you at the ship, then."
@@ -3917,7 +4001,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d343"
+id = "d350"
 speaker = "prince_ali"
 expression = "neutral"
 text = "I owe you my life for that escape.|You cannot help me this time, they know who you are.|Go in peace, friend of Al-Kharid."
@@ -3927,7 +4011,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d344"
+id = "d351"
 speaker = "player"
 expression = "happy"
 text = "Prince, I come to rescue you"
@@ -3938,7 +4022,7 @@ note = "2011-04-22 recording (509.2-518.9s)."
 status = "single"
 
 [[dialogue]]
-id = "d345"
+id = "d352"
 speaker = "prince_ali"
 expression = "neutral"
 text = "That is very very kind of you, how do I get out?"
@@ -3948,7 +4032,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d346"
+id = "d353"
 speaker = "player"
 expression = "happy"
 text = "With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long."
@@ -3958,7 +4042,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d347"
+id = "d354"
 speaker = "player"
 expression = "neutral"
 text = "Take this disguise, and this key."
@@ -3968,7 +4052,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d348"
+id = "d355"
 speaker = "mesbox"
 text = "You hand the disguise and the key to the prince."
 branch = "label,prince_rescue"
@@ -3977,7 +4061,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d349"
+id = "d356"
 speaker = "player"
 expression = "happy"
 text = "Go to Leela, she is close to here."
@@ -3987,7 +4071,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d350"
+id = "d357"
 speaker = "mesbox"
 text = "The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free."
 branch = "label,prince_rescue"
@@ -3996,7 +4080,7 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d351"
+id = "d358"
 speaker = "mesbox"
 text = "You overpower Keli, tie her up, and put her in a cupboard."
 branch = "opnpcu,lady_keli"

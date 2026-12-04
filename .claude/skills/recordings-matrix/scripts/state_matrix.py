@@ -77,7 +77,7 @@ def main(manifest, canon_path, out, minimum):
             segs = [s for s in text.split(" / ") if len(norm(s)) >= 8]
             hits = 0
             for seg in segs:
-                gs, gid = max((score(norm(seg), canon_by[g][4]), g) for g in games)
+                gs, gid = max(((score(norm(seg), canon_by[g][4]), g) for g in games), default=(0.0, None))
                 if gs >= 0.75:
                     hits += 1
                     if gid not in seen_game.setdefault(label, set()):

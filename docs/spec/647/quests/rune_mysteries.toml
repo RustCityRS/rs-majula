@@ -822,6 +822,18 @@ status = "gap"
 
 [[dialogue]]
 id = "d056"
+speaker = "duke_of_lumbridge"
+expression = "neutral"
+text = "No, all is well for me."
+branch = "label,duke_rune_mysteries_complete"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:63"
+sources = []
+note = "chisel"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d057"
 speaker = "player"
 expression = "neutral"
 text = "I seek a shield that will protect me from dragonbreath."
@@ -831,7 +843,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d057"
+id = "d058"
 speaker = "duke_of_lumbridge"
 expression = "quiz"
 text = "A knight going on a dragon quest, hmm? What dragon do you intend to slay?"
@@ -841,7 +853,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d058"
+id = "d059"
 speaker = "player"
 expression = "neutral"
 text = "Oh, no dragon in particular."
@@ -852,7 +864,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d059"
+id = "d060"
 speaker = "player"
 expression = "angry"
 text = "Elvarg, the dragon of Crandor island!"
@@ -862,7 +874,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d060"
+id = "d061"
 speaker = "duke_of_lumbridge"
 expression = "shock"
 text = "Elvarg? Are you sure?"
@@ -872,7 +884,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d061"
+id = "d062"
 speaker = "player"
 expression = "angry"
 text = "Yes!"
@@ -883,7 +895,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d062"
+id = "d063"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Well, you're a braver man than I!"
@@ -893,7 +905,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d063"
+id = "d064"
 speaker = "player"
 expression = "quiz"
 text = "Why is everyone so scared of this dragon?"
@@ -904,7 +916,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d064"
+id = "d065"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Back in my father's day, Crandor was an important city-state. Politically, it was as important as Falador or Varrock and its ships traded with every port."
@@ -915,7 +927,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d065"
+id = "d066"
 speaker = "duke_of_lumbridge"
 expression = "sad"
 text = "But, one day when I was little, all contact was lost. The trading ships and the diplomatic envoys just stopped coming."
@@ -926,7 +938,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d066"
+id = "d067"
 speaker = "duke_of_lumbridge"
 expression = "sad"
 text = "I remember my father being very scared. He posted lookouts on the roof to warn if the dragon was approaching. All the city rulers were worried that Elvarg would devastate the whole continent."
@@ -937,7 +949,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d067"
+id = "d068"
 speaker = "player"
 expression = "neutral"
 text = "I'd better leave that dragon alone."
@@ -948,7 +960,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d068"
+id = "d069"
 speaker = "player"
 expression = "quiz"
 text = "So, are you going to give me the shield or not?"
@@ -958,7 +970,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d069"
+id = "d070"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "If you really think you're up to it then perhaps you are the one who can kill this dragon."
@@ -968,7 +980,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d070"
+id = "d071"
 speaker = "objbox"
 text = "The Duke hands you a heavy orange shield."
 branch = "label,duke_of_lumbridge_shield"
@@ -977,7 +989,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d071"
+id = "d072"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Take care out there. If you kill it..."
@@ -988,7 +1000,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d072"
+id = "d073"
 speaker = "duke_of_lumbridge"
 expression = "angry"
 text = "If you kill it, for Saradomin's sake make sure it's really dead!"
@@ -999,7 +1011,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d073"
+id = "d074"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "I suggest you take those research notes of mine back to the head wizard at the Wizards' Tower."
@@ -1010,7 +1022,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d074"
+id = "d075"
 speaker = "player"
 expression = "neutral"
 text = "I can't... I lost them..."
@@ -1021,7 +1033,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d075"
+id = "d076"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "Well, luckily I have duplicates. It's a good thing they are written in code, I would not want the wrong kind of person to get access to the information contained within."
@@ -1032,7 +1044,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d076"
+id = "d077"
 speaker = "player"
 expression = "neutral"
 text = "Ok then, I will do that."
@@ -1043,7 +1055,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d077"
+id = "d078"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "Unless you were talking to me because you wished to buy some runes?"
@@ -1054,7 +1066,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d078"
+id = "d079"
 speaker = "varrock_rune_seller"
 expression = "happy"
 text = "Do you want to buy some runes?"
@@ -1064,7 +1076,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d079"
+id = "d080"
 speaker = "player"
 expression = "happy"
 text = "No, thank you."
@@ -1074,7 +1086,7 @@ sources = ["void-Thessalia"]
 status = "gap"
 
 [[dialogue]]
-id = "d080"
+id = "d081"
 speaker = "varrock_rune_seller"
 expression = "happy"
 text = "Well, if you find someone who does want runes, please send them my way."
@@ -1084,7 +1096,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d081"
+id = "d082"
 speaker = "player"
 expression = "quiz"
 text = "Can you teleport me to the Rune Essence?"
@@ -1094,7 +1106,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d083"
 speaker = "player"
 expression = "neutral"
 text = "I've been sent here with a package for you. It's from Sedridor, the head wizard at the Wizards' Tower."
@@ -1104,7 +1116,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d083"
+id = "d084"
 speaker = "varrock_rune_seller"
 expression = "shock"
 text = "Really? Surely he can't have...? Please, let me have it."
@@ -1115,7 +1127,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d084"
+id = "d085"
 speaker = "player"
 expression = "confused"
 text = "Uh... yeah... about that... I kind of don't have it with me..."
@@ -1125,7 +1137,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d085"
+id = "d086"
 speaker = "varrock_rune_seller"
 expression = "confused"
 text = "What kind of person tells me they have a delivery for me, but not with them? Honestly."
@@ -1136,7 +1148,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d086"
+id = "d087"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "Come back when you do."
@@ -1147,7 +1159,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d087"
+id = "d088"
 speaker = "mesbox"
 text = "You hand Aubury the research package."
 branch = "label,aubury_package"
@@ -1157,7 +1169,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d088"
+id = "d089"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "My gratitude, adventurer, for bringing me this research package."
@@ -1168,7 +1180,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d089"
+id = "d090"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "Combined with the information I have already collated regarding rune essence, I think we have finally unlocked the power to..."
@@ -1179,7 +1191,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d090"
+id = "d091"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "No, I'm getting ahead of myself. Take this summary of my research back to Sedridor in the basement of the Wizards' Tower. He will know whether or not to let you in on our little secret."
@@ -1190,7 +1202,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d091"
+id = "d092"
 speaker = "mesbox"
 text = "Aubury gives you his research notes."
 branch = "label,aubury_notes"
@@ -1200,7 +1212,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d092"
+id = "d093"
 speaker = "varrock_rune_seller"
 expression = "neutral"
 text = "Now, I'm sure I can spare a couple of runes for such a worthy cause as these notes. Do you want me to teleport you back?"
@@ -1211,7 +1223,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d093"
+id = "d094"
 speaker = "player"
 expression = "neutral"
 text = "No, thank you."
@@ -1222,7 +1234,7 @@ note = "Unverified: the recording takes the teleport."
 status = "gap"
 
 [[dialogue]]
-id = "d094"
+id = "d095"
 speaker = "player"
 expression = "neutral"
 text = "Yes, please."
@@ -1232,7 +1244,7 @@ sources = ["void-TeaSeller"]
 status = "gap"
 
 [[dialogue]]
-id = "d095"
+id = "d096"
 speaker = "sedridor"
 expression = "neutral"
 text = "Welcome, adventurer, to the world-renowned Wizards' Tower. How may I help you?"
@@ -1243,7 +1255,7 @@ note = "2011-05-22 recording (YouTube VIE8MXrw-7M): see the commit; 289's lines 
 status = "single"
 
 [[dialogue]]
-id = "d096"
+id = "d097"
 speaker = "player"
 expression = "sad"
 text = "...I lost the package you gave me."
@@ -1254,7 +1266,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d097"
+id = "d098"
 speaker = "sedridor"
 expression = "shock"
 text = "You WHAT?"
@@ -1265,7 +1277,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d098"
+id = "d099"
 speaker = "sedridor"
 expression = "neutral"
 text = "Tch, that was really very careless of you. Luckily as head wizard I have great powers, and will be able to teleport it back here without too much effort."
@@ -1276,7 +1288,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d099"
+id = "d100"
 speaker = "sedridor"
 expression = "neutral"
 text = "Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again."
@@ -1288,7 +1300,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d100"
+id = "d101"
 speaker = "sedridor"
 expression = "neutral"
 text = "Ah, <displayname()>. How goes your quest? Have you delivered the research notes to my friend Aubury yet?"
@@ -1299,7 +1311,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d101"
+id = "d102"
 speaker = "player"
 expression = "neutral"
 text = "Not yet..."
@@ -1309,7 +1321,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d102"
+id = "d103"
 speaker = "sedridor"
 expression = "neutral"
 text = "Well, please do so as soon as possible. Remember: to get to Varrock, head due North, through Draynor Village, around Draynor Manor, and then head East when"
@@ -1320,7 +1332,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d103"
+id = "d104"
 speaker = "sedridor"
 expression = "neutral"
 text = "you get to the Barbarian village. The man you seek is named Aubury, and he owns the rune shop there. It is vital he receives this package."
@@ -1331,7 +1343,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d104"
+id = "d105"
 speaker = "sedridor"
 expression = "neutral"
 text = "Ah, <displayname()>. How goes your quest? Have you delivered the research notes to my friend Aubury yet?"
@@ -1342,7 +1354,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d105"
+id = "d106"
 speaker = "player"
 expression = "neutral"
 text = "Yes, I have."
@@ -1353,7 +1365,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d106"
+id = "d107"
 speaker = "sedridor"
 expression = "quiz"
 text = "And did he give you anything in return?"
@@ -1364,7 +1376,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d107"
+id = "d108"
 speaker = "player"
 expression = "confused"
 text = "No... he told me to go back after he'd had a quick look at the research you sent him."
@@ -1375,7 +1387,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d108"
+id = "d109"
 speaker = "sedridor"
 expression = "confused"
 text = "I think perhaps you should go and speak to him again then, adventurer."
@@ -1386,7 +1398,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d109"
+id = "d110"
 speaker = "choice"
 text = "Nothing, thanks. I'm just looking around. | Can you teleport me to the Rune Essence?"
 branch = "opnpc1,sedridor"
@@ -1395,7 +1407,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d110"
+id = "d111"
 speaker = "player"
 expression = "quiz"
 text = "Can you teleport me to the Rune Essence?"
@@ -1405,7 +1417,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d111"
+id = "d112"
 speaker = "choice"
 text = "Nothing, thanks. I'm just looking around. | What are you doing down here? | I'm looking for the head wizard."
 branch = "label,rune_mysteries"
@@ -1415,7 +1427,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d112"
+id = "d113"
 speaker = "player"
 expression = "quiz"
 text = "I'm looking for the head wizard."
@@ -1426,7 +1438,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d113"
+id = "d114"
 speaker = "sedridor"
 expression = "quiz"
 text = "That's me, but why would you be doing that?"
@@ -1437,7 +1449,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d114"
+id = "d115"
 speaker = "player"
 expression = "neutral"
 text = "The Duke of Lumbridge sent me to find him...er, you. I have a weird talisman that the Duke found. He said the head wizard would be interested in it."
@@ -1448,7 +1460,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d115"
+id = "d116"
 speaker = "sedridor"
 expression = "neutral"
 text = "Did he now? Well, that IS interesting. Hand it over, then, adventurer - let me see what all the hubbub is about. Just some crude amulet, I'll wager."
@@ -1459,7 +1471,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d116"
+id = "d117"
 speaker = "sedridor"
 expression = "neutral"
 text = "That is indeed a good question. Here in the cellar of the Wizards' Tower you find the remains of the old Wizards' Tower, destroyed by fire"
@@ -1470,7 +1482,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d117"
+id = "d118"
 speaker = "sedridor"
 expression = "neutral"
 text = "many years past by the treachery of the Zamorakians. Many mysteries were lost, which we try to find once more. By building this Tower on the remains of the old,"
@@ -1481,7 +1493,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d118"
+id = "d119"
 speaker = "sedridor"
 expression = "neutral"
 text = "we sought to show the world of our dedication to learning the mysteries of Magic. I am here searching through these fragments for knowledge from the artefacts from our past"
@@ -1492,7 +1504,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d119"
+id = "d120"
 speaker = "player"
 expression = "neutral"
 text = "And have you found anything useful?"
@@ -1503,7 +1515,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d120"
+id = "d121"
 speaker = "sedridor"
 expression = "neutral"
 text = "Aaaah... that would be telling adventurer. Anything I have found I cannot speak freely of, for fear the treachery of the past might be repeated."
@@ -1514,7 +1526,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d121"
+id = "d122"
 speaker = "choice"
 text = "Ok, well I'll leave you to it. | What do you mean treachery?"
 branch = "label,head_wizard_2"
@@ -1524,7 +1536,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d122"
+id = "d123"
 speaker = "player"
 expression = "neutral"
 text = "Ok, well I'll leave you to it."
@@ -1535,7 +1547,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d123"
+id = "d124"
 speaker = "sedridor"
 expression = "neutral"
 text = "Well, it is a long story from the past... Many years ago, this Wizards' Tower was a focus of great learning, as we mages studied together to try and learn the secrets behind"
@@ -1546,7 +1558,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d124"
+id = "d125"
 speaker = "sedridor"
 expression = "neutral"
 text = "the Rune Stones that allow us to use Magic. Who makes them? Where do they come from? How many types are there? What spells can they produce? All these questions and more are still unknown to us,"
@@ -1557,7 +1569,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d125"
+id = "d126"
 speaker = "sedridor"
 expression = "neutral"
 text = "but were once known to our ancestors. Legends tell us that in the past the mages who lived here could fashion Rune Stones almost at will, and as many as they desired."
@@ -1568,7 +1580,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d126"
+id = "d127"
 speaker = "player"
 expression = "neutral"
 text = "But they cannot anymore?"
@@ -1579,7 +1591,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d127"
+id = "d128"
 speaker = "sedridor"
 expression = "neutral"
 text = "No, unfortunately not. Many years past, the Wizards who follow Zamorak, the god of chaos, burned this Tower to the ground, and all who were inside."
@@ -1590,7 +1602,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d128"
+id = "d129"
 speaker = "sedridor"
 expression = "neutral"
 text = "To this day we do not fully know why they did this terrible act, but all our research, all of our greatest magical minds were destroyed in one fell swoop."
@@ -1601,7 +1613,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d129"
+id = "d130"
 speaker = "sedridor"
 expression = "neutral"
 text = "This is why I spend my time searching through these few remains we have left from the glorious old Tower. I hope someday to find something that will tell us once more of the mysteries of"
@@ -1612,7 +1624,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d130"
+id = "d131"
 speaker = "sedridor"
 expression = "neutral"
 text = "the runes that we use daily, which dwindle in supply with each use. Someday I hope we may once more create our own runes, and the Wizards' Tower will once more be a place of glory!"
@@ -1623,7 +1635,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d131"
+id = "d132"
 speaker = "player"
 expression = "neutral"
 text = "Ok, well I'll leave you to it."
@@ -1634,7 +1646,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d132"
+id = "d133"
 speaker = "player"
 expression = "neutral"
 text = "Okay, here you are."
@@ -1644,7 +1656,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d133"
+id = "d134"
 speaker = "player"
 expression = "confused"
 text = "...except I don't have it with me..."
@@ -1656,7 +1668,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d134"
+id = "d135"
 speaker = "sedridor"
 expression = "confused"
 text = "Hmmm? You are a very odd person. Come back again when you have found it."
@@ -1667,7 +1679,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d135"
+id = "d136"
 speaker = "objbox"
 text = "You give the talisman to the wizard."
 branch = "label,seridor_3"
@@ -1677,7 +1689,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d136"
+id = "d137"
 speaker = "sedridor"
 expression = "shock"
 text = "Wow! This is incredible!"
@@ -1688,7 +1700,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d137"
+id = "d138"
 speaker = "sedridor"
 expression = "shock"
 text = "Th-this talisman you brought me...it is the last piece of the puzzle. Finally! The legacy of our ancestors will return to us once more!"
@@ -1699,7 +1711,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d138"
+id = "d139"
 speaker = "sedridor"
 expression = "neutral"
 text = "I need time to study this, <displayname()>. Can you please perform one task while I study this talisman? In the mighty city of Varrock, located north-east of here, there is a certain shop that sells magical runes. I have,"
@@ -1710,7 +1722,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d139"
+id = "d140"
 speaker = "sedridor"
 expression = "neutral"
 text = "in this package, all of the research I have done relating to runes, but I"
@@ -1721,7 +1733,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d140"
+id = "d141"
 speaker = "sedridor"
 expression = "neutral"
 text = "require somebody to take them to a shopkeeper who can offer me his insights. Do this thing for me, bring back what he gives you,"
@@ -1732,7 +1744,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d141"
+id = "d142"
 speaker = "sedridor"
 expression = "neutral"
 text = "and, if my suspicions are correct, I will let you in on one of the greatest secrets this world has ever known."
@@ -1743,7 +1755,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d142"
+id = "d143"
 speaker = "sedridor"
 expression = "neutral"
 text = "It is a secret so powerful that it destroyed the original Wizards' Tower many centuries ago!"
@@ -1754,7 +1766,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d143"
+id = "d144"
 speaker = "sedridor"
 expression = "neutral"
 text = "Do this thing for me, <displayname()>, and you will be rewarded in a way you could never imagine."
@@ -1765,7 +1777,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d144"
+id = "d145"
 speaker = "choice"
 text = "Yes, certainly. | No, I'm busy."
 branch = "label,head_wizard_incredible"
@@ -1774,7 +1786,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d145"
+id = "d146"
 speaker = "player"
 expression = "neutral"
 text = "Yes, certainly."
@@ -1784,7 +1796,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d146"
+id = "d147"
 speaker = "sedridor"
 expression = "neutral"
 text = "Take this package to Varrock, the large city north of Lumbridge. Aubury's rune store is in the south-east quarter. He will give you a special item - bring it back to me and I shall show you the mystery of runes."
@@ -1795,7 +1807,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d147"
+id = "d148"
 speaker = "objbox"
 text = "The head wizard gives you a research package."
 branch = "label,head_wizard_incredible"
@@ -1805,7 +1817,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d148"
+id = "d149"
 speaker = "sedridor"
 expression = "neutral"
 text = "Best of luck with your quest, <displayname()>."
@@ -1816,7 +1828,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d149"
+id = "d150"
 speaker = "player"
 expression = "neutral"
 text = "No, I'm busy."
@@ -1826,7 +1838,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d150"
+id = "d151"
 speaker = "sedridor"
 expression = "neutral"
 text = "As you wish adventurer. I will continue to study this talisman you have brought me. Return here if you find yourself with some spare time to help me."
@@ -1836,7 +1848,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d151"
+id = "d152"
 speaker = "player"
 expression = "neutral"
 text = "Nothing, thanks. I'm just looking around."
@@ -1846,7 +1858,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d152"
+id = "d153"
 speaker = "sedridor"
 expression = "confused"
 text = "Well, take care adventurer. You stand on the ruins of the destroyed Wizards' Tower. Strange and powerful magicks lurk here."
@@ -1857,7 +1869,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d153"
+id = "d154"
 speaker = "sedridor"
 expression = "neutral"
 text = "Ah, <displayname()>. How goes your quest? Have you delivered the research notes to my friend yet?"
@@ -1868,7 +1880,7 @@ note = "2011-05-22 recording (YouTube VIE8MXrw-7M, 301.5-321.5s): 2011's words, 
 status = "single"
 
 [[dialogue]]
-id = "d154"
+id = "d155"
 speaker = "player"
 expression = "neutral"
 text = "Yes, I have. He gave me some research notes to pass on to you."
@@ -1879,7 +1891,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d155"
+id = "d156"
 speaker = "sedridor"
 expression = "neutral"
 text = "May I have them?"
@@ -1890,7 +1902,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d156"
+id = "d157"
 speaker = "player"
 expression = "neutral"
 text = "Uh... I kind of... lost them..."
@@ -1901,7 +1913,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d157"
+id = "d158"
 speaker = "sedridor"
 expression = "neutral"
 text = "You did? You are extremely careless aren't you? I suggest you go and speak to Aubury once more, with luck he will have made copies of his research."
@@ -1912,7 +1924,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d158"
+id = "d159"
 speaker = "player"
 expression = "neutral"
 text = "Sure, I'll go and get them from the bank."
@@ -1923,7 +1935,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d159"
+id = "d160"
 speaker = "player"
 expression = "neutral"
 text = "Sure. I have them here."
@@ -1934,7 +1946,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d160"
+id = "d161"
 speaker = "sedridor"
 expression = "neutral"
 text = "You have been nothing but helpful, adventurer. In return, I can let you in on the secret of our research."
@@ -1945,7 +1957,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d161"
+id = "d162"
 speaker = "sedridor"
 expression = "neutral"
 text = "Many centuries ago, the wizards of the Wizards' Tower learnt the secret of creating runes, which allowed them to cast magic very easily."
@@ -1956,7 +1968,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d162"
+id = "d163"
 speaker = "sedridor"
 expression = "neutral"
 text = "But, when this tower was burnt down, the secret of creating runes was lost with it...or so I thought. Some months ago, while searching these ruins for information,"
@@ -1967,7 +1979,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d163"
+id = "d164"
 speaker = "sedridor"
 expression = "neutral"
 text = "I came upon a scroll that made reference to a magical rock, deep in the ice fields of the north."
@@ -1978,7 +1990,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d164"
+id = "d165"
 speaker = "sedridor"
 expression = "neutral"
 text = "This rock was called the 'rune essence' by those magicians who studied its powers. Apparently, by simply breaking a chunk from it, a rune could be fashioned and taken to certain"
@@ -1989,7 +2001,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d165"
+id = "d166"
 speaker = "sedridor"
 expression = "neutral"
 text = "magical altars that were scattered across the land. Now, this is an interesting little piece of history, but not much use to us since we do not have access to this rune essence"
@@ -2000,7 +2012,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d166"
+id = "d167"
 speaker = "sedridor"
 expression = "neutral"
 text = "or these altars. This is where you and Aubury come in. A few weeks back, Aubury discovered a parchment detailing a"
@@ -2011,7 +2023,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d167"
+id = "d168"
 speaker = "sedridor"
 expression = "neutral"
 text = "teleportation spell that he had never come across before. When cast, it took him to a strange rock, yet it felt strangely familiar."
@@ -2022,7 +2034,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d168"
+id = "d169"
 speaker = "sedridor"
 expression = "neutral"
 text = "As I'm sure you have guessed, he had discovered a spell to the mythical rune essence. As soon as he told me of this, I saw the importance of the find."
@@ -2033,7 +2045,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d169"
+id = "d170"
 speaker = "sedridor"
 expression = "neutral"
 text = "For, if we could find the altars spoken of in the ancient texts, we would once more be able to create runes as our ancestors had done!"
@@ -2044,7 +2056,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d170"
+id = "d171"
 speaker = "player"
 expression = "neutral"
 text = "I'm still not sure how I fit into this little story of yours."
@@ -2055,7 +2067,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d171"
+id = "d172"
 speaker = "sedridor"
 expression = "neutral"
 text = "You haven't guessed? This talisman you brought me is the key to the elemental altar of air! When you hold it, it directs you to"
@@ -2066,7 +2078,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d172"
+id = "d173"
 speaker = "sedridor"
 expression = "neutral"
 text = "the entrance of the long-forgotten Air Altar. By bringing pieces of the rune essence to the Air Altar, you will be able to fashion your own air runes."
@@ -2077,7 +2089,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d173"
+id = "d174"
 speaker = "sedridor"
 expression = "neutral"
 text = "That's not all! By finding other talismans similar to this one, you will eventually be able to craft every rune that is available in this world, just"
@@ -2088,7 +2100,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d174"
+id = "d175"
 speaker = "sedridor"
 expression = "neutral"
 text = "as our ancestors did. I cannot stress enough what a find this is! Now, due to the risks involved in letting this mighty power fall into the wrong hands,"
@@ -2099,7 +2111,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d175"
+id = "d176"
 speaker = "sedridor"
 expression = "neutral"
 text = "I will keep the teleport spell to the rune essence a closely guarded secret. This means that, if any evil power should discover the talismans required to enter the elemental temples, we will be able to prevent their"
@@ -2110,7 +2122,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d176"
+id = "d177"
 speaker = "sedridor"
 expression = "neutral"
 text = "access to the rune essence. I know not where the altars are located, nor do I know where the talismans have been scattered, but I now return your air talisman."
@@ -2121,7 +2133,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d177"
+id = "d178"
 speaker = "sedridor"
 expression = "neutral"
 text = "Find the Air Altar and you will be able to craft your blank runes into air runes at will."
@@ -2132,7 +2144,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d178"
+id = "d179"
 speaker = "sedridor"
 expression = "neutral"
 text = "Any time you wish to visit the rune essence, speak to me or Aubury and we will open a portal to that mystical place."
@@ -2143,7 +2155,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d179"
+id = "d180"
 speaker = "player"
 expression = "quiz"
 text = "So, only you and Aubury know the teleport spell to the rune essence?"
@@ -2154,7 +2166,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d180"
+id = "d181"
 speaker = "sedridor"
 expression = "neutral"
 text = "No, there are others. When you speak to them, they will know you and grant you access to that place when asked."
@@ -2165,7 +2177,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d181"
+id = "d182"
 speaker = "sedridor"
 expression = "neutral"
 text = "Use the air talisman to locate the Air Altar and use any further talismans you find to locate the other altars. Now, my research notes, please?"
@@ -2176,7 +2188,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d182"
+id = "d183"
 speaker = "objbox"
 text = "You give the research notes to Sedridor. He gives you an air talisman."
 branch = "label,head_wizard_notes"
@@ -2186,7 +2198,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d183"
+id = "d184"
 speaker = "guild_wizard"
 expression = "neutral"
 text = "Welcome to the Magicians' Guild!"
@@ -2196,7 +2208,7 @@ sources = ["void-WizardDistentor"]
 status = "gap"
 
 [[dialogue]]
-id = "d184"
+id = "d185"
 speaker = "player"
 expression = "neutral"
 text = "Hello there."
@@ -2206,7 +2218,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d185"
+id = "d186"
 speaker = "guild_wizard"
 expression = "quiz"
 text = "What can I do for you?"
@@ -2216,7 +2228,7 @@ sources = ["void-WizardDistentor"]
 status = "gap"
 
 [[dialogue]]
-id = "d186"
+id = "d187"
 speaker = "choice"
 text = "Nothing thanks, I'm just looking around. | Can you teleport me to the Rune Essence?"
 branch = "opnpc1,guild_wizard"
@@ -2225,7 +2237,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d187"
+id = "d188"
 speaker = "player"
 expression = "quiz"
 text = "Can you teleport me to the Rune Essence?"
@@ -2235,7 +2247,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d188"
+id = "d189"
 speaker = "player"
 expression = "neutral"
 text = "Nothing thanks, I'm just looking around."
@@ -2245,7 +2257,7 @@ sources = ["void-Sedridor"]
 status = "gap"
 
 [[dialogue]]
-id = "d189"
+id = "d190"
 speaker = "guild_wizard"
 expression = "neutral"
 text = "That's fine with me."
@@ -2255,7 +2267,7 @@ sources = ["void-WizardDistentor"]
 status = "gap"
 
 [[dialogue]]
-id = "d190"
+id = "d191"
 speaker = "mesbox"
 text = "Your wish has been granted!|You have been awarded <tostring(multiply($base_level, 10))> <enum(stat, string, stat_names, $stat)> experience!"
 branch = "label,xplamp_confirm"
