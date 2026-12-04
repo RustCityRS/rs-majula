@@ -9,9 +9,12 @@
 mod client_packet;
 
 use client_packet::ClientPacket;
-use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_engine::{Engine, with_engine};
+use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcMode;
+use rs_protocol::network::game::client::opnpc6::OpNpc6;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
@@ -196,6 +199,9 @@ fn in_gate_zone((x, z): (u16, u16)) -> bool {
     let ((x0, z0), (x1, z1)) = GATE_ZONE;
     (x0..=x1).contains(&x) && (z0..=z1).contains(&z)
 }
+
+/// The ticks a player takes to run to the other side of a sheep between prods.
+const RUN_ROUND: usize = 14;
 
 /// How far a prod sends a sheep in 2011 (Sal's Realm's guide, captured 2011-06-06).
 const PROD_TILES: u16 = 3;
@@ -691,7 +697,6 @@ fn a_sheep_is_herded_fed_and_burned() {
                     at.0.wrapping_add_signed(-dx as i16),
                     at.1.wrapping_add_signed(-dz as i16),
                 );
-                // Prodded every other tick: left alone, the sheep's timer turns it for home.
                 engine.harness_telejump(client.pid, behind.0, 0, behind.1);
                 talk_to(&mut client, nid);
                 prods += 1;
@@ -727,6 +732,9 @@ fn a_sheep_is_herded_fed_and_burned() {
                     };
                     farthest = farthest.max(along.unwrap_or(0));
                 }
+                // The player's run round to the sheep's other side: a few ticks, as it takes
+                // on foot, in which the sheep must stay where it stopped.
+                settle(engine, &mut client, RUN_ROUND);
             }
         }
         assert!(
@@ -794,6 +802,230 @@ fn a_sheep_is_herded_fed_and_burned() {
             "{lines}"
         );
         no_errors(engine);
+    });
+}
+
+/// Where a prod sends the sheep standing at `at` toward `(dx, dz)`: the tiles it can walk, up to
+/// `want`.
+fn open_run(at: Tile, (dx, dz): Step, want: usize) -> usize {
+    let mut tile = at;
+    let mut open = 0;
+    while open < want && rsmod::can_travel(0, tile.0, tile.1, dx, dz, 1, 0, CollisionType::Normal) {
+        tile = (
+            tile.0.wrapping_add_signed(dx as i16),
+            tile.1.wrapping_add_signed(dz as i16),
+        );
+        open += 1;
+    }
+    open
+}
+
+/// The tile a player prods a sheep at `at` from, to send it toward `(dx, dz)`.
+fn behind((x, z): Tile, (dx, dz): Step) -> Option<Tile> {
+    let tile = (
+        x.wrapping_add_signed(-dx as i16),
+        z.wrapping_add_signed(-dz as i16),
+    );
+    (walkable(tile.0, 0, tile.1)
+        && rsmod::can_travel(0, tile.0, tile.1, dx, dz, 1, 0, CollisionType::Normal))
+    .then_some(tile)
+}
+
+/// A tile of the pastures and a direction from it where the sheep can walk exactly `open` tiles
+/// (and not another), with a tile behind it to prod from.
+fn pasture_spot(open: usize) -> (Tile, Step) {
+    for x in 2580..2640u16 {
+        for z in 3335..3380u16 {
+            if !walkable(x, 0, z) {
+                continue;
+            }
+            for dir in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
+                if open_run((x, z), dir, 4) == open && behind((x, z), dir).is_some() {
+                    return ((x, z), dir);
+                }
+            }
+        }
+    }
+    panic!("a pasture tile with {open} open tiles ahead");
+}
+
+/// Stands the sheep on `at`, and the player on `from`.
+fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: u16, at: Tile, from: Tile) {
+    with_engine(engine, |engine| {
+        engine
+            .get_npc_mut(nid)
+            .expect("the sheep")
+            .tele(CoordGrid::new(at.0, 0, at.1));
+        // Standing, as it does before a prod: an idle sheep this far from home would wander back.
+        let sheep = &mut engine.get_npc_mut(nid).unwrap().npc;
+        sheep.interaction.target_op = Some(NpcMode::None as u8);
+        sheep.pathing.clear_waypoints();
+    });
+    settle(engine, client, 3);
+    tele(engine, client, from);
+}
+
+/// The sheep's own tile, where it spawned, and its type's wander range.
+fn spawn_of(engine: &Engine, nid: u16) -> Tile {
+    let c = engine.get_npc(nid).expect("the sheep").npc.spawn_coord;
+    (c.x(), c.z())
+}
+
+fn near((x0, z0): Tile, (x1, z1): Tile, range: u16) -> bool {
+    x0.abs_diff(x1) <= range && z0.abs_diff(z1) <= range
+}
+
+/// A prodded sheep stays where it stops (the 2011 wiki: "they will reset to their original
+/// positions in a few minutes", the herded one too), and only goes home once it has been left
+/// that long. Before, the sheep's timer turned it for home within 25 ticks of a prod.
+#[test]
+fn a_prodded_sheep_stays_where_it_stopped_until_left_alone() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sh_stay", HERDING);
+        dressed(engine, &client);
+        let (nid, ..) = npcs(engine, "plaguesheep_1")[0];
+        let home = spawn_of(engine, nid);
+        let (at, dir) = pasture_spot(4);
+        set_up(engine, &mut client, nid, at, behind(at, dir).unwrap());
+        talk_to(&mut client, nid);
+        settle(engine, &mut client, 6);
+        let stopped = (
+            at.0.wrapping_add_signed(3 * dir.0 as i16),
+            at.1.wrapping_add_signed(3 * dir.1 as i16),
+        );
+        assert_eq!(
+            npc_at(engine, nid),
+            Some(stopped),
+            "a prod sends it three tiles"
+        );
+
+        // Left alone for most of the hold, it stands where it stopped.
+        settle(engine, &mut client, 250);
+        assert_eq!(npc_at(engine, nid), Some(stopped), "it stays");
+        assert!(!near(stopped, home, 3), "that is not home");
+
+        // Left alone for the whole hold, it turns for home (a fence on the way can still hold it,
+        // and after 501 ticks without a step the wander mode's reset sets it on its spawn).
+        settle(engine, &mut client, 200);
+        let now = npc_at(engine, nid).expect("the sheep");
+        let away = |(x, z): Tile| x.abs_diff(home.0).max(z.abs_diff(home.1));
+        assert!(
+            away(now) < away(stopped),
+            "it turned for home: {now:?} from {stopped:?}, home {home:?}"
+        );
+        no_errors(engine);
+    });
+}
+
+/// A prod sends the sheep as far as it can walk toward the three tiles: one tile when the fence
+/// stands behind it, none when the fence is against it (Sal's Realm, 2011-06-06: "prod it so it
+/// will end up against the fence").
+#[test]
+fn a_prodded_sheep_walks_up_to_what_blocks_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sh_block", HERDING);
+        dressed(engine, &client);
+        let (nid, ..) = npcs(engine, "plaguesheep_2")[0];
+        for open in [1usize, 2, 0] {
+            let (at, dir) = pasture_spot(open);
+            set_up(engine, &mut client, nid, at, behind(at, dir).unwrap());
+            talk_to(&mut client, nid);
+            settle(engine, &mut client, 8);
+            let end = (
+                at.0.wrapping_add_signed(open as i16 * dir.0 as i16),
+                at.1.wrapping_add_signed(open as i16 * dir.1 as i16),
+            );
+            assert_eq!(
+                npc_at(engine, nid),
+                Some(end),
+                "{open} tiles open from {at:?} toward {dir:?}"
+            );
+        }
+        no_errors(engine);
+    });
+}
+
+/// A sheep prodded a moment ago is its prodder's: another player is told so (the 2010-12-28
+/// recording NJlTYOOVFW0 has the line), and may prod it once it has been left a while.
+#[test]
+fn another_players_prod_of_the_same_sheep_is_refused() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut first = login(engine, "sh_first", HERDING);
+        dressed(engine, &first);
+        let mut second = engine.harness_login_returning("sh_second").expect("login");
+        settle(engine, &mut second, 10);
+        set_var(engine, &second, "sheepherderquest", HERDING);
+        dressed(engine, &second);
+
+        let (nid, ..) = npcs(engine, "plaguesheep_3")[0];
+        let (at, dir) = pasture_spot(4);
+        set_up(engine, &mut first, nid, at, behind(at, dir).unwrap());
+        talk_to(&mut first, nid);
+        settle(engine, &mut first, 6);
+        let stopped = npc_at(engine, nid).expect("the sheep");
+        assert_ne!(stopped, at, "the first player's prod moved it");
+
+        // The second player prods it from behind, as the first did.
+        let from = behind(stopped, dir).expect("a tile behind the sheep");
+        engine.harness_telejump(second.pid, from.0, 0, from.1);
+        settle(engine, &mut second, 3);
+        talk_to(&mut second, nid);
+        let mut said = Vec::new();
+        for _ in 0..6 {
+            engine.cycle();
+            said.extend(HarnessClient::game_messages(&second.packets()));
+        }
+        assert!(
+            said.iter()
+                .any(|(_, m)| m == "Someone else is prodding this sheep. Please find another one."),
+            "{said:?}"
+        );
+        assert_eq!(npc_at(engine, nid), Some(stopped), "the sheep did not move");
+
+        // Left alone a while, it is anyone's.
+        settle(engine, &mut second, 25);
+        talk_to(&mut second, nid);
+        settle(engine, &mut second, 6);
+        assert_ne!(
+            npc_at(engine, nid),
+            Some(stopped),
+            "the second player's prod moved it"
+        );
+        no_errors(engine);
+    });
+}
+
+/// The sick sheep's Examine is the 2011 server's line, which the 2010-12-28 recording
+/// NJlTYOOVFW0 shows (cache 786 has no desc for the type, so it said "This examine is
+/// missing!").
+#[test]
+fn the_first_sick_sheep_examines_as_unwell_with_a_red_tinge() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sh_examine", HERDING);
+        let (nid, x, z) = npcs(engine, "plaguesheep_1")[0];
+        let _ = nid;
+        let beside = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+            .into_iter()
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(x, z)| walkable(x, 0, z))
+            .expect("a tile beside the sheep");
+        tele(engine, &mut client, beside);
+        client.send_msg(&OpNpc6 {
+            npc: id(engine, "npc", "sick_looking_sheep__1"),
+        });
+        engine.cycle();
+        let said = HarnessClient::game_messages(&client.packets());
+        assert_eq!(
+            said,
+            [(
+                0,
+                "The sheep looks distinctly unwell and has a slight red tinge.".to_string()
+            )]
+        );
     });
 }
 

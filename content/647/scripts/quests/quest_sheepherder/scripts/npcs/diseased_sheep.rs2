@@ -10,6 +10,13 @@
 //   spawn; the 2011 wiki (Sheep Herder, 2011-04-20) has the sheep "reset to
 //   their original positions in a few minutes". No source shows what 2011
 //   does with it at the gate.
+// - A prodded sheep keeps still where it stops. 289's timer sent it wandering
+//   home within 25 ticks of a prod, so it could not be herded; at 647 the
+//   timer is set to ^sheepherder_sheep_hold at every prod and the sheep goes
+//   home only once left alone that long (the 2011 wiki: "they will reset to
+//   their original positions in a few minutes", the herded one too).
+// - A sheep another player prodded a moment ago is refused with the line the
+//   2010-12-28 recording NJlTYOOVFW0 shows (^sheepherder_prod_lock).
 // - Fed, the player's sheep is hidden by its var (2) once it has died, where
 //   289 deletes the npc and sets the var before the message.
 //
@@ -107,9 +114,20 @@ if (getbit_range(%sheepherdervar, $npc_start_bit, calc($npc_start_bit + 2)) = 6)
     ~mesbox("You have already disposed of this sheep;|there's no need to prod it again.");
     return;
 }
+// A sheep another player prodded a moment ago is theirs (NJlTYOOVFW0, 2010-12-28: this line,
+// twice, for two prods of the sheep by the north gate).
+if (%sheepherder_last_prod > 0 & calc(%sheepherder_last_prod + ^sheepherder_prod_lock) > map_clock & %sheepherder_herder ! uid) {
+    mes("Someone else is prodding this sheep. Please find another one.");
+    return;
+}
+%sheepherder_herder = uid;
+%sheepherder_last_prod = map_clock;
 anim(cattleprod, 0);
 npc_say("BAAAAA!");
 npc_setmode(none);
+// It stays where it stops, not wandering home as an idle sheep does, until it has not been
+// prodded for a few minutes (the 2011 wiki, in ^sheepherder_sheep_hold).
+npc_settimer(^sheepherder_sheep_hold);
 
 // OSRS moves the sheep four tiles
 // 289: Sal's Realm guide says the sheep move 1 tile at a time.
