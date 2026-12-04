@@ -228,12 +228,18 @@ fn the_lamp_advances_the_stat_picked_on_2011_s_lamp() {
 
         // Confirm: Attack, at level 1, takes 10 xp (the engine's tenths).
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK];
+        let counted = varp(engine, &client, "xp_counter");
         button1(&mut client, com("interface_134:confirm"), 0xFFFF, 0xFFFF);
         let packets = ticks(engine, &mut client, 2);
         let texts = settexts(&packets);
         assert_eq!(
             engine.harness_player(client.pid).unwrap().stats.xp[ATTACK] - xp,
             100
+        );
+        assert_eq!(
+            varp(engine, &client, "xp_counter") - counted,
+            1000,
+            "2011's xp counter counts the lamp's xp (ten for each xp the stat took, as ~givexp)"
         );
         assert_eq!(
             inv_total(engine, &client, lamp.g2()),
