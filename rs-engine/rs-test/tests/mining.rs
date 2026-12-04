@@ -142,9 +142,14 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
             said.first().map(String::as_str),
             Some("You swing your pick at the rock.")
         );
+        // 2011's Task System adds its own line after the ore's, the first time a rock a Lumbridge
+        // and Draynor task names gives its ore.
         assert_eq!(
-            said.last().map(String::as_str),
-            Some(format!("You manage to mine some {said_ore}.").as_str())
+            said.iter()
+                .rfind(|m| !m.starts_with("You have completed the Task"))
+                .map(String::as_str),
+            Some(format!("You manage to mine some {said_ore}.").as_str()),
+            "the ore's message; said {said:?}"
         );
 
         // The rock is now bare and holds nothing.

@@ -1,0 +1,80 @@
+// 2011's Lumbridge and Draynor Tasks (cache 786's task set 1, enum_3482): where each task is
+// completed. Its names, texts and requirements are the cache's (enum_3483's structs, param_1266
+// and param_1273); the vars are the ones the client's task_get_progress reads (task_done), named
+// task_lumbridge_<task>. Each hook runs from the script of the action the task's text names.
+
+// Completes Lumbridge/Draynor task <index> once: sets its var, then ~task_complete's messages,
+// popup and tab refresh. A task already done does nothing.
+[proc,task_lumbridge_complete](int $index)
+switch_int ($index) {
+    case 66 :
+        if (%task_lumbridge_hail_to_the_duke_baby = 1) {
+            return;
+        }
+        %task_lumbridge_hail_to_the_duke_baby = 1;
+    case 107 :
+        if (%task_lumbridge_always_be_prepared = 1) {
+            return;
+        }
+        %task_lumbridge_always_be_prepared = 1;
+    case 71 :
+        if (%task_lumbridge_passing_out = 1) {
+            return;
+        }
+        %task_lumbridge_passing_out = 1;
+    case 73 :
+        if (%task_lumbridge_take_your_pick = 1) {
+            return;
+        }
+        %task_lumbridge_take_your_pick = 1;
+    case 80 :
+        if (%task_lumbridge_clay_of_champions = 1) {
+            return;
+        }
+        %task_lumbridge_clay_of_champions = 1;
+    case 91 :
+        if (%task_lumbridge_i_cant_hear_dead_people = 1) {
+            return;
+        }
+        %task_lumbridge_i_cant_hear_dead_people = 1;
+    case 97 :
+        if (%task_lumbridge_what_is_this_place = 1) {
+            return;
+        }
+        %task_lumbridge_what_is_this_place = 1;
+    case 102 :
+        if (%task_lumbridge_iron_on = 1) {
+            return;
+        }
+        %task_lumbridge_iron_on = 1;
+    case 103 :
+        if (%task_lumbridge_everybody_loves_coal = 1) {
+            return;
+        }
+        %task_lumbridge_everybody_loves_coal = 1;
+    case 112 :
+        if (%task_lumbridge_hi_ho_silver = 1) {
+            return;
+        }
+        %task_lumbridge_hi_ho_silver = 1;
+    case default :
+        return;
+}
+~task_complete($index);
+
+// The ore a rock at <rock> has just given: Take Your Pick (copper, the south-east mine of
+// Lumbridge Swamp), Clay of Champions (clay, north of the Champions' Guild), Iron On (iron) and
+// Hi Ho, Silver (silver, both Al Kharid's mine) and Everybody Loves Coal! (coal, the swamp's
+// south-west mine). Called by skill_mining after the "You manage to mine some ..." message.
+[proc,task_lumbridge_ore_mined](namedobj $ore, coord $rock)
+if ($ore = copper_ore & inzone(^lumbridge_swamp_south_east_mine_lower_bound, ^lumbridge_swamp_south_east_mine_upper_bound, $rock) = true) {
+    ~task_lumbridge_complete(73);
+} else if ($ore = clay & inzone(^champions_guild_north_mine_lower_bound, ^champions_guild_north_mine_upper_bound, $rock) = true) {
+    ~task_lumbridge_complete(80);
+} else if ($ore = iron_ore & inzone(^al_kharid_mine_lower_bound, ^al_kharid_mine_upper_bound, $rock) = true) {
+    ~task_lumbridge_complete(102);
+} else if ($ore = silver_ore & inzone(^al_kharid_mine_lower_bound, ^al_kharid_mine_upper_bound, $rock) = true) {
+    ~task_lumbridge_complete(112);
+} else if ($ore = coal & inzone(^lumbridge_swamp_south_west_mine_lower_bound, ^lumbridge_swamp_south_west_mine_upper_bound, $rock) = true) {
+    ~task_lumbridge_complete(103);
+}
