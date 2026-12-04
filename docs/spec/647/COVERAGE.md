@@ -59,8 +59,8 @@ A feature spec points at those specs (`see = "world/m50_50#npc-12"`) instead of 
 ## 5. What costs tokens
 - Writing all of this costs nothing: the extractors are scripts.
 - Cache facts are settled and are never sent to an agent.
-- Wiki and Void facts go to Haiku in batches (`verify_brief.py`).
-- Recordings (dialogue, messages, interfaces, timing) go to Sonnet, and only once yt-dlp is approved.
+- Wiki and Void facts go to Haiku 5.5 in briefs of about 10 (`verify_brief.py --model haiku`), each prompt under 100k tokens.
+- Recordings (dialogue, messages, interfaces, timing) go to Sonnet 5.5 (`verify_brief.py --model sonnet`); yt-dlp was approved 2026-12-04.
 - The pilot measures the cost per verified fact before any rollout.
 
 ## 6. Order

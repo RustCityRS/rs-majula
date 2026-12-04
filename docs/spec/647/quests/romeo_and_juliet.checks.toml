@@ -1,0 +1,32 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "d3da1fba0e"
+result = "unresolved"  # orchestrator: was alt-1; cache 0 vs wiki 5 and no third source, so unresolved
+detail = "Conflict. Cache quest:romeo_and_juliet (all.quest line 119) has questpoints=0, which supports alternative 1 (0 quest points). wiki Romeo & Juliet revid 550541 (2011-05-21) line 63 says it gave 5 quest points, which contradicts the cache and supports alternative 2 only as wiki prose. The cache is the shipped data, so alt-1 is the one the sources support."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "13b8a221c9"
+result = "ok"
+detail = "wiki Romeo & Juliet revid 550541 (2011-05-21) line 20: |members=No, so the quest is free-to-play. Line 65 says the quest was later planned for removal in September, which is later content on the same page and does not contradict the claim at this revision."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "f7a3718b9a"
+result = "ok"
+detail = "wiki Romeo & Juliet revid 550541 (2011-05-21) line 22: |items=One bunch of cadava berries - can be picked from bushes near the southeast mining site. Line 38 gives the same berry source (pink bushes near East Varrock Mine)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "a3660423e8"
+result = "ok"
+detail = "wiki Romeo & Juliet revid 550541 (2011-05-21) line 16: |start=Speak to Romeo in Varrock square. Line 28 agrees: Romeo can be found in or near Varrock square and starts the quest."
+checked = "2026-12-04"
+by = "haiku-5.5"
+

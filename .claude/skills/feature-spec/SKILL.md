@@ -87,6 +87,10 @@ A generated spec is a draft: its facts are only as good as the wiki revision. To
 What a spec must cover (layers per element, world specs, the coverage rule): `docs/spec/647/COVERAGE.md`.
 
 ## Checking a spec (the only step that uses tokens)
-1. `scripts/verify_brief.py <spec> --n 10` prints up to 10 unchecked entries (conflicts, then settled, then single, then dialogue with a recording) with their sources.
-2. A fresh agent (Haiku for cache/wiki facts, Sonnet for recordings) opens every source and appends one `[[checks]]` entry per fact to `<spec>.checks.toml`: `fact`, `claim_hash`, `result` (ok / wrong / unsupported / source-late / alt-N / unresolved), `detail`, `checked`, `by`. It never edits the spec.
+1. `scripts/verify_brief.py <spec> --model haiku` prints up to 10 unchecked text-only entries (wiki, Wayback, Void, 289; conflicts first), each source followed by its best-matching lines. `--model sonnet` prints the entries that cite a recording. Cache-only entries are never sent: the cache is the source. The brief's size goes to stderr.
+2. One fresh agent per brief, about 10 entries each, and the brief is its whole prompt plus the `.checks.toml` path:
+   - `--model haiku` briefs go to Haiku 5.5. Keep the whole prompt under 100k tokens (Haiku costs 5x above that): a brief is about 1-3k tokens, so the agent should decide from the printed lines and open a full page only when they don't settle the fact.
+   - `--model sonnet` briefs go to Sonnet 5.5, only because recordings need video frames.
+   The agent appends one `[[checks]]` entry per fact to `<spec>.checks.toml`: `fact`, `claim_hash`, `result` (ok / wrong / unsupported / source-late / alt-N / unresolved), `detail`, `checked`, `by`. It never edits the spec, and it ends after the one brief.
 3. `spec_check.py` reports `checked=N ok/N bad/N stale`; a check goes stale when the claim changes. `wrong` and `unsupported` results become fixes to the spec (by a person or the orchestrator), then a re-check.
+4. Before checking many specs, pilot on 2 (romeo_and_juliet, imp_catcher): record tokens and cost per checked fact per model in `docs/spec/647/CHECKING.md`, then size the full run from that.
