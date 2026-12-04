@@ -1,7 +1,9 @@
 //! Scorpion Catcher at 647 (`quests/quest_scorpcatcher`, Thormac and the seers in
 //! `areas/area_seers`, Peksa in `areas/area_barbarian_village`): 289's quest. The 2011 wiki
 //! (Scorpion Catcher, 2011-05-12) gives the sting's 30 life points and the reward, 1 quest point
-//! and 6,625 Strength xp; cache 786's interface 332 gives Thormac's seven staves.
+//! and 6,625 Strength xp; cache 786's interface 332 gives Thormac's seven staves. Their text is
+//! 289's with the 2010-01-22 recording's changes (YouTube AoXHejjaDB8): "Thormac the Sorcerer", the
+//! seers' menu and second and last hints, and the scroll's "6625 Strength XP".
 
 #![cfg(all(since_647, before_742))]
 
@@ -328,7 +330,7 @@ fn thormac_gives_the_cage_and_the_quest() {
         );
 
         let t = talk(engine, &mut client, "thormac", &["I'm a little busy."]);
-        says(&t, &["Hello I am Thormac the sorcerer."]);
+        says(&t, &["Hello I am Thormac the Sorcerer."]);
         assert_eq!(var(engine, &client, "scorpcatcher"), 0);
 
         let mut t = talk(
@@ -405,7 +407,10 @@ fn the_seers_look_for_the_scorpions() {
             engine,
             &mut client,
             "seer",
-            &["I need to locate some scorpions."],
+            &[
+                "Talk about Scorpion Catcher.",
+                "I need to locate some scorpions.",
+            ],
         );
         // The looking glass: nine ticks with no chat box, then what the seer saw.
         go_on(engine, &mut client, &mut t, &[]);
@@ -428,15 +433,42 @@ fn the_seers_look_for_the_scorpions() {
 
         // With the first scorpion caged, the seer has the other two.
         give(engine, &client, 0, "scorpioncagea");
-        let t = talk(engine, &mut client, "seer", &[]);
+        let t = talk(
+            engine,
+            &mut client,
+            "seer",
+            &["Talk about Scorpion Catcher."],
+        );
         says(
             &t,
             &[
-                "Hi, I've retrieved the scorpion from near the spiders.",
-                "Some kind of merchant there seems to have picked it up.",
-                "There seems to be some sort of brown clothing lying on a table.",
+                "Hi, I've retrieved the first scorpion.",
+                "Well, I've checked my looking glass. The second Kharid Scorpion has been spirited away by a brute of a man. He runs a shop in a village two canoe trips from Lumbridge. That's all I can tell you about that scorpion.",
+                "Any more scorpions?",
+                "It's good that you should ask.",
+                "I have information on the last scorpion for you.",
+                "It seems to be in some sort of upstairs room.",
+                "There's some brown clothing lying on a table nearby.",
+                "Come on now! Brown clothing? That's not a clue!",
+                "Alright alright!",
+                "The clothing is adorned with a golden four-pointed star.",
+                "Happy now?",
+                "Not really.",
+                "Fine! You should go to where monks reside.",
+                "Up a tree?",
+                "MONKS! NOT MONKEYS!!!",
             ],
         );
+        assert_eq!(var(engine, &client, "scorpcatcher"), SECOND_HINT);
+
+        // The achievement diary option ends the talk: the Seers' Village Tasks are not ported.
+        let t = talk(
+            engine,
+            &mut client,
+            "seer",
+            &["Talk about Achievement Diary."],
+        );
+        assert!(!t.said("Many greetings."), "{:?}", t.texts);
         assert_eq!(var(engine, &client, "scorpcatcher"), SECOND_HINT);
 
         // Peksa owns up to the second, once the seer has named him.
@@ -573,7 +605,7 @@ fn thormac_rewards_the_full_cage_and_enchants_staves() {
                 "I have retrieved all your scorpions.",
                 "Aha, my little scorpions home at last!",
                 "You have completed the Scorpion Catcher Quest!",
-                "6,625 Strength XP",
+                "6625 Strength XP",
             ],
         );
         assert_eq!(var(engine, &client, "scorpcatcher"), COMPLETE);
