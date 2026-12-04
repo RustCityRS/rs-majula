@@ -317,6 +317,11 @@ class Spec:
 
 
 # ---------- the generator ----------
+def bare(t):
+    """Text without punctuation, for telling punctuation-only differences apart."""
+    return re.sub(r"[^\w\s']", "", t).strip()
+
+
 def load_matches(stem):
     """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score, seen text, read)]."""
     p = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
@@ -536,6 +541,17 @@ def gen_quest(debugname, C):
             e = {"id": f"d{n:03d}", "speaker": speaker}
             if expr:
                 e["expression"] = expr
+            code_text = text
+            if other and all(bare(t) == bare(text) for t in other):
+                # Tyler, 2026-12-04: where recordings differ only in punctuation, Jagex probably
+                # added it later; take the version with the fullest punctuation.
+                seen_as = {text: srcs, **other}
+                ranked = sorted(seen_as, key=lambda t: len(t) - len(bare(t)), reverse=True)
+                if len(ranked) == 1 or len(ranked[0]) - len(bare(ranked[0])) > len(ranked[1]) - len(bare(ranked[1])):
+                    text, srcs, other = ranked[0], seen_as[ranked[0]], {}
+                    comment += ("; " if comment else "") + "fullest punctuation taken (Tyler's rule, 2026-12-04)"
+                    if text != code_text:
+                        comment += f"; IMPL BUG: code has {code_text!r}"
             e.update({"text": text, "branch": branch, "impl": f"{rel(p)}:{i}", "sources": srcs})
             if comment:
                 e["note"] = comment

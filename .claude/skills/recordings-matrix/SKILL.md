@@ -58,8 +58,10 @@ Windows' built-in one).
      `docs/spec/647/recordings/matches/<quest>.tsv` (keyed by text) with what each video shows (`seen`)
      and how that was read (`ocr`, `font`, `eye`). `gen_spec.py` cites a video only where it shows the
      spec's text; where videos differ the line becomes a `conflict` with each text and its videos.
-     A conflict stays until the footage is dated on screen (sources-2011): the newest footage before
-     the build date decides. Commit the TSV, then delete the videos.
+     If the videos differ only in punctuation, gen_spec takes the fullest punctuation (Tyler's rule,
+     2026-12-04: Jagex added punctuation over time) and adds `IMPL BUG` when the code lacks it. Any
+     other difference stays a conflict until the footage is dated on screen (sources-2011): the
+     newest footage before the build date decides. Commit the TSV, then delete the videos.
 10. **For task steps and options**, run `bash $S/frames.sh <work> <tasks.txt>`. It writes
     `streams/tasks.md` (which task each video shows, and when) and `streams/ops.md` (options
     players pointed at).
