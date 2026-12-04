@@ -110,3 +110,131 @@ result = "ok"
 detail = "Source wiki-quest: wiki Imp Catcher revid 537783, dated 2011-05-16 (before build 2011-05-23, so not source-late). Full wikitext covers every part of the claim: Musa Point volcano, many imps and scorpions, dangerous below level 29 (line 63); Tower of Life to Kandarin Monastery, 5-6 imps, no dangerous monsters, wooded, lots of running (line 63); south entrance of Falador, free-to-play, around 3 imp respawns, multi-combat, a friend could help (line 65); outskirts of Lumbridge (line 65); keep killing until all four beads (line 65); imps sometimes teleport short distances and are annoying (line 65); Al Kharid mining area in the desert, free-to-play, imps often and respawn often, level 14 aggressive scorpions (line 67); Karamja Volcano resource dungeon, Dungeoneering level 25, up to eleven imps and fourteen Lesser Demons (line 69); beads tradeable and sellable to stores, and buyable on the Grand Exchange via a GEP/#expr price template, which matches the [GE price] placeholder (line 71); start before other quests and kill imps seen on your travels if you do not want to buy the beads (line 73)."
 checked = "2026-12-04"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "d001"
+claim_hash = "ef8c5a019a"
+result = "ok"
+detail = "WizardMizgog.kt:72 player 'Give me a quest!'. Frames show the same player line: pwZp0zd82QI 117.6s, d1_wE03EGF0 126.9s/127.2s, 53ESXPMNMfg 99.9s. Uploads 2011-04-24, 05-18, 05-20."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d002"
+claim_hash = "91a7b12919"
+result = "ok"
+detail = "WizardMizgog.kt:73 npc 'Give me a quest what?'. Frames show Wizard Mizgog saying it: pwZp0zd82QI 119.9s, d1_wE03EGF0 130.2s, 53ESXPMNMfg 101.5s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d003"
+claim_hash = "8926bc3282"
+result = "ok"
+detail = "WizardMizgog.kt:75,103,104 has the three options in this order. Frames show the same three under 'Select an Option': pwZp0zd82QI 123.0s, d1_wE03EGF0 131.4s, 53ESXPMNMfg 102.8s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d004"
+claim_hash = "324d8f2306"
+result = "ok"
+detail = "WizardMizgog.kt:75 option<Neutral> 'Give me a quest please.'. Frames show the player line: pwZp0zd82QI 126.1s, d1_wE03EGF0 133.6s, 53ESXPMNMfg 106.7s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d005"
+claim_hash = "507f331ba8"
+result = "ok"
+detail = "WizardMizgog.kt:76 matches exactly. Frames show Wizard Mizgog saying it: pwZp0zd82QI 127.3s, d1_wE03EGF0 134.8s, 53ESXPMNMfg 108.1s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d006"
+claim_hash = "5960ab7cc9"
+result = "ok"
+detail = "Both cited recordings show the text with the final full stop: pwZp0zd82QI 129.7s, 53ESXPMNMfg 109.8s. The uncited d1_wE03EGF0 frame at 136.2s shows no full stop, as the spec note says."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d007"
+claim_hash = "d2d3d95a31"
+result = "ok"
+detail = "WizardMizgog.kt:78 matches exactly. Frames show the same text: pwZp0zd82QI 132.7s, d1_wE03EGF0 136.9s, 53ESXPMNMfg 112.1s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d008"
+claim_hash = "4fd8cdb740"
+result = "ok"
+detail = "WizardMizgog.kt:79 matches exactly. Frames show the same text: pwZp0zd82QI 135.7s, d1_wE03EGF0 138.1s, 53ESXPMNMfg 113.4s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d009"
+claim_hash = "a2f2a18430"
+result = "ok"
+detail = "WizardMizgog.kt:80 matches exactly. Frames show the same text: pwZp0zd82QI 137.6s, d1_wE03EGF0 138.7s, 53ESXPMNMfg 114.6s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d019"
+claim_hash = "d603baf56a"
+result = "ok"
+detail = "void WizardMizgog.kt:93 player line \"I'll try.\". Recording d1_wE03EGF0 (2011-05-18): OCR of the frame at 141.60s reads \"I'll try.\" in a player chat box."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d020"
+claim_hash = "acd634c1ef"
+result = "ok"
+detail = "void WizardMizgog.kt:94 npc \"That's great, thank you.\". OCR matches in pwZp0zd82QI (2011-04-24) at 143.01s and d1_wE03EGF0 (2011-05-18) at 143.30s, speaker Wizard Mizgog. 53ESXPMNMfg (2011-05-20) frame at 119.40s, viewed, shows the same line and speaker."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d026"
+claim_hash = "a5d04ab1ee"
+result = "ok"
+detail = "void WizardMizgog.kt:108 npc \"So how are you doing finding my beads?\". OCR matches in pwZp0zd82QI (2011-04-24) at 149.62s and d1_wE03EGF0 (2011-05-18) at 145.50s, speaker Wizard Mizgog."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d027"
+claim_hash = "e45ae42374"
+result = "ok"
+detail = "void WizardMizgog.kt:110 player \"I've got all four beads. It was hard work I can tell you.\". OCR matches in pwZp0zd82QI (2011-04-24) at 150.82s and d1_wE03EGF0 (2011-05-18) at 146.80s. 53ESXPMNMfg (2011-05-20) at 126.10s reads the same apart from OCR noise."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d039"
+claim_hash = "1c179f464c"
+result = "ok"
+detail = "void WizardMizgog.kt:143 has the exact line as an npc line. d1_wE03EGF0 (2011-05-18) frame at 148.90s, viewed, shows it word for word under Wizard Mizgog (the claim gives the speaker as '-'). OCR of pwZp0zd82QI (2011-04-24) at 152.62s and 53ESXPMNMfg (2011-05-20) at 127.40s matches apart from OCR noise."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d040"
+claim_hash = "47a7648c02"
+result = "ok"
+detail = "void WizardMizgog.kt:144 statement \"You give four coloured beads to Wizard Mizgog.\". OCR matches in pwZp0zd82QI (2011-04-24) at 156.22s and d1_wE03EGF0 (2011-05-18) at 149.60s. 53ESXPMNMfg (2011-05-20) frame at 129.10s, viewed, shows the same message box."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d010"
+claim_hash = "7137329afc"
+result = "ok"
+detail = "Opened frames from all three videos: pwZp0zd82QI (uploaded 2011-04-24) at 139.51s, d1_wE03EGF0 (2011-05-18) at 139.40s and 53ESXPMNMfg (2011-05-20) at 116.10s. Each shows a 'Select an Option' menu with 'I'll try.' then 'I've better things to do than chase imps.', matching the claim's wording and order. All upload dates are before 2011-05-23. rec-unknown-2011-05-18 has no video id or url, so it was not opened; the claim does not depend on it."
+checked = "2026-12-04"
+by = "sonnet-5.5"

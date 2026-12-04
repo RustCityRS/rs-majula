@@ -110,3 +110,14 @@ spec.
 
 Older checks of a fact whose claim has since changed (689) stay in the `.checks.toml` files as
 history. They no longer count, because their `claim_hash` no longer matches the claim.
+
+## Sonnet pass on recordings, 4 December 2026
+Only imp_catcher has extracted video frames (`rs-majula-refs/specs/imp_catcher`), so it is the
+only spec Sonnet can check against recordings. The other 8 specs that cite recordings
+(cooks_assistant, demon_slayer, dragon_slayer, ernest_the_chicken, princeali_rescue,
+rune_mysteries, sheep_shearer, vampire_slayer) wait for their frames.
+
+imp_catcher: 16 entries, all ok, for $0.51. One first came back "wrong": d010 also cited void,
+whose menu is "Start the Imp Catcher quest?" with Yes. / No. Three 2011 recordings show the
+claimed options, so void was dropped from d010's sources (the note still names it) and d010 was
+checked again: ok.
