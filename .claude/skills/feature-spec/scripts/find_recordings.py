@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List candidate YouTube recordings for generated specs (no tokens).
 
-usage: find_recordings.py <spec.toml>... [--per-query 50] [--jobs 1] [--force]
+usage: find_recordings.py <spec.toml>... [--per-query 50] [--jobs 1] [--force] [--cookies FILE]
 
 For each spec, searches YouTube for the feature name, drops titles that are clearly another
 game version (OSRS, 2007scape, Classic), fetches each remaining video's upload date, and keeps
@@ -27,6 +27,7 @@ CACHE = pathlib.Path.home() / ".cache/majula-spec/yt"
 YTDLP = pathlib.Path.home() / "src/rs-majula-refs/bin/yt-dlp"
 NOT_2011 = re.compile(r"\b(osrs|old ?school|2007 ?scape|07 ?scape|rs ?classic|runescape classic|rsc|rs3|ironman|"
                       r"20(1[3-9]|2\d))\b", re.I)
+COOKIES = []  # ["--cookies", path] when given; the file stays outside the repo
 STOP = {"the", "of", "and", "a", "an", "in", "to", "quest", "runescape"}
 
 
@@ -35,7 +36,7 @@ class RateLimited(Exception):
 
 
 def yt(*args):
-    r = subprocess.run([str(YTDLP), "--sleep-requests", "2", *args], capture_output=True, text=True, timeout=300)
+    r = subprocess.run([str(YTDLP), "--sleep-requests", "2", *COOKIES, *args], capture_output=True, text=True, timeout=300)
     if "429" in r.stderr or "not a bot" in r.stderr:
         raise RateLimited(r.stderr.strip().splitlines()[-1])
     return r.stdout
@@ -93,6 +94,8 @@ def main():
     args = sys.argv[1:]
     per_query = int(args[args.index("--per-query") + 1]) if "--per-query" in args else 50
     jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 1
+    if "--cookies" in args:
+        COOKIES[:] = ["--cookies", args[args.index("--cookies") + 1]]
     specs = [pathlib.Path(a) for a in args if a.endswith(".toml") and not a.endswith(".checks.toml")]
     if not specs:
         print(__doc__, file=sys.stderr)
