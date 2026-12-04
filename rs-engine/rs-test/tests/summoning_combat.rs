@@ -7,7 +7,8 @@
 //! Summoning screen 26 Mar 2011, each familiar's own page) and cache 786's paired familiar npcs.
 //! Per-familiar values are `lore_familiar`'s, read from the cache.
 
-#![cfg(since_647)]
+// 647 only: the Summoning scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 
