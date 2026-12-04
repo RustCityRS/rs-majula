@@ -68,6 +68,29 @@ if (~loc_tele_2011(1) = false) {
     mes("Nothing interesting happens.");
 }
 
+// The scenes' fades. 2011's: the fade is the overlay's model animation, seq 1377 out and 1378 in
+// (fade_to_black 120 and fade_from_black 170, clientscripts 732 and 733), each 17 frames of 5
+// client ticks, 1.7 s: 3 game ticks. QlQ_p-MBxJ8 2011-02-09 @96-101 (cutscene 1's start, measured
+// frame by frame): the screen dims over 1.7 s, stays dark 1.7 s, then lights over 1.5 s, the first
+// chat box opening before it is done. Ours waited 2 ticks for the fade out and closed the overlay
+// 1 tick into the fade in.
+// No source found: the dark hold: 2011's was about 3 ticks (the time its client took to load the
+// scene, the "Loading - please wait" the frames show); ours is the setup's own tick.
+[proc,wolf_fade_out]
+if_openoverlay(fade_to_black);
+p_delay(^wolf_fade_ticks);
+
+// The fade in, held until it is done and then closed.
+[proc,wolf_fade_in]
+if_openoverlay(fade_from_black);
+p_delay(^wolf_fade_ticks);
+if_openoverlay(null);
+
+// The fade in with a chat box opening 1 tick into it: the caller closes the overlay after the box.
+[proc,wolf_fade_in_under_chat]
+if_openoverlay(fade_from_black);
+p_delay(1);
+
 // The minimap is blacked out and the side tabs are hidden from the fade until the scene ends
 // (.claude/647-wolf-whistle-states.md section 2). The tabs are shut the way Demon Slayer's cutscene shuts them: this proc
 // is the same as [proc,demon_slayer_cutscene_tabs] in PR #25 (feat/647-demon-slayer-cutscenes),
@@ -136,9 +159,8 @@ cam_lookat(^wolf_cam_b_to, ^wolf_cam_b_to_height, 0, 100);
 [proc,wolf_cutscene_1]
 p_arrivedelay;
 def_coord $start = coord;
-// @120.0: Climb-up; the screen fades to black for about a second.
-if_openoverlay(fade_to_black);
-p_delay(2);
+// @120.0: Climb-up; the screen fades to black.
+~wolf_fade_out;
 ~wolf_cutscene_open;
 p_telejump(^wolf_attic_top);
 ~wolf_wolpertinger;
@@ -148,12 +170,12 @@ npc_facesquare(movecoord(npc_coord, -2, 0, 1));
 facesquare(^wolf_cam_a_from);
 p_delay(0);
 ~wolf_shot_a;
-// @122.5: fade in on shot A.
-if_openoverlay(fade_from_black);
-p_delay(1);
-if_openoverlay(null);
+// @122.5: fade in on shot A; the first box opens while it is still fading (QlQ_p-MBxJ8 2011-02-09
+// @98-101).
+~wolf_fade_in_under_chat;
 // 2011's: c1_01: QlQ_p-MBxJ8 2011-02-09 @100; JQZnlZk0KqE 2011-05-24 @122.
 ~chatplayer("<p,neutral>Come on then little, fluffy...");
+if_openoverlay(null);
 // 2011's: c1_02: JQZnlZk0KqE 2011-05-24 @125; EADAootOI24 2010-07-09 @112.
 ~chatplayer("<p,neutral>Gigantic...");
 // 2011's: c1_03: JQZnlZk0KqE 2011-05-24 @127; EADAootOI24 2010-07-09 @114.
@@ -200,16 +222,13 @@ say("It's coming to get me!");
 ~chatplayer("<p,neutral>It's coming to get me!");
 // @145.5-146.5: fade to black, then in downstairs beside the ladder with the normal camera, the
 // cowering still playing as the view returns (HemCMqn3Y3E @66-67).
-if_openoverlay(fade_to_black);
-p_delay(2);
+~wolf_fade_out;
 p_telejump($start);
 anim(~wolf_seq_scared, 0);
 ~wolf_cutscene_close;
 ~wolf_set_progress(^wolf_seen_wolpertinger);
 p_delay(0);
-if_openoverlay(fade_from_black);
-p_delay(1);
-if_openoverlay(null);
+~wolf_fade_in;
 
 // Cutscene 2, the climb with pouch and scrolls (JQZnlZk0KqE 2011-05-24 @388-404). It ends with a
 // hard cut to normal play: the player at the ladder top with full control, the tabs back, and the
@@ -217,8 +236,7 @@ if_openoverlay(null);
 [proc,wolf_cutscene_2]
 p_arrivedelay;
 // @388.0-390.2: Climb-up; fade to black.
-if_openoverlay(fade_to_black);
-p_delay(2);
+~wolf_fade_out;
 ~wolf_cutscene_open;
 p_telejump(^wolf_attic_top);
 ~wolf_wolpertinger;
@@ -227,14 +245,13 @@ npc_facesquare(movecoord(npc_coord, -2, 0, 1));
 facesquare(^wolf_cam_a_from);
 p_delay(0);
 ~wolf_shot_a;
-// @390.5: fade in on shot A.
-if_openoverlay(fade_from_black);
-p_delay(1);
-if_openoverlay(null);
+// @390.5: fade in on shot A, the first box opening while it fades.
+~wolf_fade_in_under_chat;
 // 2011's: c2_01, three identical lines, each on its own line of the box (forced breaks):
 // QlQ_p-MBxJ8 2011-02-09 @269; 2EfU5Mrh8Kc 2011-05-24 @217. A forced break in a chat line is
 // written | here (interface_chat/scripts/chat.rs2).
 ~chatplayer("<p,neutral>Mustn't look round, bunny will eat me.|Mustn't look round, bunny will eat me.|Mustn't look round, bunny will eat me.");
+if_openoverlay(null);
 // 2011's: c2_02: QlQ_p-MBxJ8 2011-02-09 @272; 2EfU5Mrh8Kc 2011-05-24 @220.
 ~chatplayer("<p,neutral>Okay, I have the spirit wolf pouch, so it can't hurt me...");
 // 2011's: c2_03: 2EfU5Mrh8Kc 2011-05-24 @222; EADAootOI24 2010-07-09 @324.

@@ -24,8 +24,10 @@ if (%wolf_trapdoor = ^wolf_trapdoor_locked) {
     }
     // 2011's: plain Open with the key held (2EfU5Mrh8Kc 2011-05-24 @154-158; JQZnlZk0KqE
     // 2011-05-24 @310; 14 of 17 recordings).
-    // No source found: whether the key leaves the backpack; it stays.
+    // 2011's: the 2011 wiki, Trapdoor key (revid 558936, 8 Mar 2011): "When the trapdoor is unlocked
+    // and opened, the key will disappear from the inventory."
     mes("You unlock the trapdoor.");
+    inv_del(inv, wolf_key, 1);
 }
 // No source found: a message on opening it a second time, once unlocked; none.
 %wolf_trapdoor = ^wolf_trapdoor_open;

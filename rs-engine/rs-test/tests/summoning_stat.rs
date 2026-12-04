@@ -9,7 +9,8 @@
 //! - Summoning points are the stat's current level and come back only at an obelisk or from a
 //!   potion (2011 wiki, Summoning points, 12 Dec 2010), so the stat does not regenerate.
 
-#![cfg(since_647)]
+// 647 only: the Summoning and Wolf Whistle scripts live in content/647 alone; content/742 has none.
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 
