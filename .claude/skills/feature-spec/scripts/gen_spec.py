@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""Generate a quest spec with no model tokens: cache + 2011 wiki + existing code + Void.
+
+usage: gen_spec.py <quest debugname|--all|--f2p> [--out DIR] [--force] [--summary]
+
+What it does, all mechanically:
+- cache: the quest block (name, quest points, members, master varp), the quest's varps
+  (master varp and <master>_*), its quest objs (obj quest=<debugname>), and the npcs/locs
+  the quest's scripts trigger on. Each becomes a `settled` pointer fact.
+- wiki: the newest revision before 2011-05-23 of the quest page. Infobox and Quest details
+  give members, requirements, items and kills. Each walkthrough section is a step fact.
+  Each Rewards and Required-for bullet is a fact. Each quoted game message is a message fact.
+  Wiki-only facts are `single`.
+- cross-checks: wiki members vs cache, quest points vs cache, XP/coins in the rewards vs the
+  code's stat_advance/inv_add, quoted messages vs the code. A mismatch is written as an
+  IMPL MISMATCH / IMPL GAP note, or as a conflict when two sources disagree.
+- dialogue: every line in the quest's scripts, matched to its Void file by text. A matched
+  line is `gap` (source Void). An unmatched one is `unknown`. A comment citing a recording
+  adds that recording.
+Statuses come from spec_check.expected_status, so the output always passes the checker.
+Tokens are only needed afterwards, to verify the generated facts and settle conflicts.
+"""
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+C647 = ROOT / "content/647"
+UNPACK = C647 / "scripts/_unpack"
+VOID = pathlib.Path.home() / "src/void"
+CACHE_DIR = pathlib.Path.home() / ".cache/majula-spec"
+API = "http://138.197.104.72:8090/api.php"
+WIKI_URL = "http://138.197.104.72:8090/index.php?oldid="
+CUTOFF = "2011-05-23"
+
+_spec = importlib.util.spec_from_file_location("spec_check", HERE / "spec_check.py")
+spec_check = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(spec_check)
+
+
+# ---------- cache ----------
+def load_blocks(kind):
+    blocks, cur = {}, None
+    for line in (UNPACK / f"all.{kind}").read_text(errors="replace").splitlines():
+        m = re.match(r"^\[([^\]]+)\]\s*$", line)
+        if m:
+            cur = blocks.setdefault(m.group(1), {})
+        elif cur is not None and "=" in line and not line.startswith("//"):
+            k, v = line.split("=", 1)
+            cur.setdefault(k, []).append(v)
+    return blocks
+
+
+# ---------- wiki ----------
+def wiki_page(title):
+    """Newest revision before the cutoff: (title, revid, date, text) or None. Cached on disk."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    f = CACHE_DIR / ("wiki-" + re.sub(r"[^A-Za-z0-9]+", "_", title) + ".json")
+    if f.exists():
+        d = json.loads(f.read_text())
+    else:
+        q = {"action": "query", "prop": "revisions", "titles": title, "rvlimit": 1, "rvdir": "older",
+             "rvstart": CUTOFF + "T00:00:00Z", "rvprop": "ids|timestamp|content", "rvslots": "main",
+             "format": "json", "formatversion": 2, "redirects": 1}
+        d = json.load(urllib.request.urlopen(API + "?" + urllib.parse.urlencode(q), timeout=30))
+        f.write_text(json.dumps(d))
+        time.sleep(0.2)
+    p = d["query"]["pages"][0]
+    if "revisions" not in p:
+        return None
+    r = p["revisions"][0]
+    return p["title"], r["revid"], r["timestamp"][:10], r["slots"]["main"]["content"]
+
+
+QUEST_CONSTANTS = (C647 / "scripts/general/configs/quest.constant").read_text(errors="replace") \
+    if (C647 / "scripts/general/configs/quest.constant").exists() else ""
+
+
+def quest_page(name):
+    """The quest's own page: follows '(quest)' pages and 'For the quest, see [[X]]' notes on city pages."""
+    page = wiki_page(name)
+    if page and re.search(r"\{\{\s*Infobox quest", page[3], re.I):
+        return page
+    tries = [name + " (quest)", "The " + name]
+    if page:
+        tries = re.findall(r"[Ff]or the quest,? see \[\[([^\]|]+)", page[3]) \
+            + re.findall(r"\{\{otheruses\|[^|}]*\|the quest\|([^}|]+)\}\}", page[3]) + tries
+    for t in tries:
+        alt = wiki_page(t)
+        if alt and re.search(r"\{\{\s*Infobox quest", alt[3], re.I):
+            return alt
+    return page if page and re.search(r"\{\{\s*Quest details", page[3], re.I) else None
+
+
+def strip_wiki(s):
+    s = re.sub(r"\[\[File:[^\]]*(\[\[[^\]]*\]\][^\]]*)*\]\]", "", s)
+    s = re.sub(r"\{\{Skill clickpic\|([^}|]+)[^}]*\}\}", r"\1", s)
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", s)
+    s = re.sub(r"'''?|<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def template(text, name):
+    m = re.search(r"\{\{\s*" + name + r"\s*\|", text, re.I)
+    if not m:
+        return {}
+    depth, k, start = 0, m.start(), m.end()
+    while k < len(text):
+        if text.startswith("{{", k) or text.startswith("[[", k):
+            depth += 1; k += 2; continue
+        if text.startswith("}}", k) or text.startswith("]]", k):
+            depth -= 1; k += 2
+            if depth == 0:
+                break
+            continue
+        k += 1
+    body = text[start:k - 2]
+    parts, cur, d = [], "", 0
+    for ch_i, ch in enumerate(body):
+        two = body[ch_i:ch_i + 2]
+        if two in ("{{", "[["):
+            d += 1
+        elif two in ("}}", "]]"):
+            d -= 1
+        if ch == "|" and d == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    out = {}
+    for part in parts:
+        if "=" in part:
+            key, v = part.split("=", 1)
+            out[key.strip().lower()] = v.strip()
+    return out
+
+
+def sections(text):
+    """[(level, title, body)] for == headings."""
+    parts = re.split(r"^(=+)\s*(.*?)\s*=+\s*$", text, flags=re.M)
+    out = []
+    for i in range(1, len(parts), 3):
+        out.append((len(parts[i]), parts[i + 1], parts[i + 2]))
+    return out
+
+
+def bullets(body):
+    return [strip_wiki(b) for b in re.findall(r"^\*+\s*(.+)$", body, re.M) if strip_wiki(b)]
+
+
+# ---------- code ----------
+ALL_MASTERS = set()  # every quest's master varp / varpbit basevar, filled in main()
+
+
+def is_hub(text):
+    """A shared file (quest list, journal router) that reads many quests' varps is no single quest's code."""
+    return len(ALL_MASTERS & set(re.findall(r"%([a-z0-9_]+)", text))) > 3
+
+
+def quest_files(*names):
+    """Scripts that belong to the quest: its folder (found through %master) plus files using its objs."""
+    files = set()
+    for p in (C647 / "scripts").rglob("*.rs2"):
+        if "_unpack" in p.parts:
+            continue
+        t = p.read_text(errors="replace")
+        if any(n and re.search(r"%" + re.escape(n) + r"\b", t) for n in names) and not is_hub(t):
+            files.add(p)
+    # the rest of each quest folder (journal, npc files that only read sub-varps)
+    for p in list(files):
+        rel = p.relative_to(C647 / "scripts").parts
+        if rel[0] == "quests" and len(rel) > 2:
+            files.update((C647 / "scripts" / rel[0] / rel[1]).rglob("*.rs2"))
+    return sorted(files)
+
+
+VOID_INDEX = None
+
+
+def norm(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
+def void_index():
+    global VOID_INDEX
+    if VOID_INDEX is None:
+        VOID_INDEX = {}
+        for p in (VOID / "game/src/main/kotlin").rglob("*.kt"):
+            for line in p.read_text(errors="replace").splitlines():
+                if line.lstrip().startswith("//"):
+                    continue
+                for s in re.findall(r'"((?:[^"\\]|\\.)*)"', line):
+                    if len(norm(s)) >= 6:
+                        files = VOID_INDEX.setdefault(norm(s), [])
+                        if str(p.relative_to(VOID)) not in files:
+                            files.append(str(p.relative_to(VOID)))
+    return VOID_INDEX
+
+
+def void_find(text, speaker=""):
+    """The Void file holding this line; when several do, the one named after the speaker or quest."""
+    idx, n = void_index(), norm(text)
+    hits = idx.get(n)
+    if not hits and len(n) > 30:  # Void may split a line over two npc() calls; match on a long prefix
+        hits = [f for k, v in idx.items() if len(k) > 20 and (n.startswith(k) or k.startswith(n)) for f in v]
+    if not hits:
+        return None
+    want = [w for w in re.split(r"[^a-z0-9]+", (speaker + " " + VOID_HINT).lower()) if len(w) > 2]
+    def score(f):
+        stem = norm(pathlib.Path(f).stem)
+        return sum(1 for w in want if w in stem or w in f.lower())
+    best = max(hits, key=score)
+    if len(n) < 25 and score(best) == 0:
+        return None  # a stock line ("Thank you.") in some unrelated Void file proves nothing
+    return best
+
+
+VOID_HINT = ""  # set per quest: its name and debugname, to prefer the quest's own Void files
+
+
+CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d|mesbox|objbox)\((.*)\);\s*$")
+HEADER = re.compile(r"^\[([a-z0-9_]+),([a-z0-9_]+)\]")
+STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
+EXPR = re.compile(r"^<p,([a-z_]+)>")
+VIDEO = re.compile(r"(\d{4}-\d{2}-\d{2})\s+([A-Za-z0-9_-]{11})\b")
+RECDATE = re.compile(r"(\d{4}-\d{2}-\d{2}) recording")
+
+
+# ---------- output ----------
+def q(s):
+    return json.dumps(s, ensure_ascii=False)
+
+
+class Spec:
+    def __init__(self):
+        self.sources, self.facts, self.dialogue, self.ids = {}, [], [], set()
+
+    def src(self, sid, **kw):
+        self.sources.setdefault(sid, {"id": sid, **kw})
+        return sid
+
+    def _id(self, base):
+        i, sid = 1, base
+        while sid in self.ids:
+            i += 1
+            sid = f"{base}-{i}"
+        self.ids.add(sid)
+        return sid
+
+    def fact(self, fid, section, claim, sources, **kw):
+        srcs = [self.sources[s] for s in sources]
+        status = spec_check.expected_status(srcs)
+        e = {"id": self._id(fid), "section": section, "claim": claim, "sources": sources, "status": status, **kw}
+        if status == "unknown":
+            e["sources"] = []
+        if status in ("single", "gap", "unknown") and "needs" not in e:
+            e["needs"] = "A dated recording, or a second dated source of a different kind."
+        self.facts.append(e)
+
+    def conflict(self, fid, section, claim, alts, **kw):
+        self.facts.append({"id": self._id(fid), "section": section, "claim": claim, "sources": [],
+                           "status": "conflict", "alternatives": alts, **kw})
+
+    def dia(self, e):
+        srcs = [self.sources[s] for s in e["sources"]]
+        e["status"] = spec_check.expected_status(srcs)
+        if e["status"] == "unknown":
+            e["needs"] = "Line not found in Void or a recording: find its origin or a recording."
+        e["id"] = self._id(e["id"])
+        self.dialogue.append(e)
+
+    def dump(self, feature):
+        out = ["# GENERATED by .claude/skills/feature-spec/scripts/gen_spec.py; no fact here is checked yet.",
+               "# Verify facts against their sources; record results in <name>.checks.toml, not here.", "",
+               "[feature]"]
+        out += [f"{k} = {q(v)}" for k, v in feature.items()]
+        def block(kind, e):
+            out.append("")
+            out.append(f"[[{kind}]]")
+            for k, v in e.items():
+                if k == "alternatives":
+                    continue
+                out.append(f"{k} = {q(v)}")
+            for a in e.get("alternatives", []):
+                out.append(f"[[{kind}.alternatives]]")
+                out.append(f"claim = {q(a['claim'])}")
+                out.append(f"sources = {q(a['sources'])}")
+        for s in self.sources.values():
+            block("sources", s)
+        for f in self.facts:
+            block("facts", f)
+        for d in self.dialogue:
+            block("dialogue", d)
+        return "\n".join(out) + "\n"
+
+
+# ---------- the generator ----------
+def gen_quest(debugname, C):
+    qb = C["quest"].get(debugname)
+    if qb is None:
+        raise SystemExit(f"no [{debugname}] in all.quest")
+    name = qb.get("name", [debugname])[0]
+    mkey = "masterquestvarp" if "masterquestvarp" in qb else "masterquestvarpbit"
+    master = qb.get(mkey, [""])[0].split(",")[0]
+    mfile = "varp" if mkey == "masterquestvarp" else "varpbit"
+    # the 647 cache flags members on only a few quests: a missing flag says nothing
+    members_cache = True if qb.get("members", [""])[0] in ("yes", "true", "1") else None
+    S = Spec()
+    global VOID_HINT
+    VOID_HINT = f"{debugname} {name}"
+    cq = S.src("cache-quest", kind="cache", ref=f"quest:{debugname}")
+    files = quest_files(master, C["varpbit"].get(master, {}).get("basevar", [""])[0] if mfile == "varpbit" else "")
+    rel = lambda p: str(p.relative_to(ROOT))
+    code = {p: p.read_text(errors="replace").splitlines() for p in files}
+    alltext = "\n".join("\n".join(v) for v in code.values())
+
+    def grep_impl(pattern):
+        for p, lines in code.items():
+            for i, l in enumerate(lines, 1):
+                if not l.strip().startswith("//") and re.search(pattern, l):
+                    return f"{rel(p)}:{i}"
+        return None
+
+    # cache facts
+    qp = qb.get("questpoints", [None])[0]  # missing is not 0
+    if master:
+        vsrc = []
+        for v in [master] + sorted(k for k in C[mfile] if k.startswith(master + "_")):
+            vsrc.append(S.src(f"cache-{mfile}-{v}", kind="cache", ref=f"{mfile}:{v}"))
+        mv = qb[mkey][0].split(",")
+        S.fact("varp-progress", "varps",
+               f"Progress {mfile} {mv[0]}: 0 not started, {mv[1]} started, {mv[2]} complete; quest {mfile}s: "
+               + ", ".join(s.removeprefix(f'cache-{mfile}-') for s in vsrc) + ".",
+               [cq] + vsrc, impl=grep_impl(r"%" + master + r"\s*=") or "")
+    objs = sorted(k for k, b in C["obj"].items() if b.get("quest", [""])[0] == debugname)
+    if objs:
+        S.fact("items-quest-objs", "items", "Quest items (names, examines, destroy text from the cache): " + ", ".join(objs) + ".",
+               [S.src(f"cache-obj-{o}", kind="cache", ref=f"obj:{o}") for o in objs])
+    for kind in ("npc", "loc"):
+        found = sorted(set(re.findall(r"^\[op" + kind + r"[u0-9],([a-z0-9_]+)\]", alltext, re.M)) & set(C[kind]))
+        for k in found:
+            ops = [f"{o}={v[0]}" for o, v in C[kind][k].items() if re.match(r"^(members)?op\d$", o)]
+            S.fact(f"{kind}-{k}", kind + "s", f"{kind} {k}: " + (", ".join(ops) or "no ops") + ".",
+                   [S.src(f"cache-{kind}-{k}", kind="cache", ref=f"{kind}:{k}")],
+                   impl=grep_impl(r"^\[op" + kind + r"[u0-9]," + k + r"\]") or "")
+
+    # wiki
+    page = quest_page(name)
+    feature = {"id": "quest-" + re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "")).strip("-"), "name": name,
+               "category": "quest", "members": bool(members_cache), "build_date": CUTOFF, "status": "generated",
+               "debugname": debugname, "code": sorted({rel(p.parent) for p in files})}
+    if not files:
+        feature["impl"] = "IMPL GAP: no scripts for this quest (no file reads its master varp)."
+    if page is None:
+        S.fact("wiki-missing", "other", f"The wiki mirror has no revision of '{name}' before {CUTOFF}.", [],
+               needs="Another dated source: Wayback (RuneHQ, Jagex KB), recordings.")
+    else:
+        title, revid, date, text = page
+        w = S.src("wiki-quest", kind="wiki", ref=f"{title}, revid {revid}", date=date, url=f"{WIKI_URL}{revid}")
+        info = {**template(text, "Infobox quest"), **template(text, "Quest details")}
+        wm = info.get("members", "").strip().lower()
+        if wm in ("yes", "no"):
+            feature["members"] = wm == "yes"
+            if members_cache and wm == "no":
+                S.conflict("req-members", "requirements", "Members or free-to-play.",
+                           [{"claim": "Members quest (members=true in the cache quest).", "sources": [cq]},
+                            {"claim": "Free-to-play quest.", "sources": [w]}])
+            elif members_cache:
+                S.fact("req-members", "requirements", "Members quest.", [cq, w])
+            else:
+                S.fact("req-members", "requirements", "Members quest." if wm == "yes" else "Free-to-play quest.", [w],
+                       needs="A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag.")
+        for key, sec in (("requirements", "requirements"), ("items", "requirements"), ("kills", "requirements"), ("start", "steps")):
+            v = info.get(key, "").strip()
+            if v:
+                parts = bullets(v) or [strip_wiki(v)]
+                S.fact(f"wiki-{key}", sec, f"{key.capitalize()}: " + "; ".join(parts), [w])
+        secs = sections(text)
+        in_walk, walk_text = False, []
+        for lvl, head, body in secs:
+            h = head.lower()
+            if lvl == 2:
+                in_walk = h in ("walkthrough", "quick guide")
+            if in_walk:
+                walk_text.append(body)
+            if h in ("rewards", "reward"):
+                for b in bullets(body):
+                    m_qp = re.match(r"^(\d+) Quest Points?", b, re.I)
+                    impl, note = "", ""
+                    if m_qp:
+                        # what the code awards: ^<x>_questpoints in the quest's scripts, valued in quest.constant
+                        code_qp = ""
+                        cm = re.search(r"\^(\w+_questpoints)\b", alltext)
+                        if cm:
+                            vm = re.search(r"^\^" + cm.group(1) + r"\s*=\s*(\d+)", QUEST_CONSTANTS, re.M)
+                            if vm:
+                                code_qp = f"The code awards {vm.group(1)} (^{cm.group(1)})."
+                        kw = {"note": code_qp} if code_qp else {}
+                        if qp is None:
+                            S.fact("reward-qp", "rewards", b, [w], needs="A second dated source; the cache quest has no questpoints field.", **kw)
+                        elif m_qp.group(1) != qp:
+                            S.conflict("reward-qp", "rewards", "Quest points.",
+                                       [{"claim": f"{qp} quest points (questpoints={qp} in the cache quest).", "sources": [cq]},
+                                        {"claim": f"{m_qp.group(1)} quest points.", "sources": [w]}], **kw)
+                        else:
+                            S.fact("reward-qp", "rewards", b, [cq, w], **kw)
+                        continue
+                    m_xp = re.search(r"([\d,]+) (\w+) (?:experience|xp)", b, re.I)
+                    if m_xp:
+                        n, skill = int(m_xp.group(1).replace(",", "")), m_xp.group(2).lower()
+                        impl = grep_impl(rf"stat_advance\({skill},\s*{n * 10}\)")
+                        if not impl:
+                            other = grep_impl(rf"stat_advance\({skill},")
+                            note = "" if not files else f"IMPL MISMATCH: code has a different {skill} amount at {other}" if other else f"IMPL GAP: no stat_advance({skill}, {n * 10})"
+                    m_obj = re.match(r"^([\d,]+) (?:noted )?(\w[\w ']*?)s?\b", b)
+                    if not m_xp and m_obj:
+                        n = m_obj.group(1).replace(",", "")
+                        impl = grep_impl(rf"inv_add\(inv,\s*\w+,\s*{n}\)")
+                        if not impl and files:
+                            note = f"IMPL GAP?: no inv_add(inv, *, {n}) in the quest's scripts"
+                    kw = {"impl": impl} if impl else {}
+                    if note:
+                        kw["note"] = note
+                    S.fact("reward", "rewards", b, [w], **kw)
+            elif h.startswith("required for"):
+                for b in bullets(body):
+                    S.fact("required-for", "other", f"Required for: {b}", [w])
+            elif in_walk and lvl >= 3:
+                claim = strip_wiki(body)
+                if claim:
+                    S.fact("step-" + re.sub(r"[^a-z0-9]+", "-", h).strip("-")[:40], "steps", f"{head}: {claim}", [w])
+            elif in_walk and lvl == 2 and strip_wiki(body):
+                S.fact("step-walkthrough", "steps", strip_wiki(body), [w])
+        # quoted game messages in the walkthrough (trivia and history quotes are not game text)
+        for msg in sorted(set(re.findall(r'"([^"\n]{15,240})"', "\n".join(walk_text)))):
+            m = strip_wiki(msg)
+            impl = next((f"{rel(p)}:{i}" for p, ls in code.items() for i, l in enumerate(ls, 1) if norm(m) in norm(l)), "")
+            kw = {"impl": impl} if impl else ({"note": "IMPL GAP?: not found in the quest's scripts"} if files else {})
+            S.fact("message", "messages", f"Message or line quoted by the wiki: \"{m}\"", [w], **kw)
+
+    # dialogue
+    n = 0
+    for p, lines in code.items():
+        branch, comment, npc = "?", "", "-"
+        for i, line in enumerate(lines, 1):
+            s = line.strip()
+            h = HEADER.match(s)
+            if h:
+                branch, comment = f"{h.group(1)},{h.group(2)}", ""
+                if h.group(1).startswith("opnpc"):
+                    npc = h.group(2)
+                elif h.group(1) != "label":
+                    npc = "-"
+                continue
+            if s.startswith("//"):
+                comment = (comment + " " + s.lstrip("/ ")).strip()
+                continue
+            m = CALL.search(s)
+            if not m:
+                comment = ""
+                continue
+            kind, body = m.groups()
+            strings = STRING.findall(body)
+            if not strings:
+                continue
+            n += 1
+            if kind.startswith("p_choice"):
+                speaker, expr, text = "choice", "", " | ".join(strings)
+                vf = all(void_find(x, npc) for x in strings) and void_find(strings[0], npc)
+            else:
+                text = strings[0]
+                em = EXPR.match(text)
+                expr = em.group(1) if em else ""
+                text = EXPR.sub("", text)
+                speaker = {"chatnpc": npc, "chatplayer": "player"}.get(kind, kind)
+                vf = void_find(text, npc)
+            srcs = []
+            if vf:
+                srcs.append(S.src("void-" + pathlib.Path(vf).stem, kind="void", ref=f"~/src/void {vf}"))
+            for d, vid in VIDEO.findall(comment):
+                srcs.append(S.src(f"rec-{vid}", kind="recording", ref=vid, date=d, url=f"https://www.youtube.com/watch?v={vid}"))
+            if not VIDEO.search(comment):
+                for d in RECDATE.findall(comment):
+                    srcs.append(S.src(f"rec-unknown-{d}", kind="recording", ref="unknown", date=d,
+                                      note="Cited in code comments without a video id."))
+            e = {"id": f"d{n:03d}", "speaker": speaker}
+            if expr:
+                e["expression"] = expr
+            e.update({"text": text, "branch": branch, "impl": f"{rel(p)}:{i}", "sources": srcs})
+            if comment:
+                e["note"] = comment
+            S.dia(e)
+            comment = ""
+    return feature, S
+
+
+def main():
+    args = sys.argv[1:]
+    out = ROOT / "docs/spec/647/quests"
+    force = "--force" in args
+    summary = "--summary" in args
+    if "--out" in args:
+        i = args.index("--out"); out = pathlib.Path(args[i + 1]); del args[i:i + 2]
+    args = [a for a in args if a not in ("--force", "--summary")]
+    C = {k: load_blocks(k) for k in ("quest", "obj", "npc", "loc", "varp", "varpbit")}
+    for qb in C["quest"].values():
+        if "masterquestvarp" in qb:
+            ALL_MASTERS.add(qb["masterquestvarp"][0].split(",")[0])
+        elif "masterquestvarpbit" in qb:
+            vb = qb["masterquestvarpbit"][0].split(",")[0]
+            ALL_MASTERS.update({vb, C["varpbit"].get(vb, {}).get("basevar", [""])[0]} - {""})
+    if args == ["--all"] or args == ["--f2p"]:
+        pack = [l.split("=", 1)[1].strip() for l in (C647 / "pack/quest.pack").read_text().splitlines() if "=" in l]
+        names = [x for x in pack if x in C["quest"]]
+        f2p_only = args == ["--f2p"]
+    else:
+        names, f2p_only = args, False
+    out.mkdir(parents=True, exist_ok=True)
+    totals, written = {}, 0
+    # features that already have a hand-written spec in the output folder are left alone
+    hand = {}
+    for f in out.glob("*.toml"):
+        t = f.read_text(errors="replace")
+        if not t.startswith("# GENERATED"):
+            m = re.search(r'^id = "([^"]+)"', t, re.M)
+            if m:
+                hand[m.group(1)] = f.name
+    for dn in names:
+        try:
+            feature, S = gen_quest(dn, C)
+        except Exception as ex:  # keep going over the whole list
+            print(f"{dn}: FAILED {ex!r}", file=sys.stderr)
+            continue
+        if f2p_only and (feature["members"] or not any(e["id"] == "req-members" for e in S.facts)):
+            continue
+        if feature["id"] in hand and not force:
+            print(f"{dn}: {feature['id']} has a hand-written spec ({hand[feature['id']]}); skipped", file=sys.stderr)
+            continue
+        f = out / f"{dn}.toml"
+        if f.exists() and not force and not f.read_text().startswith("# GENERATED"):
+            print(f"{dn}: {f} is hand-written; not overwritten (use --force)", file=sys.stderr)
+            continue
+        f.write_text(S.dump(feature))
+        written += 1
+        c = {}
+        for e in S.facts + S.dialogue:
+            c[e["status"]] = c.get(e["status"], 0) + 1
+            totals[e["status"]] = totals.get(e["status"], 0) + 1
+        gaps = sum(1 for e in S.facts if "IMPL" in e.get("note", ""))
+        if not summary:
+            print(f"{dn}: {len(S.facts)} facts {len(S.dialogue)} lines {c} impl-notes={gaps}")
+    print("TOTAL", written, "quests", totals)
+
+
+if __name__ == "__main__":
+    main()

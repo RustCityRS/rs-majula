@@ -6,6 +6,7 @@ usage: spec_check.py [spec.toml ...]     check the named specs (default: every s
                                          checks the edited file if it is a spec
 Exit 0 = pass, 2 = rule broken (the hook shows stderr to the agent), 1 = bad usage.
 """
+import hashlib
 import json
 import pathlib
 import sys
@@ -22,7 +23,7 @@ UNDATED = {"cache", "void", "289"}
 STATUSES = {"settled", "single", "gap", "conflict", "unknown"}
 SECTIONS = {"requirements", "steps", "dialogue", "varps", "items", "npcs", "locs", "spawns",
             "messages", "interfaces", "rewards", "journal", "other"}
-CACHE_FILES = {"obj", "npc", "loc", "varp", "varbit", "quest", "enum", "struct", "param",
+CACHE_FILES = {"obj", "npc", "loc", "varp", "varbit", "varpbit", "quest", "enum", "struct", "param",
                "inv", "seq", "spotanim", "dbrow", "dbtable"}
 
 
@@ -191,6 +192,34 @@ def check(path):
     for sid in sources:
         if sid not in used:
             warns.append(f"source '{sid}' is not used by any entry")
+
+    # verification sidecar: <name>.checks.toml, written by verifier agents (verify_brief.py)
+    cp = path.with_name(path.stem + ".checks.toml")
+    if cp.exists():
+        entries = {e["id"]: e for e in spec.get("facts", []) + spec.get("dialogue", []) if e.get("id")}
+        try:
+            checks = tomllib.loads(cp.read_text()).get("checks", [])
+        except tomllib.TOMLDecodeError as e:
+            errs.append(f"{cp.name}: TOML: {e}")
+            checks = []
+        res = {"ok": 0, "bad": 0, "stale": 0}
+        for c in checks:
+            e = entries.get(c.get("fact"))
+            if e is None:
+                errs.append(f"{cp.name}: check for unknown fact '{c.get('fact')}'")
+                continue
+            for k in ("claim_hash", "result", "checked", "by"):
+                if not c.get(k):
+                    errs.append(f"{cp.name}: check '{c.get('fact')}' missing '{k}'")
+            text = e.get("claim") or e.get("text", "")
+            if c.get("claim_hash") != hashlib.sha1(text.encode()).hexdigest()[:10]:
+                res["stale"] += 1
+            elif c.get("result") == "ok" or str(c.get("result", "")).startswith("alt-"):
+                res["ok"] += 1
+            else:
+                res["bad"] += 1
+                warns.append(f"check '{c.get('fact')}': {c.get('result')}: {c.get('detail', '')}")
+        counts["checked"] = f"{res['ok']} ok/{res['bad']} bad/{res['stale']} stale"
     return errs, warns, counts
 
 
@@ -209,19 +238,21 @@ def main():
             return 0
         if p.suffix != ".toml":
             return 0
+        if p.name.endswith(".checks.toml"):
+            p = p.with_name(p.name.removesuffix(".checks.toml") + ".toml")
         paths = [p]
     elif args and args[0].startswith("-"):
         print(__doc__, file=sys.stderr)
         return 1
     else:
-        paths = [pathlib.Path(a) for a in args] or sorted(SPEC_DIR.rglob("*.toml"))
+        paths = [pathlib.Path(a) for a in args] or sorted(x for x in SPEC_DIR.rglob("*.toml") if not x.name.endswith(".checks.toml"))
 
     failed = False
     for p in paths:
         errs, warns, counts = check(p)
-        total = sum(counts.values())
+        total = sum(v for v in counts.values() if isinstance(v, int))
         shown = p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else p
-        summary = " ".join(f"{k}={counts[k]}" for k in ("settled", "single", "gap", "conflict", "unknown") if k in counts)
+        summary = " ".join(f"{k}={counts[k]}" for k in ("settled", "single", "gap", "conflict", "unknown", "checked") if k in counts)
         print(f"{shown}: {total} entries  {summary}  errors={len(errs)} warnings={len(warns)}",
               file=sys.stderr if errs else sys.stdout)
         for w in warns:

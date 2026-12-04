@@ -76,5 +76,16 @@ status = "gap"
 5. Write the facts, then run `python3 .claude/skills/feature-spec/scripts/spec_check.py <spec>`. It exits 2 on any broken rule. The project hook runs it after each Write/Edit of a spec.
 6. Hand off: the counts line from the checker, plus the list of IMPL GAP / IMPL BUG notes.
 
-## Checking someone else's spec
-A fresh agent samples 10 facts (all conflicts, then settled ones first), opens each cited source and confirms the claim. Record the result in the fact's `note` as `checked YYYY-MM-DD: ok` or what it found.
+## Generated specs (no tokens)
+`scripts/gen_spec.py <quest_debugname>... | --all | --f2p [--out DIR] [--force] [--summary]` writes `docs/spec/647/quests/<debugname>.toml` from:
+- the cache: quest block, master varp/varpbit and its `<master>_*` siblings, objs with `quest=<debugname>`, ops of every npc/loc the quest's scripts handle;
+- the newest wiki revision before the cutoff (follows city/location pages to the quest page): members, requirements, items, kills, start, each walkthrough section as a step, rewards, required-for, quoted lines in the walkthrough;
+- the quest's scripts (files reading its master varp, plus the rest of their quest folder; shared files that read 4+ quests' varps are left out): every dialogue call, matched to Void by text (gap) or left unknown; a code comment `YYYY-MM-DD <video id>` adds that recording.
+Cross-checks become notes or conflicts: quest points cache vs wiki (and the code's `^<x>_questpoints`), members, reward XP vs `stat_advance`, item amounts vs `inv_add`, quoted lines vs the scripts (`IMPL GAP` / `IMPL MISMATCH`). A quest with no scripts gets `impl = "IMPL GAP: ..."` in `[feature]`.
+Generated files start with `# GENERATED`; a feature with a hand-written spec (same `[feature] id`) is skipped. Wiki pages are cached in `~/.cache/majula-spec/`.
+A generated spec is a draft: its facts are only as good as the wiki revision. Tokens go into checking it, not writing it.
+
+## Checking a spec (the only step that uses tokens)
+1. `scripts/verify_brief.py <spec> --n 10` prints up to 10 unchecked entries (conflicts, then settled, then single, then dialogue with a recording) with their sources.
+2. A fresh agent (Haiku for cache/wiki facts, Sonnet for recordings) opens every source and appends one `[[checks]]` entry per fact to `<spec>.checks.toml`: `fact`, `claim_hash`, `result` (ok / wrong / unsupported / source-late / alt-N / unresolved), `detail`, `checked`, `by`. It never edits the spec.
+3. `spec_check.py` reports `checked=N ok/N bad/N stale`; a check goes stale when the claim changes. `wrong` and `unsupported` results become fixes to the spec (by a person or the orchestrator), then a re-check.
