@@ -84,6 +84,7 @@ status = "gap"
 Cross-checks become notes or conflicts: quest points cache vs wiki (and the code's `^<x>_questpoints`), members, reward XP vs `stat_advance`, item amounts vs `inv_add`, quoted lines vs the scripts (`IMPL GAP` / `IMPL MISMATCH`). A quest with no scripts gets `impl = "IMPL GAP: ..."` in `[feature]`.
 Generated files start with `# GENERATED`; a feature with a hand-written spec (same `[feature] id`) is skipped. Wiki pages are cached in `~/.cache/majula-spec/`.
 A generated spec is a draft: its facts are only as good as the wiki revision. Tokens go into checking it, not writing it.
+What a spec must cover (layers per element, world specs, the coverage rule): `docs/spec/647/COVERAGE.md`.
 
 ## Checking a spec (the only step that uses tokens)
 1. `scripts/verify_brief.py <spec> --n 10` prints up to 10 unchecked entries (conflicts, then settled, then single, then dialogue with a recording) with their sources.
