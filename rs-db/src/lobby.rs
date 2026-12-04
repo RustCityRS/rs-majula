@@ -56,6 +56,10 @@ pub struct AccountDetails {
     pub account_guardian: bool,
     pub card_expires_days: Option<i32>,
     pub grace_expires_days: Option<i32>,
+    /// What the lobby's Recovery Questions row shows as a day: when the
+    /// questions in force took effect, or while new ones wait, when they
+    /// will. `None` if none are set.
+    pub recovery_days: Option<i32>,
 }
 
 /// Clears the world endpoint of the `world_status` rows `$where` picks.
@@ -91,7 +95,11 @@ impl Db {
                     ", ms!("d.members_until"), " AS members_until_ms,
                     d.loyalty_points, d.email_status, d.account_guardian,
                     d.card_expires - DATE '1970-01-01' AS card_expires_days,
-                    d.grace_expires - DATE '1970-01-01' AS grace_expires_days
+                    d.grace_expires - DATE '1970-01-01' AS grace_expires_days,
+                    (SELECT floor(extract(epoch FROM coalesce(
+                                max(r.active_at) FILTER (WHERE r.active_at > now()),
+                                max(r.active_at))) / 86400)::int
+                     FROM recovery_question_sets r WHERE r.player_id = p.id) AS recovery_days
              FROM players p
              JOIN account_details d ON d.player_id = p.id
              LEFT JOIN player_saves s ON s.player_id = p.id

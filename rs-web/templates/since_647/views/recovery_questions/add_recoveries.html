@@ -1,0 +1,27 @@
+{#- m=recovery_questions/add_recoveries.ws: set recovery questions, or change
+    the ones set. Never captured logged in; see frame.html. The labels and
+    the button are Account Management's and the Password Support article's
+    ("confirm current password, new questions and answers, 'Submit Questions
+    & Answers'"); the rest is unsourced. -#}
+{% from "views/recovery_questions/frame.html" import frame, heading, status_line, notices %}
+{% call frame("Set Recovery Questions") %}
+                  <p>&nbsp;</p>
+{{ heading("Set Recovery Questions", "icon_setrecovery.gif", "Set recovery questions icon") }}
+                  <p>{{ status_line(state) }}</p>
+                  <br>
+{{ notices(message, error) }}
+                  <p>Set recovery questions that can be used to recover a lost password or stolen account. Do not tell anyone your questions or answers, and avoid questions whose answers are obvious to people who know you. You may not set the same answer for all of the questions.</p>
+{%- if state.set_on %}
+                  <p>Changing questions that are already set does not take effect at once: the new ones become active after {{ days }} days, and until then the old ones stay in force. You can cancel them before then on the <a href="/secure/m=recovery_questions/cancel_recoveries.ws">Cancel Recovery Questions</a> page.</p>
+{%- endif %}
+                  <form method="post" action="/secure/m=recovery_questions/add_recoveries.ws" autocomplete="off">
+                   <table>
+                    <tr><td align="right">Current password:</td><td><input type="password" name="password" size="30" maxlength="20"></td></tr>
+{%- for n in range(1, questions + 1) %}
+                    <tr><td align="right">Question {{ n }}:</td><td><input type="text" name="q{{ n }}" size="50" maxlength="{{ max_chars }}" value="{{ typed.questions[n - 1] if typed else '' }}"></td></tr>
+                    <tr><td align="right">Answer {{ n }}:</td><td><input type="password" name="a{{ n }}" size="30" maxlength="{{ max_chars }}"></td></tr>
+{%- endfor %}
+                    <tr><td></td><td><input type="submit" value="Submit Questions &amp; Answers"></td></tr>
+                   </table>
+                  </form>
+{% endcall %}
