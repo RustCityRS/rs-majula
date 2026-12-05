@@ -372,6 +372,17 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
 id = "d011"
+speaker = "choice"
+text = "Yeah, that poster doesn't scare me! | No, I'm having serious second thoughts now."
+branch = "opnpc1,shantay_guard_still"
+impl = "content/647/scripts/areas/area_alkharid/scripts/shantay_pass.rs2:30"
+sources = []
+note = "menu title 'Go into Desert?'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d012"
 speaker = "shantay_guard_still"
 expression = "neutral"
 text = "Can I see your Shantay Desert Pass please."
@@ -382,7 +393,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d012"
+id = "d013"
 speaker = "objbox"
 text = "You hand over a Shantay Pass."
 branch = "opnpc1,shantay_guard_still"
@@ -392,7 +403,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d013"
+id = "d014"
 speaker = "player"
 expression = "neutral"
 text = "Sure, here you go!"
@@ -403,7 +414,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d014"
+id = "d015"
 speaker = "shantay_guard_still"
 expression = "neutral"
 text = "Here, have a disclaimer... It means that Shantay isn't|responsible if you die in the desert."
@@ -414,7 +425,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d015"
+id = "d016"
 speaker = "-"
 expression = "neutral"
 text = "You should be in jail! Well, no doubt the authorities in|Port Sarim know what they're doing. But if you get|into any more trouble, you'll be stuck back in jail."
@@ -424,7 +435,7 @@ sources = ["void-Shantay"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d017"
 speaker = "-"
 expression = "neutral"
 text = "If you want to be let out, you have to pay a fine of five gold. Do you want to pay now?"
@@ -434,7 +445,7 @@ sources = ["void-Shantay"]
 status = "gap"
 
 [[dialogue]]
-id = "d017"
+id = "d018"
 speaker = "-"
 expression = "neutral"
 text = "You need a Shantay pass to get through this gate. See|Shantay, he will sell you one for a very reasonable|price."
@@ -444,7 +455,7 @@ sources = ["void-ShantayGuard"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d019"
 speaker = "mesbox"
 text = "There is a large poster on the wall near the gateway. It reads:"
 branch = "oploc1,shantay_pass"
@@ -454,7 +465,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d019"
+id = "d020"
 speaker = "mesbox"
 text = "The Desert is a VERY Dangerous place. Do not enter if|you are scared of dying. Beware of high temperatures,|sand storms, robbers, and slavers."
 branch = "oploc1,shantay_pass"
@@ -464,7 +475,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d020"
+id = "d021"
 speaker = "mesbox"
 text = "That seems pretty scary! Are you sure you want to go through?"
 branch = "oploc1,shantay_pass"
@@ -474,7 +485,18 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d021"
+id = "d022"
+speaker = "choice"
+text = "Yeah, that poster doesn't scare me! | No, I'm having serious second thoughts now."
+branch = "oploc1,shantay_pass"
+impl = "content/647/scripts/areas/area_alkharid/scripts/shantay_pass.rs2:93"
+sources = []
+note = "menu title 'Go into Desert?'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d023"
 speaker = "-"
 expression = "neutral"
 text = "Can I see your Shantay Desert Pass please."
@@ -485,7 +507,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d022"
+id = "d024"
 speaker = "objbox"
 text = "You hand over a Shantay Pass."
 branch = "oploc1,shantay_pass"
@@ -495,7 +517,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d023"
+id = "d025"
 speaker = "player"
 expression = "neutral"
 text = "Sure, here you go!"
@@ -506,7 +528,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d024"
+id = "d026"
 speaker = "-"
 expression = "neutral"
 text = "Here, have a disclaimer... It means that Shantay isn't|responsible if you die in the desert."
@@ -517,7 +539,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d025"
+id = "d027"
 speaker = "mesbox"
 text = "You look at the huge stone gate.|Near the gate is a large billboard poster, it reads:"
 branch = "oploc2,shantay_pass"
@@ -526,7 +548,7 @@ sources = ["void-ShantayPass"]
 status = "gap"
 
 [[dialogue]]
-id = "d026"
+id = "d028"
 speaker = "mesbox"
 text = "The Desert is a VERY Dangerous place. Do not enter if|you are scared of dying. Beware of high temperatures,|sand storms, robbers, and slavers."
 branch = "oploc2,shantay_pass"
@@ -537,7 +559,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d027"
+id = "d029"
 speaker = "mesbox"
 text = "Despite this warning lots of people seem to pass through the gate."
 branch = "oploc2,shantay_pass"
@@ -546,7 +568,7 @@ sources = ["void-ShantayPass"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d030"
 speaker = "mesbox"
 text = "This mercenary Captain looks very fierce.|Are you sure you want to attack him?"
 branch = "proc,mercenary_capt_attack"
@@ -556,7 +578,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d029"
+id = "d031"
 speaker = "choice"
 text = "Yes, I can take him on! | Er, no thanks, I've had second thoughts about it."
 branch = "proc,mercenary_capt_attack"
@@ -566,7 +588,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d030"
+id = "d032"
 speaker = "mesbox"
 text = "You decide not to fight the Mercenary Captain."
 branch = "proc,mercenary_capt_attack"
@@ -576,7 +598,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d031"
+id = "d033"
 speaker = "objbox"
 text = "You try to attach feathers to the bronze dart tip."
 branch = "label,make_prototype_dart"
@@ -586,7 +608,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d032"
+id = "d034"
 speaker = "mesbox"
 text = "You need a fletching level of at least 10 to complete this."
 branch = "label,make_prototype_dart"
@@ -596,7 +618,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d033"
+id = "d035"
 speaker = "mesbox"
 text = "An unlucky accident causes you to waste the feathers.|But you feel that you're close to making this item though."
 branch = "label,make_prototype_dart"
@@ -606,7 +628,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d034"
+id = "d036"
 speaker = "mesbox"
 text = "Following the plans is tricky, but you persevere."
 branch = "label,make_prototype_dart"
@@ -616,7 +638,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d035"
+id = "d037"
 speaker = "objbox"
 text = "You successfully attach the feathers to the dart tip."
 branch = "label,make_prototype_dart"

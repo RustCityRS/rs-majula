@@ -39,6 +39,14 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/lumbridge/FredTheFarmer.kt"
 
 [[sources]]
+id = "rec-IyyPb7PxYYE"
+kind = "recording"
+ref = "IyyPb7PxYYE"
+date = "2011-02-09"
+url = "https://www.youtube.com/watch?v=IyyPb7PxYYE"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "rec-unknown-2011-02-09"
 kind = "recording"
 ref = "unknown"
@@ -151,31 +159,44 @@ expression = "angry"
 text = "What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep are you?"
 branch = "opnpc1,fred_the_farmer"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:20"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 32s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
+speaker = "choice"
+text = "I'm looking for something to kill. | I'm lost. | I'm looking for work."
+branch = "label,fred_job_not_started"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:31"
+sources = ["void-FredTheFarmer", "rec-unknown-2011-02-09"]
+note = "2011-02-09 recording (YouTube IyyPb7PxYYE, 35.0s): this menu's title is \"Choose an option\" (his later menus say \"Select an Option\"). menu title 'Choose an option'"
+status = "single"
+
+[[dialogue]]
+id = "d003"
 speaker = "player"
 expression = "neutral"
 text = "I'm looking for work."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:38"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 38s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d003"
+id = "d004"
 speaker = "fred_the_farmer"
 expression = "happy"
 text = "Oh? Well, I could do with a bit of help, since you're offering."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:39"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 39s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d004"
+id = "d005"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "I need to collect some black wool from my sheep and I'd be much obliged if you could shear them for me. While you're at it, spin the wool into balls for me too."
@@ -185,7 +206,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d005"
+id = "d006"
 speaker = "player"
 expression = "quiz"
 text = "Does it have to be black wool?"
@@ -195,17 +216,18 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d006"
+id = "d007"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "Has to be. I'm doing business with some guy after black clothing - something to do with black looking 'cool'."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:42"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 45s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d007"
+id = "d008"
 speaker = "choice"
 text = "It takes all sorts, I suppose. | Black clothing cool? I'm not sure that's true."
 branch = "label,fred_job_not_started"
@@ -214,27 +236,29 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d008"
+id = "d009"
 speaker = "player"
 expression = "neutral"
 text = "It takes all sorts, I suppose."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:45"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 49s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d009"
+id = "d010"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "Indeed. So if you bring me twenty balls of black wool, I'm sure I could sort out some sort of payment."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:46"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 50s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d010"
+id = "d011"
 speaker = "player"
 expression = "neutral"
 text = "Black clothing cool? I'm not sure that's true."
@@ -244,7 +268,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d012"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "That's what I thought, but I'm certainly not going to turn down the business. So if you bring me twenty balls of black wool, I'm sure I could sort out some sort of payment."
@@ -254,27 +278,29 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d013"
 speaker = "player"
 expression = "quiz"
 text = "So is this a quest?"
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:51"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 52s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d013"
+id = "d014"
 speaker = "fred_the_farmer"
 expression = "bored"
 text = "No, it isn't. It's work. You do what I say, then you get paid."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:52"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 53s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d014"
+id = "d015"
 speaker = "choice"
 text = "That doesn't sound very exciting. | I'll take the job."
 branch = "label,fred_job_not_started"
@@ -283,7 +309,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d016"
 speaker = "player"
 expression = "bored"
 text = "That doesn't sound very exciting."
@@ -293,7 +319,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d017"
 speaker = "fred_the_farmer"
 expression = "angry"
 text = "Well, what do you expect if you ask a farmer?"
@@ -303,17 +329,18 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d017"
+id = "d018"
 speaker = "player"
 expression = "happy"
 text = "I'll take the job."
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:59"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 56s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d018"
+id = "d019"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "Good. Hopefully, you'll be safe from 'The Thing'! Do you actually know how to shear a sheep?"
@@ -323,7 +350,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d019"
+id = "d020"
 speaker = "choice"
 text = "Of course! | Actually, no, I don't. | What do you mean, 'The Thing'?"
 branch = "label,fred_job_not_started"
@@ -332,7 +359,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d020"
+id = "d021"
 speaker = "player"
 expression = "quiz"
 text = "What do you mean, 'The Thing'?"
@@ -342,7 +369,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d022"
 speaker = "fred_the_farmer"
 expression = "shifty"
 text = "Well now, no one has ever seen 'The Thing'. That's why we call it 'The Thing, cos we don't know what it is."
@@ -352,7 +379,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d022"
+id = "d023"
 speaker = "fred_the_farmer"
 expression = "scared"
 text = "Some say it's a black hearted shapeshifter, hungering for the souls of hard working decent folk like me. Others say it's just a sheep."
@@ -362,7 +389,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d023"
+id = "d024"
 speaker = "fred_the_farmer"
 expression = "angry"
 text = "Well I don't have all day to stand around and gossip. Did you say you knew how to shear sheep?"
@@ -372,7 +399,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d025"
 speaker = "choice"
 text = "Of course! | Actually, no, I don't."
 branch = "label,fred_job_not_started"
@@ -381,27 +408,29 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d025"
+id = "d026"
 speaker = "player"
 expression = "happy"
 text = "Of course!"
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:71"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 61s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d026"
+id = "d027"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "And you know how to spin wool into balls?"
 branch = "label,fred_job_not_started"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:72"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 63s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d027"
+id = "d028"
 speaker = "choice"
 text = "I'm something of an expert, actually. | I don't know how to spin wool, sorry."
 branch = "label,fred_job_not_started"
@@ -410,7 +439,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d029"
 speaker = "player"
 expression = "neutral"
 text = "Actually, no, I don't."
@@ -420,7 +449,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d029"
+id = "d030"
 speaker = "fred_the_farmer"
 expression = "quiz"
 text = "Do you know how to spin wool?"
@@ -430,7 +459,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d030"
+id = "d031"
 speaker = "choice"
 text = "I don't know how to spin wool, sorry. | I'm something of an expert, actually."
 branch = "label,fred_job_not_started"
@@ -439,7 +468,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d031"
+id = "d032"
 speaker = "player"
 expression = "neutral"
 text = "I'm looking for something to kill."
@@ -449,7 +478,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d032"
+id = "d033"
 speaker = "fred_the_farmer"
 expression = "angry"
 text = "What, on my land? Leave my livestock alone!"
@@ -459,7 +488,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d033"
+id = "d034"
 speaker = "player"
 expression = "sad"
 text = "I'm lost."
@@ -469,7 +498,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d034"
+id = "d035"
 speaker = "fred_the_farmer"
 expression = "quiz"
 text = "How can you be lost? Just follow the road east and south. You'll end up in Lumbridge fairly quickly."
@@ -479,27 +508,29 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d035"
+id = "d036"
 speaker = "player"
 expression = "happy"
 text = "I'm something of an expert, actually."
 branch = "label,fred_wool_expert"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:97"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 66s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d036"
+id = "d037"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "Well, you can stop grinning and get to work then."
 branch = "label,fred_wool_expert"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:98"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 67s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d037"
+id = "d038"
 speaker = "fred_the_farmer"
 expression = "angry"
 text = "I'm not paying you by the hour!"
@@ -509,7 +540,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d038"
+id = "d039"
 speaker = "player"
 expression = "neutral"
 text = "I don't know how to spin wool, sorry."
@@ -519,7 +550,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d039"
+id = "d040"
 speaker = "player"
 expression = "happy"
 text = "Thank you!"
@@ -529,7 +560,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d040"
+id = "d041"
 speaker = "-"
 expression = "happy"
 text = "Well, you're halfway there already! You have a set of shears in your inventory. Just use those on a Sheep to shear it."
@@ -539,7 +570,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d042"
 speaker = "player"
 expression = "neutral"
 text = "That's all I have to do?"
@@ -550,7 +581,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d042"
+id = "d043"
 speaker = "-"
 expression = "neutral"
 text = "Well, once you've collected some wool you'll need to spin it into balls."
@@ -560,7 +591,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d043"
+id = "d044"
 speaker = "-"
 expression = "neutral"
 text = "Well, first things first, you need some shears. There's a pair in my house on the table."
@@ -570,7 +601,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d044"
+id = "d045"
 speaker = "-"
 expression = "neutral"
 text = "Or you could buy your own pair from Lumbridge General Store or from the Grand Exchange in Varrock."
@@ -580,7 +611,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d045"
+id = "d046"
 speaker = "-"
 expression = "neutral"
 text = "To get to the store, turn right when leaving the farm then follow the path. The store will be just down the road on your right."
@@ -590,7 +621,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d047"
 speaker = "objbox"
 text = "General stores are marked on the map by this symbol."
 branch = "proc,fred_how_to_shear"
@@ -599,7 +630,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d048"
 speaker = "-"
 expression = "neutral"
 text = "Once you have some shears, use them on the sheep in my field."
@@ -609,7 +640,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d049"
 speaker = "player"
 expression = "happy"
 text = "Sounds easy."
@@ -620,7 +651,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d049"
+id = "d050"
 speaker = "-"
 expression = "laugh"
 text = "That's what they all say! Some of the sheep don't like it and will run away from you. Persistence is the key."
@@ -630,7 +661,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d050"
+id = "d051"
 speaker = "-"
 expression = "scared"
 text = "And watch out for rams! They will attack you if you try to shear them. You can tell them apart from the rest of the sheep by their curly horns."
@@ -640,7 +671,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d051"
+id = "d052"
 speaker = "-"
 expression = "neutral"
 text = "Once you've collected some wool you can spin it into balls."
@@ -650,7 +681,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d052"
+id = "d053"
 speaker = "-"
 expression = "neutral"
 text = "Don't worry it's quite simple!"
@@ -661,7 +692,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d053"
+id = "d054"
 speaker = "-"
 expression = "neutral"
 text = "The nearest Spinning Wheel can be found on the first floor of Lumbridge Castle."
@@ -671,7 +702,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d054"
+id = "d055"
 speaker = "-"
 expression = "neutral"
 text = "To get to Lumbridge Castle just follow the road east."
@@ -681,7 +712,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d055"
+id = "d056"
 speaker = "objbox"
 text = "This icon denotes a Spinning Wheel on the world map."
 branch = "proc,fred_how_to_spin"
@@ -690,7 +721,28 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d056"
+id = "d057"
+speaker = "choice"
+text = "Can you remind me how to get balls of wool? | Fred! Fred! I've seen 'The Thing!'"
+branch = "label,fred_started_job"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:141"
+sources = []
+note = "menu title 'Choose an option'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d058"
+speaker = "choice"
+text = "Can you remind me how to get balls of wool?"
+branch = "label,fred_started_job"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:143"
+sources = ["void-FredTheFarmer"]
+note = "menu title 'Choose an option'"
+status = "gap"
+
+[[dialogue]]
+id = "d059"
 speaker = "player"
 expression = "neutral"
 text = "Can you remind me how to get balls of wool?"
@@ -700,7 +752,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d057"
+id = "d060"
 speaker = "-"
 expression = "neutral"
 text = "Sure. You need to shear sheep and then spin the wool on a spinning wheel. Anything else?"
@@ -710,7 +762,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d058"
+id = "d061"
 speaker = "choice"
 text = "Can you tell me how to shear sheep? | Can you tell me how to spin wool? | That's all, thanks."
 branch = "label,fred_started_job"
@@ -720,7 +772,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d059"
+id = "d062"
 speaker = "player"
 expression = "happy"
 text = "That's all, thanks."
@@ -731,7 +783,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d060"
+id = "d063"
 speaker = "player"
 expression = "happy"
 text = "I have some balls of black wool for you."
@@ -741,7 +793,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d061"
+id = "d064"
 speaker = "-"
 expression = "neutral"
 text = "Give 'em here then."
@@ -752,7 +804,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d062"
+id = "d065"
 speaker = "player"
 expression = "neutral"
 text = "How many more balls of wool do you need?"
@@ -762,7 +814,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d063"
+id = "d066"
 speaker = "-"
 expression = "neutral"
 text = "You need to collect <tostring(sub(^sheep_complete, %sheep))> more balls of wool"
@@ -773,7 +825,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d064"
+id = "d067"
 speaker = "player"
 expression = "neutral"
 text = "I've got some wool. I've not managed to make it into a ball, though."
@@ -783,7 +835,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d065"
+id = "d068"
 speaker = "-"
 expression = "neutral"
 text = "Well, go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle; just turn right and follow the path when leaving my house and you'll find Lumbridge."
@@ -793,7 +845,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d066"
+id = "d069"
 speaker = "player"
 expression = "sad"
 text = "I haven't got any at the moment."
@@ -804,7 +856,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d067"
+id = "d070"
 speaker = "-"
 expression = "happy"
 text = "Ah well at least you haven't been eaten."
@@ -814,7 +866,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d068"
+id = "d071"
 speaker = "player"
 expression = "neutral"
 text = "Can you tell me how to shear sheep?"
@@ -824,7 +876,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d069"
+id = "d072"
 speaker = "-"
 expression = "neutral"
 text = "Anything else?"
@@ -835,7 +887,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d070"
+id = "d073"
 speaker = "choice"
 text = "Can you tell me how to spin wool? | That's all, thanks."
 branch = "label,fred_remind_shearing"
@@ -845,7 +897,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d071"
+id = "d074"
 speaker = "player"
 expression = "happy"
 text = "That's all, thanks."
@@ -856,7 +908,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d072"
+id = "d075"
 speaker = "player"
 expression = "neutral"
 text = "Can you tell me how to spin wool?"
@@ -866,7 +918,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d073"
+id = "d076"
 speaker = "choice"
 text = "Can you tell me how to shear sheep? | That's all, thanks."
 branch = "label,fred_remind_spinning"
@@ -876,7 +928,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d074"
+id = "d077"
 speaker = "player"
 expression = "happy"
 text = "That's all, thanks."
@@ -887,7 +939,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d075"
+id = "d078"
 speaker = "player"
 expression = "neutral"
 text = "That's all I've got so far."
@@ -898,7 +950,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d076"
+id = "d079"
 speaker = "-"
 expression = "neutral"
 text = "I need <tostring(sub(^sheep_complete, %sheep))> more before I can pay you."
@@ -909,7 +961,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d077"
+id = "d080"
 speaker = "player"
 expression = "neutral"
 text = "Okay, I'll work on it."
@@ -920,7 +972,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d078"
+id = "d081"
 speaker = "player"
 expression = "happy"
 text = "That's the last of them."
@@ -931,18 +983,18 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d079"
+id = "d082"
 speaker = "-"
 expression = "happy"
 text = "A pleasure doing business with you. You can shear my sheep whenever you want. You could even sell the wool on the Grand Exchange."
 branch = "label,fred_give_wool"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:216"
-sources = ["rec-unknown-2011-02-09"]
-note = "2011-02-09 recording (409s): \"on the Grand Exchange\" (void-634 has \"to\")."
-status = "single"
+sources = ["rec-unknown-2011-02-09", "rec-IyyPb7PxYYE"]
+note = "2011-02-09 recording (409s): \"on the Grand Exchange\" (void-634 has \"to\").; rec-IyyPb7PxYYE 409s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d080"
+id = "d083"
 speaker = "-"
 expression = "angry"
 text = "But that's the white ones only, mind you!"
@@ -952,7 +1004,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d081"
+id = "d084"
 speaker = "-"
 expression = "sad"
 text = "Anyway, I guess I'd better pay you."
@@ -962,17 +1014,18 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d085"
 speaker = "-"
 expression = "angry"
 text = "What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep are you?"
 branch = "label,fred_fully_completed"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:222"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-IyyPb7PxYYE"]
+note = "rec-IyyPb7PxYYE 32s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d083"
+id = "d086"
 speaker = "choice"
 text = "I'm looking for something to kill. | I'm lost. | Fred! Fred! I've seen 'The Thing!'"
 branch = "label,fred_fully_completed"
@@ -982,7 +1035,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d084"
+id = "d087"
 speaker = "choice"
 text = "I'm looking for something to kill. | I'm lost."
 branch = "label,fred_fully_completed"
@@ -992,7 +1045,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d085"
+id = "d088"
 speaker = "player"
 expression = "shock"
 text = "Fred! Fred! I've seen 'The Thing!'"
@@ -1003,7 +1056,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d086"
+id = "d089"
 speaker = "-"
 expression = "scared"
 text = "You...you actually saw it?"
@@ -1014,7 +1067,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d087"
+id = "d090"
 speaker = "-"
 expression = "scared"
 text = "Run for the hills! <displayname>, grab as many chickens as you can! We have to..."
@@ -1025,7 +1078,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d088"
+id = "d091"
 speaker = "player"
 expression = "shock"
 text = "Fred!"
@@ -1036,7 +1089,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d089"
+id = "d092"
 speaker = "-"
 expression = "scared"
 text = "..flee! Oh, woe is me! The shape-shifter is coming! We're all..."
@@ -1046,7 +1099,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d090"
+id = "d093"
 speaker = "player"
 expression = "angry"
 text = "FRED!"
@@ -1057,7 +1110,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d091"
+id = "d094"
 speaker = "-"
 expression = "confused"
 text = "..doomed. What?"
@@ -1068,7 +1121,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d092"
+id = "d095"
 speaker = "player"
 expression = "neutral"
 text = "It's not a shape-shifter or any other kind of monster."
@@ -1078,7 +1131,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d093"
+id = "d096"
 speaker = "-"
 expression = "quiz"
 text = "Well, what is it, boy?"
@@ -1089,7 +1142,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d094"
+id = "d097"
 speaker = "player"
 expression = "confused"
 text = "Well, it's just two penguins...disguised as a sheep."
@@ -1099,7 +1152,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d095"
+id = "d098"
 speaker = "-"
 expression = "confused"
 text = "..."
@@ -1110,7 +1163,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d096"
+id = "d099"
 speaker = "-"
 expression = "shock"
 text = "Have you been out in the sun too long?"
@@ -1120,7 +1173,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d097"
+id = "d100"
 speaker = "player"
 expression = "neutral"
 text = "I've got some wool. I've not managed to make it into a ball, though."
@@ -1130,7 +1183,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d098"
+id = "d101"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "Well, go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle; just turn right and follow the path when leaving my house and you'll find Lumbridge."
@@ -1140,7 +1193,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d099"
+id = "d102"
 speaker = "fred_the_farmer"
 expression = "neutral"
 text = "That wool is white, I'm dealing with a guy looking to do business with black wool only."
@@ -1150,7 +1203,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d100"
+id = "d103"
 speaker = "objbox"
 text = "Fred gives you some money and teaches you some Crafting techniques."
 branch = "queue,sheep_complete"

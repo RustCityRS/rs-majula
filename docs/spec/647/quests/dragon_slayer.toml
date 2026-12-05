@@ -750,7 +750,7 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 id = "d002"
 speaker = "ned"
 expression = "happy"
-text = "Why, hello there, <text_gender("
+text = "Why, hello there, <text_gender(\"lad\", \"lass\")>. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
 branch = "label,standard_ned"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:33"
 sources = ["rec-unknown-2011-04-22"]
@@ -759,6 +759,49 @@ status = "single"
 
 [[dialogue]]
 id = "d003"
+speaker = "choice"
+text = "You're a sailor? Could you take me to Crandor? | Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:40"
+sources = []
+note = "menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d004"
+speaker = "choice"
+text = "Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:42"
+sources = []
+note = "menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d005"
+speaker = "choice"
+text = "You're a sailor? Could you take me to Crandor? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:46"
+sources = []
+note = "menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d006"
+speaker = "choice"
+text = "Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:48"
+sources = ["void-Ned"]
+note = "menu title 'Choose an option:'"
+status = "gap"
+
+[[dialogue]]
+id = "d007"
 speaker = "player"
 expression = "quiz"
 text = "Ned, could you make other things from wool?"
@@ -769,7 +812,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d004"
+id = "d008"
 speaker = "ned"
 expression = "happy"
 text = "I am sure I can. What are you thinking of?"
@@ -780,7 +823,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d005"
+id = "d009"
 speaker = "player"
 expression = "neutral"
 text = "Yes, I would like some rope."
@@ -790,7 +833,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d006"
+id = "d010"
 speaker = "ned"
 expression = "happy"
 text = "Well, I can sell you some rope for 15 coins.|Or I can be making you some if you gets me 4 balls of wool.|I strands them together I does, makes em strong."
@@ -801,7 +844,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d007"
+id = "d011"
 speaker = "mesbox"
 text = "You don't have enough coins to buy any rope!"
 branch = "label,ned_rope"
@@ -810,7 +853,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d008"
+id = "d012"
 speaker = "player"
 expression = "neutral"
 text = "Okay, please sell me some rope."
@@ -820,7 +863,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d009"
+id = "d013"
 speaker = "ned"
 expression = "happy"
 text = "There you go, finest rope in RuneScape."
@@ -831,7 +874,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d010"
+id = "d014"
 speaker = "mesbox"
 text = "You hand Ned 15 coins.|Ned gives you a coil of rope."
 branch = "label,ned_rope"
@@ -840,7 +883,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d015"
 speaker = "player"
 expression = "neutral"
 text = "No thanks, Ned, I don't need any."
@@ -850,7 +893,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d016"
 speaker = "ned"
 expression = "neutral"
 text = "Well, old Neddy is always here if you do.|Tell your friends. I can always be using the business."
@@ -860,7 +903,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d017"
 speaker = "player"
 expression = "neutral"
 text = "I will go and get some wool."
@@ -870,7 +913,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d014"
+id = "d018"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, you do that.|Remember, it takes 4 balls of wool to make strong rope."
@@ -881,7 +924,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d015"
+id = "d019"
 speaker = "player"
 expression = "neutral"
 text = "That's a little more than I want to pay."
@@ -891,7 +934,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d020"
 speaker = "ned"
 expression = "bored"
 text = "Well, if you ever need rope that's the price. Sorry.|An old sailor needs money for a little drop o' rum."
@@ -901,7 +944,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d017"
+id = "d021"
 speaker = "player"
 expression = "neutral"
 text = "I have some balls of wool.|Could you make me some rope?"
@@ -911,7 +954,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d022"
 speaker = "ned"
 expression = "happy"
 text = "Sure I can."
@@ -921,7 +964,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d019"
+id = "d023"
 speaker = "mesbox"
 text = "You hand over 4 balls of wool.|Ned gives you a coil of rope."
 branch = "label,ned_have_wool"
@@ -931,7 +974,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d020"
+id = "d024"
 speaker = "player"
 expression = "neutral"
 text = "Could you knit me a sweater?"
@@ -941,7 +984,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d025"
 speaker = "ned"
 expression = "angry"
 text = "Do I look like a member of a sewing circle?|Be off wi' you. I have fought monsters that would turn your hair blue."
@@ -951,7 +994,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d022"
+id = "d026"
 speaker = "ned"
 expression = "angry"
 text = "I don't need to be laughed at just 'cos I am getting a bit old."
@@ -962,7 +1005,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d023"
+id = "d027"
 speaker = "player"
 expression = "quiz"
 text = "Could you repair the arrow holes in the back of my shirt?"
@@ -972,7 +1015,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d028"
 speaker = "ned"
 expression = "neutral"
 text = "Ah yes, it's a tough world these days.|There's a few brave enough to attack from 10 metres away."
@@ -983,7 +1026,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d025"
+id = "d029"
 speaker = "mesbox"
 text = "Ned pulls out a needle and attacks your shirt."
 branch = "label,ned_arrow_holes"
@@ -992,7 +1035,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d026"
+id = "d030"
 speaker = "ned"
 expression = "happy"
 text = "There you go, good as new."
@@ -1002,7 +1045,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d027"
+id = "d031"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned. Maybe next time they will attack me face to face."
@@ -1012,7 +1055,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d032"
 speaker = "player"
 expression = "quiz"
 text = "How about some sort of a wig?"
@@ -1023,7 +1066,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d029"
+id = "d033"
 speaker = "ned"
 expression = "happy"
 text = "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
@@ -1034,7 +1077,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d030"
+id = "d034"
 speaker = "player"
 expression = "happy"
 text = "Great, I will get some. I think a wig would be useful."
@@ -1044,7 +1087,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d031"
+id = "d035"
 speaker = "player"
 expression = "neutral"
 text = "I have that now. Please, make me a wig."
@@ -1055,7 +1098,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d032"
+id = "d036"
 speaker = "ned"
 expression = "neutral"
 text = "Okay, I will have a go."
@@ -1066,7 +1109,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d033"
+id = "d037"
 speaker = "mesbox"
 text = "You hand Ned 3 balls of wool. Ned works with the wool.|His hands move with a speed you couldn't imagine."
 branch = "label,ned_make_wig"
@@ -1076,7 +1119,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d034"
+id = "d038"
 speaker = "ned"
 expression = "happy"
 text = "Here you go, how's that for a quick effort?|Not bad I think!"
@@ -1086,7 +1129,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d035"
+id = "d039"
 speaker = "mesbox"
 text = "Ned gives you a pretty good wig."
 branch = "label,ned_make_wig"
@@ -1095,7 +1138,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d036"
+id = "d040"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned! There's more to you than meets the eye."
@@ -1105,7 +1148,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d037"
+id = "d041"
 speaker = "player"
 expression = "neutral"
 text = "I will come back when I need you to make me one."
@@ -1116,7 +1159,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d038"
+id = "d042"
 speaker = "player"
 expression = "quiz"
 text = "You're a sailor? Could you take me to the island of Crandor?"
@@ -1127,7 +1170,7 @@ note = "Dragon Slayer's Ned as the 2011-05-04 recording has him (YouTube mYqjoMQ
 status = "single"
 
 [[dialogue]]
-id = "d039"
+id = "d043"
 speaker = "ned"
 expression = "sad"
 text = "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
@@ -1138,7 +1181,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d040"
+id = "d044"
 speaker = "ned"
 expression = "quiz"
 text = "Sorry, where was it you said you wanted to go?"
@@ -1149,7 +1192,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d041"
+id = "d045"
 speaker = "player"
 expression = "neutral"
 text = "To the island of Crandor."
@@ -1160,7 +1203,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d042"
+id = "d046"
 speaker = "ned"
 expression = "shock"
 text = "Crandor?"
@@ -1171,7 +1214,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d043"
+id = "d047"
 speaker = "ned"
 expression = "neutral"
 text = "But... It would be a chance to sail a ship once more. I'd sail anywhere if it was a chance to sail again."
@@ -1182,7 +1225,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d044"
+id = "d048"
 speaker = "ned"
 expression = "sad"
 text = "Then again, no captain in his right mind would sail to that island..."
@@ -1193,7 +1236,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d045"
+id = "d049"
 speaker = "ned"
 expression = "happy"
 text = "Ah, you only live once! I'll do it!"
@@ -1204,7 +1247,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d046"
+id = "d050"
 speaker = "ned"
 expression = "quiz"
 text = "So, where's your ship?"
@@ -1215,7 +1258,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d047"
+id = "d051"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -1227,7 +1270,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d048"
+id = "d052"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -1238,7 +1281,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d049"
+id = "d053"
 speaker = "player"
 expression = "happy"
 text = "I fixed her up!"
@@ -1249,7 +1292,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d050"
+id = "d054"
 speaker = "ned"
 expression = "happy"
 text = "You did? Excellent!"
@@ -1260,7 +1303,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d051"
+id = "d055"
 speaker = "ned"
 expression = "neutral"
 text = "Just show me the map and we can get ready to go!"
@@ -1271,7 +1314,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d052"
+id = "d056"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -1283,7 +1326,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d053"
+id = "d057"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -1294,7 +1337,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d054"
+id = "d058"
 speaker = "player"
 expression = "neutral"
 text = "Yes, good point. I'd better go and fix her up."
@@ -1306,7 +1349,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d055"
+id = "d059"
 speaker = "player"
 expression = "neutral"
 text = "Well, I don't actually have a ship yet."
@@ -1318,7 +1361,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d056"
+id = "d060"
 speaker = "ned"
 expression = "neutral"
 text = "Ah, well. Let me know when you do. The place to look would be Port Sarim."
@@ -1330,7 +1373,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d057"
+id = "d061"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -1341,7 +1384,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d058"
+id = "d062"
 speaker = "choice"
 text = "So are you going to take me to Crandor Island now then? | So are you still up to sailing this ship?"
 branch = "label,ned_dragon_slayer_hired"
@@ -1351,7 +1394,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d059"
+id = "d063"
 speaker = "player"
 expression = "quiz"
 text = "So are you going to take me to Crandor island now then?"
@@ -1363,7 +1406,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d060"
+id = "d064"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word!"
@@ -1375,7 +1418,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d061"
+id = "d065"
 speaker = "ned"
 expression = "quiz"
 text = "So where's your ship?"
@@ -1386,7 +1429,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d062"
+id = "d066"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word! I'll meet you on board the Lady Lumbridge in Port Sarim."
@@ -1397,7 +1440,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d063"
+id = "d067"
 speaker = "ned"
 expression = "neutral"
 text = "Ok, show me the map and we'll set sail now."
@@ -1408,7 +1451,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d064"
+id = "d068"
 speaker = "player"
 expression = "quiz"
 text = "So are you still up to sailing this ship?"
@@ -1419,7 +1462,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d065"
+id = "d069"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word!"
@@ -1431,7 +1474,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d066"
+id = "d070"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -1442,7 +1485,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d067"
+id = "d071"
 speaker = "player"
 expression = "confused"
 text = "How did you get back from Crandor?"
@@ -1454,7 +1497,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d068"
+id = "d072"
 speaker = "ned"
 expression = "neutral"
 text = "I got towed back by a passing friendly whale."
@@ -1465,7 +1508,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d069"
+id = "d073"
 speaker = "ned"
 expression = "quiz"
 text = "Anyway, would you like me to make some rope while you're here?"
@@ -1476,7 +1519,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d070"
+id = "d074"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -1486,7 +1529,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d071"
+id = "d075"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -1496,7 +1539,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d072"
+id = "d076"
 speaker = "player"
 expression = "quiz"
 text = "Can you take me to Crandor again?"
@@ -1507,7 +1550,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d073"
+id = "d077"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, that I could. I'll meet you at the Port Sarim docks again. I'll try to steer a little better this time!"
@@ -1518,7 +1561,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d074"
+id = "d078"
 speaker = "player"
 expression = "neutral"
 text = "Here you go."
@@ -1530,7 +1573,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d075"
+id = "d079"
 speaker = "objbox"
 text = "You hand the map to Ned."
 branch = "label,give_map_to_ned"
@@ -1540,7 +1583,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d076"
+id = "d080"
 speaker = "ned"
 expression = "happy"
 text = "Excellent! I'll meet you at the ship, then."
@@ -1551,7 +1594,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d077"
+id = "d081"
 speaker = "player"
 expression = "neutral"
 text = "Good day to you."
@@ -1562,7 +1605,7 @@ note = "rec-xvNXbnxjPg4 118s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d078"
+id = "d082"
 speaker = "oziach"
 expression = "quiz"
 text = "Have ye slayed that dragon yet?"
@@ -1574,7 +1617,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d079"
+id = "d083"
 speaker = "oziach"
 expression = "shifty"
 text = "Aye, 'tis a fair day my friend."
@@ -1585,7 +1628,7 @@ note = "rec-xvNXbnxjPg4 123s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d080"
+id = "d084"
 speaker = "oziach"
 expression = "angry"
 text = "I ain't got nothing to sell ye, adventurer."
@@ -1597,7 +1640,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d081"
+id = "d085"
 speaker = "oziach"
 expression = "angry"
 text = "I'm not sellin' ye anything till you've slayed that dragon!"
@@ -1609,7 +1652,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d082"
+id = "d086"
 speaker = "player"
 expression = "angry"
 text = "I'm not your friend."
@@ -1620,7 +1663,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d083"
+id = "d087"
 speaker = "oziach"
 expression = "angry"
 text = "I'm surprised if you're anyone's friend with those kind of manners."
@@ -1631,7 +1674,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d084"
+id = "d088"
 speaker = "player"
 expression = "neutral"
 text = "Yes, it's a very nice day."
@@ -1642,7 +1685,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d085"
+id = "d089"
 speaker = "oziach"
 expression = "neutral"
 text = "Aye, may the gods walk by yer side."
@@ -1654,7 +1697,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d086"
+id = "d090"
 speaker = "player"
 expression = "quiz"
 text = "Can you sell me a rune platebody?"
@@ -1665,7 +1708,7 @@ note = "rec-xvNXbnxjPg4 127s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d087"
+id = "d091"
 speaker = "oziach"
 expression = "shock"
 text = "So, how does thee know I 'ave some?"
@@ -1676,7 +1719,7 @@ note = "rec-xvNXbnxjPg4 130s (OCR 0.91, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d088"
+id = "d092"
 speaker = "player"
 expression = "neutral"
 text = "I am a master detective."
@@ -1687,7 +1730,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d089"
+id = "d093"
 speaker = "oziach"
 expression = "neutral"
 text = "Well, however you found out about it, I'm not going to let just anyone wear my rune platemail. It's only for heroes."
@@ -1699,7 +1742,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d090"
+id = "d094"
 speaker = "player"
 expression = "neutral"
 text = "The Guildmaster of the Champions' Guild told me."
@@ -1710,7 +1753,7 @@ note = "rec-xvNXbnxjPg4 138s (OCR 0.97, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d091"
+id = "d095"
 speaker = "oziach"
 expression = "angry"
 text = "Yes, I suppose he would, wouldn't he? He's always sending you fancy-pants 'heroes' up to bother me. Telling me I'll give them a quest or sommat like that."
@@ -1721,7 +1764,7 @@ note = "rec-xvNXbnxjPg4 139s (OCR 0.94, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d092"
+id = "d096"
 speaker = "oziach"
 expression = "angry"
 text = "Well, I'm not going to let just anyone wear my rune platemail. It's only for heroes. So, leave me alone."
@@ -1732,7 +1775,7 @@ note = "rec-xvNXbnxjPg4 143s (OCR 0.92, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d093"
+id = "d097"
 speaker = "player"
 expression = "sad"
 text = "That's a pity, I'm not a hero."
@@ -1743,7 +1786,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d094"
+id = "d098"
 speaker = "player"
 expression = "quiz"
 text = "I thought you were going to give me a quest."
@@ -1754,7 +1797,7 @@ note = "rec-xvNXbnxjPg4 150s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d095"
+id = "d099"
 speaker = "oziach"
 expression = "sad"
 text = "*Sigh*"
@@ -1765,7 +1808,7 @@ note = "rec-xvNXbnxjPg4 152s (OCR 0.96, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d096"
+id = "d100"
 speaker = "oziach"
 expression = "neutral"
 text = "All right, I'll give ye a quest. I'll let ye wear my rune platemail if ye..."
@@ -1776,7 +1819,7 @@ note = "rec-xvNXbnxjPg4 155s (OCR 0.96, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d097"
+id = "d101"
 speaker = "oziach"
 expression = "angry"
 text = "Slay the dragon of Crandor!"
@@ -1787,7 +1830,7 @@ note = "rec-xvNXbnxjPg4 158s (OCR 0.89, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d098"
+id = "d102"
 speaker = "player"
 expression = "sad"
 text = "I may be a champion, but I don't think I'm up to dragon-killing yet."
@@ -1798,7 +1841,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d099"
+id = "d103"
 speaker = "oziach"
 expression = "neutral"
 text = "Yes, I can understand that."
@@ -1810,7 +1853,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d100"
+id = "d104"
 speaker = "player"
 expression = "happy"
 text = "A dragon, that sounds like fun!"
@@ -1821,7 +1864,7 @@ note = "rec-xvNXbnxjPg4 169s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d101"
+id = "d105"
 speaker = "oziach"
 expression = "laugh"
 text = "Hah, yes, you are a typical reckless adventurer, aren't you? Now go kill the dragon and get out of my face."
@@ -1832,7 +1875,7 @@ note = "rec-xvNXbnxjPg4 171s (OCR 0.96, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d102"
+id = "d106"
 speaker = "player"
 expression = "quiz"
 text = "But how can I defeat the dragon?"
@@ -1843,7 +1886,7 @@ note = "rec-xvNXbnxjPg4 175s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d103"
+id = "d107"
 speaker = "oziach"
 expression = "neutral"
 text = "Go talk to the Guildmaster in the Champions' Guild. He'll help ye out if yer so keen on doing a quest. I'm not going to be handholding any adventurers."
@@ -1854,7 +1897,7 @@ note = "rec-xvNXbnxjPg4 180s (OCR 0.93, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d104"
+id = "d108"
 speaker = "oziach"
 expression = "happy"
 text = "Well done!"
@@ -1866,7 +1909,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d105"
+id = "d109"
 speaker = "choice"
 text = "Can I buy a rune plate mail body now please? | Thank you."
 branch = "label,oziach_dragon_complete"
@@ -1876,7 +1919,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d106"
+id = "d110"
 speaker = "player"
 expression = "happy"
 text = "Thank you."
@@ -1887,7 +1930,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d107"
+id = "d111"
 speaker = "player"
 expression = "happy"
 text = "Can I buy a rune plate mail body now please?"
@@ -1898,7 +1941,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d108"
+id = "d112"
 speaker = "player"
 expression = "neutral"
 text = "I don't have the puzzle box with me."
@@ -1909,7 +1952,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d109"
+id = "d113"
 speaker = "oziach"
 expression = "angry"
 text = "That's not much use - go and fetch it!"
@@ -1920,7 +1963,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d110"
+id = "d114"
 speaker = "oziach"
 expression = "neutral"
 text = "Well done, traveller."
@@ -1931,7 +1974,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d111"
+id = "d115"
 speaker = "oziach"
 expression = "neutral"
 text = "That isn't right, keep trying."
@@ -1942,7 +1985,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d112"
+id = "d116"
 speaker = "player"
 expression = "happy"
 text = "Yes, I have!"
@@ -1953,7 +1996,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d113"
+id = "d117"
 speaker = "player"
 expression = "happy"
 text = "I have its head here."
@@ -1964,7 +2007,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d114"
+id = "d118"
 speaker = "oziach"
 expression = "shock"
 text = "You actually did it?"
@@ -1975,7 +2018,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d115"
+id = "d119"
 speaker = "oziach"
 expression = "neutral"
 text = "I underestimated ye, adventurer. I apologise."
@@ -1986,7 +2029,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d116"
+id = "d120"
 speaker = "oziach"
 expression = "happy"
 text = "Yer a true hero, and I'd be happy to sell ye rune platebodies."
@@ -1997,7 +2040,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d117"
+id = "d121"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Greetings. Welcome to my castle."
@@ -2008,7 +2051,7 @@ note = "rec-xvNXbnxjPg4 368s (OCR 0.92, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d118"
+id = "d122"
 speaker = "player"
 expression = "quiz"
 text = "Where can I find money?"
@@ -2018,7 +2061,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d119"
+id = "d123"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "I've heard that the blacksmiths are prosperous amongst the peasantry. Maybe you could try your hand at that?"
@@ -2028,7 +2071,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d120"
+id = "d124"
 speaker = "player"
 expression = "quiz"
 text = "Have you any quests for me?"
@@ -2038,7 +2081,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d121"
+id = "d125"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Well, it's not really a quest, but I recently discovered this strange talisman."
@@ -2049,7 +2092,7 @@ note = "2011-05-22 recording (YouTube VIE8MXrw-7M, 25.5-32.8s): 2011's lines, th
 status = "single"
 
 [[dialogue]]
-id = "d122"
+id = "d126"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "It's not like anything I have seen before. Would you take it to the head wizard in the basement of"
@@ -2060,7 +2103,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d123"
+id = "d127"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "the Wizards' Tower for me? It should not take you very long at all and I would be awfully grateful."
@@ -2071,7 +2114,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d124"
+id = "d128"
 speaker = "player"
 expression = "happy"
 text = "Sure, no problem."
@@ -2081,7 +2124,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d125"
+id = "d129"
 speaker = "duke_of_lumbridge"
 expression = "happy"
 text = "Thank you very much, stranger."
@@ -2092,7 +2135,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d126"
+id = "d130"
 speaker = "duke_of_lumbridge"
 expression = "happy"
 text = "I am sure the head wizard will reward you for such an interesting find."
@@ -2103,7 +2146,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d127"
+id = "d131"
 speaker = "objbox"
 text = "The Duke hands you a <col=000080>talisman</col>."
 branch = "label,duke_rune_mysteries_start"
@@ -2114,7 +2157,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d128"
+id = "d132"
 speaker = "player"
 expression = "neutral"
 text = "Not right now."
@@ -2125,7 +2168,7 @@ note = "After No: 289's lines. No 2011 recording of it is found."
 status = "gap"
 
 [[dialogue]]
-id = "d129"
+id = "d133"
 speaker = "duke_of_lumbridge"
 expression = "sad"
 text = "As you wish, stranger, although I have this strange feeling that it is important. Unfortunately, I cannot leave my castle unattended."
@@ -2136,7 +2179,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d130"
+id = "d134"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Did you speak to the head wizard for me yet, adventurer?"
@@ -2147,7 +2190,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d131"
+id = "d135"
 speaker = "player"
 expression = "neutral"
 text = "No, I lost that talisman that you gave me."
@@ -2158,7 +2201,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d132"
+id = "d136"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange."
@@ -2169,7 +2212,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d133"
+id = "d137"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time."
@@ -2180,7 +2223,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d134"
+id = "d138"
 speaker = "mesbox"
 text = "The Duke hands you an @blu@air talisman."
 branch = "label,duke_rune_mysteries_in_progress"
@@ -2190,7 +2233,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d135"
+id = "d139"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "The only task remotely approaching a quest is the delivery of that talisman I gave you to the head wizard of the Wizards' Tower,"
@@ -2201,7 +2244,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d136"
+id = "d140"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "south-west of here. I suggest you deliver it to him as soon as possible. I have the oddest feeling that it is important..."
@@ -2212,7 +2255,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d137"
+id = "d141"
 speaker = "player"
 expression = "neutral"
 text = "Have you any quests for me?"
@@ -2222,7 +2265,7 @@ sources = ["void-DukeHoracio"]
 status = "gap"
 
 [[dialogue]]
-id = "d138"
+id = "d142"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "No, all is well for me."
@@ -2234,7 +2277,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d139"
+id = "d143"
 speaker = "player"
 expression = "neutral"
 text = "I seek a shield that will protect me from dragonbreath."
@@ -2245,7 +2288,7 @@ note = "rec-xvNXbnxjPg4 372s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d140"
+id = "d144"
 speaker = "duke_of_lumbridge"
 expression = "quiz"
 text = "A knight going on a dragon quest, hmm? What dragon do you intend to slay?"
@@ -2256,7 +2299,7 @@ note = "rec-xvNXbnxjPg4 375s (OCR 0.87, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d141"
+id = "d145"
 speaker = "player"
 expression = "neutral"
 text = "Oh, no dragon in particular."
@@ -2267,7 +2310,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d142"
+id = "d146"
 speaker = "player"
 expression = "angry"
 text = "Elvarg, the dragon of Crandor island!"
@@ -2278,7 +2321,7 @@ note = "rec-xvNXbnxjPg4 381s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d143"
+id = "d147"
 speaker = "duke_of_lumbridge"
 expression = "shock"
 text = "Elvarg? Are you sure?"
@@ -2289,7 +2332,7 @@ note = "rec-xvNXbnxjPg4 383s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d144"
+id = "d148"
 speaker = "player"
 expression = "angry"
 text = "Yes!"
@@ -2300,7 +2343,7 @@ note = "rec-xvNXbnxjPg4 386s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d145"
+id = "d149"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Well, you're a braver man than I!"
@@ -2317,7 +2360,7 @@ claim = "Well, you're a braver adventurer than I!"
 sources = ["rec-xvNXbnxjPg4"]
 
 [[dialogue]]
-id = "d146"
+id = "d150"
 speaker = "player"
 expression = "quiz"
 text = "Why is everyone so scared of this dragon?"
@@ -2328,7 +2371,7 @@ note = "rec-xvNXbnxjPg4 393s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d147"
+id = "d151"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Back in my father's day, Crandor was an important city-state. Politically, it was as important as Falador or Varrock and its ships traded with every port."
@@ -2339,7 +2382,7 @@ note = "rec-xvNXbnxjPg4 394s (OCR 0.92, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d148"
+id = "d152"
 speaker = "duke_of_lumbridge"
 expression = "sad"
 text = "But, one day when I was little, all contact was lost. The trading ships and the diplomatic envoys just stopped coming."
@@ -2350,7 +2393,7 @@ note = "rec-xvNXbnxjPg4 396s (OCR 0.97, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d149"
+id = "d153"
 speaker = "duke_of_lumbridge"
 expression = "sad"
 text = "I remember my father being very scared. He posted lookouts on the roof to warn if the dragon was approaching. All the city rulers were worried that Elvarg would devastate the whole continent."
@@ -2361,7 +2404,7 @@ note = "rec-xvNXbnxjPg4 398s (OCR 0.95, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d150"
+id = "d154"
 speaker = "player"
 expression = "neutral"
 text = "I'd better leave that dragon alone."
@@ -2372,7 +2415,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d151"
+id = "d155"
 speaker = "player"
 expression = "quiz"
 text = "So, are you going to give me the shield or not?"
@@ -2383,7 +2426,7 @@ note = "rec-xvNXbnxjPg4 404s (OCR 0.94, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d152"
+id = "d156"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "If you really think you're up to it then perhaps you are the one who can kill this dragon."
@@ -2394,7 +2437,7 @@ note = "rec-xvNXbnxjPg4 409s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d153"
+id = "d157"
 speaker = "objbox"
 text = "The Duke hands you a heavy orange shield."
 branch = "label,duke_of_lumbridge_shield"
@@ -2404,7 +2447,7 @@ note = "rec-xvNXbnxjPg4 413s (OCR 0.97, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d154"
+id = "d158"
 speaker = "duke_of_lumbridge"
 expression = "neutral"
 text = "Take care out there. If you kill it..."
@@ -2415,7 +2458,7 @@ note = "rec-xvNXbnxjPg4 415s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d155"
+id = "d159"
 speaker = "duke_of_lumbridge"
 expression = "angry"
 text = "If you kill it, for Saradomin's sake make sure it's really dead!"
@@ -2426,7 +2469,7 @@ note = "rec-xvNXbnxjPg4 417s (OCR 0.99, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d156"
+id = "d160"
 speaker = "cabin_boy_jenkins"
 expression = "happy"
 text = "Ahoy! What d'ye think of yer ship then?"
@@ -2437,7 +2480,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d157"
+id = "d161"
 speaker = "player"
 expression = "neutral"
 text = "I'm ready to go back to shore."
@@ -2448,7 +2491,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d158"
+id = "d162"
 speaker = "mesbox"
 text = "You disembark from the ship."
 branch = "label,jenkins_back_to_shore"
@@ -2458,7 +2501,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d159"
+id = "d163"
 speaker = "player"
 expression = "neutral"
 text = "I'd like to inspect her some more."
@@ -2469,7 +2512,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d160"
+id = "d164"
 speaker = "cabin_boy_jenkins"
 expression = "neutral"
 text = "Aye."
@@ -2480,7 +2523,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d161"
+id = "d165"
 speaker = "player"
 expression = "quiz"
 text = "Can you sail this ship to Crandor?"
@@ -2491,7 +2534,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d162"
+id = "d166"
 speaker = "cabin_boy_jenkins"
 expression = "neutral"
 text = "Not me, sir! I'm just an 'umble cabin boy. You'll need|a proper cap'n."
@@ -2502,7 +2545,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d163"
+id = "d167"
 speaker = "player"
 expression = "quiz"
 text = "Where can I find a captain?"
@@ -2513,7 +2556,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d164"
+id = "d168"
 speaker = "cabin_boy_jenkins"
 expression = "confused"
 text = "The cap'ns round 'ere seem to be a mite scared of|Crandor. I ask 'em why and they just say it was afore|my time,"
@@ -2524,7 +2567,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d165"
+id = "d169"
 speaker = "cabin_boy_jenkins"
 expression = "shifty"
 text = "but there is one cap'n I reckon might 'elp. I 'eard|there's a retired 'un who lives in Draynor Village who's|so desperate to sail again 'e'd take any job."
@@ -2535,7 +2578,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d166"
+id = "d170"
 speaker = "cabin_boy_jenkins"
 expression = "neutral"
 text = "I can't remember 'is name, but 'e lives in Draynor|Village an' makes rope."
@@ -2546,7 +2589,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d167"
+id = "d171"
 speaker = "klarense"
 expression = "neutral"
 text = "So, are you interested in buying a ship? Now, I'll be straight with you: she's not quite seaworthy right now, but give her a bit of work and she'll be the nippiest ship this side of Port Khazard."
@@ -2557,7 +2600,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d168"
+id = "d172"
 speaker = "klarense"
 expression = "happy"
 text = "Hello, captain! Here to take your new ship for a spin?"
@@ -2568,7 +2611,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d169"
+id = "d173"
 speaker = "klarense"
 expression = "shock"
 text = "Wow! You sure are lucky! Seems the Lady Lumbridge just washed right up into the dock by herself!"
@@ -2580,7 +2623,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d170"
+id = "d174"
 speaker = "klarense"
 expression = "neutral"
 text = "She's pretty badly damaged, though..."
@@ -2591,7 +2634,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d171"
+id = "d175"
 speaker = "player"
 expression = "quiz"
 text = "Hey, that's my ship!"
@@ -2603,7 +2646,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d172"
+id = "d176"
 speaker = "klarense"
 expression = "neutral"
 text = "No, it's not. It may, to the untrained eye, at first|appear to be the Lady Lumbridge, but it is definitely|not. It's my new ship. It just happens to look slightly|similar, is all."
@@ -2614,7 +2657,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d173"
+id = "d177"
 speaker = "player"
 expression = "angry"
 text = "It has Lady Lumbridge painted out and 'Klarense's|Cruiser' painted over it!"
@@ -2625,7 +2668,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d174"
+id = "d178"
 speaker = "klarense"
 expression = "neutral"
 text = "Nope, you're mistaken. It's my new boat."
@@ -2636,7 +2679,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d175"
+id = "d179"
 speaker = "player"
 expression = "quiz"
 text = "Well will you at least take me to Crandor in it?"
@@ -2647,7 +2690,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d176"
+id = "d180"
 speaker = "klarense"
 expression = "neutral"
 text = "Nope. I don't take passengers on my ship."
@@ -2658,7 +2701,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d177"
+id = "d181"
 speaker = "player"
 expression = "angry"
 text = "Argh!"
@@ -2669,7 +2712,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d178"
+id = "d182"
 speaker = "klarense"
 expression = "neutral"
 text = "You're interested in a trip on the Lady Lumbridge are you? I admit she looks fine, but she isn't seaworthy right now."
@@ -2680,7 +2723,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d179"
+id = "d183"
 speaker = "player"
 expression = "quiz"
 text = "So would you like to sail this ship to Crandor for me?"
@@ -2691,7 +2734,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d180"
+id = "d184"
 speaker = "klarense"
 expression = "scared"
 text = "No not me, I'm frightened of dragons."
@@ -2702,7 +2745,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d181"
+id = "d185"
 speaker = "player"
 expression = "quiz"
 text = "So; what needs fixing on this ship?"
@@ -2713,7 +2756,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d182"
+id = "d186"
 speaker = "klarense"
 expression = "neutral"
 text = "Well, the big gaping hole in the hold is the problem. You'll need a few wooden planks hammered in with steel nails to fix it."
@@ -2725,7 +2768,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d183"
+id = "d187"
 speaker = "klarense"
 expression = "neutral"
 text = "I dunno. It looks fine to me."
@@ -2737,7 +2780,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d184"
+id = "d188"
 speaker = "player"
 expression = "quiz"
 text = "But you said it needed fix-"
@@ -2748,7 +2791,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d185"
+id = "d189"
 speaker = "klarense"
 expression = "neutral"
 text = "Yes, but that was before you fixed it!"
@@ -2759,7 +2802,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d186"
+id = "d190"
 speaker = "player"
 expression = "quiz"
 text = "Can I board the ship now?"
@@ -2770,7 +2813,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d187"
+id = "d191"
 speaker = "klarense"
 expression = "neutral"
 text = "Sure thing, she's all yours."
@@ -2781,7 +2824,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d188"
+id = "d192"
 speaker = "player"
 expression = "quiz"
 text = "What are you going to do now you don't have a ship?"
@@ -2792,7 +2835,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d189"
+id = "d193"
 speaker = "klarense"
 expression = "neutral"
 text = "Oh, I'll be fine. Ive got work as Port Sarim's first lifeguard!"
@@ -2803,7 +2846,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d190"
+id = "d194"
 speaker = "player"
 expression = "quiz"
 text = "Do you know when she will be seaworthy?"
@@ -2814,7 +2857,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d191"
+id = "d195"
 speaker = "klarense"
 expression = "neutral"
 text = "No, not really. Port Sarim's shipbuilders aren't very|efficient. So it would be quite a while..."
@@ -2825,7 +2868,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d192"
+id = "d196"
 speaker = "player"
 expression = "quiz"
 text = "Would you take me to Crandor when she's ready?"
@@ -2836,7 +2879,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d193"
+id = "d197"
 speaker = "klarense"
 expression = "neutral"
 text = "Well, even if I knew how to get there, I wouldn't like to|risk it. Especially after going to all the effort of fixing|the old girl up."
@@ -2847,7 +2890,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d194"
+id = "d198"
 speaker = "player"
 expression = "quiz"
 text = "I'd like to buy her."
@@ -2858,7 +2901,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d195"
+id = "d199"
 speaker = "klarense"
 expression = "happy"
 text = "Of course! I'm sure the work needed to do on it wouldn't be too expensive."
@@ -2869,7 +2912,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d196"
+id = "d200"
 speaker = "klarense"
 expression = "happy"
 text = "How does 2,000 gold sound? I'll even throw in my cabin boy, Jenkins, for free! He'll swab the decks and splice the mainsails for you!"
@@ -2880,7 +2923,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d197"
+id = "d201"
 speaker = "choice"
 text = "Yep, sounds good. | I'm not paying that much for a broken boat!"
 branch = "label,klarense_buy"
@@ -2890,7 +2933,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d198"
+id = "d202"
 speaker = "player"
 expression = "angry"
 text = "I'm not paying that much for a broken boat!"
@@ -2901,7 +2944,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d199"
+id = "d203"
 speaker = "klarense"
 expression = "neutral"
 text = "That's fair enough, I suppose."
@@ -2913,7 +2956,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d200"
+id = "d204"
 speaker = "player"
 expression = "happy"
 text = "Yep, sounds good."
@@ -2924,7 +2967,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d201"
+id = "d205"
 speaker = "player"
 expression = "sad"
 text = "...except I don't have that kind of money on me..."
@@ -2935,7 +2978,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d202"
+id = "d206"
 speaker = "klarense"
 expression = "happy"
 text = "Okey dokey, she's all yours!"
@@ -2946,7 +2989,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d203"
+id = "d207"
 speaker = "player"
 expression = "quiz"
 text = "Why is she damaged?"
@@ -2957,7 +3000,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d204"
+id = "d208"
 speaker = "player"
 expression = "sad"
 text = "Ah well, never mind."
@@ -2968,7 +3011,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d205"
+id = "d209"
 speaker = "_sailor"
 expression = "happy"
 text = "Well done, matey! Here you go!"
@@ -2980,7 +3023,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d206"
+id = "d210"
 speaker = "_sailor"
 expression = "quiz"
 text = "Do you want to go on a trip to <$dest>?"
@@ -2991,7 +3034,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d207"
+id = "d211"
 speaker = "_sailor"
 expression = "neutral"
 text = "The trip will cost you 30 coins."
@@ -3001,7 +3044,7 @@ sources = ["void-Seaman"]
 status = "gap"
 
 [[dialogue]]
-id = "d208"
+id = "d212"
 speaker = "choice"
 text = "I'd rather go to Crandor Isle. | Yes please. | No, thank you."
 branch = "label,karamja_sailor_dialogue"
@@ -3011,7 +3054,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d209"
+id = "d213"
 speaker = "choice"
 text = "Yes please. | No, thank you."
 branch = "label,karamja_sailor_dialogue"
@@ -3021,7 +3064,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d210"
+id = "d214"
 speaker = "player"
 expression = "happy"
 text = "Yes please."
@@ -3031,7 +3074,7 @@ sources = ["void-SlayerMaster"]
 status = "gap"
 
 [[dialogue]]
-id = "d211"
+id = "d215"
 speaker = "player"
 expression = "sad"
 text = "Oh dear, I don't actually seem to have enough money."
@@ -3041,7 +3084,7 @@ sources = ["void-Tollgate"]
 status = "gap"
 
 [[dialogue]]
-id = "d212"
+id = "d216"
 speaker = "player"
 expression = "neutral"
 text = "No, thank you."
@@ -3052,7 +3095,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d213"
+id = "d217"
 speaker = "player"
 expression = "neutral"
 text = "I'd rather go to Crandor Isle."
@@ -3063,7 +3106,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d214"
+id = "d218"
 speaker = "_sailor"
 expression = "shock"
 text = "No I need to stay alive,|I have a wife and family to support."
@@ -3074,7 +3117,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d215"
+id = "d219"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Greetings!"
@@ -3085,7 +3128,7 @@ note = "rec-xvNXbnxjPg4 50s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d216"
+id = "d220"
 speaker = "player"
 expression = "neutral"
 text = "About my quest to kill the dragon..."
@@ -3096,7 +3139,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d217"
+id = "d221"
 speaker = "player"
 expression = "quiz"
 text = "What is this place?"
@@ -3106,7 +3149,7 @@ sources = ["void-Guildmaster"]
 status = "gap"
 
 [[dialogue]]
-id = "d218"
+id = "d222"
 speaker = "guildmaster"
 expression = "neutral"
 text = "This is the Champions' Guild. Only adventurers who have proved themselves worthy by gaining influence from quests are allowed in here."
@@ -3117,7 +3160,7 @@ note = "rsc (not including typos) & osrs: 289's, unverified for 2011"
 status = "gap"
 
 [[dialogue]]
-id = "d219"
+id = "d223"
 speaker = "player"
 expression = "quiz"
 text = "Can I have a quest?"
@@ -3128,7 +3171,7 @@ note = "rec-xvNXbnxjPg4 55s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d220"
+id = "d224"
 speaker = "guildmaster"
 expression = "happy"
 text = "Aha!"
@@ -3139,7 +3182,7 @@ note = "rec-xvNXbnxjPg4 61s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d221"
+id = "d225"
 speaker = "guildmaster"
 expression = "happy"
 text = "Yes! A mighty and perilous quest fit only for the most powerful champions! And, at the end of it, you will earn the right to wear the legendary rune platebody!"
@@ -3150,7 +3193,7 @@ note = "rec-xvNXbnxjPg4 63s (OCR 0.97, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d222"
+id = "d226"
 speaker = "player"
 expression = "quiz"
 text = "So, what is this quest?"
@@ -3161,7 +3204,7 @@ note = "rec-xvNXbnxjPg4 65s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d223"
+id = "d227"
 speaker = "guildmaster"
 expression = "neutral"
 text = "You'll have to speak to Oziach, the maker of rune armour. He sets the quests that champions must complete in order to wear it."
@@ -3172,7 +3215,7 @@ note = "rec-xvNXbnxjPg4 72s (OCR 0.99, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d224"
+id = "d228"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Oziach lives in a hut, by the cliffs to the west of Edgeville. He can be a little...odd...sometimes, though."
@@ -3183,7 +3226,7 @@ note = "rec-xvNXbnxjPg4 79s (OCR 0.81, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d225"
+id = "d229"
 speaker = "player"
 expression = "neutral"
 text = "I talked to Oziach and he gave me a quest."
@@ -3194,7 +3237,7 @@ note = "rec-xvNXbnxjPg4 197s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d226"
+id = "d230"
 speaker = "guildmaster"
 expression = "quiz"
 text = "Oh? What did he tell you to do?"
@@ -3205,7 +3248,7 @@ note = "rec-xvNXbnxjPg4 199s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d227"
+id = "d231"
 speaker = "player"
 expression = "neutral"
 text = "Defeat the dragon of Crandor."
@@ -3216,7 +3259,7 @@ note = "rec-xvNXbnxjPg4 200s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d228"
+id = "d232"
 speaker = "guildmaster"
 expression = "shock"
 text = "The dragon of Crandor?"
@@ -3227,7 +3270,7 @@ note = "rec-xvNXbnxjPg4 203s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d229"
+id = "d233"
 speaker = "player"
 expression = "confused"
 text = "Um, yes..."
@@ -3238,7 +3281,7 @@ note = "rec-xvNXbnxjPg4 207s (OCR 0.86, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d230"
+id = "d234"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Goodness, he hasn't given you an easy job, has he?"
@@ -3249,7 +3292,7 @@ note = "rec-xvNXbnxjPg4 208s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d231"
+id = "d235"
 speaker = "player"
 expression = "quiz"
 text = "What's so special about this dragon?"
@@ -3260,7 +3303,7 @@ note = "rec-xvNXbnxjPg4 210s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d232"
+id = "d236"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Thirty years ago, Crandor was a thriving community with a great tradition of mages and adventurers. Many Crandorians even earned the right to be part of the Champions' Guild!"
@@ -3271,7 +3314,7 @@ note = "rec-xvNXbnxjPg4 213s (OCR 0.99, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d233"
+id = "d237"
 speaker = "guildmaster"
 expression = "neutral"
 text = "One of their adventurers went too far, however. He descended into the volcano in the centre of Crandor and woke the dragon Elvarg."
@@ -3282,7 +3325,7 @@ note = "rec-xvNXbnxjPg4 215s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d234"
+id = "d238"
 speaker = "guildmaster"
 expression = "neutral"
 text = "He must have fought valiantly against the dragon because they say that, to this day, she has a scar down her side,"
@@ -3293,7 +3336,7 @@ note = "rec-xvNXbnxjPg4 217s (OCR 0.80, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d235"
+id = "d239"
 speaker = "guildmaster"
 expression = "neutral"
 text = "but the dragon still won the fight. She emerged and laid waste to the whole of Crandor with her fire breath!"
@@ -3304,7 +3347,7 @@ note = "rec-xvNXbnxjPg4 218s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d236"
+id = "d240"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Some refugees managed to escape in fishing boats. They landed on the coast, north of Rimmington, and set up camp but the dragon followed them and burned the camp to the ground."
@@ -3315,7 +3358,7 @@ note = "rec-xvNXbnxjPg4 222s (OCR 0.98, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d237"
+id = "d241"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Out of all the people of Crandor there were only three survivors: a trio of wizards who used magic to escape. Their names were: Thalzar, Lozar and Melzar."
@@ -3326,7 +3369,7 @@ note = "rec-xvNXbnxjPg4 224s (OCR 0.85, eye read) shows 'Out of all the people o
 status = "settled"
 
 [[dialogue]]
-id = "d238"
+id = "d242"
 speaker = "guildmaster"
 expression = "neutral"
 text = "If you're serious about taking on Elvarg, first you'll need to get to Crandor. The island is surrounded by dangerous reefs, so you'll need a ship capable of getting through them and a map to show you the way."
@@ -3337,7 +3380,7 @@ note = "rec-xvNXbnxjPg4 228s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d239"
+id = "d243"
 speaker = "guildmaster"
 expression = "neutral"
 text = "When you reach Crandor, you'll also need some kind of protection against the dragon's breath."
@@ -3348,7 +3391,7 @@ note = "rec-xvNXbnxjPg4 229s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d240"
+id = "d244"
 speaker = "player"
 expression = "quiz"
 text = "What's so special about this dragon?"
@@ -3359,7 +3402,7 @@ note = "rec-xvNXbnxjPg4 210s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d241"
+id = "d245"
 speaker = "player"
 expression = "neutral"
 text = "Okay, I'll get going!"
@@ -3370,7 +3413,7 @@ note = "rec-xvNXbnxjPg4 315s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d242"
+id = "d246"
 speaker = "player"
 expression = "quiz"
 text = "How can I find the route to Crandor?"
@@ -3381,7 +3424,7 @@ note = "rec-xvNXbnxjPg4 236s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d243"
+id = "d247"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Only one map exists that shows the route through the reefs of Crandor. That map was split into three pieces by Melzar, Thalzar and Lozar, the wizards who escaped from the dragon. Each of them took one piece."
@@ -3392,7 +3435,7 @@ note = "rec-xvNXbnxjPg4 238s (OCR 0.98, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d244"
+id = "d248"
 speaker = "player"
 expression = "quiz"
 text = "Where is Melzar's map piece?"
@@ -3403,7 +3446,7 @@ note = "rec-xvNXbnxjPg4 243s (OCR 0.98, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d245"
+id = "d249"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Melzar built a castle on the site of the Crandorian refugee camp, north of Rimmington. He's locked himself in there and no one's seen him for years."
@@ -3414,7 +3457,7 @@ note = "rec-xvNXbnxjPg4 246s (OCR 0.95, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d246"
+id = "d250"
 speaker = "guildmaster"
 expression = "neutral"
 text = "The inside of his castle is like a maze, and is populated by undead monsters. Maybe, if you could get all the way through the maze, you could find his piece of the map."
@@ -3425,7 +3468,7 @@ note = "rec-xvNXbnxjPg4 250s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d247"
+id = "d251"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Adventurers sometimes go in there to prove themselves, so I can give you this key to Melzar's Maze."
@@ -3436,7 +3479,7 @@ note = "rec-xvNXbnxjPg4 255s (OCR 0.99, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d248"
+id = "d252"
 speaker = "objbox"
 text = "The Guildmaster hands you a key."
 branch = "label,guildmaster_piece"
@@ -3446,7 +3489,7 @@ note = "rec-xvNXbnxjPg4 257s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d249"
+id = "d253"
 speaker = "player"
 expression = "quiz"
 text = "Where is Thalzar's map piece?"
@@ -3457,7 +3500,7 @@ note = "rec-xvNXbnxjPg4 268s (OCR 0.98, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d250"
+id = "d254"
 speaker = "guildmaster"
 expression = "neutral"
 text = "Thalzar was the most paranoid of the three wizards. He hid his map piece and took the secret of its location to his grave."
@@ -3468,7 +3511,7 @@ note = "rec-xvNXbnxjPg4 270s (OCR 0.93, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d251"
+id = "d255"
 speaker = "guildmaster"
 expression = "neutral"
 text = "I don't think you'd be able to find out where it is by ordinary means. You'll need to talk to the Oracle on Ice Mountain."
@@ -3479,7 +3522,7 @@ note = "rec-xvNXbnxjPg4 274s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d252"
+id = "d256"
 speaker = "player"
 expression = "quiz"
 text = "Where is Lozar's map piece?"
@@ -3490,7 +3533,7 @@ note = "rec-xvNXbnxjPg4 282s (OCR 0.98, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d253"
+id = "d257"
 speaker = "guildmaster"
 expression = "neutral"
 text = "A few weeks ago, I'd have told you to speak to Lozar herself, in her house across the river from Lumbridge."
@@ -3501,7 +3544,7 @@ note = "rec-xvNXbnxjPg4 284s (OCR 0.92, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d254"
+id = "d258"
 speaker = "guildmaster"
 expression = "sad"
 text = "Unfortunately, goblin raiders killed her and stole everything. One of the goblins from the Goblin Village probably has the map piece now."
@@ -3512,7 +3555,7 @@ note = "rec-xvNXbnxjPg4 287s (OCR 0.94, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d255"
+id = "d259"
 speaker = "choice"
 text = "Where is Thalzar's map piece? | Where is Lozar's map piece? | Where can I find the right ship? | How can I protect myself from the dragon's breath? | Okay, I'll get going!"
 branch = "label,guildmaster_piece"
@@ -3522,7 +3565,7 @@ note = "rec-xvNXbnxjPg4 263s (OCR 0.99, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d256"
+id = "d260"
 speaker = "choice"
 text = "Where is Melzar's map piece? | Where is Lozar's map piece? | Where can I find the right ship? | How can I protect myself from the dragon's breath? | Okay, I'll get going!"
 branch = "label,guildmaster_piece"
@@ -3532,7 +3575,7 @@ note = "rec-xvNXbnxjPg4 278s (OCR 0.96, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d257"
+id = "d261"
 speaker = "choice"
 text = "Where is Melzar's map piece? | Where is Thalzar's map piece? | Where can I find the right ship? | How can I protect myself from the dragon's breath? | Okay, I'll get going!"
 branch = "label,guildmaster_piece"
@@ -3542,7 +3585,7 @@ note = "rec-xvNXbnxjPg4 289s (OCR 0.97, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d258"
+id = "d262"
 speaker = "player"
 expression = "neutral"
 text = "Okay, I'll get going!"
@@ -3553,7 +3596,7 @@ note = "rec-xvNXbnxjPg4 315s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d259"
+id = "d263"
 speaker = "player"
 expression = "quiz"
 text = "Where can I find the right ship?"
@@ -3564,7 +3607,7 @@ note = "rec-xvNXbnxjPg4 293s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d260"
+id = "d264"
 speaker = "player"
 expression = "quiz"
 text = "How can I protect myself from the dragon's breath?"
@@ -3575,7 +3618,7 @@ note = "rec-xvNXbnxjPg4 309s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d261"
+id = "d265"
 speaker = "guildmaster"
 expression = "neutral"
 text = "That part shouldn't be too difficult, actually. I believe the Duke of Lumbridge has a special shield in his armoury that is enchanted against dragon's breath."
@@ -3586,7 +3629,7 @@ note = "rec-xvNXbnxjPg4 311s (OCR 0.99, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d262"
+id = "d266"
 speaker = "player"
 expression = "neutral"
 text = "Okay, I'll get going!"
@@ -3597,7 +3640,7 @@ note = "rec-xvNXbnxjPg4 315s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d263"
+id = "d267"
 speaker = "mesbox"
 text = "This is a piece of map that you got from the Wormbrain,|the goblin thief. You will need to join it to the other two|map pieces before you can see the route to Crandor."
 branch = "opheld1,mappart2"
@@ -3607,7 +3650,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d264"
+id = "d268"
 speaker = "mesbox"
 text = "This is a piece of map that you found in Melzar's|Maze. You will need to join it to the other two map|pieces before you can see the route to Crandor."
 branch = "opheld1,mappart1"
@@ -3617,7 +3660,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d265"
+id = "d269"
 speaker = "mesbox"
 text = "This is a piece of map that you found in the chest|in the Dwarven Mine. You will need to join it to the|other two map pieces before you can see the route to|Crandor."
 branch = "opheld1,mappart3"
@@ -3627,7 +3670,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d266"
+id = "d270"
 speaker = "objbox"
 text = "You put the three pieces together and assemble a map that shows the route through the reefs to Crandor"
 branch = "label,combine_crandor_map_parts"
@@ -3637,7 +3680,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d267"
+id = "d271"
 speaker = "mesbox"
 text = "This is a map that shows the route through the reefs|to Crandor. You will need a ship to follow this route."
 branch = "opheld1,dragonmap"
@@ -3648,7 +3691,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d268"
+id = "d272"
 speaker = "-"
 expression = "neutral"
 text = "Hey, stay off my ship! That's private property!"
@@ -3659,7 +3702,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d269"
+id = "d273"
 speaker = "mesbox"
 text = "That won't help get the ship seaworthy."
 branch = "oplocu,shiphole"
@@ -3669,7 +3712,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d270"
+id = "d274"
 speaker = "mesbox"
 text = "You need to buy the ship first."
 branch = "label,add_plank_to_ship_hole"
@@ -3679,7 +3722,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d271"
+id = "d275"
 speaker = "mesbox"
 text = "You'll need to use wooden planks on this hole to patch it up."
 branch = "label,add_plank_to_ship_hole"
@@ -3689,7 +3732,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d272"
+id = "d276"
 speaker = "mesbox"
 text = "You need 30 steel nails to attach the plank with."
 branch = "label,add_plank_to_ship_hole"
@@ -3699,7 +3742,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d273"
+id = "d277"
 speaker = "mesbox"
 text = "You need a hammer to force the nails in with."
 branch = "label,add_plank_to_ship_hole"
@@ -3709,7 +3752,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d274"
+id = "d278"
 speaker = "mesbox"
 text = "You nail a plank over the hole, but you still need more planks to close the hole completely."
 branch = "label,add_plank_to_ship_hole"
@@ -3719,7 +3762,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d275"
+id = "d279"
 speaker = "mesbox"
 text = "You nail a plank over the hole, but you still need one more plank to close the hole completely."
 branch = "label,add_plank_to_ship_hole"
@@ -3729,7 +3772,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d276"
+id = "d280"
 speaker = "mesbox"
 text = "You nail a final plank over the hole. You have successfully patched the hole in the ship."
 branch = "label,add_plank_to_ship_hole"
@@ -3740,7 +3783,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d277"
+id = "d281"
 speaker = "mesbox"
 text = "As you open the chest, you notice an inscription on the lid:"
 branch = "label,oracle_chest_search"
@@ -3750,7 +3793,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d278"
+id = "d282"
 speaker = "mesbox"
 text = "Here I rest the map to my beloved home. To whoever finds it, I beg of you, let it be. I was honour-bound not to destroy the map piece, but I have used all my magical skill to keep it from being recovered."
 branch = "label,oracle_chest_search"
@@ -3760,7 +3803,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d279"
+id = "d283"
 speaker = "mesbox"
 text = "This map leads to the lair of the beast that destroyed my home, devoured my family, and burned to a cinder all that I love. But revenge would not benefit me now, and to disturb this beast is to risk bringing its wrath down upon another land."
 branch = "label,oracle_chest_search"
@@ -3770,7 +3813,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d280"
+id = "d284"
 speaker = "mesbox"
 text = "I cannot stop you from taking this map piece now, but think on this: if you can slay the Dragon of Crandor, you are a greater hero than my land ever produced. There is no shame in backing out now."
 branch = "label,oracle_chest_search"
@@ -3780,7 +3823,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d281"
+id = "d285"
 speaker = "objbox"
 text = "You find a map piece in the chest."
 branch = "label,oracle_chest_search"
@@ -3790,7 +3833,7 @@ note = "rec-xvNXbnxjPg4 857s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d282"
+id = "d286"
 speaker = "objbox"
 text = "You find a map piece in the chest."
 branch = "oploc1,funchestopen"
@@ -3800,7 +3843,7 @@ note = "rec-xvNXbnxjPg4 857s (OCR 1.00, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d283"
+id = "d287"
 speaker = "-"
 expression = "goblinchat"
 text = "Whut you want?"
@@ -3811,7 +3854,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d284"
+id = "d288"
 speaker = "player"
 expression = "quiz"
 text = "What are you in for?"
@@ -3822,7 +3865,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d285"
+id = "d289"
 speaker = "-"
 expression = "goblinchat"
 text = "Me not sure. Me pick some stuff up and take it away."
@@ -3833,7 +3876,7 @@ note = "confused in osrs"
 status = "gap"
 
 [[dialogue]]
-id = "d286"
+id = "d290"
 speaker = "player"
 expression = "neutral"
 text = "Well, did the stuff belong to you?"
@@ -3843,7 +3886,7 @@ sources = ["void-Wormbrain"]
 status = "gap"
 
 [[dialogue]]
-id = "d287"
+id = "d291"
 speaker = "-"
 expression = "goblinchat"
 text = "Umm...no."
@@ -3855,7 +3898,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d288"
+id = "d292"
 speaker = "player"
 expression = "neutral"
 text = "Well, that would be why then."
@@ -3866,7 +3909,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d289"
+id = "d293"
 speaker = "-"
 expression = "goblinchat"
 text = "Oh, right."
@@ -3878,7 +3921,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d290"
+id = "d294"
 speaker = "player"
 expression = "neutral"
 text = "Sorry, thought this was a zoo."
@@ -3889,7 +3932,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d291"
+id = "d295"
 speaker = "player"
 expression = "quiz"
 text = "I believe you've got piece of a map that I need."
@@ -3900,7 +3943,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d292"
+id = "d296"
 speaker = "-"
 expression = "goblinchat"
 text = "So? Why should I be giving it to you? What you do for Wormbrain?"
@@ -3912,7 +3955,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d293"
+id = "d297"
 speaker = "player"
 expression = "neutral"
 text = "I'm not going to do anything for you. Forget it."
@@ -3923,7 +3966,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d294"
+id = "d298"
 speaker = "-"
 expression = "goblinchat"
 text = "Be dat way then."
@@ -3935,7 +3978,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d295"
+id = "d299"
 speaker = "player"
 expression = "angry"
 text = "I'll let you live. I could just kill you."
@@ -3946,7 +3989,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d296"
+id = "d300"
 speaker = "-"
 expression = "goblinchat"
 text = "Ha! Me in here and you out dere. You not get map|piece."
@@ -3958,7 +4001,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d297"
+id = "d301"
 speaker = "player"
 expression = "shifty"
 text = "I suppose I could pay you for the map piece. Say, 500 coins?"
@@ -3970,7 +4013,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d298"
+id = "d302"
 speaker = "-"
 expression = "goblinchat"
 text = "Me not stoopid, it worth at least 10,000 coins!"
@@ -3982,7 +4025,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d299"
+id = "d303"
 speaker = "player"
 expression = "neutral"
 text = "Alright then, 10,000 coins it is."
@@ -3993,7 +4036,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d300"
+id = "d304"
 speaker = "player"
 expression = "sad"
 text = "Oops, I don't have enough on me."
@@ -4004,7 +4047,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d301"
+id = "d305"
 speaker = "-"
 expression = "goblinchat"
 text = "Comes back when you has enough."
@@ -4016,7 +4059,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d302"
+id = "d306"
 speaker = "mesbox"
 text = "You buy the map piece from Wormbrain."
 branch = "label,wormbrain_accept_pay"
@@ -4026,7 +4069,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d303"
+id = "d307"
 speaker = "-"
 expression = "goblinchat"
 text = "Fank you very much! Now me can bribe da guards, hehehe."
@@ -4038,7 +4081,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d304"
+id = "d308"
 speaker = "player"
 expression = "quiz"
 text = "Where did you get the map piece from?"
@@ -4049,7 +4092,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d305"
+id = "d309"
 speaker = "-"
 expression = "goblinchat"
 text = "We rob house of stupid wizard. She very old, not put|up much fight at all. Hahaha!"
@@ -4061,7 +4104,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d306"
+id = "d310"
 speaker = "player"
 expression = "angry"
 text = "Uh... Hahaha."
@@ -4072,7 +4115,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d307"
+id = "d311"
 speaker = "-"
 expression = "goblinchat"
 text = "Her house full of pictures of a city on island and old|pictures of people. Me not recognise island."
@@ -4084,7 +4127,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d308"
+id = "d312"
 speaker = "-"
 expression = "goblinchat"
 text = "Me find map piece. Me not know what it is, but it in|locked box so me figure it important."
@@ -4096,7 +4139,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d309"
+id = "d313"
 speaker = "-"
 expression = "goblinchat"
 text = "But, by the time me get box open, other goblins gone.|Then me not run fast enough and guards catch me."
@@ -4108,7 +4151,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d310"
+id = "d314"
 speaker = "-"
 expression = "goblinchat"
 text = "But now you want map piece so must be special! What|you do for me to get it?"

@@ -329,9 +329,32 @@ def void_find(text, speaker=""):
 VOID_HINT = ""  # set per quest: its name and debugname, to prefer the quest's own Void files
 
 
-CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d|mesbox|objbox)\((.*)\);\s*$")
+CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d(?:_header)?|mesbox|objbox)\((.*)\);\s*$")
 HEADER = re.compile(r"^\[([a-z0-9_]+),([a-z0-9_]+)\]")
-STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
+def script_strings(body):
+    """The string literals in a call's arguments. A <tag> inside a string may hold its own quoted
+    strings (<text_gender("lad", "lass")>), so a quote only ends the string outside a tag."""
+    out, i = [], 0
+    while (i := body.find('"', i)) >= 0:
+        j, depth = i + 1, 0
+        while j < len(body):
+            c = body[j]
+            if c == "\\":
+                j += 2
+                continue
+            if c == "<" and body[j + 1:j + 2].isalpha():
+                depth += 1
+            elif c == ">" and depth:
+                depth -= 1
+            elif c == '"' and depth:
+                k = body.find('"', j + 1)  # a quoted argument inside the tag
+                j = len(body) if k < 0 else k
+            elif c == '"':
+                break
+            j += 1
+        out.append(body[i + 1:j])
+        i = j + 1
+    return out
 EXPR = re.compile(r"^<p,([a-z_]+)>")
 VIDEO = re.compile(r"(\d{4}-\d{2}-\d{2})\s+([A-Za-z0-9_-]{11})\b")
 def split_comment(s):
@@ -424,21 +447,29 @@ def bare(t):
     return re.sub(r"[^\w\s']", "", t).strip()
 
 
-def load_matches(stem):
-    """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score, seen text, read)]."""
+def canon_who(speaker):
+    """The speaker column spec_canon.py writes for a spec speaker (the matches TSV's first column)."""
+    return {"player": "PLAYER"}.get(speaker, speaker)
+
+
+def load_matches(stem, by_speaker=False):
+    """recordings-matrix output: text -> [(video id, upload date, seconds, OCR score, seen text, read)].
+    by_speaker keys it (canon_who(speaker), text) instead: two npcs with the same line (Osman's and
+    Leela's "You have got the skirt, good.") must not share each other's sightings. A row whose
+    speaker is "-" (a hand-written canon row) counts for any speaker."""
     p = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
     m = {}
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines()[1:]:
             f = line.split("\t")
-            _, text, vid, date, sec, score = f[:6]
+            who, text, vid, date, sec, score = f[:6]
             seen, read = (f[6], f[7]) if len(f) >= 8 else (text, "ocr")
-            m.setdefault(text, []).append((vid, date, sec, score, seen, read))
+            m.setdefault((who, text) if by_speaker else text, []).append((vid, date, sec, score, seen, read))
     return m
 
 
 def gen_quest(debugname, C):
-    rec_matches = load_matches(debugname)
+    rec_matches = load_matches(debugname, by_speaker=True)
     qb = C["quest"].get(debugname)
     if qb is None:
         raise SystemExit(f"no [{debugname}] in all.quest")
@@ -655,11 +686,14 @@ def gen_quest(debugname, C):
                 comment = ""
                 continue
             kind, body = m.groups()
-            strings = STRING.findall(body)
+            strings = script_strings(body)
             if not strings:
                 continue
             n += 1
             if kind.startswith("p_choice"):
+                if kind.endswith("_header"):  # the last string is the menu title, not an option
+                    comment = (comment + f" menu title {strings[-1]!r}").strip()
+                    strings = strings[:-1]
                 speaker, expr, text = "choice", "", " | ".join(strings)
                 vf = all(void_find(x, npc) for x in strings) and void_find(strings[0], npc)
             else:
@@ -679,7 +713,7 @@ def gen_quest(debugname, C):
                     srcs.append(S.src(f"rec-unknown-{d}", kind="recording", ref="unknown", date=d,
                                       note="Cited in code comments without a video id."))
             other = {}  # text a video shows instead -> its sources
-            for vid, date, sec, score, seen, read in rec_matches.get(text, []):
+            for vid, date, sec, score, seen, read in rec_matches.get((canon_who(speaker), text), []) + (rec_matches.get(("-", text), []) if canon_who(speaker) != "-" else []):
                 sid = S.src(f"rec-{vid}", kind="recording", ref=vid, date=date,
                             url=f"https://www.youtube.com/watch?v={vid}",
                             note="date is the upload date; footage not dated on screen yet")
@@ -708,11 +742,24 @@ def gen_quest(debugname, C):
                     comment += ("; " if comment else "") + "fullest punctuation taken (Tyler's rule, 2026-12-04)"
                     if text != code_text:
                         comment += f"; IMPL BUG: code has {code_text!r}"
+            if other and not srcs:
+                # Nothing backs the code's wording (no void, no video shows it), so it is not an
+                # alternative: the videos decide among themselves (princeali d266, 2026-12-05).
+                marks = lambda t: len(re.findall(r"[^\w\s']", t))
+                ranked = sorted(other, key=marks, reverse=True)
+                if len(ranked) == 1 or (all(bare(t) == bare(ranked[0]) for t in ranked)
+                                        and marks(ranked[0]) > marks(ranked[1])):
+                    text, srcs = ranked[0], other[ranked[0]] + [
+                        s for t in ranked[1:] for s in other[t] if s not in other[ranked[0]]]
+                    if len(ranked) > 1:
+                        comment += "; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+                    other = {}
+                comment += f"; IMPL BUG: code has {code_text!r}, which no source shows"
             e.update({"text": text, "branch": branch, "impl": f"{rel(p)}:{i}", "sources": srcs})
             if comment:
                 e["note"] = comment
             if other:
-                e["alternatives"] = [{"claim": text, "sources": srcs}] + [
+                e["alternatives"] = ([{"claim": text, "sources": srcs}] if srcs else []) + [
                     {"claim": t, "sources": v} for t, v in other.items()]
             S.dia(e)
             comment = ""

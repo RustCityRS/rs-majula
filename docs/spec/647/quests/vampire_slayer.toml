@@ -56,9 +56,49 @@ date = "2011-05-04"
 note = "Cited in code comments without a video id."
 
 [[sources]]
+id = "rec-LJsjL-Lu9cQ"
+kind = "recording"
+ref = "LJsjL-Lu9cQ"
+date = "2011-04-21"
+url = "https://www.youtube.com/watch?v=LJsjL-Lu9cQ"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-Go0RZkE-Nfc"
+kind = "recording"
+ref = "Go0RZkE-Nfc"
+date = "2011-02-28"
+url = "https://www.youtube.com/watch?v=Go0RZkE-Nfc"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-B_nSzV6UA4A"
+kind = "recording"
+ref = "B_nSzV6UA4A"
+date = "2011-03-18"
+url = "https://www.youtube.com/watch?v=B_nSzV6UA4A"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-8rnPUf2QQv4"
+kind = "recording"
+ref = "8rnPUf2QQv4"
+date = "2011-05-04"
+url = "https://www.youtube.com/watch?v=8rnPUf2QQv4"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-DrHarlow"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/varrock/blue_moon_inn/DrHarlow.kt"
+
+[[sources]]
+id = "rec-3Njsq2Iydc4"
+kind = "recording"
+ref = "3Njsq2Iydc4"
+date = "2011-04-05"
+url = "https://www.youtube.com/watch?v=3Njsq2Iydc4"
+note = "date is the upload date; footage not dated on screen yet"
 
 [[facts]]
 id = "varp-progress"
@@ -163,9 +203,9 @@ expression = "happy"
 text = "I've killed the vampire!"
 branch = "opnpc1,morgan"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:12"
-sources = ["rec-unknown-2011-05-04"]
-note = "2011-05-04 recording (289.6-291.4s)."
-status = "single"
+sources = ["rec-unknown-2011-05-04", "rec-LJsjL-Lu9cQ"]
+note = "2011-05-04 recording (289.6-291.4s).; rec-LJsjL-Lu9cQ 175s (OCR 0.89, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -174,9 +214,9 @@ expression = "happy"
 text = "Praise Saradomin! Bless you! We are all saved, the vampire is slayed!"
 branch = "opnpc1,morgan"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:13"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ"]
+note = "rec-LJsjL-Lu9cQ 176s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d003"
@@ -185,9 +225,9 @@ expression = "happy"
 text = "Praise Saradomin! He has brought you here to save us all!"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:26"
-sources = ["rec-unknown-2011-05-04"]
-note = "2011-05-04 recording (YouTube 8rnPUf2QQv4, 34.3-52.9s), word for word. The menu's title is \"Choose an option:\" (37.9s); the Yes/No after is \"Select an Option\" (45.1s)."
-status = "single"
+sources = ["rec-unknown-2011-05-04", "rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4"]
+note = "2011-05-04 recording (YouTube 8rnPUf2QQv4, 34.3-52.9s), word for word. The menu's title is \"Choose an option:\" (37.9s); the Yes/No after is \"Select an Option\" (45.1s).; rec-Go0RZkE-Nfc 31s (OCR 1.00, eye read); rec-B_nSzV6UA4A 24s (OCR 0.98, ocr read); rec-8rnPUf2QQv4 34s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d004"
@@ -196,9 +236,9 @@ expression = "confused"
 text = "Wha-"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:27"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 33s (OCR 1.00, ocr read); rec-8rnPUf2QQv4 36s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d005"
@@ -207,9 +247,9 @@ expression = "neutral"
 text = "He has guided your steps to my door, so that I may beseech you to save my village from a terrible threat!"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:28"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 34s (OCR 1.00, ocr read); rec-LJsjL-Lu9cQ 21s (OCR 0.97, font read); rec-8rnPUf2QQv4 37s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d006"
@@ -240,9 +280,9 @@ expression = "quiz"
 text = "What is this terrible threat?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:35"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 38s (OCR 1.00, ocr read); rec-B_nSzV6UA4A 36s (OCR 0.90, ocr read); rec-LJsjL-Lu9cQ 23s (OCR 1.00, ocr read); rec-8rnPUf2QQv4 40s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d009"
@@ -251,9 +291,9 @@ expression = "sad"
 text = "Our village is plagued by a vampire. He visits us frequently and demands blood payments or he will terrorise us all!"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:37"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 39s (OCR 0.99, ocr read); rec-B_nSzV6UA4A 40s (OCR 0.97, ocr read); rec-LJsjL-Lu9cQ 24s (OCR 0.94, font read); rec-8rnPUf2QQv4 40s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d010"
@@ -262,9 +302,9 @@ expression = "quiz"
 text = "This vampire showed up all of a sudden and started attacking your village?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:38"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 41s (OCR 0.98, ocr read); rec-B_nSzV6UA4A 43s (OCR 0.94, ocr read); rec-LJsjL-Lu9cQ 25s (OCR 0.94, ocr read); rec-8rnPUf2QQv4 42s (OCR 0.89, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d011"
@@ -274,8 +314,14 @@ text = "I don't know; I just moved here with my wife. We'd move on again, but we
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:39"
 sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+note = "rec-Go0RZkE-Nfc 42s (OCR 0.98, eye read) shows \"I don't know, I just moved here with my wife. We'd move on again, but we're down on our luck and can't afford to.\"; rec-B_nSzV6UA4A 47s (OCR 0.84, eye read) shows \"I don't know, I just moved here with my wife. We'd move on again, but we're down on our luck and can't afford to.\"; rec-LJsjL-Lu9cQ 26s (OCR 0.92, eye read) shows \"I don't know, I just moved here with my wife. We'd move on again, but we're down on our luck and can't afford to.\"; rec-8rnPUf2QQv4 43s (OCR 0.96, eye read)"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "I don't know; I just moved here with my wife. We'd move on again, but we're down on our luck and can't afford to."
+sources = ["rec-8rnPUf2QQv4"]
+[[dialogue.alternatives]]
+claim = "I don't know, I just moved here with my wife. We'd move on again, but we're down on our luck and can't afford to."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ"]
 
 [[dialogue]]
 id = "d012"
@@ -284,9 +330,9 @@ expression = "neutral"
 text = "Besides, I don't want to abandon other innocents to this fate. This could be a good community, if only that vampire would leave us."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:40"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A"]
+note = "rec-Go0RZkE-Nfc 44s (OCR 0.99, ocr read); rec-B_nSzV6UA4A 51s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d013"
@@ -295,9 +341,9 @@ expression = "quiz"
 text = "Will you help me, brave adventurer?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:41"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 46s (OCR 1.00, ocr read); rec-B_nSzV6UA4A 53s (OCR 1.00, ocr read); rec-LJsjL-Lu9cQ 29s (OCR 1.00, ocr read); rec-8rnPUf2QQv4 44s (OCR 0.97, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d014"
@@ -306,9 +352,9 @@ expression = "happy"
 text = "Yes, I'll help you."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 49s (OCR 1.00, ocr read); rec-B_nSzV6UA4A 58s (OCR 0.86, ocr read); rec-8rnPUf2QQv4 46s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d015"
@@ -317,9 +363,9 @@ expression = "happy"
 text = "Wonderful! You will succeed, I'm sure of it. You are very brave to take this on, but I think you should speak to my friend Harlow before you do anything else."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:47"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 51s (OCR 0.99, ocr read); rec-B_nSzV6UA4A 61s (OCR 0.94, ocr read); rec-LJsjL-Lu9cQ 31s (OCR 0.89, ocr read); rec-8rnPUf2QQv4 47s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d016"
@@ -328,9 +374,9 @@ expression = "quiz"
 text = "Who is this Harlow?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:48"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 69s (OCR 0.84, ocr read); rec-8rnPUf2QQv4 48s (OCR 0.88, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d017"
@@ -339,9 +385,9 @@ expression = "neutral"
 text = "He is a retired vampire slayer! I met him when I was a missionary, long ago. He will be able to advise you on the best methods to vanquish this vampire."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:49"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 56s (OCR 0.96, ocr read); rec-B_nSzV6UA4A 70s (OCR 0.84, ocr read); rec-LJsjL-Lu9cQ 34s (OCR 0.92, ocr read); rec-8rnPUf2QQv4 48s (OCR 0.92, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d018"
@@ -350,9 +396,9 @@ expression = "quiz"
 text = "You already know a vampire slayer? What do you need me for?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:50"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 60s (OCR 0.96, ocr read); rec-LJsjL-Lu9cQ 35s (OCR 0.83, ocr read); rec-8rnPUf2QQv4 49s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d019"
@@ -361,9 +407,9 @@ expression = "sad"
 text = "Harlow is...past his prime. He's seen too many evil things in his life and, to forget them, he drinks himself into oblivion. I fear he will slay vampires no more."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:51"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 61s (OCR 0.98, ocr read); rec-LJsjL-Lu9cQ 36s (OCR 0.89, ocr read); rec-8rnPUf2QQv4 49s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d020"
@@ -372,9 +418,9 @@ expression = "quiz"
 text = "Where can I find this Harlow?"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:52"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 62s (OCR 1.00, ocr read); rec-LJsjL-Lu9cQ 36s (OCR 0.82, ocr read); rec-8rnPUf2QQv4 50s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d021"
@@ -383,9 +429,9 @@ expression = "neutral"
 text = "He spends his time at the Blue Moon inn, located in Varrock. If you enter Varrock from the south, it is the second building on your right. I'm sure it's filled with lively people, so you shouldn't miss it."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:53"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 64s (OCR 1.00, ocr read); rec-B_nSzV6UA4A 92s (OCR 0.80, ocr read); rec-LJsjL-Lu9cQ 37s (OCR 0.88, ocr read); rec-8rnPUf2QQv4 51s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d022"
@@ -394,9 +440,9 @@ expression = "neutral"
 text = "Okay, I'll go find Harlow."
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:54"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 65s (OCR 0.83, ocr read); rec-B_nSzV6UA4A 98s (OCR 0.93, font read); rec-LJsjL-Lu9cQ 37s (OCR 1.00, font read); rec-8rnPUf2QQv4 52s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d023"
@@ -405,9 +451,9 @@ expression = "happy"
 text = "May Saradomin protect you, my friend!"
 branch = "label,morgan_before_vampire_slayer"
 impl = "content/647/scripts/areas/area_draynor/scripts/morgan.rs2:55"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 100s (OCR 0.82, font read); rec-LJsjL-Lu9cQ 38s (OCR 0.95, font read); rec-8rnPUf2QQv4 52s (OCR 0.97, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d024"
@@ -494,9 +540,9 @@ expression = "confused"
 text = "Buy me a drrink pleassh."
 branch = "opnpc1,dr_harlow"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:8"
-sources = ["void-DrHarlow", "rec-unknown-2011-05-04"]
-note = "2011-05-04 recording (YouTube 8rnPUf2QQv4, 92.1-138.2s), word for word, Harlow's slur and all."
-status = "single"
+sources = ["void-DrHarlow", "rec-unknown-2011-05-04", "rec-8rnPUf2QQv4"]
+note = "2011-05-04 recording (YouTube 8rnPUf2QQv4, 92.1-138.2s), word for word, Harlow's slur and all.; rec-8rnPUf2QQv4 92s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d032"
@@ -517,9 +563,9 @@ expression = "quiz"
 text = "Are you Dr Harlow, the famous vampire slayer?"
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:19"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 96s (OCR 0.92, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d034"
@@ -528,9 +574,9 @@ expression = "confused"
 text = "Dependsh whose ashking."
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:21"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 97s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d035"
@@ -539,9 +585,9 @@ expression = "neutral"
 text = "Your friend Morgan sent me. He said you could teach me how to slay a vampire."
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:22"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 98s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d036"
@@ -550,9 +596,9 @@ expression = "confused"
 text = "Shure, I can teash you. I wash the best vampire shhlayer ever."
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:23"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 99s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d037"
@@ -561,9 +607,9 @@ expression = "confused"
 text = "Buy me a beer and I'll teash you."
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:24"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 69s (OCR 1.00, ocr read); rec-8rnPUf2QQv4 101s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d038"
@@ -572,9 +618,9 @@ expression = "angry"
 text = "Your good friend Morgan is living in fear of a vampire and all you can think about is beer?"
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:25"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 69s (OCR 0.92, ocr read); rec-8rnPUf2QQv4 102s (OCR 0.79, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d039"
@@ -583,9 +629,9 @@ expression = "confused"
 text = "Buy ush a drink anyway."
 branch = "label,harlow_during_vampire_slayer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:26"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 70s (OCR 1.00, ocr read); rec-8rnPUf2QQv4 103s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d040"
@@ -594,10 +640,9 @@ expression = "confused"
 text = "Did you buy ush a drrink?"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:30"
-sources = []
-note = "105.1s"
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "105.1s; rec-8rnPUf2QQv4 105s (OCR 0.85, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d041"
@@ -617,8 +662,9 @@ expression = "happy"
 text = "Okay, here you go."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:35"
-sources = ["void-DrHarlow"]
-status = "gap"
+sources = ["void-DrHarlow", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 237s (OCR 0.90, ocr read); rec-LJsjL-Lu9cQ 77s (OCR 1.00, font read); rec-8rnPUf2QQv4 106s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d043"
@@ -626,9 +672,9 @@ speaker = "objbox"
 text = "You give a beer to Dr Harlow"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:38"
-sources = ["void-DrHarlow"]
-note = "107.6s: no full stop."
-status = "gap"
+sources = ["void-DrHarlow", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "107.6s: no full stop.; rec-LJsjL-Lu9cQ 78s (OCR 0.96, ocr read); rec-8rnPUf2QQv4 107s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d044"
@@ -637,8 +683,9 @@ expression = "confused"
 text = "Cheersh, matey."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:39"
-sources = ["void-DrHarlow"]
-status = "gap"
+sources = ["void-DrHarlow", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 79s (OCR 0.91, ocr read); rec-8rnPUf2QQv4 109s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d045"
@@ -647,9 +694,9 @@ expression = "quiz"
 text = "So, tell me how to kill vampires then."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:40"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 80s (OCR 0.92, ocr read); rec-8rnPUf2QQv4 110s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d046"
@@ -658,9 +705,9 @@ expression = "neutral"
 text = "Yes, yes, vampires. I was very good at killing 'em once."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:41"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 111s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d047"
@@ -669,9 +716,9 @@ expression = "neutral"
 text = "Vampire slaying is not to be undertaken lightly. You must go in prepared, or you will die."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:42"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 112s (OCR 0.93, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d048"
@@ -680,9 +727,9 @@ expression = "sad"
 text = "*Sigh*"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:43"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ"]
+note = "rec-LJsjL-Lu9cQ 83s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d049"
@@ -691,9 +738,9 @@ expression = "neutral"
 text = "A stake is an essential tool for any vampire slayer. The stake must be used in the final blow against the vampire or his dark magic will regenerate him to full health."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:44"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 255s (OCR 0.92, font read); rec-LJsjL-Lu9cQ 83s (OCR 0.80, ocr read); rec-8rnPUf2QQv4 116s (OCR 0.81, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d050"
@@ -702,9 +749,9 @@ expression = "neutral"
 text = "I always carry a spare, so you can have one."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-B_nSzV6UA4A", "rec-3Njsq2Iydc4", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 262s (OCR 0.84, ocr read); rec-3Njsq2Iydc4 88s (OCR 0.82, ocr read); rec-LJsjL-Lu9cQ 84s (OCR 0.87, ocr read); rec-8rnPUf2QQv4 117s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d051"
@@ -712,9 +759,9 @@ speaker = "objbox"
 text = "Dr Harlow hands you a stake."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:47"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 85s (OCR 0.84, ocr read); rec-8rnPUf2QQv4 119s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d052"
@@ -723,9 +770,9 @@ expression = "neutral"
 text = "You'll need a special hammer as well, to drive it in properly."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:48"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 85s (OCR 0.93, ocr read); rec-8rnPUf2QQv4 120s (OCR 0.95, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d053"
@@ -734,9 +781,9 @@ expression = "neutral"
 text = "Hmm, I think I have a spare hammer you can have."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:49"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 272s (OCR 0.83, font read); rec-LJsjL-Lu9cQ 86s (OCR 0.94, ocr read); rec-8rnPUf2QQv4 123s (OCR 0.97, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d054"
@@ -744,9 +791,9 @@ speaker = "objbox"
 text = "Dr Harlow hands you a strange hammer."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:51"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-LJsjL-Lu9cQ 87s (OCR 0.88, ocr read); rec-8rnPUf2QQv4 125s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d055"
@@ -755,9 +802,9 @@ expression = "neutral"
 text = "One last thing. It's wise to carry garlic with you; vampires are slightly weakened if they can smell garlic."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:52"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-3Njsq2Iydc4", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-B_nSzV6UA4A 277s (OCR 0.74, eye read) shows \"One last thing. It's wise to carry garlic with you, vampires are slightly weakened if they can smell garlic.\"; rec-3Njsq2Iydc4 94s (OCR 0.61, eye read); rec-LJsjL-Lu9cQ 87s (OCR 0.85, eye read); rec-8rnPUf2QQv4 126s (OCR 0.97, eye read) shows \"One last thing. It's wise to carry garlic with you; vampires are slightly weakened if they can smell garlic\"; settled by hand (2026-12-05): the clearest frames, 3Njsq2Iydc4 93.9s and LJsjL-Lu9cQ 88.1s, show \"with you;\" and \"smell garlic.\"; 8rnPUf2QQv4 has the same words and semicolon, its full stop not visible; B_nSzV6UA4A (2011-03-18, blurrier) shows a comma. A comma and a semicolon tie under the fullest-punctuation rule, so 3 videos of 4 decide."
+status = "settled"
 
 [[dialogue]]
 id = "d056"
@@ -766,9 +813,9 @@ expression = "neutral"
 text = "Garlic is pretty common, I know I always advised Morgan to keep a supply, so you might be able to get some from him. If not, I know they sell it in Port Sarim."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:53"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 130s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d057"
@@ -777,10 +824,9 @@ expression = "quiz"
 text = "Okay, so those are the supplies I need, but how I do I actually kill him?"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:55"
-sources = []
-note = "132.2s: \"how I do I\", 2011's typo."
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-8rnPUf2QQv4"]
+note = "132.2s: \"how I do I\", 2011's typo.; rec-Go0RZkE-Nfc 178s (OCR 0.89, ocr read); rec-8rnPUf2QQv4 132s (OCR 0.87, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d058"
@@ -789,9 +835,9 @@ expression = "happy"
 text = "You are an eager one."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:56"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-3Njsq2Iydc4", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 181s (OCR 1.00, ocr read); rec-B_nSzV6UA4A 291s (OCR 1.00, ocr read); rec-3Njsq2Iydc4 98s (OCR 0.85, ocr read); rec-8rnPUf2QQv4 134s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d059"
@@ -800,9 +846,9 @@ expression = "angry"
 text = "Killing a vampire is DANGEROUS! Never forget that. Go in prepared, with food and armour, but understand that you may die. It's a risk we all take in this business."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:57"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 182s (OCR 0.90, ocr read); rec-8rnPUf2QQv4 135s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d060"
@@ -811,9 +857,9 @@ expression = "sad"
 text = "I've seen many fine men and women die at the hands of vampires."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:58"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 186s (OCR 0.86, ocr read); rec-LJsjL-Lu9cQ 91s (OCR 0.84, ocr read); rec-8rnPUf2QQv4 135s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d061"
@@ -822,9 +868,9 @@ expression = "neutral"
 text = "Enter the vampire's lair and attempt to open the coffin. He should be asleep in there, so try to use the stake on him. As you're new at this, you'll probably just wake him up and the real fight begins."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:59"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 189s (OCR 0.92, ocr read); rec-LJsjL-Lu9cQ 92s (OCR 0.90, ocr read); rec-8rnPUf2QQv4 136s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d062"
@@ -833,9 +879,9 @@ expression = "neutral"
 text = "Fight him until he's nearly dead, and, when the moment is right, stake him through the heart and hammer it in."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:60"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 192s (OCR 0.93, ocr read); rec-LJsjL-Lu9cQ 92s (OCR 0.96, ocr read); rec-8rnPUf2QQv4 137s (OCR 0.69, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d063"
@@ -844,9 +890,9 @@ expression = "neutral"
 text = "It's gruesome, but it's the only way. Once he's dead, speak to Morgan so he can notify the village."
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 193s (OCR 0.99, ocr read); rec-LJsjL-Lu9cQ 93s (OCR 0.97, ocr read); rec-8rnPUf2QQv4 137s (OCR 0.99, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d064"
@@ -855,9 +901,9 @@ expression = "happy"
 text = "Thank you very much!"
 branch = "label,harlow_during_vampire_slayer_buy_beer"
 impl = "content/647/scripts/areas/area_varrock/scripts/harlow.rs2:62"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+note = "rec-Go0RZkE-Nfc 194s (OCR 0.97, ocr read); rec-B_nSzV6UA4A 323s (OCR 0.81, font read); rec-LJsjL-Lu9cQ 94s (OCR 1.00, font read); rec-8rnPUf2QQv4 138s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d065"
@@ -876,6 +922,6 @@ expression = "neutral"
 text = "I should tell Morgan that I've killed the vampire!"
 branch = "queue,vampire_count_slain"
 impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:151"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-8rnPUf2QQv4"]
+note = "rec-8rnPUf2QQv4 268s (OCR 0.96, font read)"
+status = "settled"

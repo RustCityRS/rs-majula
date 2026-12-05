@@ -20,6 +20,9 @@ import numpy as np
 
 
 def norm(s):
+    # colour tags (<col=000080>...</col>, @blu@) are not drawn as text: drop them, or "col000080"
+    # sinks the line's score under an untagged look-alike (rune_mysteries d045 vs d052, 2026-12-05)
+    s = re.sub(r"<[^>]*>|@[a-z]{3}@", "", s)
     return re.sub(r"[^a-z0-9 ]+", "", s.lower().replace(" / ", " ")).strip()
 
 

@@ -199,3 +199,90 @@ Sonnet total so far: about $5.06 + $2.12 + $0.20 = about $7.38.
   want to go in?" with "Yes." / "No.".
 
 Sonnet total so far: about $7.38 + $1.29 + $0.18 = about $8.85.
+
+### Script fixes, 5 December 2026
+These apply to every quest; all 191 quests were regenerated as a trial, and only the quests
+below changed.
+- **Header menus:** gen_spec.py now reads `~p_choiceN_header` menus. Before, every titled menu
+  (29 script files) was missing from the specs. The title goes into the note, not the options.
+  New menus: Prince Ali 5 (Ned's and Aggie's dyes), Dragon Slayer 4, The Tourist Trap 2, Rune
+  Mysteries 1 (the Wizards' Tower teleport "Yes, please." / "No, thank you."), Jungle Potion 1,
+  Pirate's Treasure 1, The Restless Ghost 1, The Knight's Sword 1, Sheep Shearer 1 (Fred's
+  "I'm looking for something to kill." / "I'm lost." / "I'm looking for work."). Ids after a new
+  menu move up, and the checks were carried to the new ids (same check count per quest as before).
+- **Tags in the state matrix:** colour tags are stripped before matching (Rune Mysteries d045
+  and d052).
+- **Rejected reads:** a `reads.tsv` row with "-" as the seen text records a frame that was
+  looked at and does not show the line; the matcher no longer credits it.
+- **Speaker keying:** sightings are keyed by speaker and text, so the same words from two
+  speakers are no longer mixed up (Prince Ali d074 and d259). A `canon.tsv` row with speaker
+  "-" (narration and hand-written rows) counts for any speaker; this also stopped narration
+  lines being counted twice.
+- **text_gender:** lines with a male and a female form keep both (Dragon Slayer, Heroes' Quest,
+  Shield of Arrav, Witches' House, Prince Ali).
+- **No backing for the code's wording:** when no source shows the code's text, the videos decide
+  among themselves: one wording, or punctuation-only variants where one has more marks, wins,
+  and the note says "IMPL BUG: code has ..., which no source shows" (Prince Ali d266).
+- **Upload dates:** a second frame folder for the same video (`20110228z_Go0RZkE-Nfc`) gave the
+  date "2011-02-28z"; the matcher now reads only the 8 date digits.
+
+### Prince Ali Rescue, 5 December 2026
+- **Videos:** 5, from 2011-01-05 to 2011-04-22 (ZO3Fg8GlItE, DyoClblGcdY, ZRNUmNecLm8,
+  erDLHwe4XWw, I7lbQxahe_w). 138 lines seen; the other lines were not in any video.
+  3 videos were dropped.
+- **Sonnet:** 78 entries ($1.74), 37 after fixes ($1.10), 3 more ($0.23). Total $3.07.
+- **d074, set by hand:** Osman says "You have the skirt. Good." (erDLHwe4XWw 512.6s, void
+  Osman.kt:245). IMPL BUG: the code gives Osman Leela's line "You have got the skirt, good."
+  (d260; Leela says it in DyoClblGcdY 51.6s and I7lbQxahe_w 137.7s).
+- **d139/d140:** ZO3Fg8GlItE 435s shows "my beer, I'll" with a comma; void has a full stop.
+  One low-resolution video, so it stays a conflict.
+- **d265/d266:** the videos show "...I heard that there's a good rope maker around here."
+  (ZRNUmNecLm8, DyoClblGcdY); settled by the no-backing rule, with an IMPL BUG note.
+- **d195/d196 and d343/d348 not seen:** the frames show only these menus. Lady Keli:
+  "I should not disturb someone as tough as you." (no ", great lady"). Ned: "How did you get
+  back from Crandor? | Ned, could you make other things from wool? | Yes, I would like some
+  rope. | No thanks, Ned, I don't need any | Talk about Vampire Slayer." and, in another video,
+  the same with "Anything interesting happening in Draynor Village?" and no Crandor option.
+- **d276:** handled by the speaker-keying fix.
+- **d316:** its only source, rec-unknown-2011-05-04, has no frames here; unconfirmed.
+- **d203 and d351:** the videos end these with a full stop the code lacks (IMPL BUG, fullest
+  punctuation).
+- **Not eye-read:** 33 lines where the font reader missed only the end mark.
+
+### Rune Mysteries, 5 December 2026
+- **Videos:** 7, from 2010-12-08 to 2011-05-22 (a1bmIWa1cAQ, KtNe7uqe7UE, Qlz3PaTlkpY,
+  s6vmAd7beqE, vgl0mUrtazw, NBvmMylvOY8, VIE8MXrw-7M). 68 lines seen, no wording conflicts.
+  Dropped: UHl3x3SPKuI (before the Task System) and RoUqU6aAA5A (text over the dialogue).
+- **Sonnet:** 59 entries ($2.52), then 2 rechecks ($0.26). Total $2.78.
+- **New menu:** the Wizards' Tower teleport (see Script fixes).
+- **d052 not seen:** the videos show "The Duke hands you a talisman." with only "talisman" in
+  blue; the spec's line is no longer credited to them.
+- **d083, void left out by hand:** void Aubury.kt:66-68 words this line differently, and the
+  6 videos agree with the spec. Rechecked: ok. A regeneration puts void back.
+- **d140/d141:** the page break moves with the length of the player's name (3 videos each way).
+  Both are right; the wording does not change.
+
+### Sheep Shearer, 5 December 2026
+- **Videos:** only IyyPb7PxYYE (2011-02-09, a phone filming a screen). 14 of 100 lines seen,
+  no conflicts. SReRdd6rTAs was dropped: its footage is from before black wool and the Task
+  System.
+- **Sonnet:** 18 entries ($0.36), then 2 ($0.13). Total $0.48.
+- **d060:** the video may end this line with "!"; not clear enough to use.
+
+### Vampire Slayer, 5 December 2026
+- **Videos:** 5, from 2011-02-28 to 2011-05-04 (Go0RZkE-Nfc, B_nSzV6UA4A, 3Njsq2Iydc4,
+  LJsjL-Lu9cQ, 8rnPUf2QQv4). 54 lines seen. JZq3XNucBwE has frames but no matched lines.
+- **Sonnet:** 54 entries ($1.34).
+- **d055, set by hand:** "...with you; vampires ... smell garlic." The clearest frames
+  (3Njsq2Iydc4 93.9s, LJsjL-Lu9cQ 88.1s) show the semicolon and full stop; 8rnPUf2QQv4 shows
+  the semicolon; B_nSzV6UA4A (blurrier) shows a comma. A comma and a semicolon tie under the
+  fullest-punctuation rule, so 3 videos of 4 decide. A regeneration makes it a conflict again.
+- **d011 conflict:** "I don't know, I just moved here with my wife." has a comma in 3 videos
+  (2011-02-28, 03-18, 04-21) and a semicolon in 8rnPUf2QQv4 (2011-05-04) and the code. Either
+  Jagex changed it near May 2011 or one reading is wrong; left for the owner.
+
+### Hand edits a regeneration undoes
+imp_catcher d010; ernest_the_chicken d010, d013, d014; rune_mysteries d083; princeali_rescue
+d074; vampire_slayer d055. Redo them after any `gen_spec.py --force` of those quests.
+
+Sonnet total so far: about $8.85 + $3.07 + $2.78 + $0.48 + $1.34 = about $16.52.

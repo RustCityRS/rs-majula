@@ -1192,6 +1192,17 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
 id = "d092"
+speaker = "choice"
+text = "Hello. Are you an Imcando dwarf? | Would you like some redberry pie?"
+branch = "label,thurgo_inquire"
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:144"
+sources = []
+note = "2011 titles this menu (2011-05-04, 143.3s). menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d093"
 speaker = "player"
 expression = "quiz"
 text = "Hello. Are you an Imcando dwarf?"
@@ -1202,7 +1213,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d093"
+id = "d094"
 speaker = "-"
 expression = "angry"
 text = "Maybe. Who wants to know?"
@@ -1213,7 +1224,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d094"
+id = "d095"
 speaker = "player"
 expression = "quiz"
 text = "Can you make me a special sword?"
@@ -1224,7 +1235,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d095"
+id = "d096"
 speaker = "-"
 expression = "angry"
 text = "No, I don't do that anymore. I'm getting old."
@@ -1235,7 +1246,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d096"
+id = "d097"
 speaker = "player"
 expression = "quiz"
 text = "Would you like some redberry pie?"
@@ -1246,7 +1257,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d097"
+id = "d098"
 speaker = "mesbox"
 text = "You see Thurgo's eyes light up."
 branch = "label,thurgo_redberry_pie"
@@ -1256,7 +1267,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d098"
+id = "d099"
 speaker = "-"
 expression = "happy"
 text = "I'd never say no to a redberry pie! They're GREAT stuff!"
@@ -1267,7 +1278,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d099"
+id = "d100"
 speaker = "mesbox"
 text = "You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach."
 branch = "label,thurgo_redberry_pie"
@@ -1276,7 +1287,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d100"
+id = "d101"
 speaker = "-"
 expression = "happy"
 text = "By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!"
@@ -1286,7 +1297,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d101"
+id = "d102"
 speaker = "player"
 expression = "quiz"
 text = "Can you make me a special sword?"
@@ -1297,7 +1308,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d102"
+id = "d103"
 speaker = "-"
 expression = "neutral"
 text = "Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?"
@@ -1307,7 +1318,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d103"
+id = "d104"
 speaker = "player"
 expression = "neutral"
 text = "I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it."
@@ -1317,7 +1328,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d104"
+id = "d105"
 speaker = "-"
 expression = "neutral"
 text = "A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one."
@@ -1327,7 +1338,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d105"
+id = "d106"
 speaker = "-"
 expression = "neutral"
 text = "All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?"
@@ -1337,7 +1348,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d106"
+id = "d107"
 speaker = "player"
 expression = "neutral"
 text = "I'll go and ask his squire and see if I can find one."
@@ -1347,7 +1358,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d107"
+id = "d108"
 speaker = "player"
 expression = "neutral"
 text = "About that sword..."
@@ -1358,7 +1369,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d108"
+id = "d109"
 speaker = "-"
 expression = "quiz"
 text = "Have you got a picture of the sword for me yet?"
@@ -1368,7 +1379,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d109"
+id = "d110"
 speaker = "player"
 expression = "sad"
 text = "Sorry, not yet."
@@ -1379,7 +1390,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d110"
+id = "d111"
 speaker = "-"
 expression = "neutral"
 text = "Well, come back when you do."
@@ -1390,7 +1401,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d111"
+id = "d112"
 speaker = "player"
 expression = "neutral"
 text = "I have found a picture of the sword I would like you to make."
@@ -1400,7 +1411,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d112"
+id = "d113"
 speaker = "mesbox"
 text = "You give the portrait to Thurgo. Thurgo studies the portrait."
 branch = "label,thurgo_about_sword"
@@ -1409,7 +1420,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d113"
+id = "d114"
 speaker = "-"
 expression = "neutral"
 text = "Ok. You'll need to get me some stuff in order for me to make this."
@@ -1420,7 +1431,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d114"
+id = "d115"
 speaker = "-"
 expression = "neutral"
 text = "I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with except crossbows, but I'll need some as decoration for the hilt."
@@ -1431,7 +1442,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d115"
+id = "d116"
 speaker = "-"
 expression = "neutral"
 text = "The only place I know where to get it is under this cliff here..."
@@ -1442,7 +1453,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d116"
+id = "d117"
 speaker = "-"
 expression = "sad"
 text = "But it is guarded by a very powerful ice giant."
@@ -1453,7 +1464,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d117"
+id = "d118"
 speaker = "-"
 expression = "neutral"
 text = "Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there."
@@ -1463,7 +1474,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d118"
+id = "d119"
 speaker = "-"
 expression = "neutral"
 text = "You'll need a little bit of mining experience to be able to find it."
@@ -1473,7 +1484,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d119"
+id = "d120"
 speaker = "player"
 expression = "neutral"
 text = "Ok. I'll go and find them then."
@@ -1484,7 +1495,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d120"
+id = "d121"
 speaker = "-"
 expression = "quiz"
 text = "How are you doing finding those sword materials?"
@@ -1494,7 +1505,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d121"
+id = "d122"
 speaker = "player"
 expression = "neutral"
 text = "I have them right here."
@@ -1505,7 +1516,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d122"
+id = "d123"
 speaker = "mesbox"
 text = "You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword."
 branch = "label,thurgo_check_blurite"
@@ -1515,7 +1526,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d123"
+id = "d124"
 speaker = "player"
 expression = "happy"
 text = "Thank you very much!"
@@ -1526,7 +1537,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d124"
+id = "d125"
 speaker = "-"
 expression = "happy"
 text = "Just remember to call in with more pie some time!"
@@ -1536,7 +1547,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d125"
+id = "d126"
 speaker = "player"
 expression = "sad"
 text = "I don't have enough iron bars..."
@@ -1547,7 +1558,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d126"
+id = "d127"
 speaker = "-"
 expression = "neutral"
 text = "Better go get some then, huh?"
@@ -1558,7 +1569,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d127"
+id = "d128"
 speaker = "player"
 expression = "sad"
 text = "I don't have any blurite ore yet..."
@@ -1568,7 +1579,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d128"
+id = "d129"
 speaker = "-"
 expression = "neutral"
 text = "Better go get some then, huh?"
@@ -1579,7 +1590,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d129"
+id = "d130"
 speaker = "player"
 expression = "sad"
 text = "I don't have any of them yet..."
@@ -1590,7 +1601,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d130"
+id = "d131"
 speaker = "-"
 expression = "neutral"
 text = "Well, come back when you do. Remember: I need a blurite ore and two iron bars."
@@ -1600,7 +1611,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d131"
+id = "d132"
 speaker = "-"
 expression = "angry"
 text = "HEY! Just WHAT do you THINK you are DOING??? STAY OUT of MY cupboard!"
@@ -1610,7 +1621,7 @@ sources = ["void-SirVyvin"]
 status = "gap"
 
 [[dialogue]]
-id = "d132"
+id = "d133"
 speaker = "mesbox"
 text = "Maybe you need to get Sir Vyvin further away from his cupboard..."
 branch = "proc,vyvin_distracted"
@@ -1620,7 +1631,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d133"
+id = "d134"
 speaker = "player"
 expression = "neutral"
 text = "Thanks for all your help in getting it for me!"
@@ -1631,7 +1642,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d134"
+id = "d135"
 speaker = "-"
 expression = "happy"
 text = "No worries mate."

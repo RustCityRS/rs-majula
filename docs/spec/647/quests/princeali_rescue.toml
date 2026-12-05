@@ -109,14 +109,54 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/kharidian_desert/al_kharid/Hassan.kt"
 
 [[sources]]
+id = "rec-ZRNUmNecLm8"
+kind = "recording"
+ref = "ZRNUmNecLm8"
+date = "2011-03-27"
+url = "https://www.youtube.com/watch?v=ZRNUmNecLm8"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-erDLHwe4XWw"
+kind = "recording"
+ref = "erDLHwe4XWw"
+date = "2011-04-20"
+url = "https://www.youtube.com/watch?v=erDLHwe4XWw"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-I7lbQxahe_w"
+kind = "recording"
+ref = "I7lbQxahe_w"
+date = "2011-04-22"
+url = "https://www.youtube.com/watch?v=I7lbQxahe_w"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-Osman"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/kharidian_desert/al_kharid/Osman.kt"
 
 [[sources]]
+id = "rec-DyoClblGcdY"
+kind = "recording"
+ref = "DyoClblGcdY"
+date = "2011-01-15"
+url = "https://www.youtube.com/watch?v=DyoClblGcdY"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-Leela"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/draynor_village/Leela.kt"
+
+[[sources]]
+id = "rec-ZO3Fg8GlItE"
+kind = "recording"
+ref = "ZO3Fg8GlItE"
+date = "2011-01-05"
+url = "https://www.youtube.com/watch?v=ZO3Fg8GlItE"
+note = "date is the upload date; footage not dated on screen yet"
 
 [[sources]]
 id = "void-Aggie"
@@ -513,8 +553,9 @@ expression = "neutral"
 text = "Greetings I am Hassan, Chancellor to the Emir of Al- Kharid."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:4"
-sources = ["void-Hassan"]
-status = "gap"
+sources = ["void-Hassan", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-ZRNUmNecLm8 33s (OCR 0.81, font read) shows 'Greetings I am Hassan, Chancellor to the Emir of Al- Kharid'; rec-erDLHwe4XWw 76s (OCR 0.81, ocr read); rec-I7lbQxahe_w 65s (OCR 0.88, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d012"
@@ -522,8 +563,9 @@ speaker = "choice"
 text = "Can I help you? You must need some help here in the desert. | It's just too hot here. How can you stand it? | Do you mind if I just kill your warriors?"
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:5"
-sources = ["void-Hassan"]
-status = "gap"
+sources = ["void-Hassan", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-erDLHwe4XWw 80s (OCR 0.90, ocr read); rec-I7lbQxahe_w 67s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d013"
@@ -532,8 +574,9 @@ expression = "happy"
 text = "Can I help you? You must need some help here in the desert."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:7"
-sources = ["void-Hassan"]
-status = "gap"
+sources = ["void-Hassan", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-erDLHwe4XWw 83s (OCR 0.83, ocr read); rec-I7lbQxahe_w 70s (OCR 0.93, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d014"
@@ -542,8 +585,9 @@ expression = "neutral"
 text = "I need the services of someone, yes. If you are interested, see the spymaster, Osman. I manage the finances here. Come to me when you need payment."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:8"
-sources = ["void-Hassan"]
-status = "gap"
+sources = ["void-Hassan", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZRNUmNecLm8 38s (OCR 0.92, ocr read); rec-erDLHwe4XWw 86s (OCR 0.94, ocr read); rec-I7lbQxahe_w 72s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d015"
@@ -602,9 +646,9 @@ expression = "quiz"
 text = "Have you found the spymaster, Osman, yet? You cannot proceed in your task without reporting to him."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:22"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZRNUmNecLm8 41s (OCR 0.83, ocr read); rec-erDLHwe4XWw 94s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d021"
@@ -613,9 +657,9 @@ expression = "happy"
 text = "I understand the Spymaster has hired you. I will pay the reward only when the Prince is rescued."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:23"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 493s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d022"
@@ -624,9 +668,9 @@ expression = "happy"
 text = "You have the eternal gratitude of the Emir for rescuing his son. I am authorised to pay you 700 coins."
 branch = "opnpc1,hassan"
 impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:25"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 539s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d023"
@@ -688,9 +732,9 @@ speaker = "choice"
 text = "You don't seem very tough. Who are you? | I hear wild rumours about a prince. | I am just being nosy."
 branch = "label,osman_prequest"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:15"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 46s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d029"
@@ -699,8 +743,9 @@ expression = "neutral"
 text = "You don't seem very tough. Who are you?"
 branch = "label,osman_prequest"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:18"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 49s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d030"
@@ -720,9 +765,9 @@ expression = "neutral"
 text = "I hear wild rumours about a prince."
 branch = "label,osman_prequest"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:21"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 49s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d032"
@@ -731,9 +776,9 @@ expression = "shifty"
 text = "The prince is not here. He is...away.|If you can be trusted, speak to the chancellor, Hassan."
 branch = "label,osman_prequest"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:22"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 51s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d033"
@@ -763,8 +808,9 @@ expression = "neutral"
 text = "The chancellor trusts me. I have come for instructions."
 branch = "label,osman_instructions"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:29"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZRNUmNecLm8 58s (OCR 0.95, ocr read); rec-erDLHwe4XWw 104s (OCR 0.91, ocr read); rec-I7lbQxahe_w 87s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d036"
@@ -773,8 +819,9 @@ expression = "shifty"
 text = "Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do."
 branch = "label,osman_instructions"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:30"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 12s (OCR 0.94, font read) shows 'Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do'; rec-ZRNUmNecLm8 60s (OCR 0.94, font read); rec-erDLHwe4XWw 107s (OCR 0.82, ocr read); rec-I7lbQxahe_w 89s (OCR 0.90, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d037"
@@ -782,8 +829,9 @@ speaker = "choice"
 text = "What is the first thing I must do? | What is the second thing you need?"
 branch = "label,osman_instructions"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:31"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 35s (OCR 0.92, ocr read); rec-ZRNUmNecLm8 81s (OCR 0.92, ocr read); rec-I7lbQxahe_w 91s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d038"
@@ -792,8 +840,9 @@ expression = "neutral"
 text = "What is the first thing I must do?"
 branch = "label,osman_instructions"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:33"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-DyoClblGcdY 15s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 63s (OCR 0.95, ocr read); rec-erDLHwe4XWw 115s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d039"
@@ -802,8 +851,9 @@ expression = "neutral"
 text = "What is the second thing you need?"
 branch = "label,osman_instructions"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:36"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 93s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d040"
@@ -812,8 +862,9 @@ expression = "shifty"
 text = "The prince is guarded by some stupid guards and a clever woman. The woman is our only way to get the prince out. Only she can walk freely about the area."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:41"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 116s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d041"
@@ -822,8 +873,9 @@ expression = "shifty"
 text = "I think you will need to tie her up.|One coil of rope should do for that.|Then, disguise the prince as her to get him out without suspicion."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:42"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 18s (OCR 0.91, font read); rec-ZRNUmNecLm8 66s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d042"
@@ -832,9 +884,9 @@ expression = "neutral"
 text = "How good must the disguise be?"
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:43"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 19s (OCR 0.91, ocr read); rec-ZRNUmNecLm8 67s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d043"
@@ -843,8 +895,9 @@ expression = "shifty"
 text = "Only enough to fool the guards at a distance.|Get a skirt like hers. Same colour, same style.|We will only have a short time."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:44"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 20s (OCR 0.83, font read) shows 'Only enough to fool the guards at a distance.|Get a skirt like hers. Same colour, same style.|We will only have a short time'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d044"
@@ -853,8 +906,9 @@ expression = "shifty"
 text = "Get a blonde wig, too. That is up to you to make or find. Something to colour the skin of the prince."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:45"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 23s (OCR 0.82, ocr read); rec-ZRNUmNecLm8 69s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d045"
@@ -863,8 +917,9 @@ expression = "shifty"
 text = "My daughter and top spy, Leela, can help you. She has sent word that she has discovered where they are keeping the prince."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:46"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 26s (OCR 0.88, font read) shows 'My daughter and top spy, Leela, can help you. She has sent word that she has discovered where they are keeping the prince'; rec-ZRNUmNecLm8 70s (OCR 0.88, font read); rec-erDLHwe4XWw 141s (OCR 0.85, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d046"
@@ -873,8 +928,9 @@ expression = "shifty"
 text = "It's near Draynor Village. She is lurking somewhere near there now."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:47"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 28s (OCR 0.86, font read) shows \"It's near Draynor Village. She is lurking somewhere near there now\"; rec-ZRNUmNecLm8 71s (OCR 0.83, font read); rec-erDLHwe4XWw 144s (OCR 0.90, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d047"
@@ -882,9 +938,9 @@ speaker = "choice"
 text = "Explain the first thing again. | What is the second thing you need? | Okay, I better go find some things."
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:48"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 31s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 75s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d048"
@@ -893,8 +949,9 @@ expression = "neutral"
 text = "What is the first thing I must do?"
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:50"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-DyoClblGcdY 15s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 63s (OCR 0.95, ocr read); rec-erDLHwe4XWw 115s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d049"
@@ -903,8 +960,9 @@ expression = "neutral"
 text = "What is the second thing you need?"
 branch = "label,osman_first_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:53"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 93s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d050"
@@ -913,8 +971,9 @@ expression = "shifty"
 text = "We need the key, or we need a copy made. If you can get some soft clay then you can copy the key..."
 branch = "label,osman_second_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:60"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 32s (OCR 0.88, font read) shows 'We need the key, or we need a copy made. If you can get some soft clay then you can copy the key'; rec-ZRNUmNecLm8 77s (OCR 0.88, font read); rec-I7lbQxahe_w 94s (OCR 0.97, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d051"
@@ -923,9 +982,9 @@ expression = "shifty"
 text = "...If you can convince Lady Keli to show it to you|for a moment. She is very boastful.|It should not be too hard."
 branch = "label,osman_second_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 33s (OCR 0.86, ocr read); rec-ZRNUmNecLm8 78s (OCR 0.89, font read) shows '...If you can convince Lady Keli to show it to you|for a moment. She is very boastful.|It should not be too hard'; rec-I7lbQxahe_w 95s (OCR 0.91, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d052"
@@ -934,8 +993,9 @@ expression = "shifty"
 text = "Bring the imprint to me, with a bar of bronze."
 branch = "label,osman_second_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:62"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 96s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d053"
@@ -943,8 +1003,9 @@ speaker = "choice"
 text = "What is the first thing I must do? | What exactly is the second thing you need? | Okay, I better go find some things."
 branch = "label,osman_second_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:63"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 35s (OCR 0.90, ocr read); rec-I7lbQxahe_w 98s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d054"
@@ -953,8 +1014,9 @@ expression = "neutral"
 text = "What is the first thing I must do?"
 branch = "label,osman_second_thing"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:65"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-DyoClblGcdY 15s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 63s (OCR 0.95, ocr read); rec-erDLHwe4XWw 115s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d055"
@@ -973,9 +1035,9 @@ expression = "neutral"
 text = "Okay, I had better go find some things."
 branch = "label,osman_better_go"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:75"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 36s (OCR 0.96, font read); rec-erDLHwe4XWw 149s (OCR 0.86, ocr read); rec-I7lbQxahe_w 100s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d057"
@@ -984,8 +1046,9 @@ expression = "shifty"
 text = "May good luck travel with you. Don't forget to find Leela. It can't be done without her help."
 branch = "label,osman_better_go"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:76"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 36s (OCR 0.83, font read); rec-ZRNUmNecLm8 85s (OCR 0.80, ocr read); rec-erDLHwe4XWw 150s (OCR 0.84, ocr read); rec-I7lbQxahe_w 101s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d058"
@@ -1001,7 +1064,7 @@ status = "gap"
 id = "d059"
 speaker = "npc_5282"
 expression = "angry"
-text = "Foolish <text_gender("
+text = "Foolish <text_gender(\"man\", \"woman\")>! A new key will cost 15gp."
 branch = "label,osman_items"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:82"
 sources = []
@@ -1056,8 +1119,9 @@ expression = "shifty"
 text = "Well done; we can make the key now."
 branch = "label,osman_items"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:92"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 315s (OCR 1.00, ocr read); rec-DyoClblGcdY 151s (OCR 0.94, font read) shows 'Well done; we can make the key now'; rec-erDLHwe4XWw 499s (OCR 0.95, ocr read); rec-I7lbQxahe_w 347s (OCR 0.94, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d065"
@@ -1065,8 +1129,9 @@ speaker = "mesbox"
 text = "Osman takes the key imprint and the bronze bar."
 branch = "label,osman_items"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:96"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 317s (OCR 0.96, ocr read); rec-DyoClblGcdY 152s (OCR 0.90, font read); rec-ZRNUmNecLm8 524s (OCR 0.81, font read); rec-erDLHwe4XWw 502s (OCR 0.93, ocr read); rec-I7lbQxahe_w 348s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d066"
@@ -1075,9 +1140,9 @@ expression = "shifty"
 text = "Pick the key up from Leela."
 branch = "label,osman_items"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:97"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 318s (OCR 1.00, ocr read); rec-DyoClblGcdY 153s (OCR 0.96, ocr read); rec-ZRNUmNecLm8 526s (OCR 0.85, font read); rec-erDLHwe4XWw 504s (OCR 1.00, ocr read); rec-I7lbQxahe_w 349s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d067"
@@ -1097,8 +1162,9 @@ expression = "neutral"
 text = "Can you tell me what I still need to get?"
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:106"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 154s (OCR 0.81, ocr read); rec-ZRNUmNecLm8 529s (OCR 0.84, ocr read); rec-erDLHwe4XWw 508s (OCR 0.95, ocr read); rec-I7lbQxahe_w 353s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d069"
@@ -1119,8 +1185,9 @@ expression = "shifty"
 text = "You can collect the key from Leela."
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:111"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 510s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d071"
@@ -1156,11 +1223,12 @@ status = "gap"
 id = "d074"
 speaker = "npc_5282"
 expression = "shifty"
-text = "You have got the skirt, good."
+text = "You have the skirt. Good."
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:122"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Osman", "rec-erDLHwe4XWw"]
+note = "Edited by hand (2026-12-05). rec-erDLHwe4XWw 512.6s (eye read) shows Osman saying \"You have the skirt. Good.\", as void Osman.kt:245 does. IMPL BUG: osman.rs2:122 gives Osman Leela's line \"You have got the skirt, good.\" (d260); DyoClblGcdY 51.6s and I7lbQxahe_w 137.7s show that line from Leela, not Osman."
+status = "settled"
 
 [[dialogue]]
 id = "d075"
@@ -1199,9 +1267,9 @@ expression = "shifty"
 text = "Yes, you have the rope."
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:132"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 519s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d079"
@@ -1220,8 +1288,9 @@ expression = "shifty"
 text = "Once you have everything, go to Leela.|She must be ready to get the prince away."
 branch = "label,osman_still_need"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:136"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 520s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d081"
@@ -1230,8 +1299,9 @@ expression = "neutral"
 text = "Thank you. I will try to find the other items."
 branch = "label,osman_other_items"
 impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:139"
-sources = ["void-Osman"]
-status = "gap"
+sources = ["void-Osman", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 158s (OCR 0.82, font read) shows 'Thank you. I will try to find the other items'; rec-ZRNUmNecLm8 530s (OCR 0.88, ocr read); rec-I7lbQxahe_w 354s (OCR 1.00, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d082"
@@ -1240,8 +1310,9 @@ expression = "happy"
 text = "What can I help you with?"
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:2"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZO3Fg8GlItE 374s (OCR 0.98, ocr read); rec-ZRNUmNecLm8 309s (OCR 0.83, ocr read); rec-erDLHwe4XWw 531s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d083"
@@ -1339,8 +1410,9 @@ expression = "quiz"
 text = "Could you think of a way to make skin paste?"
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:25"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 377s (OCR 1.00, ocr read); rec-ZRNUmNecLm8 312s (OCR 0.81, ocr read); rec-erDLHwe4XWw 535s (OCR 0.94, ocr read); rec-I7lbQxahe_w 179s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d093"
@@ -1349,8 +1421,9 @@ expression = "happy"
 text = "Yes I can, I see you already have the ingredients. Would you like me to mix some for you now?"
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:32"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 378s (OCR 0.98, ocr read); rec-erDLHwe4XWw 537s (OCR 0.95, ocr read); rec-I7lbQxahe_w 418s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d094"
@@ -1359,8 +1432,9 @@ expression = "happy"
 text = "Why, it's one of my most popular potions. The women here, they like to have smooth looking skin. And I must admit, some of the men buy it as well."
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:35"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 181s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d095"
@@ -1369,8 +1443,9 @@ expression = "happy"
 text = "I can make it for you, just get me what's needed."
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:36"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 182s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d096"
@@ -1379,8 +1454,9 @@ expression = "quiz"
 text = "What do you need to make it?"
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:37"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 183s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d097"
@@ -1389,9 +1465,9 @@ expression = "neutral"
 text = "Well dearie, you need a base for the paste.  That's a mix of ash and water. Then you need redberries to colour it as you want. Bring me those three items and I will make you some."
 branch = "opnpc1,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:38"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 184s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d098"
@@ -1587,6 +1663,16 @@ status = "gap"
 
 [[dialogue]]
 id = "d117"
+speaker = "choice"
+text = "Red dye (requires 5 coins and 3 lots of redberries). | Blue dye (requires 5 coins and 2 woad leaves). | Yellow dye (requires 5 coins and 2 onions)."
+branch = "opnpc3,aggie"
+impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:101"
+sources = ["void-Aggie"]
+note = "menu title 'What dye do you want Aggie to make for you?'"
+status = "gap"
+
+[[dialogue]]
+id = "d118"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some red dye, please?"
@@ -1596,7 +1682,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d118"
+id = "d119"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some blue dye, please?"
@@ -1606,17 +1692,18 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d119"
+id = "d120"
 speaker = "player"
 expression = "neutral"
 text = "Could you make me some yellow dye, please?"
 branch = "opnpc3,aggie"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:112"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 189s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d120"
+id = "d121"
 speaker = "mesbox"
 text = "You don't have enough coins to pay for the dye!"
 branch = "proc,aggie_can_make"
@@ -1625,7 +1712,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d121"
+id = "d122"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some yellow dye please."
@@ -1635,16 +1722,17 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d122"
+id = "d123"
 speaker = "objbox"
 text = "You hand the onions and payment to Aggie. Aggie produces a yellow bottle and hands it to you."
 branch = "label,aggie_give_yellow_dye"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:136"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZRNUmNecLm8 293s (OCR 0.88, ocr read); rec-I7lbQxahe_w 192s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d123"
+id = "d124"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some red dye please."
@@ -1654,7 +1742,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d124"
+id = "d125"
 speaker = "objbox"
 text = "You hand the berries and payment to Aggie.|Aggie takes a red bottle from nowhere and hands it to you."
 branch = "label,aggie_give_red_dye"
@@ -1664,7 +1752,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d125"
+id = "d126"
 speaker = "player"
 expression = "neutral"
 text = "Okay, make me some blue dye please."
@@ -1674,7 +1762,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d126"
+id = "d127"
 speaker = "objbox"
 text = "You hand the woad leaves and payment to Aggie.|Aggie takes a blue bottle from nowhere and hands it to you."
 branch = "label,aggie_give_blue_dye"
@@ -1684,7 +1772,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d127"
+id = "d128"
 speaker = "player"
 expression = "confused"
 text = "I don't think I have all the ingredients yet."
@@ -1694,7 +1782,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d128"
+id = "d129"
 speaker = "-"
 expression = "neutral"
 text = "You know what you need to get now, come back when you have them. Goodbye for now."
@@ -1705,7 +1793,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d129"
+id = "d130"
 speaker = "player"
 expression = "angry"
 text = "I can do without dye at that price."
@@ -1715,7 +1803,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d130"
+id = "d131"
 speaker = "-"
 expression = "neutral"
 text = "That's your choice, but I would think you have killed for less. I can see it in your eyes."
@@ -1725,37 +1813,39 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d131"
+id = "d132"
 speaker = "player"
 expression = "happy"
 text = "Yes please. Mix me some skin paste."
 branch = "label,aggie_mix_paste"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:169"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 381s (OCR 0.92, font read); rec-erDLHwe4XWw 542s (OCR 0.87, ocr read); rec-I7lbQxahe_w 420s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d132"
+id = "d133"
 speaker = "-"
 expression = "happy"
 text = "That should be simple. Hand the things to Aggie then."
 branch = "label,aggie_mix_paste"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:170"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 383s (OCR 0.90, ocr read); rec-erDLHwe4XWw 544s (OCR 0.87, ocr read); rec-I7lbQxahe_w 421s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d133"
+id = "d134"
 speaker = "mesbox"
 text = "You hand the ash, water and redberries to Aggie.|Aggie tips the ingredients into a cauldron|and mutters some words."
 branch = "label,aggie_mix_paste"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:176"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 384s (OCR 0.96, ocr read); rec-erDLHwe4XWw 545s (OCR 0.95, ocr read); rec-I7lbQxahe_w 423s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d134"
+id = "d135"
 speaker = "-"
 expression = "confused"
 text = "Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch."
@@ -1766,27 +1856,28 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d135"
+id = "d136"
 speaker = "mesbox"
 text = "Aggie hands you the skin paste."
 branch = "label,aggie_mix_paste"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:181"
-sources = ["void-Aggie"]
-status = "gap"
+sources = ["void-Aggie", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 385s (OCR 1.00, ocr read); rec-erDLHwe4XWw 548s (OCR 0.93, ocr read); rec-I7lbQxahe_w 424s (OCR 0.92, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d136"
+id = "d137"
 speaker = "-"
 expression = "happy"
 text = "There you go dearie, your skin potion.|That will make you look good at the Varrock dances."
 branch = "label,aggie_mix_paste"
 impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:182"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 386s (OCR 0.92, ocr read); rec-ZRNUmNecLm8 321s (OCR 0.94, ocr read); rec-erDLHwe4XWw 550s (OCR 0.80, ocr read); rec-I7lbQxahe_w 426s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d137"
+id = "d138"
 speaker = "player"
 expression = "neutral"
 text = "No thank you, I don't need any skin paste right now."
@@ -1796,7 +1887,7 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d138"
+id = "d139"
 speaker = "-"
 expression = "neutral"
 text = "Okay dearie, that's always your choice."
@@ -1806,48 +1897,57 @@ sources = ["void-Aggie"]
 status = "gap"
 
 [[dialogue]]
-id = "d139"
+id = "d140"
 speaker = "player"
 expression = "neutral"
 text = "I don't see any need to give the guard my beer. I'll keep it for myself."
 branch = "opnpcu,joe_916"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:14"
+sources = []
+note = "rec-ZO3Fg8GlItE 435s (OCR 0.99, eye read) shows \"I don't see any need to give the guard my beer, I'll keep it for myself.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "I don't see any need to give the guard my beer. I'll keep it for myself."
 sources = ["void-Joe"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "I don't see any need to give the guard my beer, I'll keep it for myself."
+sources = ["rec-ZO3Fg8GlItE"]
 
 [[dialogue]]
-id = "d140"
+id = "d141"
 speaker = "player"
 expression = "happy"
 text = "I have some beer here, fancy one?"
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:23"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 477s (OCR 1.00, ocr read); rec-DyoClblGcdY 179s (OCR 0.90, ocr read); rec-I7lbQxahe_w 473s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d141"
+id = "d142"
 speaker = "joe_916"
 expression = "happy"
 text = "Ah, that would be lovely,|just one now, just to wet my throat."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:24"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 477s (OCR 0.92, ocr read); rec-DyoClblGcdY 179s (OCR 0.81, font read) shows 'Ah, that would be lovely,|just one now, just to wet my throat'; rec-I7lbQxahe_w 474s (OCR 0.95, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d142"
+id = "d143"
 speaker = "player"
 expression = "neutral"
 text = "Of course, it must be tough being here without a drink."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:25"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 480s (OCR 1.00, ocr read); rec-DyoClblGcdY 180s (OCR 0.87, ocr read); rec-ZRNUmNecLm8 685s (OCR 0.81, ocr read); rec-I7lbQxahe_w 475s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d143"
+id = "d144"
 speaker = "player"
 expression = "sad"
 text = "Oh dear, seems like I don't have any beer."
@@ -1858,36 +1958,39 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d144"
+id = "d145"
 speaker = "mesbox"
 text = "You hand a beer to the guard, he drinks it in seconds."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:30"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 482s (OCR 1.00, ocr read); rec-DyoClblGcdY 181s (OCR 0.94, font read) shows 'You hand a beer to the guard, he drinks it in seconds'; rec-ZRNUmNecLm8 687s (OCR 0.95, ocr read); rec-I7lbQxahe_w 477s (OCR 0.90, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d145"
+id = "d146"
 speaker = "joe_916"
 expression = "happy"
 text = "That was perfect, I can't thank you enough."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:33"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 483s (OCR 1.00, ocr read); rec-DyoClblGcdY 182s (OCR 0.84, font read); rec-ZRNUmNecLm8 688s (OCR 0.92, ocr read); rec-I7lbQxahe_w 478s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d146"
+id = "d147"
 speaker = "player"
 expression = "happy"
 text = "How are you? Still ok? Not too drunk?"
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:34"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 485s (OCR 0.99, ocr read); rec-I7lbQxahe_w 479s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d147"
+id = "d148"
 speaker = "joe_916"
 expression = "happy"
 text = "No, I don't get drunk with only one drink. You would need a few to do that. But thanks for the beer."
@@ -1898,70 +2001,71 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d148"
+id = "d149"
 speaker = "player"
 expression = "happy"
 text = "Would you care for another, my friend?"
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:39"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 487s (OCR 1.00, ocr read); rec-DyoClblGcdY 184s (OCR 0.89, ocr read); rec-ZRNUmNecLm8 691s (OCR 0.93, ocr read); rec-I7lbQxahe_w 480s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d149"
+id = "d150"
 speaker = "joe_916"
 expression = "bored"
 text = "I better not, I don't want to be drunk on duty."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:40"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 488s (OCR 1.00, ocr read); rec-DyoClblGcdY 185s (OCR 0.88, font read); rec-ZRNUmNecLm8 692s (OCR 0.94, ocr read); rec-I7lbQxahe_w 481s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d150"
+id = "d151"
 speaker = "player"
 expression = "happy"
 text = "Here, just keep these for later,|I hate to see a thirsty guard."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:41"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-ZO3Fg8GlItE 489s (OCR 0.99, ocr read); rec-DyoClblGcdY 186s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 693s (OCR 0.94, font read) shows 'Here, just keep these for later,|I hate to see a thirsty guard'; rec-I7lbQxahe_w 481s (OCR 0.99, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d151"
+id = "d152"
 speaker = "mesbox"
 text = "You hand two more beers to the guard.|He takes a sip of one, and then he drinks them both."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:44"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 491s (OCR 0.94, ocr read); rec-DyoClblGcdY 187s (OCR 0.82, font read); rec-ZRNUmNecLm8 694s (OCR 0.87, ocr read); rec-I7lbQxahe_w 483s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d152"
+id = "d153"
 speaker = "joe_916"
 expression = "confused"
 text = "Franksh, that wash just what I need to shtay on guard. No more beersh, I don't want to get drunk."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 493s (OCR 0.93, ocr read); rec-DyoClblGcdY 188s (OCR 1.00, font read); rec-ZRNUmNecLm8 696s (OCR 0.96, font read); rec-I7lbQxahe_w 484s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d153"
+id = "d154"
 speaker = "mesbox"
 text = "The guard is drunk, and no longer a problem."
 branch = "label,joe_beer"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:46"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 494s (OCR 0.90, ocr read); rec-DyoClblGcdY 191s (OCR 0.98, ocr read); rec-ZRNUmNecLm8 696s (OCR 0.84, ocr read); rec-I7lbQxahe_w 485s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d154"
+id = "d155"
 speaker = "player"
 expression = "neutral"
 text = "Tell me about the life of a guard."
@@ -1971,7 +2075,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d155"
+id = "d156"
 speaker = "joe_916"
 expression = "happy"
 text = "Well, the hours are good....."
@@ -1982,7 +2086,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d156"
+id = "d157"
 speaker = "joe_916"
 expression = "sad"
 text = ".... But most of those hours are a drag. If only I had spent more time in Knight school when I was a young boy. Maybe I wouldn't be here now, scared of Keli."
@@ -1993,7 +2097,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d157"
+id = "d158"
 speaker = "player"
 expression = "neutral"
 text = "What did you want to be when you were a boy?"
@@ -2003,7 +2107,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d158"
+id = "d159"
 speaker = "joe_916"
 expression = "bored"
 text = "Well, I loved to sit by the lake, with my toes in the water and shoot the fish with my bow and arrow."
@@ -2014,7 +2118,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d159"
+id = "d160"
 speaker = "player"
 expression = "confused"
 text = "That was a strange hobby for a little boy."
@@ -2025,7 +2129,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d160"
+id = "d161"
 speaker = "joe_916"
 expression = "happy"
 text = "It kept us from goblin hunting, which was what most boys did. What are you here for?"
@@ -2035,7 +2139,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d161"
+id = "d162"
 speaker = "player"
 expression = "happy"
 text = "Hey, chill out, I won't cause you trouble. I was just wondering what you do to relax."
@@ -2045,7 +2149,7 @@ sources = ["void-DraynorJailGuard"]
 status = "gap"
 
 [[dialogue]]
-id = "d162"
+id = "d163"
 speaker = "joe_916"
 expression = "neutral"
 text = "You never relax with these people, but it's a good career for a young man and some of the shouting I rather like."
@@ -2055,7 +2159,7 @@ sources = ["void-DraynorJailGuard"]
 status = "gap"
 
 [[dialogue]]
-id = "d163"
+id = "d164"
 speaker = "joe_916"
 expression = "angry"
 text = "RESISTANCE IS USELESS!"
@@ -2065,7 +2169,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d164"
+id = "d165"
 speaker = "player"
 expression = "happy"
 text = "So what do you buy with these great wages?"
@@ -2076,7 +2180,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d165"
+id = "d166"
 speaker = "joe_916"
 expression = "bored"
 text = "Really, after working here, there's only time for a drink or three. All us guards go to the same bar and drink ourselves stupid."
@@ -2087,7 +2191,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d166"
+id = "d167"
 speaker = "joe_916"
 expression = "happy"
 text = "It's what I enjoy these days, that fade into unconciousness. I can't resist the sight of a really cold beer."
@@ -2098,7 +2202,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d167"
+id = "d168"
 speaker = "player"
 expression = "happy"
 text = "Would you be interested in making a little more money?"
@@ -2108,7 +2212,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d168"
+id = "d169"
 speaker = "joe_916"
 expression = "angry"
 text = "WHAT?! Are you trying to bribe me? I may not be a great guard, but I am loyal. How DARE you try to bribe me!"
@@ -2118,7 +2222,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d169"
+id = "d170"
 speaker = "player"
 expression = "shock"
 text = "No, no, you've got the wrong idea, totally. I just wondered if you wanted some part-time bodyguard work."
@@ -2128,7 +2232,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d170"
+id = "d171"
 speaker = "joe_916"
 expression = "neutral"
 text = "Oh... sorry. No, I don't need money. As long as you were not offering me a bribe."
@@ -2138,7 +2242,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d171"
+id = "d172"
 speaker = "player"
 expression = "neutral"
 text = "I had better leave, I don't want trouble."
@@ -2148,7 +2252,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d172"
+id = "d173"
 speaker = "joe_916"
 expression = "happy"
 text = "Thanks, I appreciate that. Talking on duty can be punishable by having your mouth stitched up. These are tough people, no mistake."
@@ -2158,39 +2262,40 @@ sources = ["void-DarkMage"]
 status = "gap"
 
 [[dialogue]]
-id = "d173"
+id = "d174"
 speaker = "joe_916"
 expression = "neutral"
 text = "Hi, I'm Joe, door guard for Lady Keli."
 branch = "label,joe_prequest"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:85"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE"]
+note = "rec-ZO3Fg8GlItE 439s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d174"
+id = "d175"
 speaker = "player"
 expression = "quiz"
 text = "Hi, who are you guarding here?"
 branch = "label,joe_prequest"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:86"
-sources = ["void-Joe"]
-status = "gap"
+sources = ["void-Joe", "rec-ZO3Fg8GlItE"]
+note = "rec-ZO3Fg8GlItE 441s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d175"
+id = "d176"
 speaker = "joe_916"
 expression = "shifty"
 text = "Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard."
 branch = "label,joe_prequest"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:87"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE"]
+note = "rec-ZO3Fg8GlItE 442s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d176"
+id = "d177"
 speaker = "joe_916"
 expression = "confused"
 text = "Halt! Who goes there?"
@@ -2201,7 +2306,7 @@ note = "https://youtu.be/UHv5WzFKTsg?si=UAmcVfLQ5zi5_ngZ&t=657"
 status = "gap"
 
 [[dialogue]]
-id = "d177"
+id = "d178"
 speaker = "player"
 expression = "quiz"
 text = "Hello friend, I am just rescuing the prince, is that ok?"
@@ -2212,7 +2317,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d178"
+id = "d179"
 speaker = "joe_916"
 expression = "confused"
 text = "Thatsh a funny joke. You are lucky I am shober. Go in peace, friend."
@@ -2223,7 +2328,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d179"
+id = "d180"
 speaker = "joe_916"
 expression = "angry"
 text = "Halt! Who goes there? Friend or foe?"
@@ -2234,7 +2339,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d180"
+id = "d181"
 speaker = "player"
 expression = "neutral"
 text = "Hi friend, I am just checking out things here."
@@ -2244,7 +2349,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d181"
+id = "d182"
 speaker = "joe_916"
 expression = "shifty"
 text = "The Prince got away, I am in trouble. I better not talk to you, they are not sure I was drunk."
@@ -2254,7 +2359,7 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d182"
+id = "d183"
 speaker = "player"
 expression = "neutral"
 text = "I won't say anything, your secret is safe with me."
@@ -2264,48 +2369,51 @@ sources = ["void-Joe"]
 status = "gap"
 
 [[dialogue]]
-id = "d183"
+id = "d184"
 speaker = "player"
 expression = "happy"
 text = "Are you the famous Lady Keli? Leader of the toughest gang of mercenary killers around?"
 branch = "opnpc1,lady_keli"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:11"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-ZO3Fg8GlItE 238s (OCR 0.89, ocr read); rec-DyoClblGcdY 193s (OCR 0.91, ocr read); rec-ZRNUmNecLm8 703s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d184"
+id = "d185"
 speaker = "lady_keli"
 expression = "bored"
 text = "I am Keli, you have heard of me then?"
 branch = "opnpc1,lady_keli"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:12"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 241s (OCR 0.96, ocr read); rec-DyoClblGcdY 106s (OCR 0.97, ocr read); rec-ZRNUmNecLm8 666s (OCR 0.96, ocr read); rec-erDLHwe4XWw 374s (OCR 0.84, ocr read); rec-I7lbQxahe_w 298s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d185"
+id = "d186"
 speaker = "player"
 expression = "happy"
 text = "The great Lady Keli, of course I have heard of you. You are famous in RuneScape!"
 branch = "label,lady_keli_famous"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:16"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 245s (OCR 0.97, font read); rec-DyoClblGcdY 107s (OCR 0.86, font read); rec-erDLHwe4XWw 381s (OCR 0.93, font read); rec-I7lbQxahe_w 300s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d186"
+id = "d187"
 speaker = "lady_keli"
 expression = "happy"
 text = "That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail."
 branch = "label,lady_keli_famous"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:17"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-ZO3Fg8GlItE 246s (OCR 0.99, ocr read); rec-DyoClblGcdY 108s (OCR 0.89, font read) shows \"That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail\"; rec-ZRNUmNecLm8 364s (OCR 0.92, font read) shows \"That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail\"; rec-erDLHwe4XWw 384s (OCR 0.93, ocr read); rec-I7lbQxahe_w 301s (OCR 0.99, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d187"
+id = "d188"
 speaker = "player"
 expression = "neutral"
 text = "I have heard rumours that you kill people."
@@ -2315,7 +2423,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d188"
+id = "d189"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There's always someone ready to spread rumours.|I hear all sort of ridiculous things these days."
@@ -2325,7 +2433,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d189"
+id = "d190"
 speaker = "player"
 expression = "happy"
 text = "You must have trained a lot for this work."
@@ -2335,7 +2443,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d190"
+id = "d191"
 speaker = "lady_keli"
 expression = "angry"
 text = "I have used a sword since I was a small girl.|I stabbed three people before I was 6 years old."
@@ -2346,17 +2454,18 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d191"
+id = "d192"
 speaker = "player"
 expression = "neutral"
 text = "No I have never really heard of you."
 branch = "label,lady_keli_never"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:31"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 197s (OCR 0.96, font read) shows 'No I have never really heard of you'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d192"
+id = "d193"
 speaker = "lady_keli"
 expression = "shock"
 text = "You must be new to this land then. EVERYONE knows of Lady Keli and her prowess with the sword."
@@ -2367,7 +2476,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d193"
+id = "d194"
 speaker = "player"
 expression = "confused"
 text = "No, still doesn't ring a bell."
@@ -2377,7 +2486,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d194"
+id = "d195"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well, you know of me now. I will wring your neck if you do not show respect."
@@ -2388,7 +2497,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d195"
+id = "d196"
 speaker = "player"
 expression = "happy"
 text = "I should not disturb someone as tough as you, great lady."
@@ -2398,7 +2507,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d196"
+id = "d197"
 speaker = "lady_keli"
 expression = "neutral"
 text = "I need to do a lot of work, goodbye. When you get a little tougher, maybe I will give you a job."
@@ -2409,7 +2518,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d197"
+id = "d198"
 speaker = "player"
 expression = "neutral"
 text = "I do not show respect to killers and hoodlums."
@@ -2420,7 +2529,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d198"
+id = "d199"
 speaker = "lady_keli"
 expression = "angry"
 text = "You should, you really should. I am wealthy enough to place a bounty on your head. Or just remove your head myself. Now go, I am busy, too busy to fight a would-be hoodlum."
@@ -2431,7 +2540,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d199"
+id = "d200"
 speaker = "player"
 expression = "neutral"
 text = "I have heard a little, but I think Katrine is tougher."
@@ -2441,7 +2550,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d200"
+id = "d201"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well you can think that all you like. I know those blackarm cowards dare not leave the city. Out here, I am the toughest. You can tell them that! Now get out of my sight, before I call my guards."
@@ -2452,7 +2561,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d201"
+id = "d202"
 speaker = "player"
 expression = "neutral"
 text = "I think Katrine is still tougher."
@@ -2463,7 +2572,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d202"
+id = "d203"
 speaker = "lady_keli"
 expression = "angry"
 text = "Well you can think that all you like. I know those blackarm cowards dare not leave the city. Out here, I am the toughest. You can tell them that! Now get out of my sight, before I call my guards."
@@ -2474,68 +2583,73 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d203"
+id = "d204"
 speaker = "player"
 expression = "neutral"
-text = "What is your latest plan then? Of course, you need not go into specific details"
+text = "What is your latest plan then? Of course, you need not go into specific details."
 branch = "label,lady_keli_plan"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:57"
-sources = ["void-LadyKeli"]
-status = "gap"
-
-[[dialogue]]
-id = "d204"
-speaker = "lady_keli"
-expression = "neutral"
-text = "Well, I can tell you I have a valuable prisoner here in my cells."
-branch = "label,lady_keli_plan"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:58"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "void-LadyKeli", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 111s (OCR 0.80, ocr read); rec-ZRNUmNecLm8 368s (OCR 0.82, eye read) shows 'What is your latest plan then? Of course, you need not go into specific details.'; rec-erDLHwe4XWw 395s (OCR 0.90, eye read) shows 'What is your latest plan then? Of course, you need not go into specific details.'; rec-I7lbQxahe_w 307s (OCR 0.89, font read); fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'What is your latest plan then? Of course, you need not go into specific details'"
+status = "settled"
 
 [[dialogue]]
 id = "d205"
 speaker = "lady_keli"
 expression = "neutral"
-text = "I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now."
+text = "Well, I can tell you I have a valuable prisoner here in my cells."
 branch = "label,lady_keli_plan"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:59"
-sources = ["void-LadyKeli"]
-status = "gap"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:58"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 253s (OCR 1.00, font read); rec-DyoClblGcdY 112s (OCR 0.81, font read) shows 'Well, I can tell you I have a valuable prisoner here in my cells'; rec-erDLHwe4XWw 398s (OCR 0.96, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d206"
+speaker = "lady_keli"
+expression = "neutral"
+text = "I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now."
+branch = "label,lady_keli_plan"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:59"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 255s (OCR 0.96, font read); rec-DyoClblGcdY 113s (OCR 0.88, font read) shows \"I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now\"; rec-ZRNUmNecLm8 370s (OCR 0.90, font read); rec-erDLHwe4XWw 400s (OCR 0.85, ocr read); rec-I7lbQxahe_w 309s (OCR 0.97, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
+
+[[dialogue]]
+id = "d207"
 speaker = "player"
 expression = "neutral"
 text = "You must have been very skillful."
 branch = "label,lady_keli_skillful"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:63"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
-
-[[dialogue]]
-id = "d207"
-speaker = "lady_keli"
-expression = "neutral"
-text = "Yes. I did most of the work. We had to grab the Pr..."
-branch = "label,lady_keli_skillful"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:64"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 259s (OCR 1.00, ocr read); rec-DyoClblGcdY 133s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d208"
 speaker = "lady_keli"
 expression = "neutral"
-text = "Er, we had to grab him without his ten bodyguards noticing. It was a stroke of genius."
+text = "Yes. I did most of the work. We had to grab the Pr..."
 branch = "label,lady_keli_skillful"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:65"
-sources = ["void-LadyKeli"]
-status = "gap"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:64"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE"]
+note = "rec-ZO3Fg8GlItE 260s (OCR 0.87, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d209"
+speaker = "lady_keli"
+expression = "neutral"
+text = "Er, we had to grab him without his ten bodyguards noticing. It was a stroke of genius."
+branch = "label,lady_keli_skillful"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:65"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE"]
+note = "rec-ZO3Fg8GlItE 262s (OCR 0.93, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d210"
 speaker = "player"
 expression = "quiz"
 text = "Are you sure they will pay?"
@@ -2545,7 +2659,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d210"
+id = "d211"
 speaker = "lady_keli"
 expression = "neutral"
 text = "They will pay, or we will cut his hair off and send it to them."
@@ -2555,7 +2669,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d211"
+id = "d212"
 speaker = "player"
 expression = "quiz"
 text = "How about trying something tougher? Maybe cut his finger off?"
@@ -2565,47 +2679,51 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d212"
+id = "d213"
 speaker = "lady_keli"
 expression = "neutral"
 text = "That's a good idea, I could use talented people like you. I may call on you if I need work doing."
 branch = "label,lady_keli_pay"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:72"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 131s (OCR 0.83, font read) shows \"That's a good idea, I could use talented people like you. I may call on you if I need work doing\"; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d213"
+id = "d214"
 speaker = "player"
 expression = "neutral"
 text = "Can you be sure they will not try to get him out?"
 branch = "label,lady_keli_out"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:76"
-sources = ["void-LadyKeli"]
-status = "gap"
-
-[[dialogue]]
-id = "d214"
-speaker = "lady_keli"
-expression = "neutral"
-text = "There is no way to release him. The only key to the door is on a chain around my neck and the locksmith who made the lock died suddenly when he had finished."
-branch = "label,lady_keli_out"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:77"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 270s (OCR 0.89, ocr read); rec-ZRNUmNecLm8 373s (OCR 0.84, ocr read); rec-erDLHwe4XWw 415s (OCR 0.86, ocr read); rec-I7lbQxahe_w 314s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d215"
 speaker = "lady_keli"
 expression = "neutral"
-text = "There is not another key like this in the world."
+text = "There is no way to release him. The only key to the door is on a chain around my neck and the locksmith who made the lock died suddenly when he had finished."
 branch = "label,lady_keli_out"
-impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:78"
-sources = ["void-LadyKeli"]
-status = "gap"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:77"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 271s (OCR 0.94, ocr read); rec-erDLHwe4XWw 416s (OCR 0.85, ocr read); rec-I7lbQxahe_w 315s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d216"
+speaker = "lady_keli"
+expression = "neutral"
+text = "There is not another key like this in the world."
+branch = "label,lady_keli_out"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:78"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 274s (OCR 0.84, ocr read); rec-ZRNUmNecLm8 375s (OCR 0.94, ocr read); rec-erDLHwe4XWw 421s (OCR 0.93, ocr read); rec-I7lbQxahe_w 316s (OCR 1.00, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d217"
 speaker = "player"
 expression = "neutral"
 text = "That is a good way to keep secrets."
@@ -2615,7 +2733,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d217"
+id = "d218"
 speaker = "lady_keli"
 expression = "neutral"
 text = "It is the best way I know.|Dead men tell no tales."
@@ -2625,7 +2743,7 @@ sources = ["void-LadyKeli"]
 status = "gap"
 
 [[dialogue]]
-id = "d218"
+id = "d219"
 speaker = "player"
 expression = "neutral"
 text = "I am glad I know none of your secrets, Keli."
@@ -2636,36 +2754,39 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d219"
+id = "d220"
 speaker = "player"
 expression = "neutral"
 text = "Could I see the key please? Just for a moment. It would be something I can tell my grandchildren. When you are even more famous than you are now."
 branch = "label,lady_keli_key_please"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:87"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 279s (OCR 0.97, ocr read); rec-DyoClblGcdY 138s (OCR 0.97, font read); rec-erDLHwe4XWw 428s (OCR 0.90, ocr read); rec-I7lbQxahe_w 319s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d220"
+id = "d221"
 speaker = "lady_keli"
 expression = "happy"
 text = "As you put it that way I am sure you can see it. You cannot steal the key, it is on a Runite chain."
 branch = "label,lady_keli_key_please"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:88"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 280s (OCR 0.97, ocr read); rec-DyoClblGcdY 139s (OCR 0.94, font read) shows 'As you put it that way I am sure you can see it. You cannot steal the key, it is on a Runite chain'; rec-ZRNUmNecLm8 380s (OCR 0.84, font read); rec-erDLHwe4XWw 429s (OCR 0.92, ocr read); rec-I7lbQxahe_w 320s (OCR 0.90, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d221"
+id = "d222"
 speaker = "mesbox"
 text = "Keli shows you a small key on a strong looking chain."
 branch = "label,lady_keli_key_please"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:89"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 284s (OCR 0.98, ocr read); rec-DyoClblGcdY 140s (OCR 0.90, font read); rec-erDLHwe4XWw 435s (OCR 0.83, ocr read); rec-I7lbQxahe_w 323s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d222"
+id = "d223"
 speaker = "lady_keli"
 expression = "neutral"
 text = "There, run along now, I am very busy."
@@ -2676,57 +2797,61 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d223"
+id = "d224"
 speaker = "player"
 expression = "happy"
 text = "Could I touch the key a moment please?"
 branch = "label,lady_keli_touch_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:97"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 288s (OCR 1.00, ocr read); rec-ZRNUmNecLm8 386s (OCR 0.93, ocr read); rec-erDLHwe4XWw 440s (OCR 0.96, ocr read); rec-I7lbQxahe_w 326s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d224"
+id = "d225"
 speaker = "lady_keli"
 expression = "neutral"
 text = "Only for a moment then."
 branch = "label,lady_keli_touch_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:98"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 289s (OCR 1.00, ocr read); rec-DyoClblGcdY 143s (OCR 0.84, font read); rec-ZRNUmNecLm8 387s (OCR 1.00, font read); rec-erDLHwe4XWw 441s (OCR 1.00, ocr read); rec-I7lbQxahe_w 327s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d225"
+id = "d226"
 speaker = "mesbox"
 text = "You put a piece of your soft clay in your hand. As you touch the key, you take an imprint of it."
 branch = "label,lady_keli_touch_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:99"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 291s (OCR 1.00, ocr read); rec-DyoClblGcdY 144s (OCR 0.98, font read); rec-ZRNUmNecLm8 388s (OCR 0.96, font read); rec-erDLHwe4XWw 443s (OCR 0.93, ocr read); rec-I7lbQxahe_w 328s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d226"
+id = "d227"
 speaker = "player"
 expression = "happy"
 text = "Thank you so much, you are too kind, o great Keli."
 branch = "label,lady_keli_touch_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:102"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 293s (OCR 0.98, ocr read); rec-ZRNUmNecLm8 389s (OCR 0.82, font read); rec-erDLHwe4XWw 447s (OCR 0.95, ocr read); rec-I7lbQxahe_w 329s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d227"
+id = "d228"
 speaker = "lady_keli"
 expression = "neutral"
 text = "You are welcome, run along now, I am very busy."
 branch = "label,lady_keli_touch_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:103"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZO3Fg8GlItE 294s (OCR 0.96, ocr read); rec-ZRNUmNecLm8 391s (OCR 0.81, ocr read); rec-erDLHwe4XWw 450s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d228"
+id = "d229"
 speaker = "player"
 expression = "happy"
 text = "What are you waiting here for?"
@@ -2736,7 +2861,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d229"
+id = "d230"
 speaker = "leela_child"
 expression = "neutral"
 text = "That is no concern of yours, adventurer."
@@ -2746,7 +2871,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d230"
+id = "d231"
 speaker = "leela_child"
 expression = "happy"
 text = "Thank you, Al-Kharid will forever owe you for your help. I think that if there is ever anything that needs to be done, you will be someone they can rely on."
@@ -2756,26 +2881,28 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d231"
+id = "d232"
 speaker = "leela_child"
 expression = "neutral"
 text = "My father sent this key for you.|Be careful not to lose it."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:12"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-ZO3Fg8GlItE 341s (OCR 0.81, font read); rec-ZRNUmNecLm8 638s (OCR 0.86, font read) shows 'My father sent this key for you.|Be careful not to lose it'; rec-erDLHwe4XWw 573s (OCR 0.93, ocr read); rec-I7lbQxahe_w 364s (OCR 0.80, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d232"
+id = "d233"
 speaker = "mesbox"
 text = "Leela gives you a copy of the key to the prince's door."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:13"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 343s (OCR 1.00, ocr read); rec-erDLHwe4XWw 575s (OCR 0.91, ocr read); rec-I7lbQxahe_w 366s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d233"
+id = "d234"
 speaker = "player"
 expression = "sad"
 text = "I'm afraid I lost that key you gave me."
@@ -2785,10 +2912,10 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d234"
+id = "d235"
 speaker = "leela_child"
 expression = "angry"
-text = "Foolish <text_gender("
+text = "Foolish <text_gender(\"man\", \"woman\")>! A new key will cost 15 coins."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:19"
 sources = []
@@ -2796,7 +2923,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d235"
+id = "d236"
 speaker = "player"
 expression = "sad"
 text = "I haven't got 15 coins with me."
@@ -2806,7 +2933,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d236"
+id = "d237"
 speaker = "leela_child"
 expression = "neutral"
 text = "Then come back to me when you do."
@@ -2816,7 +2943,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d237"
+id = "d238"
 speaker = "player"
 expression = "neutral"
 text = "Here, I have 15 coins."
@@ -2826,7 +2953,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d238"
+id = "d239"
 speaker = "mesbox"
 text = "Leela gives you another key."
 branch = "label,leela_help"
@@ -2836,7 +2963,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d239"
+id = "d240"
 speaker = "leela_child"
 expression = "neutral"
 text = "Great! The guard is now harmless. Now you just need to use the rope on Keli to remove her. Then you can go in and give everything to the prince."
@@ -2847,7 +2974,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d240"
+id = "d241"
 speaker = "leela_child"
 expression = "neutral"
 text = "You should carry on, get in and rescue the prince. Keli is sharp, she won't stay tied up long."
@@ -2859,29 +2986,29 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d241"
+id = "d242"
 speaker = "leela_child"
 expression = "shifty"
 text = "Good, you have all the basic equipment. Next to deal with the guard on the door. He is talkative, try to find a weakness in him."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:37"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZRNUmNecLm8 641s (OCR 0.92, font read); rec-erDLHwe4XWw 577s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d242"
+id = "d243"
 speaker = "leela_child"
 expression = "neutral"
 text = "Ok now, you have all the basic equipment.|What are your plans to stop the guard interfering?"
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:39"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 442s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d243"
+id = "d244"
 speaker = "player"
 expression = "neutral"
 text = "I haven't spoken to him yet."
@@ -2891,7 +3018,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d244"
+id = "d245"
 speaker = "leela_child"
 expression = "neutral"
 text = "Well, speaking to him may find a weakness he has.|See if there's something that could stop him bothering us."
@@ -2901,7 +3028,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d245"
+id = "d246"
 speaker = "player"
 expression = "neutral"
 text = "I was going to attack him."
@@ -2911,7 +3038,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d246"
+id = "d247"
 speaker = "leela_child"
 expression = "bored"
 text = "I don't think you should. If you do the rest of the gang and Keli would attack you. The door guard should be removed first, to make it easy."
@@ -2921,27 +3048,29 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d247"
+id = "d248"
 speaker = "player"
 expression = "neutral"
 text = "I hoped to get him drunk."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:48"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 446s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d248"
+id = "d249"
 speaker = "leela_child"
 expression = "neutral"
 text = "Well, that's possible. These guards do like a drink.|I would think it will take at least 3 beers to do it well.|You would probably have to do it all at the same time too.|The effects of the local beer wear off quickly."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:49"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 447s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d249"
+id = "d250"
 speaker = "player"
 expression = "neutral"
 text = "Maybe I could bribe him to leave."
@@ -2951,7 +3080,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d250"
+id = "d251"
 speaker = "leela_child"
 expression = "shifty"
 text = "You could try. I don't think the emir will pay anything towards it. And we did bribe one of their guards once."
@@ -2961,7 +3090,7 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d251"
+id = "d252"
 speaker = "leela_child"
 expression = "shifty"
 text = "Keli killed him in front of the other guards, as a deterrent. It would probably take a lot of gold."
@@ -2971,57 +3100,62 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d252"
+id = "d253"
 speaker = "leela_child"
 expression = "neutral"
 text = "Good luck with the guard. When the guard is out you can tie up Keli."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:55"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-I7lbQxahe_w"]
+note = "rec-I7lbQxahe_w 449s (OCR 0.97, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d253"
+id = "d254"
 speaker = "player"
 expression = "neutral"
 text = "I am here to help you free the prince."
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:57"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 344s (OCR 0.96, font read); rec-ZRNUmNecLm8 407s (OCR 0.93, font read); rec-erDLHwe4XWw 474s (OCR 0.93, ocr read); rec-I7lbQxahe_w 254s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d254"
+id = "d255"
 speaker = "leela_child"
 expression = "neutral"
 text = "Your employment is known to me. Now, do you know all that we need to make the break?"
 branch = "label,leela_help"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:58"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 345s (OCR 1.00, ocr read); rec-DyoClblGcdY 40s (OCR 0.86, ocr read); rec-ZRNUmNecLm8 409s (OCR 0.86, ocr read); rec-I7lbQxahe_w 369s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d255"
+id = "d256"
 speaker = "player"
 expression = "quiz"
 text = "I must make a disguise. What do you suggest?"
 branch = "label,leela_disguise"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:64"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 45s (OCR 0.92, ocr read); rec-ZRNUmNecLm8 172s (OCR 0.95, ocr read); rec-I7lbQxahe_w 133s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d256"
+id = "d257"
 speaker = "leela_child"
 expression = "bored"
 text = "Only the lady Keli, can wander about outside the jail. The guards will shoot to kill if they see the prince out so we need a disguise good enough to fool them at a distance."
 branch = "label,leela_disguise"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:65"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-DyoClblGcdY", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 46s (OCR 0.87, font read); rec-ZRNUmNecLm8 173s (OCR 0.80, font read) shows 'Only the lady Keli, can wander about outside the jail. The guards will shoot to kill if they see the prince out so we need a disguise good enough to fool them at a distance'; rec-I7lbQxahe_w 135s (OCR 0.94, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d257"
+id = "d258"
 speaker = "leela_child"
 expression = "neutral"
 text = "The wig you have got, well done."
@@ -3031,37 +3165,40 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d258"
+id = "d259"
 speaker = "leela_child"
 expression = "neutral"
 text = "You need a wig, maybe made from wool. If you find someone who can work with wool ask them about it. There's a witch nearby who may be able to help you dye it."
 branch = "label,leela_disguise"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:69"
-sources = ["void-Leela"]
-status = "gap"
-
-[[dialogue]]
-id = "d259"
-speaker = "leela_child"
-expression = "neutral"
-text = "You have got the skirt, good."
-branch = "label,leela_disguise"
-impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:73"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 49s (OCR 0.88, font read) shows \"You need a wig, maybe made from wool. If you find someone who can work with wool ask them about it. There's a witch nearby who may be able to help you dye it\"; rec-ZRNUmNecLm8 174s (OCR 0.86, font read); rec-I7lbQxahe_w 136s (OCR 0.97, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d260"
 speaker = "leela_child"
 expression = "neutral"
-text = "You will need to get a pink skirt, same as Keli's."
+text = "You have got the skirt, good."
 branch = "label,leela_disguise"
-impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:75"
-sources = ["void-Leela"]
-status = "gap"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:73"
+sources = ["void-Leela", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 52s (OCR 0.87, font read) shows 'You have got the skirt, good'; rec-I7lbQxahe_w 138s (OCR 1.00, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d261"
+speaker = "leela_child"
+expression = "neutral"
+text = "You will need to get a pink skirt, same as Keli's."
+branch = "label,leela_disguise"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:75"
+sources = ["void-Leela", "rec-ZRNUmNecLm8"]
+note = "rec-ZRNUmNecLm8 175s (OCR 0.88, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d262"
 speaker = "leela_child"
 expression = "neutral"
 text = "You have the skin paint, well done.|I thought you would struggle to make that."
@@ -3071,17 +3208,18 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d262"
+id = "d263"
 speaker = "leela_child"
 expression = "neutral"
 text = "We still need something to colour the Prince's skin lighter. There's a witch close to here. She knows about many things. She may know some way to make the skin lighter."
 branch = "label,leela_disguise"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:81"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 53s (OCR 0.82, ocr read); rec-I7lbQxahe_w 139s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d263"
+id = "d264"
 speaker = "leela_child"
 expression = "neutral"
 text = "You do have everything for the disguise."
@@ -3092,7 +3230,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d264"
+id = "d265"
 speaker = "leela_child"
 expression = "shifty"
 text = "You have rope I see, to tie up Keli.  That will be the most dangerous part of the plan."
@@ -3102,98 +3240,106 @@ sources = ["void-Leela"]
 status = "gap"
 
 [[dialogue]]
-id = "d265"
+id = "d266"
 speaker = "leela_child"
 expression = "shifty"
-text = "You will still need some rope to tie up Keli, of course. I heard that there was a good rope maker around here..."
+text = "You will still need some rope to tie up Keli, of course. I heard that there's a good rope maker around here."
 branch = "label,leela_disguise"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:91"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZRNUmNecLm8", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 56s (OCR 0.86, eye read) shows \"You will still need some rope to tie up Keli, of course. I heard that there's a good rope maker around here\"; rec-ZRNUmNecLm8 177s (OCR 0.83, eye read) shows \"You will still need some rope to tie up Keli, of course. I heard that there's a good rope maker around here.\"; fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'You will still need some rope to tie up Keli, of course. I heard that there was a good rope maker around here...', which no source shows"
+status = "settled"
 
 [[dialogue]]
-id = "d266"
+id = "d267"
 speaker = "player"
 expression = "neutral"
 text = "I need to get the key made."
 branch = "label,leela_need_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:96"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 59s (OCR 0.94, font read) shows 'I need to get the key made'; rec-ZRNUmNecLm8 430s (OCR 1.00, font read); rec-erDLHwe4XWw 293s (OCR 0.96, font read); rec-I7lbQxahe_w 145s (OCR 1.00, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d267"
+id = "d268"
 speaker = "leela_child"
 expression = "neutral"
 text = "Yes, that is most important.  There is no way you can get the real key. It is on a chain around Keli's neck. Almost impossible to steal."
 branch = "label,leela_need_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:97"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-ZRNUmNecLm8 182s (OCR 0.80, font read) shows \"Yes, that is most important.  There is no way you can get the real key. It is on a chain around Keli's neck. Almost impossible to steal\"; rec-erDLHwe4XWw 481s (OCR 0.86, ocr read); rec-I7lbQxahe_w 146s (OCR 0.81, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d268"
+id = "d269"
 speaker = "leela_child"
 expression = "shifty"
 text = "Get some soft clay and get her to show you the key somehow. Then take the print, with bronze, to my father."
 branch = "label,leela_need_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:98"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 61s (OCR 0.91, font read) shows 'Get some soft clay and get her to show you the key somehow. Then take the print, with bronze, to my father'; rec-ZRNUmNecLm8 183s (OCR 0.83, font read); rec-erDLHwe4XWw 298s (OCR 0.83, ocr read); rec-I7lbQxahe_w 149s (OCR 0.98, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d269"
+id = "d270"
 speaker = "player"
 expression = "neutral"
 text = "What can I do with the guards?"
 branch = "label,leela_guards"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:102"
-sources = ["void-Leela"]
-status = "gap"
-
-[[dialogue]]
-id = "d270"
-speaker = "leela_child"
-expression = "bored"
-text = "Most of the guards will be easy. The disguise will get past them. The only guard who will be a problem will be the one at the door."
-branch = "label,leela_guards"
-impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:103"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZRNUmNecLm8 424s (OCR 0.87, ocr read); rec-erDLHwe4XWw 306s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d271"
 speaker = "leela_child"
 expression = "bored"
-text = "We can discuss this more when you have the rest of the escape kit."
+text = "Most of the guards will be easy. The disguise will get past them. The only guard who will be a problem will be the one at the door."
 branch = "label,leela_guards"
-impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:104"
-sources = ["void-Leela"]
-status = "gap"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:103"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZRNUmNecLm8 425s (OCR 0.81, font read); rec-erDLHwe4XWw 307s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d272"
+speaker = "leela_child"
+expression = "bored"
+text = "We can discuss this more when you have the rest of the escape kit."
+branch = "label,leela_guards"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:104"
+sources = ["void-Leela", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+note = "rec-ZRNUmNecLm8 427s (OCR 0.93, font read); rec-erDLHwe4XWw 312s (OCR 0.91, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d273"
 speaker = "player"
 expression = "neutral"
 text = "I will go and get the rest of the escape equipment."
 branch = "label,leela_rest_escape"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:108"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 65s (OCR 0.87, font read); rec-ZRNUmNecLm8 187s (OCR 0.86, font read) shows 'I will go and get the rest of the escape equipment'; rec-erDLHwe4XWw 317s (OCR 0.83, ocr read); rec-I7lbQxahe_w 152s (OCR 0.90, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d273"
+id = "d274"
 speaker = "leela_child"
 expression = "shifty"
 text = "Good, I shall await your return with everything."
 branch = "label,leela_rest_escape"
 impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:109"
-sources = ["void-Leela"]
-status = "gap"
+sources = ["void-Leela", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-DyoClblGcdY 66s (OCR 0.82, font read); rec-ZRNUmNecLm8 188s (OCR 0.82, ocr read); rec-erDLHwe4XWw 492s (OCR 0.88, ocr read); rec-I7lbQxahe_w 153s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d274"
+id = "d275"
 speaker = "ned"
 expression = "happy"
 text = "Well done!"
@@ -3205,10 +3351,10 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d275"
+id = "d276"
 speaker = "ned"
 expression = "happy"
-text = "Why, hello there, <text_gender("
+text = "Why, hello there, <text_gender(\"lad\", \"lass\")>. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
 branch = "label,standard_ned"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:33"
 sources = ["rec-unknown-2011-04-22"]
@@ -3216,29 +3362,72 @@ note = "2011-04-22 recording (YouTube I7lbQxahe_w): see prince_fix_2011 in the c
 status = "single"
 
 [[dialogue]]
-id = "d276"
-speaker = "player"
-expression = "quiz"
-text = "Ned, could you make other things from wool?"
-branch = "label,ned_other_things"
-impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:59"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
-
-[[dialogue]]
 id = "d277"
-speaker = "ned"
-expression = "happy"
-text = "I am sure I can. What are you thinking of?"
-branch = "label,ned_other_things"
-impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:60"
+speaker = "choice"
+text = "You're a sailor? Could you take me to Crandor? | Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:40"
 sources = []
+note = "menu title 'Choose an option:'"
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
 id = "d278"
+speaker = "choice"
+text = "Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:42"
+sources = []
+note = "menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d279"
+speaker = "choice"
+text = "You're a sailor? Could you take me to Crandor? | Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:46"
+sources = []
+note = "menu title 'Choose an option:'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d280"
+speaker = "choice"
+text = "Yes, I would like some rope. | No thanks, Ned, I don't need any."
+branch = "label,standard_ned"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:48"
+sources = ["void-Ned"]
+note = "menu title 'Choose an option:'"
+status = "gap"
+
+[[dialogue]]
+id = "d281"
+speaker = "player"
+expression = "quiz"
+text = "Ned, could you make other things from wool?"
+branch = "label,ned_other_things"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:59"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 171s (OCR 0.88, ocr read); rec-DyoClblGcdY 73s (OCR 0.89, ocr read); rec-erDLHwe4XWw 193s (OCR 0.92, ocr read); rec-I7lbQxahe_w 213s (OCR 0.87, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d282"
+speaker = "ned"
+expression = "happy"
+text = "I am sure I can. What are you thinking of?"
+branch = "label,ned_other_things"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:60"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw"]
+note = "rec-ZO3Fg8GlItE 173s (OCR 0.97, ocr read); rec-DyoClblGcdY 74s (OCR 0.89, ocr read); rec-erDLHwe4XWw 194s (OCR 0.88, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d283"
 speaker = "player"
 expression = "neutral"
 text = "Yes, I would like some rope."
@@ -3248,18 +3437,18 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d279"
+id = "d284"
 speaker = "ned"
 expression = "happy"
 text = "Well, I can sell you some rope for 15 coins.|Or I can be making you some if you gets me 4 balls of wool.|I strands them together I does, makes em strong."
 branch = "label,ned_start_rope_purchase"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:65"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 90s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d280"
+id = "d285"
 speaker = "mesbox"
 text = "You don't have enough coins to buy any rope!"
 branch = "label,ned_rope"
@@ -3268,47 +3457,50 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d281"
+id = "d286"
 speaker = "player"
 expression = "neutral"
 text = "Okay, please sell me some rope."
 branch = "label,ned_rope"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:77"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+note = "rec-DyoClblGcdY 95s (OCR 0.90, ocr read); rec-ZRNUmNecLm8 216s (OCR 0.80, font read) shows 'Okay, please sell me some rope'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d282"
+id = "d287"
 speaker = "ned"
 expression = "happy"
 text = "There you go, finest rope in RuneScape."
 branch = "label,ned_rope"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:78"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-DyoClblGcdY"]
+note = "rec-DyoClblGcdY 96s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d283"
+id = "d288"
 speaker = "mesbox"
 text = "You hand Ned 15 coins.|Ned gives you a coil of rope."
 branch = "label,ned_rope"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:79"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-ZRNUmNecLm8"]
+note = "rec-ZRNUmNecLm8 219s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d284"
+id = "d289"
 speaker = "player"
 expression = "neutral"
 text = "No thanks, Ned, I don't need any."
 branch = "label,ned_decline_rope"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:84"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-erDLHwe4XWw"]
+note = "rec-erDLHwe4XWw 541s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d285"
+id = "d290"
 speaker = "ned"
 expression = "neutral"
 text = "Well, old Neddy is always here if you do.|Tell your friends. I can always be using the business."
@@ -3318,7 +3510,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d286"
+id = "d291"
 speaker = "player"
 expression = "neutral"
 text = "I will go and get some wool."
@@ -3328,7 +3520,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d287"
+id = "d292"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, you do that.|Remember, it takes 4 balls of wool to make strong rope."
@@ -3339,7 +3531,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d288"
+id = "d293"
 speaker = "player"
 expression = "neutral"
 text = "That's a little more than I want to pay."
@@ -3349,7 +3541,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d289"
+id = "d294"
 speaker = "ned"
 expression = "bored"
 text = "Well, if you ever need rope that's the price. Sorry.|An old sailor needs money for a little drop o' rum."
@@ -3359,7 +3551,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d290"
+id = "d295"
 speaker = "player"
 expression = "neutral"
 text = "I have some balls of wool.|Could you make me some rope?"
@@ -3369,7 +3561,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d291"
+id = "d296"
 speaker = "ned"
 expression = "happy"
 text = "Sure I can."
@@ -3379,7 +3571,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d292"
+id = "d297"
 speaker = "mesbox"
 text = "You hand over 4 balls of wool.|Ned gives you a coil of rope."
 branch = "label,ned_have_wool"
@@ -3389,7 +3581,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d293"
+id = "d298"
 speaker = "player"
 expression = "neutral"
 text = "Could you knit me a sweater?"
@@ -3399,7 +3591,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d294"
+id = "d299"
 speaker = "ned"
 expression = "angry"
 text = "Do I look like a member of a sewing circle?|Be off wi' you. I have fought monsters that would turn your hair blue."
@@ -3409,7 +3601,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d295"
+id = "d300"
 speaker = "ned"
 expression = "angry"
 text = "I don't need to be laughed at just 'cos I am getting a bit old."
@@ -3420,7 +3612,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d296"
+id = "d301"
 speaker = "player"
 expression = "quiz"
 text = "Could you repair the arrow holes in the back of my shirt?"
@@ -3430,7 +3622,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d297"
+id = "d302"
 speaker = "ned"
 expression = "neutral"
 text = "Ah yes, it's a tough world these days.|There's a few brave enough to attack from 10 metres away."
@@ -3441,7 +3633,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d298"
+id = "d303"
 speaker = "mesbox"
 text = "Ned pulls out a needle and attacks your shirt."
 branch = "label,ned_arrow_holes"
@@ -3450,7 +3642,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d299"
+id = "d304"
 speaker = "ned"
 expression = "happy"
 text = "There you go, good as new."
@@ -3460,7 +3652,7 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d300"
+id = "d305"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned. Maybe next time they will attack me face to face."
@@ -3470,29 +3662,29 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d301"
+id = "d306"
 speaker = "player"
 expression = "quiz"
 text = "How about some sort of a wig?"
 branch = "label,ned_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:115"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 176s (OCR 1.00, ocr read); rec-erDLHwe4XWw 199s (OCR 0.84, ocr read); rec-I7lbQxahe_w 219s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d302"
+id = "d307"
 speaker = "ned"
 expression = "happy"
 text = "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
 branch = "label,ned_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:116"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 177s (OCR 0.93, ocr read); rec-ZRNUmNecLm8 249s (OCR 0.85, ocr read); rec-I7lbQxahe_w 220s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d303"
+id = "d308"
 speaker = "player"
 expression = "happy"
 text = "Great, I will get some. I think a wig would be useful."
@@ -3502,68 +3694,71 @@ sources = ["void-Ned"]
 status = "gap"
 
 [[dialogue]]
-id = "d304"
+id = "d309"
 speaker = "player"
 expression = "neutral"
 text = "I have that now. Please, make me a wig."
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:124"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 180s (OCR 0.87, font read); rec-DyoClblGcdY 79s (OCR 0.91, font read) shows 'I have that now. Please, make me a wig'; rec-ZRNUmNecLm8 252s (OCR 0.86, font read); rec-erDLHwe4XWw 205s (OCR 0.91, ocr read); rec-I7lbQxahe_w 224s (OCR 0.85, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d305"
+id = "d310"
 speaker = "ned"
 expression = "neutral"
 text = "Okay, I will have a go."
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:125"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 182s (OCR 0.89, ocr read); rec-DyoClblGcdY 80s (OCR 0.88, font read) shows 'Okay, I will have a go'; rec-erDLHwe4XWw 206s (OCR 0.84, ocr read); rec-I7lbQxahe_w 225s (OCR 0.85, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d306"
+id = "d311"
 speaker = "mesbox"
 text = "You hand Ned 3 balls of wool. Ned works with the wool.|His hands move with a speed you couldn't imagine."
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:126"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 183s (OCR 0.91, ocr read); rec-DyoClblGcdY 81s (OCR 0.93, font read); rec-erDLHwe4XWw 208s (OCR 0.87, ocr read); rec-I7lbQxahe_w 226s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d307"
+id = "d312"
 speaker = "ned"
 expression = "happy"
 text = "Here you go, how's that for a quick effort?|Not bad I think!"
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:130"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 185s (OCR 0.90, font read); rec-DyoClblGcdY 82s (OCR 0.92, eye read); rec-ZRNUmNecLm8 257s (OCR 0.93, font read); rec-erDLHwe4XWw 210s (OCR 0.91, font read); rec-I7lbQxahe_w 229s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d308"
+id = "d313"
 speaker = "mesbox"
 text = "Ned gives you a pretty good wig."
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:131"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 186s (OCR 1.00, font read); rec-DyoClblGcdY 83s (OCR 0.84, ocr read); rec-erDLHwe4XWw 213s (OCR 0.90, ocr read); rec-I7lbQxahe_w 230s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d309"
+id = "d314"
 speaker = "player"
 expression = "neutral"
 text = "Thanks Ned! There's more to you than meets the eye."
 branch = "label,ned_make_wig"
 impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:132"
-sources = ["void-Ned"]
-status = "gap"
+sources = ["void-Ned", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 188s (OCR 0.95, ocr read); rec-DyoClblGcdY 84s (OCR 1.00, ocr read); rec-ZRNUmNecLm8 260s (OCR 0.90, ocr read); rec-erDLHwe4XWw 216s (OCR 1.00, ocr read); rec-I7lbQxahe_w 231s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d310"
+id = "d315"
 speaker = "player"
 expression = "neutral"
 text = "I will come back when I need you to make me one."
@@ -3574,7 +3769,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d311"
+id = "d316"
 speaker = "player"
 expression = "quiz"
 text = "You're a sailor? Could you take me to the island of Crandor?"
@@ -3585,7 +3780,7 @@ note = "Dragon Slayer's Ned as the 2011-05-04 recording has him (YouTube mYqjoMQ
 status = "single"
 
 [[dialogue]]
-id = "d312"
+id = "d317"
 speaker = "ned"
 expression = "sad"
 text = "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
@@ -3596,7 +3791,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d313"
+id = "d318"
 speaker = "ned"
 expression = "quiz"
 text = "Sorry, where was it you said you wanted to go?"
@@ -3607,7 +3802,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d314"
+id = "d319"
 speaker = "player"
 expression = "neutral"
 text = "To the island of Crandor."
@@ -3618,7 +3813,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d315"
+id = "d320"
 speaker = "ned"
 expression = "shock"
 text = "Crandor?"
@@ -3629,7 +3824,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d316"
+id = "d321"
 speaker = "ned"
 expression = "neutral"
 text = "But... It would be a chance to sail a ship once more. I'd sail anywhere if it was a chance to sail again."
@@ -3640,7 +3835,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d317"
+id = "d322"
 speaker = "ned"
 expression = "sad"
 text = "Then again, no captain in his right mind would sail to that island..."
@@ -3651,7 +3846,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d318"
+id = "d323"
 speaker = "ned"
 expression = "happy"
 text = "Ah, you only live once! I'll do it!"
@@ -3662,7 +3857,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d319"
+id = "d324"
 speaker = "ned"
 expression = "quiz"
 text = "So, where's your ship?"
@@ -3673,7 +3868,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d320"
+id = "d325"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -3685,7 +3880,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d321"
+id = "d326"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -3696,7 +3891,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d322"
+id = "d327"
 speaker = "player"
 expression = "happy"
 text = "I fixed her up!"
@@ -3707,7 +3902,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d323"
+id = "d328"
 speaker = "ned"
 expression = "happy"
 text = "You did? Excellent!"
@@ -3718,7 +3913,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d324"
+id = "d329"
 speaker = "ned"
 expression = "neutral"
 text = "Just show me the map and we can get ready to go!"
@@ -3729,7 +3924,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d325"
+id = "d330"
 speaker = "player"
 expression = "neutral"
 text = "It's the Lady Lumbridge, in Port Sarim."
@@ -3741,7 +3936,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d326"
+id = "d331"
 speaker = "ned"
 expression = "neutral"
 text = "That old pile of junk? Last I heard, she wasn't seaworthy."
@@ -3752,7 +3947,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d327"
+id = "d332"
 speaker = "player"
 expression = "neutral"
 text = "Yes, good point. I'd better go and fix her up."
@@ -3764,7 +3959,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d328"
+id = "d333"
 speaker = "player"
 expression = "neutral"
 text = "Well, I don't actually have a ship yet."
@@ -3776,7 +3971,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d329"
+id = "d334"
 speaker = "ned"
 expression = "neutral"
 text = "Ah, well. Let me know when you do. The place to look would be Port Sarim."
@@ -3788,7 +3983,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d330"
+id = "d335"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -3799,7 +3994,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d331"
+id = "d336"
 speaker = "choice"
 text = "So are you going to take me to Crandor Island now then? | So are you still up to sailing this ship?"
 branch = "label,ned_dragon_slayer_hired"
@@ -3809,7 +4004,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d332"
+id = "d337"
 speaker = "player"
 expression = "quiz"
 text = "So are you going to take me to Crandor island now then?"
@@ -3821,7 +4016,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d333"
+id = "d338"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word!"
@@ -3833,7 +4028,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d334"
+id = "d339"
 speaker = "ned"
 expression = "quiz"
 text = "So where's your ship?"
@@ -3844,7 +4039,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d335"
+id = "d340"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word! I'll meet you on board the Lady Lumbridge in Port Sarim."
@@ -3855,7 +4050,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d336"
+id = "d341"
 speaker = "ned"
 expression = "neutral"
 text = "Ok, show me the map and we'll set sail now."
@@ -3866,7 +4061,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d337"
+id = "d342"
 speaker = "player"
 expression = "quiz"
 text = "So are you still up to sailing this ship?"
@@ -3877,7 +4072,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d338"
+id = "d343"
 speaker = "ned"
 expression = "neutral"
 text = "I said I would and old Ned is a man of his word!"
@@ -3889,7 +4084,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d339"
+id = "d344"
 speaker = "ned"
 expression = "neutral"
 text = "Hello there lad."
@@ -3900,7 +4095,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d340"
+id = "d345"
 speaker = "player"
 expression = "confused"
 text = "How did you get back from Crandor?"
@@ -3912,7 +4107,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d341"
+id = "d346"
 speaker = "ned"
 expression = "neutral"
 text = "I got towed back by a passing friendly whale."
@@ -3923,7 +4118,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d342"
+id = "d347"
 speaker = "ned"
 expression = "quiz"
 text = "Anyway, would you like me to make some rope while you're here?"
@@ -3934,7 +4129,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d343"
+id = "d348"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -3944,7 +4139,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d344"
+id = "d349"
 speaker = "choice"
 text = "Can you take me to Crandor again? | Yes, I would like some rope. | No thanks Ned, I don't need any."
 branch = "label,ned_dragon_slayer_back_in_draynor_after_visiting_crandor"
@@ -3954,7 +4149,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d345"
+id = "d350"
 speaker = "player"
 expression = "quiz"
 text = "Can you take me to Crandor again?"
@@ -3965,7 +4160,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d346"
+id = "d351"
 speaker = "ned"
 expression = "neutral"
 text = "Aye, that I could. I'll meet you at the Port Sarim docks again. I'll try to steer a little better this time!"
@@ -3976,7 +4171,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d347"
+id = "d352"
 speaker = "player"
 expression = "neutral"
 text = "Here you go."
@@ -3988,7 +4183,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d348"
+id = "d353"
 speaker = "objbox"
 text = "You hand the map to Ned."
 branch = "label,give_map_to_ned"
@@ -3998,7 +4193,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d349"
+id = "d354"
 speaker = "ned"
 expression = "happy"
 text = "Excellent! I'll meet you at the ship, then."
@@ -4009,7 +4204,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d350"
+id = "d355"
 speaker = "prince_ali"
 expression = "neutral"
 text = "I owe you my life for that escape.|You cannot help me this time, they know who you are.|Go in peace, friend of Al-Kharid."
@@ -4019,79 +4214,86 @@ sources = ["void-PrinceAli"]
 status = "gap"
 
 [[dialogue]]
-id = "d351"
+id = "d356"
 speaker = "player"
 expression = "happy"
-text = "Prince, I come to rescue you"
+text = "Prince, I come to rescue you."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:9"
-sources = ["rec-unknown-2011-04-22"]
-note = "2011-04-22 recording (509.2-518.9s)."
-status = "single"
+sources = ["rec-ZO3Fg8GlItE", "rec-unknown-2011-04-22", "rec-I7lbQxahe_w"]
+note = "2011-04-22 recording (509.2-518.9s).; rec-ZO3Fg8GlItE 521s (OCR 1.00, eye read) shows 'Prince, I come to rescue you.'; rec-I7lbQxahe_w 509s (OCR 0.81, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'Prince, I come to rescue you'"
+status = "settled"
 
 [[dialogue]]
-id = "d352"
+id = "d357"
 speaker = "prince_ali"
 expression = "neutral"
 text = "That is very very kind of you, how do I get out?"
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:10"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 523s (OCR 0.95, ocr read); rec-DyoClblGcdY 209s (OCR 0.81, ocr read); rec-I7lbQxahe_w 510s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d353"
+id = "d358"
 speaker = "player"
 expression = "happy"
 text = "With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:11"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+note = "rec-ZO3Fg8GlItE 524s (OCR 0.91, ocr read); rec-ZRNUmNecLm8 719s (OCR 0.90, font read) shows 'With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long'; rec-I7lbQxahe_w 512s (OCR 0.83, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d354"
+id = "d359"
 speaker = "player"
 expression = "neutral"
 text = "Take this disguise, and this key."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:13"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 525s (OCR 0.94, font read); rec-ZRNUmNecLm8 721s (OCR 0.81, font read); rec-I7lbQxahe_w 514s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d355"
+id = "d360"
 speaker = "mesbox"
 text = "You hand the disguise and the key to the prince."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:14"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+note = "rec-ZO3Fg8GlItE 527s (OCR 0.94, ocr read); rec-DyoClblGcdY 212s (OCR 0.85, font read) shows 'You hand the disguise and the key to the prince'; rec-ZRNUmNecLm8 722s (OCR 0.80, ocr read); rec-I7lbQxahe_w 515s (OCR 0.99, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d356"
+id = "d361"
 speaker = "player"
 expression = "happy"
 text = "Go to Leela, she is close to here."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:22"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 528s (OCR 0.98, font read); rec-ZRNUmNecLm8 724s (OCR 0.90, font read); rec-I7lbQxahe_w 517s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d357"
+id = "d362"
 speaker = "mesbox"
 text = "The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free."
 branch = "label,prince_rescue"
 impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:24"
-sources = ["void-PrinceAli"]
-status = "gap"
+sources = ["void-PrinceAli", "rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 530s (OCR 0.89, ocr read); rec-I7lbQxahe_w 519s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d358"
+id = "d363"
 speaker = "mesbox"
 text = "You overpower Keli, tie her up, and put her in a cupboard."
 branch = "opnpcu,lady_keli"
 impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:27"
-sources = ["void-LadyKeli"]
-status = "gap"
+sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w"]
+note = "rec-ZO3Fg8GlItE 507s (OCR 0.85, ocr read); rec-I7lbQxahe_w 495s (OCR 0.94, ocr read)"
+status = "settled"

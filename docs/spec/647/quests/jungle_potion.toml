@@ -255,6 +255,17 @@ status = "gap"
 
 [[dialogue]]
 id = "d002"
+speaker = "choice"
+text = "Yes, I'll enter the cave. | No thanks, I'll give it a miss."
+branch = "oploc2,pothole_cave_entrance"
+impl = "content/647/scripts/quests/quest_junglepotion/scripts/quest_junglepotion.rs2:56"
+sources = []
+note = "menu title 'Would you like to enter the caves?'"
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d003"
 speaker = "mesbox"
 text = "You decide to enter the caves. You climb down several steep rock faces into the cavern below."
 branch = "oploc2,pothole_cave_entrance"
@@ -264,7 +275,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d003"
+id = "d004"
 speaker = "mesbox"
 text = "You decide to stay where you are!"
 branch = "oploc2,pothole_cave_entrance"
@@ -273,7 +284,7 @@ sources = ["void-Karamja"]
 status = "gap"
 
 [[dialogue]]
-id = "d004"
+id = "d005"
 speaker = "mesbox"
 text = "You attempt to climb the rocks back out."
 branch = "oploc1,jp_caverocksout"
@@ -282,7 +293,7 @@ sources = ["void-Karamja"]
 status = "gap"
 
 [[dialogue]]
-id = "d005"
+id = "d006"
 speaker = "objbox"
 text = "You find a herb, but you have no place to store it in your inventory."
 branch = "proc,junglepotion_pick_herb"
@@ -292,7 +303,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d006"
+id = "d007"
 speaker = "objbox"
 text = "You find a herb."
 branch = "proc,junglepotion_pick_herb"

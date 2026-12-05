@@ -15,6 +15,7 @@ seen is the text the video shows, and read says how its exact form was settled:
   font  - out/endings.tsv (font_check.py) read the ending
   eye   - <work>/reads.tsv, written by a person looking at the crop: label<TAB>id<TAB>seen text
           (an eye read also keeps a sighting whose OCR score is under --min)
+          seen text "-" drops the sighting: the frame OCR matched shows another line
 gen_spec.py cites a video for a line only when seen equals the spec text, else makes a conflict.
 """
 import pathlib
@@ -64,6 +65,11 @@ def main():
         for line in open(work / "reads.tsv", encoding="utf-8"):
             if line.strip() and not line.startswith("#"):
                 label, cid, text = line.rstrip("\n").split("\t")
+                if text == "-":
+                    # a person looked: the frame OCR matched is not this line
+                    best.pop((cid, label), None)
+                    low.pop((cid, label), None)
+                    continue
                 seen[(cid, label)] = (text, "eye")
                 # a person read this frame, so a low OCR score no longer hides the sighting
                 if (cid, label) not in best and (cid, label) in low:
@@ -73,7 +79,7 @@ def main():
         date, vid = label.split("_", 1)
         who, text = canon[cid]
         st, how = seen.get((cid, label), (variant or text, "ocr"))
-        rows.append(f"{who}\t{text}\t{vid}\t{date[:4]}-{date[4:6]}-{date[6:]}\t{t:.0f}\t{s:.2f}\t{st}\t{how}")
+        rows.append(f"{who}\t{text}\t{vid}\t{date[:4]}-{date[4:6]}-{date[6:8]}\t{t:.0f}\t{s:.2f}\t{st}\t{how}")
     out = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(rows) + "\n")
