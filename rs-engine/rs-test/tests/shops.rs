@@ -238,6 +238,96 @@ fn trade_on_bob_opens_his_axes_on_2011_s_shop() {
     });
 }
 
+/// 2011's personalised shops (2011 wiki "Shop" rev 553252: "Every store's stock is unique to each
+/// player. When a player buys or sells items to a shop, the quantity available to other players
+/// remains unchanged"; "Update:Personalised Shops", 2 September 2009: "the stock (and price) goes up
+/// and down as you buy and sell"). Two players at Bob's: one buying his only mithril battleaxe leaves
+/// the other's, and a bronze axe one of them buys comes back in their own shop only.
+#[cfg(since_647)]
+#[test]
+fn each_player_has_their_own_stock_at_bob_s() {
+    runner::on_loaded_engine(|engine| {
+        let coins = 100_000;
+        let keeper = id(engine, "npc", "bob");
+        let (nid, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == keeper)
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
+            .expect("Bob spawned");
+        engine.harness_reset();
+        let inv = id(engine, "inv", "inv");
+        let coin = id(engine, "obj", "coins");
+        let login = |engine: &mut Engine, name: &str| {
+            let mut client = engine.harness_login_returning(name).expect("login");
+            engine.cycle();
+            engine.harness_telejump(client.pid, x + 1, 0, z);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, coin, coins);
+            engine.cycle();
+            client.packets();
+            client
+        };
+        let mut first = login(engine, "firstshopper");
+        let mut second = login(engine, "secondshopper");
+        // Slot 6 is Bob's one mithril battleaxe; slot 1 his ten bronze axes (restocking every 100 ticks).
+        let mithril = 6 * SLOT_COMPONENTS;
+        let bronze = SLOT_COMPONENTS;
+
+        // The first buys the mithril battleaxe: their shop has none left.
+        trade(engine, &mut first, nid);
+        button(&mut first, ClientProt::IfButton2, STOCK, mithril);
+        said(engine, &mut first, 1);
+        assert_eq!(count(engine, first.pid, "inv", "mithril_battleaxe"), 1);
+        assert_eq!(count(engine, first.pid, "axeshop", "mithril_battleaxe"), 0);
+
+        // The second's shop still has it, and their buying it leaves the first's as it was.
+        trade(engine, &mut second, nid);
+        assert_eq!(
+            count(engine, second.pid, "axeshop", "mithril_battleaxe"),
+            1,
+            "the second player's own stock"
+        );
+        button(&mut second, ClientProt::IfButton2, STOCK, mithril);
+        said(engine, &mut second, 1);
+        assert_eq!(count(engine, second.pid, "inv", "mithril_battleaxe"), 1);
+        assert_eq!(count(engine, second.pid, "axeshop", "mithril_battleaxe"), 0);
+        assert_eq!(count(engine, first.pid, "axeshop", "mithril_battleaxe"), 0);
+
+        // A bronze axe the first buys comes back in their shop within 100 ticks; the second's stays whole.
+        button(&mut first, ClientProt::IfButton2, STOCK, bronze);
+        said(engine, &mut first, 1);
+        assert_eq!(count(engine, first.pid, "axeshop", "bronze_axe"), 9);
+        assert_eq!(count(engine, second.pid, "axeshop", "bronze_axe"), 10);
+        let mut back = false;
+        for tick in 0..101 {
+            // The client's keep-alive, as the 2011 client sends it: over 100 silent ticks would log
+            // both players out (TIMEOUT_NO_RESPONSE, phases/logout.rs).
+            if tick % 20 == 19 {
+                first.send(ClientProt::NoTimeout, &[]);
+                second.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.cycle();
+            first.packets();
+            second.packets();
+            if count(engine, first.pid, "axeshop", "bronze_axe") == 10 {
+                back = true;
+                break;
+            }
+        }
+        assert!(back, "the first player's bronze axe restocks");
+        assert_eq!(count(engine, second.pid, "axeshop", "bronze_axe"), 10);
+    });
+}
+
 #[cfg(since_647)]
 #[test]
 fn a_buy_costs_2011_s_price_by_the_shop_s_stock() {
