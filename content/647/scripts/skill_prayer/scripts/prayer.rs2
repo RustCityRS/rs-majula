@@ -1,24 +1,30 @@
 // 2011's prayer book (prayer, 271) draws its prayers as com8's children by
 // slot, in the cache's order (enum 2279: 2011's own prayers among 289's),
 // and has the client toggle them as bits of varp 1395 (prayer.varbit).
-// Activate is op1; each slot goes to its 289 button.
+// Activate is op1; each slot goes to its prayer's button.
 [if_button1,prayer:prayer_buttons]
 switch_int (last_slot) {
     case 0 : @prayer_button_thickskin;
     case 1 : @prayer_button_strengthburst;
     case 2 : @prayer_button_clarity;
+    case 3 : @prayer_button_sharpeye;
+    case 4 : @prayer_button_mysticwill;
     case 5 : @prayer_button_rockskin;
     case 6 : @prayer_button_superhumanstrength;
     case 7 : @prayer_button_improvedreflexes;
     case 8 : @prayer_button_rapidrestore;
     case 9 : @prayer_button_rapidheal;
     case 10 : @prayer_button_protectitems;
+    case 11 : @prayer_button_hawkeye;
+    case 12 : @prayer_button_mysticlore;
     case 13 : @prayer_button_steelskin;
     case 14 : @prayer_button_ultimatestrength;
     case 15 : @prayer_button_incrediblereflexes;
     case 17 : @prayer_button_protectfrommagic;
     case 18 : @prayer_button_protectfrommissiles;
     case 19 : @prayer_button_protectfrommelee;
+    case 20 : @prayer_button_eagleeye;
+    case 21 : @prayer_button_mysticmight;
 }
 
 [proc,prayer_checks](dbrow $data)(boolean)
@@ -132,6 +138,24 @@ switch_int($prayer) {
     case ^prayer_protectfrommelee :
         if (%prayer14 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
         %prayer14 = ^false;
+    case ^prayer_sharpeye :
+        if (%varplayerbit_5960 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5960 = ^false;
+    case ^prayer_mysticwill :
+        if (%varplayerbit_5961 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5961 = ^false;
+    case ^prayer_hawkeye :
+        if (%varplayerbit_5962 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5962 = ^false;
+    case ^prayer_mysticlore :
+        if (%varplayerbit_5963 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5963 = ^false;
+    case ^prayer_eagleeye :
+        if (%varplayerbit_5964 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5964 = ^false;
+    case ^prayer_mysticmight :
+        if (%varplayerbit_5965 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        %varplayerbit_5965 = ^false;
 }
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
 if ($headicon > 0) {
@@ -157,6 +181,12 @@ if (%varplayerbit_5953 = ^true) return (true);
 if (%varplayerbit_5954 = ^true) return (true);
 if (%prayer13 = ^true) return (true);
 if (%prayer14 = ^true) return (true);
+if (%varplayerbit_5960 = ^true) return (true);
+if (%varplayerbit_5961 = ^true) return (true);
+if (%varplayerbit_5962 = ^true) return (true);
+if (%varplayerbit_5963 = ^true) return (true);
+if (%varplayerbit_5964 = ^true) return (true);
+if (%varplayerbit_5965 = ^true) return (true);
 return (false);
 
 [proc,prayer_deactivate_all]
@@ -175,6 +205,12 @@ return (false);
 %varplayerbit_5954 = ^false;
 %prayer13 = ^false;
 %prayer14 = ^false;
+%varplayerbit_5960 = ^false;
+%varplayerbit_5961 = ^false;
+%varplayerbit_5962 = ^false;
+%varplayerbit_5963 = ^false;
+%varplayerbit_5964 = ^false;
+%varplayerbit_5965 = ^false;
 ~headicon_del(^headicon_prayer_protectfrommelee);
 ~headicon_del(^headicon_prayer_protectfromrange);
 ~headicon_del(^headicon_prayer_protectfrommagic);
