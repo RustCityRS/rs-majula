@@ -3,6 +3,8 @@ use crate::active_player::ActivePlayer;
 use crate::core::engine;
 use crate::core::engine_mut;
 use crate::handlers::ClientGameHandler;
+#[cfg(since_647)]
+use crate::handlers::op_common::closed_by_client;
 #[cfg(all(since_530, before_647))]
 use crate::handlers::op_common::obj_at;
 use crate::handlers::op_common::{component, component_protected, require_held, transmitted_inv};
@@ -104,6 +106,13 @@ fn handle(
 ) -> Result<(), ScriptError> {
     #[cfg(before_647)]
     if !if3 && op != 0 && active.player.state.delayed {
+        return Ok(());
+    }
+
+    // The client's own CLOSE_MODAL closed it: the click is the one that
+    // closed it, not a request for a closed interface.
+    #[cfg(since_647)]
+    if closed_by_client(active, com) {
         return Ok(());
     }
 
