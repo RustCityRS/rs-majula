@@ -44,15 +44,15 @@ if ($option = 1) {
 [label,father_urhney_priest_father_aereck_sent_me]
 ~chatplayer("<p,happy>Father Aereck sent me to talk to you.");
 ~chatnpc("<p,angry>I suppose I'd better talk to you then. What has he got himself into this time?");
-def_int $option = ~p_choice2("He's got a ghost haunting his graveyard.", 1,"You mean he gets himself into lots of problems?", 2);
+def_int $option = ~p_choice2("A ghost is haunting his graveyard.", 1,"You mean he gets into lots of problems?", 2);
 if ($option = 1) {
-    ~chatplayer("<p,neutral>He's got a ghost haunting his graveyard.");
+    ~chatplayer("<p,neutral>A ghost is haunting his graveyard.");
     @father_urhney_priest_hes_got_a_ghost;
 } else if ($option = 2) {
-    ~chatplayer("<p,quiz>You mean he gets himself into lots of problems?");
+    ~chatplayer("<p,quiz>You mean he gets into lots of problems?");
     ~chatnpc("<p,neutral>Yeah. For example, when we were trainee priests he kept on getting stuck up bell ropes.");
     ~chatnpc("<p,angry>Anyway. I don't have time for chitchat. What's his problem THIS time?");
-    ~chatplayer("<p,neutral>He's got a ghost haunting his graveyard.");
+    ~chatplayer("<p,neutral>A ghost is haunting his graveyard.");
     @father_urhney_priest_hes_got_a_ghost;
 }
 

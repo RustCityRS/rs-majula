@@ -233,7 +233,7 @@ fn father_urhney_gives_the_amulet() {
             &mut client,
             &[
                 "Father Aereck sent me to talk to you.",
-                "He's got a ghost haunting his graveyard.",
+                "A ghost is haunting his graveyard.",
             ],
             80,
         );
