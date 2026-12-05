@@ -318,3 +318,66 @@ fn a_link_opens_its_page_on_the_website() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+/// A component's script runs from that component only. A script's lookup key keeps the low 22
+/// bits of its component (rs-runec 0.7.6 `compute_lookup_key` hashes it "into 32 bits"), and
+/// from 530 a component is its interface `<< 16`, so the same component of interfaces 64 apart
+/// share a key. On the test server (2026-12-01) Accept on 2011's trade screen
+/// (`trademain:accept_button`, 335:16) ran Summoning's
+/// `[if_button1,lore_pouch_creation_combined:lore_pouch_layer]` (79:16), and no trade got past its
+/// first screen. Each script with a component subject is found from exactly one of the
+/// components that share its key: none would leave it unreachable (two scripts on one key), and
+/// more would run it from the others.
+#[test]
+fn each_component_script_runs_from_its_own_component_only() {
+    use rs_pack::cache::script::ScriptProvider;
+    use rs_vm::trigger::ServerTriggerType;
+    use std::collections::HashMap;
+
+    runner::on_loaded_engine(|engine| {
+        let mut by_key: HashMap<u32, Vec<i32>> = HashMap::new();
+        for &com in engine.layout.component_names.keys() {
+            by_key.entry(com as u32 & 0x3F_FFFF).or_default().push(com);
+        }
+        let (mut checked, mut wrong) = (0, Vec::new());
+        for script in engine.scripts.scripts.iter().flatten() {
+            let lookup = script.info.lookup;
+            // A type's key, the type from bit 10.
+            if lookup == -1 || !ScriptProvider::is_type_key(lookup) {
+                continue;
+            }
+            let Ok(trigger) = ServerTriggerType::try_from((lookup & 0xFF) as u8) else {
+                continue;
+            };
+            if !script.info.subject().is_some_and(|s| s.contains(':')) {
+                continue;
+            }
+            let sharing = by_key
+                .get(&((lookup as u32) >> 10))
+                .map_or(&[][..], Vec::as_slice);
+            if sharing.len() < 2 {
+                continue;
+            }
+            checked += 1;
+            let finding: Vec<String> = sharing
+                .iter()
+                .filter(|&&com| {
+                    engine
+                        .script_by_key(trigger, Some(com), None)
+                        .is_some_and(|found| found.id == script.id)
+                })
+                .map(|&com| engine.layout.component_name(com).into_owned())
+                .collect();
+            if finding.len() != 1 {
+                wrong.push(format!("{} from {finding:?}", script.info.name));
+            }
+        }
+        assert!(checked > 0, "no component script shares its key");
+        assert!(
+            wrong.is_empty(),
+            "{} of {checked} scripts not found from exactly their own component, e.g. {:#?}",
+            wrong.len(),
+            &wrong[..wrong.len().min(10)]
+        );
+    });
+}
