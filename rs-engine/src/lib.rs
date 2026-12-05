@@ -37,7 +37,7 @@ pub use active_player::script_params;
 pub use clients::client_db::{
     AuthResult, DB_FENCE, DbClientConfig, DbRequest, DbResponse, LoadResult, MAX_AUTH_RUNNING,
     MAX_AUTH_WAITING, ModOutcome, SaveOutcome, SyncOutcome, TAKEOVER_AFTER_SECS, authenticate,
-    db_client_task, prepare_schema, profile_from_save,
+    db_client_task, is_email, may_auto_register, prepare_schema, profile_from_save,
 };
 pub use clients::client_ether::{
     EtherInbound, EtherOutbound, EtherRegistration, EtherSession, ether_client_task, finish_resync,

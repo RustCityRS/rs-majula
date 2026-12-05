@@ -9,7 +9,7 @@ use rs_engine::social::{self, SocialClient, checked_chat_filters};
 use rs_engine::{
     AuthResult, DB_FENCE, EtherInbound, EtherOutbound, EtherSession, LoginRequest,
     MAX_AUTH_RUNNING, MAX_AUTH_WAITING, MAX_PLAYING_PER_IP, TAKEOVER_AFTER_SECS, authenticate,
-    finish_resync, mute_deadline, world_list,
+    finish_resync, is_email, may_auto_register, mute_deadline, world_list,
 };
 use rs_pack::startup::LobbyAssets;
 use rs_protocol::LoginResponse;
@@ -334,7 +334,8 @@ impl LobbyEngine {
         let passwords = self.config.passwords.clone();
         let hashing = self.hashing.clone();
         let node = self.node();
-        let (register, block) = (self.config.auto_register, self.config.block_multilog);
+        let register = may_auto_register(self.config.auto_register, is_email(&request.username));
+        let block = self.config.block_multilog;
         let ip = request.remote_addr.ip();
         let uid = request.uid;
         let device = take(&mut request.device);
