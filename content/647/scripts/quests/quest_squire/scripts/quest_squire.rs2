@@ -84,7 +84,7 @@ if($option = 1) {
 if(%squire = ^squire_given_pie) {
     ~chatplayer("<p,happy>I have found an Imcando Dwarf named Thurgo! I have given him Redberry pie, I hope he will help me now.");
 } else if(%squire = ^squire_spoken_thurgo) {
-    ~chatplayer("<p,happy>I have found an Imcando dwarf but he needs a picture of the sword before he can make it.");
+    ~chatplayer("<p,happy>I've found an Imcando dwarf but he needs a picture of the sword before he can make it.");
     ~chatnpc("<p,confused>A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think.");
     %squire = ^squire_looking_portrait;
     ~send_quest_progress(^questlist_squire, %squire, ^squire_complete);
