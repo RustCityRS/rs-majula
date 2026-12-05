@@ -99,6 +99,30 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/varrock/museum/CuratorHaigHalen.kt"
 
 [[sources]]
+id = "rec-LhbN1Qi39D4"
+kind = "recording"
+ref = "LhbN1Qi39D4"
+date = "2011-02-28"
+url = "https://www.youtube.com/watch?v=LhbN1Qi39D4"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-TSNR-A0LI8s"
+kind = "recording"
+ref = "TSNR-A0LI8s"
+date = "2011-02-28"
+url = "https://www.youtube.com/watch?v=TSNR-A0LI8s"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-UgONltQDj38"
+kind = "recording"
+ref = "UgONltQDj38"
+date = "2011-03-02"
+url = "https://www.youtube.com/watch?v=UgONltQDj38"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-KingRoald"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/varrock/palace/KingRoald.kt"
@@ -340,8 +364,9 @@ expression = "neutral"
 text = "Welcome to the museum of Varrock."
 branch = "opnpc1,curator"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:10"
-sources = ["void-CuratorHaigHalen"]
-status = "gap"
+sources = ["void-CuratorHaigHalen", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s"]
+note = "rec-LhbN1Qi39D4 428s (OCR 1.00, font read); rec-TSNR-A0LI8s 578s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -431,9 +456,9 @@ expression = "neutral"
 text = "Let me have a look at it first."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:59"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 434s (OCR 0.92, font read); rec-TSNR-A0LI8s 593s (OCR 1.00, ocr read); rec-UgONltQDj38 714s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d011"
@@ -441,9 +466,9 @@ speaker = "objbox"
 text = "The curator peers at the shield."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:60"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 436s (OCR 0.98, ocr read); rec-TSNR-A0LI8s 594s (OCR 1.00, ocr read); rec-UgONltQDj38 718s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d012"
@@ -452,9 +477,9 @@ expression = "shock"
 text = "This is incredible!"
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 438s (OCR 0.86, font read); rec-TSNR-A0LI8s 596s (OCR 0.89, ocr read); rec-UgONltQDj38 721s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d013"
@@ -463,9 +488,9 @@ expression = "shock"
 text = "That shield has been missing for over twenty-five years!"
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:62"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 439s (OCR 0.95, ocr read); rec-TSNR-A0LI8s 598s (OCR 0.95, ocr read); rec-UgONltQDj38 725s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d014"
@@ -474,9 +499,9 @@ expression = "neutral"
 text = "Leave the shield here with me and I'll write you out a certificate saying that you have returned the shield, so that you can claim your reward from the King."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:63"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 440s (OCR 0.93, font read); rec-TSNR-A0LI8s 599s (OCR 0.97, ocr read); rec-UgONltQDj38 729s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d015"
@@ -485,9 +510,9 @@ expression = "neutral"
 text = "Can I have two certificates please?"
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:64"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 442s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 603s (OCR 1.00, ocr read); rec-UgONltQDj38 732s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d016"
@@ -496,9 +521,9 @@ expression = "happy"
 text = "Yes, certainly. Please hand over the shield."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:65"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 443s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 605s (OCR 1.00, ocr read); rec-UgONltQDj38 735s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d017"
@@ -506,9 +531,9 @@ speaker = "objbox"
 text = "You hand over the shield half."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:66"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 444s (OCR 0.91, ocr read); rec-TSNR-A0LI8s 606s (OCR 1.00, ocr read); rec-UgONltQDj38 739s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d018"
@@ -516,9 +541,9 @@ speaker = "objbox"
 text = "The curator writes out two half-certificates."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:69"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 446s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 608s (OCR 1.00, ocr read); rec-UgONltQDj38 742s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d019"
@@ -527,9 +552,9 @@ expression = "neutral"
 text = "Of course, you won't actually be able to claim the reward with only half the reward certificate..."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:70"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 448s (OCR 0.98, font read); rec-TSNR-A0LI8s 610s (OCR 0.98, ocr read); rec-UgONltQDj38 746s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d020"
@@ -538,9 +563,9 @@ expression = "angry"
 text = "What? I went through a lot of trouble to get that shield piece and now you tell me it was for nothing? That's not very fair!"
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:71"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 450s (OCR 0.72, eye read); rec-TSNR-A0LI8s 611s (OCR 0.72, eye read); rec-UgONltQDj38 749s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d021"
@@ -549,9 +574,9 @@ expression = "neutral"
 text = "Well, if you were to get me the other half of the shield, I could give you the other half of the reward certificate. It's rumoured to be in the possession of the infamous <$other>, beyond that I can't help you."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:72"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 451s (OCR 0.95, ocr read); rec-TSNR-A0LI8s 612s (OCR 0.96, ocr read); rec-UgONltQDj38 753s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d022"
@@ -560,9 +585,9 @@ expression = "neutral"
 text = "Okay, I'll see what I can do."
 branch = "label,curator_arrav_half"
 impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:73"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 452s (OCR 1.00, font read); rec-TSNR-A0LI8s 615s (OCR 0.96, ocr read); rec-UgONltQDj38 757s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d023"
@@ -812,9 +837,9 @@ expression = "quiz"
 text = "What is this place?"
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:21"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 157s (OCR 0.63, eye read); rec-UgONltQDj38 250s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d046"
@@ -823,9 +848,9 @@ expression = "neutral"
 text = "It's a private business. Can I help you at all?"
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:22"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 158s (OCR 0.93, ocr read); rec-UgONltQDj38 253s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d047"
@@ -833,9 +858,9 @@ speaker = "choice"
 text = "I've heard you're the Black Arm Gang. | What sort of business? | I'm looking for fame and riches."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:25"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 159s (OCR 0.99, ocr read); rec-UgONltQDj38 257s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d048"
@@ -898,9 +923,9 @@ expression = "quiz"
 text = "I've heard you're the Black Arm Gang."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:37"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 161s (OCR 0.97, ocr read); rec-UgONltQDj38 260s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d054"
@@ -909,9 +934,9 @@ expression = "angry"
 text = "Who told you that?"
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:38"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 162s (OCR 0.86, ocr read); rec-UgONltQDj38 264s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d055"
@@ -919,9 +944,9 @@ speaker = "choice"
 text = "I'd rather not reveal my sources. | It was Charlie, the tramp outside. | Everyone knows - it's no great secret."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:39"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 163s (OCR 0.98, ocr read); rec-UgONltQDj38 267s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d056"
@@ -930,9 +955,9 @@ expression = "neutral"
 text = "I'd rather not reveal my sources."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:41"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 271s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d057"
@@ -941,9 +966,9 @@ expression = "neutral"
 text = "Yes, I can understand that. So what do you want with us?"
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:42"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 275s (OCR 0.98, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d058"
@@ -952,9 +977,9 @@ expression = "neutral"
 text = "It was Charlie, the tramp outside."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:44"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 165s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d059"
@@ -963,9 +988,9 @@ expression = "neutral"
 text = "Is that guy still out there? He's getting to be a nuisance. Remind me to send someone to kill him."
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 166s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d060"
@@ -974,9 +999,9 @@ expression = "neutral"
 text = "So now you've found us, what do you want?"
 branch = "label,katrine_standard"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:46"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 168s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d061"
@@ -1051,9 +1076,9 @@ expression = "neutral"
 text = "I want to become a member of your gang."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:59"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 172s (OCR 1.00, ocr read); rec-UgONltQDj38 282s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d068"
@@ -1062,9 +1087,9 @@ expression = "neutral"
 text = "How unusual."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:60"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 173s (OCR 1.00, ocr read); rec-UgONltQDj38 285s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d069"
@@ -1073,9 +1098,9 @@ expression = "neutral"
 text = "Normally we recruit for our gang by watching local thugs and thieves in action. People don't normally waltz in here saying 'hello, can I play'."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 174s (OCR 0.97, ocr read); rec-UgONltQDj38 288s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d070"
@@ -1084,9 +1109,9 @@ expression = "neutral"
 text = "How can I be sure you can be trusted?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:62"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 177s (OCR 0.97, ocr read); rec-UgONltQDj38 292s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d071"
@@ -1095,9 +1120,9 @@ expression = "neutral"
 text = "Well, you can give me a try can't you?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:65"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 180s (OCR 1.00, ocr read); rec-UgONltQDj38 299s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d072"
@@ -1106,9 +1131,9 @@ expression = "neutral"
 text = "I'm not so sure."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:66"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 181s (OCR 0.80, ocr read); rec-UgONltQDj38 302s (OCR 0.91, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d073"
@@ -1139,9 +1164,9 @@ expression = "neutral"
 text = "Thinking about it... I may have a solution actually."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:71"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 183s (OCR 0.98, ocr read); rec-UgONltQDj38 306s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d076"
@@ -1150,9 +1175,9 @@ expression = "neutral"
 text = "Our rival gang - the Phoenix Gang -  has a weapons stash a little east of here."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:72"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 184s (OCR 0.99, ocr read); rec-UgONltQDj38 310s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d077"
@@ -1161,9 +1186,9 @@ expression = "neutral"
 text = "We're fresh out of crossbows, so if you could steal a couple of crossbows for us it would be very much appreciated."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:73"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 186s (OCR 0.95, ocr read); rec-UgONltQDj38 313s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d078"
@@ -1172,9 +1197,9 @@ expression = "neutral"
 text = "Then I'll be happy to call you a Black Arm."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:74"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 189s (OCR 0.98, ocr read); rec-UgONltQDj38 317s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d079"
@@ -1183,9 +1208,9 @@ expression = "quiz"
 text = "Sounds simple enough. Any particular reason you need two of them?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:75"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 191s (OCR 0.86, ocr read); rec-UgONltQDj38 321s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d080"
@@ -1194,9 +1219,9 @@ expression = "neutral"
 text = "I have an idea for framing a local merchant who is refusing to pay our, very reasonable, 'keep-your-life-pleasant' insurance rates. I need two phoenix crossbows; one to kill somebody important with and the other to"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:76"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 194s (OCR 0.98, ocr read); rec-UgONltQDj38 324s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d081"
@@ -1205,9 +1230,9 @@ expression = "neutral"
 text = "hide in the merchant's house where the local law can find it! When they find it, they'll suspect him of murdering the target for the Phoenix gang and, hopefully, arrest the whole gang! Leaving us as the only"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:77"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 197s (OCR 0.98, ocr read); rec-UgONltQDj38 328s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d082"
@@ -1216,9 +1241,9 @@ expression = "happy"
 text = "thieves gang in Varrock! Brilliant, eh?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:78"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 200s (OCR 0.97, ocr read); rec-UgONltQDj38 331s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d083"
@@ -1227,9 +1252,9 @@ expression = "neutral"
 text = "Yeah, brilliant. So who are you planning to murder?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:79"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 202s (OCR 0.72, eye read); rec-UgONltQDj38 335s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d084"
@@ -1238,9 +1263,9 @@ expression = "quiz"
 text = "I haven't decided yet, but it'll need to be somebody important. Say, why you being so nosey? You aren't with the law are you?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:80"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 203s (OCR 0.87, ocr read); rec-UgONltQDj38 338s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d085"
@@ -1249,9 +1274,9 @@ expression = "shock"
 text = "No, no! Just curious."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:81"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 205s (OCR 0.65, eye read); rec-UgONltQDj38 342s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d086"
@@ -1260,9 +1285,9 @@ expression = "angry"
 text = "You'd better just keep your mouth shut about this plan, or I'll make sure it stays shut for you. Now, are you going to go get those crossbows or not?"
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:82"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 206s (OCR 0.99, ocr read); rec-UgONltQDj38 346s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d087"
@@ -1271,9 +1296,9 @@ expression = "happy"
 text = "Ok, no problem."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:85"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 211s (OCR 0.75, eye read); rec-UgONltQDj38 353s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d088"
@@ -1282,9 +1307,9 @@ expression = "neutral"
 text = "Great! You'll find the Phoenix gang's weapon stash just next to a temple, due east of here."
 branch = "label,katrine_gangmember"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:87"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 213s (OCR 0.94, ocr read); rec-UgONltQDj38 356s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d089"
@@ -1391,9 +1416,9 @@ expression = "quiz"
 text = "Have you got those crossbows for me yet?"
 branch = "label,katrine_got_yet"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:105"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 515s (OCR 0.92, ocr read); rec-UgONltQDj38 425s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d099"
@@ -1402,9 +1427,9 @@ expression = "happy"
 text = "Yes, I have."
 branch = "label,katrine_got_yet"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:107"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 516s (OCR 1.00, ocr read); rec-UgONltQDj38 429s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d100"
@@ -1412,9 +1437,9 @@ speaker = "mesbox"
 text = "You give the crossbows to Katrine."
 branch = "label,katrine_got_yet"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:108"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 516s (OCR 1.00, ocr read); rec-UgONltQDj38 432s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d101"
@@ -1423,9 +1448,9 @@ expression = "neutral"
 text = "Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse."
 branch = "label,katrine_got_yet"
 impl = "content/647/scripts/areas/area_varrock/scripts/katrine.rs2:111"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 517s (OCR 0.98, ocr read); rec-UgONltQDj38 435s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d102"
@@ -1838,8 +1863,9 @@ expression = "happy"
 text = "Greetings, your majesty."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:15"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 554s (OCR 1.00, font read); rec-TSNR-A0LI8s 665s (OCR 1.00, ocr read); rec-UgONltQDj38 671s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d140"
@@ -1848,8 +1874,9 @@ expression = "happy"
 text = "Your majesty, I have come to claim the reward for the return of the Shield Of Arrav."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:17"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 556s (OCR 0.95, font read); rec-TSNR-A0LI8s 666s (OCR 0.82, ocr read); rec-UgONltQDj38 782s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d141"
@@ -1889,8 +1916,9 @@ speaker = "objbox"
 text = "You show the certificate to the king."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:27"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 557s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 668s (OCR 1.00, ocr read); rec-UgONltQDj38 785s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d145"
@@ -1899,8 +1927,9 @@ expression = "happy"
 text = "My goodness! This claim is for the reward offered by my father many years ago!"
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:28"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 559s (OCR 0.98, font read); rec-TSNR-A0LI8s 669s (OCR 0.98, ocr read); rec-UgONltQDj38 789s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d146"
@@ -1909,8 +1938,9 @@ expression = "happy"
 text = "I never thought I would live to see the day when someone came forward to claim this reward!"
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:29"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 560s (OCR 0.92, font read); rec-TSNR-A0LI8s 671s (OCR 0.99, ocr read); rec-UgONltQDj38 792s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d147"
@@ -1919,8 +1949,9 @@ expression = "happy"
 text = "I heard that you found half the shield, so I will give you half of the bounty. That comes to exactly 600gp!"
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:30"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 562s (OCR 0.96, font read); rec-TSNR-A0LI8s 673s (OCR 0.72, eye read); rec-UgONltQDj38 796s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d148"
@@ -1928,8 +1959,9 @@ speaker = "objbox"
 text = "You hand over a certificate. The king gives you 600gp."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:31"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s"]
+note = "rec-LhbN1Qi39D4 563s (OCR 0.97, ocr read); rec-TSNR-A0LI8s 674s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d149"
@@ -1938,8 +1970,9 @@ expression = "happy"
 text = "Your majesty, I have recovered the Shield Of Arrav; I would like to claim the reward."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:36"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 675s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d150"
@@ -1948,8 +1981,9 @@ expression = "neutral"
 text = "The Shield of Arrav, eh? Yes, I do recall my father, King Roald, put a reward out for that."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:37"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 678s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d151"
@@ -1958,8 +1992,9 @@ expression = "neutral"
 text = "Very well."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:38"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 681s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d152"
@@ -1968,8 +2003,9 @@ expression = "neutral"
 text = "If you get the authenticity of the shield verified by the curator at the museum and then return here with authentication, I will grant you your reward."
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:39"
-sources = ["void-KingRoald"]
-status = "gap"
+sources = ["void-KingRoald", "rec-UgONltQDj38"]
+note = "rec-UgONltQDj38 685s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d153"
@@ -1978,9 +2014,9 @@ expression = "neutral"
 text = "Do you have anything of importance to say?"
 branch = "label,roald_dialogue"
 impl = "content/647/scripts/areas/area_varrock/scripts/king_roald.rs2:44"
-sources = ["void-KingRoald"]
-note = "289 sends Priest in Peril players to its own dialogue here (and to [label,start_priestperil] in quests/quest_priestperil): that comes back with Priest in Peril's port."
-status = "gap"
+sources = ["void-KingRoald", "rec-TSNR-A0LI8s"]
+note = "289 sends Priest in Peril players to its own dialogue here (and to [label,start_priestperil] in quests/quest_priestperil): that comes back with Priest in Peril's port.; rec-TSNR-A0LI8s 680s (OCR 0.64, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d154"
@@ -2009,9 +2045,9 @@ expression = "quiz"
 text = "What's through that door?"
 branch = "opnpc1,straven"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:9"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 187s (OCR 1.00, ocr read); rec-UgONltQDj38 490s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d157"
@@ -2031,9 +2067,9 @@ expression = "neutral"
 text = "Hey! You can't go in there. Only authorised personnel of the VTAM Corporation are allowed beyond this point."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:29"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 190s (OCR 0.98, ocr read); rec-UgONltQDj38 491s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d159"
@@ -2041,9 +2077,9 @@ speaker = "choice"
 text = "I know who you are! | How do I get a job with the VTAM corporation? | Why not?"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:32"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 191s (OCR 0.93, ocr read); rec-UgONltQDj38 494s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d160"
@@ -2062,9 +2098,9 @@ expression = "sad"
 text = "I know who you are!"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:38"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 193s (OCR 0.88, font read); rec-UgONltQDj38 497s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d162"
@@ -2073,9 +2109,9 @@ expression = "neutral"
 text = "Really."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:39"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 212s (OCR 1.00, ocr read); rec-UgONltQDj38 501s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d163"
@@ -2084,9 +2120,9 @@ expression = "sad"
 text = "This is the headquarters of the Phoenix Gang, the most powerful crime syndicate this city has ever seen!"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:40"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 216s (OCR 0.99, font read); rec-UgONltQDj38 510s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d164"
@@ -2095,9 +2131,9 @@ expression = "neutral"
 text = "No, this is a legitimate business run by legitimate businessmen."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:41"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 217s (OCR 0.96, ocr read); rec-UgONltQDj38 514s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d165"
@@ -2106,9 +2142,9 @@ expression = "neutral"
 text = "Supposing we were this crime gang however, what would you want with us?"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:42"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 219s (OCR 0.92, ocr read); rec-UgONltQDj38 517s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d166"
@@ -2116,9 +2152,9 @@ speaker = "choice"
 text = "I'd like to offer you my services. | I want nothing. I was just making sure you were them."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:43"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 220s (OCR 0.98, ocr read); rec-UgONltQDj38 520s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d167"
@@ -2127,9 +2163,9 @@ expression = "happy"
 text = "I'd like to offer you my services."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 223s (OCR 0.97, ocr read); rec-UgONltQDj38 524s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d168"
@@ -2138,9 +2174,9 @@ expression = "neutral"
 text = "You mean you'd like to join the Phoenix Gang?"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:46"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 224s (OCR 0.96, ocr read); rec-UgONltQDj38 528s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d169"
@@ -2149,9 +2185,9 @@ expression = "neutral"
 text = "Well, obviously I can't speak for them, but the Phoenix Gang doesn't let people join just like that."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:47"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 226s (OCR 0.98, ocr read); rec-UgONltQDj38 531s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d170"
@@ -2160,9 +2196,9 @@ expression = "neutral"
 text = "You can't be too careful, you understand."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:48"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 227s (OCR 0.88, ocr read); rec-UgONltQDj38 535s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d171"
@@ -2171,9 +2207,9 @@ expression = "neutral"
 text = "Generally someone has to prove their loyalty before they can join."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:49"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 228s (OCR 1.00, font read); rec-UgONltQDj38 538s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d172"
@@ -2182,9 +2218,9 @@ expression = "quiz"
 text = "How would I go about doing that?"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:50"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 229s (OCR 0.97, ocr read); rec-UgONltQDj38 541s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d173"
@@ -2193,9 +2229,9 @@ expression = "neutral"
 text = "Obviously, I would have no idea about that."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:51"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 230s (OCR 1.00, ocr read); rec-UgONltQDj38 544s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d174"
@@ -2204,9 +2240,9 @@ expression = "neutral"
 text = "Although having said that, a rival gang of ours, er, theirs, called the Black Arm Gang is supposedly meeting a contact from Port Sarim today in the Blue Moon Inn."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:52"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 232s (OCR 0.94, font read); rec-UgONltQDj38 548s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d175"
@@ -2215,9 +2251,9 @@ expression = "neutral"
 text = "The Blue Moon Inn is just by the south entrance to this city, and supposedly the name of the contact is Jonny the Beard."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:54"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 233s (OCR 0.87, font read); rec-UgONltQDj38 551s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d176"
@@ -2226,9 +2262,9 @@ expression = "neutral"
 text = "OBVIOUSLY I know NOTHING about the dealings of the Phoenix Gang, but I bet if SOMEBODY were to kill him and bring back his intelligence report, they would be considered loyal enough to join."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:55"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 235s (OCR 0.92, font read); rec-UgONltQDj38 555s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d177"
@@ -2237,9 +2273,9 @@ expression = "happy"
 text = "Ok, I'll get right on it."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:56"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 236s (OCR 0.95, font read); rec-UgONltQDj38 559s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d178"
@@ -2270,9 +2306,9 @@ expression = "quiz"
 text = "How do I get a job with the VTAM corporation?"
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:62"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4"]
+note = "rec-LhbN1Qi39D4 194s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d181"
@@ -2281,9 +2317,9 @@ expression = "neutral"
 text = "Get a copy of the Varrock Herald. If we have any positions right now, they'll be advertised in there."
 branch = "label,straven_cant_enter"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:63"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4"]
+note = "rec-LhbN1Qi39D4 196s (OCR 0.97, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d182"
@@ -2314,9 +2350,9 @@ expression = "neutral"
 text = "How's your little mission going?"
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:70"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 325s (OCR 1.00, ocr read); rec-UgONltQDj38 593s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d185"
@@ -2325,9 +2361,9 @@ expression = "happy"
 text = "I have the intelligence report!"
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:72"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 328s (OCR 0.98, font read); rec-UgONltQDj38 596s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d186"
@@ -2336,9 +2372,9 @@ expression = "neutral"
 text = "Let's see it then."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:73"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 330s (OCR 1.00, font read); rec-UgONltQDj38 600s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d187"
@@ -2346,9 +2382,9 @@ speaker = "mesbox"
 text = "You hand over the report. The man reads the report."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:74"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 331s (OCR 0.98, ocr read); rec-UgONltQDj38 604s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d188"
@@ -2357,9 +2393,9 @@ expression = "neutral"
 text = "Yes. Yes, this is very good."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:75"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 333s (OCR 0.95, ocr read); rec-UgONltQDj38 607s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d189"
@@ -2368,9 +2404,9 @@ expression = "happy"
 text = "Ok! You can join the Phoenix Gang! I am Straven, one of the gang leaders."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:76"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 334s (OCR 0.97, font read); rec-UgONltQDj38 610s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d190"
@@ -2379,9 +2415,9 @@ expression = "neutral"
 text = "Nice to meet you."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:77"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 335s (OCR 1.00, ocr read); rec-UgONltQDj38 614s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d191"
@@ -2390,9 +2426,9 @@ expression = "neutral"
 text = "Take this key."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:78"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 337s (OCR 0.75, eye read); rec-UgONltQDj38 618s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d192"
@@ -2400,9 +2436,9 @@ speaker = "objbox"
 text = "Straven hands you a key."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:82"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 338s (OCR 1.00, font read); rec-UgONltQDj38 621s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d193"
@@ -2411,9 +2447,9 @@ expression = "neutral"
 text = "This key will give you access to our weapons supply depot round the front of this building."
 branch = "label,straven_mission"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:83"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 339s (OCR 0.86, ocr read); rec-UgONltQDj38 625s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d194"
@@ -2519,9 +2555,9 @@ speaker = "objbox"
 text = "Straven hands you a key."
 branch = "label,straven_gangmember_dialogues"
 impl = "content/647/scripts/areas/area_varrock/scripts/straven.rs2:124"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 338s (OCR 1.00, font read); rec-UgONltQDj38 621s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d204"
@@ -2947,9 +2983,9 @@ expression = "sad"
 text = "Spare some change guv?"
 branch = "opnpc1,tramppg"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:15"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 130s (OCR 0.95, ocr read); rec-UgONltQDj38 173s (OCR 0.77, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d243"
@@ -2968,9 +3004,9 @@ speaker = "choice"
 text = "Who are you? | Sorry, I haven't got any. | Go get a job! | Ok. Here you go. | Is there anything down this alleyway?"
 branch = "opnpc1,tramppg"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:26"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 131s (OCR 0.91, ocr read); rec-UgONltQDj38 176s (OCR 0.65, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d245"
@@ -3110,9 +3146,9 @@ expression = "quiz"
 text = "Is there anything down this alleyway?"
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:53"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 132s (OCR 0.94, ocr read); rec-UgONltQDj38 180s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d258"
@@ -3121,9 +3157,9 @@ expression = "neutral"
 text = "Funny you should mention that...there is actually."
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:54"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 134s (OCR 0.97, ocr read); rec-UgONltQDj38 183s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d259"
@@ -3132,9 +3168,9 @@ expression = "neutral"
 text = "The ruthless and notorious criminal gang known as the Black Arm Gang have their headquarters down there."
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:55"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 135s (OCR 0.97, ocr read); rec-UgONltQDj38 187s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d260"
@@ -3142,9 +3178,9 @@ speaker = "choice"
 text = "Thanks for the warning! | Do you think they would let me join?"
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:56"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 138s (OCR 0.96, ocr read); rec-UgONltQDj38 191s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d261"
@@ -3175,9 +3211,9 @@ expression = "quiz"
 text = "Do you think they would let me join?"
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 139s (OCR 1.00, ocr read); rec-UgONltQDj38 195s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d264"
@@ -3197,9 +3233,9 @@ expression = "neutral"
 text = "You never know. You'll find a lady down there called Katrine. Speak to her."
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:73"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 140s (OCR 0.99, ocr read); rec-UgONltQDj38 199s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d266"
@@ -3208,9 +3244,9 @@ expression = "neutral"
 text = "But don't upset her, she's pretty dangerous."
 branch = "label,tramp_option"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:74"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-TSNR-A0LI8s 142s (OCR 0.95, ocr read); rec-UgONltQDj38 202s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d267"
@@ -3230,9 +3266,9 @@ expression = "quiz"
 text = "Any idea where the Phoenix gang hideout is?"
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:80"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 232s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d269"
@@ -3241,9 +3277,9 @@ expression = "neutral"
 text = "Sure, I know everything there is to know about this city. I'd be happy to tell you for 10 gold."
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:81"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 233s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d270"
@@ -3252,9 +3288,9 @@ expression = "neutral"
 text = "Ok, that sounds fair."
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:84"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 236s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d271"
@@ -3263,9 +3299,9 @@ expression = "neutral"
 text = "Great, thanks. Now listen closely; to get to the Phoenix hideout, walk east from here. It's the one with the Blue Moon Inn on the corner. Take the first alley leading south off of that road and you'll find the hideout at the"
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:89"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 237s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d272"
@@ -3274,9 +3310,9 @@ expression = "neutral"
 text = "end of that alley. It's called the VTAM corporation."
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:90"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 241s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d273"
@@ -3285,9 +3321,9 @@ expression = "neutral"
 text = "V T A M, got it."
 branch = "label,tramp_phoenix_hideout"
 impl = "content/647/scripts/areas/area_varrock/scripts/tramp.rs2:91"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TSNR-A0LI8s"]
+note = "rec-TSNR-A0LI8s 243s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d274"
@@ -3439,10 +3475,9 @@ expression = "happy"
 text = "Aha! 'The Shield Of Arrav'! Exactly what I was looking for."
 branch = "oploc2,questbookcase"
 impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:22"
-sources = []
-note = "2011's line (LhbN1Qi39D4 38.9s, TSNR-A0LI8s 51.0s): \"'The Shield Of Arrav'!\", with \"Of\"."
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "2011's line (LhbN1Qi39D4 38.9s, TSNR-A0LI8s 51.0s): \"'The Shield Of Arrav'!\", with \"Of\".; rec-LhbN1Qi39D4 39s (OCR 0.94, ocr read); rec-TSNR-A0LI8s 51s (OCR 0.86, ocr read); rec-UgONltQDj38 73s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d288"
@@ -3450,9 +3485,9 @@ speaker = "mesbox"
 text = "You take the book from the bookcase."
 branch = "oploc2,questbookcase"
 impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:23"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 44s (OCR 0.93, ocr read); rec-TSNR-A0LI8s 52s (OCR 1.00, ocr read); rec-UgONltQDj38 77s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d289"
@@ -3460,9 +3495,9 @@ speaker = "mesbox"
 text = "You search the chest."
 branch = "oploc1,phoenixopenchest"
 impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:47"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 366s (OCR 1.00, font read); rec-UgONltQDj38 645s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d290"
@@ -3480,9 +3515,9 @@ speaker = "objbox"
 text = "You find half of a shield, which you take."
 branch = "oploc1,phoenixopenchest"
 impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:52"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 370s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 539s (OCR 0.97, ocr read); rec-UgONltQDj38 647s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d292"
@@ -3500,6 +3535,6 @@ speaker = "objbox"
 text = "You find half of a shield, which you take."
 branch = "oploc2,blackarmcupboardopen"
 impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:127"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+note = "rec-LhbN1Qi39D4 370s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 539s (OCR 0.97, ocr read); rec-UgONltQDj38 647s (OCR 1.00, ocr read)"
+status = "settled"

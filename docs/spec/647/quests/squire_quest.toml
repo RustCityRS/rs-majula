@@ -74,6 +74,22 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/asgarnia/falador/SquireAsrol.kt"
 
 [[sources]]
+id = "rec-R2eCnEPg-ng"
+kind = "recording"
+ref = "R2eCnEPg-ng"
+date = "2010-11-22"
+url = "https://www.youtube.com/watch?v=R2eCnEPg-ng"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-lM6IxO8W1kg"
+kind = "recording"
+ref = "lM6IxO8W1kg"
+date = "2011-05-04"
+url = "https://www.youtube.com/watch?v=lM6IxO8W1kg"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-Reldo"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/varrock/palace/Reldo.kt"
@@ -87,6 +103,38 @@ ref = "~/src/void game/src/main/kotlin/content/area/misthalin/lumbridge/FredTheF
 id = "void-SirVyvin"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/asgarnia/falador/SirVyvin.kt"
+
+[[sources]]
+id = "rec-6o9Mlo72dVM"
+kind = "recording"
+ref = "6o9Mlo72dVM"
+date = "2011-01-15"
+url = "https://www.youtube.com/watch?v=6o9Mlo72dVM"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-tz7LNBy-Lqg"
+kind = "recording"
+ref = "tz7LNBy-Lqg"
+date = "2011-03-29"
+url = "https://www.youtube.com/watch?v=tz7LNBy-Lqg"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-1UnmFBDs0mc"
+kind = "recording"
+ref = "1UnmFBDs0mc"
+date = "2010-11-15"
+url = "https://www.youtube.com/watch?v=1UnmFBDs0mc"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-fB1XS6KVKUY"
+kind = "recording"
+ref = "fB1XS6KVKUY"
+date = "2011-02-27"
+url = "https://www.youtube.com/watch?v=fB1XS6KVKUY"
+note = "date is the upload date; footage not dated on screen yet"
 
 [[sources]]
 id = "void-Thurgo"
@@ -280,8 +328,9 @@ expression = "quiz"
 text = "So how are you doing getting a sword?"
 branch = "opnpc1,squire"
 impl = "content/647/scripts/areas/area_falador/scripts/squire.rs2:14"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 221s (OCR 0.91, ocr read); rec-lM6IxO8W1kg 198s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d003"
@@ -334,8 +383,9 @@ expression = "neutral"
 text = "Hello stranger."
 branch = "opnpc1,reldo_normal"
 impl = "content/647/scripts/areas/area_varrock/scripts/reldo.rs2:18"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 106s (OCR 1.00, font read); rec-lM6IxO8W1kg 94s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d008"
@@ -553,8 +603,9 @@ speaker = "mesbox"
 text = "You find a small portrait in here which you take."
 branch = "label,search_cupboard"
 impl = "content/647/scripts/general_use/scripts/cupboards.rs2:36"
-sources = ["void-SirVyvin"]
-status = "gap"
+sources = ["void-SirVyvin", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM"]
+note = "rec-R2eCnEPg-ng 285s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 119s (OCR 0.82, font read) shows 'You find a small portrait in here which you take'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d029"
@@ -582,8 +633,9 @@ expression = "neutral"
 text = "Hello. I am the squire to Sir Vyvin."
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:16"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg"]
+note = "rec-R2eCnEPg-ng 41s (OCR 0.87, font read); rec-tz7LNBy-Lqg 34s (OCR 0.81, font read) shows 'Hello. I am the squire to Sir Vyvin'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d032"
@@ -591,8 +643,9 @@ speaker = "choice"
 text = "And how is life as a squire? | Wouldn't you prefer to be a squire for me?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:17"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 39s (OCR 0.84, ocr read); rec-R2eCnEPg-ng 43s (OCR 0.97, ocr read); rec-lM6IxO8W1kg 44s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d033"
@@ -601,8 +654,9 @@ expression = "quiz"
 text = "And how is life as a squire?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:19"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 46s (OCR 1.00, ocr read); rec-tz7LNBy-Lqg 36s (OCR 0.87, ocr read); rec-lM6IxO8W1kg 46s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d034"
@@ -611,8 +665,9 @@ expression = "sad"
 text = "Well, Sir Vyvin is a good guy to work for, however, I'm in a spot of trouble today. I've gone and lost Sir Vyvin's sword!"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:20"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 56s (OCR 0.86, font read); rec-R2eCnEPg-ng 48s (OCR 0.96, font read); rec-lM6IxO8W1kg 47s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d035"
@@ -620,8 +675,9 @@ speaker = "choice"
 text = "Do you know where you lost it? | I can make a new sword if you like... | Is he angry?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:21"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 57s (OCR 0.81, ocr read); rec-R2eCnEPg-ng 52s (OCR 0.99, ocr read); rec-tz7LNBy-Lqg 41s (OCR 0.86, ocr read); rec-lM6IxO8W1kg 48s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d036"
@@ -630,8 +686,9 @@ expression = "quiz"
 text = "Do you know where you lost it?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:23"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg"]
+note = "rec-R2eCnEPg-ng 55s (OCR 0.87, ocr read); rec-tz7LNBy-Lqg 43s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d037"
@@ -640,8 +697,9 @@ expression = "confused"
 text = "Well now, if I knew THAT it wouldn't be lost, now would it?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:24"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-tz7LNBy-Lqg"]
+note = "rec-tz7LNBy-Lqg 44s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d038"
@@ -650,8 +708,9 @@ expression = "quiz"
 text = "Wouldn't you prefer to be a squire for me?"
 branch = "label,squire_start"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:32"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 45s (OCR 0.95, ocr read); rec-tz7LNBy-Lqg 37s (OCR 0.81, ocr read); rec-lM6IxO8W1kg 45s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d039"
@@ -690,8 +749,9 @@ expression = "neutral"
 text = "Well, I hope you find it soon."
 branch = "label,squire_find_soon"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:42"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-fB1XS6KVKUY", "rec-6o9Mlo72dVM"]
+note = "rec-6o9Mlo72dVM 12s (OCR 0.86, font read) shows 'Well, I hope you find it soon'; rec-fB1XS6KVKUY 12s (OCR 0.95, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d043"
@@ -710,8 +770,9 @@ expression = "quiz"
 text = "Well, do you know the VAGUE AREA you lost it in?"
 branch = "label,squire_vague_area"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:46"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-tz7LNBy-Lqg"]
+note = "rec-tz7LNBy-Lqg 46s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d045"
@@ -760,8 +821,9 @@ expression = "neutral"
 text = "I can make a new sword if you like..."
 branch = "label,squire_new_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:57"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 56s (OCR 0.96, font read); rec-lM6IxO8W1kg 52s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d050"
@@ -770,8 +832,9 @@ expression = "sad"
 text = "Thanks for the offer. I'd be surprised if you could though."
 branch = "label,squire_new_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:58"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 57s (OCR 0.98, font read); rec-lM6IxO8W1kg 53s (OCR 0.92, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d051"
@@ -780,8 +843,9 @@ expression = "sad"
 text = "The thing is, this sword is a family heirloom. It has been passed down through Vyvin's family for five generations! It was originally made by the Imcando dwarves, who were"
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:62"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 64s (OCR 0.85, ocr read); rec-R2eCnEPg-ng 59s (OCR 0.98, font read); rec-lM6IxO8W1kg 54s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d052"
@@ -790,8 +854,9 @@ expression = "sad"
 text = "a particularly skilled tribe of dwarven smiths. I doubt anyone could make it in the style they do."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:63"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg", "rec-tz7LNBy-Lqg"]
+note = "rec-1UnmFBDs0mc 65s (OCR 0.90, ocr read); rec-R2eCnEPg-ng 61s (OCR 1.00, font read); rec-fB1XS6KVKUY 10s (OCR 0.85, ocr read); rec-tz7LNBy-Lqg 55s (OCR 0.90, font read) shows 'a particularly skilled tribe of dwarven smiths. I doubt anyone could make it in the style they do'; rec-lM6IxO8W1kg 56s (OCR 1.00, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d053"
@@ -799,8 +864,9 @@ speaker = "choice"
 text = "So would these dwarves make another one? | Well I hope you find it soon."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:64"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 67s (OCR 0.80, ocr read); rec-R2eCnEPg-ng 63s (OCR 0.99, ocr read); rec-fB1XS6KVKUY 11s (OCR 0.87, ocr read); rec-tz7LNBy-Lqg 56s (OCR 0.84, ocr read); rec-lM6IxO8W1kg 57s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d054"
@@ -809,8 +875,9 @@ expression = "quiz"
 text = "So would these dwarves make another one?"
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:66"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 65s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 59s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d055"
@@ -819,9 +886,9 @@ expression = "sad"
 text = "I'm not a hundred percent sure the Imcando tribe exists anymore. I should think Reldo, the palace librarian in Varrock, will know; he has done a lot of research on the races of RuneScape."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:67"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM"]
+note = "rec-1UnmFBDs0mc 74s (OCR 0.91, ocr read); rec-R2eCnEPg-ng 67s (OCR 0.97, font read); rec-6o9Mlo72dVM 14s (OCR 0.86, font read) shows \"I'm not a hundred percent sure the Imcando tribe exists anymore. I should think Reldo, the palace librarian in Varrock, will know; he has done a lot of research on the races of RuneScape\"; rec-tz7LNBy-Lqg 59s (OCR 0.82, ocr read); rec-lM6IxO8W1kg 60s (OCR 1.00, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d056"
@@ -830,8 +897,9 @@ expression = "quiz"
 text = "I don't suppose you could try and track down the Imcando dwarves for me? I've got so much work to do..."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:68"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM"]
+note = "rec-1UnmFBDs0mc 74s (OCR 0.82, font read); rec-R2eCnEPg-ng 69s (OCR 0.97, font read); rec-6o9Mlo72dVM 16s (OCR 0.80, font read) shows \"I don't suppose you could try and track down the Imcando dwarves for me? I've got so much work to do\"; rec-fB1XS6KVKUY 17s (OCR 0.93, ocr read); rec-tz7LNBy-Lqg 60s (OCR 0.80, font read); rec-lM6IxO8W1kg 61s (OCR 0.98, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d057"
@@ -839,9 +907,9 @@ speaker = "choice"
 text = "Ok, I'll give it a go. | No, I've got lots of mining work to do."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:69"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 71s (OCR 0.94, ocr read); rec-lM6IxO8W1kg 62s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d058"
@@ -850,8 +918,9 @@ expression = "neutral"
 text = "Ok, I'll give it a go."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:73"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 74s (OCR 0.95, font read); rec-fB1XS6KVKUY 19s (OCR 0.80, ocr read); rec-lM6IxO8W1kg 64s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d059"
@@ -860,8 +929,9 @@ expression = "happy"
 text = "Thank you very much! As I say, the best place to start should be with Reldo..."
 branch = "label,squire_thing_is"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:74"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 76s (OCR 0.83, font read); rec-tz7LNBy-Lqg 64s (OCR 0.80, ocr read); rec-lM6IxO8W1kg 65s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d060"
@@ -899,12 +969,12 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 id = "d063"
 speaker = "player"
 expression = "happy"
-text = "I have found an Imcando dwarf but he needs a picture of the sword before he can make it."
+text = "I've found an Imcando dwarf but he needs a picture of the sword before he can make it."
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:87"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 245s (OCR 0.89, eye read) shows \"I've found an Imcando dwarf but he needs a picture of the sword before he can make it.\"; rec-R2eCnEPg-ng 222s (OCR 0.98, eye read) shows \"I've found an Imcando dwarf but he needs a picture of the sword before he can make it.\"; rec-lM6IxO8W1kg 199s (OCR 0.98, eye read) shows \"I've found an Imcando dwarf but he needs a picture of the sword before he can make it.\"; IMPL BUG: code has 'I have found an Imcando dwarf but he needs a picture of the sword before he can make it.', which no source shows"
+status = "settled"
 
 [[dialogue]]
 id = "d064"
@@ -913,8 +983,9 @@ expression = "confused"
 text = "A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think."
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:88"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 246s (OCR 0.87, ocr read); rec-R2eCnEPg-ng 224s (OCR 0.99, font read); rec-lM6IxO8W1kg 201s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d065"
@@ -923,8 +994,9 @@ expression = "neutral"
 text = "Ok, I'll try and get that then."
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:91"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 226s (OCR 0.96, font read); rec-6o9Mlo72dVM 66s (OCR 0.96, font read); rec-fB1XS6KVKUY 66s (OCR 0.93, font read); rec-lM6IxO8W1kg 203s (OCR 0.87, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d066"
@@ -933,8 +1005,9 @@ expression = "confused"
 text = "Please don't let him catch you! He MUSTN'T know what happened!"
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:92"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng"]
+note = "rec-R2eCnEPg-ng 228s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d067"
@@ -1034,8 +1107,9 @@ expression = "happy"
 text = "I have retrieved your sword for you."
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:111"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg", "rec-fB1XS6KVKUY"]
+note = "rec-R2eCnEPg-ng 480s (OCR 1.00, font read); rec-fB1XS6KVKUY 196s (OCR 0.91, font read) shows 'I have retrieved your sword for you'; rec-lM6IxO8W1kg 460s (OCR 0.83, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d077"
@@ -1044,8 +1118,9 @@ expression = "happy"
 text = "Thank you, thank you, thank you! I was seriously worried I would have to own up to Sir Vyvin!"
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:113"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 481s (OCR 0.90, font read); rec-fB1XS6KVKUY 197s (OCR 0.89, font read); rec-lM6IxO8W1kg 461s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d078"
@@ -1053,8 +1128,9 @@ speaker = "mesbox"
 text = "You give the sword to the squire."
 branch = "label,squire_status_report"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:114"
-sources = ["void-SquireAsrol"]
-status = "gap"
+sources = ["void-SquireAsrol", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-6o9Mlo72dVM"]
+note = "rec-R2eCnEPg-ng 483s (OCR 1.00, font read); rec-6o9Mlo72dVM 198s (OCR 0.97, font read) shows 'You give the sword to the squire'; rec-fB1XS6KVKUY 198s (OCR 1.00, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d079"
@@ -1103,8 +1179,9 @@ expression = "quiz"
 text = "What do you know about the Imcando dwarves?"
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:129"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY"]
+note = "rec-R2eCnEPg-ng 113s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 28s (OCR 0.86, ocr read); rec-fB1XS6KVKUY 28s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d084"
@@ -1113,9 +1190,9 @@ expression = "neutral"
 text = "The Imcando dwarves, you say?"
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:130"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 116s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 28s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 29s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 99s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d085"
@@ -1124,8 +1201,9 @@ expression = "neutral"
 text = "Ah yes... for many hundreds of years they were the world's most skilled smiths. They used secret smithing knowledge passed down from generation to generation."
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:131"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 142s (OCR 0.88, ocr read); rec-R2eCnEPg-ng 119s (OCR 0.98, ocr read); rec-lM6IxO8W1kg 100s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d086"
@@ -1134,8 +1212,9 @@ expression = "neutral"
 text = "Unfortunately, about a century ago, the once thriving race was wiped out during the barbarian invasions of that time."
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:132"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY"]
+note = "rec-1UnmFBDs0mc 143s (OCR 0.80, font read); rec-R2eCnEPg-ng 121s (OCR 0.98, font read); rec-fB1XS6KVKUY 30s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d087"
@@ -1144,8 +1223,9 @@ expression = "quiz"
 text = "So are there any Imcando left at all?"
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:133"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 122s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 31s (OCR 0.90, ocr read); rec-lM6IxO8W1kg 103s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d088"
@@ -1154,8 +1234,9 @@ expression = "neutral"
 text = "I believe a few of them survived, but with the bulk of their population destroyed their numbers have dwindled even further."
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:134"
-sources = ["void-Reldo"]
-status = "gap"
+sources = ["void-Reldo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 146s (OCR 0.82, font read); rec-R2eCnEPg-ng 126s (OCR 1.00, font read); rec-lM6IxO8W1kg 104s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d089"
@@ -1164,9 +1245,9 @@ expression = "neutral"
 text = "I believe I remember a couple living in Asgarnia near the cliffs on the Asgarnian southern peninsula, but they DO tend to keep to themselves."
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:135"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 147s (OCR 0.82, ocr read); rec-R2eCnEPg-ng 128s (OCR 1.00, font read); rec-6o9Mlo72dVM 34s (OCR 0.81, font read); rec-fB1XS6KVKUY 35s (OCR 0.81, ocr read); rec-lM6IxO8W1kg 105s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d090"
@@ -1175,9 +1256,9 @@ expression = "neutral"
 text = "They tend not to tell people that they're the descendants of the Imcando, which is why people think that the tribe has died out totally, but you may well have more luck talking to them if you bring them some"
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:136"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 148s (OCR 0.91, ocr read); rec-R2eCnEPg-ng 130s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 36s (OCR 0.93, ocr read); rec-fB1XS6KVKUY 36s (OCR 0.94, ocr read); rec-lM6IxO8W1kg 106s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d091"
@@ -1186,9 +1267,9 @@ expression = "neutral"
 text = "redberry pie. They REALLY like redberry pie."
 branch = "label,reldo_imcando_dwaves"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:137"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 131s (OCR 0.99, font read); rec-fB1XS6KVKUY 38s (OCR 0.92, font read); rec-lM6IxO8W1kg 107s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d092"
@@ -1196,10 +1277,9 @@ speaker = "choice"
 text = "Hello. Are you an Imcando dwarf? | Would you like some redberry pie?"
 branch = "label,thurgo_inquire"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:144"
-sources = []
-note = "2011 titles this menu (2011-05-04, 143.3s). menu title 'Choose an option:'"
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng"]
+note = "2011 titles this menu (2011-05-04, 143.3s). menu title 'Choose an option:'; rec-1UnmFBDs0mc 198s (OCR 0.81, ocr read); rec-R2eCnEPg-ng 178s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d093"
@@ -1208,9 +1288,9 @@ expression = "quiz"
 text = "Hello. Are you an Imcando dwarf?"
 branch = "label,thurgo_who_wants"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:154"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 182s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 44s (OCR 0.93, ocr read); rec-lM6IxO8W1kg 145s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d094"
@@ -1219,9 +1299,9 @@ expression = "angry"
 text = "Maybe. Who wants to know?"
 branch = "label,thurgo_who_wants"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:155"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-fB1XS6KVKUY 45s (OCR 0.87, ocr read); rec-lM6IxO8W1kg 146s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d095"
@@ -1230,9 +1310,9 @@ expression = "quiz"
 text = "Can you make me a special sword?"
 branch = "label,thurgo_special_sword_pre_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:163"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 197s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 46s (OCR 0.88, ocr read); rec-fB1XS6KVKUY 46s (OCR 0.95, ocr read); rec-lM6IxO8W1kg 161s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d096"
@@ -1252,9 +1332,9 @@ expression = "quiz"
 text = "Would you like some redberry pie?"
 branch = "label,thurgo_redberry_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:167"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 183s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 47s (OCR 0.86, ocr read); rec-lM6IxO8W1kg 150s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d098"
@@ -1262,9 +1342,9 @@ speaker = "mesbox"
 text = "You see Thurgo's eyes light up."
 branch = "label,thurgo_redberry_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:168"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM"]
+note = "rec-R2eCnEPg-ng 184s (OCR 0.97, font read); rec-6o9Mlo72dVM 47s (OCR 0.81, font read) shows \"You see Thurgo's eyes light up\"; rec-lM6IxO8W1kg 151s (OCR 0.93, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d099"
@@ -1273,9 +1353,9 @@ expression = "happy"
 text = "I'd never say no to a redberry pie! They're GREAT stuff!"
 branch = "label,thurgo_redberry_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:169"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 186s (OCR 0.81, font read); rec-lM6IxO8W1kg 152s (OCR 0.85, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d100"
@@ -1283,8 +1363,9 @@ speaker = "mesbox"
 text = "You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach."
 branch = "label,thurgo_redberry_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:170"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 188s (OCR 0.99, font read); rec-fB1XS6KVKUY 49s (OCR 0.80, ocr read); rec-lM6IxO8W1kg 155s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d101"
@@ -1293,8 +1374,9 @@ expression = "happy"
 text = "By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!"
 branch = "label,thurgo_redberry_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:174"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 204s (OCR 0.82, font read); rec-R2eCnEPg-ng 190s (OCR 0.96, font read); rec-lM6IxO8W1kg 156s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d102"
@@ -1303,9 +1385,9 @@ expression = "quiz"
 text = "Can you make me a special sword?"
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:177"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 197s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 46s (OCR 0.88, ocr read); rec-fB1XS6KVKUY 46s (OCR 0.95, ocr read); rec-lM6IxO8W1kg 161s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d103"
@@ -1314,8 +1396,9 @@ expression = "neutral"
 text = "Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?"
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:178"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 199s (OCR 0.97, ocr read); rec-lM6IxO8W1kg 162s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d104"
@@ -1324,8 +1407,9 @@ expression = "neutral"
 text = "I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it."
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:179"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 211s (OCR 0.92, font read); rec-R2eCnEPg-ng 201s (OCR 0.99, font read); rec-lM6IxO8W1kg 164s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d105"
@@ -1334,8 +1418,9 @@ expression = "neutral"
 text = "A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one."
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:180"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM"]
+note = "rec-1UnmFBDs0mc 212s (OCR 0.81, ocr read); rec-R2eCnEPg-ng 203s (OCR 0.97, font read); rec-6o9Mlo72dVM 56s (OCR 0.83, font read) shows \"A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one\"; rec-lM6IxO8W1kg 165s (OCR 0.98, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d106"
@@ -1344,8 +1429,9 @@ expression = "neutral"
 text = "All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?"
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:181"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 214s (OCR 0.82, ocr read); rec-R2eCnEPg-ng 204s (OCR 0.98, ocr read); rec-fB1XS6KVKUY 58s (OCR 0.83, ocr read); rec-lM6IxO8W1kg 168s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d107"
@@ -1354,8 +1440,9 @@ expression = "neutral"
 text = "I'll go and ask his squire and see if I can find one."
 branch = "label,thurgo_special_sword_post_pie"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:182"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 206s (OCR 1.00, font read); rec-6o9Mlo72dVM 60s (OCR 0.98, font read); rec-fB1XS6KVKUY 60s (OCR 0.87, font read); rec-lM6IxO8W1kg 169s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d108"
@@ -1364,9 +1451,9 @@ expression = "neutral"
 text = "About that sword..."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:187"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY"]
+note = "rec-R2eCnEPg-ng 299s (OCR 1.00, font read); rec-6o9Mlo72dVM 188s (OCR 0.88, font read) shows 'About that sword'; rec-fB1XS6KVKUY 179s (OCR 0.94, font read) shows 'About that sword'; rec-tz7LNBy-Lqg 128s (OCR 0.94, ocr read); rec-lM6IxO8W1kg 407s (OCR 1.00, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d109"
@@ -1407,8 +1494,9 @@ expression = "neutral"
 text = "I have found a picture of the sword I would like you to make."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:196"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg", "rec-tz7LNBy-Lqg"]
+note = "rec-R2eCnEPg-ng 301s (OCR 1.00, font read); rec-tz7LNBy-Lqg 129s (OCR 0.83, font read) shows 'I have found a picture of the sword I would like you to make'; rec-lM6IxO8W1kg 314s (OCR 0.96, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d113"
@@ -1416,8 +1504,9 @@ speaker = "mesbox"
 text = "You give the portrait to Thurgo. Thurgo studies the portrait."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:197"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 303s (OCR 0.90, font read); rec-tz7LNBy-Lqg 130s (OCR 0.81, ocr read); rec-lM6IxO8W1kg 316s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d114"
@@ -1426,9 +1515,9 @@ expression = "neutral"
 text = "Ok. You'll need to get me some stuff in order for me to make this."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:198"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 305s (OCR 0.86, font read); rec-tz7LNBy-Lqg 130s (OCR 0.91, font read); rec-lM6IxO8W1kg 317s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d115"
@@ -1437,9 +1526,9 @@ expression = "neutral"
 text = "I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with except crossbows, but I'll need some as decoration for the hilt."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:199"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 504s (OCR 0.92, ocr read); rec-R2eCnEPg-ng 307s (OCR 0.98, ocr read); rec-lM6IxO8W1kg 319s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d116"
@@ -1448,9 +1537,9 @@ expression = "neutral"
 text = "The only place I know where to get it is under this cliff here..."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:200"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 506s (OCR 0.82, font read); rec-R2eCnEPg-ng 308s (OCR 0.83, font read); rec-6o9Mlo72dVM 125s (OCR 0.82, ocr read); rec-tz7LNBy-Lqg 131s (OCR 0.83, eye read); rec-lM6IxO8W1kg 320s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d117"
@@ -1459,9 +1548,9 @@ expression = "sad"
 text = "But it is guarded by a very powerful ice giant."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:201"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 310s (OCR 0.93, font read); rec-tz7LNBy-Lqg 133s (OCR 0.81, ocr read); rec-lM6IxO8W1kg 322s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d118"
@@ -1470,8 +1559,9 @@ expression = "neutral"
 text = "Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:202"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY"]
+note = "rec-1UnmFBDs0mc 508s (OCR 0.90, ocr read); rec-R2eCnEPg-ng 312s (OCR 0.98, font read); rec-6o9Mlo72dVM 126s (OCR 0.83, font read) shows \"Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there\"; rec-fB1XS6KVKUY 127s (OCR 0.81, font read) shows \"Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there\"; rec-lM6IxO8W1kg 322s (OCR 0.93, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d119"
@@ -1480,8 +1570,9 @@ expression = "neutral"
 text = "You'll need a little bit of mining experience to be able to find it."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:203"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY"]
+note = "rec-R2eCnEPg-ng 314s (OCR 1.00, font read); rec-6o9Mlo72dVM 127s (OCR 0.81, font read); rec-fB1XS6KVKUY 127s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d120"
@@ -1490,9 +1581,9 @@ expression = "neutral"
 text = "Ok. I'll go and find them then."
 branch = "label,thurgo_about_sword"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:204"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-tz7LNBy-Lqg", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 316s (OCR 0.96, font read); rec-6o9Mlo72dVM 127s (OCR 0.80, ocr read); rec-tz7LNBy-Lqg 136s (OCR 0.91, ocr read); rec-lM6IxO8W1kg 324s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d121"
@@ -1501,8 +1592,9 @@ expression = "quiz"
 text = "How are you doing finding those sword materials?"
 branch = "label,thurgo_check_blurite"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:213"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 451s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 408s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d122"
@@ -1511,9 +1603,9 @@ expression = "neutral"
 text = "I have them right here."
 branch = "label,thurgo_check_blurite"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:215"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 453s (OCR 1.00, font read); rec-6o9Mlo72dVM 189s (OCR 0.84, ocr read); rec-fB1XS6KVKUY 180s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 409s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d123"
@@ -1521,9 +1613,9 @@ speaker = "mesbox"
 text = "You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword."
 branch = "label,thurgo_check_blurite"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:216"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 520s (OCR 0.87, ocr read); rec-R2eCnEPg-ng 455s (OCR 0.99, font read); rec-lM6IxO8W1kg 432s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d124"
@@ -1532,9 +1624,9 @@ expression = "happy"
 text = "Thank you very much!"
 branch = "label,thurgo_check_blurite"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:220"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-R2eCnEPg-ng", "rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 457s (OCR 1.00, font read); rec-6o9Mlo72dVM 190s (OCR 1.00, font read); rec-fB1XS6KVKUY 182s (OCR 1.00, font read); rec-lM6IxO8W1kg 411s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d125"
@@ -1543,8 +1635,9 @@ expression = "happy"
 text = "Just remember to call in with more pie some time!"
 branch = "label,thurgo_check_blurite"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:221"
-sources = ["void-Thurgo"]
-status = "gap"
+sources = ["void-Thurgo", "rec-R2eCnEPg-ng", "rec-lM6IxO8W1kg"]
+note = "rec-R2eCnEPg-ng 461s (OCR 0.96, font read); rec-lM6IxO8W1kg 435s (OCR 0.89, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d126"
@@ -1617,8 +1710,9 @@ expression = "angry"
 text = "HEY! Just WHAT do you THINK you are DOING??? STAY OUT of MY cupboard!"
 branch = "proc,vyvin_distracted"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:237"
-sources = ["void-SirVyvin"]
-status = "gap"
+sources = ["void-SirVyvin", "rec-1UnmFBDs0mc", "rec-lM6IxO8W1kg"]
+note = "rec-1UnmFBDs0mc 275s (OCR 0.90, font read); rec-lM6IxO8W1kg 265s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d133"
@@ -1626,9 +1720,9 @@ speaker = "mesbox"
 text = "Maybe you need to get Sir Vyvin further away from his cupboard..."
 branch = "proc,vyvin_distracted"
 impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:238"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-lM6IxO8W1kg"]
+note = "rec-lM6IxO8W1kg 247s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d134"

@@ -109,3 +109,579 @@ result = "ok"
 detail = "wiki The Knight's Sword, revid 557334, 2011-05-18 (before build 2011-05-23). The claim matches the walkthrough prose in wikitext lines 50, 53, 57, 59, 61-68, 74, 76, 78, 80 and 82 in order, with the bullet markers and wiki link markup removed. Each sentence, including the parenthetical notes and the final 'absolutely no way to get them back', is present in the source."
 checked = "2026-12-04"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "d002"
+claim_hash = "c07c03876a"
+result = "ok"
+detail = "Frames R2eCnEPg-ng 221.49s (2010-11-22) and lM6IxO8W1kg 197.97s (2011-05-04) show Squire: 'So how are you doing getting a sword?'. void SquireAsrol.kt:46,52,61 has the same line."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d007"
+claim_hash = "6e4b242ba1"
+result = "ok"
+detail = "Frames R2eCnEPg-ng 106.47s and lM6IxO8W1kg 93.67s show Reldo: 'Hello stranger.'. void Reldo.kt:20 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d028"
+claim_hash = "54b7ef638d"
+result = "ok"
+detail = "Frame R2eCnEPg-ng 285.05s shows the message box 'You find a small portrait in here which you take.'. 6o9Mlo72dVM 118.99s (2011-01-15) shows the same words with no final period visible. void SirVyvin.kt:54 matches with the period."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d031"
+claim_hash = "50391151f9"
+result = "ok"
+detail = "Frame R2eCnEPg-ng 41.11s shows Squire: 'Hello. I am the squire to Sir Vyvin.'. tz7LNBy-Lqg 34.28s (2011-03-29) shows the same words, with punctuation faint or missing at low resolution. void SquireAsrol.kt:30 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d032"
+claim_hash = "086333ce42"
+result = "ok"
+detail = "Option boxes in 1UnmFBDs0mc 38.71s, R2eCnEPg-ng 43.81s and lM6IxO8W1kg 44.37s show 'And how is life as a squire?' then 'Wouldn't you prefer to be a squire for me?'. void SquireAsrol.kt:98,166 has both strings, added in that order at lines 32-33."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d033"
+claim_hash = "ee4e54b769"
+result = "ok"
+detail = "Player chat box 'And how is life as a squire?' in R2eCnEPg-ng 46.11s, tz7LNBy-Lqg 37.96s and lM6IxO8W1kg 45.97s. void SquireAsrol.kt:98 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d034"
+claim_hash = "66d1a5bf04"
+result = "ok"
+detail = "Squire box 'Well, Sir Vyvin is a good guy to work for, however, I'm in a spot of trouble today. I've gone and lost Sir Vyvin's sword!' in 1UnmFBDs0mc 55.62s, R2eCnEPg-ng 48.01s and lM6IxO8W1kg 47.17s. void SquireAsrol.kt:99 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d035"
+claim_hash = "659275e498"
+result = "ok"
+detail = "Option boxes in 1UnmFBDs0mc 56.82s, R2eCnEPg-ng 52.22s, tz7LNBy-Lqg 41.16s and lM6IxO8W1kg 48.37s show 'Do you know where you lost it?', 'I can make a new sword if you like...', 'Is he angry?'. void SquireAsrol.kt:101-103 has the same order."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d036"
+claim_hash = "5750a7cc6f"
+result = "ok"
+detail = "tz7LNBy-Lqg 43.40s shows the player box 'Do you know where you lost it?', and void SquireAsrol.kt:107 matches. The cited R2eCnEPg-ng time does not show the player saying it: 55.02s is the option box listing it, and 55.82s shows the player saying 'I can make a new sword if you like...'. R2eCnEPg-ng supports it only as an option at that time."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d037"
+claim_hash = "5ed63e9136"
+result = "ok"
+detail = "tz7LNBy-Lqg 43.96s (2011-03-29) shows Squire: 'Well now, if I knew THAT it wouldn't be lost, now would it?'. void SquireAsrol.kt:108 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d038"
+claim_hash = "5d96dca242"
+result = "ok"
+detail = "void SquireAsrol.kt:166 has option \"Wouldn't you prefer to be a squire for me?\". tz7LNBy-Lqg (2011-03-29) frame 37.08s and lM6IxO8W1kg (2011-05-04) frame 45.17s show the same text as a menu option, not as the player's chat line (the other option is highlighted). R2eCnEPg-ng frame at 45s was not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d042"
+claim_hash = "6a627e4dc4"
+result = "ok"
+detail = "Rests on void SquireAsrol.kt:147, option \"Well, I hope you find it soon.\". The note is wrong about the recordings: 6o9Mlo72dVM 12.18s and fB1XS6KVKUY 12.20s show a menu option, not the player's chat line, and it reads \"Well I hope you find it soon.\" with no comma visible. The other option (\"So would these dwarves make another one?\") is highlighted and is what the player says next (13s). A different menu in tz7LNBy-Lqg (2011-03-29) at 51.32s does read \"Well, I hope you find it soon.\" with a comma, also as an option. No opened frame shows this as a player chat line; the note's punctuation evidence should be corrected."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d044"
+claim_hash = "3d818d68b6"
+result = "ok"
+detail = "tz7LNBy-Lqg (2011-03-29) 46.44s, player chat: \"Well, do you know the VAGUE AREA you lost it in?\". void SquireAsrol.kt:117 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d049"
+claim_hash = "e3282b8ff5"
+result = "ok"
+detail = "Player chat \"I can make a new sword if you like...\" in R2eCnEPg-ng (2010-11-22) 55.82s and lM6IxO8W1kg (2011-05-04) 51.97s. void SquireAsrol.kt:151 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d050"
+claim_hash = "dce013b3c1"
+result = "ok"
+detail = "Squire chat \"Thanks for the offer. I'd be surprised if you could though.\" in R2eCnEPg-ng 57.42s and lM6IxO8W1kg 52.57s. void SquireAsrol.kt:152 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d051"
+claim_hash = "90fd1f3dd4"
+result = "ok"
+detail = "Squire chat matches the claim, ending \"who were\", in 1UnmFBDs0mc (2010-11-15) 64.13s, R2eCnEPg-ng 59.33s and lM6IxO8W1kg 54.37s. void SquireAsrol.kt:133 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d052"
+claim_hash = "c92dfc1a5b"
+result = "ok"
+detail = "Squire chat \"a particularly skilled tribe of dwarven smiths. I doubt anyone could make it in the style they do.\" in 1UnmFBDs0mc 65.33s, R2eCnEPg-ng 61.13s, fB1XS6KVKUY (2011-02-27) 10.09s and lM6IxO8W1kg 55.57s. tz7LNBy-Lqg 54.92s has the same words, with the final period not visible. void SquireAsrol.kt:134 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d053"
+claim_hash = "7fefcd00aa"
+result = "ok"
+detail = "Menu \"So would these dwarves make another one?\" / \"Well I hope you find it soon.\" (no comma) in 1UnmFBDs0mc 66.53s, R2eCnEPg-ng 62.83s, fB1XS6KVKUY 11.30s, tz7LNBy-Lqg 55.56s and lM6IxO8W1kg 56.77s. void SquireAsrol.kt:141 and 147 give the same two options, but void writes \"Well, I hope\" with a comma."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d054"
+claim_hash = "630be6971a"
+result = "ok"
+detail = "Player chat \"So would these dwarves make another one?\" in R2eCnEPg-ng 65.23s and lM6IxO8W1kg 59.17s. void SquireAsrol.kt:141 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d055"
+claim_hash = "28485e0928"
+result = "ok"
+detail = "Squire chat matches, ending \"races of RuneScape.\", in 1UnmFBDs0mc 73.84s, R2eCnEPg-ng 67.03s, tz7LNBy-Lqg 58.60s and lM6IxO8W1kg 59.77s. 6o9Mlo72dVM (2011-01-15) 14.28s has the same words but is blurry, and its final period is not visible. void (SquireAsrol.kt:142, not cited for this fact) says \"races of Gielinor\"."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d056"
+claim_hash = "a21d73fbef"
+result = "ok"
+detail = "R2eCnEPg-ng (2010-11-22) frame 69.04s, Squire: 'I don't suppose you could try and track down the Imcando dwarves for me? I've got so much work to do...'. void SquireAsrol.kt:143 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d057"
+claim_hash = "da7e466b80"
+result = "ok"
+detail = "Select an Option menu in R2eCnEPg-ng frame 71.84s and lM6IxO8W1kg (2011-05-04) frame 63.07s: 'Ok, I'll give it a go.' / 'No, I've got lots of mining work to do.' The first option's final period is clear in R2eCnEPg-ng apart from cursor overlap, and is not visible in the lM6IxO8W1kg frame."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d058"
+claim_hash = "317646d23e"
+result = "ok"
+detail = "R2eCnEPg-ng frame 74.04s, player: 'Ok, I'll give it a go.' void SquireAsrol.kt:181 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d059"
+claim_hash = "223e0e0f20"
+result = "ok"
+detail = "R2eCnEPg-ng frame 75.74s, Squire: 'Thank you very much! As I say, the best place to start should be with Reldo...'. void SquireAsrol.kt:182 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d064"
+claim_hash = "1654aa79c3"
+result = "ok"
+detail = "R2eCnEPg-ng frame 224.09s, Squire: 'A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think.' void SquireAsrol.kt:54 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d065"
+claim_hash = "5ed29cfd00"
+result = "ok"
+detail = "R2eCnEPg-ng frame 226.09s, player: 'Ok, I'll try and get that then.' void SquireAsrol.kt:56 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d066"
+claim_hash = "d3de0dbfba"
+result = "ok"
+detail = "R2eCnEPg-ng frame 227.59s, Squire: 'Please don't let him catch you! He MUSTN'T know what happened!' void SquireAsrol.kt:57 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d076"
+claim_hash = "2a59c0296f"
+result = "ok"
+detail = "R2eCnEPg-ng frame 480.05s, player: 'I have retrieved your sword for you.' void SquireAsrol.kt:73 and :78 have the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d077"
+claim_hash = "d2983a0ae5"
+result = "ok"
+detail = "R2eCnEPg-ng (2010-11-22) frame 481.35s, speaker Squire: 'Thank you, thank you, thank you! I was seriously worried I would have to own up to Sir Vyvin!'. void SquireAsrol.kt:79 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d078"
+claim_hash = "4ffcb179ca"
+result = "ok"
+detail = "R2eCnEPg-ng frame 482.95s, message box with no speaker: 'You give the sword to the squire.'. void SquireAsrol.kt:80 has the same statement."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d083"
+claim_hash = "33c63165d7"
+result = "ok"
+detail = "R2eCnEPg-ng frame 113.48s, player: 'What do you know about the Imcando dwarves?'. void Reldo.kt:79 has the same option text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d084"
+claim_hash = "27cb013899"
+result = "ok"
+detail = "R2eCnEPg-ng frame 115.68s, Reldo: 'The Imcando dwarves, you say?'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d085"
+claim_hash = "111e88eba0"
+result = "ok"
+detail = "R2eCnEPg-ng frame 118.99s, Reldo: 'Ah yes... for many hundreds of years they were the world's most skilled smiths. They used secret smithing knowledge passed down from generation to generation.'. void Reldo.kt:81 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d086"
+claim_hash = "ac196b6f6e"
+result = "ok"
+detail = "R2eCnEPg-ng frame 120.59s, Reldo: 'Unfortunately, about a century ago, the once thriving race was wiped out during the barbarian invasions of that time.'. void Reldo.kt:82 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d087"
+claim_hash = "9f584f24b4"
+result = "ok"
+detail = "R2eCnEPg-ng frame 122.39s, player: 'So are there any Imcando left at all?'. void Reldo.kt:83 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d088"
+claim_hash = "4393a8ad18"
+result = "ok"
+detail = "R2eCnEPg-ng frame 125.59s, Reldo: 'I believe a few of them survived, but with the bulk of their population destroyed their numbers have dwindled even further.'. void Reldo.kt:84 has the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d089"
+claim_hash = "2bd64fa14a"
+result = "ok"
+detail = "R2eCnEPg-ng frame 127.89s, Reldo: 'I believe I remember a couple living in Asgarnia near the cliffs on the Asgarnian southern peninsula, but they DO tend to keep to themselves.'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d090"
+claim_hash = "67d641fab5"
+result = "ok"
+detail = "R2eCnEPg-ng frame 129.70s, Reldo: 'They tend not to tell people that they're the descendants of the Imcando, which is why people think that the tribe has died out totally, but you may well have more luck talking to them if you bring them some'. The sentence continues in the next box (131.40s): 'redberry pie. They REALLY like redberry pie.'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d091"
+claim_hash = "5e82b1d1f7"
+result = "ok"
+detail = "Reldo's box reads 'redberry pie. They REALLY like redberry pie.' in R2eCnEPg-ng (frame 131.40s), fB1XS6KVKUY (37.87s) and lM6IxO8W1kg (107.47s). All uploads predate the build date."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d092"
+claim_hash = "40ab0550ce"
+result = "ok"
+detail = "Menu 'Choose an option:' with 'Hello. Are you an Imcando dwarf?' and 'Would you like some redberry pie?' in 1UnmFBDs0mc (frame 197.77s) and R2eCnEPg-ng (178.44s-180.15s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d093"
+claim_hash = "4fe8806a7c"
+result = "ok"
+detail = "Player box 'Hello. Are you an Imcando dwarf?' in fB1XS6KVKUY (frame 43.99s) and lM6IxO8W1kg (144.97s). The R2eCnEPg-ng 182s citation is weaker: frame 182.35s is the option menu (that line plus 'Please wait...'), and 182.85s is the player's redberry pie line, so no player box with this line was seen there."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d094"
+claim_hash = "13bd38bdee"
+result = "ok"
+detail = "Thurgo's box reads 'Maybe. Who wants to know?' in fB1XS6KVKUY (frame 44.59s) and lM6IxO8W1kg (145.97s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d095"
+claim_hash = "d5031fb161"
+result = "ok"
+detail = "Player box 'Can you make me a special sword?' in R2eCnEPg-ng (frame 197.26s) and lM6IxO8W1kg (161.07s). At the 46s citations, fB1XS6KVKUY (46.70s) and 6o9Mlo72dVM (46.61s) show the player's redberry pie line instead. The sword text appears just before as a menu option ('Select an Option', about 45s-46s), so those two citations were not seen to support it as a spoken line."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d097"
+claim_hash = "4113a74c51"
+result = "ok"
+detail = "Player box 'Would you like some redberry pie?' in R2eCnEPg-ng (frame 182.85s), fB1XS6KVKUY (46.70s) and lM6IxO8W1kg (149.87s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d098"
+claim_hash = "1884ac84b2"
+result = "ok"
+detail = "Message box 'You see Thurgo's eyes light up.' in R2eCnEPg-ng (frame 184.35s) and lM6IxO8W1kg (150.77s). 6o9Mlo72dVM (47.21s) shows the same words with no visible final period."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d099"
+claim_hash = "efcb23cb09"
+result = "ok"
+detail = "Thurgo's box reads 'I'd never say no to a redberry pie! They're GREAT stuff!' in R2eCnEPg-ng (frame 186.25s) and lM6IxO8W1kg (151.97s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d100"
+claim_hash = "f1b296f1ff"
+result = "ok"
+detail = "Message box 'You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach.' in R2eCnEPg-ng (frame 188.45s) and lM6IxO8W1kg (154.97s). fB1XS6KVKUY (48.80s) has the same words, with faint, low-resolution punctuation. void Thurgo.kt:198 has the same words but no period after the first 'pie'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d101"
+claim_hash = "e0ba213a03"
+result = "ok"
+detail = "'By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!' matches void Thurgo.kt:199 exactly, and Thurgo's box in 1UnmFBDs0mc (frame 203.87s), R2eCnEPg-ng (190.46s) and lM6IxO8W1kg (155.57s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d102"
+claim_hash = "d5031fb161"
+result = "ok"
+detail = "Player chatbox 'Can you make me a special sword?' in R2eCnEPg-ng (frame 197.26s, 2010-11-22), lM6IxO8W1kg (161.07s, 2011-05-04), 6o9Mlo72dVM (52.02s, 2011-01-15) and fB1XS6KVKUY (52.11s, 2011-02-27). In the last two, the frames near 46s show the line as a menu option (45.9s) and then the redberry pie line (46.6s); the spoken sword line is at about 52s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d103"
+claim_hash = "86dd82c865"
+result = "ok"
+detail = "void Thurgo.kt:151 has the line word for word. R2eCnEPg-ng 198.87s and lM6IxO8W1kg 161.57s show the same text from Thurgo."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d104"
+claim_hash = "9b079e5b67"
+result = "ok"
+detail = "One player chatbox with the full claimed text in 1UnmFBDs0mc (211.18s), R2eCnEPg-ng (200.77s) and lM6IxO8W1kg (164.07s). void Thurgo.kt:152-153 has the same words split over two player lines."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d105"
+claim_hash = "96681611ae"
+result = "ok"
+detail = "'A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one.' in 1UnmFBDs0mc (212.38s), R2eCnEPg-ng (202.67s) and lM6IxO8W1kg (165.17s). 6o9Mlo72dVM (55.72s) shows the same words, with no final period visible. void Thurgo.kt:154 differs only in case and punctuation ('A knight's', 'Well, I'd')."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d106"
+claim_hash = "cf1b11c3af"
+result = "ok"
+detail = "Thurgo chatbox matches in 1UnmFBDs0mc (213.58s), R2eCnEPg-ng (204.37s), fB1XS6KVKUY (57.93s) and lM6IxO8W1kg (167.57s). void Thurgo.kt:156 is identical."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d107"
+claim_hash = "3e1a09c3a8"
+result = "ok"
+detail = "Player chatbox 'I'll go and ask his squire and see if I can find one.' in R2eCnEPg-ng (205.97s), 6o9Mlo72dVM (59.63s), fB1XS6KVKUY (59.63s) and lM6IxO8W1kg (168.77s). void Thurgo.kt:157 is identical."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d108"
+claim_hash = "f1d39f6799"
+result = "ok"
+detail = "Player chatbox 'About that sword...' in R2eCnEPg-ng (299.37s), tz7LNBy-Lqg (127.88s) and lM6IxO8W1kg (407.47s). 6o9Mlo72dVM (187.55s) and fB1XS6KVKUY (178.56s) show 'About that sword', with the dots faint or not visible in the low-quality frames."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d112"
+claim_hash = "2a6548d33a"
+result = "ok"
+detail = "Player chatbox 'I have found a picture of the sword I would like you to make.' in R2eCnEPg-ng (301.17s) and lM6IxO8W1kg (314.47s). tz7LNBy-Lqg (129.08s) shows the same words, with no final period visible. void Thurgo.kt:167 is identical."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d113"
+claim_hash = "b36bf8ad39"
+result = "ok"
+detail = "Message box 'You give the portrait to Thurgo. Thurgo studies the portrait.' in R2eCnEPg-ng (303.07s), tz7LNBy-Lqg (129.72s) and lM6IxO8W1kg (316.17s). void Thurgo.kt:168 is identical."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d114"
+claim_hash = "fda8eb8e32"
+result = "ok"
+detail = "Thurgo chatbox 'Ok. You'll need to get me some stuff in order for me to make this.' in R2eCnEPg-ng (304.77s), tz7LNBy-Lqg (130.28s, period after 'Ok' faint) and lM6IxO8W1kg (317.37s)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d115"
+claim_hash = "07771f943a"
+result = "ok"
+detail = "Frames R2eCnEPg-ng 306.57 (2010-11-22), 1UnmFBDs0mc 504.47 (2010-11-15) and lM6IxO8W1kg 318.67 (2011-05-04) show Thurgo saying the claimed text word for word."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d116"
+claim_hash = "2151cd5ab5"
+result = "ok"
+detail = "Thurgo: 'The only place I know where to get it is under this cliff here...' in R2eCnEPg-ng 308.47, lM6IxO8W1kg 320.37, 6o9Mlo72dVM 125.49 and tz7LNBy-Lqg 131.48. The ellipsis is clear in R2 and lM6; the lower-quality 6o9 and tz7 frames show the trailing dots less clearly."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d117"
+claim_hash = "dd411cfd5b"
+result = "ok"
+detail = "'But it is guarded by a very powerful ice giant.' in R2eCnEPg-ng 310.38, lM6IxO8W1kg 321.67 and tz7LNBy-Lqg 132.76."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d118"
+claim_hash = "9602dcb786"
+result = "wrong"
+detail = "Words match, but the recordings show the capitals visibly spaced apart, as 'D E F I N I T E L Y', unlike the surrounding words: R2eCnEPg-ng 312.48, 1UnmFBDs0mc 508.18, lM6IxO8W1kg 322.17, 6o9Mlo72dVM 126.49, fB1XS6KVKUY 126.52 (tz7LNBy-Lqg 133.96, not cited, shows the same). void Thurgo.kt:174 has 'DEFINITELY' unspaced. That the gaps are literal spaces is a visual judgement; font widths were not measured. The final period is clear in R2, 1Un and lM6, and not visible in the 6o9 and fB1 frames."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d119"
+claim_hash = "fe8f06d745"
+result = "ok"
+detail = "void Thurgo.kt:175 has the exact line. R2eCnEPg-ng 313.98, fB1XS6KVKUY 127.12 and 6o9Mlo72dVM 126.99 show 'You'll need a little bit of mining experience to be able to find it.'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d120"
+claim_hash = "dbe181f763"
+result = "ok"
+detail = "Player says 'Ok. I'll go and find them then.' in R2eCnEPg-ng 315.58, lM6IxO8W1kg 324.07, 6o9Mlo72dVM 127.49 and tz7LNBy-Lqg 135.80 (punctuation faint in the tz7 frame)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d121"
+claim_hash = "dcb64813be"
+result = "ok"
+detail = "void Thurgo.kt:100 has the exact line. R2eCnEPg-ng 451.22 and lM6IxO8W1kg 408.27 show 'How are you doing finding those sword materials?'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d122"
+claim_hash = "c4c9883b8b"
+result = "ok"
+detail = "Player says 'I have them right here.' in R2eCnEPg-ng 453.02, lM6IxO8W1kg 409.47, 6o9Mlo72dVM 188.76 and fB1XS6KVKUY 180.06."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d123"
+claim_hash = "ded45f74d7"
+result = "ok"
+detail = "Message box 'You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword.' in R2eCnEPg-ng 454.82, 1UnmFBDs0mc 520.39 and lM6IxO8W1kg 432.27."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d124"
+claim_hash = "1daec18056"
+result = "ok"
+detail = "Player says 'Thank you very much!' in R2eCnEPg-ng 457.32, lM6IxO8W1kg 411.27, 6o9Mlo72dVM 190.26 and fB1XS6KVKUY 181.87."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d125"
+claim_hash = "933d760db3"
+result = "ok"
+detail = "Frames R2eCnEPg-ng 460.93s (2010-11-22) and lM6IxO8W1kg 434.77s and 435.87s (2011-05-04) show Thurgo: 'Just remember to call in with more pie some time!'. void Thurgo.kt:109 has the same line."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d132"
+claim_hash = "a5eacb665d"
+result = "ok"
+detail = "Frames 1UnmFBDs0mc 275.34s (2010-11-15) and lM6IxO8W1kg 265.37s (2011-05-04) show Sir Vyvin: 'HEY! Just WHAT do you THINK you are DOING??? STAY OUT of MY cupboard!'. void SirVyvin.kt:48 has the same line."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d133"
+claim_hash = "56c95b19cf"
+result = "ok"
+detail = "Frame lM6IxO8W1kg 247.27s (2011-05-04) shows a message box with no speaker: 'Maybe you need to get Sir Vyvin further away from his cupboard', but the ending punctuation is blurred there and looks like '!..'. Frame 1UnmFBDs0mc 275.74s (2010-11-15, not cited for this fact) clearly shows the same words ending '...', which matches the claim. Consider adding it as a source."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d063"
+claim_hash = "c257022f97"
+result = "ok"
+detail = "Saved frames show the player dialogue 'I've found an Imcando dwarf but he needs a picture of the sword before he can make it.': 1UnmFBDs0mc (2010-11-15) at 244.51s, R2eCnEPg-ng (2010-11-22) at 222.29s, lM6IxO8W1kg (2011-05-04) at 199.17s (the final 'f' of 'of' is partly covered or clipped there). All dates are before 2011-05-23."
+checked = "2026-12-05"
+by = "sonnet-5.5"

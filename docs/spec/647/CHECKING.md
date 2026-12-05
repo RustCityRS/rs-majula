@@ -355,3 +355,39 @@ Sonnet total so far: about $16.52 + $0.23 = about $16.75.
 
 Sonnet total so far: about $16.75 + $3.89 (the three quests above and Demon Slayer's $0.06)
 = about $20.64.
+
+### Squire Quest (The Knight's Sword), 5 December 2026
+- **Videos:** 6, from 2010-11-15 to 2011-05-04 (1UnmFBDs0mc, R2eCnEPg-ng, 6o9Mlo72dVM,
+  fB1XS6KVKUY, tz7LNBy-Lqg, lM6IxO8W1kg). 1Un and R2e are from before the Task System.
+  fB1 is the same footage as 6o9, so it is not a separate witness. 17 uploads from 2008 to
+  October 2010 were not used.
+- **Sonnet:** 73 entries ($2.04), then 1 recheck ($0.10). Total $2.14.
+- **d063 (the videos show other words):** all 4 videos show "I've found an Imcando dwarf but
+  he needs a picture of the sword before he can make it." (R2e 222.29s, lM6 199.17s,
+  1Un 244.51s, read by eye; fB1 63.74s has the same words but a blurred end mark). The code has
+  "I have found" (IMPL BUG note in the spec).
+- **d060 not seen:** the frames credited to the player's "No. I've got lots of mining work to
+  do." are the menu, whose option reads "No, I've got lots of mining work to do." with a comma.
+  Those sightings were dropped; d060 is now unknown.
+- **d118, an open question:** every video shows Thurgo's "DEFINITELY" with its letters spread
+  out ("D E F I N I T E L Y"); void and the code have it unspaced. Whether these are typed
+  spaces cannot be measured from these frames, so the spec is unchanged.
+- **d119:** lM6IxO8W1kg 323.37s shows no full stop after "find it"; the other videos do not
+  show this line. Fullest punctuation keeps the full stop.
+- **Not in the spec:** lM6 251-262s shows Sir Vyvin's "Can I just distract you for a minute?"
+  talk. It is in `areas/area_falador/scripts/sir_vyvin.rs2`, outside the quest folder that
+  gen_spec reads.
+- 12 lines in 6o9 and fB1 are too blurred to read their end marks; nothing was taken from them.
+
+### Shield of Arrav, 5 December 2026
+- **Videos:** 3 (LhbN1Qi39D4 and TSNR-A0LI8s, 2011-02-28; UgONltQDj38, 2011-03-02). 112 of
+  293 lines seen, all with the spec's words and end marks. G4_QcBp4pGw (2011-04-24) is an
+  advert and was dropped.
+- **Sonnet:** 115 entries ($2.23). 128 checks ok.
+- **d178 not seen:** LhbN 222.08s shows this text only as an unclicked menu option, so the
+  sighting was dropped; d178 is now unknown.
+- **Seen but not placed:** "Thanks, I'll try that!" (TSNR-A0LI8s 72.94s) and Straven's
+  "Well?" (UgONltQDj38 504.36s). The spec's nearest lines (d220 "Thanks for the help!", d224
+  "Hmm...") may or may not be the same box; the frames do not say, so both are left out.
+
+Sonnet total so far: about $20.64 + $2.14 + $2.23 = about $25.01.
