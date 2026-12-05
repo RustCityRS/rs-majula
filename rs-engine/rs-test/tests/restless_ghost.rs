@@ -246,6 +246,7 @@ fn father_urhney_gives_the_amulet() {
             talk.messages
         );
         assert_eq!(total(engine, &client, "inv", "amulet_of_ghostspeak"), 1);
+        assert!(talk.said("It is a ghostspeak amulet."), "{:?}", talk.texts);
     });
 }
 
@@ -262,7 +263,7 @@ fn the_ghost_rises_and_asks_for_its_skull() {
         let talk = converse(
             engine,
             &mut client,
-            &["Yep, now tell me what the problem is."],
+            &["Yep. Now, tell me what the problem is."],
             80,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
