@@ -121,3 +121,27 @@ imp_catcher: 16 entries, all ok, for $0.51. One first came back "wrong": d010 al
 whose menu is "Start the Imp Catcher quest?" with Yes. / No. Three 2011 recordings show the
 claimed options, so void was dropped from d010's sources (the note still names it) and d010 was
 checked again: ok.
+
+### Demon Slayer and Dragon Slayer, 5 December 2026
+Frames and matches files now exist for both (`rs-majula-refs/specs/<quest>`,
+`recordings/matches/<quest>.tsv`).
+
+- **demon_slayer:** 8 videos, 2010-12-16 to 2011-04-20. Sonnet checked 146 entries ($3.28),
+  then 4 more after fixes ($0.20). Every line Sonnet called wrong was an OCR false match: the
+  video shows other words. Each was checked by eye and added to `reads.tsv`, so it now stands as
+  a conflict with the video's wording. Fixes: "Thank you." sightings were the sewer menu's "No,
+  thank you." (dropped); "Hello young one." was an OCR miss of d126 "Hello, young one.", not a
+  variant of d130. Now settled 137, single 17, gap 110, conflict 17, unknown 21.
+- **dragon_slayer:** xvNXbnxjPg4 (2011-01-18). Sonnet checked 81 entries ($1.07): 76 ok,
+  3 unsupported (they cite recordings with no video id), d145 conflict (Duke Horacio says
+  "braver adventurer", void says "braver man"), d237 "Their names were:" has no colon in the
+  video (kept by the fullest-punctuation rule, the note says so).
+- **gen_spec.py:** when the fullest-punctuation rule keeps the spec's own wording, the videos
+  that show the same words with less punctuation stay as sources. Before, they were dropped and
+  the line fell to "gap".
+- **recording_matches.py:** an eye read keeps a sighting under the OCR minimum; a canon row
+  `vNNN` is another wording of `dNNN`.
+- imp_catcher d010 keeps void out of its sources by hand (see above); a regeneration puts it
+  back, so redo that edit after regenerating.
+
+Sonnet total so far: $0.51 + $3.28 + $0.20 + $1.07 = about $5.06.

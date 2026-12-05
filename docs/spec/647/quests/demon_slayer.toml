@@ -69,6 +69,46 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/wizards_tower/Traiborn.kt"
 
 [[sources]]
+id = "rec-CzpxQIPYvak"
+kind = "recording"
+ref = "CzpxQIPYvak"
+date = "2011-01-04"
+url = "https://www.youtube.com/watch?v=CzpxQIPYvak"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-KcMmuQWuJGs"
+kind = "recording"
+ref = "KcMmuQWuJGs"
+date = "2011-01-10"
+url = "https://www.youtube.com/watch?v=KcMmuQWuJGs"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-60-ZxBEixc4"
+kind = "recording"
+ref = "60-ZxBEixc4"
+date = "2011-03-01"
+url = "https://www.youtube.com/watch?v=60-ZxBEixc4"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-pN4EMsNEtPs"
+kind = "recording"
+ref = "pN4EMsNEtPs"
+date = "2011-03-06"
+url = "https://www.youtube.com/watch?v=pN4EMsNEtPs"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-bHxrbaUN3AI"
+kind = "recording"
+ref = "bHxrbaUN3AI"
+date = "2011-04-20"
+url = "https://www.youtube.com/watch?v=bHxrbaUN3AI"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-SlayerMaster"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/skill/slayer/master/SlayerMaster.kt"
@@ -79,6 +119,14 @@ kind = "recording"
 ref = "unknown"
 date = "2011-04-20"
 note = "Cited in code comments without a video id."
+
+[[sources]]
+id = "rec--1fM548eOfc"
+kind = "recording"
+ref = "-1fM548eOfc"
+date = "2011-01-28"
+url = "https://www.youtube.com/watch?v=-1fM548eOfc"
+note = "date is the upload date; footage not dated on screen yet"
 
 [[sources]]
 id = "void-CaptainRovin"
@@ -325,8 +373,9 @@ expression = "confused"
 text = "Ello young thingummywut."
 branch = "opnpc1,traiborn"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:8"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-60-ZxBEixc4", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 554s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 289s (OCR 1.00, ocr read); rec-60-ZxBEixc4 242s (OCR 0.86, ocr read); rec-pN4EMsNEtPs 318s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -375,8 +424,9 @@ expression = "confused"
 text = "How are you doing finding bones?"
 branch = "opnpc1,traiborn"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:22"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 591s (OCR 0.93, ocr read); rec-KcMmuQWuJGs 322s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 370s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 409s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d007"
@@ -405,8 +455,9 @@ expression = "neutral"
 text = "I have some bones."
 branch = "opnpc1,traiborn"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:28"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 593s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 324s (OCR 1.00, font read); rec-pN4EMsNEtPs 372s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 409s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d010"
@@ -415,8 +466,9 @@ expression = "neutral"
 text = "Give 'em here then."
 branch = "opnpc1,traiborn"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:29"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-60-ZxBEixc4", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 594s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 325s (OCR 1.00, ocr read); rec-60-ZxBEixc4 277s (OCR 0.88, ocr read); rec-bHxrbaUN3AI 411s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d011"
@@ -575,8 +627,9 @@ expression = "neutral"
 text = "Teach me to be a mighty and powerful wizard."
 branch = "label,traiborn_teach_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:84"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-KcMmuQWuJGs"]
+note = "rec-KcMmuQWuJGs 294s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d027"
@@ -635,8 +688,9 @@ expression = "neutral"
 text = "I need to get a key given to you by Sir Prysin."
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:96"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-60-ZxBEixc4", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 559s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 295s (OCR 0.97, font read); rec-60-ZxBEixc4 245s (OCR 0.85, ocr read); rec-pN4EMsNEtPs 322s (OCR 0.99, font read); rec-bHxrbaUN3AI 398s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d033"
@@ -645,8 +699,9 @@ expression = "confused"
 text = "Sir Prysin? Who's that? What would I want his key for?"
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:97"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 561s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 296s (OCR 0.96, ocr read); rec-pN4EMsNEtPs 323s (OCR 0.95, ocr read); rec-bHxrbaUN3AI 399s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d034"
@@ -655,8 +710,9 @@ expression = "neutral"
 text = "He told me you were looking after it for him."
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:100"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-KcMmuQWuJGs"]
+note = "rec-KcMmuQWuJGs 300s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d035"
@@ -695,8 +751,9 @@ expression = "neutral"
 text = "He's one of the king's knights."
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:110"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 329s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d039"
@@ -705,8 +762,15 @@ expression = "happy"
 text = "Say, I remember one of the King's knights. He had nice shoes..."
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:111"
+sources = []
+note = "rec-pN4EMsNEtPs 330s (OCR 0.88, eye read) shows \"Say, I remember one of the king's knights. He had nice shoes...\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Say, I remember one of the King's knights. He had nice shoes..."
 sources = ["void-Traiborn"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Say, I remember one of the king's knights. He had nice shoes..."
+sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d040"
@@ -744,8 +808,9 @@ expression = "neutral"
 text = "Thank you very much."
 branch = "label,traiborn_need_a_key"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:122"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-KcMmuQWuJGs 335s (OCR 1.00, font read); rec-pN4EMsNEtPs 384s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 421s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d044"
@@ -754,8 +819,9 @@ expression = "neutral"
 text = "Just tell me if you have the key."
 branch = "label,traiborn_just_tell_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:130"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 332s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d045"
@@ -764,8 +830,9 @@ expression = "confused"
 text = "The key? The key to what?"
 branch = "label,traiborn_just_tell_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:131"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 336s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d046"
@@ -794,8 +861,15 @@ expression = "confused"
 text = "Silverlight? Never heard of that. Sounds a good name for a ship. Are you sure it's not the name of a ship rather than a sword?"
 branch = "label,traiborn_just_tell_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:136"
+sources = []
+note = "rec-pN4EMsNEtPs 343s (OCR 0.95, eye read) shows \"Silverlight? Never heard of it. Sounds a good name for a ship. Are you sure it's not the name of a ship rather than a sword?\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Silverlight? Never heard of that. Sounds a good name for a ship. Are you sure it's not the name of a ship rather than a sword?"
 sources = ["void-Traiborn"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Silverlight? Never heard of it. Sounds a good name for a ship. Are you sure it's not the name of a ship rather than a sword?"
+sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d049"
@@ -804,8 +878,9 @@ expression = "neutral"
 text = "Yeah, pretty sure."
 branch = "label,traiborn_just_tell_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:139"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 347s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d050"
@@ -814,8 +889,15 @@ expression = "sad"
 text = "That's a pity, waste of a name."
 branch = "label,traiborn_just_tell_me"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:140"
+sources = []
+note = "rec-pN4EMsNEtPs 349s (OCR 0.92, eye read) shows \"That's a pity. Waste of a name.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "That's a pity, waste of a name."
 sources = ["void-Traiborn"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "That's a pity. Waste of a name."
+sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d051"
@@ -844,8 +926,9 @@ expression = "neutral"
 text = "Well, have you got any keys knocking around?"
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:160"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 572s (OCR 0.90, ocr read); rec-pN4EMsNEtPs 344s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d054"
@@ -854,8 +937,9 @@ expression = "confused"
 text = "Now you come to mention it, yes I do have a key. It's in my special closet of valuable stuff. Now, how do I get into that?"
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:161"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 574s (OCR 0.97, ocr read); rec-KcMmuQWuJGs 306s (OCR 0.93, ocr read); rec-pN4EMsNEtPs 353s (OCR 0.96, ocr read); rec-bHxrbaUN3AI 402s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d055"
@@ -865,8 +949,14 @@ text = "I sealed it using one of my magic rituals. It would make sense, then, th
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:162"
 sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+note = "rec-CzpxQIPYvak 575s (OCR 0.98, font read); rec-KcMmuQWuJGs 308s (OCR 0.96, font read); rec-60-ZxBEixc4 259s (OCR 0.64, eye read) shows 'I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again.'; rec-pN4EMsNEtPs 355s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 402s (OCR 1.00, font read)"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "I sealed it using one of my magic rituals. It would make sense, then, that another ritual would open it again."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+[[dialogue.alternatives]]
+claim = "I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again."
+sources = ["rec-60-ZxBEixc4"]
 
 [[dialogue]]
 id = "d056"
@@ -875,9 +965,9 @@ expression = "neutral"
 text = "Do you know what ritual to use?"
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:163"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 576s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 309s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 356s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 403s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d057"
@@ -886,8 +976,9 @@ expression = "neutral"
 text = "Let me think a second."
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:164"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 577s (OCR 0.90, ocr read); rec-KcMmuQWuJGs 310s (OCR 1.00, font read); rec-pN4EMsNEtPs 358s (OCR 0.91, font read); rec-bHxrbaUN3AI 403s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d058"
@@ -896,8 +987,9 @@ expression = "confused"
 text = "Yes, a simple drazier-style ritual should suffice. Hmm, main problem with that is I'll need 25 sets of bones. Now, where am I going to get hold of something like that?"
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:165"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 578s (OCR 0.94, ocr read); rec-KcMmuQWuJGs 311s (OCR 0.80, ocr read); rec-pN4EMsNEtPs 359s (OCR 0.97, ocr read); rec-bHxrbaUN3AI 404s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d059"
@@ -926,8 +1018,9 @@ expression = "neutral"
 text = "I'll help get the bones for you."
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:171"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 583s (OCR 0.97, font read); rec-KcMmuQWuJGs 317s (OCR 1.00, font read); rec-pN4EMsNEtPs 364s (OCR 1.00, font read); rec-bHxrbaUN3AI 406s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d062"
@@ -936,8 +1029,9 @@ expression = "neutral"
 text = "Ooh, that would be very good of you."
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:175"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 584s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 365s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 406s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d063"
@@ -946,8 +1040,9 @@ expression = "neutral"
 text = "Okay, I'll speak to you when I've got some bones."
 branch = "label,traiborn_any_keys"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:176"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 585s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 319s (OCR 1.00, font read); rec-pN4EMsNEtPs 367s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 407s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d064"
@@ -955,9 +1050,9 @@ speaker = "mesbox"
 text = "You give Traiborn 1 set of bones."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:183"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 595s (OCR 0.91, ocr read); rec-KcMmuQWuJGs 326s (OCR 0.94, ocr read); rec-pN4EMsNEtPs 374s (OCR 0.94, ocr read); rec-bHxrbaUN3AI 412s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d065"
@@ -1007,8 +1102,9 @@ expression = "happy"
 text = "Hurrah! That's all 25 sets of bones."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:195"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 596s (OCR 0.98, ocr read); rec-pN4EMsNEtPs 376s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 413s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d070"
@@ -1017,9 +1113,9 @@ expression = "confused"
 text = "Wings of dark and colour too,|Spreading in the morning dew;|Locked away I have a key;|Return it now, please, unto me."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:200"
-sources = ["void-Traiborn", "rec-unknown-2011-04-20"]
-note = "2011-04-20 recording (415.6s): the verse on four lines."
-status = "single"
+sources = ["void-Traiborn", "rec-unknown-2011-04-20", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec--1fM548eOfc", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "2011-04-20 recording (415.6s): the verse on four lines.; rec-CzpxQIPYvak 598s (OCR 0.99, font read); rec-KcMmuQWuJGs 329s (OCR 0.99, font read); rec--1fM548eOfc 331s (OCR 0.83, ocr read); rec-pN4EMsNEtPs 378s (OCR 0.99, ocr read); rec-bHxrbaUN3AI 415s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d071"
@@ -1027,8 +1123,9 @@ speaker = "objbox"
 text = "Traiborn hands you a key."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:220"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 602s (OCR 0.96, ocr read); rec-KcMmuQWuJGs 333s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 382s (OCR 1.00, font read); rec-bHxrbaUN3AI 419s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d072"
@@ -1037,8 +1134,9 @@ expression = "neutral"
 text = "Thank you very much."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:221"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-KcMmuQWuJGs 335s (OCR 1.00, font read); rec-pN4EMsNEtPs 384s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 421s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d073"
@@ -1047,8 +1145,9 @@ expression = "neutral"
 text = "Not a problem for a friend of Sir What's-his-face."
 branch = "label,traiborn_give_bones"
 impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:222"
-sources = ["void-Traiborn"]
-status = "gap"
+sources = ["void-Traiborn", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-KcMmuQWuJGs 337s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 385s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 422s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d074"
@@ -1057,8 +1156,9 @@ expression = "angry"
 text = "What are you doing up here? Only the palace guards are allowed up here."
 branch = "opnpc1,captain_rovin"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:6"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 298s (OCR 1.00, font read); rec-KcMmuQWuJGs 393s (OCR 0.91, ocr read); rec-pN4EMsNEtPs 149s (OCR 0.93, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d075"
@@ -1187,8 +1287,9 @@ expression = "neutral"
 text = "Yes, I know, but this is important."
 branch = "label,captain_rovin_its_important"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:41"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 307s (OCR 0.88, font read); rec-KcMmuQWuJGs 397s (OCR 0.92, ocr read); rec-pN4EMsNEtPs 154s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 234s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d088"
@@ -1197,9 +1298,9 @@ expression = "neutral"
 text = "Okay, I'm listening. Tell me what's so important."
 branch = "label,captain_rovin_its_important"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:42"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 308s (OCR 0.94, ocr read); rec-KcMmuQWuJGs 398s (OCR 0.98, font read); rec-pN4EMsNEtPs 179s (OCR 0.87, ocr read); rec-bHxrbaUN3AI 235s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d089"
@@ -1268,8 +1369,9 @@ expression = "neutral"
 text = "There's a demon who wants to invade the city."
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:67"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 314s (OCR 0.95, ocr read); rec-KcMmuQWuJGs 403s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 158s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 238s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d096"
@@ -1288,8 +1390,9 @@ expression = "neutral"
 text = "I'm going to use the powerful sword Silverlight, which I believe you have one of the keys for?"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:70"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 331s (OCR 0.99, ocr read); rec-pN4EMsNEtPs 192s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d098"
@@ -1318,8 +1421,9 @@ expression = "quiz"
 text = "Is it a powerful demon?"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:78"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-60-ZxBEixc4", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 315s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 405s (OCR 1.00, ocr read); rec-60-ZxBEixc4 190s (OCR 0.88, ocr read); rec-pN4EMsNEtPs 160s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 239s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d101"
@@ -1328,8 +1432,9 @@ expression = "neutral"
 text = "Not really."
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:81"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-bHxrbaUN3AI"]
+note = "rec-bHxrbaUN3AI 240s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d102"
@@ -1348,8 +1453,9 @@ expression = "sad"
 text = "Yes, very."
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:84"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 318s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 407s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 162s (OCR 1.00, font read); rec-bHxrbaUN3AI 241s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d104"
@@ -1358,9 +1464,9 @@ expression = "scared"
 text = "As good as the palace guards are, I don't know if they're up to taking on a powerful demon."
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:85"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 319s (OCR 0.83, font read); rec-KcMmuQWuJGs 408s (OCR 0.85, ocr read); rec-pN4EMsNEtPs 187s (OCR 0.99, ocr read); rec-bHxrbaUN3AI 242s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d105"
@@ -1369,8 +1475,9 @@ expression = "laugh"
 text = "Yeah, the palace guards are rubbish!"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:88"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 328s (OCR 1.00, font read); rec-KcMmuQWuJGs 415s (OCR 1.00, font read); rec-pN4EMsNEtPs 167s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d106"
@@ -1379,8 +1486,9 @@ expression = "laugh"
 text = "Yeah, they're--"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:89"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 168s (OCR 0.96, eye read) shows \"Yeah, they're-\"; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d107"
@@ -1389,8 +1497,9 @@ expression = "angry"
 text = "Wait! How dare you insult the palace guards? Get out of my sight!"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:90"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 169s (OCR 0.96, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d108"
@@ -1400,8 +1509,14 @@ text = "They're not going to fight the demon, I am!"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:92"
 sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+note = "rec-KcMmuQWuJGs 416s (OCR 0.97, font read); rec-60-ZxBEixc4 196s (OCR 0.64, eye read) shows \"It's not them who are going to fight the demon, it's me.\"; rec-pN4EMsNEtPs 190s (OCR 0.94, font read); rec-bHxrbaUN3AI 246s (OCR 0.95, font read)"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "They're not going to fight the demon, I am!"
+sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+[[dialogue.alternatives]]
+claim = "It's not them who are going to fight the demon, it's me."
+sources = ["rec-60-ZxBEixc4"]
 
 [[dialogue]]
 id = "d109"
@@ -1410,8 +1525,9 @@ expression = "shock"
 text = "What, all by yourself? How are you going to do that?"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:93"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 329s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 417s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 191s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 247s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d110"
@@ -1420,8 +1536,9 @@ expression = "neutral"
 text = "I'm going to use the powerful sword Silverlight, which I believe you have one of the keys for?"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:94"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 331s (OCR 0.99, ocr read); rec-pN4EMsNEtPs 192s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d111"
@@ -1430,8 +1547,9 @@ expression = "quiz"
 text = "Yes, I do. But why should I give it to you?"
 branch = "label,captain_rovin_theres_a_demon"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:95"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 333s (OCR 0.88, ocr read); rec-KcMmuQWuJGs 420s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 194s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 249s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d112"
@@ -1440,9 +1558,9 @@ expression = "neutral"
 text = "Gypsy Aris said I was destined to kill the demon."
 branch = "label,captain_rovin_aris_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:105"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+note = "rec-CzpxQIPYvak 339s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 431s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d113"
@@ -1451,8 +1569,15 @@ expression = "angry"
 text = "A fortune-teller? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny! Why should I care what that mad old fortune-teller says?"
 branch = "label,captain_rovin_aris_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:106"
+sources = []
+note = "rec-CzpxQIPYvak 341s (OCR 0.85, eye read) shows \"A gypsy? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny. Why should I care what that mad old gypsy says?\"; rec-KcMmuQWuJGs 433s (OCR 0.87, eye read) shows \"A gypsy? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny. Why should I care what that mad old gypsy says?\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "A fortune-teller? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny! Why should I care what that mad old fortune-teller says?"
 sources = ["void-CaptainRovin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "A gypsy? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny. Why should I care what that mad old gypsy says?"
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
 
 [[dialogue]]
 id = "d114"
@@ -1461,8 +1586,9 @@ expression = "scared"
 text = "Otherwise, the demon will destroy the city."
 branch = "label,captain_rovin_destroy_city"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:113"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 344s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 437s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 206s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d115"
@@ -1471,8 +1597,15 @@ expression = "angry"
 text = "You can't fool me! How do I know you haven't just made that story up to get my key?"
 branch = "label,captain_rovin_destroy_city"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:114"
+sources = []
+note = "rec-pN4EMsNEtPs 208s (OCR 0.70, eye read) shows \"You can't fool me! You could have made up that story to get my key.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "You can't fool me! How do I know you haven't just made that story up to get my key?"
 sources = ["void-CaptainRovin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "You can't fool me! You could have made up that story to get my key."
+sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d116"
@@ -1481,8 +1614,9 @@ expression = "neutral"
 text = "Sir Prysin said you would give me the key."
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:121"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 344s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 436s (OCR 0.99, font read); rec-pN4EMsNEtPs 197s (OCR 1.00, font read); rec-bHxrbaUN3AI 253s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d117"
@@ -1491,8 +1625,9 @@ expression = "angry"
 text = "Oh, he did, did he? Well, I don't report to Sir Prysin, I report directly to the king!"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:122"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 346s (OCR 0.98, font read); rec-KcMmuQWuJGs 443s (OCR 0.98, font read); rec-pN4EMsNEtPs 198s (OCR 0.98, font read); rec-bHxrbaUN3AI 253s (OCR 0.88, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d118"
@@ -1501,9 +1636,9 @@ expression = "angry"
 text = "I didn't work my way up through the ranks of the palace guards so I could take orders from an ill-bred moron who got his job because his great-grandfather was a silly-named hero!"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:123"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 350s (OCR 0.97, font read); rec-KcMmuQWuJGs 426s (OCR 1.00, font read); rec-pN4EMsNEtPs 200s (OCR 0.99, font read); rec-bHxrbaUN3AI 254s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d119"
@@ -1512,8 +1647,9 @@ expression = "quiz"
 text = "Why did he give you one of the keys then?"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:126"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 363s (OCR 0.96, ocr read); rec-KcMmuQWuJGs 452s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 257s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d120"
@@ -1522,8 +1658,9 @@ expression = "angry"
 text = "Only because the king ordered him to! The king couldn't get Sir Prysin to part with his precious ancestral sword, but he made him lock it up so he couldn't lose it."
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:127"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 364s (OCR 0.95, ocr read); rec-KcMmuQWuJGs 453s (OCR 0.97, ocr read); rec-bHxrbaUN3AI 258s (OCR 0.98, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d121"
@@ -1532,9 +1669,9 @@ expression = "quiz"
 text = "I got given one key and I think some wizard got another. Now, what happened to the third one?"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:128"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 366s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 455s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 259s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d122"
@@ -1543,8 +1680,9 @@ expression = "laugh"
 text = "Sir Prysin dropped it down a drain!"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:129"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+note = "rec-CzpxQIPYvak 367s (OCR 0.90, font read); rec-KcMmuQWuJGs 456s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d123"
@@ -1553,8 +1691,9 @@ expression = "laugh"
 text = "Ha ha ha, the idiot!"
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:130"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 369s (OCR 0.86, ocr read); rec-KcMmuQWuJGs 457s (OCR 0.93, font read); rec-bHxrbaUN3AI 260s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d124"
@@ -1563,9 +1702,9 @@ expression = "laugh"
 text = "Okay, I'll give you the key, just so that it's you who kills the demon, and not Sir Prysin."
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:131"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+note = "rec-CzpxQIPYvak 370s (OCR 0.94, font read); rec-KcMmuQWuJGs 458s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d125"
@@ -1573,8 +1712,9 @@ speaker = "objbox"
 text = "Captain Rovin hands you a key."
 branch = "label,captain_rovin_prysin_said_so"
 impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:134"
-sources = ["void-CaptainRovin"]
-status = "gap"
+sources = ["void-CaptainRovin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 372s (OCR 0.97, font read); rec-KcMmuQWuJGs 459s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 263s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d126"
@@ -1583,8 +1723,9 @@ expression = "neutral"
 text = "Hello, young one."
 branch = "opnpc1,gypsy_aris_9362"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:12"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 76s (OCR 1.00, ocr read); rec--1fM548eOfc 40s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 75s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d127"
@@ -1593,8 +1734,9 @@ expression = "neutral"
 text = "Cross my palm with silver and the future will be revealed to you."
 branch = "opnpc1,gypsy_aris_9362"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:13"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 78s (OCR 0.98, font read); rec--1fM548eOfc 42s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 77s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d128"
@@ -1672,8 +1814,9 @@ expression = "happy"
 text = "Greetings. How goes thy quest?"
 branch = "opnpc1,gypsy_aris_9362"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:40"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 64s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d136"
@@ -1712,8 +1855,9 @@ expression = "neutral"
 text = "See you anon."
 branch = "opnpc1,gypsy_aris_9362"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:49"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-60-ZxBEixc4"]
+note = "rec-60-ZxBEixc4 356s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d140"
@@ -1722,8 +1866,9 @@ expression = "neutral"
 text = "Okay, here you go."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:54"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec--1fM548eOfc 47s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 79s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d141"
@@ -1732,9 +1877,9 @@ expression = "happy"
 text = "Come closer and listen carefully to what the future holds, as I peer into the swirling mists of the crystal ball."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:56"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 87s (OCR 0.91, ocr read); rec--1fM548eOfc 50s (OCR 0.92, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d142"
@@ -1743,8 +1888,9 @@ expression = "neutral"
 text = "I can see images forming. I can see you."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:58"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-60-ZxBEixc4", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 89s (OCR 0.94, ocr read); rec--1fM548eOfc 51s (OCR 0.99, ocr read); rec-60-ZxBEixc4 23s (OCR 0.81, eye read); rec-bHxrbaUN3AI 81s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d143"
@@ -1753,8 +1899,9 @@ expression = "confused"
 text = "You are holding a very impressive-looking sword. I'm sure I recognise it..."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:59"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 90s (OCR 0.98, font read); rec--1fM548eOfc 53s (OCR 0.92, ocr read); rec-bHxrbaUN3AI 83s (OCR 0.80, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d144"
@@ -1763,8 +1910,9 @@ expression = "confused"
 text = "There is a big, dark shadow appearing now."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:60"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 92s (OCR 0.95, font read); rec--1fM548eOfc 54s (OCR 0.96, ocr read); rec-bHxrbaUN3AI 84s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d145"
@@ -1773,8 +1921,9 @@ expression = "scared"
 text = "Aaargh!"
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:62"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 93s (OCR 1.00, font read); rec--1fM548eOfc 56s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 85s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d146"
@@ -1783,8 +1932,9 @@ expression = "quiz"
 text = "Are you all right?"
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:63"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 94s (OCR 1.00, ocr read); rec--1fM548eOfc 57s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d147"
@@ -1793,8 +1943,9 @@ expression = "scared"
 text = "It's Delrith! Delrith is coming!"
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:64"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 95s (OCR 0.92, font read); rec--1fM548eOfc 58s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 87s (OCR 0.92, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d148"
@@ -1813,8 +1964,9 @@ expression = "sad"
 text = "Delrith..."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:66"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 98s (OCR 1.00, ocr read); rec--1fM548eOfc 60s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d150"
@@ -1823,8 +1975,9 @@ expression = "neutral"
 text = "Delrith is a powerful demon."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:67"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 99s (OCR 0.91, ocr read); rec--1fM548eOfc 61s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 90s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d151"
@@ -1833,8 +1986,9 @@ expression = "scared"
 text = "Oh! I really hope he didn't see me looking at him through my crystal ball!"
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:68"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 100s (OCR 0.94, font read); rec--1fM548eOfc 62s (OCR 0.94, ocr read); rec-bHxrbaUN3AI 92s (OCR 0.92, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d152"
@@ -1843,8 +1997,9 @@ expression = "sad"
 text = "He tried to destroy this city 150 years ago. He was stopped just in time by the great hero Wally."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:69"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 101s (OCR 0.96, font read); rec--1fM548eOfc 65s (OCR 0.96, ocr read); rec-bHxrbaUN3AI 93s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d153"
@@ -1853,8 +2008,9 @@ expression = "sad"
 text = "Using his magic sword Silverlight, Wally managed to trap the demon in the stone circle just south of this city."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:70"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 103s (OCR 0.97, ocr read); rec--1fM548eOfc 68s (OCR 0.96, ocr read); rec-bHxrbaUN3AI 94s (OCR 0.97, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d154"
@@ -1863,8 +2019,9 @@ expression = "shock"
 text = "Ye gods! Silverlight was the sword you were holding in my vision! You are the one destined to stop the demon this time."
 branch = "label,gypsy_aris_here_you_go"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:71"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 104s (OCR 0.98, ocr read); rec--1fM548eOfc 72s (OCR 0.96, ocr read); rec-bHxrbaUN3AI 95s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d155"
@@ -1944,8 +2101,9 @@ expression = "quiz"
 text = "With silver?"
 branch = "label,gypsy_aris_with_silver"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:96"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc"]
+note = "rec--1fM548eOfc 45s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d163"
@@ -1954,8 +2112,15 @@ expression = "neutral"
 text = "Oh, sorry, I forgot. With gold, I mean. They haven't used silver coins since before you were born! So, do you want your fortune told?"
 branch = "label,gypsy_aris_with_silver"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:97"
+sources = []
+note = "rec--1fM548eOfc 46s (OCR 0.94, eye read) shows \"Oh, sorry, I forgot: with gold, I mean. They haven't used silver coins since before you were born! So, do you want your fortune told?\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Oh, sorry, I forgot. With gold, I mean. They haven't used silver coins since before you were born! So, do you want your fortune told?"
 sources = ["void-GypsyAris"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Oh, sorry, I forgot: with gold, I mean. They haven't used silver coins since before you were born! So, do you want your fortune told?"
+sources = ["rec--1fM548eOfc"]
 
 [[dialogue]]
 id = "d164"
@@ -1964,8 +2129,9 @@ expression = "scared"
 text = "How am I meant to fight a demon who can destroy cities?"
 branch = "proc,gypsy_aris_city_destroyer"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:104"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 111s (OCR 0.87, ocr read); rec--1fM548eOfc 81s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d165"
@@ -1974,8 +2140,9 @@ expression = "neutral"
 text = "If you face Delrith while he is still weak from being summoned, and use the correct weapon, you will not find the task too arduous."
 branch = "proc,gypsy_aris_city_destroyer"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:105"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 112s (OCR 0.98, ocr read); rec--1fM548eOfc 82s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d166"
@@ -1984,8 +2151,9 @@ expression = "neutral"
 text = "Do not fear. If you follow the path of the great hero Wally, then you are sure to defeat the demon."
 branch = "proc,gypsy_aris_city_destroyer"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:106"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+note = "rec-CzpxQIPYvak 114s (OCR 0.98, font read); rec--1fM548eOfc 85s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d167"
@@ -1994,8 +2162,9 @@ expression = "happy"
 text = "Okay, where is he? I'll kill him for you."
 branch = "label,gypsy_aris_where_is_he"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:131"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc"]
+note = "rec--1fM548eOfc 93s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d168"
@@ -2004,8 +2173,9 @@ expression = "laugh"
 text = "Ah, the overconfidence of the young!"
 branch = "label,gypsy_aris_where_is_he"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:132"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc", "rec-60-ZxBEixc4"]
+note = "rec--1fM548eOfc 93s (OCR 0.95, ocr read); rec-60-ZxBEixc4 47s (OCR 0.83, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d169"
@@ -2014,8 +2184,9 @@ expression = "neutral"
 text = "Delrith can't be harmed by ordinary weapons. You must face him using the same weapon that Wally used."
 branch = "label,gypsy_aris_where_is_he"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:133"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc"]
+note = "rec--1fM548eOfc 95s (OCR 0.98, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d170"
@@ -2024,8 +2195,9 @@ expression = "happy"
 text = "Wally doesn't sound like a very heroic name."
 branch = "label,gypsy_aris_not_very_heroic_name"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:137"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec--1fM548eOfc 99s (OCR 0.98, ocr read); rec-bHxrbaUN3AI 98s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d171"
@@ -2034,8 +2206,9 @@ expression = "neutral"
 text = "Yes, I know. Maybe that is why history doesn't remember him. However, he was a great hero."
 branch = "label,gypsy_aris_not_very_heroic_name"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:138"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc"]
+note = "rec--1fM548eOfc 100s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d172"
@@ -2044,8 +2217,9 @@ expression = "neutral"
 text = "Who knows how much pain and suffering Delrith would have brought forth without Wally to stop him!"
 branch = "label,gypsy_aris_not_very_heroic_name"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:139"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec--1fM548eOfc 103s (OCR 0.94, ocr read); rec-bHxrbaUN3AI 99s (OCR 0.93, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d173"
@@ -2054,8 +2228,9 @@ expression = "neutral"
 text = "It looks like you are needed to perform similar heroics."
 branch = "label,gypsy_aris_not_very_heroic_name"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:140"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+note = "rec--1fM548eOfc 107s (OCR 0.95, ocr read); rec-bHxrbaUN3AI 100s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d174"
@@ -2064,9 +2239,9 @@ expression = "quiz"
 text = "So, how did Wally kill Delrith?"
 branch = "label,gypsy_aris_how_wally_won"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:154"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 122s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 102s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d175"
@@ -2075,8 +2250,9 @@ expression = "neutral"
 text = "Wally managed to arrive at the stone circle just as Delrith was summoned by a cult of chaos druids..."
 branch = "label,gypsy_aris_how_wally_won"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:155"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak"]
+note = "rec-CzpxQIPYvak 128s (OCR 0.95, eye read) shows 'Wally managed to arrive at the stone circle just as Delrith was summoned by a cult of chaos druids.'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d176"
@@ -2085,8 +2261,9 @@ expression = "neutral"
 text = "By reciting the correct magical incantation, and thrusting Silverlight into Delrith while he was newly summoned, Wally was able to imprison Delrith in the stone table at the centre of the circle."
 branch = "label,gypsy_aris_how_wally_won"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:161"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 152s (OCR 0.99, ocr read); rec-bHxrbaUN3AI 129s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d177"
@@ -2095,8 +2272,9 @@ expression = "sad"
 text = "Delrith will come forth from the stone circle again."
 branch = "label,gypsy_aris_how_wally_won"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:166"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-60-ZxBEixc4", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 166s (OCR 0.88, ocr read); rec-60-ZxBEixc4 66s (OCR 0.84, ocr read); rec-bHxrbaUN3AI 135s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d178"
@@ -2105,8 +2283,9 @@ expression = "sad"
 text = "I would imagine an evil sorcerer is already beginning the rituals to summon Delrith as we speak."
 branch = "label,gypsy_aris_how_wally_won"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:167"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 168s (OCR 0.98, font read); rec-bHxrbaUN3AI 137s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d179"
@@ -2158,9 +2337,9 @@ expression = "angry"
 text = "Where can I find Silverlight?"
 branch = "proc,gypsy_aris_where_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:198"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 172s (OCR 0.84, ocr read); rec-bHxrbaUN3AI 141s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d184"
@@ -2169,8 +2348,9 @@ expression = "neutral"
 text = "Silverlight has been passed down by Wally's descendants. I believe it is currently in the care of one of the king's knights called Sir Prysin."
 branch = "proc,gypsy_aris_where_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:199"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 173s (OCR 0.95, font read); rec-bHxrbaUN3AI 142s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d185"
@@ -2179,8 +2359,9 @@ expression = "happy"
 text = "He shouldn't be too hard to find. He lives in the royal palace in this city. Tell him Gypsy Aris sent you."
 branch = "proc,gypsy_aris_where_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:200"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 175s (OCR 0.95, font read); rec-bHxrbaUN3AI 143s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d186"
@@ -2189,8 +2370,15 @@ expression = "neutral"
 text = "Ok thanks. I'll do my best to stop the demon."
 branch = "label,gypsy_aris_ok_thanks"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:203"
+sources = []
+note = "rec-CzpxQIPYvak 180s (OCR 0.98, eye read) shows \"Okay, thanks. I'll do my best to stop the demon.\"; rec-bHxrbaUN3AI 146s (OCR 0.86, eye read) shows \"Okay, thanks. I'll do my best to stop the demon.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Ok thanks. I'll do my best to stop the demon."
 sources = ["void-GypsyAris"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Okay, thanks. I'll do my best to stop the demon."
+sources = ["rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
 id = "d187"
@@ -2199,8 +2387,9 @@ expression = "happy"
 text = "Good luck, and may Guthix be with you!"
 branch = "label,gypsy_aris_ok_thanks"
 impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:204"
-sources = ["void-GypsyAris"]
-status = "gap"
+sources = ["void-GypsyAris", "rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 181s (OCR 0.94, font read); rec-bHxrbaUN3AI 147s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d188"
@@ -2282,8 +2471,9 @@ expression = "neutral"
 text = "Have you sorted that demon out yet?"
 branch = "opnpc1,npc_9359"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:15"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-pN4EMsNEtPs"]
+note = "rec-pN4EMsNEtPs 440s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d196"
@@ -2313,9 +2503,15 @@ expression = "sad"
 text = "Not yet. And I, um, lost Silverlight."
 branch = "opnpc1,npc_9359"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:23"
+sources = []
+note = "2011 wiki, Silverlight: \"If Silverlight is lost during the quest, it can be regained from Sir Prysin for free.\"; rec-pN4EMsNEtPs 442s (OCR 0.99, eye read) shows 'Not yet - and I, um, lost Silverlight.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Not yet. And I, um, lost Silverlight."
 sources = ["void-SirPrysin"]
-note = "2011 wiki, Silverlight: \"If Silverlight is lost during the quest, it can be regained from Sir Prysin for free.\""
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Not yet - and I, um, lost Silverlight."
+sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d199"
@@ -2406,9 +2602,9 @@ expression = "neutral"
 text = "Hello, who are you?"
 branch = "opnpc1,npc_9359"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:45"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 210s (OCR 0.85, ocr read); rec-KcMmuQWuJGs 57s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 82s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 174s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d208"
@@ -2459,9 +2655,9 @@ expression = "neutral"
 text = "Gypsy Aris said I should come and talk to you."
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:68"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 220s (OCR 0.94, font read); rec-KcMmuQWuJGs 63s (OCR 1.00, font read); rec-pN4EMsNEtPs 86s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 178s (OCR 0.92, eye read) shows 'Gypsy Aris said I should come and talk to you'; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d213"
@@ -2470,9 +2666,9 @@ expression = "neutral"
 text = "Gypsy Aris? Is she still alive? I remember her from when I was pretty young. Well, what do you need to talk to me about?"
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:69"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 222s (OCR 0.87, ocr read); rec-KcMmuQWuJGs 64s (OCR 0.89, ocr read); rec-pN4EMsNEtPs 87s (OCR 0.90, ocr read); rec-bHxrbaUN3AI 179s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d214"
@@ -2481,8 +2677,15 @@ expression = "happy"
 text = "Yes she is still alive. She lives right outside the castle!"
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:73"
+sources = []
+note = "rec-KcMmuQWuJGs 69s (OCR 1.00, eye read) shows 'Yes she is still alive. She lives right outside the castle.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Yes she is still alive. She lives right outside the castle!"
 sources = ["void-SirPrysin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Yes she is still alive. She lives right outside the castle."
+sources = ["rec-KcMmuQWuJGs"]
 
 [[dialogue]]
 id = "d215"
@@ -2491,8 +2694,15 @@ expression = "neutral"
 text = "Oh, is that the same Aris? I would have thought she would have died by now. She was pretty old when I was a lad."
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:74"
+sources = []
+note = "rec-KcMmuQWuJGs 70s (OCR 0.86, eye read) shows \"Oh, is that the same gypsy? I would have thought she'd have died by now. She was pretty old when I was a lad.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Oh, is that the same Aris? I would have thought she would have died by now. She was pretty old when I was a lad."
 sources = ["void-SirPrysin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Oh, is that the same gypsy? I would have thought she'd have died by now. She was pretty old when I was a lad."
+sources = ["rec-KcMmuQWuJGs"]
 
 [[dialogue]]
 id = "d216"
@@ -2501,9 +2711,9 @@ expression = "neutral"
 text = "Anyway, what can I do for you?"
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:75"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-KcMmuQWuJGs"]
+note = "rec-KcMmuQWuJGs 71s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d217"
@@ -2512,9 +2722,9 @@ expression = "neutral"
 text = "I need to find Silverlight."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:80"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-KcMmuQWuJGs"]
+note = "rec-KcMmuQWuJGs 73s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d218"
@@ -2523,8 +2733,9 @@ expression = "neutral"
 text = "What do you need to find that for?"
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:81"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-60-ZxBEixc4", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 228s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 74s (OCR 1.00, ocr read); rec-60-ZxBEixc4 105s (OCR 0.97, ocr read); rec-pN4EMsNEtPs 91s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 182s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d219"
@@ -2533,9 +2744,9 @@ expression = "neutral"
 text = "I need it to fight Delrith."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:82"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 229s (OCR 0.90, ocr read); rec-KcMmuQWuJGs 75s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 92s (OCR 0.94, ocr read); rec-bHxrbaUN3AI 183s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d220"
@@ -2544,8 +2755,9 @@ expression = "neutral"
 text = "Delrith? I thought the world was rid of him, thanks to my great-grandfather."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:83"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 230s (OCR 0.94, font read); rec-KcMmuQWuJGs 76s (OCR 0.90, font read); rec-pN4EMsNEtPs 94s (OCR 0.88, ocr read); rec-bHxrbaUN3AI 183s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d221"
@@ -2554,9 +2766,9 @@ expression = "neutral"
 text = "Well the gypsy's crystal ball seems to think otherwise."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:86"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 235s (OCR 0.97, ocr read); rec-KcMmuQWuJGs 82s (OCR 0.99, font read); rec-bHxrbaUN3AI 186s (OCR 0.96, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d222"
@@ -2565,8 +2777,9 @@ expression = "neutral"
 text = "Well, if the ball says so, I'd better help you."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:87"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 237s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 83s (OCR 0.83, ocr read); rec-pN4EMsNEtPs 98s (OCR 0.96, font read); rec-bHxrbaUN3AI 188s (OCR 0.80, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d223"
@@ -2575,8 +2788,9 @@ expression = "sad"
 text = "He's back and, unfortunately, I've got to deal with him."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:89"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+note = "rec-CzpxQIPYvak 235s (OCR 0.99, ocr read); rec-KcMmuQWuJGs 82s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d224"
@@ -2595,8 +2809,9 @@ expression = "neutral"
 text = "The problem is getting Silverlight."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:92"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 239s (OCR 0.91, ocr read); rec-KcMmuQWuJGs 85s (OCR 0.88, font read); rec-pN4EMsNEtPs 98s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 189s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d226"
@@ -2605,9 +2820,9 @@ expression = "sad"
 text = "You mean you don't have it?"
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:93"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 240s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 86s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 100s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 190s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d227"
@@ -2616,9 +2831,9 @@ expression = "neutral"
 text = "Oh, I do have it, but it is so powerful that the king made me put it in a special box requiring three different keys to open it. That way, it wouldn't fall into the wrong hands."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:94"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec--1fM548eOfc", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 242s (OCR 1.00, font read); rec-KcMmuQWuJGs 87s (OCR 1.00, font read); rec--1fM548eOfc 182s (OCR 0.83, ocr read); rec-pN4EMsNEtPs 100s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 191s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d228"
@@ -2627,9 +2842,9 @@ expression = "angry"
 text = "So, give me the keys!"
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:97"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 247s (OCR 1.00, font read); rec-KcMmuQWuJGs 90s (OCR 0.97, font read); rec-pN4EMsNEtPs 106s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d229"
@@ -2638,9 +2853,9 @@ expression = "sad"
 text = "Um, well, it's not so easy."
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:98"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+note = "rec-CzpxQIPYvak 248s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 91s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d230"
@@ -2649,9 +2864,9 @@ expression = "neutral"
 text = "And why is this a problem?"
 branch = "label,sir_prysin_find_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:99"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-bHxrbaUN3AI"]
+note = "rec-bHxrbaUN3AI 194s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d231"
@@ -2660,9 +2875,9 @@ expression = "neutral"
 text = "I kept one of the keys. I gave the other two to others for safekeeping."
 branch = "label,sir_prysin_the_keys"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:104"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 251s (OCR 0.92, font read); rec-KcMmuQWuJGs 93s (OCR 0.92, font read); rec-pN4EMsNEtPs 108s (OCR 0.98, font read); rec-bHxrbaUN3AI 195s (OCR 0.87, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d232"
@@ -2671,8 +2886,9 @@ expression = "neutral"
 text = "One I gave to Rovin, the captain of the palace guard."
 branch = "label,sir_prysin_the_keys"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:105"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 254s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 94s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 109s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 196s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d233"
@@ -2681,9 +2897,9 @@ expression = "neutral"
 text = "The other I gave to the wizard Traiborn."
 branch = "label,sir_prysin_the_keys"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:106"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 257s (OCR 0.84, ocr read); rec-KcMmuQWuJGs 94s (OCR 0.87, ocr read); rec-pN4EMsNEtPs 110s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 198s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d234"
@@ -2692,9 +2908,9 @@ expression = "neutral"
 text = "Bye."
 branch = "label,sir_prysin_the_keys"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:115"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 272s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 105s (OCR 1.00, font read); rec-bHxrbaUN3AI 206s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d235"
@@ -2703,9 +2919,9 @@ expression = "neutral"
 text = "Can you give me your key?"
 branch = "label,sir_prysin_give_your_key"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:119"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 261s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 100s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 113s (OCR 0.89, ocr read); rec-bHxrbaUN3AI 202s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d236"
@@ -2714,9 +2930,9 @@ expression = "sad"
 text = "Um...ah..."
 branch = "label,sir_prysin_give_your_key"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:120"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 262s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 101s (OCR 1.00, font read); rec-pN4EMsNEtPs 114s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d237"
@@ -2725,8 +2941,9 @@ expression = "sad"
 text = "Well, there's a problem there as well."
 branch = "label,sir_prysin_give_your_key"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:121"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["void-SirPrysin", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 263s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 102s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 115s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 203s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d238"
@@ -2735,9 +2952,9 @@ expression = "sad"
 text = "I managed to drop the key in the drain just outside the palace kitchen. I can see it in there, but I can't reach it."
 branch = "label,sir_prysin_give_your_key"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:122"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 265s (OCR 1.00, font read); rec-pN4EMsNEtPs 116s (OCR 1.00, font read); rec-bHxrbaUN3AI 204s (OCR 0.99, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d239"
@@ -2746,9 +2963,9 @@ expression = "neutral"
 text = "Bye."
 branch = "label,sir_prysin_give_your_key"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:125"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI"]
+note = "rec-CzpxQIPYvak 272s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 105s (OCR 1.00, font read); rec-bHxrbaUN3AI 206s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d240"
@@ -2819,9 +3036,9 @@ expression = "neutral"
 text = "Well I'd better go key hunting."
 branch = "label,sir_prysin_hunting_time"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:157"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-60-ZxBEixc4"]
+note = "rec-60-ZxBEixc4 136s (OCR 0.72, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d247"
@@ -2838,11 +3055,12 @@ needs = "Line not found in Void or a recording: find its origin or a recording."
 id = "d248"
 speaker = "npc_9359"
 expression = "neutral"
-text = "So how are you doing with getting the keys?"
+text = "So, how are you doing with getting the keys?"
 branch = "label,sir_prysin_key_progress"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:161"
-sources = ["void-SirPrysin"]
-status = "gap"
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI", "void-SirPrysin"]
+note = "rec-CzpxQIPYvak 642s (OCR 0.90, eye read) shows 'So, how are you doing with getting the keys?'; rec-KcMmuQWuJGs 486s (OCR 1.00, eye read) shows 'So, how are you doing with getting the keys?'; rec-pN4EMsNEtPs 399s (OCR 1.00, eye read) shows 'So, how are you doing with getting the keys?'; rec-bHxrbaUN3AI 463s (OCR 0.82, eye read) shows 'So, how are you doing with getting the keys?'; fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'So how are you doing with getting the keys?'"
+status = "settled"
 
 [[dialogue]]
 id = "d249"
@@ -2953,9 +3171,9 @@ expression = "neutral"
 text = "I've got all three keys!"
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:205"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 644s (OCR 1.00, font read); rec-KcMmuQWuJGs 489s (OCR 1.00, font read); rec-pN4EMsNEtPs 401s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d260"
@@ -2964,8 +3182,18 @@ expression = "neutral"
 text = "Excellent! Now I can give you Silverlight."
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:206"
+sources = []
+note = "rec-CzpxQIPYvak 646s (OCR 0.98, ocr read) shows \"Excellent! Give them here and I'll get Silverlight for you\"; rec-KcMmuQWuJGs 489s (OCR 1.00, font read) shows \"Excellent! Give them here and I'll get Silverlight for you.\"; rec-pN4EMsNEtPs 402s (OCR 1.00, ocr read) shows \"Excellent! Give them here and I'll get Silverlight for you\"; rec-bHxrbaUN3AI 466s (OCR 0.98, ocr read) shows \"Excellent! Give them here and I'll get Silverlight for you\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Excellent! Now I can give you Silverlight."
 sources = ["void-SirPrysin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Excellent! Give them here and I'll get Silverlight for you"
+sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+[[dialogue.alternatives]]
+claim = "Excellent! Give them here and I'll get Silverlight for you."
+sources = ["rec-KcMmuQWuJGs"]
 
 [[dialogue]]
 id = "d261"
@@ -2973,8 +3201,15 @@ speaker = "objbox"
 text = "Sir Prysin hands you a very shiny sword."
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:243"
+sources = []
+note = "rec-CzpxQIPYvak 662s (OCR 0.92, eye read) shows 'Sir Prysin hands you a shiny sword.'; rec-KcMmuQWuJGs 508s (OCR 0.92, eye read) shows 'Sir Prysin hands you a shiny sword.'; rec-pN4EMsNEtPs 419s (OCR 0.93, eye read) shows 'Sir Prysin hands you a shiny sword.'; rec-bHxrbaUN3AI 483s (OCR 0.93, eye read) shows 'Sir Prysin hands you a shiny sword.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Sir Prysin hands you a very shiny sword."
 sources = ["void-SirPrysin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Sir Prysin hands you a shiny sword."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
 id = "d262"
@@ -2983,29 +3218,37 @@ expression = "neutral"
 text = "That sword belonged to my great-grandfather. Make sure you treat it with respect!"
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:244"
+sources = []
+note = "rec-CzpxQIPYvak 664s (OCR 0.94, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'; rec-pN4EMsNEtPs 421s (OCR 0.88, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "That sword belonged to my great-grandfather. Make sure you treat it with respect!"
 sources = ["void-SirPrysin"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "That sword belonged to my great-grandfather. Make sure you treat it with respect."
+sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs"]
 
 [[dialogue]]
 id = "d263"
 speaker = "npc_9359"
 expression = "neutral"
-text = "Now go kill that demon!"
+text = "Now, go kill that demon!"
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:245"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs"]
+note = "rec-CzpxQIPYvak 668s (OCR 1.00, eye read) shows 'Now, go kill that demon!'; rec-KcMmuQWuJGs 511s (OCR 1.00, eye read) shows 'Now, go kill that demon!'; rec-pN4EMsNEtPs 423s (OCR 1.00, eye read) shows 'Now, go kill that demon!'; fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'Now go kill that demon!'"
+status = "settled"
 
 [[dialogue]]
 id = "d264"
 speaker = "player"
 expression = "angry"
-text = "Now what was that incantation again?"
+text = "Now, what was that incantation again?"
 branch = "opnpc1,weakened_delrith"
 impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:68"
-sources = ["void-Delrith"]
-status = "gap"
+sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI", "void-Delrith"]
+note = "rec-CzpxQIPYvak 135s (OCR 1.00, eye read) shows 'Now, what was that incantation again?'; rec-pN4EMsNEtPs 548s (OCR 1.00, eye read) shows 'Now, what was that incantation again?'; rec-bHxrbaUN3AI 114s (OCR 0.97, eye read) shows 'Now, what was that incantation again?'; fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has 'Now what was that incantation again?'"
+status = "settled"
 
 [[dialogue]]
 id = "d265"
@@ -3013,9 +3256,9 @@ speaker = "choice"
 text = "Carlem | Aber | Camerinthum | Purchai | Gabindo"
 branch = "opnpc1,weakened_delrith"
 impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:74"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-pN4EMsNEtPs 554s (OCR 0.89, ocr read); rec-bHxrbaUN3AI 571s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d266"
@@ -3054,8 +3297,9 @@ speaker = "mesbox"
 text = "Delrith is sucked into the vortex..."
 branch = "opnpc1,weakened_delrith"
 impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:101"
-sources = ["void-Delrith"]
-status = "gap"
+sources = ["void-Delrith", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "rec-pN4EMsNEtPs 570s (OCR 1.00, font read); rec-bHxrbaUN3AI 575s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d270"
@@ -3063,8 +3307,15 @@ speaker = "mesbox"
 text = "...back into the dark dimension from which he came."
 branch = "opnpc1,weakened_delrith"
 impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:103"
-sources = ["void-Delrith"]
-status = "gap"
+sources = []
+note = "rec-KcMmuQWuJGs 701s (OCR 0.87, eye read) shows '...and back into the dark dimension from whence he came.'; rec-60-ZxBEixc4 417s (OCR 0.74, eye read); rec-pN4EMsNEtPs 579s (OCR 0.86, eye read) shows '...and back into the dark dimension from whence he came.'; rec-bHxrbaUN3AI 585s (OCR 0.88, eye read) shows '...and back into the dark dimension from whence he came.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "...back into the dark dimension from which he came."
+sources = ["void-Delrith", "rec-60-ZxBEixc4"]
+[[dialogue.alternatives]]
+claim = "...and back into the dark dimension from whence he came."
+sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
 id = "d271"
@@ -3083,8 +3334,9 @@ expression = "neutral"
 text = "That must be the key Sir Prysin dropped."
 branch = "oploc1,loc_31759"
 impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:77"
-sources = ["void-VarrockPalaceDrain"]
-status = "gap"
+sources = ["void-VarrockPalaceDrain", "rec-CzpxQIPYvak"]
+note = "rec-CzpxQIPYvak 407s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d273"
@@ -3103,8 +3355,15 @@ expression = "happy"
 text = "OK, I think I've washed the key down into the sewer. I'd better go down and get it!"
 branch = "oplocu,loc_31759"
 impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:105"
+sources = []
+note = "rec-CzpxQIPYvak 418s (OCR 0.81, eye read) shows \"Okay, I think I've washed the key down into the sewer. I'd better go down and get it.\"; rec-KcMmuQWuJGs 149s (OCR 0.99, eye read) shows \"Okay, I think I've washed the key down into the sewer. I'd better go down and get it.\"; rec-pN4EMsNEtPs 247s (OCR 0.99, eye read) shows \"Okay, I think I've washed the key down into the sewer. I'd better go down and get it.\"; rec-bHxrbaUN3AI 299s (OCR 0.69, eye read) shows \"Okay, I think I've washed the key down into the sewer. I'd better go down and get it.\""
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "OK, I think I've washed the key down into the sewer. I'd better go down and get it!"
 sources = ["void-VarrockPalaceDrain"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Okay, I think I've washed the key down into the sewer. I'd better go down and get it."
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
 id = "d275"
@@ -3122,6 +3381,6 @@ speaker = "objbox"
 text = "You pick up an old, rusty key."
 branch = "oploc1,loc_17431"
 impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:130"
-sources = ["rec-unknown-2011-04-20"]
-note = "With the comma, as the 2011-04-20 recording shows it (YouTube bHxrbaUN3AI, 344s)."
-status = "single"
+sources = ["rec-unknown-2011-04-20", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+note = "With the comma, as the 2011-04-20 recording shows it (YouTube bHxrbaUN3AI, 344s).; rec-CzpxQIPYvak 507s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 236s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 279s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 344s (OCR 0.96, ocr read)"
+status = "settled"

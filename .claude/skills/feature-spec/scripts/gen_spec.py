@@ -699,7 +699,10 @@ def gen_quest(debugname, C):
                 seen_as = {text: srcs, **other}
                 ranked = sorted(seen_as, key=lambda t: len(t) - len(bare(t)), reverse=True)
                 if len(ranked) == 1 or len(ranked[0]) - len(bare(ranked[0])) > len(ranked[1]) - len(bare(ranked[1])):
-                    text, srcs, other = ranked[0], seen_as[ranked[0]], {}
+                    # the other wordings have the same words, so their videos back this line too;
+                    # the note above keeps what each video showed
+                    text, srcs, other = ranked[0], seen_as[ranked[0]] + [
+                        s for t in ranked[1:] for s in seen_as[t] if s not in seen_as[ranked[0]]], {}
                     comment += ("; " if comment else "") + "fullest punctuation taken (Tyler's rule, 2026-12-04)"
                     if text != code_text:
                         comment += f"; IMPL BUG: code has {code_text!r}"

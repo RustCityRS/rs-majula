@@ -3,6 +3,7 @@
 
 usage: recording_matches.py <work dir> <spec stem> [--min 0.80]
 Reads <work dir>/canon.tsv and out/states.tsv (from matrix.sh), writes
+(a canon row vNNN is another wording of spec line dNNN; its sightings count for dNNN)
 docs/spec/647/recordings/matches/<spec stem>.tsv:
 
     speaker  text  video_id  upload_date  seconds  score  seen  read
@@ -13,6 +14,7 @@ seen is the text the video shows, and read says how its exact form was settled:
   ocr   - only matched; seen is the spec text, its ending unchecked
   font  - out/endings.tsv (font_check.py) read the ending
   eye   - <work>/reads.tsv, written by a person looking at the crop: label<TAB>id<TAB>seen text
+          (an eye read also keeps a sighting whose OCR score is under --min)
 gen_spec.py cites a video for a line only when seen equals the spec text, else makes a conflict.
 """
 import pathlib
@@ -31,18 +33,25 @@ def main():
     for line in open(work / "canon.tsv", encoding="utf-8"):
         cid, kind, who, text = line.rstrip("\n").split("\t", 3)
         canon[cid] = (who, text)
-    best = {}
+    best, low = {}, {}
     for line in open(work / "out/states.tsv", encoding="utf-8"):
         label, t, cid, s, _ = line.rstrip("\n").split("\t", 4)
-        if cid not in canon or float(s) < minimum:
+        if cid not in canon:
             continue
+        # vNNN rows in canon.tsv are another wording of spec line dNNN (seen in some video)
+        variant = None
+        if cid.startswith("v") and "d" + cid[1:] in canon:
+            cid, variant = "d" + cid[1:], canon[cid][1]
         key = (cid, label)
-        if key not in best or float(s) > best[key][1]:
-            best[key] = (float(t), float(s))
+        pick = best if float(s) >= minimum else low
+        if key not in pick or float(s) > pick[key][1]:
+            pick[key] = (float(t), float(s), variant)
     seen = {}
     if (work / "out/endings.tsv").exists():
         for line in open(work / "out/endings.tsv", encoding="utf-8"):
             label, t, cid, _, ending, _, text = line.rstrip("\n").split("\t")
+            if cid.startswith("v") and "d" + cid[1:] in canon:
+                cid = "d" + cid[1:]
             if ending != "?" and (cid, label) in best and abs(best[(cid, label)][0] - float(t)) < 0.01:
                 seen[(cid, label)] = (text, "font")
     if (work / "reads.tsv").exists():
@@ -50,11 +59,14 @@ def main():
             if line.strip() and not line.startswith("#"):
                 label, cid, text = line.rstrip("\n").split("\t")
                 seen[(cid, label)] = (text, "eye")
+                # a person read this frame, so a low OCR score no longer hides the sighting
+                if (cid, label) not in best and (cid, label) in low:
+                    best[(cid, label)] = low[(cid, label)]
     rows = ["speaker\ttext\tvideo_id\tupload_date\tseconds\tscore\tseen\tread"]
-    for (cid, label), (t, s) in sorted(best.items()):
+    for (cid, label), (t, s, variant) in sorted(best.items()):
         date, vid = label.split("_", 1)
         who, text = canon[cid]
-        st, how = seen.get((cid, label), (text, "ocr"))
+        st, how = seen.get((cid, label), (variant or text, "ocr"))
         rows.append(f"{who}\t{text}\t{vid}\t{date[:4]}-{date[4:6]}-{date[6:]}\t{t:.0f}\t{s:.2f}\t{st}\t{how}")
     out = ROOT / "docs/spec/647/recordings/matches" / f"{stem}.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)
