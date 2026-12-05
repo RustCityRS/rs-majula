@@ -299,7 +299,7 @@ are undated, so a video beats them on a tie. This settled 5 conflicts:
   (videos have a full stop, void "!");
 - ernest_the_chicken d061: "...and a lot of dead fish." (6 videos; void "... and");
 - princeali_rescue d140: "my beer, I'll keep it for myself." (ZO3Fg8GlItE; void a full stop).
-No patch notes for these lines were found. Sonnet rechecked the 4 changed entries: all ok
+No patch-note search was done for these lines. Sonnet rechecked the 4 changed entries: all ok
 ($0.23). The old Sonnet results on vampire_slayer d011 and d055 stay: they describe the same
 frames, which the rule now decides.
 
