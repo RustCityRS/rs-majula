@@ -25,6 +25,8 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::server;
 use rs_ver::TypeId;
+#[cfg(since_647)]
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
 const SHOP: u16 = 620;
 #[cfg(since_647)]
@@ -387,6 +389,138 @@ fn kofi_keeps_289_s_karamja_general_store() {
         assert!(
             invs_sent(&packets).contains(&store.g2()),
             "289's Karamja stock"
+        );
+    });
+}
+
+/// A shop's base stock of `obj`, from its inventory type.
+#[cfg(since_647)]
+fn base_stock(engine: &Engine, inv: &str, obj: &str) -> u16 {
+    let ty = engine
+        .cache
+        .invs
+        .get_by_debugname(inv)
+        .unwrap_or_else(|| panic!("inv {inv}"));
+    let obj_id = id(engine, "obj", obj);
+    let objs = ty.stockobj.as_deref().unwrap_or_default();
+    let counts = ty.stockcount.as_deref().unwrap_or_default();
+    objs.iter()
+        .position(|o| *o == obj_id)
+        .map(|i| counts[i])
+        .unwrap_or_else(|| panic!("{inv} stocks no {obj}"))
+}
+
+/// 2011's shops hold the base stock the 2011 wiki gives (each shop's revision is in its
+/// `_unpack/all.inv` section), not 289's 1 to 5. One line from each shop the change touched.
+#[cfg(since_647)]
+#[test]
+fn shops_hold_2011_s_base_stock() {
+    runner::on_loaded_engine(|engine| {
+        for (inv, obj, stock) in [
+            ("armourshop", "mithril_platebody", 10),
+            ("swordshop", "adamant_longsword", 10),
+            ("shieldshop", "mithril_sq_shield", 10),
+            ("helmetshop", "adamant_full_helm", 10),
+            ("runiteshop", "rune_sword", 10),
+            ("staffshop", "staff_of_fire", 10),
+            ("clotheshop", "leather_armour", 10),
+            ("wydinstore", "pot_flour", 500),
+            ("wydinstore", "bread", 10),
+            ("wydinstore", "banana", 0),
+            ("boozeshop", "jug_wine", 10),
+            ("pickaxeshop", "rune_pickaxe", 10),
+            ("miningstore", "hammer", 10),
+            ("aprilfoolshorseshop", "horsey_grey", 10),
+            ("archeryshop", "bronze_arrow", 1000),
+            ("archeryshop", "bolt", 300),
+            ("archeryshop", "maple_longbow", 10),
+            ("runeshop", "firerune", 300),
+            ("runeshop", "deathrune", 10),
+            ("fishingshop", "harpoon", 30),
+            ("fishingshop", "raw_sardine", 10),
+        ] {
+            assert_eq!(base_stock(engine, inv, obj), stock, "{inv}'s {obj}");
+        }
+    });
+}
+
+/// Cassie's iron kiteshields were stocked at 0 (289's), so no one could ever buy one. The 2011 wiki
+/// ("Cassie's Shield Shop" rev 524659, 2011-05-07) stocks all eight of her shields at 10: Trade, then
+/// Buy 1 on her fifth slot, gets one.
+#[cfg(since_647)]
+#[test]
+fn cassie_sells_an_iron_kiteshield() {
+    runner::on_loaded_engine(|engine| {
+        let coins = 10_000;
+        let (mut client, nid) = customer_of(engine, "cassie", "shieldbuyer", &[("coins", coins)]);
+        // Cassie stands behind her counter and wanders: stand on a free tile she could step to.
+        let (cx, y, cz) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.nid() == nid)
+            .map(|n| {
+                let c = n.npc.pathing.coord;
+                (c.x(), c.y(), c.z())
+            })
+            .unwrap();
+        let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+            .into_iter()
+            .find(|&(dx, dz)| {
+                rsmod::can_travel(y, cx, cz, dx, dz, 1, 0, CollisionType::Normal)
+                    && !rsmod::is_flagged(
+                        cx.wrapping_add_signed(dx as i16),
+                        cz.wrapping_add_signed(dz as i16),
+                        y,
+                        0x100 | 0x200000,
+                    )
+            })
+            .map(|(dx, dz)| {
+                (
+                    cx.wrapping_add_signed(dx as i16),
+                    cz.wrapping_add_signed(dz as i16),
+                )
+            })
+            .expect("a tile beside Cassie");
+        engine.harness_telejump(client.pid, sx, y, sz);
+        engine.cycle();
+        client.packets();
+        client.op_npc(3, nid);
+        for _ in 0..20 {
+            engine.cycle();
+            client.packets();
+            if engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(SHOP)
+            {
+                engine.cycle();
+                client.packets();
+                break;
+            }
+        }
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(SHOP),
+            "Cassie's Trade opens the shop"
+        );
+        // Slot 4: iron kiteshields (shieldshop's stock5).
+        let slot4 = 4 * SLOT_COMPONENTS;
+        let value = cost(engine, "iron_kiteshield");
+        button(&mut client, ClientProt::IfButton2, STOCK, slot4);
+        let said = said(engine, &mut client, 2);
+        assert_eq!(
+            count(engine, client.pid, "inv", "iron_kiteshield"),
+            1,
+            "bought; the game said {said:?}"
+        );
+        assert_eq!(count(engine, client.pid, "inv", "coins"), coins - value);
+        assert_eq!(
+            count(engine, client.pid, "shieldshop", "iron_kiteshield"),
+            9
         );
     });
 }
