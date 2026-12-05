@@ -115,7 +115,7 @@ switch_int (~p_choice3("Okay, where is he? I'll kill him for you.", 1, "Wally do
 
 [label,gypsy_aris_city_destroyer_other]
 ~gypsy_aris_city_destroyer;
-switch_int (~p_choice5("Okay, where is he? I'll kill him for you.", 1, "Wally doesn't sound like a very heroic name.", 2, "What is the magical incantation?", 3, "Where can I find Silverlight?", 4, "Ok thanks. I'll do my best to stop the demon.", 5)) {
+switch_int (~p_choice5("Okay, where is he? I'll kill him for you.", 1, "Wally doesn't sound like a very heroic name.", 2, "What is the magical incantation?", 3, "Where can I find Silverlight?", 4, "Okay, thanks. I'll do my best to stop the demon.", 5)) {
     case 1 : @gypsy_aris_where_is_he;
     case 2 : @gypsy_aris_not_very_heroic_name;
     case 3 :
@@ -177,7 +177,7 @@ switch_int (~p_choice4("How am I meant to fight a demon who can destroy cities?"
 }
 
 [label,gypsy_aris_final_questions]
-switch_int (~p_choice5("How am I meant to fight a demon who can destroy cities?", 1, "Okay, where is he? I'll kill him for you.", 2, "Wally doesn't sound like a very heroic name.", 3, "What is the magical incantation?", 4, "Ok thanks. I'll do my best to stop the demon.", 5)) {
+switch_int (~p_choice5("How am I meant to fight a demon who can destroy cities?", 1, "Okay, where is he? I'll kill him for you.", 2, "Wally doesn't sound like a very heroic name.", 3, "What is the magical incantation?", 4, "Okay, thanks. I'll do my best to stop the demon.", 5)) {
     case 1 : @gypsy_aris_city_destroyer_other;
     case 2 : @gypsy_aris_where_is_he;
     case 3 : @gypsy_aris_not_very_heroic_name;
@@ -200,19 +200,19 @@ switch_int (~p_choice5("How am I meant to fight a demon who can destroy cities?"
 ~chatnpc("<p,happy>He shouldn't be too hard to find. He lives in the royal palace in this city. Tell him Gypsy Aris sent you.");
 
 [label,gypsy_aris_ok_thanks]
-~chatplayer("<p,neutral>Ok thanks. I'll do my best to stop the demon.");
+~chatplayer("<p,neutral>Okay, thanks. I'll do my best to stop the demon.");
 ~chatnpc("<p,happy>Good luck, and may Guthix be with you!");
 
 [label,gypsy_aris_incantation_reminder]
 ~gypsy_aris_incantation;
-switch_int (~p_choice2("Ok thanks. I'll do my best to stop the demon.", 1, "Where can I find Silverlight?", 2)) {
+switch_int (~p_choice2("Okay, thanks. I'll do my best to stop the demon.", 1, "Where can I find Silverlight?", 2)) {
     case 1 : @gypsy_aris_ok_thanks;
     case 2 : @gypsy_aris_silverlight_reminder;
 }
 
 [label,gypsy_aris_silverlight_reminder]
 ~gypsy_aris_where_silverlight;
-switch_int (~p_choice2("Ok thanks. I'll do my best to stop the demon.", 1, "What is the magical incantation?", 2)) {
+switch_int (~p_choice2("Okay, thanks. I'll do my best to stop the demon.", 1, "What is the magical incantation?", 2)) {
     case 1 : @gypsy_aris_ok_thanks;
     case 2 : @gypsy_aris_incantation_reminder;
 }

@@ -326,7 +326,7 @@ fn gypsy_aris_deals_the_incantation_and_starts_the_quest() {
                 "How am I meant to fight",
                 "So, how did Wally kill Delrith?",
                 "What is the magical incantation?",
-                "Ok thanks.",
+                "Okay, thanks.",
             ],
             600,
         );
@@ -523,7 +523,7 @@ fn sir_prysin_hands_over_silverlight_for_the_three_keys() {
             .extend(converse(engine, &mut client, &[], 400).texts);
         no_script_errors(engine, "Sir Prysin");
         assert!(
-            talk.said("Sir Prysin hands you a very shiny sword."),
+            talk.said("Sir Prysin hands you a shiny sword."),
             "{:?}",
             talk.texts
         );

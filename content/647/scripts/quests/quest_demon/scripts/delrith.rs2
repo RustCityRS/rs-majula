@@ -65,7 +65,7 @@ p_stopaction;
 if (%demonslayer_main ! ^demon_key_hunt | %delrith_silverlight_case = ^false) {
     return;
 }
-~chatplayer("<p,angry>Now what was that incantation again?");
+~chatplayer("<p,angry>Now, what was that incantation again?");
 def_boolean $correct = true;
 def_int $place = 1;
 def_int $option;
@@ -100,7 +100,7 @@ npc_anim(qip_ds_delrith_banished, 0); // void-634: delrith_death (4624)
 sound_synth(synth_2981, 1, 0); // void-634: demon_slayer_delrith_banished
 ~mesbox("Delrith is sucked into the vortex...");
 npc_del;
-~mesbox("...back into the dark dimension from which he came.");
+~mesbox("...and back into the dark dimension from whence he came.");
 // 2011 wiki: "the player will do a victory cheer by raising Silverlight".
 anim(seq_12625, 0); // void-634: silverlight_showoff
 spotanim_pl(spotanim_778, 0, 0); // void-634: silverlight_sparkle
