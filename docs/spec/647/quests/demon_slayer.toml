@@ -2256,6 +2256,48 @@ status = "settled"
 
 [[dialogue]]
 id = "d176"
+speaker = "wally"
+expression = "angry"
+text = "Die, foul demon!"
+branch = "label,gypsy_aris_how_wally_won"
+impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:156"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d177"
+speaker = "wally"
+expression = "quiz"
+text = "Now, what was that incantation again?"
+branch = "label,gypsy_aris_how_wally_won"
+impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:157"
+sources = ["void-GypsyAris"]
+status = "gap"
+
+[[dialogue]]
+id = "d178"
+speaker = "wally"
+expression = "angry"
+text = "<~demon_slayer_word(1)>... <~demon_slayer_word(2)>... <~demon_slayer_word(3)>... <~demon_slayer_word(4)>... <~demon_slayer_word(5)>!"
+branch = "label,gypsy_aris_how_wally_won"
+impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:159"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d179"
+speaker = "wally"
+expression = "happy"
+text = "I am the greatest demon slayer EVER!"
+branch = "label,gypsy_aris_how_wally_won"
+impl = "content/647/scripts/areas/area_varrock/scripts/gypsy.rs2:160"
+sources = ["void-GypsyAris"]
+status = "gap"
+
+[[dialogue]]
+id = "d180"
 speaker = "-"
 expression = "neutral"
 text = "By reciting the correct magical incantation, and thrusting Silverlight into Delrith while he was newly summoned, Wally was able to imprison Delrith in the stone table at the centre of the circle."
@@ -2266,7 +2308,7 @@ note = "rec-CzpxQIPYvak 152s (OCR 0.99, ocr read); rec-bHxrbaUN3AI 129s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d177"
+id = "d181"
 speaker = "-"
 expression = "sad"
 text = "Delrith will come forth from the stone circle again."
@@ -2277,7 +2319,7 @@ note = "rec-CzpxQIPYvak 166s (OCR 0.88, ocr read); rec-60-ZxBEixc4 66s (OCR 0.84
 status = "settled"
 
 [[dialogue]]
-id = "d178"
+id = "d182"
 speaker = "-"
 expression = "sad"
 text = "I would imagine an evil sorcerer is already beginning the rituals to summon Delrith as we speak."
@@ -2288,7 +2330,7 @@ note = "rec-CzpxQIPYvak 168s (OCR 0.98, font read); rec-bHxrbaUN3AI 137s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d179"
+id = "d183"
 speaker = "player"
 expression = "neutral"
 text = "What is the magical incantation?"
@@ -2298,7 +2340,7 @@ sources = ["void-GypsyAris"]
 status = "gap"
 
 [[dialogue]]
-id = "d180"
+id = "d184"
 speaker = "-"
 expression = "neutral"
 text = "Oh yes, let me think a second."
@@ -2309,7 +2351,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d181"
+id = "d185"
 speaker = "-"
 expression = "neutral"
 text = "Aright, I think I've got it now, it goes... <~demon_slayer_word(1)>... <~demon_slayer_word(2)>... <~demon_slayer_word(3)>... <~demon_slayer_word(4)>... <~demon_slayer_word(5)>. Have you got that?"
@@ -2320,7 +2362,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d182"
+id = "d186"
 speaker = "player"
 expression = "neutral"
 text = "I think so, yes."
@@ -2331,7 +2373,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d183"
+id = "d187"
 speaker = "player"
 expression = "angry"
 text = "Where can I find Silverlight?"
@@ -2342,7 +2384,7 @@ note = "rec-CzpxQIPYvak 172s (OCR 0.84, ocr read); rec-bHxrbaUN3AI 141s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d184"
+id = "d188"
 speaker = "-"
 expression = "neutral"
 text = "Silverlight has been passed down by Wally's descendants. I believe it is currently in the care of one of the king's knights called Sir Prysin."
@@ -2353,7 +2395,7 @@ note = "rec-CzpxQIPYvak 173s (OCR 0.95, font read); rec-bHxrbaUN3AI 142s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d185"
+id = "d189"
 speaker = "-"
 expression = "happy"
 text = "He shouldn't be too hard to find. He lives in the royal palace in this city. Tell him Gypsy Aris sent you."
@@ -2364,7 +2406,7 @@ note = "rec-CzpxQIPYvak 175s (OCR 0.95, font read); rec-bHxrbaUN3AI 143s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d186"
+id = "d190"
 speaker = "player"
 expression = "neutral"
 text = "Ok thanks. I'll do my best to stop the demon."
@@ -2381,7 +2423,7 @@ claim = "Okay, thanks. I'll do my best to stop the demon."
 sources = ["rec-CzpxQIPYvak", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
-id = "d187"
+id = "d191"
 speaker = "-"
 expression = "happy"
 text = "Good luck, and may Guthix be with you!"
@@ -2392,7 +2434,7 @@ note = "rec-CzpxQIPYvak 181s (OCR 0.94, font read); rec-bHxrbaUN3AI 147s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d188"
+id = "d192"
 speaker = "player"
 expression = "angry"
 text = "Stop calling me that!"
@@ -2403,7 +2445,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d189"
+id = "d193"
 speaker = "-"
 expression = "neutral"
 text = "In the scheme of things you are very young."
@@ -2413,7 +2455,7 @@ sources = ["void-GypsyAris"]
 status = "gap"
 
 [[dialogue]]
-id = "d190"
+id = "d194"
 speaker = "player"
 expression = "neutral"
 text = "Ok but how old are you?"
@@ -2424,7 +2466,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d191"
+id = "d195"
 speaker = "-"
 expression = "neutral"
 text = "Count the number of legs on the stools in the Blue Moon inn, and multiply that number by seven."
@@ -2434,7 +2476,7 @@ sources = ["void-GypsyAris"]
 status = "gap"
 
 [[dialogue]]
-id = "d192"
+id = "d196"
 speaker = "player"
 expression = "neutral"
 text = "Er, yeah, whatever."
@@ -2445,7 +2487,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d193"
+id = "d197"
 speaker = "player"
 expression = "happy"
 text = "Oh if it's in the scheme of things that's ok."
@@ -2455,7 +2497,7 @@ sources = ["void-GypsyAris"]
 status = "gap"
 
 [[dialogue]]
-id = "d194"
+id = "d198"
 speaker = "-"
 expression = "happy"
 text = "You show wisdom for one so young."
@@ -2465,7 +2507,7 @@ sources = ["void-GypsyAris"]
 status = "gap"
 
 [[dialogue]]
-id = "d195"
+id = "d199"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Have you sorted that demon out yet?"
@@ -2476,7 +2518,7 @@ note = "rec-pN4EMsNEtPs 440s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d196"
+id = "d200"
 speaker = "player"
 expression = "sad"
 text = "No, not yet."
@@ -2487,7 +2529,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d197"
+id = "d201"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Well get on with it. He'll be pretty powerful when he gets to full strength."
@@ -2497,7 +2539,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d198"
+id = "d202"
 speaker = "player"
 expression = "sad"
 text = "Not yet. And I, um, lost Silverlight."
@@ -2514,7 +2556,7 @@ claim = "Not yet - and I, um, lost Silverlight."
 sources = ["rec-pN4EMsNEtPs"]
 
 [[dialogue]]
-id = "d199"
+id = "d203"
 speaker = "npc_9359"
 expression = "angry"
 text = "Yes, I know, someone returned it to me. Take better care of it this time."
@@ -2524,7 +2566,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d200"
+id = "d204"
 speaker = "npc_9359"
 expression = "angry"
 text = "Yes, I know, someone returned it to me. I'll keep it until you have free inventory space."
@@ -2534,7 +2576,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d201"
+id = "d205"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Hello. I've heard you stopped the demon, well done."
@@ -2544,7 +2586,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d202"
+id = "d206"
 speaker = "player"
 expression = "neutral"
 text = "Yes, that's right."
@@ -2555,7 +2597,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d203"
+id = "d207"
 speaker = "npc_9359"
 expression = "neutral"
 text = "A good job well done then."
@@ -2566,7 +2608,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d204"
+id = "d208"
 speaker = "player"
 expression = "neutral"
 text = "Thank you."
@@ -2576,7 +2618,7 @@ sources = ["void-GeneralStore"]
 status = "gap"
 
 [[dialogue]]
-id = "d205"
+id = "d209"
 speaker = "player"
 expression = "sad"
 text = "Yes, although I'm afraid I've lost Silverlight."
@@ -2586,7 +2628,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d206"
+id = "d210"
 speaker = "npc_9359"
 expression = "angry"
 text = "Yes, news of your carelessness is almost as widespread as knowledge of your victory. Fortunately for you, the sword has come back into my possession."
@@ -2596,7 +2638,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d207"
+id = "d211"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Hello, who are you?"
@@ -2607,7 +2649,7 @@ note = "rec-CzpxQIPYvak 210s (OCR 0.85, ocr read); rec-KcMmuQWuJGs 57s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d208"
+id = "d212"
 speaker = "player"
 expression = "neutral"
 text = "I am a mighty adventurer, who are you?"
@@ -2617,7 +2659,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d209"
+id = "d213"
 speaker = "npc_9359"
 expression = "neutral"
 text = "I am Sir Prysin. A bold and famous knight of the realm."
@@ -2627,7 +2669,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d210"
+id = "d214"
 speaker = "player"
 expression = "confused"
 text = "I was hoping you could tell me."
@@ -2638,7 +2680,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d211"
+id = "d215"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Well I've never met you before."
@@ -2649,7 +2691,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d212"
+id = "d216"
 speaker = "player"
 expression = "neutral"
 text = "Gypsy Aris said I should come and talk to you."
@@ -2660,7 +2702,7 @@ note = "rec-CzpxQIPYvak 220s (OCR 0.94, font read); rec-KcMmuQWuJGs 63s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d213"
+id = "d217"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Gypsy Aris? Is she still alive? I remember her from when I was pretty young. Well, what do you need to talk to me about?"
@@ -2671,7 +2713,7 @@ note = "rec-CzpxQIPYvak 222s (OCR 0.87, ocr read); rec-KcMmuQWuJGs 64s (OCR 0.89
 status = "settled"
 
 [[dialogue]]
-id = "d214"
+id = "d218"
 speaker = "player"
 expression = "happy"
 text = "Yes she is still alive. She lives right outside the castle."
@@ -2682,7 +2724,7 @@ note = "rec-KcMmuQWuJGs 69s (OCR 1.00, eye read) shows 'Yes she is still alive. 
 status = "settled"
 
 [[dialogue]]
-id = "d215"
+id = "d219"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Oh, is that the same Aris? I would have thought she would have died by now. She was pretty old when I was a lad."
@@ -2699,7 +2741,7 @@ claim = "Oh, is that the same gypsy? I would have thought she'd have died by now
 sources = ["rec-KcMmuQWuJGs"]
 
 [[dialogue]]
-id = "d216"
+id = "d220"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Anyway, what can I do for you?"
@@ -2710,7 +2752,7 @@ note = "rec-KcMmuQWuJGs 71s (OCR 0.86, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d217"
+id = "d221"
 speaker = "player"
 expression = "neutral"
 text = "I need to find Silverlight."
@@ -2721,7 +2763,7 @@ note = "rec-KcMmuQWuJGs 73s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d218"
+id = "d222"
 speaker = "npc_9359"
 expression = "neutral"
 text = "What do you need to find that for?"
@@ -2732,7 +2774,7 @@ note = "rec-CzpxQIPYvak 228s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 74s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d219"
+id = "d223"
 speaker = "player"
 expression = "neutral"
 text = "I need it to fight Delrith."
@@ -2743,7 +2785,7 @@ note = "rec-CzpxQIPYvak 229s (OCR 0.90, ocr read); rec-KcMmuQWuJGs 75s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d220"
+id = "d224"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Delrith? I thought the world was rid of him, thanks to my great-grandfather."
@@ -2754,7 +2796,7 @@ note = "rec-CzpxQIPYvak 230s (OCR 0.94, font read); rec-KcMmuQWuJGs 76s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d221"
+id = "d225"
 speaker = "player"
 expression = "neutral"
 text = "Well the gypsy's crystal ball seems to think otherwise."
@@ -2765,7 +2807,7 @@ note = "rec-CzpxQIPYvak 235s (OCR 0.97, ocr read); rec-KcMmuQWuJGs 82s (OCR 0.99
 status = "settled"
 
 [[dialogue]]
-id = "d222"
+id = "d226"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Well, if the ball says so, I'd better help you."
@@ -2776,7 +2818,7 @@ note = "rec-CzpxQIPYvak 237s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 83s (OCR 0.83
 status = "settled"
 
 [[dialogue]]
-id = "d223"
+id = "d227"
 speaker = "player"
 expression = "sad"
 text = "He's back and, unfortunately, I've got to deal with him."
@@ -2787,7 +2829,7 @@ note = "rec-CzpxQIPYvak 235s (OCR 0.99, ocr read); rec-KcMmuQWuJGs 82s (OCR 0.96
 status = "settled"
 
 [[dialogue]]
-id = "d224"
+id = "d228"
 speaker = "npc_9359"
 expression = "neutral"
 text = "You don't look up to much. I suppose Silverlight may be good enough to carry you through though."
@@ -2797,7 +2839,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d225"
+id = "d229"
 speaker = "npc_9359"
 expression = "neutral"
 text = "The problem is getting Silverlight."
@@ -2808,7 +2850,7 @@ note = "rec-CzpxQIPYvak 239s (OCR 0.91, ocr read); rec-KcMmuQWuJGs 85s (OCR 0.88
 status = "settled"
 
 [[dialogue]]
-id = "d226"
+id = "d230"
 speaker = "player"
 expression = "sad"
 text = "You mean you don't have it?"
@@ -2819,7 +2861,7 @@ note = "rec-CzpxQIPYvak 240s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 86s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d227"
+id = "d231"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Oh, I do have it, but it is so powerful that the king made me put it in a special box requiring three different keys to open it. That way, it wouldn't fall into the wrong hands."
@@ -2830,7 +2872,7 @@ note = "rec-CzpxQIPYvak 242s (OCR 1.00, font read); rec-KcMmuQWuJGs 87s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d228"
+id = "d232"
 speaker = "player"
 expression = "angry"
 text = "So, give me the keys!"
@@ -2841,7 +2883,7 @@ note = "rec-CzpxQIPYvak 247s (OCR 1.00, font read); rec-KcMmuQWuJGs 90s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d229"
+id = "d233"
 speaker = "npc_9359"
 expression = "sad"
 text = "Um, well, it's not so easy."
@@ -2852,7 +2894,7 @@ note = "rec-CzpxQIPYvak 248s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 91s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d230"
+id = "d234"
 speaker = "player"
 expression = "neutral"
 text = "And why is this a problem?"
@@ -2863,7 +2905,7 @@ note = "rec-bHxrbaUN3AI 194s (OCR 0.89, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d231"
+id = "d235"
 speaker = "npc_9359"
 expression = "neutral"
 text = "I kept one of the keys. I gave the other two to others for safekeeping."
@@ -2874,7 +2916,7 @@ note = "rec-CzpxQIPYvak 251s (OCR 0.92, font read); rec-KcMmuQWuJGs 93s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d232"
+id = "d236"
 speaker = "npc_9359"
 expression = "neutral"
 text = "One I gave to Rovin, the captain of the palace guard."
@@ -2885,7 +2927,7 @@ note = "rec-CzpxQIPYvak 254s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 94s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d233"
+id = "d237"
 speaker = "npc_9359"
 expression = "neutral"
 text = "The other I gave to the wizard Traiborn."
@@ -2896,7 +2938,7 @@ note = "rec-CzpxQIPYvak 257s (OCR 0.84, ocr read); rec-KcMmuQWuJGs 94s (OCR 0.87
 status = "settled"
 
 [[dialogue]]
-id = "d234"
+id = "d238"
 speaker = "player"
 expression = "neutral"
 text = "Bye."
@@ -2907,7 +2949,7 @@ note = "rec-CzpxQIPYvak 272s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 105s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d235"
+id = "d239"
 speaker = "player"
 expression = "neutral"
 text = "Can you give me your key?"
@@ -2918,7 +2960,7 @@ note = "rec-CzpxQIPYvak 261s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 100s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d236"
+id = "d240"
 speaker = "npc_9359"
 expression = "sad"
 text = "Um...ah..."
@@ -2929,7 +2971,7 @@ note = "rec-CzpxQIPYvak 262s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 101s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d237"
+id = "d241"
 speaker = "npc_9359"
 expression = "sad"
 text = "Well, there's a problem there as well."
@@ -2940,7 +2982,7 @@ note = "rec-CzpxQIPYvak 263s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 102s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d238"
+id = "d242"
 speaker = "npc_9359"
 expression = "sad"
 text = "I managed to drop the key in the drain just outside the palace kitchen. I can see it in there, but I can't reach it."
@@ -2951,7 +2993,7 @@ note = "rec-CzpxQIPYvak 265s (OCR 1.00, font read); rec-pN4EMsNEtPs 116s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d239"
+id = "d243"
 speaker = "player"
 expression = "neutral"
 text = "Bye."
@@ -2962,7 +3004,7 @@ note = "rec-CzpxQIPYvak 272s (OCR 1.00, ocr read); rec-KcMmuQWuJGs 105s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d240"
+id = "d244"
 speaker = "player"
 expression = "neutral"
 text = "So, where does the drain lead?"
@@ -2973,7 +3015,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d241"
+id = "d245"
 speaker = "npc_9359"
 expression = "neutral"
 text = "It is the drain for the drainpipe running from the sink in the kitchen down to the palace sewers."
@@ -2983,7 +3025,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d242"
+id = "d246"
 speaker = "player"
 expression = "neutral"
 text = "Where can I find Captain Rovin?"
@@ -2993,7 +3035,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d243"
+id = "d247"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Captain Rovin lives at the top of the guards' quarters in the north-west wing of this palace."
@@ -3003,7 +3045,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d244"
+id = "d248"
 speaker = "player"
 expression = "neutral"
 text = "Where does the wizard live?"
@@ -3014,7 +3056,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d245"
+id = "d249"
 speaker = "npc_9359"
 expression = "neutral"
 text = "He is one of the wizards who lives in the tower on the little island just off the south coast. I believe his quarters are on the first floor of the tower."
@@ -3024,7 +3066,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d246"
+id = "d250"
 speaker = "player"
 expression = "neutral"
 text = "Well I'd better go key hunting."
@@ -3035,7 +3077,7 @@ note = "rec-60-ZxBEixc4 136s (OCR 0.72, eye read)"
 status = "settled"
 
 [[dialogue]]
-id = "d247"
+id = "d251"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Ok, goodbye."
@@ -3046,7 +3088,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d248"
+id = "d252"
 speaker = "npc_9359"
 expression = "neutral"
 text = "So, how are you doing with getting the keys?"
@@ -3057,7 +3099,7 @@ note = "rec-CzpxQIPYvak 642s (OCR 0.90, eye read) shows 'So, how are you doing w
 status = "settled"
 
 [[dialogue]]
-id = "d249"
+id = "d253"
 speaker = "player"
 expression = "neutral"
 text = "I've got the key from Wizard Traiborn and the one that you dropped down the drain."
@@ -3067,7 +3109,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d250"
+id = "d254"
 speaker = "player"
 expression = "neutral"
 text = "I've got the key from Captain Rovin and the one that you dropped down the drain."
@@ -3077,7 +3119,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d251"
+id = "d255"
 speaker = "player"
 expression = "neutral"
 text = "I've got the keys from Wizard Traiborn and Captain Rovin."
@@ -3087,7 +3129,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d252"
+id = "d256"
 speaker = "player"
 expression = "neutral"
 text = "I've got the key from Captain Rovin."
@@ -3097,7 +3139,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d253"
+id = "d257"
 speaker = "player"
 expression = "neutral"
 text = "I've got the key from Wizard Traiborn."
@@ -3107,7 +3149,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d254"
+id = "d258"
 speaker = "player"
 expression = "neutral"
 text = "I've got the key which you dropped down the drain."
@@ -3117,7 +3159,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d255"
+id = "d259"
 speaker = "player"
 expression = "sad"
 text = "I haven't found any of them yet."
@@ -3128,7 +3170,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d256"
+id = "d260"
 speaker = "player"
 expression = "neutral"
 text = "Can you remind me where all the keys were again?"
@@ -3138,7 +3180,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d257"
+id = "d261"
 speaker = "player"
 expression = "neutral"
 text = "I'm still looking."
@@ -3149,7 +3191,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d258"
+id = "d262"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Ok, tell me when you've got them all."
@@ -3159,7 +3201,7 @@ sources = ["void-SirPrysin"]
 status = "gap"
 
 [[dialogue]]
-id = "d259"
+id = "d263"
 speaker = "player"
 expression = "neutral"
 text = "I've got all three keys!"
@@ -3170,7 +3212,7 @@ note = "rec-CzpxQIPYvak 644s (OCR 1.00, font read); rec-KcMmuQWuJGs 489s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d260"
+id = "d264"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Excellent! Now I can give you Silverlight."
@@ -3190,7 +3232,7 @@ claim = "Excellent! Give them here and I'll get Silverlight for you."
 sources = ["rec-KcMmuQWuJGs"]
 
 [[dialogue]]
-id = "d261"
+id = "d265"
 speaker = "objbox"
 text = "Sir Prysin hands you a very shiny sword."
 branch = "label,sir_prysin_give_silverlight"
@@ -3206,7 +3248,7 @@ claim = "Sir Prysin hands you a shiny sword."
 sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
-id = "d262"
+id = "d266"
 speaker = "npc_9359"
 expression = "neutral"
 text = "That sword belonged to my great-grandfather. Make sure you treat it with respect."
@@ -3217,7 +3259,7 @@ note = "rec-CzpxQIPYvak 664s (OCR 0.94, eye read) shows 'That sword belonged to 
 status = "settled"
 
 [[dialogue]]
-id = "d263"
+id = "d267"
 speaker = "npc_9359"
 expression = "neutral"
 text = "Now, go kill that demon!"
@@ -3228,7 +3270,7 @@ note = "rec-CzpxQIPYvak 668s (OCR 1.00, eye read) shows 'Now, go kill that demon
 status = "settled"
 
 [[dialogue]]
-id = "d264"
+id = "d268"
 speaker = "player"
 expression = "angry"
 text = "Now, what was that incantation again?"
@@ -3239,7 +3281,7 @@ note = "rec-CzpxQIPYvak 135s (OCR 1.00, eye read) shows 'Now, what was that inca
 status = "settled"
 
 [[dialogue]]
-id = "d265"
+id = "d269"
 speaker = "choice"
 text = "Carlem | Aber | Camerinthum | Purchai | Gabindo"
 branch = "opnpc1,weakened_delrith"
@@ -3249,7 +3291,7 @@ note = "rec-pN4EMsNEtPs 554s (OCR 0.89, ocr read); rec-bHxrbaUN3AI 571s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d266"
+id = "d270"
 speaker = "player"
 expression = "neutral"
 text = "<$word>!"
@@ -3260,7 +3302,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d267"
+id = "d271"
 speaker = "player"
 expression = "neutral"
 text = "<$word>..."
@@ -3271,7 +3313,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d268"
+id = "d272"
 speaker = "mesbox"
 text = "The vortex collapses. That was the wrong incantation."
 branch = "opnpc1,weakened_delrith"
@@ -3280,7 +3322,7 @@ sources = ["void-Delrith"]
 status = "gap"
 
 [[dialogue]]
-id = "d269"
+id = "d273"
 speaker = "mesbox"
 text = "Delrith is sucked into the vortex..."
 branch = "opnpc1,weakened_delrith"
@@ -3290,7 +3332,7 @@ note = "rec-pN4EMsNEtPs 570s (OCR 1.00, font read); rec-bHxrbaUN3AI 575s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d270"
+id = "d274"
 speaker = "mesbox"
 text = "...back into the dark dimension from which he came."
 branch = "opnpc1,weakened_delrith"
@@ -3306,7 +3348,7 @@ claim = "...and back into the dark dimension from whence he came."
 sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
-id = "d271"
+id = "d275"
 speaker = "player"
 expression = "shifty"
 text = "This is the drainpipe running from the kitchen sink to the sewer. I can see a key just inside the drain."
@@ -3316,7 +3358,7 @@ sources = ["void-VarrockPalaceDrain"]
 status = "gap"
 
 [[dialogue]]
-id = "d272"
+id = "d276"
 speaker = "player"
 expression = "neutral"
 text = "That must be the key Sir Prysin dropped."
@@ -3327,7 +3369,7 @@ note = "rec-CzpxQIPYvak 407s (OCR 0.92, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d273"
+id = "d277"
 speaker = "player"
 expression = "shifty"
 text = "I don't seem to be able to reach it. I wonder if I can dislodge it somehow. That way it may go down into the sewers."
@@ -3337,7 +3379,7 @@ sources = ["void-VarrockPalaceDrain"]
 status = "gap"
 
 [[dialogue]]
-id = "d274"
+id = "d278"
 speaker = "player"
 expression = "happy"
 text = "OK, I think I've washed the key down into the sewer. I'd better go down and get it!"
@@ -3354,7 +3396,7 @@ claim = "Okay, I think I've washed the key down into the sewer. I'd better go do
 sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 
 [[dialogue]]
-id = "d275"
+id = "d279"
 speaker = "player"
 expression = "shifty"
 text = "I think that dislodged something from the drain. It's probably gone down to the sewers below."
@@ -3364,7 +3406,7 @@ sources = ["void-VarrockPalaceDrain"]
 status = "gap"
 
 [[dialogue]]
-id = "d276"
+id = "d280"
 speaker = "objbox"
 text = "You pick up an old, rusty key."
 branch = "oploc1,loc_17431"

@@ -730,6 +730,17 @@ status = "settled"
 
 [[dialogue]]
 id = "d033"
+speaker = "ernest"
+expression = "happy"
+text = "Thank you <text_gender(\"sir\", \"m'lady\")>. It was dreadfully irritating being a chicken. How can *cluck* I ever thank you?"
+branch = "label,oddenstein_items"
+impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:83"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d034"
 speaker = "player"
 expression = "shifty"
 text = "A cash reward is always nice..."
@@ -740,7 +751,18 @@ note = "rec-Z92YzWbiVCM 682s (OCR 0.96, font read); rec-dWENddArDx0 517s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d034"
+id = "d035"
+speaker = "ernest"
+expression = "neutral"
+text = "Of course, of course. You may as well have these eggs and *cluck* feathers I mysteriously *bwark* found in my pockets."
+branch = "label,oddenstein_items"
+impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:85"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d036"
 speaker = "player"
 expression = "neutral"
 text = "I have found some of the things you need:<$player_items>"
@@ -751,7 +773,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d035"
+id = "d037"
 speaker = "professor_oddenstein"
 expression = "bored"
 text = "Well that's a start, you still need to find:<$oddenstein_items>"
@@ -762,7 +784,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d036"
+id = "d038"
 speaker = "player"
 expression = "neutral"
 text = "Ok, I'll try and find them."
@@ -773,7 +795,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d037"
+id = "d039"
 speaker = "player"
 expression = "sad"
 text = "I'm afraid I don't have any yet!"
@@ -784,7 +806,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d038"
+id = "d040"
 speaker = "professor_oddenstein"
 expression = "neutral"
 text = "I need a rubber tube, a pressure gauge and a can of oil. Then your friend can stop being a chicken."
@@ -794,7 +816,7 @@ sources = ["void-ProfessorOddenstein"]
 status = "gap"
 
 [[dialogue]]
-id = "d039"
+id = "d041"
 speaker = "veronica"
 expression = "shock"
 text = "Can you please help me? I'm in a terrible spot of trouble. My fiancé, Ernest, and I came upon this house."
@@ -805,7 +827,7 @@ note = "2011-05-04 recording (YouTube sbY-Uq0JI4M, 25.6-37.5s): Veronica tells h
 status = "settled"
 
 [[dialogue]]
-id = "d040"
+id = "d042"
 speaker = "veronica"
 expression = "neutral"
 text = "Seeing as we were a little lost, Ernest decided to go in and ask for directions."
@@ -816,7 +838,7 @@ note = "rec-Z92YzWbiVCM 97s (OCR 0.91, ocr read); rec-dWENddArDx0 9s (OCR 0.98, 
 status = "settled"
 
 [[dialogue]]
-id = "d041"
+id = "d043"
 speaker = "veronica"
 expression = "neutral"
 text = "That was an hour ago...and that house looks spooky. Can you go and see if you can find him for me?"
@@ -827,7 +849,7 @@ note = "rec-Z92YzWbiVCM 98s (OCR 0.82, ocr read); rec-dWENddArDx0 10s (OCR 0.81,
 status = "settled"
 
 [[dialogue]]
-id = "d042"
+id = "d044"
 speaker = "player"
 expression = "happy"
 text = "Aha, sounds like a quest. I'll help."
@@ -838,7 +860,7 @@ note = "rec-Z92YzWbiVCM 102s (OCR 0.95, ocr read); rec-dWENddArDx0 15s (OCR 0.86
 status = "settled"
 
 [[dialogue]]
-id = "d043"
+id = "d045"
 speaker = "veronica"
 expression = "happy"
 text = "Thank you, thank you. I'm very grateful. I think I spotted some lights flashing in one of the top floor windows, so you may want to head up there first."
@@ -849,7 +871,7 @@ note = "rec-Z92YzWbiVCM 104s (OCR 0.98, font read); rec-dWENddArDx0 16s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d044"
+id = "d046"
 speaker = "player"
 expression = "neutral"
 text = "No, I'm looking for something to kill."
@@ -860,7 +882,7 @@ note = "After No: 289's lines. No 2011 recording of it is found."
 status = "gap"
 
 [[dialogue]]
-id = "d045"
+id = "d047"
 speaker = "veronica"
 expression = "shock"
 text = "Oooh, you violent person you."
@@ -870,7 +892,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d048"
 speaker = "veronica"
 expression = "quiz"
 text = "Have you found my sweetheart yet?"
@@ -880,7 +902,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d049"
 speaker = "player"
 expression = "happy"
 text = "Yes, he's a chicken."
@@ -890,7 +912,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d050"
 speaker = "veronica"
 expression = "confused"
 text = "I know he's not exactly brave|but I think you're being a little harsh."
@@ -901,7 +923,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d049"
+id = "d051"
 speaker = "player"
 expression = "neutral"
 text = "No no, he's been turned into an actual chicken|by a mad scientist."
@@ -911,7 +933,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d050"
+id = "d052"
 speaker = "mesbox"
 text = "Veronica lets out an ear piercing shriek."
 branch = "label,veronica_sweetheart"
@@ -921,7 +943,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d051"
+id = "d053"
 speaker = "veronica"
 expression = "shock"
 text = "Eeeeek!|My poor darling,|why must these things happen to us?"
@@ -932,7 +954,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d052"
+id = "d054"
 speaker = "player"
 expression = "neutral"
 text = "Well I'm doing my best to turn him back."
@@ -942,7 +964,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d053"
+id = "d055"
 speaker = "veronica"
 expression = "neutral"
 text = "Well be quick,|I'm sure being a chicken can't be good for him."
@@ -952,7 +974,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d054"
+id = "d056"
 speaker = "player"
 expression = "sad"
 text = "No, not yet."
@@ -962,7 +984,7 @@ sources = ["void-Veronica"]
 status = "gap"
 
 [[dialogue]]
-id = "d055"
+id = "d057"
 speaker = "veronica"
 expression = "happy"
 text = "Thank you for rescuing Ernest."
@@ -973,7 +995,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d056"
+id = "d058"
 speaker = "player"
 expression = "quiz"
 text = "Where is he now?"
@@ -984,7 +1006,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d057"
+id = "d059"
 speaker = "veronica"
 expression = "neutral"
 text = "Oh he went off to talk to some green warty guy.|I'm sure he'll be back soon."
@@ -995,7 +1017,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d058"
+id = "d060"
 speaker = "mesbox"
 text = "I'm not looking through that with my hands!"
 branch = "oploc1,hauntedcompostheap"
@@ -1005,7 +1027,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d059"
+id = "d061"
 speaker = "player"
 expression = "neutral"
 text = "It's full of dead fish!"
@@ -1015,7 +1037,7 @@ sources = ["void-DraynorFountain"]
 status = "gap"
 
 [[dialogue]]
-id = "d060"
+id = "d062"
 speaker = "player"
 expression = "quiz"
 text = "There seems to be a pressure gauge in here..."
@@ -1026,7 +1048,7 @@ note = "rec-Z92YzWbiVCM 374s (OCR 1.00, ocr read); rec-dWENddArDx0 258s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d061"
+id = "d063"
 speaker = "player"
 expression = "neutral"
 text = "...and a lot of dead fish."
@@ -1037,7 +1059,7 @@ note = "rec-Z92YzWbiVCM 394s (OCR 0.95, eye read) shows '...and a lot of dead fi
 status = "settled"
 
 [[dialogue]]
-id = "d062"
+id = "d064"
 speaker = "player"
 expression = "confused"
 text = "... and a lot of piranhas!|I can't get the gauge out."

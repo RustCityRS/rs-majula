@@ -43,6 +43,14 @@ id = "void-Hetty"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/asgarnia/rimmington/Hetty.kt"
 
+[[sources]]
+id = "rec-cuYC6VjUrKk"
+kind = "recording"
+ref = "cuYC6VjUrKk"
+date = "2011-04-25"
+url = "https://www.youtube.com/watch?v=cuYC6VjUrKk"
+note = "date is the upload date; footage not dated on screen yet"
+
 [[facts]]
 id = "varp-progress"
 section = "varps"
@@ -139,8 +147,9 @@ expression = "neutral"
 text = "What could you want with an old woman like me?"
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:12"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 35s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -148,8 +157,9 @@ speaker = "choice"
 text = "I am in search of a quest. | I've heard that you are a witch."
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:13"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 37s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d003"
@@ -189,9 +199,9 @@ expression = "happy"
 text = "So have you found the things for the potion?"
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:22"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 115s (OCR 1.00, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d007"
@@ -200,9 +210,9 @@ expression = "happy"
 text = "Yes I have everything!"
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:24"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 117s (OCR 0.93, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d008"
@@ -232,9 +242,9 @@ expression = "neutral"
 text = "Well, is it ready?"
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:27"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 118s (OCR 0.71, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d011"
@@ -243,9 +253,9 @@ expression = "happy"
 text = "Ok, now drink from the cauldron."
 branch = "opnpc1,hetty"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:34"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 118s (OCR 0.97, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d012"
@@ -319,8 +329,9 @@ expression = "neutral"
 text = "I am in search of a quest."
 branch = "label,hetty_search_quest"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:50"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 40s (OCR 0.89, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d019"
@@ -329,8 +340,9 @@ expression = "neutral"
 text = "Hmmm... Maybe I can think of something for you."
 branch = "label,hetty_search_quest"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:51"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 42s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d020"
@@ -339,8 +351,9 @@ expression = "happy"
 text = "Would you like to become more proficient in the dark arts?"
 branch = "label,hetty_search_quest"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:52"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 45s (OCR 0.89, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d021"
@@ -348,8 +361,9 @@ speaker = "choice"
 text = "Yes, help me become one with my darker side. | No, I have my principles and honour. | What, you mean improve my magic?"
 branch = "label,hetty_search_quest"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:54"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 46s (OCR 0.95, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d022"
@@ -358,8 +372,9 @@ expression = "happy"
 text = "Yes, help me become one with my darker side."
 branch = "label,hetty_search_quest"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:56"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 50s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d023"
@@ -516,9 +531,9 @@ expression = "happy"
 text = "Ok, I'm going to make a potion to help bring out your darker self."
 branch = "label,hetty_darker_self"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:86"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 52s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d039"
@@ -527,8 +542,9 @@ expression = "neutral"
 text = "You will need certain ingredients."
 branch = "label,hetty_darker_self"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:87"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 54s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d040"
@@ -537,8 +553,9 @@ expression = "neutral"
 text = "What do I need?"
 branch = "label,hetty_darker_self"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:88"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 55s (OCR 0.93, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d041"
@@ -547,8 +564,9 @@ expression = "neutral"
 text = "You need an eye of newt, a rat's tail, an onion... Oh, and a piece of burnt meat."
 branch = "label,hetty_darker_self"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:90"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 57s (OCR 0.90, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d042"
@@ -557,8 +575,9 @@ expression = "happy"
 text = "Great, I'll go and get them."
 branch = "label,hetty_darker_self"
 impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:91"
-sources = ["void-Hetty"]
-status = "gap"
+sources = ["void-Hetty", "rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 58s (OCR 0.83, eye read)"
+status = "settled"
 
 [[dialogue]]
 id = "d043"
@@ -566,6 +585,6 @@ speaker = "mesbox"
 text = "You drink from the cauldron, it tastes horrible! You feel yourself imbued with power."
 branch = "oploc1,hettycauldron"
 impl = "content/647/scripts/quests/quest_hetty/scripts/quest_hetty.rs2:13"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-cuYC6VjUrKk"]
+note = "rec-cuYC6VjUrKk 126s (OCR 0.88, eye read)"
+status = "settled"

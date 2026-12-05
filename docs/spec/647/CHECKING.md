@@ -304,3 +304,54 @@ No patch-note search was done for these lines. Sonnet rechecked the 4 changed en
 frames, which the rule now decides.
 
 Sonnet total so far: about $16.52 + $0.23 = about $16.75.
+
+### Script fixes 2, 5 December 2026
+- **`~chatnpc_specific` and one-line wrapper procs.** gen_spec.py now reads lines spoken
+  through `~chatnpc_specific(npc, ...)` and through small procs that only pass their text on
+  (Goblin Diplomacy's `~gobdip_wartface`). Lines it now finds: black_knights_fortress 66→81
+  entries, demon_slayer 276→280, eadgars_ruse 4→5, plague_city 3→4, watchtower 11→12,
+  goblin_diplomacy 15→70.
+- **`~mesbox_np`** is read and filed as a mesbox: Goblin Diplomacy +2 (the changing room),
+  Unstable Foundations (tutorial_3) +7 (uf_exit.rs2, uf_freedom.rs2).
+- Inserted entries renumber the ids after them; the existing checks were carried to the new
+  ids (tutorial_3 102 ids, goblin_diplomacy 2). All the quests above have errors=0.
+- **demon_slayer:** one stale check (old d264) described "Now, what was that incantation
+  again?" before the script found that line. It sits on a conflict entry and changes nothing.
+
+### Restless Ghost, 5 December 2026
+- **Videos:** 6, uploaded 2010-12-05 to 2011-05-22 (8YVBu1PJjuo, VEmdaT-h17w, b-anv2ZiIsU,
+  cSkamYkNwQA, MNjXZqchIuE, wF-YAXF6z6c). OCR credited Void's wording to frames that show other
+  words, so 64 lines were read by eye instead.
+- **18 conflicts:** every 2011 video shows newer wording than Void, for example "What has he
+  got himself into this time?", "Father Urhney gives you an amulet.", "It is a ghostspeak
+  amulet.", "What's the problem?" and a lower-case "why". The spec keeps both readings; the
+  16 "wrong" checks are Sonnet saying the Void claim does not match the frames.
+- **Missing from the spec:** MNjXZqchIuE 161.27s shows a 3-option menu: "Yep. Now, tell me
+  what the problem is. | No, you sound like you're speaking nonsense to me. | Wow, this amulet
+  works!". The code has no such menu.
+- **Sonnet:** $1.40 + $0.13 = $1.53.
+
+### Goblin Diplomacy, 5 December 2026
+- **Videos:** 2b-QI7RNkj0 (2010-03-15), MmuQ3ml4C3g (2010-12-19), 3cgSffVrLjA (2011-02-04).
+  bCX94xiPleg has the same wording, but its end marks are too blurred to read, so it was
+  dropped rather than guessed.
+- **Window:** the earliest video is 14 months before the build date; lines seen only there are
+  marked as such by their dates.
+- **d016:** the 2010-03 video shows General Wartface saying it; the later two show General
+  Bentnoze. The 2010 sighting is dropped, so the spec follows the later videos.
+- **Seen but not in the code:** Wartface "Shut up!" / "SHUT UP!", Bentnoze "All goblins should
+  wear red armour!".
+- **Changing room:** the 2 new mesbox lines cite a 2011-06-14 recording (jxkBytyfG-U) in the
+  code comment, which is after the build date. They stay "unknown".
+- **Now:** 92 entries, 73 checks ok, 0 bad. Sonnet $1.61 + $0.23 + $0.09 = $1.93.
+
+### Witch's Potion, 5 December 2026
+- Whether it was still a miniquest in May 2011, and the date it changed, are not settled. Some
+  of its lines are not in any canon source.
+- **Video:** one, cuYC6VjUrKk (2011-04-25). At 38.51s it shows only the menu, and at 40.11s
+  the player picks "I am in search of a quest.", so the d003 sighting ("I've heard that you
+  are a witch.") was dropped. d003 is now a gap (Void only).
+- **Now:** 54 entries, 25 checks ok, 0 bad. Sonnet $0.37.
+
+Sonnet total so far: about $16.75 + $3.89 (the three quests above and Demon Slayer's $0.06)
+= about $20.64.

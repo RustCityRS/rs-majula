@@ -302,3 +302,14 @@ sources = []
 note = "osrs"
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d005"
+speaker = "anabarrel"
+expression = "idle"
+text = "@dbl@-- You can't teleport while holding the barrel, it's just @dbl@too difficult to concentrate. --"
+branch = "proc,pre_tele_checks"
+impl = "content/647/scripts/skill_magic/scripts/spells/teleport.rs2:173"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."

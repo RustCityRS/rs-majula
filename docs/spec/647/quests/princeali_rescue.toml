@@ -4263,6 +4263,17 @@ status = "settled"
 
 [[dialogue]]
 id = "d361"
+speaker = "lady_keli"
+expression = "happy"
+text = "Thank you my friend, I must leave you now. My father will pay you well for this."
+branch = "label,prince_rescue"
+impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:21"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d362"
 speaker = "player"
 expression = "happy"
 text = "Go to Leela, she is close to here."
@@ -4273,7 +4284,7 @@ note = "rec-ZO3Fg8GlItE 528s (OCR 0.98, font read); rec-ZRNUmNecLm8 724s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d362"
+id = "d363"
 speaker = "mesbox"
 text = "The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free."
 branch = "label,prince_rescue"
@@ -4283,7 +4294,7 @@ note = "rec-ZO3Fg8GlItE 530s (OCR 0.89, ocr read); rec-I7lbQxahe_w 519s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d363"
+id = "d364"
 speaker = "mesbox"
 text = "You overpower Keli, tie her up, and put her in a cupboard."
 branch = "opnpcu,lady_keli"

@@ -329,7 +329,23 @@ def void_find(text, speaker=""):
 VOID_HINT = ""  # set per quest: its name and debugname, to prefer the quest's own Void files
 
 
-CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d(?:_header)?|mesbox|objbox)\((.*)\);\s*$")
+CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d(?:_header)?|mesbox(?:_np)?|objbox)\((.*)\);\s*$")
+# mesbox_np (no "Click here to continue", chat.rs2) shows the same text as mesbox; it is filed as mesbox.
+# ~chatnpc_specific(<name>, <npc>, "<line>"): the npc argument is the speaker. A proc whose body is
+# only ~chatnpc_specific(..., <npc>, $line) (Goblin Diplomacy's ~gobdip_wartface) is a wrapper: its
+# callers' string is that npc's line.
+SPECIFIC = re.compile(r"~chatnpc_specific\((?:\"[^\"]*\"|[a-z_]+\([a-z0-9_]+\)),\s*([a-z0-9_]+),\s*(.*)\);\s*$")
+WRAPPER = re.compile(r"^\[proc,([a-z0-9_]+)\]\(string \$([a-z0-9_]+)\)\s*$")
+def chat_wrappers(code):
+    """proc name -> npc for one-line ~chatnpc_specific wrappers in the quest's scripts."""
+    out = {}
+    for lines in code.values():
+        for i, l in enumerate(lines[:-1]):
+            w = WRAPPER.match(l.strip())
+            m = w and SPECIFIC.search(lines[i + 1].strip())
+            if m and m.group(2).strip() == "$" + w.group(2):
+                out[w.group(1)] = m.group(1)
+    return out
 HEADER = re.compile(r"^\[([a-z0-9_]+),([a-z0-9_]+)\]")
 def script_strings(body):
     """The string literals in a call's arguments. A <tag> inside a string may hold its own quoted
@@ -663,6 +679,8 @@ def gen_quest(debugname, C):
 
     # dialogue
     n = 0
+    wrappers = chat_wrappers(code)
+    WRAPCALL = re.compile(r"~(" + "|".join(map(re.escape, wrappers)) + r")\((.*)\);\s*$") if wrappers else None
     for p, lines in code.items():
         branch, comment, npc = "?", "", "-"
         for i, line in enumerate(lines, 1):
@@ -682,10 +700,20 @@ def gen_quest(debugname, C):
             if tail:
                 comment = (comment + " " + tail).strip()
             m = CALL.search(s)
+            line_npc = npc
             if not m:
-                comment = ""
-                continue
-            kind, body = m.groups()
+                sm = SPECIFIC.search(s)
+                wm = WRAPCALL.search(s) if WRAPCALL and not sm else None
+                if sm:
+                    kind, line_npc, body = "chatnpc", sm.group(1), sm.group(2)
+                elif wm:
+                    kind, line_npc, body = "chatnpc", wrappers[wm.group(1)], wm.group(2)
+                else:
+                    comment = ""
+                    continue
+            else:
+                kind, body = m.groups()
+                kind = "mesbox" if kind == "mesbox_np" else kind
             strings = script_strings(body)
             if not strings:
                 continue
@@ -701,8 +729,8 @@ def gen_quest(debugname, C):
                 em = EXPR.match(text)
                 expr = em.group(1) if em else ""
                 text = EXPR.sub("", text)
-                speaker = {"chatnpc": npc, "chatplayer": "player"}.get(kind, kind)
-                vf = void_find(text, npc)
+                speaker = {"chatnpc": line_npc, "chatplayer": "player"}.get(kind, kind)
+                vf = void_find(text, line_npc)
             srcs = []
             if vf:
                 srcs.append(S.src("void-" + pathlib.Path(vf).stem, kind="void", ref=f"~/src/void {vf}"))
