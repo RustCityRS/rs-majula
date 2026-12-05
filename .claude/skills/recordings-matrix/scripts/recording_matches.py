@@ -3,7 +3,7 @@
 
 usage: recording_matches.py <work dir> <spec stem> [--min 0.80]
 Reads <work dir>/canon.tsv and out/states.tsv (from matrix.sh), writes
-(a canon row vNNN is another wording of spec line dNNN; its sightings count for dNNN)
+(a canon row vNNN is another wording of spec line dNNN, and v<id> of <id>; its sightings count for that line)
 docs/spec/647/recordings/matches/<spec stem>.tsv:
 
     speaker  text  video_id  upload_date  seconds  score  seen  read
@@ -33,6 +33,12 @@ def main():
     for line in open(work / "canon.tsv", encoding="utf-8"):
         cid, kind, who, text = line.rstrip("\n").split("\t", 3)
         canon[cid] = (who, text)
+    def base_of(cid):
+        """vNNN is another wording of dNNN; v<id> (e.g. vcook-014) is another wording of <id>."""
+        if not cid.startswith("v"):
+            return None
+        return next((b for b in ("d" + cid[1:], cid[1:]) if b in canon), None)
+
     best, low = {}, {}
     for line in open(work / "out/states.tsv", encoding="utf-8"):
         label, t, cid, s, _ = line.rstrip("\n").split("\t", 4)
@@ -40,8 +46,8 @@ def main():
             continue
         # vNNN rows in canon.tsv are another wording of spec line dNNN (seen in some video)
         variant = None
-        if cid.startswith("v") and "d" + cid[1:] in canon:
-            cid, variant = "d" + cid[1:], canon[cid][1]
+        if base_of(cid):
+            cid, variant = base_of(cid), canon[cid][1]
         key = (cid, label)
         pick = best if float(s) >= minimum else low
         if key not in pick or float(s) > pick[key][1]:
@@ -50,8 +56,8 @@ def main():
     if (work / "out/endings.tsv").exists():
         for line in open(work / "out/endings.tsv", encoding="utf-8"):
             label, t, cid, _, ending, _, text = line.rstrip("\n").split("\t")
-            if cid.startswith("v") and "d" + cid[1:] in canon:
-                cid = "d" + cid[1:]
+            if base_of(cid):
+                cid = base_of(cid)
             if ending != "?" and (cid, label) in best and abs(best[(cid, label)][0] - float(t)) < 0.01:
                 seen[(cid, label)] = (text, "font")
     if (work / "reads.tsv").exists():

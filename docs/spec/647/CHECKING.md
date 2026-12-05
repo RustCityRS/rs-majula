@@ -145,3 +145,34 @@ Frames and matches files now exist for both (`rs-majula-refs/specs/<quest>`,
   back, so redo that edit after regenerating.
 
 Sonnet total so far: $0.51 + $3.28 + $0.20 + $1.07 = about $5.06.
+
+### Cook's Assistant, 5 December 2026
+cooks_assistant is a hand-written spec (gen_spec does not regenerate it), so the matches were
+applied with the same rules by a one-off script: a video showing the spec's words becomes a
+source; other words become `[[dialogue.alternatives]]` and a conflict; punctuation-only
+differences take the fullest punctuation. 21 recording sources were added.
+
+- **Videos:** 44 (2010 and 2011). 435 sightings of 57 lines. riJs6mSBato is cropped at the
+  bottom, so its last dialogue line is often cut.
+- **Sonnet:** 65 entries ($2.12), then 3 after fixes ($0.20).
+- **Fixes in the frames work:** the cook's opener "What am I to do?" (void Cook.kt:27) was read
+  as a variant of another line; it is now its own line, cook-073. 131 junk "," endings from the
+  font reader were blanked. 56 frames were read by eye and added to `reads.tsv`, mostly where
+  OCR had credited a video with the spec's wording when the frame shows other words.
+- **New lines:** cook-073 "What am I to do?" (void and 11 videos; the code skips it) and
+  farm-051 "Hmm. I should probably ask that lady downstairs how I can make extra fine flour."
+  (5 videos, not in void or the code).
+- **Footage against void:** Gillie without "the Milkmaid"; lowercase "top-quality"; "for Duke
+  Horacio" (the spec's "foe" was a typo); "Hello, adventurer."; "grain" and "RuneScape" where
+  void says "wheat" and "Gielinor", in 2010 and 2011 videos alike; the miller's 4-option menu
+  has no "Who are you?" (farm-025); "got so far; please get the rest quickly." (cook-050);
+  "First, you need" (farm-016).
+- **Sonnet misreads:** farm-003 and farm-026 came back "wrong", but those frames are menus just
+  after a click, with the clicked option shown as "Please wait...". They do not disprove the
+  spec's menus; the spec is unchanged for them.
+- cook-014 "I know I'm doomed." stays on void alone: the video line first matched to it is the
+  opener, cook-073.
+- reward-range, reward-scroll and reward-task stay unsupported: the only video for them
+  (A-JAsglDtjE) is too blurry to show them.
+
+Sonnet total so far: about $5.06 + $2.12 + $0.20 = about $7.38.
