@@ -391,3 +391,26 @@ Sonnet total so far: about $16.75 + $3.89 (the three quests above and Demon Slay
   "Hmm...") may or may not be the same box; the frames do not say, so both are left out.
 
 Sonnet total so far: about $20.64 + $2.14 + $2.23 = about $25.01.
+
+### Black Knights' Fortress, 5 December 2026
+- **Videos:** 3, all from 2010 (mja2dVaw-KI 2010-09-05, p13t5WklQgc 2010-10-27,
+  h9UUpHInkLY 2010-11-02). No 2011 video of the quest was found; the 2009 videos were not used.
+  43 of 81 lines seen, with no word differences except d081 below.
+- **Sonnet:** 43 entries ($0.92), then 1 recheck ($0.12). Total $1.04.
+- **d081 (the videos show other words):** all 3 videos show "Sir Amik hands you 2500 coins."
+  with no comma in the number (mja 200.87s, p13t 223.92s, h9UU 493.66s, read by eye). The code
+  has "2,500" (IMPL BUG note in the spec).
+- **gen_spec fix:** `bare()` now keeps a comma between digits, so "2,500" against "2500" is a
+  word difference, not a punctuation one. Before this, fullest punctuation picked the code's
+  "2,500". Dragon Slayer, the only other spec with such a number, is unchanged.
+- **d029 and d061 not seen:** the frames credited to the player's "No, I'm not ready to do
+  that." (mja 53.92s) and "Okay, I won't." (mja 133.70s, p13t 153.08s) are the Select an Option
+  menu; the next frames show the other option being said. Those sightings were dropped; both are
+  now unknown, and the IMPL BUG notes they carried are gone.
+- **Not seen:** the guard lines at the fortress entrance (d041-d058) are in no video.
+- **Not in the spec:** the dossier box "Infiltrate fortress... sabotage secret weapon... self
+  destruct in 3...2.. ARG!" (p13t 69.16s, h9UU 162.43s).
+- **wiki-start, open:** wiki revid 521738 (2011-05-20) puts Sir Amik on the "second floor" in
+  the infobox and on the "3rd floor" in the prose. No other source settles it.
+
+Sonnet total so far: about $25.01 + $1.04 = about $26.05.

@@ -459,8 +459,9 @@ class Spec:
 
 # ---------- the generator ----------
 def bare(t):
-    """Text without punctuation, for telling punctuation-only differences apart."""
-    return re.sub(r"[^\w\s']", "", t).strip()
+    """Text without punctuation, for telling punctuation-only differences apart. A comma between
+    digits is part of the number, not punctuation: "2,500" and "2500" differ in wording (BKF d081)."""
+    return re.sub(r"(?!(?<=\d),(?=\d))[^\w\s']", "", t).strip()
 
 
 def canon_who(speaker):
