@@ -1349,3 +1349,19 @@ result = "ok"
 detail = "The player says 'Now, what was that incantation again?' in frame pN4EMsNEtPs 548.00s (2011-03-06), and in bHxrbaUN3AI 553.47s and 555.77s (2011-04-20). void Delrith.kt:107 is a player line without the comma after 'Now'. The note's CzpxQIPYvak 135.27s and bHxrbaUN3AI 113.87s frames have the same words but the speaker is Wally, not the player, so they do not support the player attribution. Use 553.47s for bHxrbaUN3AI. I did not look for a later player line in CzpxQIPYvak; its OCR hits for this phrase list only 135.27s."
 checked = "2026-12-04"
 by = "sonnet-5.5"
+
+[[checks]]
+fact = "d214"
+claim_hash = "2a0d6478ea"
+result = "ok"
+detail = "KcMmuQWuJGs (dated 2011-01-10, before the 2011-05-23 build): OCR at 69.00s reads 'Yes she is still alive. She lives right outside the castle.' / 'Click here to continue', matching the claim. Checked from the OCR text, not the video frame. The speaker label is garbled in OCR ('vazalon'), but the line follows the option 'Yes, she is still alive.' (65.67s). void SirPrysin.kt:98 has the same words as a player line but ends in '!' instead of '.'; this punctuation difference is already recorded in the note."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "d262"
+claim_hash = "d2026987ee"
+result = "ok"
+detail = "CzpxQIPYvak (2011-01-04) OCR at 664.20s and pN4EMsNEtPs (2011-03-06) OCR at 421.00s both show Sir Prysin saying 'That sword belonged to my great-grandfather. Make sure you treat it with respect.' (OCR places 'Make' out of order). Both are dated before the build. Checked from the OCR text, not the video frames. void SirPrysin.kt:294 has the same words but ends in '!' instead of '.'; this punctuation difference is already recorded in the note."
+checked = "2026-12-04"
+by = "sonnet-5.5"

@@ -727,12 +727,16 @@ def gen_quest(debugname, C):
             if expr:
                 e["expression"] = expr
             code_text = text
+            latest = lambda sids: max((S.sources[s].get("date", "") for s in sids
+                                       if S.sources[s].get("kind") == "recording"), default="")
             if other and all(bare(t) == bare(text) for t in other):
                 # Tyler, 2026-12-04: where recordings differ only in punctuation, Jagex probably
                 # added it later; take the version with the fullest punctuation.
                 seen_as = {text: srcs, **other}
                 # count punctuation marks only: a space after "..." is not punctuation
-                marks = lambda t: len(re.findall(r"[^\w\s']", t))
+                # Tyler, 2026-12-05: on a tie, prefer the later video ("Why would jagex remove
+                # punctuation?"); void and code are undated, so any video beats them on a tie
+                marks = lambda t: (len(re.findall(r"[^\w\s']", t)), latest(seen_as[t]))
                 ranked = sorted(seen_as, key=marks, reverse=True)
                 if len(ranked) == 1 or marks(ranked[0]) > marks(ranked[1]):
                     # the other wordings have the same words, so their videos back this line too;
@@ -740,12 +744,14 @@ def gen_quest(debugname, C):
                     text, srcs, other = ranked[0], seen_as[ranked[0]] + [
                         s for t in ranked[1:] for s in seen_as[t] if s not in seen_as[ranked[0]]], {}
                     comment += ("; " if comment else "") + "fullest punctuation taken (Tyler's rule, 2026-12-04)"
+                    if len(ranked) > 1 and marks(ranked[0])[0] == marks(ranked[1])[0]:
+                        comment += "; same number of marks, so the later video's wording (Tyler, 2026-12-05)"
                     if text != code_text:
                         comment += f"; IMPL BUG: code has {code_text!r}"
             if other and not srcs:
                 # Nothing backs the code's wording (no void, no video shows it), so it is not an
                 # alternative: the videos decide among themselves (princeali d266, 2026-12-05).
-                marks = lambda t: len(re.findall(r"[^\w\s']", t))
+                marks = lambda t: (len(re.findall(r"[^\w\s']", t)), latest(other[t]))
                 ranked = sorted(other, key=marks, reverse=True)
                 if len(ranked) == 1 or (all(bare(t) == bare(ranked[0]) for t in ranked)
                                         and marks(ranked[0]) > marks(ranked[1])):
@@ -753,6 +759,8 @@ def gen_quest(debugname, C):
                         s for t in ranked[1:] for s in other[t] if s not in other[ranked[0]]]
                     if len(ranked) > 1:
                         comment += "; fullest punctuation taken (Tyler's rule, 2026-12-04)"
+                        if marks(ranked[0])[0] == marks(ranked[1])[0]:
+                            comment += "; same number of marks, so the later video's wording (Tyler, 2026-12-05)"
                     other = {}
                 comment += f"; IMPL BUG: code has {code_text!r}, which no source shows"
             e.update({"text": text, "branch": branch, "impl": f"{rel(p)}:{i}", "sources": srcs})

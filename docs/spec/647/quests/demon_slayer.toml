@@ -2674,18 +2674,12 @@ status = "settled"
 id = "d214"
 speaker = "player"
 expression = "happy"
-text = "Yes she is still alive. She lives right outside the castle!"
+text = "Yes she is still alive. She lives right outside the castle."
 branch = "label,sir_prysin_aris_wants_to_talk"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:73"
-sources = []
-note = "rec-KcMmuQWuJGs 69s (OCR 1.00, eye read) shows 'Yes she is still alive. She lives right outside the castle.'"
-status = "conflict"
-[[dialogue.alternatives]]
-claim = "Yes she is still alive. She lives right outside the castle!"
-sources = ["void-SirPrysin"]
-[[dialogue.alternatives]]
-claim = "Yes she is still alive. She lives right outside the castle."
-sources = ["rec-KcMmuQWuJGs"]
+sources = ["rec-KcMmuQWuJGs", "void-SirPrysin"]
+note = "rec-KcMmuQWuJGs 69s (OCR 1.00, eye read) shows 'Yes she is still alive. She lives right outside the castle.'; fullest punctuation taken (Tyler's rule, 2026-12-04); same number of marks, so the later video's wording (Tyler, 2026-12-05); IMPL BUG: code has 'Yes she is still alive. She lives right outside the castle!'"
+status = "settled"
 
 [[dialogue]]
 id = "d215"
@@ -3215,18 +3209,12 @@ sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaU
 id = "d262"
 speaker = "npc_9359"
 expression = "neutral"
-text = "That sword belonged to my great-grandfather. Make sure you treat it with respect!"
+text = "That sword belonged to my great-grandfather. Make sure you treat it with respect."
 branch = "label,sir_prysin_give_silverlight"
 impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:244"
-sources = []
-note = "rec-CzpxQIPYvak 664s (OCR 0.94, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'; rec-pN4EMsNEtPs 421s (OCR 0.88, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'"
-status = "conflict"
-[[dialogue.alternatives]]
-claim = "That sword belonged to my great-grandfather. Make sure you treat it with respect!"
-sources = ["void-SirPrysin"]
-[[dialogue.alternatives]]
-claim = "That sword belonged to my great-grandfather. Make sure you treat it with respect."
-sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs"]
+sources = ["rec-CzpxQIPYvak", "rec-pN4EMsNEtPs", "void-SirPrysin"]
+note = "rec-CzpxQIPYvak 664s (OCR 0.94, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'; rec-pN4EMsNEtPs 421s (OCR 0.88, eye read) shows 'That sword belonged to my great-grandfather. Make sure you treat it with respect.'; fullest punctuation taken (Tyler's rule, 2026-12-04); same number of marks, so the later video's wording (Tyler, 2026-12-05); IMPL BUG: code has 'That sword belonged to my great-grandfather. Make sure you treat it with respect!'"
+status = "settled"
 
 [[dialogue]]
 id = "d263"

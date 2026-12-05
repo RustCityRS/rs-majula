@@ -1900,18 +1900,12 @@ status = "gap"
 id = "d140"
 speaker = "player"
 expression = "neutral"
-text = "I don't see any need to give the guard my beer. I'll keep it for myself."
+text = "I don't see any need to give the guard my beer, I'll keep it for myself."
 branch = "opnpcu,joe_916"
 impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:14"
-sources = []
-note = "rec-ZO3Fg8GlItE 435s (OCR 0.99, eye read) shows \"I don't see any need to give the guard my beer, I'll keep it for myself.\""
-status = "conflict"
-[[dialogue.alternatives]]
-claim = "I don't see any need to give the guard my beer. I'll keep it for myself."
-sources = ["void-Joe"]
-[[dialogue.alternatives]]
-claim = "I don't see any need to give the guard my beer, I'll keep it for myself."
-sources = ["rec-ZO3Fg8GlItE"]
+sources = ["rec-ZO3Fg8GlItE", "void-Joe"]
+note = "rec-ZO3Fg8GlItE 435s (OCR 0.99, eye read) shows \"I don't see any need to give the guard my beer, I'll keep it for myself.\"; fullest punctuation taken (Tyler's rule, 2026-12-04); same number of marks, so the later video's wording (Tyler, 2026-12-05); IMPL BUG: code has \"I don't see any need to give the guard my beer. I'll keep it for myself.\""
+status = "settled"
 
 [[dialogue]]
 id = "d141"

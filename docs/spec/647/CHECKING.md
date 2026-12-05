@@ -283,6 +283,24 @@ below changed.
 
 ### Hand edits a regeneration undoes
 imp_catcher d010; ernest_the_chicken d010, d013, d014; rune_mysteries d083; princeali_rescue
-d074; vampire_slayer d055. Redo them after any `gen_spec.py --force` of those quests.
+d074. Redo them after any `gen_spec.py --force` of those quests.
 
 Sonnet total so far: about $8.85 + $3.07 + $2.78 + $0.48 + $1.34 = about $16.52.
+
+### Punctuation ties: the later video wins, 5 December 2026
+The owner's rule: "Prefer the later videos, and or fixed punctuation please. Why would jagex
+remove punctuation? Unless you find patch notes, relating to these items." gen_spec.py now
+ranks same-words variants by number of marks, then by the latest video date. Void and the code
+are undated, so a video beats them on a tie. This settled 5 conflicts:
+- vampire_slayer d011: "I don't know; I just moved here with my wife." (the 2011-05-04 video
+  and the code; earlier videos show a comma);
+- vampire_slayer d055: now settled by the rule, so it is no longer a hand edit;
+- demon_slayer: Sir Prysin's "...right outside the castle." and "...treat it with respect."
+  (videos have a full stop, void "!");
+- ernest_the_chicken d061: "...and a lot of dead fish." (6 videos; void "... and");
+- princeali_rescue d140: "my beer, I'll keep it for myself." (ZO3Fg8GlItE; void a full stop).
+No patch notes for these lines were found. Sonnet rechecked the 4 changed entries: all ok
+($0.23). The old Sonnet results on vampire_slayer d011 and d055 stay: they describe the same
+frames, which the rule now decides.
+
+Sonnet total so far: about $16.52 + $0.23 = about $16.75.
