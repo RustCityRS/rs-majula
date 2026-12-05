@@ -170,6 +170,24 @@ fn every_prince_ali_rescue_npc_answers_every_branch() {
 
 /// 2011's skin paste is ash, water and redberries: Aggie makes it with no
 /// pot of flour (2011 wiki, Skin paste and Aggie).
+/// 2011's rescue opener is "Prince, I come to rescue you." (2011 recordings
+/// ZO3Fg8GlItE 2011-01-05 and I7lbQxahe_w 2011-04-22).
+#[cfg(since_647)]
+#[test]
+fn prince_ali_hears_the_2011_rescue_line() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        let mut client = visit(engine, "prince_ali", 0, 0);
+        let talk = converse(engine, &mut client, &[], 80);
+        assert!(
+            talk.said("Prince, I come to rescue you."),
+            "{:?}",
+            talk.texts
+        );
+    });
+}
+
 #[test]
 fn aggie_mixes_skin_paste_without_flour() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
