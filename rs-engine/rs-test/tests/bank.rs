@@ -883,3 +883,55 @@ fn all_but_one_of_one_says_it_does_nothing() {
         );
     });
 }
+
+/// 2011's bank chests open the bank with one click ("Bank chest" rev 520682, 19 April 2011:
+/// "one click is all you need to open your bank"). One placement of each of the five chests with
+/// a bank op in cache 786; the Duel Arena's op is Bank, its second.
+#[cfg(since_647)]
+#[test]
+fn bank_chests_open_2011s_bank() {
+    runner::on_loaded_engine(|engine| {
+        let chests: [(&str, u8, u16, u16); 5] = [
+            ("castlewars_bankchest", 1, 2445, 3083),
+            ("activity_cave_bank", 1, 3003, 9679),
+            ("fris_bank_chest_open", 1, 2334, 3808),
+            ("duel2_chestopen", 2, 3381, 3269),
+            ("bank_chest_42192", 1, 1893, 3180),
+        ];
+        let mut shut = Vec::new();
+        for (i, (name, op, x, z)) in chests.into_iter().enumerate() {
+            let loc = engine
+                .cache
+                .locs
+                .get_by_debugname(name)
+                .unwrap_or_else(|| panic!("no loc {name}"))
+                .id;
+            let mut client = banker(engine, &format!("chest{i}"));
+            // From each side in turn until the bank opens, as `use_booth` does.
+            let mut opened = false;
+            for (dx, dz) in [(0i32, -1i32), (0, 1), (-1, 0), (1, 0)] {
+                engine.harness_telejump(
+                    client.pid,
+                    (x as i32 + dx) as u16,
+                    0,
+                    (z as i32 + dz) as u16,
+                );
+                ticks(engine, &mut client, 2);
+                client.op_loc(op, x, z, loc);
+                ticks(engine, &mut client, 4);
+                if engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(BANK)
+                {
+                    opened = true;
+                    break;
+                }
+            }
+            if !opened {
+                shut.push(name);
+            }
+        }
+        assert!(shut.is_empty(), "no bank from {shut:?}");
+    });
+}
