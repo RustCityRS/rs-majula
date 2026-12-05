@@ -70,7 +70,7 @@ if(inv_total(inv, pressure_gauge) > 0 | %haunted = ^haunted_complete) {
 }
 ~chatplayer("<p,quiz>There seems to be a pressure gauge in here...");
 if(%haunted_manor_fountain_poisoned = 1) {
-    ~chatplayer("<p,neutral>... and a lot of dead fish.");
+    ~chatplayer("<p,neutral>...and a lot of dead fish.");
     mes("You get the pressure gauge from the fountain.");
     inv_add(inv, pressure_gauge, 1);
 } else {
