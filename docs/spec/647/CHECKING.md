@@ -176,3 +176,26 @@ differences take the fullest punctuation. 21 recording sources were added.
   (A-JAsglDtjE) is too blurry to show them.
 
 Sonnet total so far: about $5.06 + $2.12 + $0.20 = about $7.38.
+
+### Ernest the Chicken, 5 December 2026
+- **Videos:** 6, from 2010-12-28 to 2011-05-04 (Z92YzWbiVCM, dWENddArDx0, 7DRn18abcC0,
+  Ldufe8pknAE, slL0wSpwCWQ, sbY-Uq0JI4M). 169 sightings of 35 lines.
+- **Sonnet:** 36 entries ($1.29), then 3 after fixes ($0.18).
+- **gen_spec.py fix:** the fullest-punctuation rule now counts punctuation marks only. Before,
+  the space after "..." counted as punctuation, so "... and" beat "...and".
+- **d019 (the video shows other words):** 7DRn18abcC0 at 107s shows "Oh, I dunno. She could
+  have free eggs for breakfast every morning." The code and void have "Ooh I dunno.|She could
+  have free eggs for breakfast." OCR had credited the video with the spec's wording; an eye
+  read fixed that, and d019 is now a conflict.
+- **d061 dots spacing:** void has "... and a lot of dead fish." and 6 videos show "...and a lot
+  of dead fish."; this differs only in a space, so it stays a conflict for the owner.
+- **Void left out by hand:** d010, d013 and d014 drop void from their sources (the note gives
+  void's text). Void has "Ah Ernest, top notch bloke. He's...", "Ernest is a chicken...?" and
+  "or at least"; 5 or 6 videos each show the spec's "Ah, Ernest - top notch bloke - he's...",
+  "Ernest is a chicken?" and "or, at least,". Rechecked: 3 ok. A regeneration puts void back,
+  so redo this edit after regenerating.
+- **Footage the spec lacks:** the manor door sign "There's a sign on the door that says:" /
+  "Adventurers beware: Going in doesn't mean you'll come out again.", and the menu "Do you
+  want to go in?" with "Yes." / "No.".
+
+Sonnet total so far: about $7.38 + $1.29 + $0.18 = about $8.85.

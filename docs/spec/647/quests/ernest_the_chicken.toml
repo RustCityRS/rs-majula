@@ -126,6 +126,54 @@ date = "2011-05-04"
 note = "Cited in code comments without a video id."
 
 [[sources]]
+id = "rec-Z92YzWbiVCM"
+kind = "recording"
+ref = "Z92YzWbiVCM"
+date = "2010-12-28"
+url = "https://www.youtube.com/watch?v=Z92YzWbiVCM"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-dWENddArDx0"
+kind = "recording"
+ref = "dWENddArDx0"
+date = "2011-01-09"
+url = "https://www.youtube.com/watch?v=dWENddArDx0"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-7DRn18abcC0"
+kind = "recording"
+ref = "7DRn18abcC0"
+date = "2011-03-27"
+url = "https://www.youtube.com/watch?v=7DRn18abcC0"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-Ldufe8pknAE"
+kind = "recording"
+ref = "Ldufe8pknAE"
+date = "2011-03-30"
+url = "https://www.youtube.com/watch?v=Ldufe8pknAE"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-slL0wSpwCWQ"
+kind = "recording"
+ref = "slL0wSpwCWQ"
+date = "2011-04-05"
+url = "https://www.youtube.com/watch?v=slL0wSpwCWQ"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-sbY-Uq0JI4M"
+kind = "recording"
+ref = "sbY-Uq0JI4M"
+date = "2011-05-04"
+url = "https://www.youtube.com/watch?v=sbY-Uq0JI4M"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-FredTheFarmer"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/misthalin/lumbridge/FredTheFarmer.kt"
@@ -333,9 +381,9 @@ expression = "neutral"
 text = "Be careful in here, there's lots of dangerous equipment."
 branch = "label,oddenstein_nonquest"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:10"
-sources = ["void-ProfessorOddenstein", "rec-unknown-2011-05-04"]
-note = "2011-05-04 recording (YouTube sbY-Uq0JI4M, 74.3-93.6s): 2011's words, where recorded."
-status = "single"
+sources = ["void-ProfessorOddenstein", "rec-unknown-2011-05-04", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "2011-05-04 recording (YouTube sbY-Uq0JI4M, 74.3-93.6s): 2011's words, where recorded.; rec-Z92YzWbiVCM 149s (OCR 0.97, ocr read); rec-dWENddArDx0 52s (OCR 0.98, ocr read); rec-7DRn18abcC0 85s (OCR 0.97, ocr read); rec-Ldufe8pknAE 101s (OCR 0.92, ocr read); rec-slL0wSpwCWQ 101s (OCR 0.93, ocr read); rec-sbY-Uq0JI4M 74s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d002"
@@ -344,8 +392,9 @@ expression = "quiz"
 text = "What does this machine do?"
 branch = "label,oddenstein_machine"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:14"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-7DRn18abcC0", "rec-sbY-Uq0JI4M"]
+note = "rec-7DRn18abcC0 89s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 77s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d003"
@@ -395,8 +444,9 @@ expression = "neutral"
 text = "Be careful in here, there's lots of dangerous equipment."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:23"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 149s (OCR 0.97, ocr read); rec-dWENddArDx0 52s (OCR 0.98, ocr read); rec-7DRn18abcC0 85s (OCR 0.97, ocr read); rec-Ldufe8pknAE 101s (OCR 0.92, ocr read); rec-slL0wSpwCWQ 101s (OCR 0.93, ocr read); rec-sbY-Uq0JI4M 74s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d008"
@@ -404,8 +454,9 @@ speaker = "choice"
 text = "I'm looking for a guy called Ernest. | What does this machine do? | Is this your house?"
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:24"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 151s (OCR 0.94, ocr read); rec-dWENddArDx0 53s (OCR 0.98, ocr read); rec-7DRn18abcC0 87s (OCR 0.85, ocr read); rec-Ldufe8pknAE 104s (OCR 0.81, ocr read); rec-slL0wSpwCWQ 104s (OCR 0.96, ocr read); rec-sbY-Uq0JI4M 76s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d009"
@@ -414,8 +465,9 @@ expression = "quiz"
 text = "I'm looking for a guy called Ernest."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:26"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 153s (OCR 0.96, font read); rec-dWENddArDx0 56s (OCR 0.93, ocr read); rec-7DRn18abcC0 90s (OCR 1.00, font read); rec-Ldufe8pknAE 106s (OCR 0.87, ocr read); rec-slL0wSpwCWQ 106s (OCR 0.94, font read); rec-sbY-Uq0JI4M 77s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d010"
@@ -424,8 +476,9 @@ expression = "happy"
 text = "Ah, Ernest - top notch bloke - he's helping me with my experiments."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:27"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M", "rec-7DRn18abcC0"]
+note = "void has \"Ah Ernest, top notch bloke. He's helping me with my experiments.\" (void ProfessorOddenstein.kt, not cited: the recordings show the spec wording); rec-Z92YzWbiVCM 155s (OCR 0.86, font read); rec-dWENddArDx0 57s (OCR 0.89, ocr read); rec-7DRn18abcC0 91s (OCR 0.83, font read) shows \"Ah, Ernest - top notch bloke - he's helping me with my experiments\"; rec-Ldufe8pknAE 107s (OCR 0.87, ocr read); rec-slL0wSpwCWQ 108s (OCR 0.87, ocr read); rec-sbY-Uq0JI4M 78s (OCR 0.88, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
 id = "d011"
@@ -434,9 +487,9 @@ expression = "quiz"
 text = "So you know where he is?"
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:28"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 158s (OCR 0.94, ocr read); rec-dWENddArDx0 58s (OCR 1.00, ocr read); rec-7DRn18abcC0 92s (OCR 1.00, ocr read); rec-Ldufe8pknAE 109s (OCR 0.93, ocr read); rec-slL0wSpwCWQ 111s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 79s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d012"
@@ -445,8 +498,9 @@ expression = "happy"
 text = "He's that chicken over there."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:29"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 159s (OCR 0.92, ocr read); rec-dWENddArDx0 60s (OCR 1.00, ocr read); rec-7DRn18abcC0 93s (OCR 1.00, font read); rec-Ldufe8pknAE 111s (OCR 0.94, ocr read); rec-slL0wSpwCWQ 112s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 80s (OCR 0.96, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d013"
@@ -455,8 +509,9 @@ expression = "confused"
 text = "Ernest is a chicken? Are you sure?"
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:30"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "void has 'Ernest is a chicken...? Are you sure?' (void ProfessorOddenstein.kt, not cited: the recordings show the spec wording); rec-Z92YzWbiVCM 161s (OCR 0.97, ocr read); rec-dWENddArDx0 61s (OCR 0.98, ocr read); rec-7DRn18abcC0 95s (OCR 1.00, ocr read); rec-slL0wSpwCWQ 113s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 81s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d014"
@@ -465,8 +520,9 @@ expression = "happy"
 text = "Oh, he isn't normally a chicken, or, at least, he wasn't until he helped me test my pouletmorph machine."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:31"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "void has \"Oh, he isn't normally a chicken, or at least he wasn't until he helped me test my pouletmorph machine.\" (void ProfessorOddenstein.kt, not cited: the recordings show the spec wording); rec-Z92YzWbiVCM 162s (OCR 0.96, ocr read); rec-dWENddArDx0 62s (OCR 0.98, ocr read); rec-Ldufe8pknAE 113s (OCR 0.96, ocr read); rec-slL0wSpwCWQ 114s (OCR 0.99, ocr read); rec-sbY-Uq0JI4M 82s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d015"
@@ -475,9 +531,9 @@ expression = "happy"
 text = "It was originally going to be called a transmutation machine, but after testing it, pouletmorph seems more appropriate."
 branch = "label,oddenstein_looking"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:32"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 165s (OCR 0.98, ocr read); rec-dWENddArDx0 63s (OCR 0.98, ocr read); rec-7DRn18abcC0 97s (OCR 0.94, ocr read); rec-Ldufe8pknAE 114s (OCR 0.91, ocr read); rec-slL0wSpwCWQ 116s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 83s (OCR 0.91, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d016"
@@ -486,8 +542,9 @@ expression = "neutral"
 text = "I'm glad Veronica didn't actually get engaged to a chicken."
 branch = "label,oddenstein_chicken"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:41"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-7DRn18abcC0", "rec-Ldufe8pknAE"]
+note = "rec-7DRn18abcC0 98s (OCR 1.00, font read); rec-Ldufe8pknAE 116s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d017"
@@ -496,8 +553,9 @@ expression = "quiz"
 text = "Who's Veronica?"
 branch = "label,oddenstein_chicken"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:42"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-7DRn18abcC0"]
+note = "rec-7DRn18abcC0 104s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d018"
@@ -506,8 +564,9 @@ expression = "neutral"
 text = "Ernest's fiancee.|She probably doesn't want to marry a chicken."
 branch = "label,oddenstein_chicken"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:43"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-7DRn18abcC0"]
+note = "rec-7DRn18abcC0 105s (OCR 0.91, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d019"
@@ -516,8 +575,15 @@ expression = "quiz"
 text = "Ooh I dunno.|She could have free eggs for breakfast."
 branch = "label,oddenstein_chicken"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:44"
+sources = []
+note = "rec-7DRn18abcC0 107s (OCR 0.97, eye read) shows 'Oh, I dunno. She could have free eggs for breakfast every morning.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "Ooh I dunno.|She could have free eggs for breakfast."
 sources = ["void-ProfessorOddenstein"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "Oh, I dunno. She could have free eggs for breakfast every morning."
+sources = ["rec-7DRn18abcC0"]
 
 [[dialogue]]
 id = "d020"
@@ -526,8 +592,9 @@ expression = "neutral"
 text = "I think you'd better change him back."
 branch = "label,oddenstein_chicken"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:45"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-7DRn18abcC0"]
+note = "rec-7DRn18abcC0 108s (OCR 0.96, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d021"
@@ -536,8 +603,9 @@ expression = "angry"
 text = "Change him back this instant!"
 branch = "label,oddenstein_change_back"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:49"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 171s (OCR 0.92, font read); rec-dWENddArDx0 67s (OCR 1.00, font read); rec-Ldufe8pknAE 120s (OCR 0.91, font read); rec-slL0wSpwCWQ 126s (OCR 0.88, font read); rec-sbY-Uq0JI4M 87s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d022"
@@ -546,8 +614,9 @@ expression = "confused"
 text = "Umm... It's not so easy..."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:53"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 172s (OCR 1.00, font read); rec-dWENddArDx0 68s (OCR 1.00, font read); rec-7DRn18abcC0 109s (OCR 1.00, font read); rec-Ldufe8pknAE 121s (OCR 0.91, ocr read); rec-slL0wSpwCWQ 127s (OCR 1.00, font read); rec-sbY-Uq0JI4M 88s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d023"
@@ -556,9 +625,9 @@ expression = "sad"
 text = "My machine is broken, and this house has long been pestered by poltergeists. They seem to reap joy from hiding my belongings and, in this case, the vital parts to my machine."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:54"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 174s (OCR 0.95, font read); rec-dWENddArDx0 69s (OCR 0.98, ocr read); rec-7DRn18abcC0 110s (OCR 0.97, ocr read); rec-Ldufe8pknAE 122s (OCR 0.89, ocr read); rec-slL0wSpwCWQ 128s (OCR 0.99, ocr read); rec-sbY-Uq0JI4M 89s (OCR 0.90, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d024"
@@ -567,8 +636,9 @@ expression = "neutral"
 text = "Well, I can look for them."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:55"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 176s (OCR 1.00, font read); rec-dWENddArDx0 70s (OCR 1.00, font read); rec-7DRn18abcC0 112s (OCR 1.00, font read); rec-Ldufe8pknAE 123s (OCR 0.89, ocr read); rec-slL0wSpwCWQ 130s (OCR 0.96, font read); rec-sbY-Uq0JI4M 89s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d025"
@@ -577,9 +647,9 @@ expression = "neutral"
 text = "That would be a huge help. They'll be somewhere in the manor house or its grounds outside."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:56"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 177s (OCR 0.81, ocr read); rec-dWENddArDx0 71s (OCR 1.00, ocr read); rec-7DRn18abcC0 112s (OCR 0.80, ocr read); rec-Ldufe8pknAE 124s (OCR 0.91, ocr read); rec-slL0wSpwCWQ 132s (OCR 0.81, ocr read); rec-sbY-Uq0JI4M 91s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d026"
@@ -588,8 +658,9 @@ expression = "neutral"
 text = "I'm missing the pressure gauge and a rubber tube. They've also taken my oil can, which I'm going to need to get this thing started again."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:58"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 178s (OCR 0.96, ocr read); rec-dWENddArDx0 72s (OCR 1.00, font read); rec-7DRn18abcC0 113s (OCR 0.88, ocr read); rec-Ldufe8pknAE 126s (OCR 0.87, ocr read); rec-slL0wSpwCWQ 133s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 91s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d027"
@@ -598,9 +669,9 @@ expression = "quiz"
 text = "Any clues?"
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:59"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 181s (OCR 1.00, ocr read); rec-dWENddArDx0 74s (OCR 1.00, ocr read); rec-7DRn18abcC0 115s (OCR 1.00, ocr read); rec-Ldufe8pknAE 127s (OCR 1.00, ocr read); rec-slL0wSpwCWQ 134s (OCR 1.00, ocr read); rec-sbY-Uq0JI4M 92s (OCR 0.82, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d028"
@@ -609,9 +680,9 @@ expression = "neutral"
 text = "Well, I wouldn't be surprised if you found something in my IQ-testing room under the manor where I test my...creations."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:60"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-dWENddArDx0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-dWENddArDx0 75s (OCR 0.99, ocr read); rec-Ldufe8pknAE 128s (OCR 0.90, ocr read); rec-slL0wSpwCWQ 136s (OCR 0.80, font read); rec-sbY-Uq0JI4M 92s (OCR 0.80, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d029"
@@ -620,9 +691,9 @@ expression = "neutral"
 text = "Oh, and if I were you, I'd stay away from the coffin in the basement. Even the poltergeists daren't go near it."
 branch = "label,oddenstein_not_easy"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:61"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 184s (OCR 0.93, ocr read); rec-dWENddArDx0 76s (OCR 0.94, font read); rec-slL0wSpwCWQ 137s (OCR 0.96, ocr read); rec-sbY-Uq0JI4M 93s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d030"
@@ -631,8 +702,9 @@ expression = "quiz"
 text = "Have you found anything yet?"
 branch = "label,oddenstein_items"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:64"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ"]
+note = "rec-Z92YzWbiVCM 668s (OCR 1.00, ocr read); rec-dWENddArDx0 504s (OCR 1.00, ocr read); rec-7DRn18abcC0 680s (OCR 1.00, ocr read); rec-Ldufe8pknAE 610s (OCR 0.96, ocr read); rec-slL0wSpwCWQ 769s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d031"
@@ -641,8 +713,9 @@ expression = "happy"
 text = "I have everything!"
 branch = "label,oddenstein_items"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:66"
-sources = ["void-ProfessorOddenstein"]
-status = "gap"
+sources = ["void-ProfessorOddenstein", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 671s (OCR 1.00, font read); rec-dWENddArDx0 506s (OCR 1.00, font read); rec-7DRn18abcC0 682s (OCR 1.00, eye read); rec-slL0wSpwCWQ 772s (OCR 1.00, font read); rec-sbY-Uq0JI4M 464s (OCR 0.91, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d032"
@@ -651,8 +724,9 @@ expression = "happy"
 text = "Give 'em here then."
 branch = "label,oddenstein_items"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:67"
-sources = ["void-FredTheFarmer"]
-status = "gap"
+sources = ["void-FredTheFarmer", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 672s (OCR 1.00, ocr read); rec-dWENddArDx0 507s (OCR 1.00, font read); rec-7DRn18abcC0 683s (OCR 1.00, ocr read); rec-Ldufe8pknAE 614s (OCR 0.91, ocr read); rec-slL0wSpwCWQ 773s (OCR 0.91, font read); rec-sbY-Uq0JI4M 465s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d033"
@@ -661,9 +735,9 @@ expression = "shifty"
 text = "A cash reward is always nice..."
 branch = "label,oddenstein_items"
 impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:84"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 682s (OCR 0.96, font read); rec-dWENddArDx0 517s (OCR 1.00, font read); rec-7DRn18abcC0 692s (OCR 1.00, ocr read); rec-Ldufe8pknAE 622s (OCR 0.91, ocr read); rec-slL0wSpwCWQ 783s (OCR 1.00, font read); rec-sbY-Uq0JI4M 473s (OCR 0.85, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d034"
@@ -726,9 +800,9 @@ expression = "shock"
 text = "Can you please help me? I'm in a terrible spot of trouble. My fiancé, Ernest, and I came upon this house."
 branch = "label,haunted_start"
 impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:12"
-sources = ["void-Veronica", "rec-unknown-2011-05-04"]
-note = "2011-05-04 recording (YouTube sbY-Uq0JI4M, 25.6-37.5s): Veronica tells her story first, then 2011's quest-start window asks (quest_intro.rs2, cache struct_516). 289 asks first, in a chat choice, and tells it after in other words."
-status = "single"
+sources = ["void-Veronica", "rec-unknown-2011-05-04", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "2011-05-04 recording (YouTube sbY-Uq0JI4M, 25.6-37.5s): Veronica tells her story first, then 2011's quest-start window asks (quest_intro.rs2, cache struct_516). 289 asks first, in a chat choice, and tells it after in other words.; rec-Z92YzWbiVCM 94s (OCR 0.98, font read); rec-dWENddArDx0 7s (OCR 0.99, ocr read); rec-7DRn18abcC0 36s (OCR 0.96, ocr read); rec-Ldufe8pknAE 60s (OCR 0.93, font read); rec-slL0wSpwCWQ 36s (OCR 0.94, font read); rec-sbY-Uq0JI4M 25s (OCR 0.97, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d040"
@@ -737,8 +811,9 @@ expression = "neutral"
 text = "Seeing as we were a little lost, Ernest decided to go in and ask for directions."
 branch = "label,haunted_start"
 impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:13"
-sources = ["void-Veronica"]
-status = "gap"
+sources = ["void-Veronica", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 97s (OCR 0.91, ocr read); rec-dWENddArDx0 9s (OCR 0.98, ocr read); rec-7DRn18abcC0 39s (OCR 0.85, ocr read); rec-Ldufe8pknAE 63s (OCR 0.95, ocr read); rec-slL0wSpwCWQ 40s (OCR 0.99, ocr read); rec-sbY-Uq0JI4M 27s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d041"
@@ -747,9 +822,9 @@ expression = "neutral"
 text = "That was an hour ago...and that house looks spooky. Can you go and see if you can find him for me?"
 branch = "label,haunted_start"
 impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:14"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 98s (OCR 0.82, ocr read); rec-dWENddArDx0 10s (OCR 0.81, ocr read); rec-sbY-Uq0JI4M 28s (OCR 0.90, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d042"
@@ -758,8 +833,9 @@ expression = "happy"
 text = "Aha, sounds like a quest. I'll help."
 branch = "label,haunted_start"
 impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:16"
-sources = ["void-Veronica"]
-status = "gap"
+sources = ["void-Veronica", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ"]
+note = "rec-Z92YzWbiVCM 102s (OCR 0.95, ocr read); rec-dWENddArDx0 15s (OCR 0.86, font read); rec-7DRn18abcC0 44s (OCR 0.97, font read); rec-Ldufe8pknAE 68s (OCR 0.90, font read); rec-slL0wSpwCWQ 50s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d043"
@@ -768,8 +844,9 @@ expression = "happy"
 text = "Thank you, thank you. I'm very grateful. I think I spotted some lights flashing in one of the top floor windows, so you may want to head up there first."
 branch = "label,haunted_start"
 impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:19"
-sources = ["void-Veronica"]
-status = "gap"
+sources = ["void-Veronica", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 104s (OCR 0.98, font read); rec-dWENddArDx0 16s (OCR 0.98, ocr read); rec-7DRn18abcC0 46s (OCR 0.82, ocr read); rec-Ldufe8pknAE 69s (OCR 0.89, ocr read); rec-slL0wSpwCWQ 52s (OCR 0.96, ocr read); rec-sbY-Uq0JI4M 37s (OCR 0.99, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d044"
@@ -944,8 +1021,9 @@ expression = "quiz"
 text = "There seems to be a pressure gauge in here..."
 branch = "oploc1,hauntedfountain"
 impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:71"
-sources = ["void-DraynorFountain"]
-status = "gap"
+sources = ["void-DraynorFountain", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+note = "rec-Z92YzWbiVCM 374s (OCR 1.00, ocr read); rec-dWENddArDx0 258s (OCR 1.00, font read); rec-7DRn18abcC0 264s (OCR 1.00, font read); rec-Ldufe8pknAE 272s (OCR 0.98, ocr read); rec-slL0wSpwCWQ 721s (OCR 1.00, font read); rec-sbY-Uq0JI4M 450s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
 id = "d061"
@@ -954,8 +1032,15 @@ expression = "neutral"
 text = "... and a lot of dead fish."
 branch = "oploc1,hauntedfountain"
 impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:73"
+sources = []
+note = "rec-Z92YzWbiVCM 394s (OCR 0.95, eye read) shows '...and a lot of dead fish.'; rec-dWENddArDx0 260s (OCR 1.00, eye read) shows '...and a lot of dead fish.'; rec-7DRn18abcC0 333s (OCR 1.00, eye read) shows '...and a lot of dead fish.'; rec-Ldufe8pknAE 274s (OCR 0.93, eye read) shows '...and a lot of dead fish.'; rec-slL0wSpwCWQ 723s (OCR 1.00, eye read) shows '...and a lot of dead fish.'; rec-sbY-Uq0JI4M 451s (OCR 0.93, eye read) shows '...and a lot of dead fish.'"
+status = "conflict"
+[[dialogue.alternatives]]
+claim = "... and a lot of dead fish."
 sources = ["void-DraynorFountain"]
-status = "gap"
+[[dialogue.alternatives]]
+claim = "...and a lot of dead fish."
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "rec-Ldufe8pknAE", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
 
 [[dialogue]]
 id = "d062"

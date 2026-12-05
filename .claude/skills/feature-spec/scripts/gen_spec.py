@@ -697,8 +697,10 @@ def gen_quest(debugname, C):
                 # Tyler, 2026-12-04: where recordings differ only in punctuation, Jagex probably
                 # added it later; take the version with the fullest punctuation.
                 seen_as = {text: srcs, **other}
-                ranked = sorted(seen_as, key=lambda t: len(t) - len(bare(t)), reverse=True)
-                if len(ranked) == 1 or len(ranked[0]) - len(bare(ranked[0])) > len(ranked[1]) - len(bare(ranked[1])):
+                # count punctuation marks only: a space after "..." is not punctuation
+                marks = lambda t: len(re.findall(r"[^\w\s']", t))
+                ranked = sorted(seen_as, key=marks, reverse=True)
+                if len(ranked) == 1 or marks(ranked[0]) > marks(ranked[1]):
                     # the other wordings have the same words, so their videos back this line too;
                     # the note above keeps what each video showed
                     text, srcs, other = ranked[0], seen_as[ranked[0]] + [
