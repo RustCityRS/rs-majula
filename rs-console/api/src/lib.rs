@@ -1047,16 +1047,35 @@ pub struct PlayerEditRequest {
 }
 
 /// Maintainers may make any of these; [`PlayerEdit::Restore`] needs an
-/// admin and [`PlayerEdit::SendHome`] a moderator.
+/// admin and [`PlayerEdit::SendHome`] a moderator. [`PlayerEdit::SetVarp`] names a
+/// player variable by config name (`"bankpin_2"`) or id.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum PlayerEdit {
     SetStat { stat: u8, level: u8 },
+    SetVarp { varp: VarpRef, value: i32 },
     Give { inv: String, obj: u16, count: u32 },
     Take { inv: String, obj: u16, count: u32 },
     Move { x: u16, z: u16, level: u8 },
     Restore { items: Vec<RestoreItem> },
     SendHome,
+}
+
+/// A varp named by config name or by id.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum VarpRef {
+    Id(u16),
+    Name(String),
+}
+
+impl std::fmt::Display for VarpRef {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Id(id) => write!(f, "{id}"),
+            Self::Name(name) => f.write_str(name),
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
