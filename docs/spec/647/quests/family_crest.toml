@@ -300,6 +300,25 @@ status = "gap"
 
 [[dialogue]]
 id = "d002"
+speaker = "choice"
+text = "Yes please. | No thank you. | I'm in search of a man named Avan Fitzharmon."
+branch = "opnpc1,gem_trader"
+impl = "content/647/scripts/areas/area_alkharid/scripts/gem_trader.rs2:4"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d003"
+speaker = "choice"
+text = "Yes please. | No thank you."
+branch = "opnpc1,gem_trader"
+impl = "content/647/scripts/areas/area_alkharid/scripts/gem_trader.rs2:7"
+sources = ["void-GemTrader"]
+status = "gap"
+
+[[dialogue]]
+id = "d004"
 speaker = "player"
 expression = "neutral"
 text = "Yes please."
@@ -309,7 +328,7 @@ sources = ["void-GemTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d003"
+id = "d005"
 speaker = "player"
 expression = "neutral"
 text = "No thank you."
@@ -319,7 +338,7 @@ sources = ["void-GemTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d004"
+id = "d006"
 speaker = "gem_trader"
 expression = "neutral"
 text = "Eh, suit yourself."
@@ -329,7 +348,7 @@ sources = ["void-GemTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d005"
+id = "d007"
 speaker = "player"
 expression = "quiz"
 text = "I'm in search of a man named Avan Fitzharmon."
@@ -340,7 +359,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d006"
+id = "d008"
 speaker = "gem_trader"
 expression = "confused"
 text = "Fitzharmon eh? Hmmm.... If I'm not mistaken that's the family name of a member of the Varrockian nobility. You know, I HAVE seen someone of that"
@@ -351,7 +370,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d007"
+id = "d009"
 speaker = "gem_trader"
 expression = "neutral"
 text = "persuasion around here recently... Wearing a poncey yellow cape he was! Came in here all la-di-dah, high and mighty, asking for jewelry made"
@@ -362,7 +381,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d008"
+id = "d010"
 speaker = "gem_trader"
 expression = "neutral"
 text = "from 'perfect gold' - whatever that is - like 'normal' golds just not good enough for little lord fancy pants there! I told him to head to the desert"
@@ -373,7 +392,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d009"
+id = "d011"
 speaker = "gem_trader"
 expression = "neutral"
 text = "'Cos I know theres gold out there, in them there sand dunes... and if it's not up to his lordships high standards of 'gold perfection'..."
@@ -384,7 +403,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d010"
+id = "d012"
 speaker = "gem_trader"
 expression = "neutral"
 text = "Maybe we'll all get lucky and the scorpions will deal with him."
@@ -395,7 +414,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d011"
+id = "d013"
 speaker = "kebab_seller"
 expression = "quiz"
 text = "Would you like to buy a nice kebab? Only one gold."
@@ -405,7 +424,27 @@ sources = ["void-Karim"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d014"
+speaker = "choice"
+text = "I think I'll give it a miss. | Yes please. | I'm in search of a man named Avan Fitzharmon."
+branch = "opnpc1,kebab_seller"
+impl = "content/647/scripts/areas/area_alkharid/scripts/kebab_seller.rs2:9"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d015"
+speaker = "choice"
+text = "I think I'll give it a miss. | Yes please."
+branch = "opnpc1,kebab_seller"
+impl = "content/647/scripts/areas/area_alkharid/scripts/kebab_seller.rs2:12"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d016"
 speaker = "player"
 expression = "neutral"
 text = "I think I'll give it a miss."
@@ -416,7 +455,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d013"
+id = "d017"
 speaker = "player"
 expression = "neutral"
 text = "Yes please."
@@ -426,7 +465,7 @@ sources = ["void-TeaSeller"]
 status = "gap"
 
 [[dialogue]]
-id = "d014"
+id = "d018"
 speaker = "player"
 expression = "sad"
 text = "Oops, I forgot to bring any money with me."
@@ -436,7 +475,7 @@ sources = ["void-Karim"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d019"
 speaker = "kebab_seller"
 expression = "neutral"
 text = "Come back when you have some."
@@ -447,7 +486,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d016"
+id = "d020"
 speaker = "kebab_seller"
 expression = "confused"
 text = "I've got a little problem for you to solve."
@@ -458,7 +497,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d017"
+id = "d021"
 speaker = "objbox"
 text = "The salesman has given you a challenge scroll!"
 branch = "label,trail_kebab_seller"
@@ -468,7 +507,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d018"
+id = "d022"
 speaker = "player"
 expression = "neutral"
 text = "I'm in search of a man named Avan Fitzharmon."
@@ -479,7 +518,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d019"
+id = "d023"
 speaker = "kebab_seller"
 expression = "neutral"
 text = "Can't say as I've seen him... I'm sure if he's been to Al Kharid recently someone around here will have though."
@@ -490,7 +529,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d020"
+id = "d024"
 speaker = "silk_trader"
 expression = "neutral"
 text = "Do you want to buy any fine silks?"
@@ -500,7 +539,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d025"
 speaker = "choice"
 text = "How much are they? | No. Silk doesn't suit me. | I'm in search of a man named Avan Fitzharmon."
 branch = "opnpc1,silk_trader"
@@ -510,7 +549,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d022"
+id = "d026"
 speaker = "choice"
 text = "How much are they? | No. Silk doesn't suit me."
 branch = "opnpc1,silk_trader"
@@ -519,7 +558,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d023"
+id = "d027"
 speaker = "player"
 expression = "neutral"
 text = "No. Silk doesn't suit me."
@@ -529,7 +568,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d028"
 speaker = "player"
 expression = "neutral"
 text = "I'm in search of a man named Avan Fitzharmon."
@@ -540,7 +579,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d025"
+id = "d029"
 speaker = "silk_trader"
 expression = "neutral"
 text = "Can't say as I've seen him... I'm sure if he's been to Al Kharid recently someone around here will have though."
@@ -551,7 +590,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d026"
+id = "d030"
 speaker = "player"
 expression = "neutral"
 text = "How much are they?"
@@ -561,7 +600,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d027"
+id = "d031"
 speaker = "silk_trader"
 expression = "neutral"
 text = "3 gp."
@@ -572,7 +611,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d028"
+id = "d032"
 speaker = "choice"
 text = "No. That's too much for me | Okay, that sounds good."
 branch = "opnpc1,silk_trader"
@@ -581,7 +620,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d029"
+id = "d033"
 speaker = "player"
 expression = "neutral"
 text = "Okay, that sounds good."
@@ -591,7 +630,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d030"
+id = "d034"
 speaker = "player"
 expression = "sad"
 text = "Oh dear. I don't have enough money."
@@ -601,7 +640,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d031"
+id = "d035"
 speaker = "silk_trader"
 expression = "angry"
 text = "Well, come back when you do have some money!"
@@ -611,7 +650,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d032"
+id = "d036"
 speaker = "objbox"
 text = "You buy some silk for 3 gp."
 branch = "opnpc1,silk_trader"
@@ -621,7 +660,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d033"
+id = "d037"
 speaker = "player"
 expression = "neutral"
 text = "No. That's too much for me."
@@ -631,7 +670,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d034"
+id = "d038"
 speaker = "silk_trader"
 expression = "quiz"
 text = "2 gp and that's as low as I'll go."
@@ -641,7 +680,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d035"
+id = "d039"
 speaker = "silk_trader"
 expression = "sad"
 text = "I'm not selling it for any less. You'll probably go and|sell it in Varrock for a profit, anyway."
@@ -651,7 +690,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d036"
+id = "d040"
 speaker = "choice"
 text = "2 gp sounds good. | No, really. I don't want it."
 branch = "opnpc1,silk_trader"
@@ -660,7 +699,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d037"
+id = "d041"
 speaker = "player"
 expression = "neutral"
 text = "No, really. I don't want it."
@@ -670,7 +709,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d038"
+id = "d042"
 speaker = "silk_trader"
 expression = "neutral"
 text = "Okay, but that's the best price you're going to get."
@@ -680,7 +719,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d039"
+id = "d043"
 speaker = "player"
 expression = "neutral"
 text = "2 gp sounds good."
@@ -690,7 +729,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d040"
+id = "d044"
 speaker = "player"
 expression = "sad"
 text = "Oh dear. I don't have enough money."
@@ -700,7 +739,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d045"
 speaker = "silk_trader"
 expression = "angry"
 text = "Well, come back when you do have some money!"
@@ -710,7 +749,7 @@ sources = ["void-SilkTrader"]
 status = "gap"
 
 [[dialogue]]
-id = "d042"
+id = "d046"
 speaker = "objbox"
 text = "You buy some silk for 2 gp."
 branch = "opnpc1,silk_trader"
@@ -720,7 +759,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d043"
+id = "d047"
 speaker = "zeke"
 expression = "happy"
 text = "A thousand greetings, sir."
@@ -731,7 +770,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d044"
+id = "d048"
 speaker = "choice"
 text = "Do you want to trade? | Nice cloak. | I'm in search of a man named Avan Fitzharmon."
 branch = "opnpc1,zeke"
@@ -741,7 +780,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d045"
+id = "d049"
 speaker = "choice"
 text = "Do you want to trade? | Nice cloak."
 branch = "opnpc1,zeke"
@@ -750,7 +789,7 @@ sources = ["void-Zeke"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d050"
 speaker = "player"
 expression = "quiz"
 text = "Do you want to trade?"
@@ -760,7 +799,7 @@ sources = ["void-Zeke"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d051"
 speaker = "zeke"
 expression = "happy"
 text = "Yes, certainly. I deal in scimitars."
@@ -770,7 +809,7 @@ sources = ["void-Zeke"]
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d052"
 speaker = "player"
 expression = "neutral"
 text = "Nice cloak."
@@ -780,7 +819,7 @@ sources = ["void-Zeke"]
 status = "gap"
 
 [[dialogue]]
-id = "d049"
+id = "d053"
 speaker = "zeke"
 expression = "neutral"
 text = "Thank you."
@@ -790,7 +829,7 @@ sources = ["void-Zeke"]
 status = "gap"
 
 [[dialogue]]
-id = "d050"
+id = "d054"
 speaker = "player"
 expression = "neutral"
 text = "I'm in search of a man named Avan Fitzharmon."
@@ -801,7 +840,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d051"
+id = "d055"
 speaker = "zeke"
 expression = "neutral"
 text = "Can't say as I've seen him... I'm sure if he's been to Al Kharid recently someone around here will have though."
@@ -812,7 +851,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d052"
+id = "d056"
 speaker = "zeke"
 expression = "happy"
 text = "Well done!"

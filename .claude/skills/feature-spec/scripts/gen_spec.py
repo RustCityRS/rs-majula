@@ -329,7 +329,15 @@ def void_find(text, speaker=""):
 VOID_HINT = ""  # set per quest: its name and debugname, to prefer the quest's own Void files
 
 
-CALL = re.compile(r"~(chatnpc|chatplayer|p_choice\d(?:_header)?|mesbox(?:_np)?|objbox)\((.*)\);\s*$")
+CALL = re.compile(r"(?:~(chatnpc(?:noturn)?|chatplayer|p_choice\d(?:_header)?|mesbox(?:_np)?|objbox)|@(multi\d(?:_header)?))\((.*)\);\s*$")
+# @multiN / @multiN_header (chat.rs2 labels: string, label pairs, then the title) are the same menus as
+# ~p_choiceN(_header); before 2026-12-05 they were missing (Pirate's Treasure customs officer). A call
+# may run over several lines (the tutorial guides' @multiN_header); its lines are joined.
+# split_init("<p,expr>line", ...) then ~chatnpc_page("<name>", <npc>, 0) (or the _cutscene form) a few
+# lines on: a chatnpc line laid out by hand (Unstable Foundations' Sir Vant). The npc is the speaker.
+SPLIT = re.compile(r'^split_init\(("<p,.*"),\s*\d+,\s*\d+,\s*\w+\);\s*$')
+SPLIT_PAGE = re.compile(r'~chatnpc(?:_cutscene)?_page\("[^"]*",\s*([a-z0-9_]+),')
+MULTI_OPEN = re.compile(r"^(?:~p_choice\d|@multi\d)\w*\((?!.*\);\s*$)")
 # mesbox_np (no "Click here to continue", chat.rs2) shows the same text as mesbox; it is filed as mesbox.
 # ~chatnpc_specific(<name>, <npc>, "<line>"): the npc argument is the speaker. A proc whose body is
 # only ~chatnpc_specific(..., <npc>, $line) (Goblin Diplomacy's ~gobdip_wartface) is a wrapper: its
@@ -684,7 +692,10 @@ def gen_quest(debugname, C):
     WRAPCALL = re.compile(r"~(" + "|".join(map(re.escape, wrappers)) + r")\((.*)\);\s*$") if wrappers else None
     for p, lines in code.items():
         branch, comment, npc = "?", "", "-"
+        skip = set()  # continuation lines of a call joined onto its first line
         for i, line in enumerate(lines, 1):
+            if i in skip:
+                continue
             s = line.strip()
             h = HEADER.match(s)
             if h:
@@ -700,21 +711,31 @@ def gen_quest(debugname, C):
             s, tail = split_comment(s)
             if tail:
                 comment = (comment + " " + tail).strip()
+            if MULTI_OPEN.match(s):
+                j = i
+                while j < len(lines) and not re.search(r"\);\s*$", s):
+                    s += " " + split_comment(lines[j].strip())[0]
+                    j += 1
+                    skip.add(j)
             m = CALL.search(s)
             line_npc = npc
             if not m:
                 sm = SPECIFIC.search(s)
                 wm = WRAPCALL.search(s) if WRAPCALL and not sm else None
+                xm = SPLIT.match(s) if not sm else None
+                pm = next((SPLIT_PAGE.search(x) for x in lines[i:i + 6] if SPLIT_PAGE.search(x)), None) if xm else None
                 if sm:
                     kind, line_npc, body = "chatnpc", sm.group(1), sm.group(2)
+                elif pm:
+                    kind, line_npc, body = "chatnpc", pm.group(1), xm.group(1)
                 elif wm:
                     kind, line_npc, body = "chatnpc", wrappers[wm.group(1)], wm.group(2)
                 else:
                     comment = ""
                     continue
             else:
-                kind, body = m.groups()
-                kind = "mesbox" if kind == "mesbox_np" else kind
+                kind, multi, body = m.groups()
+                kind = {"mesbox_np": "mesbox", "chatnpcnoturn": "chatnpc"}.get(kind, kind) or "p_choice" + multi[len("multi"):]
             strings = script_strings(body)
             if not strings:
                 continue

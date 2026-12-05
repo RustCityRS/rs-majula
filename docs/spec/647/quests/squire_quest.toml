@@ -389,6 +389,44 @@ status = "settled"
 
 [[dialogue]]
 id = "d008"
+speaker = "choice"
+text = "I'm in search of a quest. | Do you have anything to trade? | What do you do? | What do you know about the Imcando dwarves?"
+branch = "opnpc1,reldo_normal"
+impl = "content/647/scripts/areas/area_varrock/scripts/reldo.rs2:20"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d009"
+speaker = "choice"
+text = "Do you have anything to trade? | What do you do? | What do you know about the Imcando dwarves?"
+branch = "opnpc1,reldo_normal"
+impl = "content/647/scripts/areas/area_varrock/scripts/reldo.rs2:22"
+sources = ["void-Reldo"]
+status = "gap"
+
+[[dialogue]]
+id = "d010"
+speaker = "choice"
+text = "I'm in search of a quest. | Do you have anything to trade? | What do you do?"
+branch = "opnpc1,reldo_normal"
+impl = "content/647/scripts/areas/area_varrock/scripts/reldo.rs2:24"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d011"
+speaker = "choice"
+text = "Do you have anything to trade? | What do you do?"
+branch = "opnpc1,reldo_normal"
+impl = "content/647/scripts/areas/area_varrock/scripts/reldo.rs2:26"
+sources = ["void-Reldo"]
+status = "gap"
+
+[[dialogue]]
+id = "d012"
 speaker = "player"
 expression = "quiz"
 text = "Do you have anything to trade?"
@@ -398,7 +436,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d009"
+id = "d013"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "Only knowledge."
@@ -408,7 +446,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d010"
+id = "d014"
 speaker = "player"
 expression = "quiz"
 text = "How much do you want for that then?"
@@ -418,7 +456,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d015"
 speaker = "reldo_normal"
 expression = "laugh"
 text = "No, sorry, that was just my little joke. I'm not the trading type."
@@ -428,7 +466,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d016"
 speaker = "player"
 expression = "neutral"
 text = "Ah well."
@@ -438,7 +476,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d017"
 speaker = "player"
 expression = "quiz"
 text = "What do you do?"
@@ -448,7 +486,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d014"
+id = "d018"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "I am the palace librarian."
@@ -458,7 +496,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d019"
 speaker = "player"
 expression = "neutral"
 text = "Ah. That's why you're in the library then."
@@ -468,7 +506,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d016"
+id = "d020"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "Yes."
@@ -479,7 +517,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d017"
+id = "d021"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "Although I would probably be in here even if I didn't work here. I like reading. Someday I hope to catalogue all of the information stored in these books so all may read it."
@@ -489,7 +527,7 @@ sources = ["void-Reldo"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d022"
 speaker = "player"
 expression = "neutral"
 text = "I'm in search of a quest."
@@ -500,7 +538,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d019"
+id = "d023"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "Hmmm. I don't... believe there are any here..."
@@ -511,7 +549,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d020"
+id = "d024"
 speaker = "reldo_normal"
 expression = "confused"
 text = "Let me think actually..."
@@ -522,7 +560,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d021"
+id = "d025"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "Ah yes. I know. If you look in a book called 'The Shield of Arrav', you'll find a quest in there."
@@ -533,7 +571,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d022"
+id = "d026"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "I'm not sure where the book is mind you... but I'm sure it's around here somewhere."
@@ -544,7 +582,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d023"
+id = "d027"
 speaker = "player"
 expression = "neutral"
 text = "Thank you."
@@ -554,7 +592,7 @@ sources = ["void-FredTheFarmer"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d028"
 speaker = "player"
 expression = "quiz"
 text = "Ok. I've read the book. Do you know where I can find the Phoenix Gang?"
@@ -565,7 +603,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d025"
+id = "d029"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "No, I don't. I think I know someone who might however."
@@ -576,7 +614,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d026"
+id = "d030"
 speaker = "reldo_normal"
 expression = "neutral"
 text = "If I were you I would talk to Baraek, the fur trader in the market place. I've heard he has connections with the Phoenix Gang."
@@ -587,7 +625,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d027"
+id = "d031"
 speaker = "player"
 expression = "happy"
 text = "Thanks, I'll try that!"
@@ -598,7 +636,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d028"
+id = "d032"
 speaker = "mesbox"
 text = "You find a small portrait in here which you take."
 branch = "label,search_cupboard"
@@ -608,7 +646,7 @@ note = "rec-R2eCnEPg-ng 285s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 119s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d029"
+id = "d033"
 speaker = "mesbox"
 text = "There is just a load of junk in here."
 branch = "label,search_cupboard"
@@ -617,7 +655,7 @@ sources = ["void-SirVyvin"]
 status = "gap"
 
 [[dialogue]]
-id = "d030"
+id = "d034"
 speaker = "mesbox"
 text = "The cupboard contains garlic, but you don't|have room to hold it at the moment."
 branch = "label,cupboard_take_garlic"
@@ -627,7 +665,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d031"
+id = "d035"
 speaker = "-"
 expression = "neutral"
 text = "Hello. I am the squire to Sir Vyvin."
@@ -638,7 +676,7 @@ note = "rec-R2eCnEPg-ng 41s (OCR 0.87, font read); rec-tz7LNBy-Lqg 34s (OCR 0.81
 status = "settled"
 
 [[dialogue]]
-id = "d032"
+id = "d036"
 speaker = "choice"
 text = "And how is life as a squire? | Wouldn't you prefer to be a squire for me?"
 branch = "label,squire_start"
@@ -648,7 +686,7 @@ note = "rec-1UnmFBDs0mc 39s (OCR 0.84, ocr read); rec-R2eCnEPg-ng 43s (OCR 0.97,
 status = "settled"
 
 [[dialogue]]
-id = "d033"
+id = "d037"
 speaker = "player"
 expression = "quiz"
 text = "And how is life as a squire?"
@@ -659,7 +697,7 @@ note = "rec-R2eCnEPg-ng 46s (OCR 1.00, ocr read); rec-tz7LNBy-Lqg 36s (OCR 0.87,
 status = "settled"
 
 [[dialogue]]
-id = "d034"
+id = "d038"
 speaker = "-"
 expression = "sad"
 text = "Well, Sir Vyvin is a good guy to work for, however, I'm in a spot of trouble today. I've gone and lost Sir Vyvin's sword!"
@@ -670,7 +708,7 @@ note = "rec-1UnmFBDs0mc 56s (OCR 0.86, font read); rec-R2eCnEPg-ng 48s (OCR 0.96
 status = "settled"
 
 [[dialogue]]
-id = "d035"
+id = "d039"
 speaker = "choice"
 text = "Do you know where you lost it? | I can make a new sword if you like... | Is he angry?"
 branch = "label,squire_start"
@@ -680,7 +718,7 @@ note = "rec-1UnmFBDs0mc 57s (OCR 0.81, ocr read); rec-R2eCnEPg-ng 52s (OCR 0.99,
 status = "settled"
 
 [[dialogue]]
-id = "d036"
+id = "d040"
 speaker = "player"
 expression = "quiz"
 text = "Do you know where you lost it?"
@@ -691,7 +729,7 @@ note = "rec-R2eCnEPg-ng 55s (OCR 0.87, ocr read); rec-tz7LNBy-Lqg 43s (OCR 0.93,
 status = "settled"
 
 [[dialogue]]
-id = "d037"
+id = "d041"
 speaker = "-"
 expression = "confused"
 text = "Well now, if I knew THAT it wouldn't be lost, now would it?"
@@ -702,7 +740,16 @@ note = "rec-tz7LNBy-Lqg 44s (OCR 0.81, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d038"
+id = "d042"
+speaker = "choice"
+text = "Well, do you know the VAGUE AREA you lost it? | I can make a new sword if you like... | Well, the kingdom is fairly abundant with swords... | Is he angry?"
+branch = "label,squire_start"
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:25"
+sources = ["void-SquireAsrol"]
+status = "gap"
+
+[[dialogue]]
+id = "d043"
 speaker = "player"
 expression = "quiz"
 text = "Wouldn't you prefer to be a squire for me?"
@@ -713,7 +760,7 @@ note = "rec-R2eCnEPg-ng 45s (OCR 0.95, ocr read); rec-tz7LNBy-Lqg 37s (OCR 0.81,
 status = "settled"
 
 [[dialogue]]
-id = "d039"
+id = "d044"
 speaker = "-"
 expression = "neutral"
 text = "No, sorry, I'm loyal to Sir Vyvin."
@@ -723,7 +770,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d040"
+id = "d045"
 speaker = "player"
 expression = "quiz"
 text = "Is he angry?"
@@ -733,7 +780,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d046"
 speaker = "-"
 expression = "sad"
 text = "He doesn't know yet. I was hoping I could think of something to do before he does find out, But I find myself at a loss."
@@ -743,7 +790,16 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d042"
+id = "d047"
+speaker = "choice"
+text = "Well, do you know the VAGUE AREA you lost it? | I can make a new sword if you like... | Well, the kingdom is fairly abundant with swords... | Well, I hope you find it soon."
+branch = "label,squire_angry"
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:39"
+sources = ["void-SquireAsrol"]
+status = "gap"
+
+[[dialogue]]
+id = "d048"
 speaker = "player"
 expression = "neutral"
 text = "Well, I hope you find it soon."
@@ -754,7 +810,7 @@ note = "rec-6o9Mlo72dVM 12s (OCR 0.86, font read) shows 'Well, I hope you find i
 status = "settled"
 
 [[dialogue]]
-id = "d043"
+id = "d049"
 speaker = "-"
 expression = "sad"
 text = "Yes, me too. I'm not looking forward to telling Vyvin I've lost it. He's going to want it for the parade next week as well."
@@ -764,7 +820,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d044"
+id = "d050"
 speaker = "player"
 expression = "quiz"
 text = "Well, do you know the VAGUE AREA you lost it in?"
@@ -775,7 +831,7 @@ note = "rec-tz7LNBy-Lqg 46s (OCR 0.82, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d045"
+id = "d051"
 speaker = "-"
 expression = "sad"
 text = "No. I was carrying it for him all the way from where he had it stored in Lumbridge. It must have slipped from my pack during the trip, and you know what people are like these days..."
@@ -785,7 +841,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d052"
 speaker = "-"
 expression = "sad"
 text = "Someone will have just picked it up and kept it for themselves."
@@ -795,7 +851,16 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d053"
+speaker = "choice"
+text = "I can make a new sword if you like... | Well, the kingdom is fairly abundant with swords... | Well, I hope you find it soon."
+branch = "label,squire_vague_area"
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:49"
+sources = ["void-SquireAsrol"]
+status = "gap"
+
+[[dialogue]]
+id = "d054"
 speaker = "player"
 expression = "neutral"
 text = "Well, the kingdom is fairly abundant with swords..."
@@ -805,7 +870,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d055"
 speaker = "-"
 expression = "sad"
 text = "Yes. You can get bronze swords anywhere. But THIS isn't any old sword."
@@ -815,7 +880,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d049"
+id = "d056"
 speaker = "player"
 expression = "neutral"
 text = "I can make a new sword if you like..."
@@ -826,7 +891,7 @@ note = "rec-R2eCnEPg-ng 56s (OCR 0.96, font read); rec-lM6IxO8W1kg 52s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d050"
+id = "d057"
 speaker = "-"
 expression = "sad"
 text = "Thanks for the offer. I'd be surprised if you could though."
@@ -837,7 +902,7 @@ note = "rec-R2eCnEPg-ng 57s (OCR 0.98, font read); rec-lM6IxO8W1kg 53s (OCR 0.92
 status = "settled"
 
 [[dialogue]]
-id = "d051"
+id = "d058"
 speaker = "-"
 expression = "sad"
 text = "The thing is, this sword is a family heirloom. It has been passed down through Vyvin's family for five generations! It was originally made by the Imcando dwarves, who were"
@@ -848,7 +913,7 @@ note = "rec-1UnmFBDs0mc 64s (OCR 0.85, ocr read); rec-R2eCnEPg-ng 59s (OCR 0.98,
 status = "settled"
 
 [[dialogue]]
-id = "d052"
+id = "d059"
 speaker = "-"
 expression = "sad"
 text = "a particularly skilled tribe of dwarven smiths. I doubt anyone could make it in the style they do."
@@ -859,7 +924,7 @@ note = "rec-1UnmFBDs0mc 65s (OCR 0.90, ocr read); rec-R2eCnEPg-ng 61s (OCR 1.00,
 status = "settled"
 
 [[dialogue]]
-id = "d053"
+id = "d060"
 speaker = "choice"
 text = "So would these dwarves make another one? | Well I hope you find it soon."
 branch = "label,squire_thing_is"
@@ -869,7 +934,7 @@ note = "rec-1UnmFBDs0mc 67s (OCR 0.80, ocr read); rec-R2eCnEPg-ng 63s (OCR 0.99,
 status = "settled"
 
 [[dialogue]]
-id = "d054"
+id = "d061"
 speaker = "player"
 expression = "quiz"
 text = "So would these dwarves make another one?"
@@ -880,7 +945,7 @@ note = "rec-R2eCnEPg-ng 65s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 59s (OCR 0.95,
 status = "settled"
 
 [[dialogue]]
-id = "d055"
+id = "d062"
 speaker = "-"
 expression = "sad"
 text = "I'm not a hundred percent sure the Imcando tribe exists anymore. I should think Reldo, the palace librarian in Varrock, will know; he has done a lot of research on the races of RuneScape."
@@ -891,7 +956,7 @@ note = "rec-1UnmFBDs0mc 74s (OCR 0.91, ocr read); rec-R2eCnEPg-ng 67s (OCR 0.97,
 status = "settled"
 
 [[dialogue]]
-id = "d056"
+id = "d063"
 speaker = "-"
 expression = "quiz"
 text = "I don't suppose you could try and track down the Imcando dwarves for me? I've got so much work to do..."
@@ -902,7 +967,7 @@ note = "rec-1UnmFBDs0mc 74s (OCR 0.82, font read); rec-R2eCnEPg-ng 69s (OCR 0.97
 status = "settled"
 
 [[dialogue]]
-id = "d057"
+id = "d064"
 speaker = "choice"
 text = "Ok, I'll give it a go. | No, I've got lots of mining work to do."
 branch = "label,squire_thing_is"
@@ -912,7 +977,7 @@ note = "rec-R2eCnEPg-ng 71s (OCR 0.94, ocr read); rec-lM6IxO8W1kg 62s (OCR 0.80,
 status = "settled"
 
 [[dialogue]]
-id = "d058"
+id = "d065"
 speaker = "player"
 expression = "neutral"
 text = "Ok, I'll give it a go."
@@ -923,7 +988,7 @@ note = "rec-R2eCnEPg-ng 74s (OCR 0.95, font read); rec-fB1XS6KVKUY 19s (OCR 0.80
 status = "settled"
 
 [[dialogue]]
-id = "d059"
+id = "d066"
 speaker = "-"
 expression = "happy"
 text = "Thank you very much! As I say, the best place to start should be with Reldo..."
@@ -934,7 +999,7 @@ note = "rec-R2eCnEPg-ng 76s (OCR 0.83, font read); rec-tz7LNBy-Lqg 64s (OCR 0.80
 status = "settled"
 
 [[dialogue]]
-id = "d060"
+id = "d067"
 speaker = "player"
 expression = "neutral"
 text = "No. I've got lots of mining work to do."
@@ -945,7 +1010,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d061"
+id = "d068"
 speaker = "-"
 expression = "sad"
 text = "Oh man... I'm in such trouble..."
@@ -955,7 +1020,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d062"
+id = "d069"
 speaker = "player"
 expression = "happy"
 text = "I have found an Imcando Dwarf named Thurgo! I have given him Redberry pie, I hope he will help me now."
@@ -966,7 +1031,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d063"
+id = "d070"
 speaker = "player"
 expression = "happy"
 text = "I've found an Imcando dwarf but he needs a picture of the sword before he can make it."
@@ -977,7 +1042,7 @@ note = "rec-1UnmFBDs0mc 245s (OCR 0.89, eye read) shows \"I've found an Imcando 
 status = "settled"
 
 [[dialogue]]
-id = "d064"
+id = "d071"
 speaker = "-"
 expression = "confused"
 text = "A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think."
@@ -988,7 +1053,7 @@ note = "rec-1UnmFBDs0mc 246s (OCR 0.87, ocr read); rec-R2eCnEPg-ng 224s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d065"
+id = "d072"
 speaker = "player"
 expression = "neutral"
 text = "Ok, I'll try and get that then."
@@ -999,7 +1064,7 @@ note = "rec-R2eCnEPg-ng 226s (OCR 0.96, font read); rec-6o9Mlo72dVM 66s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d066"
+id = "d073"
 speaker = "-"
 expression = "confused"
 text = "Please don't let him catch you! He MUSTN'T know what happened!"
@@ -1010,7 +1075,7 @@ note = "rec-R2eCnEPg-ng 228s (OCR 0.84, font read)"
 status = "settled"
 
 [[dialogue]]
-id = "d067"
+id = "d074"
 speaker = "player"
 expression = "happy"
 text = "I have the picture, I'll just take it to the dwarf now!"
@@ -1020,7 +1085,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d068"
+id = "d075"
 speaker = "-"
 expression = "confused"
 text = "Please hurry!"
@@ -1030,7 +1095,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d069"
+id = "d076"
 speaker = "player"
 expression = "sad"
 text = "I didn't get the picture yet..."
@@ -1040,7 +1105,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d070"
+id = "d077"
 speaker = "-"
 expression = "sad"
 text = "Please try and get it quickly... I am scared Sir Vyvin will find out!"
@@ -1050,7 +1115,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d071"
+id = "d078"
 speaker = "player"
 expression = "neutral"
 text = "I got a replacement sword made."
@@ -1060,7 +1125,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d072"
+id = "d079"
 speaker = "-"
 expression = "happy"
 text = "Thank you! Can I have it?"
@@ -1070,7 +1135,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d073"
+id = "d080"
 speaker = "player"
 expression = "neutral"
 text = "It's in my bank."
@@ -1081,7 +1146,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d074"
+id = "d081"
 speaker = "-"
 expression = "angry"
 text = "Well could you go and get it for me then please? Quickly?"
@@ -1091,7 +1156,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d075"
+id = "d082"
 speaker = "player"
 expression = "neutral"
 text = "Yeah, okay."
@@ -1101,7 +1166,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d076"
+id = "d083"
 speaker = "player"
 expression = "happy"
 text = "I have retrieved your sword for you."
@@ -1112,7 +1177,7 @@ note = "rec-R2eCnEPg-ng 480s (OCR 1.00, font read); rec-fB1XS6KVKUY 196s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d077"
+id = "d084"
 speaker = "-"
 expression = "happy"
 text = "Thank you, thank you, thank you! I was seriously worried I would have to own up to Sir Vyvin!"
@@ -1123,7 +1188,7 @@ note = "rec-R2eCnEPg-ng 481s (OCR 0.90, font read); rec-fB1XS6KVKUY 197s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d078"
+id = "d085"
 speaker = "mesbox"
 text = "You give the sword to the squire."
 branch = "label,squire_status_report"
@@ -1133,7 +1198,7 @@ note = "rec-R2eCnEPg-ng 483s (OCR 1.00, font read); rec-6o9Mlo72dVM 198s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d079"
+id = "d086"
 speaker = "-"
 expression = "confused"
 text = "So can you un-equip it and hand it over to me now please?"
@@ -1143,7 +1208,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d080"
+id = "d087"
 speaker = "player"
 expression = "happy"
 text = "I've found a dwarf who will make the sword, I've just got to find the materials for it now!"
@@ -1153,7 +1218,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d081"
+id = "d088"
 speaker = "player"
 expression = "sad"
 text = "I'm looking for Imcando dwarves to help me."
@@ -1163,7 +1228,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d089"
 speaker = "-"
 expression = "sad"
 text = "Please try and find them quickly... I am scared Sir Vyvin will find out!"
@@ -1173,7 +1238,7 @@ sources = ["void-SquireAsrol"]
 status = "gap"
 
 [[dialogue]]
-id = "d083"
+id = "d090"
 speaker = "player"
 expression = "quiz"
 text = "What do you know about the Imcando dwarves?"
@@ -1184,7 +1249,7 @@ note = "rec-R2eCnEPg-ng 113s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 28s (OCR 0.86
 status = "settled"
 
 [[dialogue]]
-id = "d084"
+id = "d091"
 speaker = "-"
 expression = "neutral"
 text = "The Imcando dwarves, you say?"
@@ -1195,7 +1260,7 @@ note = "rec-R2eCnEPg-ng 116s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 28s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d085"
+id = "d092"
 speaker = "-"
 expression = "neutral"
 text = "Ah yes... for many hundreds of years they were the world's most skilled smiths. They used secret smithing knowledge passed down from generation to generation."
@@ -1206,7 +1271,7 @@ note = "rec-1UnmFBDs0mc 142s (OCR 0.88, ocr read); rec-R2eCnEPg-ng 119s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d086"
+id = "d093"
 speaker = "-"
 expression = "neutral"
 text = "Unfortunately, about a century ago, the once thriving race was wiped out during the barbarian invasions of that time."
@@ -1217,7 +1282,7 @@ note = "rec-1UnmFBDs0mc 143s (OCR 0.80, font read); rec-R2eCnEPg-ng 121s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d087"
+id = "d094"
 speaker = "player"
 expression = "quiz"
 text = "So are there any Imcando left at all?"
@@ -1228,7 +1293,7 @@ note = "rec-R2eCnEPg-ng 122s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 31s (OCR 0.90
 status = "settled"
 
 [[dialogue]]
-id = "d088"
+id = "d095"
 speaker = "-"
 expression = "neutral"
 text = "I believe a few of them survived, but with the bulk of their population destroyed their numbers have dwindled even further."
@@ -1239,7 +1304,7 @@ note = "rec-1UnmFBDs0mc 146s (OCR 0.82, font read); rec-R2eCnEPg-ng 126s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d089"
+id = "d096"
 speaker = "-"
 expression = "neutral"
 text = "I believe I remember a couple living in Asgarnia near the cliffs on the Asgarnian southern peninsula, but they DO tend to keep to themselves."
@@ -1250,7 +1315,7 @@ note = "rec-1UnmFBDs0mc 147s (OCR 0.82, ocr read); rec-R2eCnEPg-ng 128s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d090"
+id = "d097"
 speaker = "-"
 expression = "neutral"
 text = "They tend not to tell people that they're the descendants of the Imcando, which is why people think that the tribe has died out totally, but you may well have more luck talking to them if you bring them some"
@@ -1261,7 +1326,7 @@ note = "rec-1UnmFBDs0mc 148s (OCR 0.91, ocr read); rec-R2eCnEPg-ng 130s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d091"
+id = "d098"
 speaker = "-"
 expression = "neutral"
 text = "redberry pie. They REALLY like redberry pie."
@@ -1272,7 +1337,7 @@ note = "rec-R2eCnEPg-ng 131s (OCR 0.99, font read); rec-fB1XS6KVKUY 38s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d092"
+id = "d099"
 speaker = "choice"
 text = "Hello. Are you an Imcando dwarf? | Would you like some redberry pie?"
 branch = "label,thurgo_inquire"
@@ -1282,7 +1347,7 @@ note = "2011 titles this menu (2011-05-04, 143.3s). menu title 'Choose an option
 status = "settled"
 
 [[dialogue]]
-id = "d093"
+id = "d100"
 speaker = "player"
 expression = "quiz"
 text = "Hello. Are you an Imcando dwarf?"
@@ -1293,7 +1358,7 @@ note = "rec-R2eCnEPg-ng 182s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 44s (OCR 0.93
 status = "settled"
 
 [[dialogue]]
-id = "d094"
+id = "d101"
 speaker = "-"
 expression = "angry"
 text = "Maybe. Who wants to know?"
@@ -1304,7 +1369,17 @@ note = "rec-fB1XS6KVKUY 45s (OCR 0.87, ocr read); rec-lM6IxO8W1kg 146s (OCR 0.83
 status = "settled"
 
 [[dialogue]]
-id = "d095"
+id = "d102"
+speaker = "choice"
+text = "Would you like some redberry pie? | Can you make me a special sword?"
+branch = "label,thurgo_who_wants"
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:157"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d103"
 speaker = "player"
 expression = "quiz"
 text = "Can you make me a special sword?"
@@ -1315,7 +1390,7 @@ note = "rec-R2eCnEPg-ng 197s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 46s (OCR 0.88
 status = "settled"
 
 [[dialogue]]
-id = "d096"
+id = "d104"
 speaker = "-"
 expression = "angry"
 text = "No, I don't do that anymore. I'm getting old."
@@ -1326,7 +1401,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d097"
+id = "d105"
 speaker = "player"
 expression = "quiz"
 text = "Would you like some redberry pie?"
@@ -1337,7 +1412,7 @@ note = "rec-R2eCnEPg-ng 183s (OCR 1.00, ocr read); rec-fB1XS6KVKUY 47s (OCR 0.86
 status = "settled"
 
 [[dialogue]]
-id = "d098"
+id = "d106"
 speaker = "mesbox"
 text = "You see Thurgo's eyes light up."
 branch = "label,thurgo_redberry_pie"
@@ -1347,7 +1422,7 @@ note = "rec-R2eCnEPg-ng 184s (OCR 0.97, font read); rec-6o9Mlo72dVM 47s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d099"
+id = "d107"
 speaker = "-"
 expression = "happy"
 text = "I'd never say no to a redberry pie! They're GREAT stuff!"
@@ -1358,7 +1433,7 @@ note = "rec-R2eCnEPg-ng 186s (OCR 0.81, font read); rec-lM6IxO8W1kg 152s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d100"
+id = "d108"
 speaker = "mesbox"
 text = "You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach."
 branch = "label,thurgo_redberry_pie"
@@ -1368,7 +1443,7 @@ note = "rec-R2eCnEPg-ng 188s (OCR 0.99, font read); rec-fB1XS6KVKUY 49s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d101"
+id = "d109"
 speaker = "-"
 expression = "happy"
 text = "By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!"
@@ -1379,7 +1454,7 @@ note = "rec-1UnmFBDs0mc 204s (OCR 0.82, font read); rec-R2eCnEPg-ng 190s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d102"
+id = "d110"
 speaker = "player"
 expression = "quiz"
 text = "Can you make me a special sword?"
@@ -1390,7 +1465,7 @@ note = "rec-R2eCnEPg-ng 197s (OCR 1.00, ocr read); rec-6o9Mlo72dVM 46s (OCR 0.88
 status = "settled"
 
 [[dialogue]]
-id = "d103"
+id = "d111"
 speaker = "-"
 expression = "neutral"
 text = "Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?"
@@ -1401,7 +1476,7 @@ note = "rec-R2eCnEPg-ng 199s (OCR 0.97, ocr read); rec-lM6IxO8W1kg 162s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d104"
+id = "d112"
 speaker = "player"
 expression = "neutral"
 text = "I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it."
@@ -1412,7 +1487,7 @@ note = "rec-1UnmFBDs0mc 211s (OCR 0.92, font read); rec-R2eCnEPg-ng 201s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d105"
+id = "d113"
 speaker = "-"
 expression = "neutral"
 text = "A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one."
@@ -1423,7 +1498,7 @@ note = "rec-1UnmFBDs0mc 212s (OCR 0.81, ocr read); rec-R2eCnEPg-ng 203s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d106"
+id = "d114"
 speaker = "-"
 expression = "neutral"
 text = "All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?"
@@ -1434,7 +1509,7 @@ note = "rec-1UnmFBDs0mc 214s (OCR 0.82, ocr read); rec-R2eCnEPg-ng 204s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d107"
+id = "d115"
 speaker = "player"
 expression = "neutral"
 text = "I'll go and ask his squire and see if I can find one."
@@ -1445,7 +1520,7 @@ note = "rec-R2eCnEPg-ng 206s (OCR 1.00, font read); rec-6o9Mlo72dVM 60s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d108"
+id = "d116"
 speaker = "player"
 expression = "neutral"
 text = "About that sword..."
@@ -1456,7 +1531,7 @@ note = "rec-R2eCnEPg-ng 299s (OCR 1.00, font read); rec-6o9Mlo72dVM 188s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d109"
+id = "d117"
 speaker = "-"
 expression = "quiz"
 text = "Have you got a picture of the sword for me yet?"
@@ -1466,7 +1541,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d110"
+id = "d118"
 speaker = "player"
 expression = "sad"
 text = "Sorry, not yet."
@@ -1477,7 +1552,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d111"
+id = "d119"
 speaker = "-"
 expression = "neutral"
 text = "Well, come back when you do."
@@ -1488,7 +1563,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d112"
+id = "d120"
 speaker = "player"
 expression = "neutral"
 text = "I have found a picture of the sword I would like you to make."
@@ -1499,7 +1574,7 @@ note = "rec-R2eCnEPg-ng 301s (OCR 1.00, font read); rec-tz7LNBy-Lqg 129s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d113"
+id = "d121"
 speaker = "mesbox"
 text = "You give the portrait to Thurgo. Thurgo studies the portrait."
 branch = "label,thurgo_about_sword"
@@ -1509,7 +1584,7 @@ note = "rec-R2eCnEPg-ng 303s (OCR 0.90, font read); rec-tz7LNBy-Lqg 130s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d114"
+id = "d122"
 speaker = "-"
 expression = "neutral"
 text = "Ok. You'll need to get me some stuff in order for me to make this."
@@ -1520,7 +1595,7 @@ note = "rec-R2eCnEPg-ng 305s (OCR 0.86, font read); rec-tz7LNBy-Lqg 130s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d115"
+id = "d123"
 speaker = "-"
 expression = "neutral"
 text = "I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with except crossbows, but I'll need some as decoration for the hilt."
@@ -1531,7 +1606,7 @@ note = "rec-1UnmFBDs0mc 504s (OCR 0.92, ocr read); rec-R2eCnEPg-ng 307s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d116"
+id = "d124"
 speaker = "-"
 expression = "neutral"
 text = "The only place I know where to get it is under this cliff here..."
@@ -1542,7 +1617,7 @@ note = "rec-1UnmFBDs0mc 506s (OCR 0.82, font read); rec-R2eCnEPg-ng 308s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d117"
+id = "d125"
 speaker = "-"
 expression = "sad"
 text = "But it is guarded by a very powerful ice giant."
@@ -1553,7 +1628,7 @@ note = "rec-R2eCnEPg-ng 310s (OCR 0.93, font read); rec-tz7LNBy-Lqg 133s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d118"
+id = "d126"
 speaker = "-"
 expression = "neutral"
 text = "Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there."
@@ -1564,7 +1639,7 @@ note = "rec-1UnmFBDs0mc 508s (OCR 0.90, ocr read); rec-R2eCnEPg-ng 312s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d119"
+id = "d127"
 speaker = "-"
 expression = "neutral"
 text = "You'll need a little bit of mining experience to be able to find it."
@@ -1575,7 +1650,7 @@ note = "rec-R2eCnEPg-ng 314s (OCR 1.00, font read); rec-6o9Mlo72dVM 127s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d120"
+id = "d128"
 speaker = "player"
 expression = "neutral"
 text = "Ok. I'll go and find them then."
@@ -1586,7 +1661,7 @@ note = "rec-R2eCnEPg-ng 316s (OCR 0.96, font read); rec-6o9Mlo72dVM 127s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d121"
+id = "d129"
 speaker = "-"
 expression = "quiz"
 text = "How are you doing finding those sword materials?"
@@ -1597,7 +1672,7 @@ note = "rec-R2eCnEPg-ng 451s (OCR 1.00, ocr read); rec-lM6IxO8W1kg 408s (OCR 0.8
 status = "settled"
 
 [[dialogue]]
-id = "d122"
+id = "d130"
 speaker = "player"
 expression = "neutral"
 text = "I have them right here."
@@ -1608,7 +1683,7 @@ note = "rec-R2eCnEPg-ng 453s (OCR 1.00, font read); rec-6o9Mlo72dVM 189s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d123"
+id = "d131"
 speaker = "mesbox"
 text = "You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword."
 branch = "label,thurgo_check_blurite"
@@ -1618,7 +1693,7 @@ note = "rec-1UnmFBDs0mc 520s (OCR 0.87, ocr read); rec-R2eCnEPg-ng 455s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d124"
+id = "d132"
 speaker = "player"
 expression = "happy"
 text = "Thank you very much!"
@@ -1629,7 +1704,7 @@ note = "rec-R2eCnEPg-ng 457s (OCR 1.00, font read); rec-6o9Mlo72dVM 190s (OCR 1.
 status = "settled"
 
 [[dialogue]]
-id = "d125"
+id = "d133"
 speaker = "-"
 expression = "happy"
 text = "Just remember to call in with more pie some time!"
@@ -1640,7 +1715,7 @@ note = "rec-R2eCnEPg-ng 461s (OCR 0.96, font read); rec-lM6IxO8W1kg 435s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d126"
+id = "d134"
 speaker = "player"
 expression = "sad"
 text = "I don't have enough iron bars..."
@@ -1651,7 +1726,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d127"
+id = "d135"
 speaker = "-"
 expression = "neutral"
 text = "Better go get some then, huh?"
@@ -1662,7 +1737,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d128"
+id = "d136"
 speaker = "player"
 expression = "sad"
 text = "I don't have any blurite ore yet..."
@@ -1672,7 +1747,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d129"
+id = "d137"
 speaker = "-"
 expression = "neutral"
 text = "Better go get some then, huh?"
@@ -1683,7 +1758,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d130"
+id = "d138"
 speaker = "player"
 expression = "sad"
 text = "I don't have any of them yet..."
@@ -1694,7 +1769,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d131"
+id = "d139"
 speaker = "-"
 expression = "neutral"
 text = "Well, come back when you do. Remember: I need a blurite ore and two iron bars."
@@ -1704,7 +1779,7 @@ sources = ["void-Thurgo"]
 status = "gap"
 
 [[dialogue]]
-id = "d132"
+id = "d140"
 speaker = "-"
 expression = "angry"
 text = "HEY! Just WHAT do you THINK you are DOING??? STAY OUT of MY cupboard!"
@@ -1715,7 +1790,7 @@ note = "rec-1UnmFBDs0mc 275s (OCR 0.90, font read); rec-lM6IxO8W1kg 265s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d133"
+id = "d141"
 speaker = "mesbox"
 text = "Maybe you need to get Sir Vyvin further away from his cupboard..."
 branch = "proc,vyvin_distracted"
@@ -1725,7 +1800,7 @@ note = "rec-lM6IxO8W1kg 247s (OCR 0.94, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d134"
+id = "d142"
 speaker = "player"
 expression = "neutral"
 text = "Thanks for all your help in getting it for me!"
@@ -1736,7 +1811,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d135"
+id = "d143"
 speaker = "-"
 expression = "happy"
 text = "No worries mate."

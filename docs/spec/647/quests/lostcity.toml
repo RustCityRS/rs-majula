@@ -505,6 +505,15 @@ status = "gap"
 
 [[dialogue]]
 id = "d027"
+speaker = "choice"
+text = "What are you camped here for? | Do you know any good adventures I can go on?"
+branch = "opnpc1,warrioradventurerpg"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2:10"
+sources = ["void-LostCityAdventurers"]
+status = "gap"
+
+[[dialogue]]
+id = "d028"
 speaker = "player"
 expression = "quiz"
 text = "So let me get this straight: I need to search the trees around here for a leprechaun; and then when I find him, he will tell me where this 'Zanaris' is?"
@@ -514,7 +523,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d028"
+id = "d029"
 speaker = "warrioradventurerpg"
 expression = "confused"
 text = "What? How did you know that?|Uh... I mean, no, no you're very wrong.|Very wrong, and not right at all, and I|definitely didn't tell you about that at all."
@@ -525,7 +534,7 @@ note = "https://web.archive.org/web/20050520195439im_/http://www.runeweb.net/fir
 status = "gap"
 
 [[dialogue]]
-id = "d029"
+id = "d030"
 speaker = "player"
 expression = "happy"
 text = "Hey, thanks for all the information. It REALLY helped me out in finding the lost city of Zanaris and all."
@@ -535,7 +544,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d030"
+id = "d031"
 speaker = "warrioradventurerpg"
 expression = "sad"
 text = "Oh please don't say that anymore! If the rest of my party knew I'd helped you they'd probably throw me out and make me walk home by myself!"
@@ -545,7 +554,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d031"
+id = "d032"
 speaker = "warrioradventurerpg"
 expression = "quiz"
 text = "So anyway, what have you found out? Where is the fabled Zanaris? Is it all the legends say it is?"
@@ -555,7 +564,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d032"
+id = "d033"
 speaker = "player"
 expression = "happy"
 text = "You know.... I think I'll keep that to myself."
@@ -565,7 +574,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d033"
+id = "d034"
 speaker = "player"
 expression = "quiz"
 text = "Have you found anything yet?"
@@ -575,7 +584,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d034"
+id = "d035"
 speaker = "warrioradventurerpg"
 expression = "happy"
 text = "We're still searching for Zanaris...GAH! I mean we're not doing anything here at all."
@@ -585,7 +594,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d035"
+id = "d036"
 speaker = "player"
 expression = "sad"
 text = "I haven't found it yet either."
@@ -595,7 +604,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d036"
+id = "d037"
 speaker = "player"
 expression = "quiz"
 text = "What are you camped here for?"
@@ -605,7 +614,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d037"
+id = "d038"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "We're looking for Zanaris...GAH! I mean we're not here for any particular reason at all."
@@ -615,7 +624,16 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d038"
+id = "d039"
+speaker = "choice"
+text = "Who's Zanaris? | What's Zanaris? | What makes you think it's out here?"
+branch = "label,warrior_camped_out"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2:33"
+sources = ["void-LostCityAdventurers"]
+status = "gap"
+
+[[dialogue]]
+id = "d040"
 speaker = "player"
 expression = "quiz"
 text = "Who's Zanaris?"
@@ -625,7 +643,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d039"
+id = "d041"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "Ahahahaha! Zanaris isn't a person! It's a magical hidden city filled with treasures and rich.. uh, nothing. It's nothing."
@@ -635,7 +653,16 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d040"
+id = "d042"
+speaker = "choice"
+text = "If it's hidden how are you planning to find it? | There's no such thing!"
+branch = "label,warrior_who_zanaris"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2:38"
+sources = ["void-LostCityAdventurers"]
+status = "gap"
+
+[[dialogue]]
+id = "d043"
 speaker = "player"
 expression = "quiz"
 text = "What's Zanaris?"
@@ -645,7 +672,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d044"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "I don't think we want other people competing with us to find it. Forget I said anything."
@@ -655,7 +682,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d042"
+id = "d045"
 speaker = "choice"
 text = "Please tell me. | Oh well. Never mind."
 branch = "label,warrior_what_zanaris"
@@ -664,7 +691,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d043"
+id = "d046"
 speaker = "player"
 expression = "neutral"
 text = "Oh well. Never mind."
@@ -674,7 +701,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d044"
+id = "d047"
 speaker = "player"
 expression = "quiz"
 text = "What makes you think it's out here?"
@@ -684,7 +711,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d045"
+id = "d048"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "Don't you know of the legends that tell of the magical city, hidden in the swam... Uh, no, you're right, we're wasting our time here."
@@ -694,7 +721,16 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d049"
+speaker = "choice"
+text = "If it's hidden how are you planning to find it? | There's no such thing!"
+branch = "label,warrior_think_here"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2:53"
+sources = ["void-LostCityAdventurers"]
+status = "gap"
+
+[[dialogue]]
+id = "d050"
 speaker = "player"
 expression = "quiz"
 text = "If it's hidden how are you planning to find it?"
@@ -704,7 +740,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d051"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "Well, we don't want to tell anyone else about that, because we don't want anyone else sharing in all that glory and treasure."
@@ -714,7 +750,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d052"
 speaker = "choice"
 text = "Please tell me? | Looks like you don't know either."
 branch = "label,warrior_if_hidden"
@@ -723,7 +759,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d049"
+id = "d053"
 speaker = "player"
 expression = "confused"
 text = "Well, it looks to me like YOU don't know EITHER seeing as you're all just sat around here."
@@ -733,7 +769,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d050"
+id = "d054"
 speaker = "warrioradventurerpg"
 expression = "angry"
 text = "Of course we know! We just haven't found which tree the stupid leprechaun's hiding in yet!"
@@ -743,7 +779,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d051"
+id = "d055"
 speaker = "player"
 expression = "quiz"
 text = "Leprechaun?"
@@ -753,7 +789,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d052"
+id = "d056"
 speaker = "warrioradventurerpg"
 expression = "angry"
 text = "GAH! I didn't mean to tell you that! Look, just forget I said anything okay?"
@@ -763,7 +799,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d053"
+id = "d057"
 speaker = "player"
 expression = "quiz"
 text = "So a leprechaun knows where Zanaris is eh?"
@@ -773,7 +809,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d054"
+id = "d058"
 speaker = "warrioradventurerpg"
 expression = "confused"
 text = "Ye.. uh, no. No, not at all. And even if he did - which he doesn't - he DEFINITELY ISN'T hiding in some tree around here. Nope, definitely not. Honestly."
@@ -783,7 +819,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d055"
+id = "d059"
 speaker = "player"
 expression = "happy"
 text = "Thanks for the help!"
@@ -793,7 +829,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d056"
+id = "d060"
 speaker = "warrioradventurerpg"
 expression = "confused"
 text = "Help? What help? I didn't help! Please don't say I did, I'll get in trouble!"
@@ -803,7 +839,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d057"
+id = "d061"
 speaker = "player"
 expression = "angry"
 text = "There's no such thing!"
@@ -813,7 +849,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d058"
+id = "d062"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "When we've found Zanaris you'll... GAH! I mean, we're not here for any particular reason at all."
@@ -823,7 +859,16 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d059"
+id = "d063"
+speaker = "choice"
+text = "Who's Zanaris? | What's Zanaris? | What makes you think it's out here?"
+branch = "label,warrior_no_such_thing"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2:77"
+sources = ["void-LostCityAdventurers"]
+status = "gap"
+
+[[dialogue]]
+id = "d064"
 speaker = "player"
 expression = "quiz"
 text = "Do you know any good adventures I can go on?"
@@ -833,7 +878,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d060"
+id = "d065"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "Well we're on an adventure right now.|Mind you, this is OUR adventure and|we don't want to share it - find your own!"
@@ -843,7 +888,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d061"
+id = "d066"
 speaker = "choice"
 text = "Please tell me? | I don't think you've found a good adventure at all!"
 branch = "label,warrior_adventures"
@@ -852,7 +897,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d062"
+id = "d067"
 speaker = "player"
 expression = "angry"
 text = "I don't think you've found a good adventure at all!"
@@ -862,7 +907,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d063"
+id = "d068"
 speaker = "warrioradventurerpg"
 expression = "angry"
 text = "Hah! Adventurers of our calibre don't just hang around in forests for fun, whelp!"
@@ -872,7 +917,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d064"
+id = "d069"
 speaker = "player"
 expression = "quiz"
 text = "Oh really?"
@@ -882,7 +927,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d065"
+id = "d070"
 speaker = "player"
 expression = "quiz"
 text = "Please tell me?"
@@ -892,7 +937,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d066"
+id = "d071"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "No."
@@ -903,7 +948,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d067"
+id = "d072"
 speaker = "player"
 expression = "quiz"
 text = "Please?"
@@ -913,7 +958,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d068"
+id = "d073"
 speaker = "warrioradventurerpg"
 expression = "neutral"
 text = "No!"
@@ -924,7 +969,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d069"
+id = "d074"
 speaker = "player"
 expression = "quiz"
 text = "PLEEEEEEEEEEEEEEEEEEEEEEASE???"
@@ -934,7 +979,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d070"
+id = "d075"
 speaker = "warrioradventurerpg"
 expression = "angry"
 text = "NO!"
@@ -945,7 +990,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d071"
+id = "d076"
 speaker = "player"
 expression = "happy"
 text = "Hello!"
@@ -956,7 +1001,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d072"
+id = "d077"
 speaker = "wizardadventuterpg"
 expression = "neutral"
 text = "Blast! I was in the middle of my magical meditations - now you've gone and spoiled it! Why did you have to interrupt me?"
@@ -967,7 +1012,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d073"
+id = "d078"
 speaker = "player"
 expression = "happy"
 text = "Oh, sorry. I was just trying to be friendly."
@@ -978,7 +1023,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d074"
+id = "d079"
 speaker = "wizardadventuterpg"
 expression = "neutral"
 text = "Never mind! Good day to you, sir."
@@ -989,7 +1034,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d075"
+id = "d080"
 speaker = "player"
 expression = "quiz"
 text = "Why are all of you standing around here?"
@@ -999,7 +1044,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d076"
+id = "d081"
 speaker = "wizardadventuterpg"
 expression = "happy"
 text = "Hahaha you dare talk to a mighty wizard such as myself? I bet you can't even cast windstrike yet amateur!"
@@ -1009,7 +1054,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d077"
+id = "d082"
 speaker = "player"
 expression = "neutral"
 text = "...You're an idiot."
@@ -1019,7 +1064,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d078"
+id = "d083"
 speaker = "player"
 expression = "quiz"
 text = "Found that leprechaun yet?"
@@ -1030,7 +1075,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d079"
+id = "d084"
 speaker = "wizardadventuterpg"
 expression = "happy"
 text = "Hahaha go away amateur!|You're not worthy of joining our great group!"
@@ -1041,7 +1086,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d080"
+id = "d085"
 speaker = "player"
 expression = "neutral"
 text = "...right."
@@ -1052,7 +1097,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d081"
+id = "d086"
 speaker = "wizardadventuterpg"
 expression = "happy"
 text = "Hahaha you're such an amateur!"
@@ -1062,7 +1107,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d087"
 speaker = "wizardadventuterpg"
 expression = "happy"
 text = "Go away and play with some cabbage amateur!"
@@ -1072,7 +1117,7 @@ sources = ["void-LostCityAdventurers"]
 status = "gap"
 
 [[dialogue]]
-id = "d083"
+id = "d088"
 speaker = "player"
 expression = "neutral"
 text = "...right."

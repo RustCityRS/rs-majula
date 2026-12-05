@@ -89,6 +89,46 @@ kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/karamja/musa_point/CustomsOfficer.kt"
 
 [[sources]]
+id = "rec-TeHwfc5RYbI"
+kind = "recording"
+ref = "TeHwfc5RYbI"
+date = "2010-03-14"
+url = "https://www.youtube.com/watch?v=TeHwfc5RYbI"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-BpNGmqPhYuA"
+kind = "recording"
+ref = "BpNGmqPhYuA"
+date = "2010-06-07"
+url = "https://www.youtube.com/watch?v=BpNGmqPhYuA"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-xiYIrh4FXcU"
+kind = "recording"
+ref = "xiYIrh4FXcU"
+date = "2010-09-27"
+url = "https://www.youtube.com/watch?v=xiYIrh4FXcU"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-S7J1GsveMgI"
+kind = "recording"
+ref = "S7J1GsveMgI"
+date = "2010-10-26"
+url = "https://www.youtube.com/watch?v=S7J1GsveMgI"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-GTgKzVezVDo"
+kind = "recording"
+ref = "GTgKzVezVDo"
+date = "2011-04-26"
+url = "https://www.youtube.com/watch?v=GTgKzVezVDo"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
 id = "void-Tollgate"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/kharidian_desert/al_kharid/Tollgate.kt"
@@ -97,6 +137,22 @@ ref = "~/src/void game/src/main/kotlin/content/area/kharidian_desert/al_kharid/T
 id = "void-Wydin"
 kind = "void"
 ref = "~/src/void game/src/main/kotlin/content/area/asgarnia/port_sarim/Wydin.kt"
+
+[[sources]]
+id = "rec-froUMeAW7Tk"
+kind = "recording"
+ref = "froUMeAW7Tk"
+date = "2011-03-02"
+url = "https://www.youtube.com/watch?v=froUMeAW7Tk"
+note = "date is the upload date; footage not dated on screen yet"
+
+[[sources]]
+id = "rec-9sheZFKGBEE"
+kind = "recording"
+ref = "9sheZFKGBEE"
+date = "2010-04-03"
+url = "https://www.youtube.com/watch?v=9sheZFKGBEE"
+note = "date is the upload date; footage not dated on screen yet"
 
 [[sources]]
 id = "void-Luthas"
@@ -317,11 +373,21 @@ expression = "neutral"
 text = "Can I help you?"
 branch = "opnpc1,customs_officer"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:2"
+sources = ["void-CustomsOfficer", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 261s (OCR 0.95, ocr read); rec-BpNGmqPhYuA 184s (OCR 0.92, ocr read); rec-xiYIrh4FXcU 252s (OCR 1.00, ocr read); rec-S7J1GsveMgI 143s (OCR 1.00, ocr read); rec-GTgKzVezVDo 274s (OCR 0.95, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d002"
+speaker = "choice"
+text = "Can I journey on this ship? | Does Karamja have unusual customs then?"
+branch = "opnpc1,customs_officer"
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:3"
 sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d002"
+id = "d003"
 speaker = "player"
 expression = "quiz"
 text = "Does Karamja have any unusual customs then?"
@@ -331,7 +397,7 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d003"
+id = "d004"
 speaker = "customs_officer"
 expression = "neutral"
 text = "I'm not that sort of customs officer."
@@ -341,17 +407,18 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d004"
+id = "d005"
 speaker = "player"
 expression = "quiz"
 text = "Can I journey on this ship?"
 branch = "label,customs_journey"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:10"
-sources = ["void-CustomsOfficer"]
-status = "gap"
+sources = ["void-CustomsOfficer", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-TeHwfc5RYbI 265s (OCR 0.96, ocr read); rec-BpNGmqPhYuA 188s (OCR 0.96, ocr read); rec-xiYIrh4FXcU 258s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d005"
+id = "d006"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Hey, I know you, you work at the plantation."
@@ -362,7 +429,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d006"
+id = "d007"
 speaker = "customs_officer"
 expression = "neutral"
 text = "I don't think you'll try smuggling anything, you just need to pay a boarding charge of 30 coins."
@@ -373,17 +440,28 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d007"
+id = "d008"
 speaker = "customs_officer"
 expression = "quiz"
 text = "You need to be searched before you can board."
 branch = "label,customs_journey"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:23"
-sources = ["void-CustomsOfficer"]
-status = "gap"
+sources = ["void-CustomsOfficer", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 266s (OCR 0.93, ocr read); rec-BpNGmqPhYuA 188s (OCR 0.99, ocr read); rec-xiYIrh4FXcU 259s (OCR 0.91, ocr read); rec-S7J1GsveMgI 145s (OCR 0.87, ocr read); rec-GTgKzVezVDo 277s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d008"
+id = "d009"
+speaker = "choice"
+text = "Why? | Search away, I have nothing to hide. | You're not putting your hands on my things!"
+branch = "label,customs_journey"
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:24"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d010"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Spot inspection. You don't mind do you?"
@@ -394,7 +472,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d009"
+id = "d011"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Aha, trying to smuggle rum eh?"
@@ -405,7 +483,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d010"
+id = "d012"
 speaker = "player"
 expression = "shifty"
 text = "Umm... it's for personal use?"
@@ -415,7 +493,7 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d013"
 speaker = "player"
 expression = "quiz"
 text = "Why?"
@@ -426,7 +504,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d012"
+id = "d014"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Because Asgarnia has banned the import of intoxicating|spirits."
@@ -436,17 +514,27 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d015"
+speaker = "choice"
+text = "Search away, I have nothing to hide. | You're not putting your hands on my things!"
+branch = "label,customs_why"
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:39"
+sources = ["void-CustomsOfficer"]
+status = "gap"
+
+[[dialogue]]
+id = "d016"
 speaker = "player"
 expression = "shock"
 text = "You're not putting your hands on my things!"
 branch = "label,customs_dont_touch"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:42"
-sources = ["void-CustomsOfficer"]
-status = "gap"
+sources = ["void-CustomsOfficer", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-BpNGmqPhYuA 190s (OCR 0.87, ocr read); rec-xiYIrh4FXcU 264s (OCR 0.94, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d014"
+id = "d017"
 speaker = "customs_officer"
 expression = "bored"
 text = "You're not getting on this ship then."
@@ -456,17 +544,18 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d015"
+id = "d018"
 speaker = "player"
 expression = "happy"
 text = "Search away, I have nothing to hide."
 branch = "label,customs_search"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:46"
-sources = ["void-CustomsOfficer"]
-status = "gap"
+sources = ["void-CustomsOfficer", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 268s (OCR 0.86, ocr read); rec-BpNGmqPhYuA 190s (OCR 0.97, ocr read); rec-xiYIrh4FXcU 264s (OCR 0.92, font read); rec-S7J1GsveMgI 147s (OCR 0.78, eye read) shows 'Search away, I have nothing to hide'; rec-GTgKzVezVDo 279s (OCR 1.00, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
 
 [[dialogue]]
-id = "d016"
+id = "d019"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Aha, trying to smuggle rum are we?"
@@ -476,7 +565,7 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d017"
+id = "d020"
 speaker = "player"
 expression = "shifty"
 text = "Umm... it's for personal use?"
@@ -486,28 +575,28 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d021"
 speaker = "customs_officer"
 expression = "neutral"
 text = "Well you've got some odd stuff, but it's all legal. Now|you need to pay a boarding charge of 30 coins."
 branch = "label,customs_search"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:60"
-sources = ["void-CustomsOfficer"]
-note = "interestingly this is said even if your inventory is empty"
-status = "gap"
+sources = ["void-CustomsOfficer", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "interestingly this is said even if your inventory is empty; rec-TeHwfc5RYbI 269s (OCR 0.93, ocr read); rec-BpNGmqPhYuA 191s (OCR 0.93, ocr read); rec-xiYIrh4FXcU 266s (OCR 0.99, font read); rec-GTgKzVezVDo 280s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d019"
+id = "d022"
 speaker = "choice"
 text = "Ok. | Oh, I'll not bother then."
 branch = "label,customs_pass_search"
 impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:64"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-TeHwfc5RYbI 269s (OCR 0.94, ocr read); rec-BpNGmqPhYuA 191s (OCR 0.88, ocr read); rec-xiYIrh4FXcU 268s (OCR 0.94, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d020"
+id = "d023"
 speaker = "player"
 expression = "neutral"
 text = "Oh, I'll not bother then."
@@ -517,7 +606,7 @@ sources = ["void-CustomsOfficer"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d024"
 speaker = "player"
 expression = "neutral"
 text = "Ok."
@@ -528,7 +617,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d022"
+id = "d025"
 speaker = "player"
 expression = "sad"
 text = "Oh dear, I don't actually seem to have enough money."
@@ -538,17 +627,36 @@ sources = ["void-Tollgate"]
 status = "gap"
 
 [[dialogue]]
-id = "d023"
+id = "d026"
 speaker = "wydin"
 expression = "happy"
 text = "Welcome to my food store! Would you like to buy anything?"
 branch = "opnpc1,wydin"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:10"
+sources = ["void-Wydin", "rec-froUMeAW7Tk", "rec-GTgKzVezVDo"]
+note = "rec-froUMeAW7Tk 193s (OCR 0.66, eye read); rec-GTgKzVezVDo 316s (OCR 0.96, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d027"
+speaker = "choice"
+text = "Yes please. | No, thank you. | What can you recommend?"
+branch = "opnpc1,wydin"
+impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:12"
 sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d028"
+speaker = "choice"
+text = "Yes please. | No, thank you. | What can you recommend? | Can I get a job here?"
+branch = "opnpc1,wydin"
+impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:14"
+sources = ["void-Wydin"]
+status = "gap"
+
+[[dialogue]]
+id = "d029"
 speaker = "wydin"
 expression = "quiz"
 text = "Is it nice and tidy round the back now?"
@@ -558,7 +666,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d025"
+id = "d030"
 speaker = "choice"
 text = "Yes, can I work out front now? | Yes, are you going to pay me yet? | No, it's a complete mess | Can I buy something please?"
 branch = "label,wydin_employed_chat"
@@ -567,7 +675,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d026"
+id = "d031"
 speaker = "player"
 expression = "happy"
 text = "Yes, can I work out front now?"
@@ -577,7 +685,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d027"
+id = "d032"
 speaker = "wydin"
 expression = "neutral"
 text = "I'm the one who works here."
@@ -588,7 +696,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d028"
+id = "d033"
 speaker = "player"
 expression = "happy"
 text = "Yes, are you going to pay me yet?"
@@ -598,7 +706,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d029"
+id = "d034"
 speaker = "wydin"
 expression = "shifty"
 text = "Umm... No, not yet."
@@ -608,7 +716,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d030"
+id = "d035"
 speaker = "player"
 expression = "sad"
 text = "No, it's a complete mess."
@@ -618,7 +726,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d031"
+id = "d036"
 speaker = "wydin"
 expression = "neutral"
 text = "Ah well, it'll give you something to do, won't it."
@@ -628,7 +736,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d032"
+id = "d037"
 speaker = "player"
 expression = "quiz"
 text = "Can I buy something please?"
@@ -638,7 +746,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d033"
+id = "d038"
 speaker = "wydin"
 expression = "happy"
 text = "Yes, of course."
@@ -648,27 +756,29 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d034"
+id = "d039"
 speaker = "player"
 expression = "quiz"
 text = "Can I get a job here?"
 branch = "label,wydin_job"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:38"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 292s (OCR 0.95, ocr read); rec-BpNGmqPhYuA 217s (OCR 1.00, ocr read); rec-xiYIrh4FXcU 329s (OCR 0.92, ocr read); rec-GTgKzVezVDo 322s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d035"
+id = "d040"
 speaker = "wydin"
 expression = "neutral"
 text = "Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?"
 branch = "label,wydin_job"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:39"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-TeHwfc5RYbI 293s (OCR 0.80, ocr read); rec-BpNGmqPhYuA 218s (OCR 0.87, ocr read); rec-xiYIrh4FXcU 331s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d036"
+id = "d041"
 speaker = "player"
 expression = "sad"
 text = "No, I haven't."
@@ -678,7 +788,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d037"
+id = "d042"
 speaker = "wydin"
 expression = "neutral"
 text = "Well, you can't work here unless you have a white apron. Health and safety regulations, you understand."
@@ -688,27 +798,29 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d038"
+id = "d043"
 speaker = "player"
 expression = "happy"
 text = "Yes, I have one right here."
 branch = "label,wydin_job"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:47"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 293s (OCR 0.86, ocr read); rec-9sheZFKGBEE 306s (OCR 0.82, ocr read); rec-BpNGmqPhYuA 218s (OCR 0.90, ocr read); rec-xiYIrh4FXcU 332s (OCR 1.00, font read); rec-GTgKzVezVDo 325s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d039"
+id = "d044"
 speaker = "wydin"
 expression = "happy"
 text = "Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please."
 branch = "label,wydin_job"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:49"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 294s (OCR 0.92, ocr read); rec-9sheZFKGBEE 307s (OCR 0.92, ocr read); rec-BpNGmqPhYuA 219s (OCR 0.92, ocr read); rec-xiYIrh4FXcU 334s (OCR 0.92, font read); rec-GTgKzVezVDo 326s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d040"
+id = "d045"
 speaker = "wydin"
 expression = "neutral"
 text = "You need to put your white apron on first though."
@@ -718,17 +830,18 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d041"
+id = "d046"
 speaker = "player"
 expression = "happy"
 text = "Yes please."
 branch = "label,wydin_open_shop"
 impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:56"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 156s (OCR 1.00, ocr read); rec-BpNGmqPhYuA 46s (OCR 0.95, ocr read); rec-xiYIrh4FXcU 91s (OCR 1.00, font read); rec-GTgKzVezVDo 112s (OCR 0.90, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d042"
+id = "d047"
 speaker = "player"
 expression = "neutral"
 text = "No, thank you."
@@ -738,7 +851,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d043"
+id = "d048"
 speaker = "player"
 expression = "quiz"
 text = "What can you recommend?"
@@ -748,7 +861,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d044"
+id = "d049"
 speaker = "wydin"
 expression = "happy"
 text = "We have this really exotic fruit all the way from Karamja. It's called a banana."
@@ -758,7 +871,16 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d045"
+id = "d050"
+speaker = "choice"
+text = "Hmm, I think I'll try one. | I don't like the sound of that."
+branch = "label,wydin_recommend"
+impl = "content/647/scripts/areas/area_port_sarim/scripts/wydin.rs2:65"
+sources = ["void-Wydin"]
+status = "gap"
+
+[[dialogue]]
+id = "d051"
 speaker = "player"
 expression = "neutral"
 text = "Hmm, I think I'll try one."
@@ -768,7 +890,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d046"
+id = "d052"
 speaker = "wydin"
 expression = "neutral"
 text = "Great. You might as well take a look at the rest of my wares as well."
@@ -778,7 +900,7 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d047"
+id = "d053"
 speaker = "player"
 text = "I don't like the sound of that."
 branch = "label,wydin_recommend_no"
@@ -788,7 +910,7 @@ note = "no anim"
 status = "gap"
 
 [[dialogue]]
-id = "d048"
+id = "d054"
 speaker = "wydin"
 expression = "neutral"
 text = "Well, it's your choice, but I do recommend them."
@@ -798,46 +920,48 @@ sources = ["void-Wydin"]
 status = "gap"
 
 [[dialogue]]
-id = "d049"
+id = "d055"
 speaker = "mesbox"
 text = "You pack a banana into the crate."
 branch = "label,banana_crate_pack_banana"
 impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:54"
-sources = ["void-Luthas"]
-status = "gap"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 233s (OCR 1.00, ocr read); rec-9sheZFKGBEE 191s (OCR 0.94, ocr read); rec-xiYIrh4FXcU 219s (OCR 0.89, font read); rec-GTgKzVezVDo 226s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d050"
+id = "d056"
 speaker = "mesbox"
 text = "You stash the rum in the crate."
 branch = "label,banana_crate_pack_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:70"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 228s (OCR 0.89, ocr read); rec-9sheZFKGBEE 176s (OCR 0.86, eye read); rec-BpNGmqPhYuA 160s (OCR 0.89, ocr read); rec-xiYIrh4FXcU 207s (OCR 1.00, font read); rec-S7J1GsveMgI 119s (OCR 0.91, ocr read); rec-GTgKzVezVDo 243s (OCR 0.82, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d051"
+id = "d057"
 speaker = "-"
 expression = "neutral"
 text = "Hey, you can't go in there. Only employees of the grocery store can go in."
 branch = "label,wydin_employees_only"
 impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:24"
-sources = ["void-Wydin"]
-status = "gap"
+sources = ["void-Wydin", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA"]
+note = "rec-TeHwfc5RYbI 288s (OCR 0.90, ocr read); rec-BpNGmqPhYuA 215s (OCR 0.95, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d052"
+id = "d058"
 speaker = "choice"
 text = "Well, can I get a job here? | Sorry, I didn't realise."
 branch = "label,wydin_employees_only"
 impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:26"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 290s (OCR 0.92, ocr read); rec-xiYIrh4FXcU 326s (OCR 0.99, ocr read); rec-GTgKzVezVDo 321s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d053"
+id = "d059"
 speaker = "player"
 expression = "neutral"
 text = "Sorry, I didn't realise."
@@ -848,7 +972,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d054"
+id = "d060"
 speaker = "-"
 expression = "neutral"
 text = "Can you put your apron on before going in there, please?"
@@ -859,7 +983,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d055"
+id = "d061"
 speaker = "choice"
 text = "Yes. | No."
 branch = "oploc1,grocerycrate"
@@ -870,7 +994,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d056"
+id = "d062"
 speaker = "luthas"
 expression = "neutral"
 text = "Congratulations."
@@ -881,138 +1005,178 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d057"
+id = "d063"
 speaker = "luthas"
 expression = "happy"
-text = "Hello I'm Luthas, I run the banana plantation here"
+text = "Hello I'm Luthas, I run the banana plantation here."
 branch = "opnpc1,luthas"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:13"
+sources = ["rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "void-Luthas", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 174s (OCR 0.93, eye read) shows \"Hello I'm Luthas, I run the banana plantation here.\"; rec-9sheZFKGBEE 93s (OCR 0.88, eye read) shows \"Hello I'm Luthas, I run the banana plantation here.\"; rec-BpNGmqPhYuA 150s (OCR 0.86, eye read) shows \"Hello I'm Luthas, I run the banana plantation here.\"; rec-xiYIrh4FXcU 140s (OCR 1.00, eye read) shows \"Hello I'm Luthas, I run the banana plantation here.\"; rec-S7J1GsveMgI 70s (OCR 0.86, ocr read); rec-GTgKzVezVDo 133s (OCR 0.81, ocr read); fullest punctuation taken (Tyler's rule, 2026-12-04); IMPL BUG: code has \"Hello I'm Luthas, I run the banana plantation here\""
+status = "settled"
+
+[[dialogue]]
+id = "d064"
+speaker = "choice"
+text = "Could you offer me employment on your plantation? | That customs officer is annoying isn't she?"
+branch = "opnpc1,luthas"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:14"
 sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d058"
+id = "d065"
 speaker = "player"
 expression = "happy"
 text = "I've filled a crate with bananas."
 branch = "opnpc1,luthas"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:18"
-sources = ["void-Luthas"]
-status = "gap"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 243s (OCR 0.94, eye read); rec-9sheZFKGBEE 284s (OCR 1.00, ocr read); rec-BpNGmqPhYuA 176s (OCR 0.89, ocr read); rec-xiYIrh4FXcU 230s (OCR 1.00, font read); rec-S7J1GsveMgI 129s (OCR 0.87, ocr read); rec-GTgKzVezVDo 251s (OCR 0.94, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d059"
+id = "d066"
 speaker = "luthas"
 expression = "happy"
 text = "Well done, here's your payment."
 branch = "opnpc1,luthas"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:19"
-sources = ["void-Luthas"]
-status = "gap"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 245s (OCR 0.96, ocr read); rec-9sheZFKGBEE 286s (OCR 0.87, ocr read); rec-BpNGmqPhYuA 176s (OCR 0.86, ocr read); rec-xiYIrh4FXcU 232s (OCR 0.80, font read); rec-GTgKzVezVDo 252s (OCR 0.96, eye read)"
+status = "settled"
 
 [[dialogue]]
-id = "d060"
-speaker = "luthas"
-expression = "quiz"
-text = "Have you completed your task yet?"
+id = "d067"
+speaker = "choice"
+text = "Will you pay me for another crate full? | Thank you, I'll be on my way | So where are these bananas going to be delivered to? | That customs officer is annoying isn't she?"
 branch = "opnpc1,luthas"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:34"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d061"
-speaker = "player"
-expression = "quiz"
-text = "Could you offer me employment on your plantation?"
-branch = "label,luthas_employment"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:38"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d062"
-speaker = "luthas"
-expression = "happy"
-text = "Yes, I can sort something out. There's a crate ready to be loaded onto the ship."
-branch = "label,luthas_employment"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:39"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d063"
-speaker = "luthas"
-expression = "happy"
-text = "You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim. I think this is the third crate I've shipped him this month.."
-branch = "label,luthas_employment"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:40"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d064"
-speaker = "luthas"
-expression = "happy"
-text = "If you could fill it up with bananas, I'll pay you 30 gold."
-branch = "label,luthas_employment"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:41"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:31"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d065"
-speaker = "player"
-expression = "shifty"
-text = "That customs officer is annoying isn't she?"
-branch = "label,luthas_annoying_customs"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:45"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d066"
-speaker = "luthas"
-expression = "neutral"
-text = "Well I know her pretty well. She doesn't cause me any trouble any more."
-branch = "label,luthas_annoying_customs"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:46"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
-id = "d067"
-speaker = "luthas"
-expression = "neutral"
-text = "She doesn't even search my export crates any more. She knows they only contain bananas."
-branch = "label,luthas_annoying_customs"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:47"
-sources = ["void-Luthas"]
-status = "gap"
-
-[[dialogue]]
 id = "d068"
-speaker = "player"
+speaker = "luthas"
 expression = "quiz"
-text = "Really? How interesting. Whereabouts do you send those to?"
-branch = "label,luthas_annoying_customs"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:48"
-sources = ["void-Luthas"]
-status = "gap"
+text = "Have you completed your task yet?"
+branch = "opnpc1,luthas"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:34"
+sources = ["void-Luthas", "rec-9sheZFKGBEE"]
+note = "rec-9sheZFKGBEE 199s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
 id = "d069"
-speaker = "luthas"
-expression = "neutral"
-text = "There is a little shop over in Port Sarim that buys them up by the crate. I believe it is run by a man called Wydin."
-branch = "label,luthas_annoying_customs"
-impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:49"
+speaker = "choice"
+text = "What did I have to do again? | No, the crate isn't full yet. | So where are these bananas going to be delivered to? | That customs officer is annoying isn't she?"
+branch = "opnpc1,luthas"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:35"
 sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
 id = "d070"
+speaker = "player"
+expression = "quiz"
+text = "Could you offer me employment on your plantation?"
+branch = "label,luthas_employment"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:38"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 179s (OCR 0.92, ocr read); rec-9sheZFKGBEE 101s (OCR 0.98, ocr read); rec-BpNGmqPhYuA 152s (OCR 1.00, ocr read); rec-GTgKzVezVDo 136s (OCR 0.96, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d071"
+speaker = "luthas"
+expression = "happy"
+text = "Yes, I can sort something out. There's a crate ready to be loaded onto the ship."
+branch = "label,luthas_employment"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:39"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 180s (OCR 0.95, ocr read); rec-9sheZFKGBEE 102s (OCR 0.93, ocr read); rec-BpNGmqPhYuA 153s (OCR 0.96, ocr read); rec-xiYIrh4FXcU 145s (OCR 1.00, font read); rec-S7J1GsveMgI 72s (OCR 0.84, ocr read); rec-GTgKzVezVDo 137s (OCR 1.00, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d072"
+speaker = "luthas"
+expression = "happy"
+text = "You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim. I think this is the third crate I've shipped him this month.."
+branch = "label,luthas_employment"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:40"
+sources = ["void-Luthas", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 181s (OCR 0.93, ocr read); rec-9sheZFKGBEE 104s (OCR 0.85, ocr read); rec-BpNGmqPhYuA 153s (OCR 0.92, ocr read); rec-xiYIrh4FXcU 147s (OCR 0.98, font read); rec-GTgKzVezVDo 139s (OCR 0.97, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d073"
+speaker = "luthas"
+expression = "happy"
+text = "If you could fill it up with bananas, I'll pay you 30 gold."
+branch = "label,luthas_employment"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:41"
+sources = ["rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 182s (OCR 0.92, ocr read); rec-9sheZFKGBEE 105s (OCR 0.92, ocr read); rec-BpNGmqPhYuA 154s (OCR 0.94, ocr read); rec-xiYIrh4FXcU 148s (OCR 1.00, font read); rec-S7J1GsveMgI 75s (OCR 0.85, eye read) shows \"If you could fill it up with bananas, I'll pay you 30 gold\"; rec-GTgKzVezVDo 142s (OCR 1.00, font read); fullest punctuation taken (Tyler's rule, 2026-12-04)"
+status = "settled"
+
+[[dialogue]]
+id = "d074"
+speaker = "player"
+expression = "shifty"
+text = "That customs officer is annoying isn't she?"
+branch = "label,luthas_annoying_customs"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:45"
+sources = ["void-Luthas", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-9sheZFKGBEE 100s (OCR 0.86, ocr read); rec-BpNGmqPhYuA 114s (OCR 0.93, ocr read); rec-GTgKzVezVDo 136s (OCR 1.00, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d075"
+speaker = "luthas"
+expression = "neutral"
+text = "Well I know her pretty well. She doesn't cause me any trouble any more."
+branch = "label,luthas_annoying_customs"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:46"
+sources = ["void-Luthas", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-BpNGmqPhYuA 114s (OCR 0.91, ocr read); rec-GTgKzVezVDo 165s (OCR 0.99, font read)"
+status = "settled"
+
+[[dialogue]]
+id = "d076"
+speaker = "luthas"
+expression = "neutral"
+text = "She doesn't even search my export crates any more. She knows they only contain bananas."
+branch = "label,luthas_annoying_customs"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:47"
+sources = ["void-Luthas", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-BpNGmqPhYuA 116s (OCR 0.91, ocr read); rec-GTgKzVezVDo 166s (OCR 1.00, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d077"
+speaker = "player"
+expression = "quiz"
+text = "Really? How interesting. Whereabouts do you send those to?"
+branch = "label,luthas_annoying_customs"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:48"
+sources = ["void-Luthas", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-BpNGmqPhYuA 117s (OCR 0.98, ocr read); rec-GTgKzVezVDo 167s (OCR 0.98, ocr read)"
+status = "settled"
+
+[[dialogue]]
+id = "d078"
+speaker = "luthas"
+expression = "neutral"
+text = "There is a little shop over in Port Sarim that buys them up by the crate. I believe it is run by a man called Wydin."
+branch = "label,luthas_annoying_customs"
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:49"
+sources = ["void-Luthas", "rec-BpNGmqPhYuA", "rec-GTgKzVezVDo"]
+note = "rec-BpNGmqPhYuA 118s (OCR 0.94, ocr read); rec-GTgKzVezVDo 168s (OCR 0.98, font read)"
+status = "settled"
+
+[[dialogue]]
+id = "d079"
 speaker = "player"
 expression = "quiz"
 text = "What did I have to do again?"
@@ -1022,7 +1186,7 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d071"
+id = "d080"
 speaker = "luthas"
 expression = "happy"
 text = "There's a crate ready to be loaded onto the ship. If you could fill it up with bananas, I'll pay you 30 gold."
@@ -1032,7 +1196,7 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d072"
+id = "d081"
 speaker = "player"
 expression = "sad"
 text = "No, the crate isn't full yet..."
@@ -1042,7 +1206,7 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d073"
+id = "d082"
 speaker = "luthas"
 expression = "angry"
 text = "Well come back when it is."
@@ -1052,17 +1216,18 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d074"
+id = "d083"
 speaker = "player"
 expression = "quiz"
 text = "So where are these bananas going to be delivered to?"
 branch = "label,luthas_where_delivered"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:60"
-sources = ["void-Luthas"]
-status = "gap"
+sources = ["void-Luthas", "rec-S7J1GsveMgI"]
+note = "rec-S7J1GsveMgI 134s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d075"
+id = "d084"
 speaker = "luthas"
 expression = "neutral"
 text = "I sell them to Wydin who runs a grocery store in Port Sarim."
@@ -1072,18 +1237,18 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d076"
+id = "d085"
 speaker = "player"
 expression = "quiz"
 text = "Will you pay me for another crate full?"
 branch = "label,luthas_another"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:64"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-TeHwfc5RYbI"]
+note = "rec-TeHwfc5RYbI 251s (OCR 0.89, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d077"
+id = "d086"
 speaker = "luthas"
 expression = "happy"
 text = "Yes certainly."
@@ -1094,7 +1259,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d078"
+id = "d087"
 speaker = "luthas"
 expression = "neutral"
 text = "If you go outside you should see the old crate has been loaded on to the ship, and there is another empty crate in its place."
@@ -1104,28 +1269,29 @@ sources = ["void-Luthas"]
 status = "gap"
 
 [[dialogue]]
-id = "d079"
+id = "d088"
 speaker = "player"
 expression = "happy"
 text = "Thank you, I'll be on my way."
 branch = "label,luthas_thanks"
 impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:70"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-xiYIrh4FXcU 239s (OCR 1.00, font read); rec-GTgKzVezVDo 262s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d080"
+id = "d089"
 speaker = "redbeard_frank"
 expression = "laugh"
 text = "Arr, Matey!"
 branch = "opnpc1,redbeard_frank"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:10"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 325s (OCR 0.89, ocr read); rec-xiYIrh4FXcU 15s (OCR 1.00, font read); rec-S7J1GsveMgI 2s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d081"
+id = "d090"
 speaker = "player"
 expression = "sad"
 text = "I seem to have lost my chest key..."
@@ -1135,7 +1301,7 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d082"
+id = "d091"
 speaker = "redbeard_frank"
 expression = "neutral"
 text = "Arr, silly you. Fortunately I took the precaution to have another one made."
@@ -1145,7 +1311,7 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d083"
+id = "d092"
 speaker = "objbox"
 text = "Frank hands you a chest key"
 branch = "opnpc1,redbeard_frank"
@@ -1154,27 +1320,49 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d084"
+id = "d093"
+speaker = "choice"
+text = "I'm in search of treasure. | Arr! | Do you have anything for trade?"
+branch = "label,redbeard_options"
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:27"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d094"
+speaker = "choice"
+text = "Arr! | Do you have anything for trade?"
+branch = "label,redbeard_options"
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:29"
+sources = []
+status = "unknown"
+needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[dialogue]]
+id = "d095"
 speaker = "redbeard_frank"
 expression = "quiz"
 text = "Have ye brought some rum for yer ol' mate Frank?"
 branch = "label,redboard_progress"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:33"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 325s (OCR 0.84, ocr read); rec-BpNGmqPhYuA 248s (OCR 0.83, ocr read); rec-xiYIrh4FXcU 385s (OCR 0.98, ocr read); rec-GTgKzVezVDo 382s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d085"
+id = "d096"
 speaker = "player"
 expression = "happy"
 text = "Yes, I've got some."
 branch = "label,redboard_progress"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:36"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-xiYIrh4FXcU 387s (OCR 0.97, font read); rec-S7J1GsveMgI 223s (OCR 0.97, font read); rec-GTgKzVezVDo 384s (OCR 0.81, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d086"
+id = "d097"
 speaker = "player"
 expression = "sad"
 text = "No, not yet."
@@ -1184,95 +1372,104 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d087"
+id = "d098"
 speaker = "redbeard_frank"
 expression = "shifty"
 text = "Now a deal's a deal, I'll tell ye about the treasure. I used to serve under a pirate captain called One-Eyed Hector."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:44"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 327s (OCR 0.94, ocr read); rec-9sheZFKGBEE 340s (OCR 0.88, ocr read); rec-BpNGmqPhYuA 250s (OCR 0.91, ocr read); rec-xiYIrh4FXcU 388s (OCR 0.80, font read); rec-S7J1GsveMgI 224s (OCR 0.87, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d088"
+id = "d099"
 speaker = "redbeard_frank"
 expression = "shifty"
 text = "Hector were very successful and became very rich. But about a year ago we were boarded by the Customs and Excise Agents."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:45"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 328s (OCR 0.99, ocr read); rec-9sheZFKGBEE 341s (OCR 0.89, ocr read); rec-BpNGmqPhYuA 250s (OCR 0.95, ocr read); rec-xiYIrh4FXcU 390s (OCR 0.99, font read); rec-S7J1GsveMgI 226s (OCR 0.87, ocr read); rec-GTgKzVezVDo 385s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d089"
+id = "d100"
 speaker = "redbeard_frank"
 expression = "sad"
 text = "Hector were killed along with many of the crew, I were one of the few to escape and I escaped with this."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:46"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-TeHwfc5RYbI 329s (OCR 0.87, ocr read); rec-9sheZFKGBEE 342s (OCR 0.94, ocr read); rec-BpNGmqPhYuA 251s (OCR 0.91, ocr read); rec-xiYIrh4FXcU 392s (OCR 0.86, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d090"
+id = "d101"
 speaker = "objbox"
 text = "Frank happily takes the rum... ... and hands you a key."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:53"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 329s (OCR 0.94, ocr read); rec-9sheZFKGBEE 343s (OCR 0.89, ocr read); rec-xiYIrh4FXcU 393s (OCR 0.92, ocr read); rec-GTgKzVezVDo 387s (OCR 0.97, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d091"
+id = "d102"
 speaker = "redbeard_frank"
 expression = "shifty"
 text = "This be Hector's key. I believe it opens his chest in his old room in the Blue Moon Inn in Varrock."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:54"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 330s (OCR 0.93, ocr read); rec-9sheZFKGBEE 347s (OCR 0.88, ocr read); rec-BpNGmqPhYuA 252s (OCR 0.85, ocr read); rec-S7J1GsveMgI 231s (OCR 0.87, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d092"
+id = "d103"
 speaker = "redbeard_frank"
 expression = "neutral"
 text = "With any luck his treasure will be in there."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:55"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 331s (OCR 0.88, ocr read); rec-9sheZFKGBEE 352s (OCR 0.88, ocr read); rec-BpNGmqPhYuA 253s (OCR 0.91, ocr read); rec-xiYIrh4FXcU 397s (OCR 0.93, font read); rec-S7J1GsveMgI 233s (OCR 0.85, ocr read); rec-GTgKzVezVDo 389s (OCR 0.84, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d093"
+id = "d104"
 speaker = "choice"
 text = "Ok thanks, I'll go and get it. | So why didn't you ever get it?"
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:57"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 332s (OCR 0.94, ocr read); rec-9sheZFKGBEE 354s (OCR 0.86, ocr read); rec-BpNGmqPhYuA 253s (OCR 0.94, ocr read); rec-xiYIrh4FXcU 399s (OCR 0.96, ocr read); rec-GTgKzVezVDo 390s (OCR 0.86, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d094"
+id = "d105"
 speaker = "player"
 expression = "happy"
 text = "Ok thanks, I'll go and get it."
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:59"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 335s (OCR 0.85, ocr read); rec-BpNGmqPhYuA 254s (OCR 0.80, ocr read); rec-xiYIrh4FXcU 402s (OCR 0.96, font read); rec-GTgKzVezVDo 391s (OCR 0.96, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d095"
+id = "d106"
 speaker = "player"
 expression = "quiz"
 text = "So why didn't you ever get it?"
 branch = "label,redbeard_hand_rum"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:61"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU"]
+note = "rec-TeHwfc5RYbI 334s (OCR 0.96, ocr read); rec-BpNGmqPhYuA 254s (OCR 1.00, ocr read); rec-xiYIrh4FXcU 401s (OCR 0.83, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d096"
+id = "d107"
 speaker = "redbeard_frank"
 expression = "sad"
 text = "I'm not allowed in the Blue Moon Inn. Apparently I'm a drunken trouble maker."
@@ -1282,128 +1479,138 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d097"
+id = "d108"
 speaker = "player"
 expression = "shifty"
 text = "I'm in search of treasure."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:67"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 121s (OCR 0.93, ocr read); rec-xiYIrh4FXcU 20s (OCR 0.89, font read); rec-S7J1GsveMgI 3s (OCR 0.86, ocr read); rec-GTgKzVezVDo 58s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d098"
+id = "d109"
 speaker = "redbeard_frank"
 expression = "shifty"
 text = "Arr, treasure you be after eh? Well I might be able to tell you where to find some... For a price..."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:68"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 122s (OCR 0.96, ocr read); rec-9sheZFKGBEE 26s (OCR 0.96, ocr read); rec-xiYIrh4FXcU 22s (OCR 0.81, font read); rec-S7J1GsveMgI 5s (OCR 0.90, ocr read); rec-GTgKzVezVDo 60s (OCR 0.84, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d099"
+id = "d110"
 speaker = "player"
 expression = "quiz"
 text = "What sort of price?"
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:69"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 123s (OCR 0.94, ocr read); rec-xiYIrh4FXcU 23s (OCR 1.00, ocr read); rec-S7J1GsveMgI 6s (OCR 0.91, ocr read); rec-GTgKzVezVDo 61s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d100"
+id = "d111"
 speaker = "redbeard_frank"
 expression = "neutral"
 text = "Well for example if you can get me a bottle of rum... Not just any rum mind..."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:70"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 123s (OCR 0.91, ocr read); rec-9sheZFKGBEE 29s (OCR 0.99, ocr read); rec-xiYIrh4FXcU 25s (OCR 0.81, font read); rec-S7J1GsveMgI 6s (OCR 0.85, font read); rec-GTgKzVezVDo 63s (OCR 1.00, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d101"
+id = "d112"
 speaker = "redbeard_frank"
 expression = "happy"
 text = "I'd like some rum made on Karamja Island. There's no rum like Karamja Rum!"
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:71"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI"]
+note = "rec-TeHwfc5RYbI 126s (OCR 0.88, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d102"
+id = "d113"
 speaker = "choice"
 text = "Ok, I will bring you some rum. | Not right now."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:72"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI"]
+note = "rec-TeHwfc5RYbI 127s (OCR 0.94, ocr read); rec-xiYIrh4FXcU 29s (OCR 0.89, ocr read); rec-S7J1GsveMgI 8s (OCR 0.81, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d103"
+id = "d114"
 speaker = "player"
 expression = "neutral"
 text = "Not right now."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:75"
-sources = ["void-RedbeardFrank"]
-note = "2011's option; what follows it is not in the recording: the player's echo only."
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "2011's option; what follows it is not in the recording: the player's echo only.; rec-TeHwfc5RYbI 128s (OCR 0.85, ocr read); rec-xiYIrh4FXcU 30s (OCR 1.00, font read); rec-GTgKzVezVDo 67s (OCR 0.92, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d104"
+id = "d115"
 speaker = "player"
 expression = "happy"
 text = "Ok, I will bring you some rum."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:78"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-xiYIrh4FXcU 32s (OCR 0.96, font read); rec-GTgKzVezVDo 67s (OCR 0.96, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d105"
+id = "d116"
 speaker = "redbeard_frank"
 expression = "happy"
 text = "Yer a saint, although it'll take a miracle to get it off Karamja."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:79"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 129s (OCR 0.90, ocr read); rec-9sheZFKGBEE 36s (OCR 0.85, ocr read); rec-xiYIrh4FXcU 34s (OCR 0.98, font read); rec-GTgKzVezVDo 69s (OCR 0.95, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d106"
+id = "d117"
 speaker = "player"
 expression = "quiz"
 text = "What do you mean?"
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:80"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 131s (OCR 0.94, ocr read); rec-GTgKzVezVDo 70s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d107"
+id = "d118"
 speaker = "redbeard_frank"
 expression = "shifty"
 text = "The Customs office has been clampin' down on the export of spirits. You seem like a resourceful young lad, I'm sure ye'll be able to find a way to slip the stuff past them."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:82"
-sources = ["void-RedbeardFrank"]
-note = "\"lad\" as the recording's male player hears it; a female player's word is not recorded."
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-GTgKzVezVDo"]
+note = "Edited by hand (2026-12-05). \"lad\" for a male player: rec-TeHwfc5RYbI 131s (eye read), rec-9sheZFKGBEE 39s, rec-GTgKzVezVDo 71s (eye read). A female player sees \"...a resourceful young lass, I'm sure ye'll be able to find a way to slip the stuff past them.\": rec-xiYIrh4FXcU 37.6s and rec-S7J1GsveMgI 11.7s (eye read), as void RedbeardFrank.kt:99 picks lad or lass. IMPL BUG: redbeard_frank.rs2:82 always sends \"lad\"."
+status = "settled"
 
 [[dialogue]]
-id = "d108"
+id = "d119"
 speaker = "player"
 expression = "neutral"
 text = "Well I'll give it a shot."
 branch = "label,redbeard_treasure"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:83"
-sources = ["void-RedbeardFrank"]
-status = "gap"
+sources = ["void-RedbeardFrank", "rec-TeHwfc5RYbI", "rec-xiYIrh4FXcU", "rec-GTgKzVezVDo"]
+note = "rec-TeHwfc5RYbI 133s (OCR 0.87, ocr read); rec-xiYIrh4FXcU 39s (OCR 1.00, font read); rec-GTgKzVezVDo 73s (OCR 0.93, font read)"
+status = "settled"
 
 [[dialogue]]
-id = "d109"
+id = "d120"
 speaker = "player"
 expression = "laugh"
 text = "Arr!"
@@ -1414,18 +1621,18 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d110"
+id = "d121"
 speaker = "redbeard_frank"
 expression = "laugh"
 text = "Arr!"
 branch = "label,redbeard_arr"
 impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:90"
-sources = []
-status = "unknown"
-needs = "Line not found in Void or a recording: find its origin or a recording."
+sources = ["rec-9sheZFKGBEE"]
+note = "rec-9sheZFKGBEE 19s (OCR 1.00, ocr read)"
+status = "settled"
 
 [[dialogue]]
-id = "d111"
+id = "d122"
 speaker = "player"
 expression = "quiz"
 text = "Do you have anything for trade?"
@@ -1435,7 +1642,7 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d112"
+id = "d123"
 speaker = "redbeard_frank"
 expression = "neutral"
 text = "Nothin' at the moment, but then again the Customs Agents are on the warpath right now."
@@ -1445,7 +1652,7 @@ sources = ["void-RedbeardFrank"]
 status = "gap"
 
 [[dialogue]]
-id = "d113"
+id = "d124"
 speaker = "player"
 expression = "happy"
 text = "Frank, I have some Karamja Rum."
@@ -1456,7 +1663,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d114"
+id = "d125"
 speaker = "redbeard_frank"
 expression = "happy"
 text = "Thanks fer the thought, but I still have to finish this bottle."

@@ -153,6 +153,24 @@ status = "gap"
 
 [[dialogue]]
 id = "d002"
+speaker = "choice"
+text = "Two jobs? That's got to be tough. | So what have you invented? | Can you teleport me to the Rune Essence?"
+branch = "opnpc1,cromperty"
+impl = "content/647/scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2:5"
+sources = ["void-WizardCromperty"]
+status = "gap"
+
+[[dialogue]]
+id = "d003"
+speaker = "choice"
+text = "Two jobs? That's got to be tough. | So what have you invented?"
+branch = "opnpc1,cromperty"
+impl = "content/647/scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2:7"
+sources = ["void-WizardCromperty"]
+status = "gap"
+
+[[dialogue]]
+id = "d004"
 speaker = "player"
 expression = "neutral"
 text = "Two jobs? That's got to be tough."
@@ -162,7 +180,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d003"
+id = "d005"
 speaker = "cromperty"
 expression = "happy"
 text = "Not when you combine them it isn't!|I invent MAGIC things!"
@@ -172,7 +190,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d004"
+id = "d006"
 speaker = "choice"
 text = "So what have you invented? | Well, I shall leave you to your inventing."
 branch = "label,cromperty_two_jobs"
@@ -181,7 +199,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d005"
+id = "d007"
 speaker = "player"
 expression = "confused"
 text = "Well, I shall leave you to your inventing."
@@ -191,7 +209,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d006"
+id = "d008"
 speaker = "cromperty"
 expression = "neutral"
 text = "Thank you for dropping by! Stop again anytime!"
@@ -202,7 +220,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d007"
+id = "d009"
 speaker = "player"
 expression = "quiz"
 text = "So what have you invented?"
@@ -212,7 +230,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d008"
+id = "d010"
 speaker = "cromperty"
 expression = "happy"
 text = "Ah! My latest invention is my patent pending teleportation block! It emits a low level magical signal, that will allow me to locate it anywhere in the world, and teleport anything"
@@ -222,7 +240,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d009"
+id = "d011"
 speaker = "cromperty"
 expression = "happy"
 text = "directly to it! I hope to revolutionise the entire teleportation system! Don't you think I'm great? Uh, I mean it's great?"
@@ -232,7 +250,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d010"
+id = "d012"
 speaker = "choice"
 text = "So where is the other block? | Can I be teleported please? | Well done, that's very clever."
 branch = "label,cromperty_what_invented"
@@ -241,7 +259,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d011"
+id = "d013"
 speaker = "player"
 expression = "quiz"
 text = "So where is the other block?"
@@ -251,7 +269,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d012"
+id = "d014"
 speaker = "cromperty"
 expression = "confused"
 text = "Well... Hmm. I would guess somewhere between here and the Wizards' Tower in Misthalin. All I know is that it hasn't got there yet as the wizards there would have contacted me."
@@ -261,7 +279,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d013"
+id = "d015"
 speaker = "cromperty"
 expression = "sad"
 text = "I'm using the RPDT for delivery. They assured me it would be delivered promptly."
@@ -272,7 +290,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d014"
+id = "d016"
 speaker = "choice"
 text = "Can I be teleported please? | Who are the RPDT?"
 branch = "label,cromperty_what_invented"
@@ -282,7 +300,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d015"
+id = "d017"
 speaker = "player"
 expression = "quiz"
 text = "Who are the RPDT?"
@@ -293,7 +311,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d016"
+id = "d018"
 speaker = "cromperty"
 expression = "happy"
 text = "The RuneScape Parcel Delivery Team. They come very highly recommended. Their motto is: 'We aim to deliver your stuff at some point after you have paid us!'"
@@ -304,7 +322,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d017"
+id = "d019"
 speaker = "player"
 expression = "neutral"
 text = "Well done, that's very clever."
@@ -314,7 +332,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d018"
+id = "d020"
 speaker = "cromperty"
 expression = "happy"
 text = "Yes it is isn't it? Forgive me for feeling a little smug, this is a major breakthrough in the field of teleportation!"
@@ -324,7 +342,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d019"
+id = "d021"
 speaker = "player"
 expression = "quiz"
 text = "Can you teleport me to the Rune Essence?"
@@ -334,7 +352,7 @@ sources = ["void-Aubury"]
 status = "gap"
 
 [[dialogue]]
-id = "d020"
+id = "d022"
 speaker = "player"
 expression = "quiz"
 text = "Can I be teleported please?"
@@ -344,7 +362,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d021"
+id = "d023"
 speaker = "cromperty"
 expression = "neutral"
 text = "By all means! I'm afraid I can't give you any specifics as to where you will come out however. Presumably wherever the other block is located."
@@ -354,7 +372,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d022"
+id = "d024"
 speaker = "choice"
 text = "Yes, that sounds good. Teleport me! | That sounds dangerous. Leave me here."
 branch = "label,cromperty_teleport"
@@ -363,7 +381,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d023"
+id = "d025"
 speaker = "player"
 expression = "neutral"
 text = "Yes, that sounds good. Teleport me!"
@@ -373,7 +391,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d024"
+id = "d026"
 speaker = "cromperty"
 expression = "happy"
 text = "Okey dokey! Ready?"
@@ -383,7 +401,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d025"
+id = "d027"
 speaker = "cromperty"
 expression = "confused"
 text = "Hmm.... that's odd... I can't seem to get a signal..."
@@ -394,7 +412,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d026"
+id = "d028"
 speaker = "player"
 expression = "shock"
 text = "That sounds dangerous. Leave me here."
@@ -404,7 +422,7 @@ sources = ["void-WizardCromperty"]
 status = "gap"
 
 [[dialogue]]
-id = "d027"
+id = "d029"
 speaker = "cromperty"
 expression = "neutral"
 text = "As you wish."

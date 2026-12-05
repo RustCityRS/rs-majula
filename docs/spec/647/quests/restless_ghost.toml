@@ -1009,6 +1009,34 @@ status = "settled"
 
 [[dialogue]]
 id = "d057"
+speaker = "choice"
+text = "Well, that's friendly. | Father Aereck sent me to talk to you. | I've come to repossess your house."
+branch = "opnpc1,father_urhney"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/father_urhney.rs2:10"
+sources = ["void-FatherUrhney"]
+status = "gap"
+
+[[dialogue]]
+id = "d058"
+speaker = "choice"
+text = "Well, that's friendly. | I've lost the Amulet of Ghostspeak. | I've come to repossess your house."
+branch = "opnpc1,father_urhney"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/father_urhney.rs2:13"
+sources = ["void-FatherUrhney"]
+note = "void-634's option text; 289's is \"I've lost the amulet.\""
+status = "gap"
+
+[[dialogue]]
+id = "d059"
+speaker = "choice"
+text = "Well, that's friendly. | I've come to repossess your house."
+branch = "opnpc1,father_urhney"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/father_urhney.rs2:15"
+sources = ["void-FatherUrhney"]
+status = "gap"
+
+[[dialogue]]
+id = "d060"
 speaker = "player"
 expression = "neutral"
 text = "Well, that's friendly."
@@ -1019,7 +1047,7 @@ note = "rec-b-anv2ZiIsU 182s (OCR 1.00, font read) shows \"Well, that's friendly
 status = "settled"
 
 [[dialogue]]
-id = "d058"
+id = "d061"
 speaker = "father_urhney"
 expression = "angry"
 text = "I SAID go AWAY."
@@ -1030,7 +1058,7 @@ note = "289, void-634"
 status = "gap"
 
 [[dialogue]]
-id = "d059"
+id = "d062"
 speaker = "player"
 expression = "neutral"
 text = "Okay, okay... sheesh, what a grouch."
@@ -1041,7 +1069,7 @@ note = "void-634; 289's is \"Okay, okay...\""
 status = "gap"
 
 [[dialogue]]
-id = "d060"
+id = "d063"
 speaker = "player"
 expression = "neutral"
 text = "I've come to repossess your house."
@@ -1051,7 +1079,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d061"
+id = "d064"
 speaker = "father_urhney"
 expression = "shock"
 text = "Under what grounds???"
@@ -1062,7 +1090,7 @@ note = "289, void-634"
 status = "gap"
 
 [[dialogue]]
-id = "d062"
+id = "d065"
 speaker = "choice"
 text = "Repeated failure on mortgage repayments. | I don't know. I just wanted this house..."
 branch = "label,father_urhney_repossess_house"
@@ -1072,7 +1100,7 @@ note = "void-634's \"repayments\"; 289's \"payments\""
 status = "gap"
 
 [[dialogue]]
-id = "d063"
+id = "d066"
 speaker = "player"
 expression = "neutral"
 text = "Repeated failure on mortgage repayments."
@@ -1082,7 +1110,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d064"
+id = "d067"
 speaker = "father_urhney"
 expression = "angry"
 text = "What?"
@@ -1093,7 +1121,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d065"
+id = "d068"
 speaker = "father_urhney"
 expression = "angry"
 text = "But... I don't have a mortgage! I built this house myself!"
@@ -1103,7 +1131,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d066"
+id = "d069"
 speaker = "player"
 expression = "neutral"
 text = "Sorry. I must have got the wrong address. All the houses look the same around here."
@@ -1113,7 +1141,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d067"
+id = "d070"
 speaker = "father_urhney"
 expression = "angry"
 text = "What? What houses? What ARE you talking about???"
@@ -1124,7 +1152,7 @@ note = "void-634; 289 ends at the line before"
 status = "gap"
 
 [[dialogue]]
-id = "d068"
+id = "d071"
 speaker = "player"
 expression = "neutral"
 text = "Never mind."
@@ -1134,7 +1162,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d069"
+id = "d072"
 speaker = "player"
 expression = "sad"
 text = "I don't know. I just wanted this house..."
@@ -1144,7 +1172,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d070"
+id = "d073"
 speaker = "father_urhney"
 expression = "angry"
 text = "Oh... go away and stop wasting my time!"
@@ -1154,7 +1182,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d071"
+id = "d074"
 speaker = "player"
 expression = "happy"
 text = "Father Aereck sent me to talk to you."
@@ -1165,7 +1193,7 @@ note = "rec-8YVBu1PJjuo 74s (OCR 1.00, font read); rec-VEmdaT-h17w 89s (OCR 1.00
 status = "settled"
 
 [[dialogue]]
-id = "d072"
+id = "d075"
 speaker = "father_urhney"
 expression = "angry"
 text = "I suppose I'd better talk to you then. What problems has he got himself into this time?"
@@ -1182,7 +1210,7 @@ claim = "I suppose I'd better talk to you then. What has he got himself into thi
 sources = ["rec-8YVBu1PJjuo", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d073"
+id = "d076"
 speaker = "choice"
 text = "He's got a ghost haunting his graveyard. | You mean he gets himself into lots of problems?"
 branch = "label,father_urhney_priest_father_aereck_sent_me"
@@ -1198,7 +1226,7 @@ claim = "A ghost is haunting his graveyard. | You mean he gets into lots of prob
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA"]
 
 [[dialogue]]
-id = "d074"
+id = "d077"
 speaker = "player"
 expression = "neutral"
 text = "He's got a ghost haunting his graveyard."
@@ -1208,7 +1236,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d075"
+id = "d078"
 speaker = "player"
 expression = "quiz"
 text = "You mean he gets himself into lots of problems?"
@@ -1218,7 +1246,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d076"
+id = "d079"
 speaker = "father_urhney"
 expression = "neutral"
 text = "Yeah. For example, when we were trainee priests he kept on getting stuck up bell ropes."
@@ -1228,7 +1256,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d077"
+id = "d080"
 speaker = "father_urhney"
 expression = "angry"
 text = "Anyway. I don't have time for chitchat. What's his problem THIS time?"
@@ -1238,7 +1266,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d078"
+id = "d081"
 speaker = "player"
 expression = "neutral"
 text = "He's got a ghost haunting his graveyard."
@@ -1248,7 +1276,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d079"
+id = "d082"
 speaker = "father_urhney"
 expression = "angry"
 text = "Oh, the silly fool."
@@ -1259,7 +1287,7 @@ note = "rec-8YVBu1PJjuo 78s (OCR 1.00, ocr read); rec-VEmdaT-h17w 94s (OCR 1.00,
 status = "settled"
 
 [[dialogue]]
-id = "d080"
+id = "d083"
 speaker = "father_urhney"
 expression = "angry"
 text = "I leave town for just five months, and ALREADY he can't manage."
@@ -1276,7 +1304,7 @@ claim = "I leave town for five months and he's already having problems."
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d081"
+id = "d084"
 speaker = "father_urhney"
 expression = "sad"
 text = "*sigh*"
@@ -1287,7 +1315,7 @@ note = "rec-8YVBu1PJjuo 80s (OCR 1.00, eye read) shows '*sigh*'; rec-b-anv2ZiIsU
 status = "settled"
 
 [[dialogue]]
-id = "d082"
+id = "d085"
 speaker = "father_urhney"
 expression = "angry"
 text = "Well, I can't go back and exorcise it. I vowed not to leave this place. Until I had done a full two years of prayer and meditation."
@@ -1304,7 +1332,7 @@ claim = "Well, I can't go back and exorcise it - I vowed not to leave this place
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d083"
+id = "d086"
 speaker = "father_urhney"
 expression = "neutral"
 text = "Tell you what I can do though; take this amulet."
@@ -1321,7 +1349,7 @@ claim = "I'll tell you what I can do, though - take this amulet."
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d084"
+id = "d087"
 speaker = "objbox"
 text = "Father Urhney hands you an amulet."
 branch = "label,father_urhney_priest_hes_got_a_ghost"
@@ -1337,7 +1365,7 @@ claim = "Father Urhney gives you an amulet."
 sources = ["rec-VEmdaT-h17w", "rec-cSkamYkNwQA"]
 
 [[dialogue]]
-id = "d085"
+id = "d088"
 speaker = "father_urhney"
 expression = "neutral"
 text = "It is an Amulet of Ghostspeak."
@@ -1354,7 +1382,7 @@ claim = "It is a ghostspeak amulet."
 sources = ["rec-8YVBu1PJjuo", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d086"
+id = "d089"
 speaker = "father_urhney"
 expression = "neutral"
 text = "So called, because when you wear it you can speak to ghosts. A lot of ghosts are doomed to be ghosts because they have left some important task uncompleted."
@@ -1371,7 +1399,7 @@ claim = "It's called that because, when you wear it, you can speak to ghosts. Ma
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d087"
+id = "d090"
 speaker = "father_urhney"
 expression = "neutral"
 text = "Maybe if you know what this task is, you can get rid of the ghost. I'm not making any guarantees mind you, but it is the best I can do right now."
@@ -1388,7 +1416,7 @@ claim = "If you know what this task is, you can get rid of the ghost. I'm not ma
 sources = ["rec-8YVBu1PJjuo", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d088"
+id = "d091"
 speaker = "player"
 expression = "neutral"
 text = "Thank you. I'll give it a try."
@@ -1399,7 +1427,7 @@ note = "rec-8YVBu1PJjuo 88s (OCR 1.00, eye read) shows \"Thank you. I'll give it
 status = "settled"
 
 [[dialogue]]
-id = "d089"
+id = "d092"
 speaker = "player"
 expression = "happy"
 text = "I've lost the Amulet of Ghostspeak."
@@ -1409,7 +1437,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d090"
+id = "d093"
 speaker = "mesbox"
 text = "Father Urhney sighs."
 branch = "label,father_urhney_priest_lost_amulet"
@@ -1418,7 +1446,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d091"
+id = "d094"
 speaker = "father_urhney"
 expression = "angry"
 text = "What are you talking about? I can see you've got it with you!"
@@ -1428,7 +1456,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d092"
+id = "d095"
 speaker = "father_urhney"
 expression = "angry"
 text = "You come here wasting my time... Has it even occurred to you that you've got it stored somewhere? Now GO AWAY!"
@@ -1438,7 +1466,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d093"
+id = "d096"
 speaker = "father_urhney"
 expression = "angry"
 text = "How careless can you get? Those things aren't easy to come by you know! Now clear some space in your inventory and I'll give you another one."
@@ -1448,7 +1476,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d094"
+id = "d097"
 speaker = "father_urhney"
 expression = "angry"
 text = "How careless can you get? Those things aren't easy to come by you know! It's a good job I've got a spare."
@@ -1458,7 +1486,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d095"
+id = "d098"
 speaker = "objbox"
 text = "Father Urhney hands you an amulet."
 branch = "label,father_urhney_priest_lost_amulet"
@@ -1474,7 +1502,7 @@ claim = "Father Urhney gives you an amulet."
 sources = ["rec-VEmdaT-h17w", "rec-cSkamYkNwQA"]
 
 [[dialogue]]
-id = "d096"
+id = "d099"
 speaker = "father_urhney"
 expression = "angry"
 text = "Be more careful this time."
@@ -1484,7 +1512,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d097"
+id = "d100"
 speaker = "player"
 expression = "neutral"
 text = "Okay, I'll try to be."
@@ -1494,7 +1522,7 @@ sources = ["void-FatherUrhney"]
 status = "gap"
 
 [[dialogue]]
-id = "d098"
+id = "d101"
 speaker = "mesbox"
 text = "There's a nice and complete skeleton in here!"
 branch = "label,restless_ghost_coffin_search"
@@ -1504,7 +1532,7 @@ note = "289, void-634"
 status = "gap"
 
 [[dialogue]]
-id = "d099"
+id = "d102"
 speaker = "mesbox"
 text = "Maybe I should open it first."
 branch = "oplocu,shutghostcoffin"
@@ -1515,7 +1543,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d100"
+id = "d103"
 speaker = "mesbox"
 text = "You take the skull from the pile of rocks."
 branch = "oploc1,restless_ghost_rock_with_skull"
@@ -1524,7 +1552,7 @@ sources = ["void-LumbridgeSwamp"]
 status = "gap"
 
 [[dialogue]]
-id = "d101"
+id = "d104"
 speaker = "mesbox"
 text = "If you get rid of the skull you'll have to search for it again."
 branch = "opheld5,ghostskull"
@@ -1534,7 +1562,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d102"
+id = "d105"
 speaker = "choice"
 text = "Yes. | No."
 branch = "opheld5,ghostskull"
@@ -1545,7 +1573,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d103"
+id = "d106"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooo! Ooooooh!"
@@ -1556,7 +1584,7 @@ note = "void-634"
 status = "gap"
 
 [[dialogue]]
-id = "d104"
+id = "d107"
 speaker = "player"
 expression = "confused"
 text = "I can't understand a word you are saying. Maybe Father Aereck will be able to help."
@@ -1566,7 +1594,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d105"
+id = "d108"
 speaker = "player"
 expression = "neutral"
 text = "Hello, ghost, how are you?"
@@ -1577,7 +1605,7 @@ note = "rec-8YVBu1PJjuo 114s (OCR 1.00, eye read) shows 'Hello, ghost, how are y
 status = "settled"
 
 [[dialogue]]
-id = "d106"
+id = "d109"
 speaker = "ghostx"
 expression = "neutral"
 text = "Not very good, actually."
@@ -1588,7 +1616,7 @@ note = "rec-8YVBu1PJjuo 115s (OCR 1.00, eye read) shows 'Not very good, actually
 status = "settled"
 
 [[dialogue]]
-id = "d107"
+id = "d110"
 speaker = "player"
 expression = "quiz"
 text = "What's the problem then?"
@@ -1605,7 +1633,7 @@ claim = "What's the problem?"
 sources = ["rec-8YVBu1PJjuo", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d108"
+id = "d111"
 speaker = "ghostx"
 expression = "neutral"
 text = "Did you just understand what I said???"
@@ -1616,7 +1644,7 @@ note = "rec-8YVBu1PJjuo 117s (OCR 1.00, eye read) shows 'Did you just understand
 status = "settled"
 
 [[dialogue]]
-id = "d109"
+id = "d112"
 speaker = "player"
 expression = "neutral"
 text = "Yep, now tell me what the problem is."
@@ -1633,7 +1661,7 @@ claim = "Yep. Now, tell me what the problem is."
 sources = ["rec-8YVBu1PJjuo", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-MNjXZqchIuE", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d110"
+id = "d113"
 speaker = "ghostx"
 expression = "neutral"
 text = "WOW! This is INCREDIBLE! I didn't expect anyone to ever understand me again!"
@@ -1650,7 +1678,7 @@ claim = "Wow! This is incredible! I didn't expect anyone to ever understand me!"
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d111"
+id = "d114"
 speaker = "player"
 expression = "angry"
 text = "Ok, Ok, I can understand you!"
@@ -1667,7 +1695,7 @@ claim = "Okay, okay, I can understand you."
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d112"
+id = "d115"
 speaker = "player"
 expression = "quiz"
 text = "But have you any idea WHY you're doomed to be a ghost?"
@@ -1684,7 +1712,7 @@ claim = "But have you any idea why you're doomed to be a ghost?"
 sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-VEmdaT-h17w", "rec-cSkamYkNwQA", "rec-wF-YAXF6z6c"]
 
 [[dialogue]]
-id = "d113"
+id = "d116"
 speaker = "ghostx"
 expression = "neutral"
 text = "Well, to be honest, I'm not sure."
@@ -1695,7 +1723,7 @@ note = "rec-8YVBu1PJjuo 125s (OCR 0.97, ocr read); rec-b-anv2ZiIsU 279s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d114"
+id = "d117"
 speaker = "player"
 expression = "happy"
 text = "No, you sound like you're speaking nonsense to me."
@@ -1705,7 +1733,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d115"
+id = "d118"
 speaker = "ghostx"
 expression = "neutral"
 text = "Oh that's a pity. You got my hopes up there."
@@ -1715,7 +1743,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d116"
+id = "d119"
 speaker = "player"
 expression = "neutral"
 text = "Yeah, it is a pity. Sorry about that."
@@ -1725,7 +1753,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d117"
+id = "d120"
 speaker = "ghostx"
 expression = "neutral"
 text = "Hang on a second... you CAN understand me!"
@@ -1735,7 +1763,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d118"
+id = "d121"
 speaker = "player"
 expression = "neutral"
 text = "No I can't."
@@ -1745,7 +1773,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d119"
+id = "d122"
 speaker = "ghostx"
 expression = "neutral"
 text = "Great."
@@ -1756,7 +1784,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d120"
+id = "d123"
 speaker = "ghostx"
 expression = "neutral"
 text = "The first person I can speak to in ages..."
@@ -1766,7 +1794,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d121"
+id = "d124"
 speaker = "ghostx"
 expression = "neutral"
 text = "..and they're a moron."
@@ -1776,7 +1804,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d122"
+id = "d125"
 speaker = "player"
 expression = "happy"
 text = "Yep, clever aren't I?"
@@ -1786,7 +1814,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d123"
+id = "d126"
 speaker = "ghostx"
 expression = "neutral"
 text = "I'm impressed. You must be very powerful. I don't suppose you can stop me being a ghost?"
@@ -1796,7 +1824,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d124"
+id = "d127"
 speaker = "player"
 expression = "happy"
 text = "Wow, this amulet works!"
@@ -1806,7 +1834,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d125"
+id = "d128"
 speaker = "ghostx"
 expression = "neutral"
 text = "Oh! It's your amulet that's doing it! I did wonder. I don't suppose you can help me? I don't like being a ghost."
@@ -1816,7 +1844,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d126"
+id = "d129"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo wooo wooooo!"
@@ -1826,7 +1854,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d127"
+id = "d130"
 speaker = "player"
 expression = "neutral"
 text = "Why can't I understand you? Oh, yeah, it might help if I wear this amulet!"
@@ -1836,7 +1864,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d128"
+id = "d131"
 speaker = "player"
 expression = "happy"
 text = "Yes, ok. Do you know WHY you're a ghost?"
@@ -1846,7 +1874,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d129"
+id = "d132"
 speaker = "player"
 expression = "neutral"
 text = "No, you're scary!"
@@ -1856,7 +1884,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d130"
+id = "d133"
 speaker = "ghostx"
 expression = "neutral"
 text = "Great."
@@ -1867,7 +1895,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d131"
+id = "d134"
 speaker = "ghostx"
 expression = "neutral"
 text = "The first person I can speak to in ages..."
@@ -1877,7 +1905,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d132"
+id = "d135"
 speaker = "ghostx"
 expression = "neutral"
 text = "..and they're an idiot."
@@ -1887,7 +1915,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d133"
+id = "d136"
 speaker = "ghostx"
 expression = "neutral"
 text = "I should think it's because I've lost my head."
@@ -1898,7 +1926,7 @@ note = "rec-8YVBu1PJjuo 129s (OCR 1.00, ocr read); rec-VEmdaT-h17w 154s (OCR 1.0
 status = "settled"
 
 [[dialogue]]
-id = "d134"
+id = "d137"
 speaker = "player"
 expression = "neutral"
 text = "What? I can see your head perfectly fine well, see through it at least."
@@ -1915,7 +1943,7 @@ claim = "What? I can see your head perfectly fine. Well, see through it at least
 sources = ["rec-8YVBu1PJjuo"]
 
 [[dialogue]]
-id = "d135"
+id = "d138"
 speaker = "ghostx"
 expression = "neutral"
 text = "No, no, I mean from my REAL body. If you look in my coffin you'll see my corpse is without its skull. Last thing I remember was being attacked by a warlock while I was mining. It was at the mine just south of this"
@@ -1926,7 +1954,7 @@ note = "rec-8YVBu1PJjuo 132s (OCR 0.99, ocr read); rec-VEmdaT-h17w 156s (OCR 0.9
 status = "settled"
 
 [[dialogue]]
-id = "d136"
+id = "d139"
 speaker = "ghostx"
 expression = "neutral"
 text = "graveyard."
@@ -1937,7 +1965,7 @@ note = "rec-b-anv2ZiIsU 288s (OCR 1.00, font read); rec-VEmdaT-h17w 157s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d137"
+id = "d140"
 speaker = "player"
 expression = "neutral"
 text = "Okay. I'll try to get your skull back for you so you can rest in peace."
@@ -1948,7 +1976,7 @@ note = "rec-b-anv2ZiIsU 289s (OCR 0.85, font read); rec-VEmdaT-h17w 158s (OCR 0.
 status = "settled"
 
 [[dialogue]]
-id = "d138"
+id = "d141"
 speaker = "player"
 expression = "neutral"
 text = "Hello, ghost, how are you?"
@@ -1959,7 +1987,7 @@ note = "rec-8YVBu1PJjuo 114s (OCR 1.00, eye read) shows 'Hello, ghost, how are y
 status = "settled"
 
 [[dialogue]]
-id = "d139"
+id = "d142"
 speaker = "ghostx"
 expression = "neutral"
 text = "How are you doing finding my skull?"
@@ -1970,7 +1998,7 @@ note = "rec-8YVBu1PJjuo 173s (OCR 1.00, ocr read)"
 status = "settled"
 
 [[dialogue]]
-id = "d140"
+id = "d143"
 speaker = "player"
 expression = "happy"
 text = "I have found it!"
@@ -1987,7 +2015,7 @@ claim = "I found it!"
 sources = ["rec-8YVBu1PJjuo"]
 
 [[dialogue]]
-id = "d141"
+id = "d144"
 speaker = "ghostx"
 expression = "neutral"
 text = "Hurrah! Now I can stop being a ghost! You just need to put it in my coffin there, and I will be free!"
@@ -2004,7 +2032,7 @@ claim = "Hurrah! Now I can stop being a ghost! You just need to put it in my cof
 sources = ["rec-8YVBu1PJjuo"]
 
 [[dialogue]]
-id = "d142"
+id = "d145"
 speaker = "player"
 expression = "sad"
 text = "Sorry, I can't find it at the moment."
@@ -2014,7 +2042,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d143"
+id = "d146"
 speaker = "ghostx"
 expression = "neutral"
 text = "Ah well. Keep on looking."
@@ -2024,7 +2052,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d144"
+id = "d147"
 speaker = "ghostx"
 expression = "neutral"
 text = "I'm pretty sure it's somewhere near the mining spot south of here. I really hope it's still there somewhere."
@@ -2034,7 +2062,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d145"
+id = "d148"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo wooo wooooo!"
@@ -2044,7 +2072,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d146"
+id = "d149"
 speaker = "player"
 expression = "neutral"
 text = "Why can't I understand you? Oh, yeah, it might help if I wear this amulet!"
@@ -2054,7 +2082,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d147"
+id = "d150"
 speaker = "player"
 expression = "neutral"
 text = "Hello, ghost, how are you?"
@@ -2065,7 +2093,7 @@ note = "rec-8YVBu1PJjuo 114s (OCR 1.00, eye read) shows 'Hello, ghost, how are y
 status = "settled"
 
 [[dialogue]]
-id = "d148"
+id = "d151"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo wooo wooooo!"
@@ -2075,7 +2103,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d149"
+id = "d152"
 speaker = "player"
 expression = "happy"
 text = "Ooh... THAT'S interesting."
@@ -2085,7 +2113,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d150"
+id = "d153"
 speaker = "ghostx"
 expression = "neutral"
 text = "Woo wooo. Woooooooooooooooooo!"
@@ -2095,7 +2123,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d151"
+id = "d154"
 speaker = "player"
 expression = "quiz"
 text = "Did he really?"
@@ -2105,7 +2133,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d152"
+id = "d155"
 speaker = "ghostx"
 expression = "neutral"
 text = "Woo."
@@ -2116,7 +2144,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d153"
+id = "d156"
 speaker = "player"
 expression = "neutral"
 text = "My brother had EXACTLY the same problem."
@@ -2126,7 +2154,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d154"
+id = "d157"
 speaker = "ghostx"
 expression = "neutral"
 text = "Woo Wooooo!"
@@ -2136,7 +2164,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d155"
+id = "d158"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooo Woo woo woo!"
@@ -2146,7 +2174,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d156"
+id = "d159"
 speaker = "player"
 expression = "neutral"
 text = "You'll have to give me the recipe some time..."
@@ -2156,7 +2184,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d157"
+id = "d160"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooooo woo woooooooo."
@@ -2166,7 +2194,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d158"
+id = "d161"
 speaker = "player"
 expression = "happy"
 text = "Yeah, that's what I thought."
@@ -2176,7 +2204,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d159"
+id = "d162"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo woooooooooooooo..."
@@ -2186,7 +2214,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d160"
+id = "d163"
 speaker = "player"
 expression = "quiz"
 text = "Any hints where I can find some treasure?"
@@ -2196,7 +2224,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d161"
+id = "d164"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooooo woo! Wooooo woo wooooo woowoowoo woo Woo wooo. Wooooo woo woo? Woooooooooooooooooo!"
@@ -2206,7 +2234,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d162"
+id = "d165"
 speaker = "player"
 expression = "happy"
 text = "Thank you. You've been very helpful."
@@ -2216,7 +2244,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d163"
+id = "d166"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooooo."
@@ -2226,7 +2254,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d164"
+id = "d167"
 speaker = "player"
 expression = "quiz"
 text = "Hmm... I'm not so sure about that."
@@ -2236,7 +2264,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d165"
+id = "d168"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo woo?"
@@ -2246,7 +2274,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d166"
+id = "d169"
 speaker = "player"
 expression = "angry"
 text = "Well, if you INSIST."
@@ -2256,7 +2284,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d167"
+id = "d170"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooooooooo!"
@@ -2266,7 +2294,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d168"
+id = "d171"
 speaker = "player"
 expression = "neutral"
 text = "Ah well, better be off now..."
@@ -2276,7 +2304,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d169"
+id = "d172"
 speaker = "ghostx"
 expression = "neutral"
 text = "Woo."
@@ -2287,7 +2315,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d170"
+id = "d173"
 speaker = "player"
 expression = "neutral"
 text = "Bye."
@@ -2298,7 +2326,7 @@ status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
 
 [[dialogue]]
-id = "d171"
+id = "d174"
 speaker = "player"
 expression = "neutral"
 text = "Goodbye. Thanks for the chat."
@@ -2308,7 +2336,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d172"
+id = "d175"
 speaker = "ghostx"
 expression = "neutral"
 text = "Wooo wooo?"
@@ -2318,7 +2346,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d173"
+id = "d176"
 speaker = "player"
 expression = "confused"
 text = "Sorry, I don't speak ghost."
@@ -2328,7 +2356,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d174"
+id = "d177"
 speaker = "ghostx"
 expression = "neutral"
 text = "Woo woo?"
@@ -2338,7 +2366,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d175"
+id = "d178"
 speaker = "player"
 expression = "neutral"
 text = "Nope, still don't understand you."
@@ -2348,7 +2376,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d176"
+id = "d179"
 speaker = "ghostx"
 expression = "neutral"
 text = "WOOOOOOOOO!"
@@ -2358,7 +2386,7 @@ sources = ["void-RestlessGhost"]
 status = "gap"
 
 [[dialogue]]
-id = "d177"
+id = "d180"
 speaker = "player"
 expression = "neutral"
 text = "Never mind."

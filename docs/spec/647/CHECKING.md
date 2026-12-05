@@ -282,8 +282,9 @@ below changed.
   Jagex changed it near May 2011 or one reading is wrong; left for the owner.
 
 ### Hand edits a regeneration undoes
-imp_catcher d010; ernest_the_chicken d010, d013, d014; rune_mysteries d083; princeali_rescue
-d074. Redo them after any `gen_spec.py --force` of those quests.
+imp_catcher d010; ernest_the_chicken d011, d014, d015 (d010, d013, d014 before Script fixes
+3); rune_mysteries d091 (was d083); princeali_rescue d075 (was d074); pirates_treasure d118. Redo them after any
+`gen_spec.py --force` of those quests.
 
 Sonnet total so far: about $8.85 + $3.07 + $2.78 + $0.48 + $1.34 = about $16.52.
 
@@ -414,3 +415,68 @@ Sonnet total so far: about $20.64 + $2.14 + $2.23 = about $25.01.
   the infobox and on the "3rd floor" in the prose. No other source settles it.
 
 Sonnet total so far: about $25.01 + $1.04 = about $26.05.
+
+### Pirate's Treasure, 5 December 2026
+- **Videos:** 7, uploaded 2010-03-14 to 2011-04-26 (TeHwfc5RYbI, 9sheZFKGBEE, BpNGmqPhYuA,
+  xiYIrh4FXcU, S7J1GsveMgI, froUMeAW7Tk, GTgKzVezVDo); the 2011 ones (froUMeAW7Tk 2011-03-02,
+  GTgKzVezVDo 2011-04-26) were the main sources. The 2008 and 2009 uploads and a jukebox video
+  were dropped. 60 of 114 lines were seen before Script fixes 3; the menus that fix added were
+  not matched (canon.tsv was kept so the eye reads keep their ids).
+- **Menus, not spoken lines:** every sighting of the player's "Does Karamja have any unusual
+  customs then?" (d003) and "Sorry, I didn't realise." (d059) was the menu option, not the
+  spoken line. Both are now not seen. The code's customs menu already reads "Does Karamja have
+  unusual customs then?", without "any".
+- **d063, Luthas:** 4 videos clearly show "Hello I'm Luthas, I run the banana plantation
+  here." with a full stop (eye reads; S7J1 and GTgK too faint to tell). IMPL BUG: the code
+  lacks the full stop.
+- **d015 and d064:** S7J1GsveMgI (2010-10) shows no full stop (147.40s, 75.32s). The other
+  videos have it, so the fullest-punctuation rule keeps it.
+- **In the videos but not the spec:** Frank's "Arr, that's the spirit!" (GTgKzVezVDo 74s) and
+  the free-world "Sorry, but I can't talk to you about that unless you're on a members'
+  world."; the sailor and Zambo lines on the way are not part of the quest.
+- **Endings:** font_check could not read the quest-complete scroll on 9sheZFKGBEE and
+  BpNGmqPhYuA, so those rows were removed (raw output kept in the work folder).
+- **d118, Redbeard Frank's "...resourceful young lad...":** xiYIrh4FXcU 37.6s and
+  S7J1GsveMgI 11.7s (eye reads) show a female player's "young lass"; TeHwfc5RYbI, 9sheZFKGBEE
+  and GTgKzVezVDo show "lad". void RedbeardFrank.kt:99 also picks lad or lass. The two "lass"
+  sightings are kept out of the "lad" line and named in the note, edited by hand. IMPL BUG:
+  redbeard_frank.rs2:82 always sends "lad".
+- **Sonnet:** $1.08 + $0.86 for the full check, $0.11 for the d118 recheck: about $2.05.
+
+### Script fixes 3, 5 December 2026
+- **`@multiN` menus.** gen_spec.py read menus only through `~p_choiceN`. Many scripts call the
+  `@multi2` to `@multi5` labels (and their `_header` forms) instead, so those menus were missing
+  from the specs. They are now read the same way, and a call that runs over several lines is
+  joined first.
+- **Menus added:** dragon_slayer 19, princeali_rescue 30, rune_mysteries 9, squire_quest 8,
+  lostcity 5, druidic_ritual 4, family_crest 4, restless_ghost 3, ernest_the_chicken 2,
+  shilo_village 2, tribal_totem 2, heroes_quest 1, pirates_treasure 1, shield_of_arrav 1,
+  the_tourist_trap 1. No other line changed.
+- Inserted entries renumber the ids after them; the existing checks were carried to the new
+  ids, and every quest above has the same check results as before and errors=0.
+- The hand edits were carried over to their new ids (see "Hand edits a regeneration undoes").
+  The princeali_rescue d075 note now names Leela's line as d283 (was d260). Earlier sections
+  of this file keep the ids as they were on the day.
+- imp_catcher was not regenerated: its only change would have undone the d010 hand edit.
+
+### Script fixes 4, 5 December 2026
+- gen_spec.py now reads `~chatnpcnoturn` lines (an npc line without turning the npc) as
+  ordinary npc lines.
+- It also reads the long npc speeches built with `split_init(...)` and `~chatnpc_page(...)`
+  (or `~chatnpc_cutscene_page`): the text is in split_init, the npc in the page call.
+- Only tutorial_3 changed: 169 to 188 dialogue lines, none removed. These are Sir Vant's
+  lines; the recordings agent had found them on screen but not in the spec.
+
+### Unstable Foundations (tutorial_3), 5 December 2026
+- **Videos:** 7, uploaded 2011-02-04 to 2011-05-21 (WatjF4PlpfM, vGlx_SDOI7s, p7ufqPwAXLg,
+  dSHLzIzwXq4, 4KO2h2xPtdM, Qh_-AMJpVd0, U9ajh4bwWsI). The matcher was rerun on the 188-line
+  spec: 87 of 188 lines seen, 155 entries settled, no conflicts.
+- **Full stops:** Qh_-AMJpVd0 (640x480) shows no full stop at 206s, 398s and 435s;
+  U9ajh4bwWsI shows it, so the fullest-punctuation rule keeps it.
+- **Not confirmed:** the level-up message at 4KO2h2xPtdM 569s.
+- **Not read by the generator:** "Nothing interesting happens." and "You find a couple of books
+  and take them." are `mes` lines.
+- **IMPL GAP:** a line about "returning that item to Sir Vant" is on screen but not in the code.
+- **Sonnet:** 128 checks, all ok, $2.98.
+
+Sonnet total so far: about $26.05 + $2.05 + $2.98 = about $31.08.
