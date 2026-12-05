@@ -43,26 +43,26 @@ if ($option = 1) {
 // 289, void-634
 [label,father_urhney_priest_father_aereck_sent_me]
 ~chatplayer("<p,happy>Father Aereck sent me to talk to you.");
-~chatnpc("<p,angry>I suppose I'd better talk to you then. What problems has he got himself into this time?");
-def_int $option = ~p_choice2("He's got a ghost haunting his graveyard.", 1,"You mean he gets himself into lots of problems?", 2);
+~chatnpc("<p,angry>I suppose I'd better talk to you then. What has he got himself into this time?");
+def_int $option = ~p_choice2("A ghost is haunting his graveyard.", 1,"You mean he gets into lots of problems?", 2);
 if ($option = 1) {
-    ~chatplayer("<p,neutral>He's got a ghost haunting his graveyard.");
+    ~chatplayer("<p,neutral>A ghost is haunting his graveyard.");
     @father_urhney_priest_hes_got_a_ghost;
 } else if ($option = 2) {
-    ~chatplayer("<p,quiz>You mean he gets himself into lots of problems?");
+    ~chatplayer("<p,quiz>You mean he gets into lots of problems?");
     ~chatnpc("<p,neutral>Yeah. For example, when we were trainee priests he kept on getting stuck up bell ropes.");
     ~chatnpc("<p,angry>Anyway. I don't have time for chitchat. What's his problem THIS time?");
-    ~chatplayer("<p,neutral>He's got a ghost haunting his graveyard.");
+    ~chatplayer("<p,neutral>A ghost is haunting his graveyard.");
     @father_urhney_priest_hes_got_a_ghost;
 }
 
 // 289, void-634
 [label,father_urhney_priest_hes_got_a_ghost]
 ~chatnpc("<p,angry>Oh, the silly fool.");
-~chatnpc("<p,angry>I leave town for just five months, and ALREADY he can't manage.");
-~chatnpc("<p,sad>(sigh)");
-~chatnpc("<p,angry>Well, I can't go back and exorcise it. I vowed not to leave this place. Until I had done a full two years of prayer and meditation.");
-~chatnpc("<p,neutral>Tell you what I can do though; take this amulet.");
+~chatnpc("<p,angry>I leave town for five months and he's already having problems.");
+~chatnpc("<p,sad>*sigh*");
+~chatnpc("<p,angry>Well, I can't go back and exorcise it - I vowed not to leave this place until I've spent a full two years praying and meditating.");
+~chatnpc("<p,neutral>I'll tell you what I can do, though - take this amulet.");
 %prieststart = ^priest_spoken_urhney;
 ~send_quest_progress(^questlist_priest, %prieststart, ^priest_complete);
 // void-634 drops it at the player's feet when the backpack is full; 289 adds
@@ -73,11 +73,11 @@ if (inv_freespace(inv) = 0) {
     inv_add(inv, amulet_of_ghostspeak, 1);
 }
 // void-634's item box; 289's is a message box
-~objbox(amulet_of_ghostspeak, "Father Urhney hands you an amulet.", 250, 0, 0);
-~chatnpc("<p,neutral>It is an Amulet of Ghostspeak.");
-~chatnpc("<p,neutral>So called, because when you wear it you can speak to ghosts. A lot of ghosts are doomed to be ghosts because they have left some important task uncompleted.");
-~chatnpc("<p,neutral>Maybe if you know what this task is, you can get rid of the ghost. I'm not making any guarantees mind you, but it is the best I can do right now.");
-~chatplayer("<p,neutral>Thank you. I'll give it a try!");
+~objbox(amulet_of_ghostspeak, "Father Urhney gives you an amulet.", 250, 0, 0);
+~chatnpc("<p,neutral>It is a ghostspeak amulet.");
+~chatnpc("<p,neutral>It's called that because, when you wear it, you can speak to ghosts. Many ghosts are doomed to remain in this world because they have some important task left uncompleted.");
+~chatnpc("<p,neutral>If you know what this task is, you can get rid of the ghost. I'm not making any guarantees, mind you, but it's the best I can do right now.");
+~chatplayer("<p,neutral>Thank you. I'll give it a try.");
 
 // void-634 (289 gives a spare to anyone without one)
 [label,father_urhney_priest_lost_amulet]
@@ -97,6 +97,6 @@ if (inv_freespace(inv) = 0) {
 }
 ~chatnpc("<p,angry>How careless can you get? Those things aren't easy to come by you know! It's a good job I've got a spare.");
 inv_add(inv, amulet_of_ghostspeak, 1);
-~objbox(amulet_of_ghostspeak, "Father Urhney hands you an amulet.", 250, 0, 0);
+~objbox(amulet_of_ghostspeak, "Father Urhney gives you an amulet.", 250, 0, 0);
 ~chatnpc("<p,angry>Be more careful this time.");
 ~chatplayer("<p,neutral>Okay, I'll try to be.");
