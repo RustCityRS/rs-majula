@@ -24,14 +24,14 @@ param=lang=0
 param=objecttag=0
 param=js=1
 param=game=0
-param=affid=13
+param=affid=0
 param=userFlow=0
 param=advert=1
 param=quiturl=
 param=settings=wwGlrZHF5gJcZl7tf7KSRh0MZLhiU0gI0xDX6DwZ-Qk
 param=under=0
 param=country=0
-param=sitesettings_member=1
+param=sitesettings_member=0
 param=frombilling=false
 param=sskey=
 param=force64mb=false

@@ -1224,6 +1224,7 @@ async fn bootstrap(
                 world,
                 &args.lobby_address,
                 args.lobby_id,
+                args.members,
             )
             .into(),
         ),
