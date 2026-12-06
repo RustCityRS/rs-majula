@@ -1,0 +1,191 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "507deba83c"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23): line 102 '*1 quest point' under ==Reward==. The cache quest:the_feud source has no lines shown; the wiki lines settle it."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): line 7 '| members = Yes' (infobox) and line 30 '|members=Yes' (quest details)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "0c2e1a9895"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): line 33 '*Ability to kill level 75 Bandit.' under |requirements=. Line 32 also lists {{Skillreq|Thieving|30}}, which this fact does not mention."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "33a58b68f0"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): |items= lines 35-43 list the nine items as claimed: Shantay pass (35); snake charm and snake basket (36); waterskins or 400 gp carpet ride (37); at least 1,000 coins (38); bucket (39); gloves with the non-working list (40); equipment for a level 75 man (41); desert disguise and SDTG (42); general store note (43)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "4d4f5d6110"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): line 44 '|kills=[[Bandit champion]] (Level 70), [[Tough guy]] (Level 75).'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "1f4f33fc65"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): line 26 '|start=[[Ali Morrisane]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "fafeb232c9"
+result = "wrong"
+detail = "wiki The Feud revid 557266 (2011-05-18): the quest-details block matches except for requirements. Source line 31-33 has |requirements= with {{Skillreq|Thieving|30}} (line 32) plus '*Ability to kill level 75 Bandit.' (line 33); the claim lists only the Bandit line and omits Thieving 30. The walkthrough text matches lines 47 and 49."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-starting-in-pollnivneach"
+claim_hash = "8b3f8efbf2"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): under ===Starting in Pollnivneach===, lines 52, 54, 56, 58, 60, 62 and 64 match each sentence of the claim (beers and Drunken Ali; Menaphite Thug; Bandit; Discount Camel store and 200/500 offers; certificates; joining the Menaphites; pickpocket 3 villagers)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-picking-the-villagers-pockets"
+claim_hash = "aa7a225438"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): ===Picking the villagers' pockets=== lines 67 (1st villager, distraction tactic), 69 (2nd villager, urchin, 10 coins, flashing arrow), 71 (3rd, 'oak blackjack'), 72-74 (knock out, lure away, empty area) and 74 (must wield the blackjack) match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-second-job"
+claim_hash = "c122f33ab4"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18): ===The second job=== line 78 (jewels from the safe, keys, desert disguise, gloves with hati paws, cactus, key on the door) and line 80 (flattened note, 'Fibonacci', landscape picture, dial set to 0, digits 1-9 clockwise, combination 1, 1, 2, 3, 5, 8) match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-third-job"
+claim_hash = "624b21dff4"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Lines 85, 87, 89 match the claim. Line 85 covers the jewels, the Menaphite gang member saying 'it must be Traitorous Ali', Ali the Hag, the snake venom and camel dung, the charmer's coin, snake charm and basket, and the basket hand-in. Line 87 covers the special sauce, the food trough, Ugthanki dung, green vs brown dung, and the note that dung appears a few seconds after. Line 89 covers the poison and the return to Ali the Operator."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-finishing-up"
+claim_hash = "a5ba4a320f"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Lines 93, 95, 96, 98 match. Line 93: leader, level 75 tough guy, safespot, 'Icthy-aly-rin', Willow-blackjack drop. Line 95: other Bandit leader east of the northern magic carpet, level 70 Bandit champion, hits up to 110, Willow Blackjack or Adamant Scimitar drop. Line 96: Adamant Scimitar when a Willow Blackjack is already held. Line 98: villager, Ali the Mayor, Ali Morrisane's nephew, return to Ali Morrisane."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "3f4682088d"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 71: '*3rd - ... he will give you an [[oak blackjack]] when you ask for his advice the third time.' Line 74 says the blackjack must be wielded. The claim 'Blackjack' is consistent with the source, which names it an oak blackjack."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "69ec085f2d"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 104: '*15,000 Thieving XP'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "4b02b74249"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 42: '*Desert disguise and SDTG (Standard Desert Travelling Gear)'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "18d443d67a"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 106: '*500 coins'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "093bc0753e"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 107: '*The Ability to do another part of [[Rogue Trader]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "99477b823b"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 108: '*An Adamant scimitar, when picked up from the Bandit champion.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "ff6bf764d6"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 110: '==Required for Completing==' heading. Line 111: '*Buyers and Cellars/A Guild of Our Own'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "59bc370efb"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 110: '==Required for Completing==' heading. Line 112: '*Dealing with Scabaras'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-3"
+claim_hash = "52504675a5"
+result = "ok"
+detail = "wiki-quest The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 110 heading '==Required for Completing==' and line 113 '*[[My Arm's Big Adventure]]' sit under it, so the quest is listed as required for completing. Line 130 is under '==See also==' and is not the required-for list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "9a18486c7a"
+result = "ok"
+detail = "wiki-quest The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 85: 'Talk to any Menaphite gang member about it and he says \"it must be [[Traitorous Ali]]\"'. The wikilink markup is the only difference from the claim text, which is 'it must be Traitorous Ali'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "c4029429e2"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Lines 32-33 of the raw wikitext: '{{Skillreq|Thieving|30}}' and '*Ability to kill level 75 Bandit.' Both parts of the claim are stated."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "e67f9d3dd4"
+result = "ok"
+detail = "wiki The Feud revid 557266 (2011-05-18, before build 2011-05-23). Line 47 contains the Ali Morrisane / Al-Kharid Bazaar / 'If you are, then why are still selling goods from a stall' / Pollnivneach / Kharidian headpiece and fake beard text. Line 49 contains the Shantay Pass walk, magic carpet, and slayer ring or Pollnivneach home teleport text. Wiki link markup is stripped in the comparison."
+checked = "2026-12-04"
+by = "haiku-5.5"

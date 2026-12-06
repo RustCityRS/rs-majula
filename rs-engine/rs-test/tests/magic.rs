@@ -335,3 +335,144 @@ fn telekinetic_grab_refuses_the_finished_god_books() {
         }
     });
 }
+
+/// Lumbridge Home Teleport, 2011's free spell (magic:sb48; not in 289): no runes, seventeen
+/// one-tick steps (about ten seconds), then Lumbridge Castle's courtyard and cache 786's Task
+/// "There's No Place Like Home" (372). Refused within ten seconds of combat, ended by a hit or by
+/// walking away (2011 wiki, Lumbridge Home Teleport rev 541256, Edgeville Home Teleport rev
+/// 530377; the Task's struct 1533).
+#[cfg(all(since_647, before_742))]
+mod home_teleport {
+    use super::*;
+    use rs_pack::cache::VarValue;
+
+    /// Varrock's square, far from Lumbridge.
+    const VARROCK: (u16, u16) = (3213, 3424);
+    /// Lumbridge Teleport's square, where the spell lands within two.
+    const LUMBRIDGE: (i32, i32) = (3221, 3218);
+    /// %lastcombat.
+    const LASTCOMBAT: u16 = 38;
+    /// The Task's flag, varpbit 8532: varp 1956, bit 16.
+    const TASK_VARP: u16 = 1956;
+    const TASK_DONE: &str = "You have completed the Task 'There's No Place Like Home'!";
+    const IN_COMBAT: &str = "You can't use this teleport during combat.";
+
+    fn home_teleport() -> i32 {
+        com("magic:sb48")
+    }
+
+    /// A level 1 caster at Varrock with an empty backpack, the clock past the spell's 16 ticks
+    /// (a new player's %lastcombat is 0).
+    fn at_varrock(engine: &mut Engine, name: &str) -> HarnessClient {
+        let mut client = caster(engine, name, 1, &[]);
+        engine.harness_telejump(client.pid, VARROCK.0, 0, VARROCK.1);
+        let settle = 2 + 20usize.saturating_sub(engine.clock as usize);
+        ticks(engine, &mut client, settle);
+        let _ = engine.script_errors.take();
+        client
+    }
+
+    fn tile(engine: &Engine, pid: u16) -> (u16, u16) {
+        let player = engine.harness_player(pid).unwrap();
+        (player.pathing.coord.x(), player.pathing.coord.z())
+    }
+
+    fn task_flag(engine: &Engine, pid: u16) -> i32 {
+        (engine
+            .harness_player(pid)
+            .unwrap()
+            .vars
+            .get(TASK_VARP)
+            .as_int()
+            >> 16)
+            & 1
+    }
+
+    fn fight(engine: &mut Engine, pid: u16) {
+        let clock = engine.clock as i32;
+        engine
+            .harness_player_mut(pid)
+            .unwrap()
+            .vars
+            .set(LASTCOMBAT, VarValue::Int(clock));
+    }
+
+    fn said(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
+        HarnessClient::game_messages(packets)
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect()
+    }
+
+    #[test]
+    fn home_teleport_lands_at_lumbridge_castle_after_seventeen_steps() {
+        runner::on_loaded_engine(|engine| {
+            let mut client = at_varrock(engine, "hometele");
+            let before = xp(engine, client.pid, MAGIC);
+            cast(&mut client, home_teleport());
+            ticks(engine, &mut client, 16);
+            assert_eq!(tile(engine, client.pid), VARROCK, "still casting");
+            let packets = ticks(engine, &mut client, 3);
+            let (x, z) = tile(engine, client.pid);
+            assert!(
+                (x as i32 - LUMBRIDGE.0).abs() <= 2 && (z as i32 - LUMBRIDGE.1).abs() <= 2,
+                "landed at {x},{z}"
+            );
+            assert_eq!(task_flag(engine, client.pid), 1, "varpbit 8532");
+            assert!(
+                said(&packets).iter().any(|m| m == TASK_DONE),
+                "{:?}",
+                said(&packets)
+            );
+            assert_eq!(xp(engine, client.pid, MAGIC), before, "no experience");
+            assert!(engine.script_errors.take().is_empty());
+        });
+    }
+
+    #[test]
+    fn home_teleport_is_refused_in_combat() {
+        runner::on_loaded_engine(|engine| {
+            let mut client = at_varrock(engine, "hometele_fight");
+            fight(engine, client.pid);
+            cast(&mut client, home_teleport());
+            let packets = ticks(engine, &mut client, 20);
+            assert_eq!(tile(engine, client.pid), VARROCK);
+            assert!(
+                said(&packets).iter().any(|m| m == IN_COMBAT),
+                "{:?}",
+                said(&packets)
+            );
+            assert_eq!(task_flag(engine, client.pid), 0);
+        });
+    }
+
+    #[test]
+    fn a_hit_during_the_cast_ends_it() {
+        runner::on_loaded_engine(|engine| {
+            let mut client = at_varrock(engine, "hometele_hit");
+            cast(&mut client, home_teleport());
+            ticks(engine, &mut client, 5);
+            fight(engine, client.pid);
+            ticks(engine, &mut client, 20);
+            assert_eq!(tile(engine, client.pid), VARROCK);
+            assert_eq!(task_flag(engine, client.pid), 0);
+        });
+    }
+
+    #[test]
+    fn walking_away_ends_the_cast() {
+        runner::on_loaded_engine(|engine| {
+            let mut client = at_varrock(engine, "hometele_walk");
+            cast(&mut client, home_teleport());
+            ticks(engine, &mut client, 5);
+            client.move_gameclick(VARROCK.0 + 3, VARROCK.1);
+            ticks(engine, &mut client, 20);
+            let (x, z) = tile(engine, client.pid);
+            assert!(
+                (x as i32 - VARROCK.0 as i32).abs() <= 3 && z == VARROCK.1,
+                "walked, not teleported: {x},{z}"
+            );
+            assert_eq!(task_flag(engine, client.pid), 0);
+        });
+    }
+}

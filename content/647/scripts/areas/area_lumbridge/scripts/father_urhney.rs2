@@ -100,3 +100,6 @@ inv_add(inv, amulet_of_ghostspeak, 1);
 ~objbox(amulet_of_ghostspeak, "Father Urhney hands you an amulet.", 250, 0, 0);
 ~chatnpc("<p,angry>Be more careful this time.");
 ~chatplayer("<p,neutral>Okay, I'll try to be.");
+// 2011's Task System: the replacement amulet completes "I Can't Hear Dead People" (task 91, "Get a
+// replacement amulet of ghostspeak from Father Urhney.", cache 786's struct_1241).
+~task_lumbridge_complete(91);
