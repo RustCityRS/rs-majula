@@ -14,6 +14,11 @@
 //! - The clerks' and the Tutor's lines are 2010-11's, from dated recordings
 //!   (S0MnrJ9S0Wk 2010-01-23, M4Sl3DsTtio 2010-05-20, 3jpEBIaiRms 2010-08-16,
 //!   QQIu-18wID8 2011-01-08), as each box broke them.
+//! - Making and aborting offers: Buy opens 2011's item search, Sell the
+//!   backpack beside the window; the page's buttons set varps 1109-1113 as
+//!   2011's client's own scripts do; Confirm takes the coins or the objs and
+//!   places the offer, which is submitted for a tick, then trades; Abort puts
+//!   what was not traded in the offer's box. A free player has two boxes.
 
 #![cfg(all(since_647, before_742))]
 
@@ -702,5 +707,492 @@ fn a_note_has_its_objs_guide_price() {
         engine.harness_stockmarket_prices(&[(COAL, 228)]);
         assert_eq!(engine.guide_price(obj(COAL)), Some(228));
         assert_eq!(engine.guide_price(obj(1333)), None);
+    });
+}
+
+// Making and aborting offers (PR 4). The window draws itself from varps
+// 1109 (obj), 1110 (quantity), 1111 (price), 1112 (the offer looked at),
+// 1113 (0 buy, 1 sell, -1 none) and 1114 (guide price): each button sets
+// them as its clientscript does (stockmarket_offers.rs2).
+
+const NOTED_COAL: u16 = 454;
+const COAL_GUIDE: i32 = 214;
+const OBJ: u16 = 1109;
+const COUNT: u16 = 1110;
+const PRICE: u16 = 1111;
+const LOOKED_AT: u16 = 1112;
+const KIND: u16 = 1113;
+const GUIDE: u16 = 1114;
+const ABORT_ACK: &str =
+    "Abort request acknowledged. Please be aware that your offer may have already been completed.";
+
+/// A player (a member, or not) at the exchange, its summary open, with
+/// `held` in their backpack's first slots and `slots` saved; coal's guide
+/// price is 214 gp.
+fn exchange(
+    engine: &mut Engine,
+    name: &str,
+    member: bool,
+    held: &[(u16, i32)],
+    slots: &[(usize, StockSlot)],
+) -> HarnessClient {
+    let mut client = at_ge(engine, name, true, slots);
+    engine.harness_stockmarket_prices(&[(COAL, COAL_GUIDE)]);
+    let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.is_member = member;
+    for (slot, &(obj, count)) in held.iter().enumerate() {
+        player
+            .invs
+            .get_mut(&backpack)
+            .unwrap()
+            .set(slot as u16, rs_ver::TypeId::new(obj), count as u32);
+    }
+    op_npc(engine, &mut client, "grand_exchange_clerk", 3);
+    assert!(
+        is_open(engine, &client, "stockmarket"),
+        "the exchange is open"
+    );
+    no_script_errors(engine);
+    client
+}
+
+/// Op `op` on the exchange's component `name`, then a tick.
+fn click(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    op: u8,
+) -> Vec<(u16, Vec<u8>)> {
+    client.if_button(
+        op,
+        com(&format!("stockmarket:{name}")),
+        0xFFFF,
+        rs_ver::TypeId::NULL,
+    );
+    ticks(engine, client, 1)
+}
+
+/// The obj picked in the item search (RESUME_P_OBJDIALOG), then a tick.
+fn pick(engine: &mut Engine, client: &mut HarnessClient, obj: u16) -> Vec<(u16, Vec<u8>)> {
+    let mut buf = rs_io::Packet::new(2);
+    buf.p2(obj);
+    client.send(ClientProt::ResumePObjDialog, &buf.data[..2]);
+    ticks(engine, client, 1)
+}
+
+fn var(engine: &Engine, client: &HarnessClient, id: u16) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id)
+        .as_int()
+}
+
+/// Varps 1109-1113 as (obj, quantity, price, looked at, kind).
+fn page(engine: &Engine, client: &HarnessClient) -> (i32, i32, i32, i32, i32) {
+    (
+        var(engine, client, OBJ),
+        var(engine, client, COUNT),
+        var(engine, client, PRICE),
+        var(engine, client, LOOKED_AT),
+        var(engine, client, KIND),
+    )
+}
+
+/// How many of `obj` the backpack holds.
+fn held(engine: &Engine, client: &HarnessClient, obj: u16) -> i32 {
+    let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&backpack)
+        .unwrap()
+        .total(rs_ver::TypeId::new(obj)) as i32
+}
+
+fn game_messages(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
+    HarnessClient::game_messages(packets)
+        .into_iter()
+        .map(|(_, text)| text)
+        .collect()
+}
+
+/// Clientscripts, by their cache ids (clientscript.pack).
+const MESLAYER_MODE7: i32 = 108;
+const INTERFACE_INV_INIT_BIG: i32 = 150;
+const OBJDIALOG_RESET: i32 = 570;
+
+/// The texts of every RUNCLIENTSCRIPT `id` sent.
+fn script_texts(packets: &[(u16, Vec<u8>)], id: i32) -> Vec<String> {
+    server::scripts(packets)
+        .into_iter()
+        .filter(|(script, _)| *script == id)
+        .flat_map(|(_, args)| {
+            args.into_iter().filter_map(|arg| match arg {
+                server::Arg::Str(s) => Some(s),
+                _ => None,
+            })
+        })
+        .collect()
+}
+
+fn buying_coal() -> StockSlot {
+    StockSlot {
+        offer: Some(StockOffer {
+            state: status::IN_PROGRESS,
+            obj: COAL,
+            price: 200,
+            count: 100,
+            completed_count: 30,
+            completed_gold: 6_000,
+            seq: 9,
+        }),
+        collect: [Some((COAL, 30)), None],
+    }
+}
+
+/// Buy opens 2011's item search; the obj picked comes with its guide price;
+/// Confirm takes the coins, places the offer and goes back to the summary.
+/// The box is being submitted (status 1) for a tick, then trades (status 2),
+/// and the save carries it.
+#[test]
+fn a_buy_offer_takes_the_coins_and_trades_from_the_next_tick() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(engine, "gebuy", true, &[(COINS, 10_000)], &[]);
+
+        let packets = click(engine, &mut client, "choosebuy0", 1);
+        assert_eq!(
+            page(engine, &client),
+            (-1, 0, 1, 0, 0),
+            "a new buy offer in box 1"
+        );
+        assert_eq!(
+            script_texts(&packets, OBJDIALOG_RESET),
+            ["Grand Exchange Item Search"]
+        );
+        let search = server::subs(&packets);
+        assert!(
+            search.contains(&(iface("objdialog"), com("chattop:mes_layer_large"))),
+            "the search fills the chatbox's large message layer; opened {search:?}"
+        );
+
+        let packets = pick(engine, &mut client, COAL);
+        assert_eq!(var(engine, &client, GUIDE), COAL_GUIDE);
+        assert_eq!(page(engine, &client), (COAL as i32, 0, COAL_GUIDE, 0, 0));
+        let desc = com("stockmarket:offeritem_desc");
+        assert!(
+            server::settexts(&packets)
+                .iter()
+                .any(|(c, t)| *c == desc && !t.is_empty()),
+            "the page shows coal's examine text"
+        );
+
+        click(engine, &mut client, "offercount_10", 1);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert!(
+            game_messages(&packets).is_empty(),
+            "no chat message on confirm"
+        );
+        assert_eq!(held(engine, &client, COINS), 10_000 - 10 * COAL_GUIDE);
+        assert_eq!(
+            page(engine, &client),
+            (-1, 10, COAL_GUIDE, -1, -1),
+            "the summary"
+        );
+        let placed = engine.harness_stockmarket(client.pid)[0]
+            .offer
+            .expect("an offer");
+        assert_eq!(
+            (
+                placed.state,
+                placed.obj,
+                placed.count,
+                placed.price,
+                placed.completed_count
+            ),
+            (status::ADDING, COAL, 10, COAL_GUIDE, 0),
+            "submitting"
+        );
+        let sent = server::stockmarket_slots(&packets);
+        assert!(
+            sent.iter()
+                .any(|s| s.slot == 0 && s.offer.is_some_and(|o| o.flags == 1)),
+            "box 1 sent as submitting; sent {sent:?}"
+        );
+
+        let packets = ticks(engine, &mut client, 1);
+        let trading = engine.harness_stockmarket(client.pid)[0].offer.unwrap();
+        assert_eq!(trading.state, status::IN_PROGRESS, "trading a tick later");
+        let sent = server::stockmarket_slots(&packets);
+        assert!(
+            sent.iter()
+                .any(|s| s.slot == 0 && s.offer.is_some_and(|o| o.flags == 2)),
+            "box 1 sent as trading; sent {sent:?}"
+        );
+        let (row, file) = engine.harness_saved_stockmarket(client.pid).unwrap();
+        assert_eq!(row[0].offer.unwrap().state, status::IN_PROGRESS);
+        assert_eq!(file[0].offer.unwrap().state, status::IN_PROGRESS);
+        no_script_errors(engine);
+    });
+}
+
+/// Sell shows the backpack beside the window with one option, Offer. An
+/// offered note gives its obj, the stack's quantity and the guide price; ALL
+/// counts the objs and their notes; Confirm takes the objs, then the notes,
+/// and closes the backpack panel.
+#[test]
+fn a_sell_offer_takes_the_objs_then_their_notes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let held_at_start = [(COAL, 1), (COAL, 1), (COAL, 1), (NOTED_COAL, 5)];
+        let mut client = exchange(engine, "gesell", true, &held_at_start, &[]);
+
+        let packets = click(engine, &mut client, "choosesell1", 1);
+        assert_eq!(
+            page(engine, &client),
+            (-1, 0, 1, 1, 1),
+            "a new sell offer in box 2"
+        );
+        let side_parent = server::subs(&packets)
+            .into_iter()
+            .find(|&(sub, _)| sub == iface("stockside"))
+            .map(|(_, parent)| parent)
+            .expect("the backpack panel opens");
+        let side = com("stockside:inventory_layer");
+        assert!(
+            server::events(&packets)
+                .iter()
+                .any(|&(c, from, to, events)| c == side
+                    && (from, to) == (0, 27)
+                    && events & 0x2 != 0),
+            "its 28 objs have op1"
+        );
+        assert_eq!(
+            script_texts(&packets, INTERFACE_INV_INIT_BIG),
+            ["Offer", "", "", "", "", "", "", "", ""],
+            "one option, Offer"
+        );
+
+        client.if_button(1, side, 3, rs_ver::TypeId::new(NOTED_COAL));
+        ticks(engine, &mut client, 1);
+        assert_eq!(page(engine, &client), (COAL as i32, 5, COAL_GUIDE, 1, 1));
+
+        click(engine, &mut client, "offercount_1000", 1);
+        assert_eq!(var(engine, &client, COUNT), 8, "ALL: 3 coal and 5 noted");
+
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert_eq!(held(engine, &client, COAL), 0);
+        assert_eq!(held(engine, &client, NOTED_COAL), 0);
+        let placed = engine.harness_stockmarket(client.pid)[1]
+            .offer
+            .expect("an offer");
+        assert_eq!(
+            (placed.state, placed.obj, placed.count, placed.price),
+            (status::ADDING | SELL, COAL, 8, COAL_GUIDE)
+        );
+        assert_eq!(
+            page(engine, &client),
+            (-1, 8, COAL_GUIDE, -1, -1),
+            "the summary"
+        );
+        let closed = server::closes(&packets);
+        assert!(
+            closed.contains(&side_parent),
+            "the backpack panel ({side_parent}) closes; closed {closed:?}"
+        );
+        no_script_errors(engine);
+    });
+}
+
+/// Coins are not on the exchange: offering them is refused.
+#[test]
+fn coins_cannot_be_offered() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(engine, "gecoins", true, &[(COINS, 500)], &[]);
+        click(engine, &mut client, "choosesell0", 1);
+        client.if_button(
+            1,
+            com("stockside:inventory_layer"),
+            0,
+            rs_ver::TypeId::new(COINS),
+        );
+        let packets = ticks(engine, &mut client, 1);
+        assert_eq!(
+            game_messages(&packets),
+            ["You can't trade that item on the Grand Exchange."]
+        );
+        assert_eq!(var(engine, &client, OBJ), -1, "no obj chosen");
+        no_script_errors(engine);
+    });
+}
+
+/// Confirm with no obj chosen, or a buy without the coins, places nothing.
+#[test]
+fn an_offer_needs_an_obj_and_the_coins() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(engine, "genocoins", true, &[(COINS, 100)], &[]);
+        click(engine, &mut client, "choosesell0", 1);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert_eq!(game_messages(&packets), ["You must choose an item first."]);
+        click(engine, &mut client, "backbutton", 1);
+
+        click(engine, &mut client, "choosebuy0", 1);
+        pick(engine, &mut client, COAL);
+        click(engine, &mut client, "offercount_1", 1);
+        let packets = click(engine, &mut client, "makeofferbutton", 1);
+        assert_eq!(
+            game_messages(&packets),
+            ["You do not have enough coins in your inventory to cover the offer."]
+        );
+        assert_eq!(held(engine, &client, COINS), 100, "nothing taken");
+        assert!(engine.harness_stockmarket(client.pid)[0].is_empty());
+        assert_eq!(page(engine, &client).3, 0, "still on the offer's page");
+        no_script_errors(engine);
+    });
+}
+
+/// Abort, from a box's op2 or the offer's page: 2011's message, the offer
+/// finished, and what it had not traded in its box: a sell's objs, a buy's
+/// coins at its price. A finished offer cannot be aborted again.
+#[test]
+fn an_aborted_offers_rest_goes_to_its_box() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let slots = [(1, selling_coal()), (2, buying_coal())];
+        let mut client = exchange(engine, "geabort", true, &[], &slots);
+
+        let packets = click(engine, &mut client, "offersummary1", 2);
+        assert_eq!(game_messages(&packets), [ABORT_ACK]);
+        let sell = engine.harness_stockmarket(client.pid)[1];
+        assert_eq!(sell.offer.unwrap().state, status::FINISHED | SELL);
+        assert_eq!(sell.collect, [Some((COINS, 91_200)), Some((COAL, 600))]);
+
+        let packets = click(engine, &mut client, "offersummary1", 2);
+        assert!(game_messages(&packets).is_empty(), "finished: no abort");
+
+        click(engine, &mut client, "offersummary2", 1);
+        assert_eq!(page(engine, &client).3, 2, "box 3's page");
+        assert_eq!(
+            var(engine, &client, OBJ),
+            COAL as i32,
+            "its obj, for its details"
+        );
+        let packets = click(engine, &mut client, "offerabort", 1);
+        assert_eq!(game_messages(&packets), [ABORT_ACK]);
+        let buy = engine.harness_stockmarket(client.pid)[2];
+        assert_eq!(buy.offer.unwrap().state, status::FINISHED);
+        assert_eq!(buy.collect, [Some((COAL, 30)), Some((COINS, 70 * 200))]);
+        assert_eq!(page(engine, &client).3, 2, "the page stays open");
+        no_script_errors(engine);
+    });
+}
+
+/// The quantity and price buttons, as 2011's client's own scripts change
+/// them (stock_offercount_*, stock_offerprice_*, script4112).
+#[test]
+fn the_quantity_and_price_buttons_do_what_2011s_client_does() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(engine, "gebuttons", true, &[], &[]);
+        click(engine, &mut client, "choosebuy0", 1);
+        pick(engine, &mut client, COAL);
+
+        let count = |engine: &mut Engine, client: &mut HarnessClient, name: &str| {
+            click(engine, client, name, 1);
+            var(engine, client, COUNT)
+        };
+        assert_eq!(
+            count(engine, &mut client, "offercount_minus"),
+            0,
+            "not under 0"
+        );
+        assert_eq!(count(engine, &mut client, "offercount_plus"), 1);
+        assert_eq!(count(engine, &mut client, "offercount_1"), 2);
+        assert_eq!(count(engine, &mut client, "offercount_10"), 12);
+        assert_eq!(count(engine, &mut client, "offercount_100"), 112);
+        assert_eq!(count(engine, &mut client, "offercount_1000"), 1112);
+        assert_eq!(count(engine, &mut client, "offercount_minus"), 1111);
+
+        let price = |engine: &mut Engine, client: &mut HarnessClient, name: &str| {
+            click(engine, client, name, 1);
+            var(engine, client, PRICE)
+        };
+        assert_eq!(price(engine, &mut client, "offerprice_plus"), 215);
+        assert_eq!(price(engine, &mut client, "offerprice_minus"), 214);
+        assert_eq!(
+            price(engine, &mut client, "offerprice_bigraise"),
+            224,
+            "214 * 105%"
+        );
+        assert_eq!(
+            price(engine, &mut client, "offerprice_bigdecrease"),
+            212,
+            "224 * 95%"
+        );
+        assert_eq!(price(engine, &mut client, "offerprice_market"), COAL_GUIDE);
+
+        // A price of 1 gp: -5% leaves it, -1 too; +5% of 1 is still 1, so 2.
+        let packets = click(engine, &mut client, "offerprice_set", 1);
+        assert_eq!(
+            script_texts(&packets, MESLAYER_MODE7),
+            ["Enter the price you wish to buy for:"],
+            "2011's prompt, sent once"
+        );
+        client.resume_p_countdialog(1);
+        ticks(engine, &mut client, 1);
+        assert_eq!(var(engine, &client, PRICE), 1);
+        assert_eq!(price(engine, &mut client, "offerprice_bigdecrease"), 1);
+        assert_eq!(price(engine, &mut client, "offerprice_minus"), 1);
+        assert_eq!(price(engine, &mut client, "offerprice_bigraise"), 2);
+
+        // "Edit Quantity": the count dialog's own prompt.
+        let packets = click(engine, &mut client, "offercount_set", 1);
+        assert_eq!(script_texts(&packets, MESLAYER_MODE7), ["Enter amount:"]);
+        client.resume_p_countdialog(25);
+        ticks(engine, &mut client, 1);
+        assert_eq!(var(engine, &client, COUNT), 25);
+
+        // A sell's 1, 10 and 100 set the quantity.
+        click(engine, &mut client, "backbutton", 1);
+        assert_eq!(page(engine, &client).3, -1, "back to the summary");
+        click(engine, &mut client, "choosesell0", 1);
+        assert_eq!(count(engine, &mut client, "offercount_100"), 100);
+        assert_eq!(count(engine, &mut client, "offercount_10"), 10);
+        assert_eq!(count(engine, &mut client, "offercount_1"), 1);
+        // No obj yet: the price buttons do nothing.
+        let packets = click(engine, &mut client, "offerprice_set", 1);
+        assert!(
+            script_texts(&packets, MESLAYER_MODE7).is_empty(),
+            "no obj chosen: no price to set"
+        );
+        click(engine, &mut client, "offerprice_plus", 1);
+        assert_eq!(var(engine, &client, PRICE), 1);
+        no_script_errors(engine);
+    });
+}
+
+/// A free player has two boxes: Buy and Sell on boxes 3-6 do nothing.
+#[test]
+fn a_free_player_has_two_boxes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = exchange(engine, "gefree", false, &[], &[]);
+        for name in ["choosebuy2", "choosesell5"] {
+            click(engine, &mut client, name, 1);
+            assert_eq!(page(engine, &client).3, -1, "{name}: still the summary");
+        }
+        click(engine, &mut client, "choosebuy1", 1);
+        assert_eq!(page(engine, &client).3, 1, "box 2 is a free player's");
+
+        let mut member = exchange(engine, "gemember", true, &[], &[]);
+        click(engine, &mut member, "choosesell5", 1);
+        assert_eq!(page(engine, &member).3, 5, "a member's sixth box");
+        no_script_errors(engine);
     });
 }
