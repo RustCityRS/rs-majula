@@ -165,9 +165,8 @@ if (p_finduid(uid) = true) {
 }
 
 // 289's player/scripts/equip.rs2, line for line (a bank deposit of worn items
-// runs it). The sled and Castle Wars standard effects wait for Troll Romance
-// and Castle Wars, which this branch has not ported: %wearing_sled and
-// ~castlewars_flag_drop do not exist here yet.
+// runs it). The Castle Wars standard effect waits for Castle Wars, which 647
+// has not ported: ~castlewars_flag_drop does not exist in 647 yet.
 [proc,unequip_effect](obj $obj, int $update_all)
 if($obj = elemental_shield & inv_getobj(worn, ^wearpos_lhand) = null) {
     sound_synth(shield_appear, 1, 0);
@@ -185,9 +184,9 @@ if(oc_category($obj) = mm_greegree) {
     sound_synth(~mm_greegree_sound($obj, true), 0, 0);
     if_settab(magic, ^tab_magic);
 }
-// if($obj = trollromance_toboggon_waxed) {
-//     %wearing_sled = ^false;
-// }
+if($obj = trollromance_toboggon_waxed) {
+    %wearing_sled = ^false;
+}
 if($obj = mm_sigil) {
     cleartimer(teleport_mm_sigil);
 }
