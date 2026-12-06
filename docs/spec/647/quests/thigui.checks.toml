@@ -1,0 +1,111 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "fbaa94996a"
+result = "ok"
+detail = "cache quest:thigui (content/647/scripts/_unpack/all.quest:1074-1075) has questpoints=1. wiki Buyers and Cellars revid 524112, 2011-04-18 (before build 2011-05-23), line 87: '* 1 Quest Point'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki Buyers and Cellars revid 524112, 2011-04-18 (before build 2011-05-23): line 7 '| members = Yes' (infobox) and line 43 '|members = Yes' (quest details). Single source only: the cache block quest:thigui (all.quest:1074-1078) has no members key."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "d880e1d8fd"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23), line 44: '|requirements = None, but there will be further opportunities for those skilled in Thieving, Herblore and Agility.' Matches the claim verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "d0a62bc9c9"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23), lines 45-47: '|items =', '*Logs (can be acquired during quest)', '*Tinderbox (acquired during quest)'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "84382ecd95"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23), line 48: '|kills = None'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "ee530c3d9c"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23), line 39: '|start = Speak to [[Darren Lightfinger]] in his cellar north of [[Lumbridge]] [[furnace]].' Same text once links are stripped."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-starting-off"
+claim_hash = "451cb44354"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23): line 54 (start dialogue, pickpocket dummy, red circle), line 56 (Level 1 Thieving pickpocket until Level 5, 8 experience each), line 58 (talk to Darren, Golden chalice, Chief Thief Robin, blue circle), line 60 (61 Thieving, 2,000 experience from repeated dummy pickpockets)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-getting-the-chalice"
+claim_hash = "f0c372744b"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23): lines 63 (Robin, Father Urhney retrieved chalice from bank), 64-65 (Urhney's house in Lumbridge Swamp, he won't let you touch it), 66 (Robin gives tinderbox, light fire under window, green circle), 67 (Bronze Hatchet from Bob's Axes / logs from Lumbridge castle top level), 69 (light fire outside open window), 71 ('Fire! Fire!' option, quickly pickpocket for complex key), 73 ('Accursed kids...' means too late), 75 (someone else can light the fire)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-finishing-up"
+claim_hash = "dcdd9c3dba"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23): line 79 (open display case with key, get chalice), line 81 (use the Chalice on Darren, don't talk to him), line 83 (recognised as official guild member, Quest Complete)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "3902dbdcc4"
+result = "ok"
+detail = "wiki revid 524112, 2011-04-18 (before build 2011-05-23), line 88: '* Access to the [[Thieves' Guild]]' under Rewards."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "6055a51b58"
+result = "ok"
+detail = "wiki Buyers and Cellars revid 524112 (2011-04-18), full text line 89: \"Ability to develop the Thieves' Guild by completing the [[Capers]] miniquest\". Revid is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "fcd21a8236"
+result = "ok"
+detail = "wiki Buyers and Cellars revid 524112 (2011-04-18), full text line 90: \"3 [[Thieves' guild pamphlet]] (each granting 175 Thieving experience for a total of 525 experience)\". Revid is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "beda88b714"
+result = "ok"
+detail = "wiki Buyers and Cellars revid 524112 (2011-04-18), full text line 92: \"If players have at least 62 Thieving, ask [[Darren Lightfinger]] to let you try pickpocketing the training dummy again for an additional 2,000 Thieving experience.\" Same page's walkthrough note at line 60 says \"at least 61 Thieving\", so the wiki contradicts itself on the level; the rewards line matches the claim exactly. Revid is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "2f09395667"
+result = "ok"
+detail = "wiki Buyers and Cellars revid 524112 (2011-04-18), full text line 73: \"Note: If he says, \\\"Accursed kids, light a fire under my window? I'll teach them if I find them...\\\" you are too late.\" The quoted line matches the claim exactly. Revid is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
