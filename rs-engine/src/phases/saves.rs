@@ -304,6 +304,14 @@ impl Engine {
                     name,
                     result,
                 } => self.apply_display_name_result(user37, name, result),
+                #[cfg(all(since_647, before_742))]
+                DbResponse::Clan { user37, clan } => {
+                    if let Some(pid) = self.find_pid_by_user37(user37)
+                        && let Some(active) = self.player_list.get_mut(pid)
+                    {
+                        crate::social::set_clan_settings(active, clan.as_deref());
+                    }
+                }
                 #[cfg(since_647)]
                 DbResponse::MoreSuggestions {
                     user37,
