@@ -1,8 +1,9 @@
 // Father Aereck, in Lumbridge church (289's
 // area_lumbridge/scripts/father_aereck.rs2), on the reworked Restless Ghost.
 // The flow and lines are void-634's (FatherAereck.kt); 289's lines, where
-// they are the same, are noted. void-634's gravestone shop and ring blessing
-// after the quest are not 289's: they wait for the gravestone port.
+// they are the same, are noted. void-634's gravestone shop is on at the end of
+// the quest (gravestone/scripts/gravestone_shop.rs2); its ring blessing is not 289's
+// and waits for its port.
 
 [opnpc1,father_aereck]
 switch_int (%prieststart) {
@@ -116,10 +117,19 @@ if (inv_total(inv, ghostskull) > 0) {
 
 [label,father_aereck_completed]
 ~chatnpc("<p,happy>Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!");
-switch_int (~p_choice3("I'm looking for a new quest.", 1, "Who's Saradomin?", 2, "Nice place you've got here.", 3)) {
+// The gravestone option and its lines are void-634's (FatherAereck.kt); the fund is the
+// wiki's (Father Aereck, revid 531937: "All of the proceeds from purchasing gravestones goes
+// to Varrockian Guards' Widows & Orphans Fund"). Its place in the list is void's.
+switch_int (~p_choice4("Can you change my gravestone now?", 4, "I'm looking for a new quest.", 1, "Who's Saradomin?", 2, "Nice place you've got here.", 3)) {
     case 1 :
         ~chatplayer("<p,happy>I'm looking for a new quest.");
         ~chatnpc("<p,happy>Sorry, I only had the one quest.");
     case 2 : @father_aereck_whos_saradomin;
     case 3 : @father_aereck_nice_place;
+    case 4 : @father_aereck_gravestones;
 }
+
+[label,father_aereck_gravestones]
+~chatplayer("<p,quiz>Can you change my gravestone now?");
+~chatnpc("<p,happy>Certainly! All proceeds will be donated to the Varrockian Guards' Widows & Orphans Fund.");
+~gravestone_shop_open;

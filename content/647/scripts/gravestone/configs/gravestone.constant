@@ -1,0 +1,25 @@
+// A gravestone's life is its npc type's param 356 (gravestone_time), in ticks: cache 786
+// has 500 (5 minutes) to 1500 (15 minutes), the wiki's durations (Gravestone, revid 535305).
+
+// A gravestone "will become broken" one minute before collapse and "a collapsing
+// gravestone" 30 seconds before it (wiki, Gravestone, revid 535305).
+^gravestone_broken_ticks = 100
+^gravestone_collapsing_ticks = 50
+
+// "Repair: Allows a player to extend the longevity of the gravestone by up to five minutes."
+^gravestone_repair_ticks = 500
+// "Bless: ... extend the longevity of the gravestone by one hour"; a grave blessed just
+// after its death shows "another 59 minutes" (2011-01-04 recording, JGf7EHMVpPQ, 31s), so a
+// blessing sets the time left to an hour rather than adding one to it.
+^gravestone_bless_ticks = 6000
+
+// Prayer levels cache 786's skill guide gives (skill_advance_guide_entry_prayer: level 2
+// "Repair somebody else's gravestone", level 70 "Bless somebody else's gravestone").
+^gravestone_repair_prayer = 2
+^gravestone_bless_prayer = 70
+
+// One minute, in ticks.
+^gravestone_minute_ticks = 100
+
+// The types Father Aereck lists, as the bits of gravestone_transmit: types 1 to 3 (bits 0 to 2).
+^gravestone_church_types = 7
