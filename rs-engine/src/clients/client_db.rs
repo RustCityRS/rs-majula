@@ -159,6 +159,20 @@ pub enum DbRequest {
     LoadClan {
         user37: u64,
     },
+    /// Rev-647: a change to the player's clan they asked for in Clan Settings.
+    #[cfg(all(since_647, before_742))]
+    ClanEdit {
+        user37: u64,
+        edit: rs_db::ClanEdit,
+    },
+    /// Rev-647: the player accepted an invitation to a clan, by the clanmate
+    /// who sent it.
+    #[cfg(all(since_647, before_742))]
+    ClanJoin {
+        user37: u64,
+        clan: i64,
+        inviter: u64,
+    },
     /// Rev-647 `p_request_more_suggestions`: another batch of free names.
     #[cfg(since_647)]
     MoreSuggestions {
@@ -295,6 +309,13 @@ pub enum DbResponse {
     Clan {
         user37: u64,
         clan: Option<Box<rs_db::ClanRecord>>,
+    },
+    /// Rev-647: what a [`DbRequest::ClanEdit`] or [`DbRequest::ClanJoin`] of
+    /// the player came to.
+    #[cfg(all(since_647, before_742))]
+    ClanEdited {
+        user37: u64,
+        edited: Box<rs_db::ClanEdited>,
     },
     DbReady,
     DbDisconnected,
@@ -451,7 +472,9 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
         }
         // Nothing to tell: the client keeps no clan until the database is back.
         #[cfg(all(since_647, before_742))]
-        DbRequest::LoadClan { .. } => return,
+        DbRequest::LoadClan { .. } | DbRequest::ClanEdit { .. } | DbRequest::ClanJoin { .. } => {
+            return;
+        }
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
                 user37,
@@ -1068,6 +1091,20 @@ async fn run_requests(
             DbRequest::LoadClan { user37 } => {
                 let clan = db.clan_of(user37).await?.map(Box::new);
                 let _ = response_tx.send(DbResponse::Clan { user37, clan });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanEdit { user37, edit } => {
+                let edited = Box::new(db.clan_edit(user37, &edit).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanJoin {
+                user37,
+                clan,
+                inviter,
+            } => {
+                let edited = Box::new(db.clan_join(clan, inviter, user37).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
             }
             #[cfg(since_647)]
             DbRequest::MoreSuggestions { user37 } => {
