@@ -208,13 +208,7 @@ if (random($chance) = ^true) {
     // counts what ~givexp pays (player/scripts/xp.rs2).
     ~givexp(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
-    // Task 112 "Hi Ho, Silver" (Lumbridge and Draynor, "Mine some silver from the mining spot north
-    // of Al Kharid"; its var is varplayerbit_5001, as task_done reads it). 2011's wiki (Exhausted
-    // silver rock, rev 531296) says mining this rock for the first time counts towards it.
-    if (loc_type = loc_2311 & %varplayerbit_5001 = 0) {
-        %varplayerbit_5001 = 1;
-        ~task_complete(112);
-    }
+    ~task_lumbridge_ore_mined($output, loc_coord);
     return;
 }
 p_oploc(3);
@@ -252,6 +246,7 @@ if (random($chance) = ^true) {
     inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
     ~givexp(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
+    ~task_lumbridge_ore_mined(db_getfield($data, mining_table:rock_output, 0), loc_coord);
     return;
 }
 p_oploc(3);

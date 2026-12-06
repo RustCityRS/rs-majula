@@ -1465,13 +1465,16 @@ data=bar,steel_bar
 data=bar_amount,1
 data=slot,smithing_new:smith_studs_pic,smithing_new:smith_studs_name,smithing_new:smith_studs_bars
 
+// 2011's fifteen nails a bar: the 2011 wiki's Nails, rev 544858 (2011-05-12), "Each bar yields
+// 15 nails" (289 made two). The message's "fifteen nails" follows this table's own wording for
+// its fifteens ("fifteen arrow heads"); no 2011 source found for the line itself.
 [nails]
 table=smithing
 data=ifproduct,nails
 data=product,nails
-data=product_amount,2
+data=product_amount,15
 data=levelrequired,34
-data=end_message,two nails
+data=end_message,fifteen nails
 data=levelfailmessage,Nails
 data=bar,steel_bar
 data=bar_amount,1
