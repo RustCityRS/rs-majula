@@ -34,6 +34,12 @@ use rs_test::talk::{converse, converse_until, talk_to};
 use rs_ver::TypeId;
 use rs_vm::subject::ScriptSubject;
 
+/// Whether this suite's worlds are members' worlds. `ufoundations_free.rs` runs the suite again on a
+/// free-to-play world, as World 1 runs (`--members false`): there this file is a module, and
+/// `crate::MEMBERS` is that binary's.
+#[allow(dead_code)]
+const MEMBERS: bool = true;
+
 /// Square 57_77's south-west tile.
 const SQUARE: (u16, u16) = (57 * 64, 77 * 64);
 const NONE: i32 = 0xFFFF;
@@ -424,7 +430,7 @@ const HINT_RING: u16 = 40497;
 /// random hair and hair colour.
 #[test]
 fn character_creation_grids_pick_by_the_slot_clicked() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_designer").expect("login");
         cycles(engine, &mut client, 3);
@@ -463,7 +469,7 @@ fn character_creation_grids_pick_by_the_slot_clicked() {
 
 #[test]
 fn character_creation_starts_unstable_foundations_in_the_cellar() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_newcomer").expect("login");
         engine.cycle();
@@ -1197,7 +1203,7 @@ fn at_stage(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
 /// (4KO2h2xPtdM @60-96, refs GAPS 19).
 #[test]
 fn the_squires_gear_and_the_goblin() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_gear", 10);
         let origin = cellar_origin(engine);
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
@@ -1422,7 +1428,7 @@ fn the_squires_gear_and_the_goblin() {
 /// ramp.
 #[test]
 fn sir_vants_plan_the_meat_and_the_ramp() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_plan", 45);
         let origin = cellar_origin(engine);
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
@@ -1717,7 +1723,7 @@ fn said(texts: &[String], needle: &str) -> bool {
 /// Build plan stage 7: the meat in the bowl and the sleep cutscene (4KO2h2xPtdM @190-237).
 #[test]
 fn the_dragon_is_put_to_sleep() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_sleep", 80);
         let origin = player_origin(engine, &client);
         // A login at 80 finds Sir Vant keeping the dragon's attention (8852).
@@ -1961,7 +1967,7 @@ fn the_dragon_is_put_to_sleep() {
 /// collapse to Roddeck (4KO2h2xPtdM @289-427).
 #[test]
 fn the_pillars_burn_and_the_roof_comes_down() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_pillars", 93);
         let origin = player_origin(engine, &client);
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
@@ -2299,7 +2305,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
 #[cfg(before_742)]
 #[test]
 fn the_way_out_to_lumbridge() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_exit", 120);
         let origin = player_origin(engine, &client);
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
@@ -2723,7 +2729,7 @@ fn walk_to(client: &mut HarnessClient, x: u16, z: u16) {
 #[cfg(before_742)]
 #[test]
 fn explorer_jacks_house_and_the_door_out() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, (dx, dz)) = house_login(engine, "uf_house");
         let at = |x: u16, z: u16| ((i32::from(x) + dx) as u16, (i32::from(z) + dz) as u16);
         assert_eq!(varpbit_named(engine, &client, "tutorial3_postquest"), 0);
@@ -2816,7 +2822,7 @@ fn explorer_jacks_house_and_the_door_out() {
 /// did at the door then, no recording shows).
 #[test]
 fn explorer_jack_wants_a_word_first() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, (dx, dz)) = house_login(engine, "uf_house_early");
         let at = |x: u16, z: u16| ((i32::from(x) + dx) as u16, (i32::from(z) + dz) as u16);
         let (x, z) = at(3204, 3246);
@@ -2848,7 +2854,7 @@ fn explorer_jack_wants_a_word_first() {
 #[test]
 fn the_tutorials_state_outlives_a_logout() {
     use rs_pack::cache::varp::VarPlayerScope;
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine
             .harness_login_returning("uf_long_done")
@@ -2886,7 +2892,7 @@ fn the_tutorials_state_outlives_a_logout() {
 /// @479.9-516, @574-576).
 #[test]
 fn the_books_the_cabbage_and_the_drop_hint() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_shelf", 135);
         let origin = player_origin(engine, &client);
         let diary = obj_id(engine, "tutorial3_diary");
@@ -2974,7 +2980,7 @@ fn the_books_the_cabbage_and_the_drop_hint() {
         converse(engine, &mut client, &[], 60);
         assert!(slot_of(engine, &client, diary.g2()).is_none(), "dropped");
         let here = engine.harness_player(client.pid).unwrap().pathing.coord;
-        crate::take(&mut client, diary.g2(), here.x(), here.z());
+        self::take(&mut client, diary.g2(), here.x(), here.z());
         let back = cycles(engine, &mut client, 3);
         assert!(
             HarnessClient::game_messages(&back)
@@ -3019,7 +3025,7 @@ fn walkable_from(origin: (u16, u16), start: (u16, u16)) -> std::collections::Has
 /// the rocks in the damaged wall in ~8 s with no climb; then through the hole and up the ladder.
 #[test]
 fn the_way_out_is_walkable_from_roddeck() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let client = at_stage(engine, "uf_route", 120);
         let origin = player_origin(engine, &client);
         let seen = walkable_from(origin, (31, 32));
@@ -3083,7 +3089,7 @@ fn until_box(
 /// A login once through the hole finds Sir Vant and Roddeck where they followed to.
 #[test]
 fn through_the_hole_sir_vant_and_roddeck_wait_in_the_kitchen() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let client = at_stage(engine, "uf_follow_in", 170);
         let origin = player_origin(engine, &client);
         assert_eq!(
@@ -3099,7 +3105,7 @@ fn through_the_hole_sir_vant_and_roddeck_wait_in_the_kitchen() {
 /// brings them to.
 #[test]
 fn the_roots_way_out_brings_them_through_too() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_roots", 150);
         set_varpbit(engine, &client, "tutorial3_tool", 2);
         engine
@@ -3190,7 +3196,7 @@ fn the_roots_way_out_brings_them_through_too() {
 /// Sir Vant's s018 (first E4MP65bl3sI 2011-01-15 @312), with the meat kept.
 #[test]
 fn walking_off_the_plans_last_line_still_opens_the_quest_list() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_walk_plan", 45);
         talk_to(
             &mut client,
@@ -3240,12 +3246,91 @@ fn walking_off_the_plans_last_line_still_opens_the_quest_list() {
     });
 }
 
+/// The Task System panel's advice ("This bar shows you six Tasks you can do nearby...",
+/// task_side:advice_layer 1056:171) closes. The client shows it (cs2 3973, each time varc 1428
+/// arrives, while varc 1421 is 0), and it sat over the panel at "Check your Quest Journal" (step
+/// 50) with its Close doing nothing (majula-bot on world1). Cache 786's Close (1056:174) has no
+/// client script, only a transmitted op 1, so the server hides it; "Do not show this again"
+/// (1056:173) is the client's (cs2 4011 flips varc 1421) and changes nothing on the server. With
+/// the advice gone the quest tab still opens the journal. 742's panel has no such advice.
+#[cfg(before_742)]
+#[test]
+fn the_task_panels_advice_closes() {
+    runner::on_loaded_engine(|engine| {
+        // Step 50 as play reaches it: Sir Vant's plan, its last line walked off.
+        let mut client = at_stage(engine, "uf_advice", 45);
+        talk_to(
+            &mut client,
+            npc_nid(engine, "tutorial3_knight_waitingforbattle"),
+        );
+        converse_until(
+            engine,
+            &mut client,
+            "Once you've got the drugged meat you'll need to climb over the wall next to me.",
+            300,
+        );
+        walk_near(engine, &mut client);
+        cycles(engine, &mut client, 4);
+        assert_eq!(progress(engine, &client), 50, "Check your Quest Journal");
+        assert_eq!(
+            varpbit(engine, &client, FLASH_SIDE),
+            4,
+            "the quest tab's arrow"
+        );
+        assert!(is_open(engine, &client, TASK_SIDE), "the Task System panel");
+        let _ = engine.script_errors.take();
+        let advice = com("task_side:advice_layer");
+        let button = |client: &mut HarnessClient, name: &str, slot: i32| {
+            client.if_button(1, com(name), slot as u16, TypeId::NULL);
+        };
+
+        button(&mut client, "task_side:advice_toggle", NONE);
+        let toggled = cycles(engine, &mut client, 2);
+        assert_eq!(
+            server::hides(&toggled)
+                .into_iter()
+                .find(|(c, _)| *c == advice),
+            None,
+            "the tick alone leaves the advice up"
+        );
+
+        button(&mut client, "task_side:advice_close", NONE);
+        let closed = cycles(engine, &mut client, 2);
+        assert!(
+            !sent_text(&closed, "No trigger"),
+            "Close has a server trigger"
+        );
+        assert_eq!(
+            server::hides(&closed)
+                .into_iter()
+                .rfind(|(c, _)| *c == advice),
+            Some((advice, true)),
+            "Close hides the advice"
+        );
+        let errors: Vec<String> = engine
+            .script_errors
+            .take()
+            .into_iter()
+            .map(|e| format!("{e:?}"))
+            .collect();
+        assert!(errors.is_empty(), "{errors:?}");
+
+        // The tutorial's step: the quest tab at its arrow, then Unstable Foundations' row.
+        button(&mut client, "toplevel:stone3", NONE);
+        cycles(engine, &mut client, 2);
+        assert_eq!(progress(engine, &client), 55, "the quest list opened");
+        button(&mut client, "questlist_v4:quests", 147);
+        cycles(engine, &mut client, 3);
+        assert_eq!(progress(engine, &client), 60, "the journal opened");
+    });
+}
+
 /// The level's box (s068) comes once: a click on the floor at it still brings Roddeck's word and
 /// the Task tab on Breaking Through. And a wielded pickaxe goes back to Roddeck as one in the pack
 /// does.
 #[test]
 fn walking_off_the_level_box_still_reaches_roddecks_word() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_walk_level", 135);
         let origin = player_origin(engine, &client);
         let pickaxe = obj_id(engine, "bronze_pickaxe");
@@ -3325,7 +3410,7 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
 /// is a plain layer): each one's ending still runs. The dragon's s003 and the sleep's s020.
 #[test]
 fn walking_off_a_cutscenes_line_still_ends_the_cutscene() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_walk_dragon", 7);
         talk_to(
             &mut client,
@@ -3371,7 +3456,7 @@ fn walking_off_a_cutscenes_line_still_ends_the_cutscene() {
 /// for the kit, and Sabotage! still completes.
 #[test]
 fn walking_off_its_burning_still_brings_the_roof_down() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_walk_fire", 115);
         set_varpbit(engine, &client, "tutorial3_leftpillar", 3);
         set_varpbit(engine, &client, "tutorial3_rightpillar", 3);
