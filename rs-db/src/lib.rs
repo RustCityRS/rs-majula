@@ -43,6 +43,7 @@ macro_rules! live {
 
 mod account;
 mod appeal;
+mod clan;
 mod device;
 mod economy;
 mod hiscores;
@@ -70,6 +71,7 @@ mod world;
 
 pub use account::{Account, AccountDeleted, AccountLogin};
 pub use appeal::{AppealFiled, AppealLogin, AppealRecord, NewAppeal};
+pub use clan::{ClanFounded, ClanMember, ClanRecord, ClanVar, RANK_OWNER};
 pub use device::{DeviceCheck, software_graphics};
 pub use economy::{
     GraphAccount, ItemHolder, ItemSource, ItemTotal, TopReceiver, TraceStep, TradeEdge, TradeGraph,
