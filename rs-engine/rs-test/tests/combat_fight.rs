@@ -26,7 +26,7 @@ use std::fs;
 const COW: u16 = 12362;
 const ATTACK: usize = 0;
 const HITPOINTS: usize = 3;
-/// 2011's xp counter (varp 1801): `~givexp` adds ten to it for each xp it pays.
+/// 2011's xp counter (varp 1801): the engine adds what a stat is paid, in tenths of xp.
 #[cfg(since_647)]
 const XP_COUNTER: u16 = 1801;
 const COW_LIFE_POINTS: u16 = 80;
@@ -98,14 +98,14 @@ fn a_fight_runs_on_life_points() {
         );
         let gained = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK] - xp;
         assert_eq!(gained, dealt as i32 * 4, "4 tenths of xp per life point");
-        // 2011's xp counter (varp 1801) counts both, ten for each xp `~givexp` pays.
+        // 2011's xp counter (varp 1801) counts both, as many tenths as the stats took.
         let player = engine.harness_player(client.pid).unwrap();
         let hp_gained = player.stats.xp[HITPOINTS] - hp_xp;
         assert!(hp_gained > 0, "Constitution xp for the hit");
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counter,
-            (gained + hp_gained) * 10,
+            gained + hp_gained,
             "2011's xp counter counts the fight's xp"
         );
     });

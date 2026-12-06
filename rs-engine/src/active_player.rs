@@ -4003,6 +4003,29 @@ impl ActivePlayer {
         true
     }
 
+    /// Adds experience a stat was just paid to the XP counter orb (varp `xp_counter`).
+    ///
+    /// The counter holds tenths of xp, as the engine's stat xp does, and the client shows it
+    /// divided by ten (clientscript 517), so the amount is added as it is. It stops at the
+    /// largest int, past which the orb reads "Lots!". A cache with no such varp has no
+    /// counter, and nothing is counted.
+    #[cfg(since_647)]
+    pub fn count_xp(&mut self, xp: i32) {
+        if xp <= 0 {
+            return;
+        }
+        let Some(varp) = engine().varps().get_by_debugname("xp_counter") else {
+            return;
+        };
+        let id = varp.id.g2();
+        let counted = self.player.vars.get(id).as_int().saturating_add(xp);
+        self.set_varp(
+            id,
+            VarValue::from_int(varp.var_type, counted),
+            varp.transmit,
+        );
+    }
+
     /// Reads a varpbit: its bit range out of the base varp.
     #[cfg(since_254)]
     pub fn varpbit(&self, varpbit: &VarpBitType) -> i32 {

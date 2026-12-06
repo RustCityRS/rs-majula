@@ -149,7 +149,7 @@ fn lumbridge_s_furnace_smelts_a_bronze_bar() {
         assert_eq!(backpack.total(copper) + backpack.total(tin), 0);
         assert_eq!(player.stats.xp[SMITHING] - xp, 62, "6.2 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 620);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 62);
         assert_eq!(
             said,
             [
@@ -308,7 +308,7 @@ fn make_1_smiths_a_bronze_dagger_and_make_all_the_rest() {
         assert_eq!(backpack.total(bronze), 2);
         assert_eq!(player.stats.xp[SMITHING] - xp, 125, "12.5 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 1250);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 125);
         assert_eq!(said, ["You hammer the bronze and make a dagger."]);
         assert!(!player.is_interface_open(300), "the interface closes");
 
