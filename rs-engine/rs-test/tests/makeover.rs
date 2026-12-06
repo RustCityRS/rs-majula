@@ -533,3 +533,46 @@ fn thessalia_still_trades() {
         );
     });
 }
+
+/// The gender change moves each 2011 kit to its place in the other gender's list (cache enums 2338/2341 hair,
+/// 690/1591 top, 711/693 sleeves, 749/751 wrists, 1586/1607 legs, 1136/1137 shoes), so the player keeps a
+/// head; a woman has no jaw and a man comes back clean shaven (enum_703 0, idkit_14).
+#[test]
+fn the_gender_change_keeps_the_head_and_moves_each_kit_to_the_other_list() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "make_over_mage_2676",
+            "mageswap",
+            &[("coins", 7000)],
+            false,
+            3,
+        );
+        // Each kit third in its man's list; the beard is enum_3307's third.
+        engine.harness_player_mut(client.pid).unwrap().body = [2, 98, 459, 106, 84, 623, 429];
+        engine.cycle();
+        client.packets();
+        talk_to_mage(engine, &mut client, nid);
+        click(&mut client, "makeover_mage:choosefemale");
+        click(&mut client, "makeover_mage:confirm");
+        talk::converse(engine, &mut client, &[], 40);
+        let p = engine.harness_player(client.pid).unwrap();
+        assert_eq!(p.gender, 1, "now a woman");
+        assert_eq!(
+            p.body,
+            [47, -1, 568, 148, 127, 478, 541],
+            "each kit third in the woman's list, no jaw"
+        );
+        talk_to_mage(engine, &mut client, nid);
+        click(&mut client, "makeover_mage:choosemale");
+        click(&mut client, "makeover_mage:confirm");
+        talk::converse(engine, &mut client, &[], 40);
+        let p = engine.harness_player(client.pid).unwrap();
+        assert_eq!(p.gender, 0, "a man again");
+        assert_eq!(
+            p.body,
+            [2, 14, 459, 106, 84, 623, 429],
+            "back to the man's kits, clean shaven"
+        );
+    });
+}

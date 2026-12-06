@@ -5,7 +5,7 @@
 // - he or she changes gender or skin colour for 3,000 coins or the makeover voucher, a flat fee for all the
 //   changes made;
 // - the options start on the player's current gender and skin colour;
-// - switching to male always leaves the player clean shaven (the engine's setgender does that);
+// - switching to male always leaves the player clean shaven;
 // - the voucher (cache obj rd_makeover_ticket, "I can exchange this for one free makeover with the makeover
 //   mage.") pays for the change instead of the coins. No source says which of the two is taken first when the
 //   player has both; the voucher is.
@@ -102,7 +102,7 @@ if (inv_total(inv, rd_makeover_ticket) > 0) {
     return;
 }
 if ($gender ! gender) {
-    setgender($gender);
+    ~makeover_mage_swap_gender($gender);
 }
 setskincolour($skin);
 buildappearance(worn);
@@ -125,3 +125,86 @@ switch_int(random(4)) {
     case 3 : ~chatnpc("<p,happy>Two arms... two legs... one head... it seems that spell finally worked okay!");
 }
 ~chatplayer("<p,confused>Uh... Thanks, I guess.");
+
+// The gender change. The engine's setgender only knows 289's kits, so every 2011 kit (hair, jaw, the
+// character-design tops...) becomes none, and the player is left without a head. Each part is moved here
+// instead, by its position in the cache's lists for each gender (cache 786; the lists Thessalia's and the
+// hairdresser's interfaces show): top enum_690/enum_1591, sleeves enum_711/enum_693, wrists enum_749/enum_751,
+// legs enum_1586/enum_1607, shoes enum_1136/enum_1137. A part that is not in its list (an outfit's own
+// sleeves, say) takes the first of the other list. Colours are kept.
+// Hair keeps its place in the other gender's list, as 2011's own character design does when its gender
+// button is pressed (clientscript playerdesign4_genderbutton: enum_3304 male, enum_3302 female, by
+// %character_creation_hair_style). A hairdresser style is looked up in the hairdresser's lists instead
+// (enum_2338 male, enum_2341 female); both are structs with the kit in param_788. No source says which hair the
+// Mage gives: keeping its place is Tyler's choice (2026-12-06).
+// Clean shaven (the wiki above) is the first beard, enum_703 0 (idkit_14, enum_2340 "Clean shaven"); a woman
+// has no beard (setgender leaves the jaw empty).
+[proc,makeover_mage_swap_gender](int $gender)
+buildappearance(worn);
+def_idkit $head = %playerdesign3_head;
+def_idkit $torso = %playerdesign3_torso;
+def_idkit $arms = %playerdesign3_arms;
+def_idkit $hands = %playerdesign3_hands;
+def_idkit $legs = %playerdesign3_legs;
+def_idkit $feet = %playerdesign3_feet;
+def_int $haircol = %playerdesign3_haircol;
+def_int $torsocol = %playerdesign3_torsocol;
+def_int $legscol = %playerdesign3_legscol;
+def_int $feetcol = %playerdesign3_feetcol;
+setgender($gender);
+if ($gender = 1) {
+    setidkit(~makeover_mage_hair_swap(enum_2338, enum_2341, enum_3304, enum_3302, $head), $haircol);
+    setidkit(~makeover_mage_kit_swap(enum_690, enum_1591, $torso), $torsocol);
+    setidkit(~makeover_mage_kit_swap(enum_711, enum_693, $arms), $torsocol);
+    setidkit(~makeover_mage_kit_swap(enum_749, enum_751, $hands), 0);
+    setidkit(~makeover_mage_kit_swap(enum_1586, enum_1607, $legs), $legscol);
+    setidkit(~makeover_mage_kit_swap(enum_1136, enum_1137, $feet), $feetcol);
+} else {
+    setidkit(~makeover_mage_hair_swap(enum_2341, enum_2338, enum_3302, enum_3304, $head), $haircol);
+    setidkit(enum(int, idkit, enum_703, 0), $haircol);
+    setidkit(~makeover_mage_kit_swap(enum_1591, enum_690, $torso), $torsocol);
+    setidkit(~makeover_mage_kit_swap(enum_693, enum_711, $arms), $torsocol);
+    setidkit(~makeover_mage_kit_swap(enum_751, enum_749, $hands), 0);
+    setidkit(~makeover_mage_kit_swap(enum_1607, enum_1586, $legs), $legscol);
+    setidkit(~makeover_mage_kit_swap(enum_1137, enum_1136, $feet), $feetcol);
+}
+
+// The kit at the same place in $to as $kit has in $from (the first of $to when $kit is not in $from, or
+// $to is shorter).
+[proc,makeover_mage_kit_swap](enum $from, enum $to, idkit $kit)(idkit)
+def_int $i = 0;
+def_int $count = enum_getoutputcount($from);
+while ($i < $count) {
+    if (enum(int, idkit, $from, $i) = $kit) {
+        if ($i < enum_getoutputcount($to)) {
+            return(enum(int, idkit, $to, $i));
+        }
+        return(enum(int, idkit, $to, 0));
+    }
+    $i = calc($i + 1);
+}
+return(enum(int, idkit, $to, 0));
+
+// The same for hair, whose lists hold structs (the kit in param_788): the hairdresser's lists first, then the
+// character design's; a style in neither takes the first of the hairdresser's other list.
+[proc,makeover_mage_hair_swap](enum $from, enum $to, enum $from_design, enum $to_design, idkit $kit)(idkit)
+def_int $i = ~makeover_mage_hair_index($from, $kit);
+if ($i ! -1 & $i < enum_getoutputcount($to)) {
+    return(struct_param(enum(int, struct, $to, $i), param_788));
+}
+$i = ~makeover_mage_hair_index($from_design, $kit);
+if ($i ! -1 & $i < enum_getoutputcount($to_design)) {
+    return(struct_param(enum(int, struct, $to_design, $i), param_788));
+}
+return(struct_param(enum(int, struct, $to, 0), param_788));
+
+[proc,makeover_mage_hair_index](enum $list, idkit $kit)(int)
+def_int $i = 0;
+def_int $count = enum_getoutputcount($list);
+while ($i < $count) {
+    if (struct_param(enum(int, struct, $list, $i), param_788) = $kit) {
+        return($i);
+    }
+    $i = calc($i + 1);
+}
+return(-1);
