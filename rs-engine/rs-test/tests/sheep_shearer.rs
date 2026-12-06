@@ -5,15 +5,11 @@
 
 #![cfg(since_647)]
 
-#[path = "../../../rs-protocol/tests/support/client_packet.rs"]
-mod client_packet;
-
-use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
-use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, explore, talk_to};
 use rs_ver::TypeId;
@@ -21,8 +17,10 @@ use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 const CRAFTING: usize = 12;
-const BACKPACK: i32 = 149 << 16;
 const SHEEP: u16 = 179;
+/// 2011's xp counter (varp 1801).
+#[cfg(all(since_647, before_742))]
+const XP_COUNTER: u16 = 1801;
 /// Lumbridge Castle's spinning wheel, first floor, and the tile used from.
 const WHEEL: (u16, u16, u16) = (36970, 3209, 3212);
 const AT_WHEEL: (u16, u8, u16) = (3209, 1, 3213);
@@ -107,22 +105,19 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<Strin
 }
 
 fn op_npc1(client: &mut HarnessClient, nid: u16) {
-    let mut p = ClientPacket::new();
-    p.p1_alt3(0).p2(nid as i32);
-    client.send(ClientProt::OpNpc1, &p.finish());
+    client.op_npc(1, nid);
 }
 
 /// Uses the obj in `slot` on the loc `loc` at `(x, z)` (OPLOCT).
 fn use_on(client: &mut HarnessClient, o: u16, slot: i32, (loc, x, z): (u16, u16, u16)) {
-    let mut p = ClientPacket::new();
-    p.p2_alt2(o as i32)
-        .p2_alt2(slot)
-        .p2(z as i32)
-        .p4_alt2(BACKPACK)
-        .p2_alt2(x as i32)
-        .p1_alt1(0)
-        .p2_alt1(loc as i32);
-    client.send(ClientProt::OpLocT, &p.finish());
+    client.op_loc_t(
+        x,
+        z,
+        TypeId::from_int(loc as i32),
+        BACKPACK,
+        slot as u16,
+        TypeId::from_int(o as i32),
+    );
 }
 
 fn total(engine: &Engine, client: &HarnessClient, inv_id: u16, o: u16) -> i32 {
@@ -327,6 +322,13 @@ fn fred_s_job_from_taking_it_to_his_pay() {
         held.set(1, black_wool, 3);
         held.set(2, shears, 1);
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        #[cfg(all(since_647, before_742))]
+        let counted = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .vars
+            .get(XP_COUNTER)
+            .as_int();
         let talk = talk_to_fred(
             engine,
             &mut client,
@@ -348,6 +350,12 @@ fn fred_s_job_from_taking_it_to_his_pay() {
             "done (cache quest 173)"
         );
         assert_eq!(player.stats.xp[CRAFTING] - xp, 1500, "150 Crafting xp");
+        #[cfg(all(since_647, before_742))]
+        assert_eq!(
+            player.vars.get(XP_COUNTER).as_int() - counted,
+            1500,
+            "2011's xp counter counts the quest's xp, as many tenths as the stat took (the engine counts it with the stat)"
+        );
         assert_eq!(total(engine, &client, backpack.g2(), coins.g2()), 2000);
         for o in [ball, black_wool] {
             assert_eq!(

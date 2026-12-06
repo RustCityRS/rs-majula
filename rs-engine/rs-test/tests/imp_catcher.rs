@@ -4,7 +4,7 @@
 //! for the four beads after the rework's cutscene, with the 2011 wiki's reward
 //! (Imp Catcher, 2011-05-16): an amulet of accuracy and 875 Magic experience.
 
-#![cfg(since_647)]
+#![cfg(since_530)]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
@@ -103,6 +103,12 @@ fn mizgog_gives_the_quest_when_asked_nicely() {
             60,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(
+            // 2011-04-24 pwZp0zd82QI @130s and 2011-05-20 53ESXPMNMfg @110s end it with a full stop
+            talk.said("didn't like me so he enlisted an army of hundreds of imps."),
+            "Grayzag line with its full stop; said {:?}",
+            talk.texts
+        );
         assert!(
             talk.said("These imps have now spread out all over the kingdom."),
             "289's ask; said {:?}",

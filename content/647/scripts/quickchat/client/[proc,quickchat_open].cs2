@@ -15,7 +15,7 @@ if ($int0 = 10 & activeclanchannel_find_listened = false) {
     mes("You need to be a guest in a Clan Channel to use Guest Clan Quick Chat.");
     return;
 }
-if (getwindowmode >= 2) {
+if (getwindowmode >= ^windowmode_resizable) {
     if_setgraphic(chattop:chat_graphic, chat_background);
     if_setalpha(chattop:chat_graphic, false);
     if_sethide(chattop:chat_graphic, false);
@@ -34,7 +34,7 @@ if_sethide(chatdefault:quickchat_path, false);
 if_sethide(chatdefault:quickchat_title, true);
 if_setscrollpos(chatdefault:quickchat_menu, 0, 0);
 def_chatcat $chatcat1 = chatcat_85;
-def_chatcat $chatcat2 = ~script1036;
+def_chatcat $chatcat2 = ~quickchat_getcontextmenu;
 def_int $int3 = 1;
 if ($int0 = 3) {
     $chatcat1 = chatcat_32769;
