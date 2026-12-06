@@ -4221,7 +4221,14 @@ transmit=yes
 transmit=yes
 
 // 1117
-[varplayer_1117]
+// Cache 786's varp 1117 has no fields and no script reads it; it sits in the
+// Grand Exchange's own block (1109-1118). Whether the player has had the
+// Grand Exchange lesson, from Brugsen Bursen or the Grand Exchange Tutor
+// (wiki "Brugsen Bursen", rev 523773, 2011-05-18: "Players must first talk to
+// him or the Grand Exchange tutor before they are able to use the Grand
+// Exchange."): 0 not yet, 1 had it.
+[exchange_tutorial]
+scope=perm
 
 // 1118
 [varplayer_1118]
