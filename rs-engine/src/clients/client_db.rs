@@ -157,6 +157,11 @@ pub enum DbRequest {
         user37: u64,
         display_name: String,
     },
+    /// Rev-647: the clan the player belongs to, for their client.
+    #[cfg(all(since_647, before_742))]
+    LoadClan {
+        user37: u64,
+    },
     /// Rev-647 `p_request_more_suggestions`: another batch of free names.
     #[cfg(since_647)]
     MoreSuggestions {
@@ -301,6 +306,12 @@ pub enum DbResponse {
     /// before [`DbResponse::DbReady`].
     #[cfg(all(since_647, before_742))]
     StockmarketPrices(Vec<(u16, i32)>),
+    /// Rev-647: the clan a [`DbRequest::LoadClan`] found, if any.
+    #[cfg(all(since_647, before_742))]
+    Clan {
+        user37: u64,
+        clan: Option<Box<rs_db::ClanRecord>>,
+    },
     DbReady,
     DbDisconnected,
     AuthResponse {
@@ -514,6 +525,9 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
             });
             return;
         }
+        // Nothing to tell: the client keeps no clan until the database is back.
+        #[cfg(all(since_647, before_742))]
+        DbRequest::LoadClan { .. } => return,
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
                 user37,
@@ -1190,6 +1204,11 @@ async fn run_requests(
                     name: display_name,
                     result,
                 });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::LoadClan { user37 } => {
+                let clan = db.clan_of(user37).await?.map(Box::new);
+                let _ = response_tx.send(DbResponse::Clan { user37, clan });
             }
             #[cfg(since_647)]
             #[cfg(all(since_647, before_742))]

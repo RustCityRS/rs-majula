@@ -158,6 +158,10 @@ pub type MessageUid = (u16, u32);
 pub struct Social {
     pub friendchat: Option<FriendChannel>,
     pub clans: [Option<ClanChannel>; 2],
+    /// The clan settings the client holds for its own clan, as sent
+    /// ([`crate::clan::settings_data`]).
+    #[cfg(all(since_647, before_742))]
+    pub clan_settings: Option<Vec<u8>>,
     pending: VecDeque<(u16, String)>,
     next_seq: u16,
 }
@@ -681,9 +685,33 @@ pub fn deliver<C: SocialClient>(client: &mut C, message: EtherInbound) -> bool {
     true
 }
 
+/// Tells the client the settings of the clan it belongs to, or that it
+/// belongs to none now.
+#[cfg(all(since_647, before_742))]
+pub fn set_clan_settings<C: SocialClient>(client: &mut C, clan: Option<&rs_db::ClanRecord>) {
+    let social = client.social();
+    let message = match clan {
+        Some(clan) => crate::clan::settings_full(true, clan),
+        None if social.clan_settings.is_some() => crate::clan::cleared(true),
+        // It never knew one.
+        None => return,
+    };
+    social.clan_settings = clan.map(|_| message.data.clone());
+    client.write(message);
+}
+
 /// Sends the client the channels the server says it is in again, after a
 /// reconnect that may have lost one in flight.
 pub fn resend_channels<C: SocialClient>(client: &mut C) {
+    #[cfg(all(since_647, before_742))]
+    if let Some(data) = client.social().clan_settings.clone() {
+        client.write(
+            rs_protocol::network::game::server::clansettings_full::ClansettingsFull {
+                affined: true,
+                data,
+            },
+        );
+    }
     let social = client.social();
     let packets = (
         social.friendchat.as_ref().map(|c| friendchat_full(Some(c))),

@@ -8,6 +8,8 @@ use rs_protocol::world_list::{WorldEntry, WorldList};
 mod active_npc;
 mod active_player;
 mod build;
+#[cfg(all(since_647, before_742))]
+mod clan;
 mod clients;
 pub mod console;
 pub mod controls;
@@ -54,6 +56,8 @@ pub use handlers::url_request::{link_origin, link_path};
 pub use pathfinding::PathStats;
 pub use phases::login::MAX_PLAYING_PER_IP;
 pub use rs_db::DbConfig;
+#[cfg(all(since_647, before_742))]
+pub use rs_db::{ClanMember, ClanRecord, ClanVar};
 pub use rs_entity::build::{MAX_NPCS, MAX_PLAYERS};
 #[cfg(since_530)]
 pub use rs_entity::subs::SubTable;
