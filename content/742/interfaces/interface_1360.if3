@@ -51,7 +51,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=layer_1
 opkey11=1,0
-onload=script4260(event_com)
+onload=aif_window_1_background_layer_onload(event_com)
 
 // 1360:5
 [com_5_]
@@ -90,7 +90,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=layer_1
 opkey11=1,0
-onload=script4261(event_com)
+onload=aif_window_1_frame_layer_onload(event_com)
 
 // 1360:8
 [com_6]
@@ -116,13 +116,13 @@ xmode=abs_centre
 ymode=abs_centre
 layer=com_6
 textfont=palatino_linotype_18pt_regular
-textflag2=yes
+fontmono=yes
 text=Choose a person
 textalignh=centre
 textalignv=centre
 colour=0xebe0bc
 opkey11=1,0
-onload=script4262(event_com)
+onload=aif_window_1_title_text_onload(event_com)
 
 // 1360:10
 [com_10_]
@@ -133,7 +133,7 @@ width=130
 height=40
 layer=com_6_
 textfont=palatino_linotype_18pt_regular
-textflag2=yes
+fontmono=yes
 text=Requirements
 textalignh=centre
 textalignv=centre
@@ -149,7 +149,7 @@ width=200
 heightmode=minus
 layer=com_6_
 textfont=palatino_linotype_18pt_regular
-textflag2=yes
+fontmono=yes
 text=Summary
 textalignh=centre
 textalignv=centre
@@ -164,7 +164,7 @@ width=120
 heightmode=minus
 layer=com_6_
 textfont=palatino_linotype_18pt_regular
-textflag2=yes
+fontmono=yes
 text=Name
 textalignh=centre
 textalignv=centre

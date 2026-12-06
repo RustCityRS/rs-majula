@@ -35,14 +35,24 @@ pub fn content_dir() -> PathBuf {
 ///
 /// Paths are relative to the workspace root, as they are for the server.
 pub fn load_engine() -> anyhow::Result<Engine> {
-    load_engine_inner(cfg!(debug_assertions), true)
+    load_engine_inner(cfg!(debug_assertions), true, true)
+}
+
+/// [`load_engine`] for a free-to-play world when `members` is false, as World 1 runs
+/// (`--members false`).
+pub fn load_world(members: bool) -> anyhow::Result<Engine> {
+    load_engine_inner(cfg!(debug_assertions), true, members)
 }
 
 pub fn load_engine_cached() -> anyhow::Result<Engine> {
-    load_engine_inner(true, false)
+    load_engine_inner(true, false, true)
 }
 
-fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<Engine> {
+fn load_engine_inner(
+    pack_cache: bool,
+    compile_tests: bool,
+    members: bool,
+) -> anyhow::Result<Engine> {
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
@@ -82,10 +92,17 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<En
     let (_ether_tx, ether_rx) = mpsc::unbounded_channel();
     let (_db_tx, db_rx) = mpsc::unbounded_channel();
     let (mut engine, _clock) = Engine::new(
-        true, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10, None,
-        ether_rx, None, db_rx,
+        members, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10,
+        None, ether_rx, None, db_rx,
     );
     engine.harness_enable_tests();
+    // RS_TEST_SEED starts the engine's random elsewhere, to check a test leans on no one roll.
+    if let Some(seed) = std::env::var("RS_TEST_SEED")
+        .ok()
+        .and_then(|s| s.parse().ok())
+    {
+        engine.random = rs_util::random::JavaRandom::new(seed);
+    }
     Ok(engine)
 }
 
@@ -95,6 +112,19 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<En
 /// the content, pack and cache paths are relative to it, and `f` runs on a
 /// thread with room for the engine's map and player arrays.
 pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Send + 'static) -> R {
+    on_loaded_world(true, f)
+}
+
+/// [`on_loaded_engine`] on a members' world, or on a free-to-play one when `members` is false.
+///
+/// The collision map is the process's, so a test binary keeps to one kind of world: a free
+/// world loaded after a members' one in the same process would find the members' areas the
+/// members' world allocated still there. A suite's free-world variant is its own binary
+/// (`ufoundations_free.rs`, `random_events_free.rs`).
+pub fn on_loaded_world<R: Send + 'static>(
+    members: bool,
+    f: impl FnOnce(&mut Engine) -> R + Send + 'static,
+) -> R {
     std::env::set_current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
         .expect("workspace root");
     // rs-pathfinder's collision map and pathfinder are process statics whose
@@ -104,7 +134,7 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
     // any engine loads, initializes both.
     static PATHFINDER: std::sync::Once = std::sync::Once::new();
     PATHFINDER.call_once(|| {
-        rsmod::find_path(
+        rsmod::find_route(
             0,
             0,
             0,
@@ -119,6 +149,7 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
             0,
             1,
             CollisionType::Normal,
+            false,
         );
     });
     // Those statics are shared by every engine in the process, and the
@@ -133,7 +164,7 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         return std::thread::Builder::new()
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_engine().expect("load engine");
+                let mut engine = load_world(members).expect("load engine");
                 f(&mut engine)
             })
             .expect("spawn engine thread")
@@ -155,15 +186,15 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         let reset =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.harness_reset()));
         if reset.is_err() {
-            *engine = load_engine().expect("load engine");
+            *engine = load_world(members).expect("load engine");
         }
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(engine)));
         if result.is_err() {
-            *engine = load_engine().expect("load engine");
+            *engine = load_world(members).expect("load engine");
         }
         let _ = done_tx.send(result);
     });
-    shared_engine()
+    shared_engine(members)
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .send(job)
@@ -189,8 +220,9 @@ fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
 type EngineJob = Box<dyn FnOnce(&mut Engine) + Send>;
 
 /// The thread that owns the test binary's engine, started (and the engine
-/// loaded) by the first test that asks for it.
-fn shared_engine() -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
+/// loaded, a members' world or not as `members` says) by the first test that
+/// asks for it. A binary keeps to one kind of world (see [`on_loaded_world`]).
+fn shared_engine(members: bool) -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
     static SENDER: std::sync::OnceLock<std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>>> =
         std::sync::OnceLock::new();
     SENDER.get_or_init(|| {
@@ -199,7 +231,7 @@ fn shared_engine() -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJo
             .name("shared-engine".into())
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_engine().expect("load engine");
+                let mut engine = load_world(members).expect("load engine");
                 for job in rx {
                     job(&mut engine);
                 }
