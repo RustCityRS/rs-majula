@@ -23,6 +23,12 @@ use rs_test::talk;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
+/// Whether this suite's worlds are members' worlds. `random_events_free.rs` runs the suite again on a
+/// free-to-play world, as World 1 runs (`--members false`): there this file is a module, and
+/// `crate::MEMBERS` is that binary's.
+#[allow(dead_code)]
+const MEMBERS: bool = true;
+
 /// `ame_rewards:com_15`, the layer the gift's choices are drawn on.
 #[cfg(since_647)]
 fn gift_choices() -> i32 {
@@ -125,7 +131,7 @@ fn mapsquare(engine: &Engine, pid: u16) -> (u16, u16) {
 
 #[test]
 fn the_maze_takes_a_player_in_and_their_run_never_tires() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "mazerunner");
         cheat(&mut client, "~macro_event 8");
         let said = ticks(engine, &mut client, 6);
@@ -187,7 +193,7 @@ const MIME_BUTTONS: [i32; 8] = [3, 2, 4, 5, 6, 7, 9, 8];
 #[cfg(since_647)]
 #[test]
 fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "mimic");
         cheat(&mut client, "~macro_event 7");
         let said = ticks(engine, &mut client, 6);
@@ -262,7 +268,7 @@ fn open_gift(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
 #[cfg(since_647)]
 #[test]
 fn a_gift_offers_2011_s_choices_and_gives_the_one_chosen() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "giftee");
         let said = open_gift(engine, &mut client);
         assert!(
@@ -320,7 +326,7 @@ fn a_gift_offers_2011_s_choices_and_gives_the_one_chosen() {
 #[cfg(since_647)]
 #[test]
 fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "emoter");
         let before = varp(engine, client.pid, "emote_access") & 0xF;
         open_gift(engine, &mut client);
@@ -345,7 +351,7 @@ fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
 #[cfg(since_647)]
 #[test]
 fn the_mime_s_audience_faces_the_stage() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // A player among the seats: the zone's npcs run their AI.
         engine.harness_reset();
         let client = engine
@@ -574,5 +580,51 @@ fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
             "a Random event gift"
         );
         assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// 2011's random events that take a player off the world map, each by the tile its event puts
+/// them on: the Sandwich lady's café, Pinball, Prison Pete's prison, the Freaky Forester's
+/// clearing, the Drill Demon's camp and Evil Bob's island. Their squares are in
+/// `maps/free2play_server.csv`, which says why each is free-to-play.
+#[cfg(rev = "647")]
+const ARENAS: [(&str, &str); 6] = [
+    ("the Sandwich lady", "0_29_80_59_6"),
+    ("Pinball", "0_30_78_52_51"),
+    ("Prison Pete", "0_32_69_34_50"),
+    ("the Freaky Forester", "0_40_74_39_37"),
+    ("the Drill Demon", "0_49_75_28_18"),
+    ("Evil Bob", "0_53_74_29_41"),
+];
+
+/// Each of [`ARENAS`] takes a player teleported there, on a free world too, where none of their
+/// squares is in free2play.csv, and the player can walk there.
+#[cfg(rev = "647")]
+#[test]
+fn each_random_event_s_arena_takes_a_player_who_can_walk_there() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "arenas");
+        for (event, tile) in ARENAS {
+            let parts: Vec<u16> = tile.split('_').map(|p| p.parse().unwrap()).collect();
+            let (x, z) = ((parts[1] << 6) + parts[3], (parts[2] << 6) + parts[4]);
+            cheat(&mut client, &format!("~tele {tile}"));
+            let said = ticks(engine, &mut client, 2);
+            assert_eq!(
+                coord(engine, client.pid),
+                (x, 0, z),
+                "{event}: on {tile}; said {said:?}"
+            );
+            let (to_x, to_z) =
+                rs_test::world::beside(0, x, z).unwrap_or_else(|| panic!("{event}: a tile beside"));
+            client.move_gameclick(to_x, to_z);
+            let said = ticks(engine, &mut client, 3);
+            assert_eq!(
+                coord(engine, client.pid),
+                (to_x, 0, to_z),
+                "{event}: walked a step; said {said:?}"
+            );
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
     });
 }
