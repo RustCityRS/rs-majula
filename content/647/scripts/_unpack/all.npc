@@ -18595,7 +18595,8 @@ desc=Loves his gold.
 category=shop_keeper
 param=owned_shop,goldshop
 param=shop_sell_multiplier,1000
-param=shop_buy_multiplier,700
+// 2011's: wiki Grum's Gold Exchange rev 535813 (mirror timestamp 2011-02-27), the table's Max Buy Price is 60% of the item's value (gold ring 210 of 350, diamond ring 2,115 of 3,525). 289 paid 70%
+param=shop_buy_multiplier,600
 param=shop_delta,20
 param=shop_title,Grum's Gold Exchange.
 
@@ -148974,7 +148975,8 @@ desc=Runes are his passion.
 category=shop_keeper
 param=owned_shop,runeshop
 param=shop_sell_multiplier,1000
-param=shop_buy_multiplier,550
+// 2011's: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), the stock table's Buy is 60% of its Sell (fire rune 17 and 10, chaos rune 140 and 84, death rune 310 and 186). 289 paid 55%
+param=shop_buy_multiplier,600
 param=shop_delta,10
 param=shop_title,Aubury's Rune Shop.
 moverestrict=indoors
