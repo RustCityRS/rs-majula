@@ -100,6 +100,8 @@ stock11=sos_security_book,10,100
 // 2011's: base stock from the wiki's "Aubury's Rune Shop" rev 520084 (2011-04-11); its Sell=0 air and mind rune lines are free samples, not stock.
 scope=temp
 size=8
+// 2011's counts: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), its stock table's Stock
+// column (300 of each of fire, water, air and earth; 100 mind and body; 30 chaos; 10 death). 289's were 2000 and 1000
 restock=yes
 stackall=yes
 allstock=no
@@ -510,14 +512,16 @@ stock11=blackwizhat,1,100
 // https://web.archive.org/web/20050702140802im_/http://www.runehq.com/images/otherguides/Falador2.png
 scope=temp
 size=8
+// 2011's shop stocks nothing of its own: wiki Herquin's Gems rev 537028 (mirror timestamp 2010-12-12) gives every gem a
+// Default Stock of 0 ("The shop doesn't actually sell gems: it only has a player stock"). 289 held one uncut sapphire and one sapphire
 restock=yes
 stackall=yes
 allstock=no
-stock1=uncut_sapphire,1,25000
+stock1=uncut_sapphire,0,25000
 stock2=uncut_emerald,0,2000
 stock3=uncut_ruby,0,2000
 stock4=uncut_diamond,0,4000
-stock5=sapphire,1,15000
+stock5=sapphire,0,15000
 stock6=emerald,0,1000
 stock7=ruby,0,2000
 stock8=diamond,0,4000
@@ -553,6 +557,7 @@ scope=temp
 size=20
 // 2011's shop holds 20 (the cache's inventory 28; void-634's list):
 // it adds gold_bracelet, emerald_bracelet, ruby_bracelet, sapphire_bracelet, diamond_bracelet
+// Every count is 0 at 2011 too: wiki Grum's Gold Exchange rev 535813 (mirror timestamp 2011-02-27), Default Stock 0 for all 20 items
 restock=yes
 stackall=yes
 allstock=no
@@ -714,11 +719,12 @@ stock9=hammer,10,100
 // https://storage.googleapis.com/tannerdino/images/oziach.gif (full stocks)
 scope=temp
 size=2
+// 2011's counts: wiki Oziach's Body Armour Shop rev 546322 (mirror timestamp 2011-04-24), its stock table's Stock column (10 of each). 289's were 2
 restock=yes
 stackall=yes
 allstock=no
-stock1=rune_platebody,2,500
-stock2=dragonhide_body,2,500
+stock1=rune_platebody,10,500
+stock2=dragonhide_body,10,500
 
 // 36
 [dragonswordshop]
@@ -1004,15 +1010,17 @@ stock6=staff_of_fire,2,1000
 // https://storage.googleapis.com/tannerdino/images/AlKharid2.png
 scope=temp
 size=8
+// 2011's stall stocks nothing of its own: wiki Gem Trader (stall) rev 533907 (mirror timestamp 2011-04-20) gives every gem a
+// Default Stock of 0 ("The Gem Trader shop doesn't stock any items"). 289 held one each of the four cheaper gems
 restock=yes
 stackall=yes
 allstock=no
-stock1=uncut_sapphire,1,25000
-stock2=uncut_emerald,1,40000
+stock1=uncut_sapphire,0,25000
+stock2=uncut_emerald,0,40000
 stock3=uncut_ruby,0,2000
 stock4=uncut_diamond,0,4000
-stock5=sapphire,1,15000
-stock6=emerald,1,35000
+stock5=sapphire,0,15000
+stock6=emerald,0,35000
 stock7=ruby,0,2000
 stock8=diamond,0,4000
 
@@ -2108,6 +2116,11 @@ protect=no
 // 2011's: base stock from the wiki's "Diango's Toy Store" rev 528487 (2011-05-11).
 scope=temp
 size=13
+// 2011's stock: wiki Diango's Toy Store rev 528487 (mirror timestamp 2011-05-11), its table's Default Stock column, in the table's order after the
+// toy horseys: 10 of each toy, 100 candles, 400 firecrackers. The table's firework row reads min price 50, stock 150; the cache's price for the
+// 2011 firework (rowed_firework) is 150, as the Firework item page's store price (rev 532347), so that row has its two numbers the wrong way round and
+// its stock is 50. The table's bouquet is members-only (cache obj rowed_bouquet) and the inventory's size, 13, is the four toy horseys and these nine.
+// No source gives a restock rate for the new items, so they have none
 restock=yes
 stackall=yes
 allstock=no
@@ -2115,6 +2128,15 @@ stock1=horsey_brown,10,20
 stock2=horsey_white,10,20
 stock3=horsey_black,10,20
 stock4=horsey_grey,10,20
+stock5=spinning_plate,10
+stock6=apr08_dragon_kite,10
+stock7=celebration_cake,10
+stock8=celebration_candles,100
+stock9=rowed_firework,50
+stock10=rowed_firecracker,400
+stock11=rowed_bubble_maker,10
+stock12=rowed_confetti,10
+stock13=rowed_souvenir_mug,10
 
 // 138
 [shilojunglestore]
