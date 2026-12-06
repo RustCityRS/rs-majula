@@ -102,7 +102,7 @@ if (%delrith_drain_key ! ^demon_key_in_drain | ~demon_owns_key(silverlight_key_3
 sound_synth(ds_key_fall, 1, 0); // void-634: demon_slayer_key_fall
 %delrith_drain_key = ^demon_key_in_sewer;
 if (%demonslayer_main = ^demon_key_hunt) {
-    ~chatplayer("<p,happy>OK, I think I've washed the key down into the sewer. I'd better go down and get it!");
+    ~chatplayer("<p,happy>Okay, I think I've washed the key down into the sewer. I'd better go down and get it.");
 } else {
     ~chatplayer("<p,shifty>I think that dislodged something from the drain. It's probably gone down to the sewers below.");
 }

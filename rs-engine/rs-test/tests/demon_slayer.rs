@@ -340,7 +340,7 @@ fn gypsy_aris_deals_the_incantation_and_starts_the_quest() {
             // a copy of the stone circle, with fades and a line under which he runs in: the talk
             // picks up again after each gap; her menu, when it is back, is answered in the round
             // that meets it (its options are read as the box opens).
-            let after = ["What is the magical incantation?", "Ok thanks."];
+            let after = ["What is the magical incantation?", "Okay, thanks."];
             let mut unanswered = None;
             let mut away = false;
             for round in 0..8 {
@@ -356,7 +356,7 @@ fn gypsy_aris_deals_the_incantation_and_starts_the_quest() {
                 let more = converse(engine, &mut client, &after, 40);
                 unanswered = more.unanswered;
                 talk.texts.extend(more.texts);
-                if unanswered.is_some() || talk.said("Ok thanks.") {
+                if unanswered.is_some() || talk.said("Okay, thanks.") {
                     break;
                 }
             }
@@ -388,7 +388,7 @@ fn gypsy_aris_deals_the_incantation_and_starts_the_quest() {
                     "How am I meant to fight",
                     "So, how did Wally kill Delrith?",
                     "What is the magical incantation?",
-                    "Ok thanks.",
+                    "Okay, thanks.",
                 ],
                 600,
             );
@@ -587,7 +587,7 @@ fn sir_prysin_hands_over_silverlight_for_the_three_keys() {
             .extend(converse(engine, &mut client, &[], 400).texts);
         no_script_errors(engine, "Sir Prysin");
         assert!(
-            talk.said("Sir Prysin hands you a very shiny sword."),
+            talk.said("Sir Prysin hands you a shiny sword."),
             "{:?}",
             talk.texts
         );
