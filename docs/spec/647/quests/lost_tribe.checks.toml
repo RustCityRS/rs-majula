@@ -1,0 +1,167 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "fbaa94996a"
+result = "ok"
+detail = "cache quest:lost_tribe (all.quest, [lost_tribe] block, line 241) has questpoints=1. Wiki revid 557353 (2011-05-16) line 98 has '*1 Quest Point'. Both are on or before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 8 '| members = Yes' and line 28 '|members = Yes'. Source date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "Wiki revid 557353 (2011-05-16) line 29 '|requirements =' is followed by line 30 {{Questreq|The Lost Tribe}}, line 31 {{Skillreq|Agility|13}}, line 32 {{Skillreq|Mining|17}}, line 33 {{Skillreq|Thieving|13}}. The claim says the requirements are empty."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "a10f4fe462"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) lines 35-41 list: *A pickaxe; *A light source (candle / oil lantern / torches / harpie bug lanterns will not work); *A tinderbox; Recommended: *A lockpick; *Teleport runes to Lumbridge, Falador, and Varrock; *Access to canoes will help if you can't afford teleport."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "f25ec5414f"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 24: '|start = Talk to [[Sigmund]] in Lumbridge Castle.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "a1eb2b4969"
+result = "wrong"
+detail = "The claim's infobox has '|requirements = |items =' with requirements empty. Wiki revid 557353 (2011-05-16) lines 29-33 list requirements: {{Questreq|The Lost Tribe}}, Agility 13, Mining 17, Thieving 13. The items, start, released, update, length, members and description fields match the wiki lines I checked (lines 21-41). The requirements mismatch is the only divergence I found."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "7cd69db7a4"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 99: '*3,000 Mining Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "d0a45e7f17"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 100: '*A ring of life'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "c00395c0e9"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 101: '*Access to the Dorgeshuun Mine'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "6b5c4fca86"
+result = "ok"
+detail = "Wiki revid 557353 (2011-05-16) line 102: '*The ability to use the Goblin bow and Goblin salute emotes'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "0214d2e530"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). Reward list, line 103: '*Quicker access to [[Lumbridge Swamp Caves]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "32e8c4c7b0"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). Reward list, line 104: '*Access to [[Nardok's Bone Weapons]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "06516c31d4"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). 'Required for Completing' section, line 113: '*[[Death to the Dorgeshuun]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "4bac767260"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). 'Required for Completing' section, line 114: '*[[Wanted!]] (you only need to reach Dorgeshuun)'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "faed1347bc"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). Line 74 quotes the text as an example: 'if for example, it says \"Goblins of the East\", go east.' The string appears in the wiki as a quoted rock-symbol example, not as a fixed in-game message."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-2"
+claim_hash = "033cdc2997"
+result = "ok"
+detail = "wiki The Lost Tribe revid 557353, 2011-05-16 (before build 2011-05-23). Line 59: 'the symbol on the brooch translates to \"Dorgeshuun, Goblins of the Strong Spears\".'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "a10fdbc119"
+result = "ok"
+detail = "wiki-quest revid 557353 (2011-05-16, before build 2011-05-23) lines 29-33: requirements = {{Questreq|The Lost Tribe}}, Skillreq Agility 13, Mining 17, Thieving 13. wiki-questreq revid 592591 (2011-04-30) lines 415-416, case |The Lost Tribe=: *[[Goblin Diplomacy]], *[[Rune Mysteries]]."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-recommended"
+claim_hash = "e26a22db44"
+result = "ok"
+detail = "wiki-quest revid 557353 (2011-05-16, before build 2011-05-23) lines 38-41: '''Recommended:''' *[[lockpick]] (line 39), *Teleport runes to Lumbridge, Falador, and Varrock (line 40), *Access to canoes will help if you can't afford teleport. (line 41)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "ddbec0a39a"
+result = "ok"
+detail = "wiki-quest revid 557353 (2011-05-16, before build 2011-05-23) lines 34-37: |items = *A pickaxe (line 35), *A light source (a candle will do ... Harpie bug lanterns will not work.) (line 36), *A tinderbox (line 37). The claim's 'Items:' label is the template field name."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "118481c9aa"
+result = "wrong"
+detail = "wiki-quest revid 557353 (2011-05-16, before build 2011-05-23) lines 20-93: the walkthrough text and the other Quest details fields match the claim, apart from removed [[link]] markup and the released date written as [[31 May]] [[2005]]. The requirements field differs: the source has {{Questreq|The Lost Tribe}} (line 30) plus Skillreq Agility 13, Mining 17, Thieving 13 (lines 31-33), but the claim lists only '13 Agility 17 Mining 13 Thieving'. wiki-questreq revid 592591 (2011-04-30) lines 415-416 render The Lost Tribe's Questreq as Goblin Diplomacy and Rune Mysteries, and the claim omits both."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "6e1c87076c"
+result = "ok"
+detail = "wiki The Lost Tribe, revid 557353, dated 2011-05-16 (before build 2011-05-23). Full text read. The walkthrough steps match the claim in order: Sigmund and NPC dialogue (lines 45-53), the rubble/brooch/13 agility step (57), Reldo and the goblin history book (59), Bentnoze/Wartface and the salute/bow (61), the five dialogue choices in order (63-68), the second tunnel and the junction symbols (70-74), the trapdoor/candle warning (75-79), Mistag and the return to Lumbridge (81), the pickpocket, key, H.A.M. robes, silverware and firing (83), the peace treaty, Kazgar, the signing cutscene and the Sigmund eavesdropping (87), and the Ur-tag cutscene interruption (89). No conflicting wording found."
+checked = "2026-12-04"
+by = "haiku-5.5"
