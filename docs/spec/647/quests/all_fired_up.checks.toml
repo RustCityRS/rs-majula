@@ -1,0 +1,80 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "507deba83c"
+result = "ok"
+detail = "cache-quest all.quest:193 'questpoints=1' (block [all_fired_up]); wiki revid 518566 (2011-05-21) line 94 '* 1 quest point'. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 8 '| members = Yes' and line 37 '|members=Yes'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "wiki revid 518566 (2011-05-21) line 38 '|requirements=' is followed by line 39 '{{Questreq|All Fired Up}}' and line 40 '{{Skillreq|Firemaking|43}}'. The source lists a Firemaking 43 requirement, not an empty requirements field."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "008702effc"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 42 '*45 logs of any same type', line 43 '*[[Tinderbox]]', line 45 '*Optional:', line 46 (first 20 logs, hatchet, 5 logs to relight), line 47 (Seer's Headband), line 48 (weight reducing items, explorer ring), line 49 (Salt-water spring from As a First Resort...)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "875cd7ecc4"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 33 '|start=Talk to [[King Roald]] in the [[Varrock Palace]] [[Throne]] room.' (wiki markup removed in the claim, same text)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "66e44dc932"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 95 '* 20,000 [[coins]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "f96a956804"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 96 '* 5,500 [[Firemaking]] experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "5736e40661"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 97 '* Access to the [[All Fired Up (activity)|All Fired Up activity]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "1c0a6a0194"
+result = "ok"
+detail = "wiki revid 518566 (2011-05-21) line 101 '*Elite [[Varrock Tasks]]' under '==Required for Completing=='."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "5e24d15f17"
+result = "ok"
+detail = "wiki-quest revid 518566 (2011-05-21), lines 38-40: '|requirements=' then '{{Questreq|All Fired Up}}' then '{{Skillreq|Firemaking|43}}'. wiki-questreq revid 592591 (2011-04-30), line 15: '|All Fired Up=:*Priest in Peril', so the Questreq resolves to Priest in Peril. Both revids predate build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+

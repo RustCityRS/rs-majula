@@ -38,15 +38,27 @@ pub fn load_engine() -> anyhow::Result<Engine> {
     Ok(load_owned_engine()?.leak())
 }
 
+/// [`load_engine`] for a free-to-play world when `members` is false, as World 1 runs
+/// (`--members false`).
+pub fn load_world(members: bool) -> anyhow::Result<Engine> {
+    Ok(load_owned_world(members)?.leak())
+}
+
 pub fn load_engine_cached() -> anyhow::Result<Engine> {
-    Ok(load_engine_inner(true, false)?.leak())
+    Ok(load_engine_inner(true, false, true)?.leak())
 }
 
 /// [`load_engine`], but the cache is freed with the engine, for test binaries that
 /// load one engine per test: leaked, each load kept its whole cache to the end of
 /// the run.
 pub fn load_owned_engine() -> anyhow::Result<OwnedEngine> {
-    load_engine_inner(cfg!(debug_assertions), true)
+    load_owned_world(true)
+}
+
+/// [`load_owned_engine`] for a free-to-play world when `members` is false, as World 1 runs
+/// (`--members false`).
+pub fn load_owned_world(members: bool) -> anyhow::Result<OwnedEngine> {
+    load_engine_inner(cfg!(debug_assertions), true, members)
 }
 
 /// An engine and the cache it borrows, dropped together: the engine first, then
@@ -90,7 +102,11 @@ impl Drop for OwnedEngine {
     }
 }
 
-fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<OwnedEngine> {
+fn load_engine_inner(
+    pack_cache: bool,
+    compile_tests: bool,
+    members: bool,
+) -> anyhow::Result<OwnedEngine> {
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
@@ -129,8 +145,8 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<Ow
     let (_ether_tx, ether_rx) = mpsc::unbounded_channel();
     let (_db_tx, db_rx) = mpsc::unbounded_channel();
     let (mut engine, _clock) = Engine::new(
-        true, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10, None,
-        ether_rx, None, db_rx,
+        members, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10,
+        None, ether_rx, None, db_rx,
     );
     engine.harness_enable_tests();
     // RS_TEST_SEED starts the engine's random elsewhere, to check a test leans on no one roll.
@@ -152,6 +168,19 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<Ow
 /// the content, pack and cache paths are relative to it, and `f` runs on a
 /// thread with room for the engine's map and player arrays.
 pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Send + 'static) -> R {
+    on_loaded_world(true, f)
+}
+
+/// [`on_loaded_engine`] on a members' world, or on a free-to-play one when `members` is false.
+///
+/// The collision map is the process's, so a test binary keeps to one kind of world: a free
+/// world loaded after a members' one in the same process would find the members' areas the
+/// members' world allocated still there. A suite's free-world variant is its own binary
+/// (`ufoundations_free.rs`, `random_events_free.rs`).
+pub fn on_loaded_world<R: Send + 'static>(
+    members: bool,
+    f: impl FnOnce(&mut Engine) -> R + Send + 'static,
+) -> R {
     std::env::set_current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
         .expect("workspace root");
     // rs-pathfinder's collision map and pathfinder are process statics whose
@@ -191,7 +220,7 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         return std::thread::Builder::new()
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_owned_engine().expect("load engine");
+                let mut engine = load_owned_world(members).expect("load engine");
                 f(&mut engine)
             })
             .expect("spawn engine thread")
@@ -213,15 +242,15 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         let reset =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.harness_reset()));
         if reset.is_err() {
-            *engine = load_owned_engine().expect("load engine");
+            *engine = load_owned_world(members).expect("load engine");
         }
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(engine)));
         if result.is_err() {
-            *engine = load_owned_engine().expect("load engine");
+            *engine = load_owned_world(members).expect("load engine");
         }
         let _ = done_tx.send(result);
     });
-    shared_engine()
+    shared_engine(members)
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .send(job)
@@ -247,8 +276,9 @@ fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
 type EngineJob = Box<dyn FnOnce(&mut OwnedEngine) + Send>;
 
 /// The thread that owns the test binary's engine, started (and the engine
-/// loaded) by the first test that asks for it.
-fn shared_engine() -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
+/// loaded, a members' world or not as `members` says) by the first test that
+/// asks for it. A binary keeps to one kind of world (see [`on_loaded_world`]).
+fn shared_engine(members: bool) -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
     static SENDER: std::sync::OnceLock<std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>>> =
         std::sync::OnceLock::new();
     SENDER.get_or_init(|| {
@@ -257,7 +287,7 @@ fn shared_engine() -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJo
             .name("shared-engine".into())
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_owned_engine().expect("load engine");
+                let mut engine = load_owned_world(members).expect("load engine");
                 for job in rx {
                     job(&mut engine);
                 }
