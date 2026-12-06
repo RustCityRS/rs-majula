@@ -46,6 +46,14 @@ impl ClientGameHandler for OpPlayerT {
             return Ok(());
         }
 
+        // The clan chat's Invite button asks the player at once: the invitation
+        // is shown to them wherever they stand.
+        #[cfg(all(since_647, before_742))]
+        if crate::clan_settings::invite_button(active, com, self.pid) {
+            active.unset_map_flag();
+            return Ok(());
+        }
+
         active.clear_pending_action()?;
         active.player.set_interaction(
             InteractionTarget::Player { pid: self.pid },
