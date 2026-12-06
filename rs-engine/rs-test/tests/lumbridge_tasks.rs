@@ -13,6 +13,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 const MINING: usize = 14;
@@ -75,9 +76,17 @@ fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
             (n.npc.uid.nid(), c.x(), c.y(), c.z())
         })
         .unwrap_or_else(|| panic!("{name} is spawned"));
-    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)]
+    // A walkable tile can still be across a wall from the npc (Father Urhney's at 3210,3149 has
+    // one east of him), so the step from the npc to the tile must be open too.
+    let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)]
         .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .filter(|&(dx, dz)| rsmod::can_travel(y, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
         .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
         .unwrap_or_else(|| panic!("a walkable tile beside {name}"));
     (nid, sx, y, sz)
