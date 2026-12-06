@@ -1,6 +1,8 @@
 mod account;
 mod appeal;
 mod create;
+#[cfg(since_647)]
+mod email_register;
 #[cfg(before_647)]
 mod hiscores;
 #[cfg(since_647)]
@@ -119,6 +121,32 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
             .route("/hiscores", get(|| async { Redirect::to(HISCORES) }))
             .route("/hiscorerank", get(|| async { Redirect::to(HISCORES) }))
             .route("/hiscorepersonal", get(|| async { Redirect::to(HISCORES) }));
+        // The May 2011 email registration pages (m=email-register), which
+        // the 647 lobby links by the status it shows.
+        const EMAIL: &str = "/secure/m=email-register/";
+        router = router
+            .route(
+                &format!("{EMAIL}set_address.ws"),
+                get(email_register::set_address_form)
+                    .post(email_register::set_address)
+                    .layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}enter_code.ws"),
+                get(email_register::enter_code_form).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}submit_code.ws"),
+                post(email_register::submit_code).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}resend_codes.ws"),
+                get(email_register::resend_codes).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}change_settings.ws"),
+                get(email_register::change_settings_form).layer(no_store()),
+            );
     }
     #[cfg(before_647)]
     {

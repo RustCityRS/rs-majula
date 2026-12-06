@@ -45,6 +45,7 @@ mod account;
 mod appeal;
 mod device;
 mod economy;
+mod email;
 mod hiscores;
 mod history;
 mod investigate;
@@ -74,6 +75,7 @@ pub use device::{DeviceCheck, software_graphics};
 pub use economy::{
     GraphAccount, ItemHolder, ItemSource, ItemTotal, TopReceiver, TraceStep, TradeEdge, TradeGraph,
 };
+pub use email::{CodeExpiry, EmailRegistration, PendingCode, status as email_status};
 pub use hiscores::{
     HISCORE_CATEGORIES, HiscoreEntry, HiscoreRank, HiscoreStanding, KeptOff, MIN_RANKED_LEVEL,
     PlayerHiscores, StandingRow,
