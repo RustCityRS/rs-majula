@@ -1,0 +1,26 @@
+// Gunnar's Ground's antique lamp (romcom_reward_lamp, Rub): 200 XP in a stat above level 5 (2011
+// wiki: "Antique lamp" rev 519150, "Gunnar's Ground" rev 535977). It opens 2011's lamp, interface
+// 134, "Choose the stat you wish to be advanced" (ZMMTaQDWxX8 @726.0s, 2010-09-22), whose stat
+// buttons and Confirm are the genie lamp's (general/scripts/xplamp/xplamp.rs2); %temp says which
+// lamp it is. The box after: "Your wish has been granted!" in dark blue, then "You have been
+// awarded 200 Summoning experience!" (ZMMTaQDWxX8 @729.0s, read by eye; PVOWfhkUXhQ @351.3s
+// Dungeoneering, Uvdsd59xq1s @323.1s Smithing), and the lamp is gone.
+
+[opheld1,romcom_reward_lamp]
+%if1 = ^xplamp_none;
+%temp = ^xplamp_lamp_romcom;
+if_openmain(interface_134);
+
+[label,romcom_lamp_confirm](stat $stat)
+if (stat_base($stat) <= 5) {
+    // void-634's words (AntiqueLamp.kt), unconfirmed.
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, romcom_reward_lamp, 1);
+%if1 = ^xplamp_none;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, 2000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 200 <enum(stat, string, stat_names, $stat)> experience!");
