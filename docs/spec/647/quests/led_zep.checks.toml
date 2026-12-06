@@ -1,0 +1,223 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "fbaa94996a"
+result = "ok"
+detail = "cache all.quest:665 'questpoints=1' under [led_zep]; wiki revid 531022 (2011-05-19, before build 2011-05-23) line 129 '* 1 Quest Point'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) line 7 '| members = Yes' and line 27 '|members=Yes'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "624f21f080"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) line 31 '{{Skillreq|Farming|30}} (cannot be boosted)[Familiars can NOT be used]' contains the claimed text. Not in the claim: the same requirements field also lists {{Questreq|Enlightened Journey}}, Firemaking 20, Farming 30 and Crafting 36 (lines 29-32)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "d145a86e62"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) lines 34-45 match each item and quantity; line 46 (Falador Teleport/Glory/vexillum), line 48 (Note on sandbags and willow branches). Line 47 (Ring of kinship / Explorer ring) is not in the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "d009b0d3bc"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) line 23 'start=Speak to [[Auguste]] on the island of [[Entrana]]'; line 54 'travel to Entrana and speak to Auguste, who is on the west side of the island'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "241fc43f1a"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) Quest details block lines 22-51 and text line 54 match the claim: start, wdifficulty=3, difficulty, length, members=Yes, items, and the restriction notes (lines 49-50). Not in the claim: the requirements field in the source (lines 29-32) also lists Questreq Enlightened Journey, Firemaking 20, Farming 30 and Crafting 36; the claim shows only the familiars/boost text."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-test-balloons"
+claim_hash = "4d5466e732"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) lines 57-67: test balloon item list (lines 61-64), 'It would be wise...' (line 59), two cut-scenes after giving items and 'Do not light the balloons before talking to Auguste' (line 67)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-main-balloon"
+claim_hash = "472ee78c8b"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) lines 71-81: yellow dye (71), red dye (72), 10 silk (73), bowl (74), 8 sandbags (75), sapling/willow branches/4 hours/12 branches/1 per 5 minutes (76-77), give items to Auguste (79), tinderbox and logs before flying (81). Source uses live {{GEPrice}} templates where the claim says 'around each'; the rendering differs, the content does not."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-fuel"
+claim_hash = "82aff2b359"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) line 86: ten logs and tinderbox, hatchets not allowed on Entrana, 20 logs option, crash and restart; line 109 'it's quite frustrating to crash'; line 120 restart after failed flight."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-ballooning"
+claim_hash = "0c253cc440"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19) line 89 (speak to Auguste to get ready to fly, after materials, basket, logs and tinderbox) and line 91 (obstacle course, land on the well marked landing spot on the third screen)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-balloon-control-panel"
+claim_hash = "e0f08aa8d6"
+result = "ok"
+detail = "wiki Enlightened Journey revid 531022 (2011-05-19), wikitext lines 95-102 and 104: each control advances one space right; top button (drop sandbag) up 2; log button (use log) up 1; Relax right 1; normal rope down 1; red rope down 2; Bail cancels the flight; sack/log numbers limit uses; with no fuel, relax or ropes still work; the cloud-and-bird tip matches line 104."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-flying-to-taverley"
+claim_hash = "62004344af"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext lines 107, 109, 112, 115, 118, 120, 122, 124: three screens shown; the path is suggested and crashing costs a run back for logs; Screen 1 'up 2, up 1, right x9, down 2, right x3, down 1, right x4'; Screen 2 'up 1, right x1, up 1, right x10, up 1, right x5'; Screen 3 'right x7, down 2 (MUST Pull RED rope), down 1, right x3, up 1, right x4, down 1'; landing rules and restart rule match; talk to Auguste after landing; alternate path matches."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "f8e207bb75"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 130: '* 2,000 Crafting Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "b67462bb17"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 131: '* 3,000 Farming Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "1efb0690fe"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 132: '* 1,500 Woodcutting Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "6db83cc170"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 133: '* 4,000 Firemaking Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "5dbf548c59"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 134: 'Bomber jacket and Bomber cap'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "b98b07d6e5"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 135: 'Goggles from the Gnome Restaurant activity can be combined with the Bomber cap by talking to Auguste'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-7"
+claim_hash = "568a415eca"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 136: 'Access to the Balloon transport system'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-8"
+claim_hash = "bfadd76f58"
+result = "ok"
+detail = "wiki revid 531022 (2011-05-19), wikitext line 137: 'Ability to make Origami balloons'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "2bd9f2def9"
+result = "ok"
+detail = "wiki Enlightened Journey revid 531022 (2011-05-19), line 144 under '==Required for Completing==': '*Medium [[Ardougne Tasks]]'. Source is dated before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "547808d488"
+result = "ok"
+detail = "wiki Enlightened Journey revid 531022 (2011-05-19), line 145 under '==Required for Completing==': '*Medium [[Varrock Tasks]]'. Source is dated before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "c4884f956e"
+result = "ok"
+detail = "wiki Enlightened Journey revid 531022 (2011-05-19), line 76 (Test balloons / Main balloon section): 'Auguste would also give the player a basket of apples and an \"[[Auguste's sapling]]\", which is actually a [[willow tree]].' The quoted text \"Auguste's sapling\" appears verbatim. Source is dated before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "0d1e0b3ff3"
+result = "ok"
+detail = "wiki-quest revid 531022 (2011-05-19, before build 2011-05-23), raw wikitext lines 28-32: {{Questreq|Enlightened Journey}}, {{Skillreq|Firemaking|20}}, {{Skillreq|Farming|30}} (cannot be boosted)[Familiars can NOT be used], {{Skillreq|Crafting|36}}. wiki-questreq revid 592591 (2011-04-30, before build), line 252: '|Enlightened Journey=:*21 Quest Points'. The values are template arguments; the rendered text is inferred from them. No cache source is cited for this fact."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "c699cb729a"
+result = "ok"
+detail = "wiki-quest revid 531022 (2011-05-19, before build), raw wikitext lines 34-50 contain every item and note in the claim, in order: at least 10 REGULAR Logs (l.34), 3 Papyrus (l.35), 1 Ball of wool (l.36), 1 Sack of Potatoes (l.37), 1 Unlit Candle (l.38), 1 Yellow dye (l.39), 1 Red dye (l.40), 8 Sacks changed to 8 Sandbag on Entrana (l.41), 10 Silk (l.42), 1 Bowl (l.43), 1 Tinderbox (l.44), 12 Willow branches or Rake/Spade/Secateurs (l.45), at least 5 Falador Teleport / Charged Amulet of Glory / clan vexillum (l.46), Ring of kinship and Explorer ring dropbox at Port Sarim (l.47), Note on Sandbags and Willow branches (l.48), no combat-boosting items on Entrana incl. capes and Explorer Rings (l.49), level 30 farming required (l.50)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "3731e8154e"
+result = "wrong"
+detail = "wiki-quest revid 531022 (2011-05-19, before build), raw wikitext lines 22-54 match the claim for start, wdifficulty=3, difficulty, length, members=Yes, items, and the closing sentence (l.54). The requirements field differs: the source (l.29) begins with {{Questreq|Enlightened Journey}} before the Firemaking, Farming and Crafting skillreqs (l.30-32). The claim omits that Questreq line. wiki-questreq revid 592591 (2011-04-30) line 252 renders it as '21 Quest Points'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "aa76b7c3e6"
+result = "ok"
+detail = "wiki-quest Enlightened Journey, revid 531022 (2011-05-19, before build 2011-05-23). Line 54 is the claim verbatim: travel to Entrana, speak to Auguste, west side of the island, just north of the herblore shop."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-main-balloon"
+claim_hash = "66a73f8952"
+result = "ok"
+detail = "wiki-quest Enlightened Journey, revid 531022 (2011-05-19, before build 2011-05-23). Full text lines 70-81 cover every sub-point: yellow dye (Aggie, two onions, 5 coins), red dye (three redberries, 5 coins), 10 silk (Al-Kharid, stolen in Ardougne, GE), bowl (general shop or Gunnarsgrunn, Crafting 40, Entrana upstairs spawn, Lumbridge kitchen), 8 sandbags from a sack and sandpit on Entrana, Auguste's sapling and basket of apples (4 hours, 12 branches, six-branch pause), dyes/silk/bowl/sandbags to Auguste, and tinderbox and logs needed before flying. The claim writes [GE price] where the source uses {{GEPrice}} templates, which is a placeholder difference only. Cited lines: 70-79 and 81 (lines 73, 74, 76, 77 shown in the best-match list)."
+checked = "2026-12-04"
+by = "haiku-5.5"

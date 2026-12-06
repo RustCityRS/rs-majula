@@ -13,7 +13,7 @@ version: the wiki's Porting-Guide page.
 1. **Branch.** Start `feat/647-<name>` (or `fix/647-<name>`) from a fresh `origin/main` (skill `git-pr-647`).
 2. **Research** (skills `sources-2011`, `recordings-matrix`):
    - list 289's files: `content/289/scripts/<dir>/`;
-   - find the content's 2011 ids in cache 786 (`content/647/scripts/configs/_unpack/all.*`,
+   - find the content's 2011 ids in cache 786 (`content/647/scripts/_unpack/all.*`,
      `content/647/maps/`);
    - read any design note in `docs/`;
    - decode every dated 2010-11 recording of it into a state list.

@@ -1,0 +1,199 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "3f6861f436"
+result = "ok"
+detail = "cache all.quest [watchtower] line 113: questpoints=4. wiki revid 560841 (2011-05-22, before build 2011-05-23) line 175: '* 4 Quest Points'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) line 7 '| members = Yes' and line 27 '|members = Yes'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "8cbd690732"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) line 30: 'Must be able to defeat a level 68 ogre and survive against several aggressive level 53 ogres'; line 31: 'Ability to survive against several level 111 Blue dragons and a level 92 Greater demon in a confined dungeon situation'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "03e5e47d26"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) lines 33-50 are all inside the |items= field, including the 'Recommended items:' sub-list (lines 46-50), so the claim's single Items list matches the field. Every item string matches lines 33-50 (e.g. line 44 Death rune, line 48 Anti-dragon shield ... strongly recommended.)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "9eaae5846e"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) lines 51-52: '|kills=' then '*Gorad (level 68 Ogre)'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "08f3f0df47"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) line 23: '|start = Begin the quest by speaking to Watchtower Wizard north of Yanille in the Watchtower. You must climb the trellis (requiring an agility level of 18) on the north side of the tower to get up for the first time.' (wiki links stripped)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "eff52b1e71"
+result = "wrong"
+detail = "wiki revid 560841 (2011-05-22) line 28-29: '|requirements=' is followed on line 29 by '{{Skillreq|Herblore|14}}{{Skillreq|Magic|14}}{{Skillreq|Thieving|15}}{{Skillreq|Agility|25}}{{Skillreq|Mining|40}}' before the two bullets. The claim's |requirements= field starts directly with the bullets and omits these five skill requirements. Other lines of the template and the paragraph (lines 56-58) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-searching-for-clues"
+claim_hash = "6069c926ea"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) lines 63-73 match the claim, including the trellis note (line 63), the bushes (line 64), the candle, fingernails (line 68), the 'Should I search the caves?' / 'So what do I do?' dialogue (line 71) and the relic/Gu'Tanoth text (line 73)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-og"
+claim_hash = "e856be9be8"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) line 80: west gate, north-west, maces (non-aggressive), Toban stole a bar of gold, key to Toban's chest. Line 82: 'But before you go, stop by at Grew's Island.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-grew"
+claim_hash = "1d43c5deee"
+result = "ok"
+detail = "wiki revid 560841 (2011-05-22) line 85: South of Og's tribe, island with ogre tribe and jangerberries, long branched tree on the WEST side of the lake, rope on the branch, talk to Grew, take two jangerberries, Grew asks you to knock out one of Gorad's teeth."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-toban"
+claim_hash = "66f896c317"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 85-96: Grew's tree/rope and the Gorad teeth task (85); Toban's island north of Feldip Hills, tunnel SW of Gu'Tanoth, broken-bridge warning, route south/west/southeast, sewer-like entrance (88); Fairy Rings (AKS) to jungle hunter area (90); gold chest, Toban's dragon-bone exchange for third piece, level 68 Gorad, same island, knock-out-teeth line, tooth to Grew, rope spawn (92); Grew exchanges tooth for second piece plus power crystal, re-talk for a new crystal (94); Og exchanges gold for first piece (96). Every clause is stated in the source."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-entering-gu-tanoth"
+claim_hash = "ce7196a9c0"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 99-110: items list 20 coins, death rune, all three relic pieces (99); assembly at Watchtower Wizard and first crystal kept until quest end (102); route south of Yanille below grapple shortcut, path up hill, west path past Summoning obelisk to Ogre guards, relic use, 30 lifepoints and knockdown without relic (104); market, level 70 Ogre traders hit when talked to, nonaggressive level 70 Grud sells Herblore supplies, rock cake stolen (106); rock cake to guards, 20-coin payment for bridge hole (108); City Guard word puzzle answer 'death rune', death rune spawn SW Feldip Hills and Wizards' Guild purchase, Skavid map reward (110)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-skavid-caves"
+claim_hash = "87ffb9e4ea"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 113-147: items Skavid map, light source, gold bar (113); caves beneath ogre city, map and light source needed, candle respawn in watchtower, S4 east of market with Scared Skavid (117); basic language teaching and 'understood' check for other caves (119); S1 north of Summoning obelisk, 'Cur Bidith' / 'Ig', cave nightshade pickup (121-124); S2 'Gor cur...' / 'Ar' (126-128); S3 'Bidith tanath' / 'Cur' (130-132); S5 'Tanath gor' / 'Nod' (134-136); return to S4 for Mad Skavids (138); gold bar on city guard at gate, S6, Mad Skavid (140); four challenge-response pairs (141-144); second crystal and second nightshade (145); one-way tunnel note (147)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-ogre-enclave"
+claim_hash = "75dd0fd536"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 150-165: anti-dragon shield or equivalent, nightshade distraction, enclave with aggressive monsters incl. blue dragons, exit on opposite side (150); cutscene, run past monsters, do not attack/talk to invincible shamans (152); potion made in order guam, jangerberries, ground bat bones, explodes if wrong, one potion needed (154); vial and pestle from ogre marketplace, water filled in Yanille (157); clean guam sources incl. Chaos Druid Warriors, level 40 agility, knife for web (158); jangerberries from Grew's island, rope or Telegrab (159); bat bones from Giant bat in Yanille Agility dungeon, no agility requirement (160); enchantment to Magic ogre potion (161); second nightshade, six shamans, third crystal on last kill, old robe SE of enclave if lost (163); fourth crystal from Rock of Dalgroth, western peninsula, pickaxe (165)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-fixing-the-machine"
+claim_hash = "763bc638ee"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 168-170: talk to Watchtower Wizard, four power crystals on shield generator pillars, purple NE, green SE, yellow SW, blue NW, lever at west of room to fix the machine; 'Congratulations! Quest complete!' at line 170."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "cb95bfcc1e"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext line 176 (Rewards section): '15,250 Magic experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "25b36d5773"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext line 177 (Rewards section): '5,000 coins'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "00040b016e"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext line 178 (Rewards section): 'A Spell scroll, which will teach you how to use Watchtower Teleport'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "68c863f1bd"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext line 179 (Rewards section): 'Access to Gu'Tanoth the Ogre Enclave and the rest of the Feldip Hills'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "a00aa4c88e"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22), wikitext lines 183-184 under '==Required for Completing==': '*Hard Ardougne Tasks'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "4695330e8b"
+result = "ok"
+detail = "wiki-quest revid 560841 (2011-05-22, before the 2011-05-23 build) quotes the phrase \"the correct response is\" in lines 141-143: ':If he says \"Ar cur,\" the correct response is \"Gor.\"', ':If he says \"Bidith ig,\" the correct response is \"Cur.\"', ':If he says \"Gor nod,\" the correct response is \"Tanath.\"'. The IMPL GAP note is not part of the claim and was not judged."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "54e7d2c0c4"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22, before build 2011-05-23). Raw wikitext line 29 Skillreq: Herblore 14, Magic 14, Thieving 15, Agility 25, Mining 40. Line 30: 'Must be able to defeat a level 68 ogre and survive against several aggressive level 53 ogres'. Line 31: 'Ability to survive against several level 111 Blue dragons and a level 92 Greater demon in a confined dungeon situation'. All match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-recommended"
+claim_hash = "4adbafb5a6"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22, before build 2011-05-23). Lines 47-50 under the recommended block: 'Food such as Lobsters or higher'; 'Anti-dragon shield or an Antifire potion is strongly recommended.'; 'House Teleports if your house is in Yanille may prove useful, along with the agility level to go through the northern Yanille Agility Shortcut'; 'Ring of Duelling to teleport to Castle Wars'. Line 46 heading reads 'Recommended items:' while the claim says 'Recommended:'; wording only, content matches."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "c80a5dcd8d"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22, before build 2011-05-23). Lines 33-45 list, in claim order: 23-43 Coins; Tinderbox; Any Pickaxe; Dragon bones (must be obtained before the quest); Ground bat bones (bat bones with pestle and mortar); Gold bar; Vial of water; line 40 '2 Ropes (obtainable from Toban's island, but one is needed before you go there)'; Clean Guam; Jangerberry (obtainable from Grew's island); Knife or some other sharp blade to cut the webs to the enclave; line 44 Death rune (obtainable during quest, south of the cave entrance leading to Toban and Gorad's Island); line 45 Light source (obtainable during quest). All match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "fd701f5234"
+result = "ok"
+detail = "wiki Watchtower revid 560841 (2011-05-22, before build 2011-05-23). Line 56: talk to the Watchtower Wizard on the top floor, just north of Yanille; climb the trellis on the northern side because guards block the ladder; ladder allowed after starting the quest. Line 58: Wizard says the crystals protecting Yanille from the ogres to the south are missing and suggests looking outside the bushes for clues. Every sentence of the claim is in these lines."
+checked = "2026-12-04"
+by = "haiku-5.5"

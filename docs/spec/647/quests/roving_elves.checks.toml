@@ -1,0 +1,79 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "fef9b8cbbe"
+result = "ok"
+detail = "cache quest:roving_elves (content/647/scripts/_unpack/all.quest:682-685) has questpoints=1. wiki Roving Elves revid 550635 (2011-05-20, before build 2011-05-23) line 163: '*1 quest point.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki Roving Elves revid 550635 (2011-05-20) line 9 '| members = Yes' and line 29 '|members=Yes'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "708e94be6f"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) line 34: '* Capable of defeating a level 84 enemy without prayer, runes, weapons, or armour.' The same page's requirements field (line 30) also lists 56 Agility, which the claim does not mention."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "28860c5ab9"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) lines 36-46 list the items in the claim's order and wording, including the parenthetical on Glarial's amulet. Line 40 is the Antipoison/Prayer book item and line 46 is Enchanted Excalibur."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "d02de074b6"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) line 48 '* Moss giant - level 84 (without weapons or armour)' in the kills field; line 34 matches the level 84 requirement."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "b3794aaafd"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) line 25: '|start=Talk to [[Islwyn]] inside the elven woods.' The claim is the same text with the link markup removed."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "cf42d1df24"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) line 164: '*10,000 strength experience.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "e86e0f69a5"
+result = "ok"
+detail = "wiki revid 550635 (2011-05-20) line 165: '*A used [[crystal bow]] or [[crystal shield]] (your choice, it will be 2/10 charged).' Line 154 agrees on the 2/10 charge."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "ce67e735aa"
+result = "ok"
+detail = "wiki-quest revid 550635 (2011-05-20, before build 2011-05-23): line 30 gives '56 Agility to pass the dense forest (boostable) such as Summer pie or Agility potion', line 31 gives 'OR Teleports out of the dense forest.', line 34 gives 'Capable of defeating a level 84 enemy without prayer, runes, weapons, or armour.'. The quest list comes from wiki-questreq revid 592591 (2011-04-30, before build): full text lines 589-593, entry '|Roving Elves=' lists Waterfall Quest, Regicide, Underground Pass -> Biohazard -> Plague City. The Roving Elves page renders that template at line 33 via {{Questreq|Roving Elves}}. The best-match lines shown for wiki-questreq (718, 45, 60) are other entries; the Roving Elves block was found in the full text."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "22a7ca1c4c"
+result = "ok"
+detail = "wiki-quest revid 550635 (2011-05-20) line 30: '|requirements= 56 Agility to pass the dense forest (boostable) such as Summer pie or Agility potion'; line 31: 'OR Teleports out of the dense forest.'; line 34: 'Capable of defeating a level 84 enemy without prayer, runes, weapons, or armour.' (line 48 'Moss giant - level 84 (without weapons or armour)' agrees). wiki-questreq revid 592591 (2011-04-30) lines 589-593: '*[[Waterfall Quest]]' under Roving Elves; ':*[[Regicide]]' with ':**[[Underground Pass (quest)|Underground Pass]]', ':***[[Biohazard]]', ':****[[Plague City]]' nested, matching 'Regicide (which needs Underground Pass (which needs Biohazard (which needs Plague City)))'. Both sources predate build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"

@@ -13,7 +13,7 @@ set -euo pipefail
 work=${1:?usage: matrix.sh <work>}
 here=$(cd "$(dirname "$0")" && pwd)
 py=""; for c in python3 python "py -3"; do if $c -c "import cv2" >/dev/null 2>&1; then py=$c; break; fi; done; [ -n "$py" ] || { echo "need Python with opencv-python and numpy" >&2; exit 1; }
-winpath() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
+winpath() { if command -v cygpath >/dev/null; then cygpath -w "$1"; elif command -v wslpath >/dev/null; then wslpath -w "$1"; else echo "$1"; fi; }
 mkdir -p "$work/ds" "$work/ocr" "$work/out"
 : > "$work/manifest.tsv"
 grep -v '^#' "$work/boxes.tsv" | while IFS=$'\t' read -r label video box; do
