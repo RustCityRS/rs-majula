@@ -15,6 +15,6 @@ queue(hetty_quest_complete, 0, 0);
 
 [queue,hetty_quest_complete]
 %hetty = ^hetty_complete;
-~givexp_fixed(magic, 3250);
+stat_advance(magic, 3250);
 session_log(^log_adventure, "Quest complete: Witch's Potion");
 // 289's: ~send_quest_complete(questlist:hetty, eye_of_newt, 250, ^hetty_questpoints, "You have completed the\\nWitches Potion Quest!");

@@ -7,7 +7,7 @@
 [queue,dragon_complete]
 %dragon_ned_hired = ^false;
 %dragonquest = ^dragon_complete;
-~givexp_fixed(strength, 186500);
-~givexp_fixed(defence, 186500);
+stat_advance(strength, 186500);
+stat_advance(defence, 186500);
 session_log(^log_adventure, "Quest complete: Dragon Slayer");
 ~send_quest_complete2(^questlist_dragon, rune_platebody, 220, ^dragon_questpoints, "You have completed the Dragon Slayer quest!", "Ability to wear rune platebody|18,650 Strength XP|18,650 Defence XP");

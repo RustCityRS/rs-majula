@@ -235,7 +235,7 @@ mes("A shapeshifter appears, and knocks you back from the ball!");
 inv_del(inv, ball, 1);
 // W: "4 Quest points", "6,325 Constitution experience" (289's 6,325
 // Hitpoints experience).
-~givexp_fixed(hitpoints, 63250);
+stat_advance(hitpoints, 63250);
 session_log(^log_adventure, "Quest complete: Witches House");
 // No source found shows 2011's scroll (W's picture of it is not on the local
 // wiki or the Wayback Machine): the sentence is 289's with the quest's name
