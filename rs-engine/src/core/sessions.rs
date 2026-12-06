@@ -484,6 +484,12 @@ impl Engine {
         if let (Some(session), Some(tx)) = (session, &self.ether_tx) {
             session.login(tx);
         }
+        #[cfg(all(since_647, before_742))]
+        if let Some(db) = &self.db_tx {
+            let _ = db.send(DbRequest::LoadClan {
+                user37: uid.username37(),
+            });
+        }
 
         let result = self.run_script_by_trigger(
             (ServerTriggerType::Login, None, None),
