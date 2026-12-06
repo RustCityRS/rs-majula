@@ -205,7 +205,7 @@ sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(coord, 0, 0, -1), 15, 30, ^exact_south, false);
 sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 0, coord, movecoord(coord, 0, 0, -1), 15, 30, ^exact_south, false);
-~givexp(agility, 75);
+stat_advance(agility, 75);
 mes("...You safely cross to the other side.");
 
 [oploc1,karam_dungeon_stone2]
@@ -238,7 +238,7 @@ sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(coord, 0, 0, 1), 15, 30, ^exact_north, false);
 sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(coord, 0, 0, 1), 15, 30, ^exact_north, false);
-~givexp(agility, 75);
+stat_advance(agility, 75);
 mes("...You safely cross to the other side.");
 
 [oploc1,karam_dungeon_cavestairs]
@@ -290,7 +290,7 @@ sound_synth(log_balance, 2, 0);
 mes("...You make it safely to the other side.");
 ~forcemove(movecoord(coord, $x_dist, 0, 0));
 ~update_bas;
-~givexp(agility, 100);
+stat_advance(agility, 100);
 
 [oploc1,karam_dungeon_pipe]
 def_int $mod = 1;
@@ -320,7 +320,7 @@ p_delay(0);
 ~change_merged_loc($next_pipe);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, multiply(3, $mod)), 30, 126, $dir, true);
 sound_synth(squeeze_in, 1, 0);
-~givexp(agility, 100);
+stat_advance(agility, 100);
 
 [oploc1,karam_dungeon_pipe2]
 def_int $mod = -1;
@@ -352,4 +352,4 @@ p_delay(0);
 ~change_merged_loc($next_pipe);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, multiply(3, $mod)), 30, 126, $dir, true);
 sound_synth(squeeze_in, 1, 0);
-~givexp(agility, 85);
+stat_advance(agility, 85);
