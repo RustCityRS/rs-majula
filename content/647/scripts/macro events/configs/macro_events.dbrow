@@ -5,3 +5,21 @@ data=coord_pair,0_31_74_0_0,0_31_74_63_63
 [random_event_maze_zones]
 table=coord_pair_table
 data=coord_pair,0_45_71_0_0,0_45_71_63_63
+
+// Places where 2011's random events can't occur (2011 wiki, Random events,
+// revid 549062, "Places where random events can't occur"). Only the places that
+// cache 786 holds a map of that no other area shares are here, by their squares
+// (all four levels): the God Wars Dungeon (the squares of General Graardor,
+// Kree'arra, Commander Zilyana and K'ril Tsutsaroth, maps/n44_83, n44_82, n45_82,
+// n45_83) and Kuradal's Dungeon (the squares of Kuradal and the dungeon's
+// waterfiends and brutal dragons, maps/n26_82, n27_83, with their neighbours).
+[macro_event_no_zones]
+table=coord_pair_table
+data=coord_pair,0_44_82_0_0,0_45_83_63_63
+data=coord_pair,1_44_82_0_0,1_45_83_63_63
+data=coord_pair,2_44_82_0_0,2_45_83_63_63
+data=coord_pair,3_44_82_0_0,3_45_83_63_63
+data=coord_pair,0_26_82_0_0,0_27_83_63_63
+data=coord_pair,1_26_82_0_0,1_27_83_63_63
+data=coord_pair,2_26_82_0_0,2_27_83_63_63
+data=coord_pair,3_26_82_0_0,3_27_83_63_63

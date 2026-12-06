@@ -1,0 +1,74 @@
+// 2011's Mystery box (obj macro_quiz_mystery_box, op Open; 2011 wiki, Mystery
+// box, revid 544717, 22 May 2011), the Surprise of the Random event gift
+// (random_event_gift.rs2). It opens to one of the rewards of the wiki's list
+// (mystery_box_reward.dbrow) with the message of recording HZuLWxRZvJw
+// (uploaded 23 October 2010): "Inside the box you find a diamond! Excellent!",
+// "...a cabbage! Better luck next time!", "...500 coins! Well, it could have
+// been worse.".
+//
+// No source gives how likely each reward is, or what "Nothing" says, so each
+// listed reward is as likely as any other and "Nothing" is not rolled. The
+// wiki's "1-5000 Coins" is drawn from 1 to 5000 and says what the 500 coins of
+// the recording say.
+
+[opheld1,macro_quiz_mystery_box]
+if (inv_total(inv, macro_quiz_mystery_box) = 0) {
+    return;
+}
+// The box's coins, then the table's rewards this world offers, each as likely.
+def_int $rows = 1;
+def_dbrow $row;
+db_find(mystery_box_reward:members, false);
+$row = db_findnext;
+while ($row ! null) {
+    $rows = add($rows, 1);
+    $row = db_findnext;
+}
+if (map_members = ^true) {
+    db_find(mystery_box_reward:members, true);
+    $row = db_findnext;
+    while ($row ! null) {
+        $rows = add($rows, 1);
+        $row = db_findnext;
+    }
+}
+def_int $pick = random($rows);
+inv_del(inv, macro_quiz_mystery_box, 1);
+if ($pick = 0) {
+    def_int $coins = ~random_range(1, 5001);
+    inv_add(inv, coins, $coins);
+    mes("Inside the box you find <tostring($coins)> coins! Well, it could have been worse.");
+    return;
+}
+$pick = sub($pick, 1);
+~mystery_box_give($pick, false);
+
+// Reward number `$pick` of the table's members = `$members` rows; then those of
+// the members' world's, when the box was not found among the first.
+[proc,mystery_box_give](int $pick, boolean $members)
+def_dbrow $row;
+db_find(mystery_box_reward:members, $members);
+$row = db_findnext;
+while ($row ! null) {
+    if ($pick = 0) {
+        def_namedobj $reward = db_getfield($row, mystery_box_reward:reward, 0);
+        def_int $count = db_getfield($row, mystery_box_reward:count, 0);
+        def_string $found = db_getfield($row, mystery_box_reward:found, 0);
+        // More than one of an obj that does not stack comes noted.
+        if ($count > 1 & oc_stackable($reward) = false) {
+            $reward = oc_cert($reward);
+        }
+        inv_add(inv, $reward, $count);
+        if (db_getfield($row, mystery_box_reward:excellent, 0) = true) {
+            mes("Inside the box you find <$found>! Excellent!");
+        } else {
+            mes("Inside the box you find <$found>! Better luck next time!");
+        }
+        return;
+    }
+    $pick = sub($pick, 1);
+    $row = db_findnext;
+}
+if ($members = false & map_members = ^true) {
+    ~mystery_box_give($pick, true);
+}
