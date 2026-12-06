@@ -1,0 +1,1 @@
+World 2, ptc647a, Magic 80. Landed Wind Bolt: projectile 459 at cycle 77267, impact 464, +22 xp; caster seq -1 and spotanims [] for the whole window (~300 frames), first caster seq 390 (melee) ~93 cycles later. No cast spotanim (457/2701/2713-6/2728) or cast seq (711/1167) on any cast. Recorder validated with Wave (seq 863). PNGs are post-cast frames from the 16-spell run.
