@@ -47,9 +47,7 @@ const JAIL_ROAD: (u16, u16) = (3128, 3247);
 const WOM_STAIRS: (u16, u16) = (3090, 3251);
 const WOM_FLOOR: (u16, u16) = (3091, 3252);
 
-/// A loc's id by its name in the rev's `pack/loc.pack`, if 647 has it. The
-/// rework's donor-only locs (`cell_door`, `door_3434`, `deposit_box`,
-/// `lamp_post`) go from 647 once no map uses them.
+/// A loc's id by its name in the rev's `pack/loc.pack`, if 647 has it.
 fn find_loc(name: &str) -> Option<u16> {
     let pack = &format!(
         "{}/../../{}/pack/loc.pack",
@@ -180,14 +178,9 @@ fn the_jail_and_bank_are_build_645s_not_the_later_rework() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         assert_eq!(loc_at(engine, "alidoor", ALI_DOOR.0, ALI_DOOR.1), Some(1));
-        assert_eq!(loc_at(engine, "cell_door", ALI_DOOR.0, ALI_DOOR.1), None);
         assert_eq!(loc_at(engine, "elfdoor", JAIL_DOOR.0, JAIL_DOOR.1), Some(1));
-        assert_eq!(loc_at(engine, "door_3434", 3128, 3247), None);
         // The bank's deposit box is cache 786's, on the bank's south wall.
         assert_eq!(loc_at(engine, "bank_deposit_box", 3094, 3240), Some(2));
-        assert_eq!(loc_at(engine, "deposit_box", 3094, 3246), None);
-        // The rework's lamp posts (donor configs only) are not in 647.
-        assert_eq!(loc_at(engine, "lamp_post", 3106, 3253), None);
         // 647's world map: the tree north-east of the jail stands on 3128,3258.
         assert_eq!(loc_at(engine, "tree", 3128, 3258), Some(3));
         assert_eq!(loc_at(engine, "tree", 3129, 3258), None);
@@ -269,7 +262,7 @@ fn prince_alis_cell_door_opens_with_the_key_once_keli_is_gone() {
 
 /// The bank's booths are 786's `bankbooth` (category bank_booth, 3091,3242,
 /// 3091,3243 and 3091,3245), so Use-quickly opens the bank. The rework's
-/// counters there (donor `counter_2012`/`_2015`/`_2019`) had no script.
+/// counters there (donor configs) had no script.
 #[test]
 fn a_draynor_bank_booth_opens_the_bank() {
     const BANK: u16 = 762;
