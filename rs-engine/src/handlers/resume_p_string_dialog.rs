@@ -23,6 +23,11 @@ use rs_vm::subject::ScriptSubject;
 /// **Calls:** `engine_mut().run_script_by_state`
 impl ClientGameHandler for ResumePStringDialog {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        // A clan's name waits for the database before the script goes on.
+        #[cfg(all(since_647, before_742))]
+        if crate::clan_founding::string_dialog(active, &self.text) {
+            return Ok(());
+        }
         let Some(state) = &mut active.player.state.active_script else {
             return Err(ScriptError::Client(
                 "Player does not have an active script!".to_string(),

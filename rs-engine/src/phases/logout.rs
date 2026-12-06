@@ -180,6 +180,10 @@ impl Engine {
                 )
             };
 
+            // They are off every charter they signed.
+            #[cfg(all(since_647, before_742))]
+            crate::clan_founding::logged_out(&mut self.player_list.players, user37);
+
             if can_access && no_head && queue_discard {
                 match self.script_by_key(ServerTriggerType::Logout, None, None) {
                     Some(script) => {
