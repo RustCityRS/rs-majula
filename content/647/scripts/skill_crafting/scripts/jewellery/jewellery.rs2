@@ -440,6 +440,9 @@ p_delay(2);
 // }
 ~craft_silver_row(crafting_silver_casting:com_15, crafting_silver_casting:com_17, crafting_silver_casting:com_19, crafting_silver_casting:com_20, holy_symbol_mould, nostringstar);
 ~craft_silver_row(crafting_silver_casting:com_22, crafting_silver_casting:com_24, crafting_silver_casting:com_26, crafting_silver_casting:com_27, unholy_symbol_mould, nostringsnake);
+// 2011's tiara (wiki "Tiara" rev 557884), free to play: its row, and com_47's
+// "You need a tiara mould to make a tiara."
+~craft_silver_row(crafting_silver_casting:silvercast_tiara, crafting_silver_casting:silvercast_tiara_model, crafting_silver_casting:com_47, crafting_silver_casting:com_48, tiara_mould, tiara);
 if (map_members = ^true) {
     ~craft_silver_row(crafting_silver_casting:silvercast_sickle, crafting_silver_casting:silvercast_sickle_model, crafting_silver_casting:com_33, crafting_silver_casting:com_34, sickle_mould, silver_sickle);
 } else {
@@ -449,7 +452,6 @@ if (map_members = ^true) {
 // 2011's rows that 289 does not make; their mould layers are hidden in the
 // cache.
 if_sethide(crafting_silver_casting:silvercast_lightning, true);
-if_sethide(crafting_silver_casting:silvercast_tiara, true);
 if_sethide(crafting_silver_casting:silvercast_commandrod, true);
 if_sethide(crafting_silver_casting:silvercast_agrith, true);
 if_sethide(crafting_silver_casting:com_65, true);
@@ -486,6 +488,11 @@ if (inv_total(inv, $mould) > 0) {
 [if_button2,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, 5);
 [if_button3,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, ^crafting_make_all);
 [if_button4,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, ^crafting_make_x);
+// Tiara
+[if_button1,crafting_silver_casting:com_44] @craft_silver_make(tiara, 1);
+[if_button2,crafting_silver_casting:com_44] @craft_silver_make(tiara, 5);
+[if_button3,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_all);
+[if_button4,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_x);
 
 // 289's craft_silver from its choice on.
 [label,craft_silver_make](namedobj $product, int $count)
