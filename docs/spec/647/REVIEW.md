@@ -16,7 +16,7 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 | skills | #220 | REVIEW/skills.md | 0 | nothing from outside May 2011 |
 | world | #221 | REVIEW/world.md | 1,072 | mapsquares where the 289 or Void npc spawn counts differ from 647 |
 | shops | #222 | REVIEW/shops.md | 192 | stock lists whose comments cite OSRS, the classic wiki or 2004-06 screenshots |
-| systems | #223 | REVIEW/systems.md | 3 | bank slot count, lodestones, wiki rule sentences |
+| systems | #223 | REVIEW/systems.md | 9 | lodestones, wiki rule sentences, six 2011 source conflicts (Glow1, GE trade limits, RFD count, duel styles, familiar moves, trade Decline) |
 | activities | #224 | REVIEW/activities.md | 5 | unnamed random event keys, four activities with no 2011 page |
 | items | #225 | REVIEW/items.md | 196 | Void animation ids for the 190 weapons that punch, wiki examine/member conflicts |
 
@@ -25,7 +25,7 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 - npc:romcom_haakon | life points 350, attack speed 5 | wiki "Haakon the Champion" oldid 536339 (2011-05-22) only | one source, no cache value; in #142 as `hitpoints=350`, `param=attackrate,5`. Max hit 42 is not set anywhere yet.
 - interfaces | 10,407 options with a blank label | if3 | treated as no-ops (frames, borders, click blockers), not build tasks. Say if a 2011 source shows one doing something.
 - shops | 174 stock conflicts | cache inv vs wiki revision | both sides are in each conflict's `alternatives`; decide which wins, or keep the cache.
-- systems | bank size | cache 516 slots vs the wiki "Bank" page vs the Jan 2011 Knowledge Base (Wayback, controls_banks, 2011-01-03): 506 for members, 68 free + 438 members | conflict in systems/bank.toml. The KB is the dated 2011 source; pick 506 or keep the cache.
+- systems | bank size | settled at 516 (cache) | Game Guide controls_banks (Wayback 2011-01-03) line 72: 516 for members with a registered email, line 69: 506 without (68 free + 438 members); wiki "Bank" revid 520675 line 217: 516 | no decision needed; 506 is the no-email case.
 - activities | Dominion Tower, Flash Powder Factory, Fight Kiln, Sinkholes | no wiki page before 2011-05-23, no cache keys or names | left out as not in May 2011. Add them back only with a 2011 source.
 - activities | Bounty Hunter | only historical wiki pages, single source | its May 2011 state (rules, rewards) is not settled.
 - world | npc spawns | 289 and Void are gap sources only | the 647 maps are the cache and win; the world list is for squares where the old trees disagree.
