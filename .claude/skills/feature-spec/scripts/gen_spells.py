@@ -336,7 +336,7 @@ def gen_book(key):
                 note = None
                 if dbx is not None and abs(int(dbx) / 10 - xp) > 1e-6 and re.fullmatch(r"[\d.,]+", info.get("exp", "").strip()):
                     note = f"IMPL BUG: our dbrow pays {int(dbx) / 10:g} xp ({db['_at']}), the wiki says {xp:g}."
-                w.fact(f"{base}-xp", "xp", f"Casting pays {info['exp'].strip()} Magic xp.", [ws], "single",
+                w.fact(f"{base}-xp", "xp", (f"Casting pays xp; the spell's wiki infobox exp field reads: {info['exp'].strip()}." if info['exp'].strip() not in ("0", "0.0") else "Casting pays no xp; the spell's wiki infobox exp field reads: 0."), [ws], "single",
                        needs="a dated recording of the xp drop", note=note, impl=(db or {}).get("_at"))
             if info.get("spellbook"):
                 w.fact(f"{base}-wikibook", "spells", f"Wiki spellbook field: {info['spellbook'].strip()}.", [ws], "single",
@@ -888,6 +888,17 @@ def poison_extra(w):
            impl=f"{COMBAT_DIR}/scripts/poison.rs2:1")
     w.fact("system-poison-f2p", "requirements", "Nothing poisons on a free-to-play world.", [], "unknown", needs="a dated recording on a F2P world",
            note="ours: poison_player returns when map_members is false", impl=f"{COMBAT_DIR}/scripts/poison.rs2:7")
+    # cache if3 rune/level values that a dated 2011 wiki revision contradicts; found by the check_specs pass
+    for el, cache_v, wiki_v in [
+        ("lunar cure_other runes", "1 astral, 10 earth (magic_lunar.if3:337)", "wiki Cure Other revid 527242: 1 Astral, 10 Earth, 1 Law"),
+        ("lunar cure_group runes", "2 astral, 2 cosmic (magic_lunar.if3:367)", "wiki Cure Group revid 527240: 2 Astral, 2 Cosmic, 2 Law"),
+        ("lunar home teleport level", "0 (magic_lunar.if3:563)", "wiki Lunar Home Teleport revid 541378: level 65, needs Lunar Diplomacy"),
+        ("lunar heal_group runes", "4 astral, 2 blood, 3 law (magic_lunar.if3:767)", "wiki Heal Group revid 536769: 4 Astral, 3 Blood, 6 Law"),
+        ("lunar tele_group_catherby runes", "3 astral, 3 law, 12 water (magic_lunar.if3:881)", "wiki Tele Group Catherby revid 556978: 15 Water"),
+        ("lunar north_ardougne_teleport runes", "2 astral, 1 law, 5 water (magic_lunar.if3:971)", "wiki North Ardougne Teleport revid 545252: 2 Law"),
+        ("shadow burst runes on the GE line", "1 air, 2 soul, 4 chaos, 2 death (zaros_staff_spells.if3)", "wiki Shadow Burst revid 553038: infobox agrees, the GE price line lists 2 Air and 1 Death"),
+    ]:
+        REVIEW.append((el, cache_v, wiki_v, "cache and a dated 2011 wiki revision disagree; the spec keeps the cache until Tyler decides"))
     REVIEW.append(("poison, damage per tick and interval", "(severity+4)/5 hp every 30 ticks", f"{COMBAT_DIR}/scripts/poison.rs2", "OSRS mechanic assumed; no 2011 source"))
 
 

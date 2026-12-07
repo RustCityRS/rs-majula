@@ -1,0 +1,2487 @@
+[[checks]]
+fact = "lumbridge_home_teleport-level"
+claim_hash = "c140e15240"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb48] line 338: magic_init level argument 0 for 'Lumbridge Home Teleport'. wiki revid 541256 (2011-05-16) line 7: |level = 0. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_strike-level"
+claim_hash = "190a7a0696"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb0] line 354: level argument 1 for 'Wind Strike'. wiki revid 561563 (2011-04-17) line 5: |level = 1; line 10: 'requires a Magic level of 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_strike-runes"
+claim_hash = "7cc00d1617"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb0] line 354: airrune 1, mindrune 1. wiki revid 561563 (2011-04-17) line 6: cost '1 Air, 1 Mind'; spell cost table Rune1num = 1, Rune2num = 1. Line 10's 30 air + 30 mind is the free supply from Aubury, not the cost."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "confuse-level"
+claim_hash = "ab15f8d3ad"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb1] line 369: level argument 3 for 'Confuse'. wiki revid 526324 (2011-05-08) line 5: |level = 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "confuse-runes"
+claim_hash = "115ea84197"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb1] line 369: waterrune 3, earthrune 2, bodyrune 1. wiki revid 526324 (2011-05-08) line 6: cost '3 Water, 2 Earth, 1 Body'; spell cost table Rune1num = 3, Rune2num = 2, Rune3num = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enchant_crossbow_bolt-level"
+claim_hash = "f32a21b0bb"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [xbows_enchant] block (lines 372-386), magic_init at line 383: level argument 4 for 'Enchant Crossbow Bolt'. The cache name if3:magic:xbows_enchant maps to this block in interfaces/magic.if3, not to content/647/scripts/_unpack. wiki revid 530840 (2011-05-22) line 5: |level = 4; line 11: 'requiring 4 Magic to cast'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_strike-level"
+claim_hash = "9dd6220c72"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb2] line 400: level argument 5 for 'Water Strike'. wiki revid 560865 (2011-04-13) line 5: |level = 5; line 13: 'requires a magic level of 5 to cast'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_strike-runes"
+claim_hash = "38b86993fc"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb2] line 400: waterrune 1, airrune 1, mindrune 1. wiki revid 560865 (2011-04-13) line 6: cost '1 Air, 1 Water, 1 Mind'; spell cost table lines 20-26 give Rune1num = 1 (Air), Rune2num = 1 (Water), Rune3num = 1 (Mind)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_strike-level"
+claim_hash = "ab08b439bc"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb4] line 431: level argument 9 for 'Earth Strike'. wiki revid 530153 (2011-04-13) line 5: |level = 9; line 12: 'requires a magic level of 9'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "weaken-level"
+claim_hash = "fd0602679e"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb5] line 445: level argument 11 for 'Weaken'. wiki revid 561011 (2011-04-13) line 5: |level = 11; line 12: 'Weaken is a level 11 spell'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "weaken-runes"
+claim_hash = "115ea84197"
+result = "ok"
+detail = "magic.if3 [sb5] (line 445, cache if3:magic:sb5): magic_init(..., 11, \"Weaken\", ..., waterrune, 3, earthrune, 2, bodyrune, 1). wiki Weaken revid 561011 (2011-04-13) line 12: \"requires 2 earth runes, 3 water runes, and a body rune\". Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_strike-level"
+claim_hash = "910a5ac3ed"
+result = "ok"
+detail = "magic.if3 [sb6] (line 461, cache if3:magic:sb6): magic_init(..., 13, \"Fire Strike\", ...). wiki Fire Strike revid 532242 (2011-04-13): |level = 13 and \"requires a Magic level of 13\"."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_strike-runes"
+claim_hash = "0c173fd825"
+result = "ok"
+detail = "magic.if3 [sb6] (line 461, cache if3:magic:sb6): firerune, 3, airrune, 2, mindrune, 1. wiki Fire Strike revid 532242 (2011-04-13) line 6: |cost = 3 Fire, 2 Air, 1 Mind. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_bananas-level"
+claim_hash = "601f405327"
+result = "ok"
+detail = "magic.if3 [sb7] (line 475, cache if3:magic:sb7): magic_init(..., 15, \"Bones to Bananas\", ...). wiki Bones to Bananas revid 522826 (2011-04-17): |level = 15."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_bananas-runes"
+claim_hash = "eb01bc273b"
+result = "ok"
+detail = "magic.if3 [sb7] (line 475, cache if3:magic:sb7): earthrune, 2, waterrune, 2, naturerune, 1. wiki Bones to Bananas revid 522826 (2011-04-17) line 6: |cost = 2 Water, 2 Earth, 1 Nature. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_bolt-level"
+claim_hash = "b1fa6a9d36"
+result = "ok"
+detail = "magic.if3 [sb8] (line 492, cache if3:magic:sb8): magic_init(..., 17, \"Wind Bolt\", ...). wiki Wind Bolt revid 561561 (2011-04-13): |level = 17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_bolt-runes"
+claim_hash = "926b6536fb"
+result = "ok"
+detail = "magic.if3 [sb8] (line 492, cache if3:magic:sb8): airrune, 2, chaosrune, 1. wiki Wind Bolt revid 561561 (2011-04-13) line 6: |cost = 2 Air, 1 Chaos. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "curse-level"
+claim_hash = "bac27994e2"
+result = "ok"
+detail = "magic.if3 [sb9] (line 506, cache if3:magic:sb9): magic_init(..., 19, \"Curse\", ...). wiki Curse revid 527274 (2011-05-01): |level = 19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "curse-runes"
+claim_hash = "28adaede99"
+result = "ok"
+detail = "magic.if3 [sb9] (line 506, cache if3:magic:sb9): waterrune, 2, earthrune, 3, bodyrune, 1. wiki Curse revid 527274 (2011-05-01) line 7: |cost = 1 Body, 3 Earth, 2 Water. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bind-level"
+claim_hash = "eca47b4d57"
+result = "ok"
+detail = "magic.if3 [sb44] (line 520, cache if3:magic:sb44): magic_init(..., 20, \"Bind\", ...). wiki Bind revid 521625 (2011-05-01): |level = 20."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bind-runes"
+claim_hash = "1b4c91bb2d"
+result = "ok"
+detail = "cache if3 magic.if3:509-520 [sb44] (Bind): onload lists earthrune 3, waterrune 3, naturerune 2. wiki Bind revid 521625 (2011-05-01) full text line 6 infobox cost: 3 Water, 3 Earth, 2 Nature. Both agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mobilising_armies_teleport-level"
+claim_hash = "7087fa2711"
+result = "ok"
+detail = "cache if3 magic.if3:523-535 [sb10a]: magic_init level 10 ('Mobilising Armies Teleport'). wiki Mobilising Armies Teleport revid 543744 (2011-05-21) line 5: |level = 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mobilising_armies_teleport-runes"
+claim_hash = "1158d50ad3"
+result = "ok"
+detail = "cache if3 magic.if3:535 [sb10a]: lawrune 1, waterrune 1, airrune 1. wiki revid 543744 (2011-05-21) line 11: 'one law rune, one water rune, and one air rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "low_level_alchemy-level"
+claim_hash = "cba4cea133"
+result = "ok"
+detail = "cache if3 magic.if3:538-549 [sb10]: magic_init level 21 ('Low Level Alchemy'). wiki Low Level Alchemy revid 541178 (2011-05-22) full text line 6: |level = 21."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "low_level_alchemy-runes"
+claim_hash = "dda73d5d4d"
+result = "ok"
+detail = "cache if3 magic.if3:549 [sb10]: firerune 3, naturerune 1. wiki revid 541178 (2011-05-22) full text line 7 infobox cost: 1 Nature, 3 Fire."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_bolt-level"
+claim_hash = "cd85b5e9d9"
+result = "ok"
+detail = "cache if3 magic.if3:554-567 [sb11]: magic_init level 23 ('Water Bolt'). wiki Water Bolt revid 560855 (2011-04-13) full text line 5: |level = 23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_bolt-runes"
+claim_hash = "7a2fa139a1"
+result = "ok"
+detail = "cache if3 magic.if3:567 [sb11]: waterrune 2, airrune 2, chaosrune 1. wiki revid 560855 (2011-04-13) full text line 6 infobox cost: 2 Air, 2 Water, 1 Chaos."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrock_teleport-level"
+claim_hash = "2c130d2616"
+result = "ok"
+detail = "cache if3 magic.if3:570-581 [sb12]: magic_init level 25 ('Varrock Teleport'). wiki Varrock Teleport revid 560039 (2011-04-22) full text line 5: |level = 25; line 13: 'with a level of 25 in Magic to cast'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrock_teleport-runes"
+claim_hash = "895b5b05db"
+result = "ok"
+detail = "cache if3 magic.if3:581 [sb12]: firerune 1, airrune 3, lawrune 1. wiki revid 560039 (2011-04-22) full text line 13: 'requires 1 Law rune, 1 Fire rune and 3 Air runes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_bolt-level"
+claim_hash = "ed38786666"
+result = "ok"
+detail = "cache if3 magic.if3:599-612 [sb14]: magic_init level 29 ('Earth Bolt'). wiki Earth Bolt revid 530144 (2011-05-12) full text line 5: |level = 29."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_bolt-runes"
+claim_hash = "a28aeb1cc1"
+result = "ok"
+detail = "cache if3:magic:sb14 (content/647/interfaces/magic.if3:612): earthrune 3, airrune 2, chaosrune 1. wiki Earth Bolt revid 530144 (2011-05-12) line 12 gives the level and 'Dust runes are useful' but no rune counts; it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_teleport-level"
+claim_hash = "d59e7911f9"
+result = "ok"
+detail = "cache if3:magic:sb15 (magic.if3:626): level 31. wiki Lumbridge Teleport revid 541278 (2011-04-17) line 5: |level = 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_teleport-runes"
+claim_hash = "775260a23b"
+result = "ok"
+detail = "cache if3:magic:sb15 (magic.if3:626): earthrune 1, airrune 3, lawrune 1. wiki revid 541278 (2011-04-17) line 48 (tablet recipe): '1 Law rune, 3 Air runes, 1 Earth rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "telekinetic_grab-level"
+claim_hash = "6613e127c6"
+result = "ok"
+detail = "cache if3:magic:sb16 (magic.if3:640): level 33. wiki Telekinetic Grab revid 557003 (2011-05-10) line 5: |level = 33."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "telekinetic_grab-runes"
+claim_hash = "3897919e12"
+result = "ok"
+detail = "cache if3:magic:sb16 (magic.if3:640): airrune 1, lawrune 1. wiki revid 557003 (2011-05-10) line 11 names the law rune as the expensive part; it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bolt-level"
+claim_hash = "7a84e1ddac"
+result = "ok"
+detail = "cache if3:magic:sb17 (magic.if3:656): level 35. wiki Fire Bolt revid 532231 (2011-05-01) line 5: |level = 35; line 12: 'requires a Magic level of 35'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bolt-runes"
+claim_hash = "541a19134a"
+result = "ok"
+detail = "cache if3:magic:sb17 (magic.if3:656): firerune 4, airrune 3, chaosrune 1. wiki revid 532231 (2011-05-01) line 12: '4 fire runes, 3 air runes, and 1 chaos rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "falador_teleport-level"
+claim_hash = "470c1f9797"
+result = "ok"
+detail = "cache if3:magic:sb18 (magic.if3:670): level 37. wiki Falador Teleport revid 531752 (2011-05-12) line 5: |level = 37; line 14: 'requires a Magic level of 37'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "falador_teleport-runes"
+claim_hash = "2e722a26cf"
+result = "ok"
+detail = "cache if3:magic:sb18 (magic.if3:670): waterrune 1, airrune 3, lawrune 1. wiki revid 531752 (2011-05-12) line 59 (tablet recipe): '1 law rune, 3 air runes, 1 water rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crumble_undead-level"
+claim_hash = "9158d7f76f"
+result = "ok"
+detail = "cache if3:magic:sb19 (magic.if3:686): level 39. wiki Crumble Undead revid 527079 (2011-04-17) line 5: |level = 39; line 13: 'requires a Magic level of 39'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crumble_undead-runes"
+claim_hash = "4190623ec7"
+result = "ok"
+detail = "cache if3:magic:sb19 (content/647/interfaces/magic.if3 line 686, onload magic_init): earthrune 2, airrune 2, chaosrune 1. Wiki revid 527079 (2011-04-17) line 21 gives cost only, no rune list, so it neither confirms nor contradicts."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_house-level"
+claim_hash = "66dc2d3748"
+result = "ok"
+detail = "cache if3:magic:teleport_to_your_house (magic.if3 line 700): level 40. Wiki revid 557038 (2011-05-12) line 5: |level = 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_house-runes"
+claim_hash = "eda5840c3d"
+result = "ok"
+detail = "cache if3:magic:teleport_to_your_house (magic.if3 line 700): lawrune 1, airrune 1, earthrune 1. Wiki revid 557038 (2011-05-12) line 51 is the tablet recipe, not the spell; no contradiction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_blast-level"
+claim_hash = "9e908ffdea"
+result = "ok"
+detail = "cache if3:magic:sb20 (magic.if3 line 716): level 41. Wiki revid 561560 (2011-04-15) line 10: 'requires a Magic level of 41'; line 5: |level = 41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_blast-runes"
+claim_hash = "d07aa73ba3"
+result = "ok"
+detail = "cache if3:magic:sb20 (magic.if3 line 716): airrune 3, deathrune 1. Wiki revid 561560 (2011-04-15) has no rune list; line 14 only discusses death rune prices. No contradiction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "superheat_item-level"
+claim_hash = "ab588891b0"
+result = "ok"
+detail = "cache if3:magic:sb21 (magic.if3 line 730): level 43. Wiki revid 556398 (2011-04-25) line 5: |level = 43."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "superheat_item-runes"
+claim_hash = "5187dbddf7"
+result = "ok"
+detail = "cache if3:magic:sb21 (magic.if3 line 730): firerune 4, naturerune 1. Wiki revid 556398 (2011-04-25) line 12: 'without afore-mentioned staff it takes four Fire runes, and a Nature rune'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "camelot_teleport-level"
+claim_hash = "982ca35d64"
+result = "ok"
+detail = "cache if3:magic:sb22 (magic.if3 line 746): level 45. Wiki revid 524376 (2011-04-20) line 5: |level = 45."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "camelot_teleport-runes"
+claim_hash = "65be00cf04"
+result = "ok"
+detail = "cache if3:magic:sb22 (magic.if3 line 746): airrune 5, lawrune 1. Wiki revid 524376 (2011-04-20) line 50 is the tablet recipe (1 Law, 5 Air), not the spell; no contradiction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_blast-level"
+claim_hash = "dbe5b0bbc4"
+result = "ok"
+detail = "cache if3:magic:sb23 (magic.if3 line 762): level 47. Wiki revid 560854 (2011-04-13) line 11: 'requires a Magic level of 47'; line 5: |level = 47."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_blast-runes"
+claim_hash = "844a806526"
+result = "ok"
+detail = "wiki revid 560854 (2011-04-13) infobox cost = 3 Water, 3 Air, 1 Death. cache content/647/interfaces/magic.if3:762 magic_init(..., 47, \"Water Blast\", ..., waterrune, 3, airrune, 3, deathrune, 1). Cache label 'sb23' does not occur in content/647; matched by spell name and magicon,23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-level"
+claim_hash = "ac7dd9fbf4"
+result = "ok"
+detail = "wiki revid 537548 (2011-04-30) infobox |level = 50 and text 'Iban Blast requires 50 Magic to cast'. cache content/647/interfaces/magic.if3:793 magic_init(..., 50, \"Iban Blast\", ...). Cache label 'sb25' does not occur in content/647; matched by spell name (magicon,38)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-runes"
+claim_hash = "3a17a350ed"
+result = "ok"
+detail = "wiki revid 537548 (2011-04-30) infobox cost = 5 Fire, 1 Death; text says an Iban staff must be equipped (not a listed rune). cache content/647/interfaces/magic.if3:793 magic_init(..., firerune, 5, deathrune, 1, ibanstaff, 1). Cache label 'sb25' not found by name in content/647; matched by spell name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snare-level"
+claim_hash = "ac7dd9fbf4"
+result = "ok"
+detail = "wiki revid 554259 (2011-04-13) infobox |level = 50. cache content/647/interfaces/magic.if3:807 magic_init(..., 50, \"Snare\", ...). Cache label 'sb45' not found by name in content/647; matched by spell name (magicon2,1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snare-runes"
+claim_hash = "8638959766"
+result = "ok"
+detail = "wiki revid 554259 (2011-04-13) infobox cost = 4 Water, 4 Earth, 3 Nature. cache content/647/interfaces/magic.if3:807 magic_init(..., earthrune, 4, waterrune, 4, naturerune, 3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-level"
+claim_hash = "ac7dd9fbf4"
+result = "ok"
+detail = "wiki revid 541654 (2011-05-17) infobox |level = 50 Magic and 55 slayer; text 'requires 50 Magic and 55 Slayer'. cache content/647/interfaces/magic.if3:823 magic_init(..., 50, \"Magic Dart\", ...). The 55 Slayer requirement is in the sources but not in this claim; the claim's magic level matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-runes"
+claim_hash = "b642eac533"
+result = "ok"
+detail = "wiki revid 541654 (2011-05-17) infobox |cost = 4 Minds 1 Death and Slayer staff or Staff of Light. cache content/647/interfaces/magic.if3:823 magic_init(..., slayer_staff, 1, deathrune, 1, mindrune, 4)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_teleport-level"
+claim_hash = "508f8e3942"
+result = "ok"
+detail = "wiki revid 519402 (2011-05-15) infobox |level = 51. cache content/647/interfaces/magic.if3:837 magic_init(..., 51, \"Ardougne Teleport\", ...). Cache label 'sb26' not found by name in content/647; matched by spell name (magicon,39)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_teleport-runes"
+claim_hash = "7803b9727e"
+result = "ok"
+detail = "wiki revid 519402 (2011-05-15) infobox |cost = 2 Law, 2 Water. cache content/647/interfaces/magic.if3:837 magic_init(..., waterrune, 2, lawrune, 2, null, 0, null, 0). The 2 Law/2 Water in the wiki's tablet section is the tablet recipe, not the spell cost, and was not used for this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_blast-level"
+claim_hash = "b41270d57a"
+result = "ok"
+detail = "wiki revid 530143 (2011-04-13) infobox |level = 53 and text 'requires a Magic level of 53'. cache content/647/interfaces/magic.if3:853 magic_init(..., 53, \"Earth Blast\", ...). Cache label 'sb27' not found by name in content/647; matched by spell name (magicon,25)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_blast-runes"
+claim_hash = "c2beb67d4a"
+result = "ok"
+detail = "cache magic.if3 [sb27] onload: earthrune 4, airrune 3, deathrune 1; wiki revid 530143 (2011-04-13) infobox cost: 4 Earth, 3 Air, 1 Death"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "high_level_alchemy-level"
+claim_hash = "9add417623"
+result = "ok"
+detail = "cache magic.if3 [sb28] onload level 55; wiki revid 537077 (2011-05-19) infobox |level = 55"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "high_level_alchemy-runes"
+claim_hash = "ad18229c13"
+result = "ok"
+detail = "cache magic.if3 [sb28] onload: firerune 5, naturerune 1; wiki revid 537077 (2011-05-19) infobox cost: 1 Nature, 5 Fire"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-level"
+claim_hash = "179744abf2"
+result = "ok"
+detail = "cache magic.if3 [sb29] onload level 56; wiki revid 525225 (2011-04-22) infobox |level = 56"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-runes"
+claim_hash = "c037863ca4"
+result = "ok"
+detail = "cache magic.if3 [sb29] onload: waterrune 30, cosmicrune 3, stafforb 1; wiki revid 525225 (2011-04-22) cost: 30 Waters, 3 Cosmics (wiki cost line does not list the orb; no contradiction)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "watchtower_teleport-level"
+claim_hash = "ee7e04e233"
+result = "ok"
+detail = "cache magic.if3 [sb31] onload level 58; wiki revid 560846 (2011-05-22) infobox |level = 58"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "watchtower_teleport-runes"
+claim_hash = "a74a39a282"
+result = "ok"
+detail = "cache magic.if3 [sb31] onload: earthrune 2, lawrune 2; wiki revid 560846 (2011-05-22) infobox cost: 2 Law, 2 Earth"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_blast-level"
+claim_hash = "c384867cab"
+result = "ok"
+detail = "cache magic.if3 [sb32] onload level 59; wiki revid 532230 (2011-04-17) infobox |level = 59"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_blast-runes"
+claim_hash = "5f2512ee79"
+result = "ok"
+detail = "cache magic.if3 [sb32] onload: firerune 5, airrune 4, deathrune 1; wiki revid 532230 (2011-04-17) infobox cost: 5 Fire, 4 Air, 1 Death"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-level"
+claim_hash = "6a18a92f25"
+result = "ok"
+detail = "cache magic.if3 [sb33] onload level 60; wiki revid 525223 (2011-04-17) infobox |level = 60"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-runes"
+claim_hash = "407d0d2eff"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:943 [sb33] magic_init level 60: earthrune 30, cosmicrune 3, stafforb 1. all.obj [stafforb] name=Unpowered orb (line 8502). wiki revid 525223 (2011-04-17) line 7 cost: 30 Earths, 3 Cosmics. Wiki line 12 says the spell turns 'an unpowered orb' into an earth orb, so the stafforb input is described, but the wiki cost line does not list it. Rune counts match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_peaches-level"
+claim_hash = "6a18a92f25"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:958 [com_65] magic_init level 60 'Bones to Peaches'. wiki revid 522827 (2011-05-13) line 5: |level = 60."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_peaches-runes"
+claim_hash = "470f63be82"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:958 [com_65]: naturerune 2, waterrune 4, earthrune 4. wiki revid 522827 (2011-05-13) line 6 infobox cost: 4 Water, 4 Earth, 2 Nature; line 45 cost formula uses Nature*2, Earth*4, Water*4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-level"
+claim_hash = "6a18a92f25"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:975 [com_66] magic_init level 60 'Saradomin Strike'. wiki revid 552231 (2011-04-24) line 5: |level = 60; line 14: 'requires level 60 Magic to cast'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-runes"
+claim_hash = "15eced0d01"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:975 [com_66]: firerune 2, bloodrune 2, airrune 4, saradomin_staff 1. wiki revid 552231 (2011-04-24) line 6 infobox cost: 2 Fire, 4 Air, 2 Blood. Line 14 requires wielding a Saradomin staff; line 24 excludes the staff from the rune cost. Rune counts match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-level"
+claim_hash = "6a18a92f25"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:991 [com_67] magic_init level 60 'Claws of Guthix'. wiki revid 525687 (2011-05-16) line 5: |level = 60; line 14: 'Casting it requires 60 Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-runes"
+claim_hash = "f6aa22ebec"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:991 [com_67]: firerune 1, bloodrune 2, airrune 4, pest_interface_staffs 1. wiki revid 525687 (2011-05-16) line 6 infobox cost: 1 Fire, 4 Air, 2 Blood. Line 14 says a Guthix staff or Void knight mace is required. content/647/scripts/skill_magic/client/[proc,magic_runecount].cs2:188-189 resolves pest_interface_staffs to guthix_staff or pest_void_knight_mace. Rune counts match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-level"
+claim_hash = "6a18a92f25"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:1007 [com_68] magic_init level 60 'Flames of Zamorak'. wiki revid 532543 (2011-03-26) line 5: |level = 60; line 14: 'requires 60 Magic to cast'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-runes"
+claim_hash = "8089acbc04"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:1007 [com_68]: firerune 4, bloodrune 2, airrune 1, zamorak_staff 1. wiki revid 532543 (2011-03-26) line 6 infobox cost: 4 Fire, 1 Air, 2 Blood. Line 14 requires a Zamorak staff; line 22 excludes it from the rune cost. Rune counts match exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trollheim_teleport-level"
+claim_hash = "bfa42ff8c8"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3:1021 [sb47] magic_init level 61 'Trollheim Teleport'. wiki revid 559189 (2011-03-21) line 5: |level = 61."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trollheim_teleport-runes"
+claim_hash = "6209806e50"
+result = "ok"
+detail = "cache magic.if3 [sb47] (lines 1010-1021): onload magic_init(..., 61, 'Trollheim Teleport', ..., firerune, 2, lawrune, 2, ...). wiki Trollheim Teleport revid 559189 (2011-03-21): cost = 2 Law, 2 Fire. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_wave-level"
+claim_hash = "bf4a7ab671"
+result = "ok"
+detail = "cache magic.if3 [sb34] (lines 1024-1037): onload level 62. wiki Wind Wave revid 561565 (2011-05-01): |level = 62, and text 'requires 62 Magic'. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_wave-runes"
+claim_hash = "f1f787d711"
+result = "ok"
+detail = "cache magic.if3 [sb34] onload: airrune, 5, bloodrune, 1. wiki Wind Wave revid 561565 (2011-05-01): cost = 5 Air, 1 Blood. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-level"
+claim_hash = "db607e0fb1"
+result = "ok"
+detail = "cache magic.if3 [sb35] (lines 1040-1051): onload level 63. wiki Charge Fire Orb revid 525224 (2011-04-17): |level = 63. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-runes"
+claim_hash = "2ec27d7069"
+result = "ok"
+detail = "cache magic.if3 [sb35] onload: firerune, 30, cosmicrune, 3, stafforb, 1. wiki Charge Fire Orb revid 525224 (2011-04-17): cost = 30 Fires, 3 Cosmics (the wiki does not mention the staff orb; that part rests on the cache alone, which states it directly). No conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-level"
+claim_hash = "9d55c107e2"
+result = "ok"
+detail = "cache magic.if3 [ape_teleport] (lines 1055-1066): onload level 64. wiki Teleport to Ape Atoll revid 557034 (2011-03-21): |level = 64, and text 'Magic level 64'. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-runes"
+claim_hash = "5d51f41cec"
+result = "ok"
+detail = "cache magic.if3 [ape_teleport] onload: firerune, 2, waterrune, 2, lawrune, 2, banana, 1. wiki Teleport to Ape Atoll revid 557034 (2011-03-21): cost = 2 Law, 2 Fire, 2 Water, 1 Banana. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wave-level"
+claim_hash = "8ff0e735d1"
+result = "ok"
+detail = "cache magic.if3 [sb36] (lines 1069-1082): onload level 65. wiki Water Wave revid 560871 (2011-05-01): |level = 65, and text 'requires 65 Magic'. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wave-runes"
+claim_hash = "5b6b37b4e7"
+result = "ok"
+detail = "cache magic.if3 [sb36] onload: waterrune, 7, airrune, 5, bloodrune, 1. wiki Water Wave revid 560871 (2011-05-01): cost = 7 Water, 5 Air, 1 Blood. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-level"
+claim_hash = "e307ff3bbf"
+result = "ok"
+detail = "cache magic.if3 [sb37] (lines 1085-1096): onload level 66. wiki Charge Air Orb revid 525222 (2011-05-13): |level = 66. Both sources agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-runes"
+claim_hash = "16c7ad9b47"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb37] line 1096 onload: airrune 30, cosmicrune 3, stafforb 1. wiki revid 525222 (2011-05-13) line 7 cost: 30 Airs, 3 Cosmics. The wiki cost line does not list the stafforb, but line 12 says the spell turns an unpowered orb into an air orb and nothing contradicts the cache's stafforb entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vulnerability-level"
+claim_hash = "e307ff3bbf"
+result = "ok"
+detail = "cache content/647/interfaces/magic.if3 [sb38] line 1111 onload level 66. wiki revid 560587 (2011-04-13) line 5: |level = 66."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vulnerability-runes"
+claim_hash = "9afcb35219"
+result = "ok"
+detail = "cache magic.if3 [sb38] line 1111 onload: earthrune 5, waterrune 5, soulrune 1. wiki revid 560587 (2011-04-13) line 6 infobox cost: 5 Water, 5 Earth, 1 Soul."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_wave-level"
+claim_hash = "2386758058"
+result = "ok"
+detail = "cache magic.if3 [sb40] line 1142 onload level 70. wiki revid 530163 (2011-05-17) line 5: |level = 70; line 11: 'requires 70 Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_wave-runes"
+claim_hash = "58101106ce"
+result = "ok"
+detail = "cache magic.if3 [sb40] line 1142 onload: earthrune 7, airrune 5, bloodrune 1. wiki revid 530163 (2011-05-17) line 6 infobox cost: 7 Earth, 5 Air, 1 Blood."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enfeeble-level"
+claim_hash = "96a5296209"
+result = "ok"
+detail = "cache magic.if3 [sb41] line 1156 onload level 73. wiki revid 531009 (2011-04-13) line 5: |level = 73."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enfeeble-runes"
+claim_hash = "4d85e425cb"
+result = "ok"
+detail = "cache magic.if3 [sb41] line 1156 onload: earthrune 8, waterrune 8, soulrune 1. wiki revid 531009 (2011-04-13) line 6 infobox cost: 8 Water, 8 Earth, 1 Soul."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_lumbridge-level"
+claim_hash = "f99e307d8a"
+result = "ok"
+detail = "cache magic.if3 [teleother_lumbridge] line 1170 onload level 74. wiki revid 557013 (2011-04-15) line 5: |level = 74; line 11: 'requires a Magic level of 74'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_lumbridge-runes"
+claim_hash = "737ceeb827"
+result = "ok"
+detail = "cache magic.if3 [teleother_lumbridge] line 1170 onload: soulrune 1, lawrune 1, earthrune 1. wiki revid 557013 (2011-04-15) line 6 infobox cost: 1 Soul, 1 Earth, 1 Law."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_wave-level"
+claim_hash = "34f0e27a2b"
+result = "ok"
+detail = "cache magic.if3 [sb42] line 1186 onload level 75. wiki revid 532249 (2011-05-11) line 5: |level= 75; line 12: 'requires 75 Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_wave-runes"
+claim_hash = "3b842999f8"
+result = "ok"
+detail = "wiki Fire Wave revid 532249 (2011-05-11) infobox: cost = 7 Fire, 5 Air, 1 Blood, matching 7 firerune / 5 airrune / 1 bloodrune. cache if3:magic:sb42 is only a component-id mapping (all.enum:3692, :31219) with no rune data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entangle-level"
+claim_hash = "01e64dc197"
+result = "ok"
+detail = "wiki Entangle revid 531030 (2011-04-20) infobox: |level = 79. cache if3:magic:sb46 is only a component-id mapping (all.enum:3693, :31220) with no level data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entangle-runes"
+claim_hash = "47483350fa"
+result = "ok"
+detail = "wiki Entangle revid 531030 (2011-04-20) infobox: cost = 5 Water, 5 Earth, 4 Nature, matching 5 earthrune / 5 waterrune / 4 naturerune. cache if3:magic:sb46 is only a component-id mapping (all.enum:3693, :31220) with no rune data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stun-level"
+claim_hash = "174982bdcf"
+result = "ok"
+detail = "wiki Stun revid 556009 (2011-05-10) infobox: |level = 80. cache if3:magic:sb43 is only a component-id mapping (all.enum:3694, :31221) with no level data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stun-runes"
+claim_hash = "c8f3e16d11"
+result = "ok"
+detail = "wiki Stun revid 556009 (2011-05-10) infobox: cost = 12 Water, 12 Earth, 1 Soul, matching 12 earthrune / 12 waterrune / 1 soulrune. cache if3:magic:sb43 is only a component-id mapping (all.enum:3694, :31221) with no rune data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge-level"
+claim_hash = "174982bdcf"
+result = "ok"
+detail = "wiki Charge revid 525221 (2011-04-23) infobox: |level = 80. cache if3:magic:com_83 is only a component-id mapping (all.enum:3695, :31222) with no level data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge-runes"
+claim_hash = "990ab5f9a8"
+result = "ok"
+detail = "wiki Charge revid 525221 (2011-04-23) infobox: cost = 3 Fire, 3 Blood, 3 Air, matching 3 firerune / 3 bloodrune / 3 airrune. cache if3:magic:com_83 is only a component-id mapping (all.enum:3695, :31222) with no rune data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_surge-level"
+claim_hash = "f0ad063085"
+result = "ok"
+detail = "wiki Wind Surge revid 561564 (2011-04-30) infobox: |level = 81 and body text 'requiring 81 Magic'. cache if3:magic:wind_surge is only a component-id mapping (all.enum:3696, :31223) with no level data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_surge-runes"
+claim_hash = "8a3a5614a9"
+result = "ok"
+detail = "wiki Wind Surge revid 561564 (2011-04-30) infobox: cost = 7 Air, 1 Death, 1 Blood, matching 7 airrune / 1 bloodrune / 1 deathrune. cache if3:magic:wind_surge is only a component-id mapping (all.enum:3696, :31223) with no rune data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_falador-level"
+claim_hash = "fcb2153d4c"
+result = "ok"
+detail = "wiki Teleother Falador revid 557012 (2011-03-21) infobox: |level = 82 and body text 'requires a Magic level of 82'. cache if3:magic:teleother_falador is only a component-id mapping (all.enum:3697, :31224) with no level data."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_falador-runes"
+claim_hash = "a1e42b830e"
+result = "ok"
+detail = "wiki-557012 (revid 557012, 2011-03-21) infobox cost = 1 Soul, 1 Law, 1 Water. cache if3:magic:teleother_falador (content/647/interfaces/magic.if3:1258) onload = soulrune 1, waterrune 1, lawrune 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_block-level"
+claim_hash = "54219e12ba"
+result = "ok"
+detail = "wiki-557018 (revid 557018, 2011-04-08) infobox |level = 85 and text 'requires a Magic level of 85'. cache if3:magic:teleport_block (content/647/interfaces/magic.if3:1274) onload level arg = 85."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_block-runes"
+claim_hash = "3b093e1eac"
+result = "ok"
+detail = "wiki-557018 (revid 557018, 2011-04-08) infobox cost = 1 Chaos, 1 Law, 1 Death. cache if3:magic:teleport_block (content/647/interfaces/magic.if3:1274) onload = chaosrune 1, lawrune 1, deathrune 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_surge-level"
+claim_hash = "54219e12ba"
+result = "ok"
+detail = "wiki-560866 (revid 560866, 2011-04-30) infobox |level = 85 and text 'requiring 85 Magic to be cast'. cache if3:magic:water_surge (content/647/interfaces/magic.if3:1290) onload level arg = 85."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_surge-runes"
+claim_hash = "c2e1033a71"
+result = "ok"
+detail = "wiki-560866 (revid 560866, 2011-04-30) infobox cost = 7 Air, 10 Water, 1 Death, 1 Blood. cache if3:magic:water_surge (content/647/interfaces/magic.if3:1290) onload = waterrune 10, airrune 7, bloodrune 1, deathrune 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_surge-level"
+claim_hash = "8591326e85"
+result = "ok"
+detail = "wiki-530154 (revid 530154, 2011-04-30) infobox |level = 90 and text 'requiring 90 Magic to cast'. cache if3:magic:earth_surge (content/647/interfaces/magic.if3:1321) onload level arg = 90."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_surge-runes"
+claim_hash = "a1f8d52826"
+result = "ok"
+detail = "wiki-530154 (revid 530154, 2011-04-30) infobox cost = 7 Air, 10 Earth, 1 Death, 1 Blood. cache if3:magic:earth_surge (content/647/interfaces/magic.if3:1321) onload = earthrune 10, airrune 7, bloodrune 1, deathrune 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_camelot-level"
+claim_hash = "8591326e85"
+result = "ok"
+detail = "wiki-557011 (revid 557011, 2011-03-21) infobox |level = 90 and text 'requires a magic level of 90'. cache if3:magic:teleother_camelot (content/647/interfaces/magic.if3:1335) onload level arg = 90."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_camelot-runes"
+claim_hash = "4e6505cab5"
+result = "ok"
+detail = "wiki-557011 (revid 557011, 2011-03-21) infobox cost = 2 Souls, 1 Law. cache if3:magic:teleother_camelot (content/647/interfaces/magic.if3:1335) onload = soulrune 2, lawrune 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_surge-level"
+claim_hash = "b5274dc3bd"
+result = "ok"
+detail = "wiki-532243 (revid 532243, 2011-05-22, before build date 2011-05-23) infobox |level = 95 and text 'requires 95 Magic to cast'. cache if3:magic:fire_surge (content/647/interfaces/magic.if3:1351) onload level arg = 95."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_surge-runes"
+claim_hash = "f12d813b0f"
+result = "ok"
+detail = "wiki Fire Surge revid 532243 (2011-05-22): infobox cost = 7 Air, 10 Fire, 1 Death, 1 Blood; spell cost table Rune1num=7, Rune2num=10, Rune3num=1, Rune4num=1. cache if3:magic:fire_surge (content/647/interfaces/magic.if3:1351, onload magic_init(... firerune, 10, airrune, 7, bloodrune, 1, deathrune, 1))."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_rush-level"
+claim_hash = "190a7a0696"
+result = "ok"
+detail = "cache if3:magic:sb49 (content/647/interfaces/magic.if3:1429, magic_init(... level 1, 'Wind Rush' ...)); wiki Wind Rush revid 561562 (2011-05-21): infobox level = 1 and text 'requires level 1 Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_rush-runes"
+claim_hash = "c410d06e52"
+result = "ok"
+detail = "cache if3:magic:sb49 (content/647/interfaces/magic.if3:1429, magic_init(... airrune, 2, null, 0, null, 0, null, 0)); wiki Wind Rush revid 561562 (2011-05-21): infobox cost = 2 Air runes; spell cost table Rune1num = 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_home_teleport-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Lumbridge Home Teleport revid 541256 (2011-05-16): infobox members = No (line 6)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_home_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Lumbridge Home Teleport revid 541256 (2011-05-16), line 9: |spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_strike-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Wind Strike revid 561563 (2011-04-17): infobox members = No (line 4)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_strike-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Wind Strike revid 561563 (2011-04-17), line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "confuse-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Confuse revid 526324 (2011-05-08): infobox members = No (line 4)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "confuse-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Confuse revid 526324 (2011-05-08), wikitext line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enchant_crossbow_bolt-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Enchant Crossbow Bolt revid 530840 (2011-05-22), wikitext line 4: |members = Yes. Claim is Members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enchant_crossbow_bolt-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Enchant Crossbow Bolt revid 530840 (2011-05-22), wikitext line 7: |spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_strike-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Water Strike revid 560865 (2011-04-13), wikitext line 4: |members = No. Claim is Free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_strike-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Water Strike revid 560865 (2011-04-13), wikitext line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_strike-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Earth Strike revid 530153 (2011-04-13), wikitext line 4: |members = No. Claim is Free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_strike-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Earth Strike revid 530153 (2011-04-13), wikitext line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "weaken-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Weaken revid 561011 (2011-04-13), infobox line 4: |members = No, which is free to play. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "weaken-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Weaken revid 561011 (2011-04-13), infobox line 7: |spellbook = Normal Daemonheim. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_strike-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Fire Strike revid 532242 (2011-04-13), infobox line 4: |members = No, which is free to play. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_strike-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Fire Strike revid 532242 (2011-04-13), infobox line 7: |spellbook = Normal Daemonheim. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_bananas-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Bones to Bananas revid 522826 (2011-04-17), spell infobox line 4: |members = No, which is free to play. Line 33 (members = Yes) belongs to the Bones to bananas tablet item infobox, not the spell. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_bananas-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Bones to Bananas revid 522826 (2011-04-17), infobox line 7: |spellbook = Normal Daemonheim. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_bolt-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Wind Bolt revid 561561 (2011-04-13), infobox line 4: |members = No, which is free to play. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_bolt-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Wind Bolt revid 561561 (2011-04-13), wikitext line 7: |spellbook = Normal Daemonheim. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "curse-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Curse revid 527274 (2011-05-01), wikitext line 5: |members = No. The wiki's members field is No, which is the wiki's non-members (free-to-play) marker. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "curse-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Curse revid 527274 (2011-05-01), wikitext line 8: |spellbook = Normal Daemonheim. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bind-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Bind revid 521625 (2011-05-01), wikitext line 4: |members = No. The wiki's non-members (free-to-play) marker. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bind-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Bind revid 521625 (2011-05-01), wikitext line 7: |spellbook = Normal Daemonheim. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mobilising_armies_teleport-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Mobilising Armies Teleport revid 543744 (2011-05-21), wikitext line 4: |members = Yes. Matches 'Members only.' Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mobilising_armies_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Mobilising Armies Teleport revid 543744 (2011-05-21), line 7: |spellbook = Normal. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "low_level_alchemy-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Low Level Alchemy revid 541178 (2011-05-22), line 5: |members = No. Spell infobox says not members-only, which is free to play. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "low_level_alchemy-wikibook"
+claim_hash = "b2c7483d73"
+result = "ok"
+detail = "wiki Low Level Alchemy revid 541178 (2011-05-22), line 8: |spellbook = Normal, Daemonheim. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_bolt-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Water Bolt revid 560855 (2011-04-13), line 4: |members = No. Spell infobox says not members-only, which is free to play. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_bolt-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Water Bolt revid 560855 (2011-04-13), line 7: |spellbook = Normal Daemonheim. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrock_teleport-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Varrock Teleport revid 560039 (2011-04-22), line 4: |members = No in the spell infobox. Line 36 (|members = Yes) belongs to the Varrock teleport tablet's Infobox Item, not the spell. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrock_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Varrock Teleport revid 560039 (2011-04-22), line 7: |spellbook = Normal; line 13: in the normal magic spellbook. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_bolt-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Earth Bolt revid 530144 (2011-05-12, before build 2011-05-23), infobox line 4: |members = No, which matches free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_bolt-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Earth Bolt revid 530144 (2011-05-12), infobox line 7: |spellbook = Normal Daemonheim. Line 21 transcludes {{Daemonheim spells combat}}, which is consistent with the field."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_teleport-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Lumbridge Teleport revid 541278 (2011-04-17, before build), spell infobox line 4: |members = No, which matches free to play. Line 33 is |members = Yes, but it sits in the Infobox Item for the Lumbridge teleport tablet (line 28 onward), a separate item, so it does not contradict the spell claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Lumbridge Teleport revid 541278 (2011-04-17), infobox line 7: |spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "telekinetic_grab-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Telekinetic Grab revid 557003 (2011-05-10, before build 2011-05-23), infobox line 4: |members = No, which matches free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "telekinetic_grab-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Telekinetic Grab revid 557003 (2011-05-10), infobox line 7: |spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bolt-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Fire Bolt revid 532231 (2011-05-01, before build 2011-05-23), infobox line 4: |members = No, which matches free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bolt-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Fire Bolt revid 532231 (2011-05-01), infobox line 7: spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "falador_teleport-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Falador Teleport revid 531752 (2011-05-12), spell infobox line 4: members = No, so not members-only. Line 40 (members = Yes) belongs to the Falador teleport tablet infobox, not the spell."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "falador_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Falador Teleport revid 531752 (2011-05-12), infobox line 7: spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crumble_undead-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Crumble Undead revid 527079 (2011-04-17), infobox line 4: members = No; line 15 text confirms it is a free-to-play option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crumble_undead-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Crumble Undead revid 527079 (2011-04-17), infobox line 7: spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_house-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Teleport to House revid 557038 (2011-05-12), spell infobox line 4: members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_house-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Teleport to House revid 557038 (2011-05-12), line 7: |spellbook = Normal. Build date 2011-05-23, so source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_blast-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Wind Blast revid 561560 (2011-04-15), line 4: |members = No. Line 10 also says it is in free-to-play. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_blast-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Wind Blast revid 561560 (2011-04-15), line 7: |spellbook = Normal Daemonheim. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "superheat_item-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Superheat Item revid 556398 (2011-04-25), line 4: |members = No. Line 12 says it can be used by both free and member players. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "superheat_item-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Superheat Item revid 556398 (2011-04-25), line 7: |spellbook = Normal. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "camelot_teleport-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Camelot Teleport revid 524376 (2011-04-20), line 4: |members = Yes. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "camelot_teleport-wikibook"
+claim_hash = "32dc328b72"
+result = "ok"
+detail = "wiki Camelot Teleport revid 524376 (2011-04-20), line 7: |spellbook = Standard. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_blast-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Water Blast revid 560854 (2011-04-13), line 4: |members = No, so free to play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_blast-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Water Blast revid 560854 (2011-04-13), line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Iban Blast revid 537548 (2011-04-30), line 5: |members = Yes, so members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Iban Blast revid 537548 (2011-04-30), line 8: |spellbook = Normal."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snare-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Snare revid 554259 (2011-04-13), line 4: |members = Yes. Line 17 says players dispute whether it should be members only, but it gives no status other than the infobox."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snare-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Snare revid 554259 (2011-04-13), line 7: |spellbook = Normal Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Magic Dart revid 541654 (2011-05-17), line 5: |members = Yes, so members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-magic_dart-541654 (revid 541654, 2011-05-17): line 8 '|spellbook = Normal'. Line 30 also calls it the only combat spell in the normal spellbook without elemental runes (other than Teleport Block)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_teleport-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-ardougne_teleport-519402 (revid 519402, 2011-05-15): line 4 '|members = Yes'; also line 28 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-ardougne_teleport-519402 (revid 519402, 2011-05-15): line 7 '|spellbook = Normal'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_blast-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki-earth_blast-530143 (revid 530143, 2011-04-13): line 4 '|members = No' (free to play); line 11 also says it is the second-most powerful spell in free-to-play."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_blast-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki-earth_blast-530143 (revid 530143, 2011-04-13): line 7 '|spellbook = Normal Daemonheim'; line 25 transcludes {{Daemonheim spells combat}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "high_level_alchemy-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki-high_level_alchemy-537077 (revid 537077, 2011-05-19): line 7 '|members = No' (free to play)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "high_level_alchemy-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki High Level Alchemy revid 537077 (2011-05-19), wikitext line 10: |spellbook = Normal Daemonheim. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Charge Water Orb revid 525225 (2011-04-22), line 5: |members = Yes. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Charge Water Orb revid 525225 (2011-04-22), line 8: |spellbook = Normal. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "watchtower_teleport-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Watchtower Teleport revid 560846 (2011-05-22), line 4: |members = Yes. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "watchtower_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Watchtower Teleport revid 560846 (2011-05-22), line 7: |spellbook = Normal. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_blast-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Fire Blast revid 532230 (2011-04-17), line 4: |members = No, which is free to play. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_blast-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Fire Blast revid 532230 (2011-04-17), line 7: |spellbook = Normal Daemonheim. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Charge Earth Orb, revid 525223, 2011-04-17 (before build 2011-05-23), line 5: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Charge Earth Orb, revid 525223, 2011-04-17 (before build 2011-05-23), line 8: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_peaches-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Bones to Peaches, revid 522827, 2011-05-13 (before build 2011-05-23), line 4: |members = Yes (also line 53, tablet infobox: |members = Yes)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_peaches-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Bones to Peaches, revid 522827, 2011-05-13 (before build 2011-05-23), line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Saradomin Strike, revid 552231, 2011-04-24 (before build 2011-05-23), line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Saradomin Strike, revid 552231, 2011-04-24 (before build 2011-05-23), line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Claws of Guthix, revid 525687, 2011-05-16 (before build 2011-05-23), line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-claws_of_guthix-525687 (revid 525687, 2011-05-16), line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-flames_of_zamorak-532543 (revid 532543, 2011-03-26), line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-flames_of_zamorak-532543 (revid 532543, 2011-03-26), line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trollheim_teleport-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-trollheim_teleport-559189 (revid 559189, 2011-03-21), line 4: |members = Yes (line 24 also Yes in a related template)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trollheim_teleport-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-trollheim_teleport-559189 (revid 559189, 2011-03-21), line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_wave-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-wind_wave-561565 (revid 561565, 2011-05-01), line 4: |members = Yes; line 11: 'Wind Wave is a members only spell'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_wave-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Wind Wave revid 561565 (2011-05-01), line 7: |spellbook = Normal Daemonheim. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Charge Fire Orb revid 525224 (2011-04-17), line 5: |members = Yes. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Charge Fire Orb revid 525224 (2011-04-17), line 8: |spellbook = Normal. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Teleport to Ape Atoll revid 557034 (2011-03-21), line 4: |members = Yes. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Teleport to Ape Atoll revid 557034 (2011-03-21), line 7: |spellbook = Normal. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wave-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Water Wave revid 560871 (2011-05-01), line 4: |members = Yes. Line 11 also says it is a members only spell. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wave-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Water Wave revid 560871 (2011-05-01), line 7: |spellbook = Normal Daemonheim. Revid is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Charge Air Orb revid 525222 (2011-05-13), wikitext line 5: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Charge Air Orb revid 525222 (2011-05-13), wikitext line 8: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vulnerability-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Vulnerability revid 560587 (2011-04-13), wikitext line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vulnerability-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Vulnerability revid 560587 (2011-04-13), wikitext line 7: |spellbook = Normal Daemonheim"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_wave-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Earth Wave revid 530163 (2011-05-17), wikitext line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_wave-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Earth Wave revid 530163 (2011-05-17), wikitext line 7: |spellbook = Normal Daemonheim"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enfeeble-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Enfeeble revid 531009 (2011-04-13), wikitext line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enfeeble-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki-enfeeble-531009 (revid 531009, 2011-04-13): line 7 '|spellbook = Normal Daemonheim'. Wiki spellbook field is 'Normal Daemonheim'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_lumbridge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-teleother_lumbridge-557013 (Teleother Lumbridge, revid 557013, 2011-04-15): line 4 '|members = Yes'. Members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_lumbridge-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki-teleother_lumbridge-557013 (revid 557013, 2011-04-15): line 7 '|spellbook = Normal'. Wiki spellbook field is 'Normal'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_wave-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-fire_wave-532249 (Fire Wave, revid 532249, 2011-05-11, before build 2011-05-23): line 4 '|members= Yes'. Members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_wave-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki-fire_wave-532249 (revid 532249, 2011-05-11): line 7 '|spellbook = Normal Daemonheim'. Wiki spellbook field is 'Normal Daemonheim'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entangle-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki-entangle-531030 (Entangle, revid 531030, 2011-04-20): line 4 '|members = Yes'. Members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entangle-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Entangle revid 531030 (2011-04-20), infobox line 7: |spellbook = Normal Daemonheim. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stun-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Stun revid 556009 (2011-05-10), infobox line 5: |members = Yes. Matches Members only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stun-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Stun revid 556009 (2011-05-10), infobox line 8: |spellbook = Normal Daemonheim. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Charge revid 525221 (2011-04-23), infobox line 4: |members = Yes; line 11 text: Charge is a members only spell. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Charge revid 525221 (2011-04-23), infobox line 7: |spellbook = Normal. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_surge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Wind Surge revid 561564 (2011-04-30), infobox line 4: |members = Yes; line 12 text: a members only spell. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_surge-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Wind Surge revid 561564 (2011-04-30), infobox line 7: |spellbook = Normal Daemonheim. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_falador-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Teleother Falador revid 557012 (2011-03-21), line 4: |members = Yes. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_falador-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Teleother Falador revid 557012 (2011-03-21), line 7: |spellbook = Normal. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_block-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Teleport Block revid 557018 (2011-04-08), line 7: |members = No. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_block-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Teleport Block revid 557018 (2011-04-08), line 10: |spellbook = Normal. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_surge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Water Surge revid 560866 (2011-04-30), line 4: |members = Yes. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_surge-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Water Surge revid 560866 (2011-04-30), line 7: |spellbook = Normal Daemonheim. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_surge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Earth Surge revid 530154 (2011-04-30), line 4: |members = Yes. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_surge-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Earth Surge revid 530154 (2011-04-30), infobox line 7: |spellbook = Normal Daemonheim"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_camelot-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Teleother Camelot revid 557011 (2011-03-21), infobox line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_camelot-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Teleother Camelot revid 557011 (2011-03-21), infobox line 7: |spellbook = Normal"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_surge-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Fire Surge revid 532243 (2011-05-22), infobox line 4: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_surge-wikibook"
+claim_hash = "d0162ff208"
+result = "ok"
+detail = "wiki Fire Surge revid 532243 (2011-05-22), infobox line 7: |spellbook = Normal Daemonheim"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_rush-members"
+claim_hash = "109760a3c6"
+result = "ok"
+detail = "wiki Wind Rush revid 561562 (2011-05-21), infobox line 4: |members = No. The page never uses the words free to play; this matches on the infobox members=No convention, as used for the Yes/Members only checks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_rush-wikibook"
+claim_hash = "bba399d42f"
+result = "ok"
+detail = "wiki Wind Rush, revid 561562 (2011-05-21), line 7: |spellbook = Normal. Revid date is before the 2011-05-23 build date. Line 34 also says it is not part of the ancient spellbook."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_strike-xp"
+claim_hash = "95a854c2bf"
+result = "ok"
+detail = "wiki-wind_strike-561563, revid 561563 dated 2011-04-17, line 8: '|exp = 5.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "confuse-xp"
+claim_hash = "b799226205"
+result = "ok"
+detail = "wiki-confuse-526324, revid 526324 dated 2011-05-08, line 8: '|exp = 13'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_strike-xp"
+claim_hash = "fae95c9bde"
+result = "ok"
+detail = "wiki-water_strike-560865, revid 560865 dated 2011-04-13, line 8: '|exp = 7.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_strike-xp"
+claim_hash = "3ac498419d"
+result = "ok"
+detail = "wiki-earth_strike-530153, revid 530153 dated 2011-04-13, line 8: '|exp = 9.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "weaken-xp"
+claim_hash = "8962c22495"
+result = "ok"
+detail = "wiki-weaken-561011, revid 561011 dated 2011-04-13, line 8: '|exp = 21'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_strike-xp"
+claim_hash = "7ac6bf2fba"
+result = "ok"
+detail = "wiki-fire_strike-532242, revid 532242 dated 2011-04-13, line 8: '|exp = 11.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_bananas-xp"
+claim_hash = "71ce4a1882"
+result = "ok"
+detail = "wiki-bones_to_bananas-522826, revid 522826 dated 2011-04-17, line 8: '|exp = 25'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_bolt-xp"
+claim_hash = "1eb7f16aa8"
+result = "ok"
+detail = "wiki-wind_bolt-561561, revid 561561 dated 2011-04-13, line 8: '|exp = 15-43'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "curse-xp"
+claim_hash = "e23cba06ae"
+result = "ok"
+detail = "wiki-curse-527274, revid 527274 dated 2011-05-01, line 9: '|exp = 29'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bind-xp"
+claim_hash = "2a6195aeb6"
+result = "ok"
+detail = "wiki Bind revid 521625, 2011-05-01, wiki-521625.txt line 8: |exp =30. Matches the claimed 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mobilising_armies_teleport-xp"
+claim_hash = "4e46208dc5"
+result = "ok"
+detail = "wiki Mobilising Armies Teleport revid 543744, 2011-05-21, wiki-543744.txt line 8: |exp = 19. Matches the claimed 19."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "low_level_alchemy-xp"
+claim_hash = "1065f11e86"
+result = "ok"
+detail = "wiki Low Level Alchemy revid 541178, 2011-05-22, wiki-541178.txt line 9: |exp = 31. Matches the claimed 31."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_bolt-xp"
+claim_hash = "33454f4eac"
+result = "ok"
+detail = "wiki Water Bolt revid 560855, 2011-04-13, wiki-560855.txt line 8: |exp = 16.5. Matches the claimed 16.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrock_teleport-xp"
+claim_hash = "ea3f980860"
+result = "ok"
+detail = "wiki Varrock Teleport revid 560039, 2011-04-22, wiki-560039.txt line 8: |exp = 35. Matches the claimed 35."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_bolt-xp"
+claim_hash = "43e59c6e54"
+result = "ok"
+detail = "wiki Earth Bolt revid 530144, 2011-05-12, wiki-530144.txt line 8: |exp = 19.5. Matches the claimed 19.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_teleport-xp"
+claim_hash = "e352b2b829"
+result = "ok"
+detail = "wiki Lumbridge Teleport revid 541278, 2011-04-17, wiki-541278.txt line 8: |exp = 41. Matches the claimed 41."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "telekinetic_grab-xp"
+claim_hash = "f25f1acec4"
+result = "ok"
+detail = "wiki Telekinetic Grab revid 557003, 2011-05-10, wiki-557003.txt line 8: |exp = 43. Matches the claimed 43."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bolt-xp"
+claim_hash = "209edddbac"
+result = "ok"
+detail = "wiki Fire Bolt revid 532231, 2011-05-01, wiki-532231.txt line 8: |exp = 22.5. Matches the claimed 22.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "falador_teleport-xp"
+claim_hash = "e6790859df"
+result = "ok"
+detail = "wiki Falador Teleport revid 531752, 2011-05-12, wiki-531752.txt line 8: |exp = 48. Matches the claimed 48."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crumble_undead-xp"
+claim_hash = "de77fc3711"
+result = "ok"
+detail = "wiki Crumble Undead revid 527079 (2011-04-17, before build 2011-05-23): line 8 '|exp = 24.5' matches the claimed infobox exp value 24.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_house-xp"
+claim_hash = "2a6195aeb6"
+result = "ok"
+detail = "wiki Teleport to House revid 557038 (2011-05-12, before build): line 8 '|exp = 30' matches the claimed value 30; line 51 also says 'You gain 30 Magic experience'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_blast-xp"
+claim_hash = "edb7b3f690"
+result = "ok"
+detail = "wiki Wind Blast revid 561560 (2011-04-15, before build): line 8 '|exp = 25.5}}' matches the claimed value 25.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "superheat_item-xp"
+claim_hash = "cf92f1754e"
+result = "ok"
+detail = "wiki Superheat Item revid 556398 (2011-04-25, before build): line 8 '|exp = 53' matches the claimed value 53; line 16 also states 53 XP to Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "camelot_teleport-xp"
+claim_hash = "0b148d9c82"
+result = "ok"
+detail = "wiki Camelot Teleport revid 524376 (2011-04-20, before build): line 8 '|exp = 55.5' matches the claimed value 55.5; line 50 also says 'Making this Tablet will give you 55.5 xp'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_blast-xp"
+claim_hash = "d4b5a352e6"
+result = "ok"
+detail = "wiki Water Blast revid 560854 (2011-04-13, before build): line 8 '|exp = 28.5' matches the claimed value 28.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-xp"
+claim_hash = "2a6195aeb6"
+result = "ok"
+detail = "wiki Iban Blast revid 537548 (2011-04-30, before build): line 9 '|exp = 30' matches the claimed value 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snare-xp"
+claim_hash = "c8e82c1f07"
+result = "ok"
+detail = "wiki Snare revid 554259 (2011-04-13, before build): line 8 '|exp = 60.5+' matches the claimed infobox value 60.5+."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-xp"
+claim_hash = "2a6195aeb6"
+result = "ok"
+detail = "wiki Magic Dart revid 541654 (2011-05-17, before build 2011-05-23): line 9 '|exp = 30' matches the claimed value 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_teleport-xp"
+claim_hash = "3c44cd57ed"
+result = "ok"
+detail = "wiki Ardougne Teleport revid 519402 (2011-05-15, before build): line 8 '|exp = 61' matches the claimed value 61."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_blast-xp"
+claim_hash = "27ddf13078"
+result = "ok"
+detail = "wiki-earth_blast-530143 (revid 530143, 2011-04-13): infobox line 8 reads |exp = 31.5, matching the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "high_level_alchemy-xp"
+claim_hash = "fd1a1ca535"
+result = "ok"
+detail = "wiki-high_level_alchemy-537077 (revid 537077, 2011-05-19): line 11 reads |exp = 65; line 12 reads (6.5 when Dungeoneering); line 37 says Dungeoneering grants 6.5 experience (10% of 65)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-xp"
+claim_hash = "9fa9fbd4c4"
+result = "ok"
+detail = "wiki-charge_water_orb-525225 (revid 525225, 2011-04-22): line 9 reads |exp = 66."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "watchtower_teleport-xp"
+claim_hash = "54c04e0f1c"
+result = "ok"
+detail = "wiki-watchtower_teleport-560846 (revid 560846, 2011-05-22): line 8 reads |exp = 68."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_blast-xp"
+claim_hash = "eb2ac36bac"
+result = "ok"
+detail = "wiki-fire_blast-532230 (revid 532230, 2011-04-17): line 8 reads |exp = 34.5 + (0.2xp per damage done)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-xp"
+claim_hash = "2b51c0860a"
+result = "ok"
+detail = "wiki-charge_earth_orb-525223 (revid 525223, 2011-04-17): line 9 reads |exp = 70."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_to_peaches-xp"
+claim_hash = "81e5890038"
+result = "ok"
+detail = "wiki-bones_to_peaches-522827 (revid 522827, 2011-05-13): line 8 reads |exp = 35.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-xp"
+claim_hash = "92a5c808c8"
+result = "ok"
+detail = "wiki-saradomin_strike-552231 (revid 552231, 2011-04-24): line 8 reads |exp = 35+."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-xp"
+claim_hash = "92a5c808c8"
+result = "ok"
+detail = "wiki-claws_of_guthix-525687 (revid 525687, 2011-05-16): line 8 reads |exp = 35+."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-xp"
+claim_hash = "92a5c808c8"
+result = "ok"
+detail = "wiki-flames_of_zamorak-532543 (revid 532543, 2011-03-26): line 8 reads |exp = 35+; line 35 states the game guide's 61 is false and the base exp is 35."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trollheim_teleport-xp"
+claim_hash = "54c04e0f1c"
+result = "ok"
+detail = "wiki-559189 (revid 559189, 2011-03-21, before build 2011-05-23): infobox line 8 '|exp = 68'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_wave-xp"
+claim_hash = "e8ee894241"
+result = "ok"
+detail = "wiki-561565 (revid 561565, 2011-05-01): infobox line 8 '|exp = 36'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-xp"
+claim_hash = "717dfc7dc0"
+result = "ok"
+detail = "wiki-525224 (revid 525224, 2011-04-17): infobox line 9 '|exp = 73'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-xp"
+claim_hash = "c02b340204"
+result = "ok"
+detail = "wiki-557034 (revid 557034, 2011-03-21): infobox line 8 '|exp = 76'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wave-xp"
+claim_hash = "80e8de8a3f"
+result = "ok"
+detail = "wiki-560871 (revid 560871, 2011-05-01): infobox line 8 '|exp = 37.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-xp"
+claim_hash = "c02b340204"
+result = "ok"
+detail = "wiki-525222 (revid 525222, 2011-05-13, before build 2011-05-23): infobox line 9 '|exp = 76'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vulnerability-xp"
+claim_hash = "c02b340204"
+result = "ok"
+detail = "wiki-560587 (revid 560587, 2011-04-13): infobox line 8 '|exp = 76'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_wave-xp"
+claim_hash = "007ea429a0"
+result = "ok"
+detail = "wiki-530163 (revid 530163, 2011-05-17): infobox line 8 '|exp = 40'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "enfeeble-xp"
+claim_hash = "34e7294dbc"
+result = "ok"
+detail = "wiki-531009 (revid 531009, 2011-04-13): infobox line 8 '|exp = 83'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_lumbridge-xp"
+claim_hash = "c1cb671394"
+result = "ok"
+detail = "wiki-557013 (revid 557013, 2011-04-15): infobox line 8 '|exp = 84'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_wave-xp"
+claim_hash = "88b3f3e24b"
+result = "ok"
+detail = "wiki Fire Wave revid 532249 (2011-05-11): infobox line 8 '|exp = 42.5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entangle-xp"
+claim_hash = "f87ae96098"
+result = "ok"
+detail = "wiki Entangle revid 531030 (2011-04-20): infobox line 8 '|exp = 91+'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stun-xp"
+claim_hash = "7de4b69f7b"
+result = "ok"
+detail = "wiki Stun revid 556009 (2011-05-10): infobox line 9 '|exp = 90'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge-xp"
+claim_hash = "8086eb2342"
+result = "ok"
+detail = "wiki Charge revid 525221 (2011-04-23): infobox line 8 '|exp = 180'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_surge-xp"
+claim_hash = "8883850eac"
+result = "ok"
+detail = "wiki Wind Surge revid 561564 (2011-04-30): infobox line 8 '|exp = 75'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_falador-xp"
+claim_hash = "711ef972c7"
+result = "ok"
+detail = "wiki Teleother Falador revid 557012 (2011-03-21): infobox line 8 '|exp = 92'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_block-xp"
+claim_hash = "e0827cec02"
+result = "ok"
+detail = "wiki Teleport Block revid 557018 (2011-04-08): infobox line 11 '|exp = 80'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_surge-xp"
+claim_hash = "e0827cec02"
+result = "ok"
+detail = "wiki Water Surge revid 560866 (2011-04-30): infobox line 8 '|exp = 80'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "earth_surge-xp"
+claim_hash = "1e9e697a60"
+result = "ok"
+detail = "wiki Earth Surge revid 530154 (2011-04-30): infobox line 8 '|exp = 85'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleother_camelot-xp"
+claim_hash = "f49bce5a42"
+result = "ok"
+detail = "wiki Teleother Camelot revid 557011 (2011-03-21): infobox line 8 '|exp = 100'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_surge-xp"
+claim_hash = "7de4b69f7b"
+result = "ok"
+detail = "wiki Fire Surge, revid 532243 (2011-05-22, before the 2011-05-23 build): infobox line 8 reads '|exp = 90}}' within '{{Infobox spell' (line 1). The field value matches the claim. No conflicting source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wind_rush-xp"
+claim_hash = "cad02a87a2"
+result = "ok"
+detail = "wiki Wind Rush, revid 561562 (2011-05-21, before the 2011-05-23 build): infobox line 8 reads '|exp = 2.7' within '{{Infobox spell' (line 1). Line 42 also mentions 2.7 exp per cast, in a different context, and does not conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbridge_home_teleport-xp"
+claim_hash = "87c08433d5"
+result = "ok"
+detail = "wiki Lumbridge Home Teleport revid 541256 (2011-05-16), full text: infobox line 10 '|exp = 0'; line 15 'nor does it give any magic experience'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
