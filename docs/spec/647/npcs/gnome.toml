@@ -32,6 +32,20 @@ kind = "void"
 ref = "~/src/void/data/area/kandarin/arandar/arandar.npcs.toml"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-browclothedgnome"
 kind = "cache"
 ref = "npc:browclothedgnome"
@@ -410,11 +424,11 @@ sources = []
 id = "gnome-op2"
 element = "npc:gnome"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -532,11 +546,11 @@ sources = []
 id = "browclothedgnome-op2"
 element = "npc:browclothedgnome"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -654,11 +668,11 @@ sources = []
 id = "darkskinned_gnome-op2"
 element = "npc:darkskinned_gnome"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -764,33 +778,33 @@ sources = []
 id = "battlefield_gnome_troop-op2"
 element = "npc:battlefield_gnome_troop"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "battlefield_darkskinned_gnome_archer-op2"
 element = "npc:battlefield_darkskinned_gnome_archer"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "battlefield_gnome_archer-op2"
 element = "npc:battlefield_gnome_archer"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-gnome"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

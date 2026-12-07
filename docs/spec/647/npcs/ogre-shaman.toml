@@ -32,6 +32,20 @@ kind = "cache"
 ref = "npc:qip_watchtower_ogre_shaman_01_normal"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-qip_watchtower_ogre_shaman_02_normal"
 kind = "cache"
 ref = "npc:qip_watchtower_ogre_shaman_02_normal"
@@ -214,13 +228,20 @@ sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 claim = "2011 wiki Ogre shaman lists LP 10"
 sources = ["wiki-ogre-shaman"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 990"
+sources = ["c-forget_redaxe_shaman_cutscene_alt"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Ogre shaman lists LP 10"
+sources = ["wiki-ogre-shaman"]
+
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-anims"
 section = "animations"
 claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321, the npc model is base 1905; defend_anim ogre_block is on skeleton base 321, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-spawns"
@@ -341,11 +362,11 @@ sources = []
 id = "qip_watchtower_ogre_shaman_01_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_01_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -364,11 +385,11 @@ sources = []
 id = "qip_watchtower_ogre_shaman_02_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_02_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -387,11 +408,11 @@ sources = []
 id = "qip_watchtower_ogre_shaman_03_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_03_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -410,11 +431,11 @@ sources = []
 id = "qip_watchtower_ogre_shaman_04_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_04_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -433,11 +454,11 @@ sources = []
 id = "qip_watchtower_ogre_shaman_05_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_05_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -456,9 +477,9 @@ sources = []
 id = "qip_watchtower_ogre_shaman_06_normal-op2"
 element = "npc:qip_watchtower_ogre_shaman_06_normal"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ogre-shaman"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ogre-shaman"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:icewarrior"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-icewarrior_queen"
 kind = "cache"
 ref = "npc:icewarrior_queen"
@@ -476,44 +490,44 @@ status = "settled"
 id = "icewarrior-op2"
 element = "npc:icewarrior"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "icewarrior_queen-op2"
 element = "npc:icewarrior_queen"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "icewarrior_low_wanderrange-op2"
 element = "npc:icewarrior_low_wanderrange"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_ice_warrior_0-op2"
 element = "npc:rand_ice_warrior_0"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -532,11 +546,11 @@ sources = []
 id = "rand_ice_warrior_1-op2"
 element = "npc:rand_ice_warrior_1"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -555,11 +569,11 @@ sources = []
 id = "rand_ice_warrior_2-op2"
 element = "npc:rand_ice_warrior_2"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -578,11 +592,11 @@ sources = []
 id = "rand_ice_warrior_3-op2"
 element = "npc:rand_ice_warrior_3"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -601,11 +615,11 @@ sources = []
 id = "rand_ice_warrior_4-op2"
 element = "npc:rand_ice_warrior_4"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -624,11 +638,11 @@ sources = []
 id = "rand_ice_warrior_5-op2"
 element = "npc:rand_ice_warrior_5"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -647,11 +661,11 @@ sources = []
 id = "rand_ice_warrior_6-op2"
 element = "npc:rand_ice_warrior_6"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -670,11 +684,11 @@ sources = []
 id = "rand_ice_warrior_7-op2"
 element = "npc:rand_ice_warrior_7"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -693,11 +707,11 @@ sources = []
 id = "rand_ice_warrior_8-op2"
 element = "npc:rand_ice_warrior_8"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -716,11 +730,11 @@ sources = []
 id = "rand_ice_warrior_9-op2"
 element = "npc:rand_ice_warrior_9"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -739,11 +753,11 @@ sources = []
 id = "rand_ice_warrior_10-op2"
 element = "npc:rand_ice_warrior_10"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-ice-warrior"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ice-warrior"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

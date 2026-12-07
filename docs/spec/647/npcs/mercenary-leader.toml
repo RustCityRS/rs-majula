@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:mercenary_leader"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-mercenary_leader_6708"
 kind = "cache"
 ref = "npc:mercenary_leader_6708"
@@ -445,11 +459,11 @@ status = "settled"
 id = "mercenary_leader-op2"
 element = "npc:mercenary_leader"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -468,11 +482,11 @@ sources = []
 id = "mercenary_leader_6708-op2"
 element = "npc:mercenary_leader_6708"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -491,11 +505,11 @@ sources = []
 id = "mercenary_leader_6709-op2"
 element = "npc:mercenary_leader_6709"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -514,11 +528,11 @@ sources = []
 id = "mercenary_leader_6710-op2"
 element = "npc:mercenary_leader_6710"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -537,11 +551,11 @@ sources = []
 id = "rand_kill_leader_leader_01-op2"
 element = "npc:rand_kill_leader_leader_01"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -560,11 +574,11 @@ sources = []
 id = "rand_kill_leader_leader_02-op2"
 element = "npc:rand_kill_leader_leader_02"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -583,11 +597,11 @@ sources = []
 id = "rand_kill_leader_leader_03-op2"
 element = "npc:rand_kill_leader_leader_03"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -606,11 +620,11 @@ sources = []
 id = "rand_kill_leader_leader_04-op2"
 element = "npc:rand_kill_leader_leader_04"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -629,11 +643,11 @@ sources = []
 id = "rand_kill_leader_leader_05-op2"
 element = "npc:rand_kill_leader_leader_05"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -652,11 +666,11 @@ sources = []
 id = "rand_kill_leader_leader_06-op2"
 element = "npc:rand_kill_leader_leader_06"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -675,11 +689,11 @@ sources = []
 id = "rand_kill_leader_leader_07-op2"
 element = "npc:rand_kill_leader_leader_07"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -698,11 +712,11 @@ sources = []
 id = "rand_kill_leader_leader_08-op2"
 element = "npc:rand_kill_leader_leader_08"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -721,11 +735,11 @@ sources = []
 id = "rand_kill_leader_leader_09-op2"
 element = "npc:rand_kill_leader_leader_09"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -744,11 +758,11 @@ sources = []
 id = "rand_kill_leader_leader_10-op2"
 element = "npc:rand_kill_leader_leader_10"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -767,11 +781,11 @@ sources = []
 id = "mercenary_leader_12983-op2"
 element = "npc:mercenary_leader_12983"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-mercenary-leader"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-mercenary-leader"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

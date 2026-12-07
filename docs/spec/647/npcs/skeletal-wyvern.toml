@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:skeletal_wyvern1"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-skeletal_wyvern2"
 kind = "cache"
 ref = "npc:skeletal_wyvern2"
@@ -236,42 +250,42 @@ status = "settled"
 id = "skeletal_wyvern1-op2"
 element = "npc:skeletal_wyvern1"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-skeletal-wyvern"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeletal-wyvern"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "skeletal_wyvern2-op2"
 element = "npc:skeletal_wyvern2"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-skeletal-wyvern"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeletal-wyvern"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "skeletal_wyvern3-op2"
 element = "npc:skeletal_wyvern3"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-skeletal-wyvern"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeletal-wyvern"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "skeletal_wyvern4-op2"
 element = "npc:skeletal_wyvern4"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-skeletal-wyvern"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeletal-wyvern"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

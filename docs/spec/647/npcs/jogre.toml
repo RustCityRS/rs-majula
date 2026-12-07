@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:jogre"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-jogre_3449"
 kind = "cache"
 ref = "npc:jogre_3449"
@@ -204,7 +218,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-jogre"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302, the npc model is base 1905; defend_anim giant_block is on skeleton base 302, the npc model is base 1905; death_anim giant_death is on skeleton base 302, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "jogre-spawns"
@@ -233,7 +246,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-jogre_3449"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302, the npc model is base 1905; defend_anim giant_block is on skeleton base 302, the npc model is base 1905; death_anim giant_death is on skeleton base 302, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "jogre_3449-spawns"
@@ -262,7 +274,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-jogre_3450"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302, the npc model is base 1905; defend_anim giant_block is on skeleton base 302, the npc model is base 1905; death_anim giant_death is on skeleton base 302, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "jogre_3450-spawns"
@@ -296,42 +307,42 @@ status = "settled"
 id = "jogre-op2"
 element = "npc:jogre"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-jogre"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jogre"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jogre_3449-op2"
 element = "npc:jogre_3449"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-jogre"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jogre"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jogre_3450-op2"
 element = "npc:jogre_3450"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-jogre"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jogre"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jogre_6268-op2"
 element = "npc:jogre_6268"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-jogre"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jogre"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

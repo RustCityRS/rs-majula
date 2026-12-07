@@ -21,6 +21,20 @@ id = "c-skull_skeleton"
 kind = "cache"
 ref = "npc:skull_skeleton"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
 [[facts]]
 id = "wiki-level"
 section = "combat"
@@ -162,7 +176,6 @@ section = "animations"
 claim = "bas bas_1; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
 sources = ["c-skull_skeleton"]
 status = "settled"
-note = "IMPL BUG: attack_anim skeleton_attack is on skeleton base 1291, the npc model is base 0; defend_anim skeleton_update_defend is on skeleton base 1291, the npc model is base 0; death_anim skeleton_update_death is on skeleton base 1291, the npc model is base 0 (skelmatch.py)"
 
 [[facts]]
 id = "skull_skeleton-spawns"
@@ -175,9 +188,9 @@ status = "settled"
 id = "skull_skeleton-op2"
 element = "npc:skull_skeleton"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-skeleton-warlock"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-warlock"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

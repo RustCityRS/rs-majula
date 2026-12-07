@@ -14,6 +14,20 @@ id = "c-contact_banker_male_multi"
 kind = "cache"
 ref = "npc:contact_banker_male_multi"
 
+[[sources]]
+id = "wiki-banker-520697"
+kind = "wiki"
+ref = "Banker, revid 520697"
+date = "2011-05-22"
+url = "http://138.197.104.72:8090/index.php?oldid=520697&action=raw"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -56,25 +70,23 @@ status = "settled"
 id = "contact_banker_male_multi-op1"
 element = "npc:contact_banker_male_multi"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
-note = "cache op1=Talk-to; approach [apnpc1,_bank_teller] at content/647/scripts/interface_bank/scripts/banker.rs2:7"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
-impl_gap = "no [opnpc1,contact_banker_male_multi], [opnpc1,_bank_teller] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
-gapkind = "no [opnpc1] handler"
-sources = []
+outcome = "Starts a conversation with the banker (wiki \"Banker\": \"Players can speak to a banker either by clicking the banker or by clicking on the bank booth\"). Dialogue text: no 2011 source yet."
+sources = ["wiki-banker-520697"]
+status = "single"
+note = "cache op1=Talk-to; approach [apnpc1,_bank_teller] at content/647/scripts/interface_bank/scripts/banker.rs2:7; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
+impl = "content/647/scripts/interface_bank/scripts/banker.rs2:7"
 
 [[interactions]]
 id = "contact_banker_male_multi-op3"
 element = "npc:contact_banker_male_multi"
 action = "op3 Bank"
-outcome = "unknown"
-status = "unknown"
-note = "cache op3=Bank; approach [apnpc3,_bank_teller] at content/647/scripts/interface_bank/scripts/banker.rs2:14"
-needs = "a 2011 source showing what 'Bank' on this npc did"
-impl_gap = "no [opnpc3,contact_banker_male_multi], [opnpc3,_bank_teller] or [opnpc3,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
-gapkind = "no [opnpc3] handler"
-sources = []
+outcome = "Opens the bank directly, without the banker's dialogue (wiki \"Banker\": \"select 'Bank Banker' to access the bank interface directly\"; wiki \"Game controls\"). Bankers can be used from two squares away (wiki \"Banker\")."
+sources = ["wiki-banker-520697", "wiki-game-controls-533770"]
+status = "single"
+note = "cache op3=Bank; approach [apnpc3,_bank_teller] at content/647/scripts/interface_bank/scripts/banker.rs2:14; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
+impl = "content/647/scripts/interface_bank/scripts/banker.rs2:14"
 
 [[interactions]]
 id = "contact_banker_male_multi-op4"

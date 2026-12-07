@@ -26,6 +26,20 @@ id = "c-king_dragon"
 kind = "cache"
 ref = "npc:king_dragon"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
 [[facts]]
 id = "wiki-level"
 section = "combat"
@@ -201,13 +215,20 @@ sources = ["c-king_dragon"]
 claim = "2011 wiki King Black Dragon lists LP 2, 400"
 sources = ["wiki-king-black-dragon"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 2400"
+sources = ["c-king_dragon"]
+
+[[facts.alternatives]]
+claim = "2011 wiki King Black Dragon lists LP 2, 400"
+sources = ["wiki-king-black-dragon"]
+
 [[facts]]
 id = "king_dragon-anims"
 section = "animations"
 claim = "bas bas_1403; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
 sources = ["c-king_dragon"]
 status = "settled"
-note = "IMPL BUG: attack_anim dragon_attack is on skeleton base 290, the npc model is base 1080; defend_anim dragon_block is on skeleton base 290, the npc model is base 1080; death_anim dragon_death is on skeleton base 290, the npc model is base 1080 (skelmatch.py)"
 
 [[facts]]
 id = "king_dragon-spawns"
@@ -220,9 +241,9 @@ status = "settled"
 id = "king_dragon-op2"
 element = "npc:king_dragon"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-king-black-dragon"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-king-black-dragon"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

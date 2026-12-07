@@ -19,6 +19,20 @@ id = "c-zambo"
 kind = "cache"
 ref = "npc:zambo"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
+id = "wiki-shop-553252"
+kind = "wiki"
+ref = "Shop, revid 553252"
+date = "2011-04-18"
+url = "http://138.197.104.72:8090/index.php?oldid=553252&action=raw"
+
 [[facts]]
 id = "not-in-universe"
 section = "other"
@@ -112,12 +126,11 @@ sources = []
 id = "zambo-op3"
 element = "npc:zambo"
 action = "op3 Trade"
-outcome = "unknown"
-status = "unknown"
-note = "cache op3=Trade; our handler [opnpc3,_shop_keeper]"
-needs = "a 2011 source showing what 'Trade' on this npc did"
+outcome = "Opens the shop screen directly, without the shopkeeper's dialogue (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki \"Shop\")."
+sources = ["kb-controls-shops", "wiki-shop-553252"]
+status = "settled"
+note = "cache op3=Trade; our handler [opnpc3,_shop_keeper]; generic handler"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
-sources = []
 
 [[interactions]]
 id = "zambo-opnpcu-barcrawl_card"

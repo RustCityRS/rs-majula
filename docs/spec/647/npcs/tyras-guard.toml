@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:regicide_old_camp_guard"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-regicide_tyras_camp_guard"
 kind = "cache"
 ref = "npc:regicide_tyras_camp_guard"
@@ -222,6 +236,14 @@ sources = ["c-regicide_old_camp_guard"]
 claim = "2011 wiki Tyras guard lists LP 1120"
 sources = ["wiki-tyras-guard"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 1100"
+sources = ["c-regicide_old_camp_guard"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Tyras guard lists LP 1120"
+sources = ["wiki-tyras-guard"]
+
 [[facts]]
 id = "regicide_old_camp_guard-anims"
 section = "animations"
@@ -264,6 +286,14 @@ sources = ["c-regicide_tyras_camp_guard"]
 claim = "2011 wiki Tyras guard lists LP 1120"
 sources = ["wiki-tyras-guard"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 1100"
+sources = ["c-regicide_tyras_camp_guard"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Tyras guard lists LP 1120"
+sources = ["wiki-tyras-guard"]
+
 [[facts]]
 id = "regicide_tyras_camp_guard-anims"
 section = "animations"
@@ -302,6 +332,14 @@ sources = []
 [[facts.alternatives]]
 claim = "cache hitpoints 1100"
 sources = ["c-regicide_tyras_guard"]
+[[facts.alternatives]]
+claim = "2011 wiki Tyras guard lists LP 1120"
+sources = ["wiki-tyras-guard"]
+
+[[facts.alternatives]]
+claim = "cache hitpoints 1100"
+sources = ["c-regicide_tyras_guard"]
+
 [[facts.alternatives]]
 claim = "2011 wiki Tyras guard lists LP 1120"
 sources = ["wiki-tyras-guard"]
@@ -362,6 +400,14 @@ sources = ["c-sailing_transport_tyras_guard"]
 claim = "2011 wiki Tyras guard lists LP 1120"
 sources = ["wiki-tyras-guard"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 1100"
+sources = ["c-sailing_transport_tyras_guard"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Tyras guard lists LP 1120"
+sources = ["wiki-tyras-guard"]
+
 [[facts]]
 id = "sailing_transport_tyras_guard-anims"
 section = "animations"
@@ -394,11 +440,11 @@ status = "settled"
 id = "regicide_old_camp_guard-op2"
 element = "npc:regicide_old_camp_guard"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-tyras-guard"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -417,11 +463,11 @@ sources = []
 id = "regicide_tyras_camp_guard-op2"
 element = "npc:regicide_tyras_camp_guard"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-tyras-guard"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -440,11 +486,11 @@ sources = []
 id = "regicide_tyras_guard-op2"
 element = "npc:regicide_tyras_guard"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-tyras-guard"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

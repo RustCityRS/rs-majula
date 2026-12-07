@@ -398,3 +398,15 @@ May 2011 source. One line each: element | value | source | why. Tyler decides.
 - Zombie (zogre_human_brentle_vahn) | max_hit_melee=40, drop_table=zogre_human_brentle_vahn | data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Zombie (zombie_entranan) | drops Bronze arrow | our script content/647/scripts/drop tables/scripts/drop_reissues_2011.rs2:83 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Zombie rat (dragonslayer_giantrat_1_key) | drops Key, Raw rat meat | our script content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:77 | in our table, not in the 2011 wiki drop list; keep, remove or source
+
+## Generic npc actions with no 2011 source
+
+These parts of the generic outcomes stay unknown; the rest of each outcome cites the sources in GEN_SRC (settled with a Knowledge Base page plus the wiki, single with the wiki alone).
+
+- `Talk-to (no handler)`: what happens when an npc with no dialogue is clicked | candidate: unknown | wiki Game controls oldid 533770 only says the left-click on an NPC is Talk to; the result is npc-specific
+- `Attack`: messages: already under attack, single-way combat, out of reach | candidate: "I'm already under attack." (our player_combat scripts) | only our scripts; no 2011 page quotes them
+- `Attack`: which combat style and weapon the first hit uses | candidate: current attack style | no 2011 source for the generic click
+- `Trade`: shop stock, prices and the out-of-stock/full-inventory messages | candidate: unknown | per shop; wiki Shop oldid 553252 has no message text
+- `Bank / Talk-to banker`: banker dialogue text | candidate: "Good day, how may I help you?" | only our banker.rs2; the 2011 Banker page has no quote
+- `Pickpocket`: success/failure messages, stun and damage | candidate: unknown | per npc; wiki Thieving oldid 557638 gives no generic message text
+- `Talk-to / Trade / Bank`: approach range (one square; bankers two) | candidate: 1 square, bankers 2 | bankers 2 is wiki Banker oldid 520697 only; the one-square default is the same single sentence

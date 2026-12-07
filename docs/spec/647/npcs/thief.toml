@@ -22,6 +22,20 @@ kind = "cache"
 ref = "npc:thief1"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-thief_blanket"
 kind = "cache"
 ref = "npc:thief_blanket"
@@ -223,6 +237,14 @@ sources = ["c-thief1"]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 170"
+sources = ["c-thief1"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
 [[facts]]
 id = "thief1-spawns"
 section = "spawns"
@@ -254,6 +276,14 @@ sources = []
 [[facts.alternatives]]
 claim = "cache hitpoints 170"
 sources = ["c-thief_blanket"]
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
+[[facts.alternatives]]
+claim = "cache hitpoints 170"
+sources = ["c-thief_blanket"]
+
 [[facts.alternatives]]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
@@ -300,6 +330,14 @@ sources = ["c-thief2"]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 170"
+sources = ["c-thief2"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
 [[facts]]
 id = "thief2-anims"
 section = "animations"
@@ -338,6 +376,14 @@ sources = []
 [[facts.alternatives]]
 claim = "cache hitpoints 70"
 sources = ["c-thief_2696"]
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
+[[facts.alternatives]]
+claim = "cache hitpoints 70"
+sources = ["c-thief_2696"]
+
 [[facts.alternatives]]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
@@ -384,6 +430,14 @@ sources = ["c-qip_soa_thief_male01"]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 70"
+sources = ["c-qip_soa_thief_male01"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
 [[facts]]
 id = "qip_soa_thief_male01-anims"
 section = "animations"
@@ -422,6 +476,14 @@ sources = []
 [[facts.alternatives]]
 claim = "cache hitpoints 170"
 sources = ["c-qip_soa_thief_male02"]
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
+[[facts.alternatives]]
+claim = "cache hitpoints 170"
+sources = ["c-qip_soa_thief_male02"]
+
 [[facts.alternatives]]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
@@ -468,6 +530,14 @@ sources = ["c-qip_soa_thief_female01"]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 70"
+sources = ["c-qip_soa_thief_female01"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
 [[facts]]
 id = "qip_soa_thief_female01-anims"
 section = "animations"
@@ -510,6 +580,14 @@ sources = ["c-qip_soa_thief_female02"]
 claim = "2011 wiki Thief lists LP 160"
 sources = ["wiki-thief"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 70"
+sources = ["c-qip_soa_thief_female02"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Thief lists LP 160"
+sources = ["wiki-thief"]
+
 [[facts]]
 id = "qip_soa_thief_female02-anims"
 section = "animations"
@@ -528,86 +606,86 @@ status = "settled"
 id = "thief1-op2"
 element = "npc:thief1"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "thief_blanket-op2"
 element = "npc:thief_blanket"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "thief2-op2"
 element = "npc:thief2"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "thief_2696-op2"
 element = "npc:thief_2696"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "qip_soa_thief_male01-op2"
 element = "npc:qip_soa_thief_male01"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "qip_soa_thief_male02-op2"
 element = "npc:qip_soa_thief_male02"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "qip_soa_thief_female01-op2"
 element = "npc:qip_soa_thief_female01"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "qip_soa_thief_female02-op2"
 element = "npc:qip_soa_thief_female02"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-thief"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-thief"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -27,6 +27,20 @@ kind = "void"
 ref = "~/src/void/data/area/kandarin/ardougne/east_ardougne.npcs.toml"
 
 [[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
+[[sources]]
 id = "c-knight_of_ardougne2"
 kind = "cache"
 ref = "npc:knight_of_ardougne2"
@@ -199,6 +213,14 @@ sources = ["c-knight_of_ardougne"]
 claim = "2011 wiki Knight of Ardougne lists LP 530"
 sources = ["wiki-knight-of-ardougne"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 520"
+sources = ["c-knight_of_ardougne"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Knight of Ardougne lists LP 530"
+sources = ["wiki-knight-of-ardougne"]
+
 [[facts]]
 id = "knight_of_ardougne-void"
 section = "combat"
@@ -249,6 +271,14 @@ sources = ["c-knight_of_ardougne2"]
 claim = "2011 wiki Knight of Ardougne lists LP 530"
 sources = ["wiki-knight-of-ardougne"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 520"
+sources = ["c-knight_of_ardougne2"]
+
+[[facts.alternatives]]
+claim = "2011 wiki Knight of Ardougne lists LP 530"
+sources = ["wiki-knight-of-ardougne"]
+
 [[facts]]
 id = "knight_of_ardougne2-anims"
 section = "animations"
@@ -267,20 +297,20 @@ status = "settled"
 id = "knight_of_ardougne-op2"
 element = "npc:knight_of_ardougne"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-knight-of-ardougne"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-knight-of-ardougne"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "knight_of_ardougne2-op2"
 element = "npc:knight_of_ardougne2"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-knight-of-ardougne"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-knight-of-ardougne"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

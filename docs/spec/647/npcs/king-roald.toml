@@ -31,6 +31,20 @@ id = "c-surok_king"
 kind = "cache"
 ref = "npc:surok_king"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
+id = "wiki-monster-544061"
+kind = "wiki"
+ref = "Monster, revid 544061"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
+
 [[facts]]
 id = "wiki-level"
 section = "combat"
@@ -211,6 +225,14 @@ sources = ["c-surok_king"]
 claim = "2011 wiki King Roald (monster) lists LP 600"
 sources = ["wiki-king-roald"]
 
+[[facts.alternatives]]
+claim = "cache hitpoints 750"
+sources = ["c-surok_king"]
+
+[[facts.alternatives]]
+claim = "2011 wiki King Roald (monster) lists LP 600"
+sources = ["wiki-king-roald"]
+
 [[facts]]
 id = "surok_king-anims"
 section = "animations"
@@ -251,9 +273,9 @@ sources = []
 id = "surok_king-op2"
 element = "npc:surok_king"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-king-roald"]
+outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
+sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-king-roald"]
 status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2"
-needs = "a dated 2011 recording of the attack click"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
+needs = "a dated 2011 Knowledge Base page or recording of this click"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

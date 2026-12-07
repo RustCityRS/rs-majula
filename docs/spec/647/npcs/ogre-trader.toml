@@ -15,6 +15,20 @@ kind = "cache"
 ref = "npc:ogre_trader1"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
+id = "wiki-shop-553252"
+kind = "wiki"
+ref = "Shop, revid 553252"
+date = "2011-04-18"
+url = "http://138.197.104.72:8090/index.php?oldid=553252&action=raw"
+
+[[sources]]
 id = "c-ogre_trader2"
 kind = "cache"
 ref = "npc:ogre_trader2"
@@ -68,7 +82,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-ogre_trader1"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321, the npc model is base 1905; defend_anim ogre_block is on skeleton base 321, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "ogre_trader1-spawns"
@@ -97,7 +110,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-ogre_trader2"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321, the npc model is base 1905; defend_anim ogre_block is on skeleton base 321, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "ogre_trader2-spawns"
@@ -126,7 +138,6 @@ section = "animations"
 claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-falseogretrader"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321, the npc model is base 1905; defend_anim ogre_block is on skeleton base 321, the npc model is base 1905 (skelmatch.py)"
 
 [[facts]]
 id = "falseogretrader-spawns"
@@ -151,12 +162,11 @@ sources = []
 id = "ogre_trader1-op3"
 element = "npc:ogre_trader1"
 action = "op3 Trade"
-outcome = "unknown"
-status = "unknown"
-note = "cache op3=Trade; our handler [opnpc3,_shop_keeper]"
-needs = "a 2011 source showing what 'Trade' on this npc did"
+outcome = "Opens the shop screen directly, without the shopkeeper's dialogue (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki \"Shop\")."
+sources = ["kb-controls-shops", "wiki-shop-553252"]
+status = "settled"
+note = "cache op3=Trade; our handler [opnpc3,_shop_keeper]; generic handler"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
-sources = []
 
 [[interactions]]
 id = "ogre_trader2-op1"
