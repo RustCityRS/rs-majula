@@ -8,6 +8,8 @@ p_delay(3);
 %death = ^false;
 
 [queue,player_death]
+// Retribution goes off as the player dies (skill_prayer/prayer_effects.rs2).
+~prayer_retribution;
 // A death in the arena ends the duel (duel_arena_finish.rs2).
 if (.finduid(%duel2accept) = true & ~.in_duel_arena(.coord) = true) {
     @player_death_duel;
