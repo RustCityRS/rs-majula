@@ -1,0 +1,10 @@
+// Where a familiar cannot be summoned: the area lore_summoning_free, painted into the map's
+// tiles (maps/a*.jm2) as multiway is.
+// 2011's: the 2011 wiki's Summoning (20 May 2011), "Forbidden areas for familiars", lists the
+// places (next to a charged obelisk, the Grand Exchange, the Party Room, Pikkupstix's house,
+// Entrana, the Nature Grotto, Barrows, the Fight Caves and others), and HemCMqn3Y3E 2009-11-20
+// @168 shows the refusal three times in the Taverley obelisk's cave; neither gives exact bounds.
+// Cache 786 holds no such area.
+// No source found: the tiles. None is painted until a source gives exact bounds.
+[proc,lore_summoning_free](coord $coord)(boolean)
+return(inarea(lore_summoning_free, $coord));

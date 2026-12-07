@@ -75,8 +75,12 @@ if (%wolf_quest ! ^wolf_complete) {
 ~lore_creation_open;
 
 // Summoning points are the stat's current level: an obelisk brings it back to the base.
+// 2011's: the 2011 wiki's "Summoning obelisk" (12 May 2011): an obelisk also restores the
+// special move bar.
+// No source found: the line for full points with the bar not full; the bar is filled and the
+// recharge line said.
 [proc,lore_obelisk_renew]
-if (stat(animallore) >= stat_base(animallore)) {
+if (stat(animallore) >= stat_base(animallore) & %lore_spell_points >= 60) {
     // 2011's: HemCMqn3Y3E 2009-11-20 @168; ldSYrbNZbI8 2010-07-31 @327.
     mes("You already have full Summoning points.");
     return;
@@ -85,12 +89,13 @@ p_arrivedelay;
 // 2011's: the player kneels at the obelisk (JQZnlZk0KqE 2011-05-24 @467).
 // Void's, unconfirmed: the kneel's seq (summoning.anims.toml, summoning_infuse = 8500).
 anim(seq_8500, 0);
-stat_heal(animallore, sub(stat_base(animallore), stat(animallore)), 0);
+if (stat(animallore) < stat_base(animallore)) {
+    stat_heal(animallore, sub(stat_base(animallore), stat(animallore)), 0);
+}
+%lore_spell_points = 60;
 // 2011's: 2EfU5Mrh8Kc 2011-05-24 @310; JQZnlZk0KqE 2011-05-24 @468 (12 of 17 recordings).
 mes("You have recharged your Summoning skill points.");
 ~wolf_points_renewed;
-// No source found: the special move bar, which the 2011 wiki's "Summoning obelisk" says an
-// obelisk also restores; it comes with the familiar's own lifecycle.
 
 // The kneel at a charged obelisk, and the obelisk's lightning: the charged obelisk within a
 // zone of the player's.
