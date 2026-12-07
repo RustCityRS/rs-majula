@@ -935,3 +935,132 @@ fn bank_chests_open_2011s_bank() {
         assert!(shut.is_empty(), "no bank from {shut:?}");
     });
 }
+
+/// The varc 2011's bank reads for the account's email status (`varclient_1324`, the same id
+/// in caches 786 and 742).
+#[cfg(since_647)]
+const EMAIL_VARC: u16 = 1324;
+
+/// A returning player whose account has email status `status` (the lobby's 0-4), and the
+/// packets of their login.
+#[cfg(since_647)]
+fn banker_with_email(
+    engine: &mut Engine,
+    name: &str,
+    status: u8,
+) -> (HarnessClient, Vec<(u16, Vec<u8>)>) {
+    engine.harness_reset();
+    engine.harness_set_email_status(status);
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine.cycle();
+    let packets = client.packets();
+    (client, packets)
+}
+
+/// 2011's server sends the account's email status in the varc its client's bank reads
+/// (cache 786 procs `bank_v2_get_size` and `script3287`; cache 742's are the same varc).
+#[cfg(since_647)]
+#[test]
+fn login_sends_the_account_s_email_status() {
+    runner::on_loaded_engine(|engine| {
+        for status in [0u8, 2, 3, 4] {
+            let (_client, packets) = banker_with_email(engine, &format!("email{status}"), status);
+            let sent = server::varcs(&packets);
+            assert!(
+                sent.contains(&(EMAIL_VARC, i32::from(status))),
+                "status {status}: sent {sent:?}"
+            );
+        }
+    });
+}
+
+/// `n` distinct objs that are not notes, none of them `except`.
+#[cfg(all(since_647, before_742))]
+fn kinds(engine: &Engine, n: usize, except: &[TypeId]) -> Vec<TypeId> {
+    let kinds: Vec<TypeId> = engine
+        .cache
+        .objs
+        .types
+        .iter()
+        .filter(|o| o.certtemplate.is_none() && o.name.is_some() && !except.contains(&o.id))
+        .map(|o| o.id)
+        .take(n)
+        .collect();
+    assert_eq!(kinds.len(), n, "enough kinds of obj");
+    kinds
+}
+
+/// 2011's bank holds 68 kinds of item for a free player and 506 for a member, and 10 more
+/// with a registered email: "Bank" rev 520675 (21 May 2011) for free players' 78 and 68,
+/// cache 786's client (`bank_v2_get_size`) for members' 516 and 506. A bank one short of the
+/// limit takes a new kind; a full one refuses the next.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_bank_holds_2011s_kinds_by_email_status() {
+    runner::on_loaded_engine(|engine| {
+        let first = obj(engine, "tinderbox");
+        let second = obj(engine, "hammer");
+        for (status, member, limit) in [
+            (0u8, false, 68usize),
+            (2, false, 68),
+            (3, false, 78),
+            (4, false, 78),
+            (0, true, 506),
+            (3, true, 516),
+        ] {
+            let case = format!("status {status}, member {member}");
+            let (mut client, _) =
+                banker_with_email(engine, &format!("space{status}{member}"), status);
+            let pid = client.pid;
+            engine.harness_player_mut(pid).unwrap().is_member = member;
+            use_booth(engine, &mut client, 2);
+            let bank = engine.cache.invs.get_by_debugname("bank").unwrap().id;
+            let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let filler = kinds(engine, limit, &[first, second]);
+            // One short of the limit: a new kind goes in.
+            {
+                let player = engine.harness_player_mut(pid).unwrap();
+                let inv = player.invs.get_mut(&bank).expect("the bank");
+                for (slot, o) in filler.iter().take(limit - 1).enumerate() {
+                    inv.set(slot as u16, *o, 1);
+                }
+                let pack = player.invs.get_mut(&backpack).expect("the backpack");
+                pack.set(0, first, 1);
+                pack.set(1, second, 1);
+            }
+            ticks(engine, &mut client, 1);
+            button(&mut client, 6, side_inv(), first.g2(), 0);
+            ticks(engine, &mut client, 1);
+            assert_eq!(
+                count(engine, pid, "bank", first.g2()),
+                1,
+                "{case}: the {limit}th kind"
+            );
+            // At the limit: the next new kind stays in the backpack.
+            let packets = {
+                button(&mut client, 6, side_inv(), second.g2(), 1);
+                ticks(engine, &mut client, 1)
+            };
+            assert_eq!(
+                count(engine, pid, "bank", second.g2()),
+                0,
+                "{case}: kind {}",
+                limit + 1
+            );
+            assert_eq!(count(engine, pid, "inv", second.g2()), 1, "{case}: kept");
+            let said: Vec<String> = HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, t)| t)
+                .collect();
+            let expected: &[&str] = if member {
+                &["You don't have enough space in your bank account."]
+            } else {
+                &[
+                    "You need to subscribe for a members account if you want to",
+                    "store any more items in the bank.",
+                ]
+            };
+            assert_eq!(said, expected, "{case}");
+        }
+    });
+}

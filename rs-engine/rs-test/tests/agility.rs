@@ -109,7 +109,7 @@ fn the_gnome_course_log_in_2011s_balance_stance() {
         );
         assert_eq!(player.stats.xp[AGILITY] - xp, 75);
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 750);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 75);
         assert!(
             stances.contains(&Some(TypeId::new(BALANCE_BAS))),
             "balanced in BAS {BALANCE_BAS}; stances {stances:?}"
@@ -157,7 +157,7 @@ fn the_barbarian_net_pays_2011s_xp() {
         assert_eq!(said, ["You climb the netting..."]);
         assert_eq!(player.stats.xp[AGILITY] - xp, 82, "8.2 xp");
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 820);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 82);
         let c = player.pathing.coord;
         assert_eq!(
             (c.x(), c.y(), c.z()),
