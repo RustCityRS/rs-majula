@@ -154,6 +154,11 @@ pub enum DbRequest {
         user37: u64,
         display_name: String,
     },
+    /// Rev-647: the clan the player belongs to, for their client.
+    #[cfg(all(since_647, before_742))]
+    LoadClan {
+        user37: u64,
+    },
     /// Rev-647 `p_request_more_suggestions`: another batch of free names.
     #[cfg(since_647)]
     MoreSuggestions {
@@ -224,6 +229,8 @@ pub enum AuthResult {
         last_login_ip: Option<Ipv4Addr>,
         member: bool,
         jcoins: i32,
+        /// The account's email status, as the lobby sends it (0-4).
+        email_status: u8,
         played: Vec<PlayedSession>,
     },
     InvalidCredentials,
@@ -289,6 +296,12 @@ pub enum DbResponse {
     /// before [`DbResponse::DbReady`].
     #[cfg(all(since_647, before_742))]
     StockmarketPrices(Vec<(u16, i32)>),
+    /// Rev-647: the clan a [`DbRequest::LoadClan`] found, if any.
+    #[cfg(all(since_647, before_742))]
+    Clan {
+        user37: u64,
+        clan: Option<Box<rs_db::ClanRecord>>,
+    },
     DbReady,
     DbDisconnected,
     AuthResponse {
@@ -442,6 +455,9 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
             });
             return;
         }
+        // Nothing to tell: the client keeps no clan until the database is back.
+        #[cfg(all(since_647, before_742))]
+        DbRequest::LoadClan { .. } => return,
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
                 user37,
@@ -1067,6 +1083,11 @@ async fn run_requests(
                     result,
                 });
             }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::LoadClan { user37 } => {
+                let clan = db.clan_of(user37).await?.map(Box::new);
+                let _ = response_tx.send(DbResponse::Clan { user37, clan });
+            }
             #[cfg(since_647)]
             DbRequest::MoreSuggestions { user37 } => {
                 let suggestions = free_name_suggestions(db, user37, 3).await;
@@ -1399,6 +1420,7 @@ pub async fn authenticate(
                 .map(Ipv4Addr::from),
             member: creds.member,
             jcoins: creds.jcoins,
+            email_status: creds.email_status.clamp(0, 255) as u8,
             played,
         });
     }
@@ -1471,6 +1493,8 @@ pub async fn authenticate(
         last_login_ip: None,
         member: false,
         jcoins: 0,
+        // A new account has no email address yet: unregistered.
+        email_status: 0,
         played: Vec::new(),
     })
 }
