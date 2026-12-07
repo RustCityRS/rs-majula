@@ -40,10 +40,14 @@ def wiki_text(revid):
     if not _wiki:
         for f in WIKI_CACHE.glob("wiki-*.json"):
             try:
-                for pg in json.loads(f.read_text())["query"]["pages"]:
+                pages = json.loads(f.read_text())["query"]["pages"]
+                # formatversion 1 keys pages by id (a dict); formatversion 2 gives a list
+                for pg in (pages.values() if isinstance(pages, dict) else pages):
                     for r in pg.get("revisions", []):
-                        _wiki[str(r["revid"])] = r["slots"]["main"]["content"]
-            except (KeyError, ValueError):
+                        text = r.get("slots", {}).get("main", {}).get("content") or r.get("*")
+                        if text is not None:
+                            _wiki[str(r["revid"])] = text
+            except (KeyError, ValueError, TypeError, AttributeError):
                 continue
     if str(revid) not in _wiki:  # cited by hand, never fetched by gen_spec: fetch that exact revision
         q = urllib.parse.urlencode({"action": "query", "revids": revid, "prop": "revisions",
@@ -67,8 +71,36 @@ def _gen_api():
     return re.search(r'^API = "([^"]+)"', src, re.M).group(1)
 
 
+def wayback_text(url):
+    """Visible text of an archived page, fetched raw (the id_ form, no Wayback toolbar) and cached."""
+    import hashlib, html, time
+    f = WIKI_CACHE / f"wayback-{hashlib.sha1(url.encode()).hexdigest()[:16]}.txt"
+    if f.is_file():
+        return f.read_text()
+    raw_url = re.sub(r"(web\.archive\.org/web/\d+)(?:[a-z]{2}_)?/", r"\1id_/", url)
+    for wait in (0, 5, 20):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(raw_url, headers={"User-Agent": "majula-spec-check"})
+            body = urllib.request.urlopen(req, timeout=60).read().decode("latin-1", "replace")
+            break
+        except OSError:
+            body = None
+    if body is None:
+        return None
+    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", body)
+    body = re.sub(r"(?i)<br\s*/?>|</(p|div|li|tr|h\d|td|table|ul|ol)>", "\n", body)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    text = "\n".join(" ".join(l.split()) for l in text.splitlines() if l.strip())
+    WIKI_CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    return text
+
+
 def source_text(s):
     ref = s.get("ref", "")
+    if s.get("kind") == "wayback" and "web.archive.org/web/" in s.get("url", ""):
+        return wayback_text(s["url"])
     if s.get("kind") == "wiki":
         m = re.search(r"revid (\d+)", ref)
         return wiki_text(m.group(1)) if m else None
@@ -121,7 +153,7 @@ def excerpt(text, claim, k=3, width=300):
 
 
 def claim_hash(e):
-    text = e.get("claim") or e.get("text", "")
+    text = e.get("claim") or e.get("outcome") or e.get("text", "")
     return hashlib.sha1(text.encode()).hexdigest()[:10]
 
 
@@ -158,7 +190,8 @@ def main():
             return False  # nothing to check, or the cache itself is the source
         return ("recording" in k) == (model == "sonnet")
 
-    pool = sorted((f for f in d.get("facts", []) if f["status"] in order and wanted(f)), key=lambda f: order[f["status"]])
+    entries = d.get("facts", []) + [i for i in d.get("interactions", []) if i.get("outcome") not in (None, "unknown")]
+    pool = sorted((f for f in entries if f.get("status") in order and wanted(f)), key=lambda f: order[f["status"]])
     if model == "sonnet":
         pool += [x for x in d.get("dialogue", []) if wanted(x)]
     pick = [e for e in pool if (e["id"], claim_hash(e)) not in done][:n]
@@ -187,7 +220,10 @@ def main():
           " answer 'unsupported' and say which part of the claim is not in the lines shown.\n")
     for e in pick:
         print(f"## {e['id']}  [{e['status']}]  hash {claim_hash(e)}")
-        print(e.get("claim") or f"{e.get('speaker')}: {e.get('text')}")
+        if "outcome" in e and "claim" not in e:
+            print(f"interaction: {e.get('trigger', '')} {e.get('subject', '')}".rstrip() + f" -> {e['outcome']}")
+        else:
+            print(e.get("claim") or f"{e.get('speaker')}: {e.get('text')}")
         for a in e.get("alternatives", []):
             print(f"  - alternative: {a['claim']}  ({', '.join(a['sources'])})")
         for sid in e.get("sources", []) + [s for a in e.get("alternatives", []) for s in a["sources"]]:
@@ -199,6 +235,12 @@ def main():
                 dump.mkdir(parents=True, exist_ok=True)
                 (dump / f"wiki-{rid}.txt").write_text(text)
                 print(f"    full text (raw wikitext): {dump / f'wiki-{rid}.txt'}")
+            if dump and text and s.get("kind") == "wayback":
+                stamp = re.search(r"/web/(\d+)", s["url"]).group(1)
+                name = f"wayback-{stamp}-{re.sub(r'[^A-Za-z0-9]+', '_', s['url'].rsplit('/', 1)[-1])[:40]}.txt"
+                dump.mkdir(parents=True, exist_ok=True)
+                (dump / name).write_text(text)
+                print(f"    full text (page text): {dump / name}")
             if text:
                 key = e["id"].split("-", 1)[-1]  # wiki-items, req-members -> infobox |items= / |members=
                 box = [(i + 1, l.strip()[:300]) for i, l in enumerate(text.splitlines()) if re.match(rf"\|\s*{re.escape(key)}\s*=", l)]
