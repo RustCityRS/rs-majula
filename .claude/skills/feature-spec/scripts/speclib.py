@@ -202,13 +202,17 @@ class SpecWriter:
         used = set()
         for e in self.facts + self.interactions:
             used.update(e.get("sources", []))
+            for a in e.get("alternatives", []):
+                used.update(a.get("sources", []))
         for s in self.sources:
             if s["id"] not in used:
                 continue
             out += ["", "[[sources]]"] + [f"{k} = {_val(v)}" for k, v in s.items()]
         for table, rows in (("facts", self.facts), ("interactions", self.interactions)):
             for e in rows:
-                out += ["", f"[[{table}]]"] + [f"{k} = {_val(v)}" for k, v in e.items()]
+                out += ["", f"[[{table}]]"] + [f"{k} = {_val(v)}" for k, v in e.items() if k != "alternatives"]
+                for a in e.get("alternatives", []):
+                    out += ["", f"[[{table}.alternatives]]"] + [f"{k} = {_val(v)}" for k, v in a.items()]
         return "\n".join(out) + "\n"
 
     def write(self, path, force=True):
