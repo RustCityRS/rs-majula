@@ -71,6 +71,8 @@ def check_cache_ref(ref):
     if ":" not in ref:
         return f"cache ref '{ref}' is not '<file>:<key>'"
     f, key = ref.split(":", 1)
+    if f == "interface":  # content/647/interfaces/<name>.if3
+        return None if (ROOT / "content/647/interfaces" / f"{key}.if3").exists() else f"cache ref '{ref}': no content/647/interfaces/{key}.if3"
     if f not in CACHE_FILES:
         return f"cache ref '{ref}': unknown cache file '{f}'"
     path = UNPACK / f"all.{f}"
