@@ -1,0 +1,39 @@
+#testscript
+
+// 742's Magic Damage bonus (skill_combat/scripts/magic_damage.rs2): worn
+// equipment's percent, 742's cache param_685, raises a spell's max hit,
+// floor(base * (1 + the boosts)) (2011 wiki, Magic Damage, rev 541652). The
+// staff of light, Ahrim's staff and the arcane stream necklace carry 15, 10
+// and 15 in 742's cache. Base max hits are the spell rows': Wind Strike 20,
+// Earth Blast 150, Fire Wave 200.
+
+// Nothing worn: no boost, the row's own max hit.
+[label,test_no_magic_damage_keeps_the_base_max_hit]
+setup_player("test_player");
+assert_eq(~worn_magicdamage, 0);
+assert_eq(~magic_spell_maxhit(magic_spell_fire_wave), 200);
+assert_eq(~magic_spell_maxhit(magic_spell_wind_strike), 20);
+
+// The staff of light, 15%: Fire Wave 200 hits up to 230.
+[label,test_the_staff_of_light_adds_15_percent]
+setup_player("test_player");
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+assert_eq(~worn_magicdamage, 15);
+assert_eq(~magic_spell_maxhit(magic_spell_fire_wave), 230);
+
+// Ahrim's staff, 10%: Earth Blast 150 hits up to 165.
+[label,test_ahrims_staff_adds_10_percent]
+setup_player("test_player");
+inv_setslot(worn, ^wearpos_rhand, barrows_ahrim_weapon, 1);
+assert_eq(~worn_magicdamage, 10);
+assert_eq(~magic_spell_maxhit(magic_spell_earth_blast), 165);
+
+// Worn boosts add up: the staff of light and the arcane stream necklace are
+// 15% + 15%. Wind Strike 20 hits up to 26, Fire Wave up to 260.
+[label,test_worn_boosts_add_up]
+setup_player("test_player");
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+inv_setslot(worn, ^wearpos_front, rand_reward_arcane_stream_necklace, 1);
+assert_eq(~worn_magicdamage, 30);
+assert_eq(~magic_spell_maxhit(magic_spell_wind_strike), 26);
+assert_eq(~magic_spell_maxhit(magic_spell_fire_wave), 260);
