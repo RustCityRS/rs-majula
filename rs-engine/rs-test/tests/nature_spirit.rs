@@ -690,3 +690,68 @@ fn the_nature_spirit_completes_the_quest() {
         no_errors(engine);
     });
 }
+
+/// `watch` over a long stretch. A harness client sends nothing on its own: the engine drops it
+/// after 100 silent ticks, and logs it out after 500 without an action, so it is kept active.
+fn wait(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut t = Conversation::default();
+    for _ in 0..ticks.div_ceil(20) {
+        client.send(ClientProt::NoTimeout, &[]);
+        let clock = engine.clock;
+        engine.harness_player_mut(client.pid).unwrap().last_active = clock;
+        let more = watch(engine, client, 20);
+        t.texts.extend(more.texts);
+        t.messages.extend(more.messages);
+    }
+    t
+}
+
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(LIFE)
+        .as_int()
+        >> 1
+}
+
+/// The swamp decays a player who walks into it without a blessed sickle: entering Mort Myre's
+/// mapsquares starts the decay's timer, which hurts every 200 ticks; the blessed sickle wards
+/// it off, and leaving the swamp ends it.
+#[test]
+fn the_swamp_decays_the_unprotected() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ns_decay", ENTERED_SWAMP);
+        seasoned(engine, &client);
+        // Out in the swamp by a rotting log, away from Filliman's camp.
+        let at = about(LOG, 0)[0];
+        tele(engine, &mut client, at, 0);
+        let before = life(engine, &client);
+        let t = wait(engine, &mut client, 205);
+        tells(&t, "The swamp decays you!");
+        // The swamp's ghasts may hurt too, so only the fall is asserted.
+        let after = life(engine, &client);
+        assert!(after < before, "the decay hurts: {before} -> {after}");
+
+        give(engine, &client, 0, "silver_sickle_blessed");
+        let t = wait(engine, &mut client, 200);
+        tells(
+            &t,
+            "The blessed sickle prevents the swamp from decaying you.",
+        );
+        assert!(
+            !t.messages.iter().any(|m| m == "The swamp decays you!"),
+            "the sickle wards the decay off: {:?}",
+            t.messages
+        );
+
+        // Out of the swamp, east of the gate: the next tick of the timer ends it.
+        tele(engine, &mut client, (GATE.0, GATE.1 + 3), 0);
+        let t = wait(engine, &mut client, 200);
+        tells(&t, "The swamp decay effect is now over.");
+        assert_eq!(var(engine, &client, "mortmyre"), 0);
+        no_errors(engine);
+    });
+}
