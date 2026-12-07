@@ -14,6 +14,8 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_entity::MoveSpeed;
 use rs_protocol::network::game::client::window_status::WindowStatus;
+#[cfg(since_647)]
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::INVENTORY as BACKPACK;
 use rs_test::names::com;
 use rs_test::{runner, server};
@@ -213,4 +215,94 @@ fn a_window_switch_carries_everything_across(engine: &mut Engine) {
         Some(BANK_SIDE),
         "its side on 746:84"
     );
+}
+
+/// The Bank PIN keypad (bankpin_main, 13) and its Exit, a text with op1 whose
+/// onop is the clientscript bankpin_cancel: it closes the keypad itself
+/// (`if_close`, which sends CLOSE_MODAL) and says "Cancelled.". 647's client
+/// runs a component's onop first and then sends its IF_BUTTON (Class141
+/// method876), so Exit sends CLOSE_MODAL and then IF_BUTTON1 for the keypad it
+/// has just closed.
+#[cfg(since_647)]
+const KEYPAD: u16 = 13;
+
+#[cfg(since_647)]
+fn keypad_open(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = fresh(engine, name);
+    engine.harness_open_main(client.pid, KEYPAD);
+    engine.cycle();
+    client.packets();
+    assert!(open(engine, client.pid, KEYPAD));
+    client
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_click_that_closes_an_interface_is_not_a_rejected_request() {
+    runner::on_loaded_engine(|engine| {
+        let exit = com("bankpin_main:cancel");
+
+        // Both packets in one tick: the keypad is still open for the click.
+        let mut client = keypad_open(engine, "iface_exit_same");
+        client.send(ClientProt::CloseModal, &[]);
+        button1(&mut client, exit);
+        engine.cycle();
+        assert!(!open(engine, client.pid, KEYPAD), "the keypad closed");
+        assert_eq!(engine.harness_rejected_requests(client.pid), 0);
+
+        // The close first, and the click on the next tick.
+        let mut client = keypad_open(engine, "iface_exit_split");
+        client.send(ClientProt::CloseModal, &[]);
+        engine.cycle();
+        assert!(!open(engine, client.pid, KEYPAD), "the keypad closed");
+        button1(&mut client, exit);
+        engine.cycle();
+        assert_eq!(
+            engine.harness_rejected_requests(client.pid),
+            0,
+            "the click that closed the keypad"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn a_click_on_a_closed_interface_is_still_a_rejected_request() {
+    runner::on_loaded_engine(|engine| {
+        let exit = com("bankpin_main:cancel");
+
+        // Never opened.
+        let mut client = fresh(engine, "iface_exit_never");
+        button1(&mut client, exit);
+        engine.cycle();
+        assert_eq!(engine.harness_rejected_requests(client.pid), 1);
+
+        // Closed by the server, not by the client's CLOSE_MODAL.
+        let mut client = keypad_open(engine, "iface_exit_server");
+        engine.harness_close_modal(client.pid);
+        engine.cycle();
+        button1(&mut client, exit);
+        engine.cycle();
+        assert_eq!(engine.harness_rejected_requests(client.pid), 1);
+
+        // Closed by the client's CLOSE_MODAL, but the click comes late.
+        let mut client = keypad_open(engine, "iface_exit_late");
+        client.send(ClientProt::CloseModal, &[]);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        button1(&mut client, exit);
+        engine.cycle();
+        assert_eq!(engine.harness_rejected_requests(client.pid), 1);
+
+        // Closed by the client's CLOSE_MODAL, but the click is on another
+        // interface that was never open.
+        let mut client = keypad_open(engine, "iface_exit_other");
+        client.send(ClientProt::CloseModal, &[]);
+        engine.cycle();
+        button1(&mut client, com("bankpin_numbers:com_4"));
+        engine.cycle();
+        assert_eq!(engine.harness_rejected_requests(client.pid), 1);
+    });
 }
