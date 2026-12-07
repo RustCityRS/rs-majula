@@ -1,0 +1,77 @@
+{#- The Secure Login page as 1 May 2011 showed it
+    (secure.runescape.com/m=weblogin/loginform.ws?mod=www&ssl=0&dest=index.ws,
+    Wayback 20110501032623), with weblogin-9.css: the brown login panel,
+    "Create a New Account" and "Lost Your Password?" under it.
+
+    Left out: the browser-picked warning picture (ff.png, safari.png and
+    loginarea_bg.jpg were never archived, so the warning stays hidden, as
+    2011 left it for Chrome), and the reCAPTCHA a failed login brought up.
+    `message` is the panel's one line at the top, empty in every capture. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page %}
+
+{% call rs_page("MMORPG - The No.1 Free Online Multiplayer Game", trail=[["", "Secure Login"]], css=["weblogin-9"], heading="Secure Login", body_id="navlogin", description="Play RuneScape for free, and join a global community of millions as you complete quests and win enormous treasures in a 3D world full of magic and monsters.", robots="noindex") %}
+  <script type="text/javascript">
+ function SetFocus(){
+  /* If the username field is empty, it gets focus. If the password field is empty but username is filled,
+  it gets focus. Returns false to prevent submit if a field is empty. */
+  var Username = document.getElementById('username');
+  var Password = document.getElementById('password');
+  if ( Username.value == ''){
+   Username.focus();
+   return false;
+  }
+  if ( Password.value == ''){
+   Password.focus();
+   return false;
+  }
+  return true;
+ }
+  </script>
+       <div class="brown_background">
+        <div id="login_background" class="inner_brown_background">
+         <div id="login_panel" class="brown_box">
+          <form id="login_form" action="/secure/m=weblogin/login.ws" method="post" autocomplete="off">
+           <div class="bottom">
+            <div class="repeat">
+             <div class="top_section">
+              <div id="message">{% if message %}{{ message }}{% endif %}</div>
+              <div class="section_form" id="usernameSection">
+               <label for="username">Login:</label>
+               <input size="20" type="text" name="username" id="username" />
+              </div>
+              <div class="section_form" id="passwordSection">
+               <label for="password">Password:</label>
+               <input size="20" type="password" id="password" name="password" maxlength="20"/>
+              </div>
+             </div>
+             <div class="bottom_section" id="bottomSection">
+              <div id="remember">
+               <input type="checkbox" name="rem" id="rem" value="1" class="checkbox"/>
+               <label for="rem">Check this box to remember login</label>
+              </div>
+              <div id="submit_button">
+               <button type="submit" value="Login Now!" onmouseover="this.style.backgroundPosition='bottom';" onmouseout="this.style.backgroundPosition='top';" onclick="return SetFocus();">Login Now!</button>
+              </div>
+              <input type="hidden" name="mod" value="{{ module }}"/>
+              <input type="hidden" name="ssl" value="{{ ssl }}"/>
+              <input type="hidden" name="dest" value="{{ dest }}"/>
+             </div>
+            </div>
+           </div>
+          </form>
+         </div>
+         <div class="buttons">
+          <a href="/game-autocreate-true.html" id="loginPlay" class="createaccount"><span class="buttbg"></span>Create a New Account<br/>Click Here!</a>
+          <a href="/loginapplet/loginapplet.ws?mod=accountappeal&amp;dest=passwordchoice.ws" class="recoveraccount"><span class="butt1bg"></span>Lost Your Password?<br/> Click Here!</a>
+         </div>
+         <div id="warning">
+          <div id="warning_image">
+           <p>Only enter your password where you see green and "Jagex Limited" in your browser's address bar.</p>
+          </div>
+         </div>
+         <script type="text/javascript">
+     SetFocus();
+         </script>
+        </div>
+       </div>
+{% endcall %}

@@ -6,6 +6,8 @@ mod metrics;
 mod news_render;
 mod rate_limit;
 mod routes;
+#[cfg(since_647)]
+mod session;
 mod templates;
 mod theme;
 mod token;
@@ -208,6 +210,8 @@ async fn main() -> Result<()> {
         // hand in SQL shows within it.
         latest_news: Cached::new(Duration::from_secs(300)),
         tokens: SignInTokens::new(),
+        #[cfg(since_647)]
+        sessions: session::tokens(&pepper),
         turnstile,
         // A registration takes 3; the rest is room for names already taken.
         name_checks: RateLimit::new(30, Duration::from_secs(60)),

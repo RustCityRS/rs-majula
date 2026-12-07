@@ -1,5 +1,5 @@
 use super::create::check_new_passwords;
-use super::sign_in::{SignIn, sign_in};
+use super::sign_in::{SignIn, game_password, sign_in};
 use crate::app::{App, AppError};
 use crate::worlds::world_of_node;
 use axum::Form;
@@ -94,7 +94,7 @@ pub async fn password(
     if let Err(error) = check_new_passwords(&form.new_password, &form.new_password2) {
         return home(&app, hash, None, Some(&error)).await;
     }
-    let new_password = form.new_password.clone();
+    let new_password = game_password(&form.new_password);
     let Some(new_hash) = app.with_passwords(move |p| p.hash(&new_password)).await? else {
         return Err(anyhow::anyhow!("password hashing failed").into());
     };
