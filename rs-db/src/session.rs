@@ -256,7 +256,7 @@ impl Db {
         // Rev-647: the Grand Exchange slots come with the save, read under
         // the claim just taken.
         if let Some(save) = save.as_mut() {
-            save.stockmarket = crate::stockmarket::load_stockmarket(&mut tx, id).await?;
+            save.fill_stockmarket(&mut tx, id).await?;
         }
         let chat_filters = match &save {
             Some(save) => [save.public_chat, save.private_chat, save.trade_chat],

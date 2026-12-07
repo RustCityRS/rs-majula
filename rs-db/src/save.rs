@@ -1,6 +1,9 @@
 use crate::hiscores::update_hiscores;
 use crate::history::{keep_logout_point, keep_session_point, keep_staff_point};
-use crate::stockmarket::{StockmarketSlot, load_stockmarket, store_stockmarket};
+use crate::stockbook::StockmarketOp;
+use crate::stockmarket::{
+    StockmarketSlot, apply_stockmarket, load_stockmarket_state, store_stockmarket,
+};
 use crate::{Db, Error};
 use sqlx::PgConnection;
 
@@ -32,14 +35,30 @@ pub struct PlayerSave {
     pub exit_x: i16,
     pub exit_z: i16,
     pub exit_y: i16,
-    /// Rev-647: the Grand Exchange slots, kept in `stockmarket_slots` and
-    /// written in the save's transaction, under its claim on the session, so
-    /// only the world that holds the player writes them. Read: the slots
-    /// that hold something, or `None` when none do. Written: `None` leaves
-    /// the stored slots as they are (a revision without the Grand
-    /// Exchange); `Some` replaces them.
+    /// Rev-647: the Grand Exchange slots, kept in `stockmarket_slots`, the
+    /// book every world shares. Read: the slots that hold something, or
+    /// `None` when none do. Written only by [`Db::import_save`], for a
+    /// player the book has never had; a live save sends steps instead
+    /// (`stockmarket_ops`).
     #[sqlx(skip)]
     pub stockmarket: Option<Vec<StockmarketSlot>>,
+    /// Rev-647, read: the number of the player's last step the book applied
+    /// (`stockmarket_players.op_seq`).
+    #[sqlx(skip)]
+    pub stockmarket_op_seq: i64,
+    /// Rev-647, read: when the player's own steps last changed their slots
+    /// (`stockmarket_players.rev`).
+    #[sqlx(skip)]
+    pub stockmarket_rev: i64,
+    /// Rev-647, written: the player's steps on their slots (place, abort,
+    /// collect), numbered by their world. A live save applies the ones the
+    /// book has not, then trades each new offer, in its transaction
+    /// (`stockmarket::apply_stockmarket`).
+    #[sqlx(skip)]
+    pub stockmarket_ops: Vec<(i64, StockmarketOp)>,
+    /// Rev-647, written: the coins obj, which trades and refunds pay in.
+    #[sqlx(skip)]
+    pub stockmarket_coins: i32,
 }
 
 /// Where a save ended up.
@@ -69,7 +88,7 @@ impl Db {
             .bind(name_hash as i64)
             .fetch_one(&mut *conn)
             .await?;
-        save.stockmarket = load_stockmarket(&mut conn, id).await?;
+        save.fill_stockmarket(&mut conn, id).await?;
         Ok(Some(save))
     }
 
@@ -171,6 +190,9 @@ impl Db {
             return Ok(false);
         };
         upsert_save(&mut tx, id, save).await?;
+        if let Some(slots) = &save.stockmarket {
+            store_stockmarket(&mut tx, id, slots).await?;
+        }
         update_hiscores(&mut tx, id, &save.stats).await?;
         tx.commit().await?;
         Ok(true)
@@ -282,8 +304,29 @@ async fn upsert_save(
     .bind(save.exit_y)
     .execute(&mut *conn)
     .await?;
-    if let Some(slots) = &save.stockmarket {
-        store_stockmarket(conn, player_id, slots).await?;
+    if !save.stockmarket_ops.is_empty() {
+        apply_stockmarket(
+            conn,
+            player_id,
+            &save.stockmarket_ops,
+            save.stockmarket_coins,
+        )
+        .await?;
     }
     Ok(())
+}
+
+impl PlayerSave {
+    /// Reads player `player_id`'s Grand Exchange slots into the save.
+    pub(crate) async fn fill_stockmarket(
+        &mut self,
+        conn: &mut PgConnection,
+        player_id: i64,
+    ) -> Result<(), Error> {
+        let state = load_stockmarket_state(conn, player_id).await?;
+        self.stockmarket = (!state.slots.is_empty()).then_some(state.slots);
+        self.stockmarket_op_seq = state.op_seq;
+        self.stockmarket_rev = state.rev;
+        Ok(())
+    }
 }
