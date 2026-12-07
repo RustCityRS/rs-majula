@@ -35,24 +35,78 @@ pub fn content_dir() -> PathBuf {
 ///
 /// Paths are relative to the workspace root, as they are for the server.
 pub fn load_engine() -> anyhow::Result<Engine> {
-    load_engine_inner(cfg!(debug_assertions), true, true)
+    Ok(load_owned_engine()?.leak())
 }
 
 /// [`load_engine`] for a free-to-play world when `members` is false, as World 1 runs
 /// (`--members false`).
 pub fn load_world(members: bool) -> anyhow::Result<Engine> {
-    load_engine_inner(cfg!(debug_assertions), true, members)
+    Ok(load_owned_world(members)?.leak())
 }
 
 pub fn load_engine_cached() -> anyhow::Result<Engine> {
-    load_engine_inner(true, false, true)
+    Ok(load_engine_inner(true, false, true)?.leak())
+}
+
+/// [`load_engine`], but the cache is freed with the engine, for test binaries that
+/// load one engine per test: leaked, each load kept its whole cache to the end of
+/// the run.
+pub fn load_owned_engine() -> anyhow::Result<OwnedEngine> {
+    load_owned_world(true)
+}
+
+/// [`load_owned_engine`] for a free-to-play world when `members` is false, as World 1 runs
+/// (`--members false`).
+pub fn load_owned_world(members: bool) -> anyhow::Result<OwnedEngine> {
+    load_engine_inner(cfg!(debug_assertions), true, members)
+}
+
+/// An engine and the cache it borrows, dropped together: the engine first, then
+/// the cache. Nothing else keeps a reference into a test engine's cache.
+pub struct OwnedEngine {
+    engine: std::mem::ManuallyDrop<Engine>,
+    cache_ptr: *mut CacheStore,
+}
+
+impl OwnedEngine {
+    /// The engine, its cache leaked for the rest of the process.
+    pub fn leak(self) -> Engine {
+        let mut this = std::mem::ManuallyDrop::new(self);
+        // SAFETY: `this` is never dropped, so the engine is taken out once.
+        unsafe { std::mem::ManuallyDrop::take(&mut this.engine) }
+    }
+}
+
+impl std::ops::Deref for OwnedEngine {
+    type Target = Engine;
+    fn deref(&self) -> &Engine {
+        &self.engine
+    }
+}
+
+impl std::ops::DerefMut for OwnedEngine {
+    fn deref_mut(&mut self) -> &mut Engine {
+        &mut self.engine
+    }
+}
+
+impl Drop for OwnedEngine {
+    fn drop(&mut self) {
+        // SAFETY: the engine and everything it owns hold the only references
+        // into the cache, and they are gone before the cache is freed. The
+        // cache came from `Box::into_raw` in `load_engine_inner`.
+        unsafe {
+            std::mem::ManuallyDrop::drop(&mut self.engine);
+            drop(Box::from_raw(self.cache_ptr));
+        }
+    }
 }
 
 fn load_engine_inner(
     pack_cache: bool,
     compile_tests: bool,
     members: bool,
-) -> anyhow::Result<Engine> {
+) -> anyhow::Result<OwnedEngine> {
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
@@ -68,7 +122,6 @@ fn load_engine_inner(
         false,
         true,
     )?;
-
     rs_pack::cache::map::XteaKeyStore::load(&content.join("keys.json"))?.install_global();
     let cache_ptr = Box::into_raw(store);
     // The engine and every script borrow the cache for the process lifetime,
@@ -103,7 +156,10 @@ fn load_engine_inner(
     {
         engine.random = rs_util::random::JavaRandom::new(seed);
     }
-    Ok(engine)
+    Ok(OwnedEngine {
+        engine: std::mem::ManuallyDrop::new(engine),
+        cache_ptr,
+    })
 }
 
 /// Loads an engine from the workspace's content and runs `f` on it.
@@ -164,7 +220,7 @@ pub fn on_loaded_world<R: Send + 'static>(
         return std::thread::Builder::new()
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_world(members).expect("load engine");
+                let mut engine = load_owned_world(members).expect("load engine");
                 f(&mut engine)
             })
             .expect("spawn engine thread")
@@ -182,15 +238,15 @@ pub fn on_loaded_world<R: Send + 'static>(
     // A world a test left mid-panic, or one the reset itself cannot clear, is
     // not handed on: the next test gets a freshly loaded engine.
     let (done_tx, done_rx) = std::sync::mpsc::channel();
-    let job: EngineJob = Box::new(move |engine: &mut Engine| {
+    let job: EngineJob = Box::new(move |engine: &mut OwnedEngine| {
         let reset =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.harness_reset()));
         if reset.is_err() {
-            *engine = load_world(members).expect("load engine");
+            *engine = load_owned_world(members).expect("load engine");
         }
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(engine)));
         if result.is_err() {
-            *engine = load_world(members).expect("load engine");
+            *engine = load_owned_world(members).expect("load engine");
         }
         let _ = done_tx.send(result);
     });
@@ -217,7 +273,7 @@ fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
         .unwrap_or_else(|| "a panic with no message".to_string())
 }
 
-type EngineJob = Box<dyn FnOnce(&mut Engine) + Send>;
+type EngineJob = Box<dyn FnOnce(&mut OwnedEngine) + Send>;
 
 /// The thread that owns the test binary's engine, started (and the engine
 /// loaded, a members' world or not as `members` says) by the first test that
@@ -231,7 +287,7 @@ fn shared_engine(members: bool) -> &'static std::sync::Mutex<std::sync::mpsc::Se
             .name("shared-engine".into())
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_world(members).expect("load engine");
+                let mut engine = load_owned_world(members).expect("load engine");
                 for job in rx {
                     job(&mut engine);
                 }
