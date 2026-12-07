@@ -1,36 +1,4 @@
 [[checks]]
-fact = "miasmic_rush-runes"
-claim_hash = "56855259b4"
-result = "ok"
-detail = "cache if3:magic_zaros:shroud_rush (content/647/interfaces/magic_zaros.if3 line 551, magic_init: pvpw_staff 1, chaosrune 2, earthrune 1, soulrune 1) matches the claim. wiki revid 543018 (2011-05-18) infobox cost: 1 Soul, 2 Chaos, 1 Earth; the text says Zuriel's staff is required but gives no count and does not list it as a rune. No source gives a different rune count. The alt-2 text as listed (2 chaos, 1 earth) omits the soul rune that the infobox actually lists."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "miasmic_blitz-runes"
-claim_hash = "b864823ffd"
-result = "ok"
-detail = "cache if3:magic_zaros:shroud_blitz (magic_zaros.if3 line 568, magic_init: pvpw_staff 1, bloodrune 2, earthrune 3, soulrune 3) matches the claim. wiki revid 543016 (2011-04-17) infobox cost: 3 Soul, 2 Blood, 3 Earth; the text says the spell requires Zuriel's staff, with no count and not listed as a rune. No source gives a different rune count."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "miasmic_burst-runes"
-claim_hash = "5ff6bbaf0c"
-result = "ok"
-detail = "cache if3:magic_zaros:shroud_burst (magic_zaros.if3 line 585, magic_init: pvpw_staff 1, chaosrune 4, earthrune 2, soulrune 2) matches the claim. wiki revid 543017 (2011-05-18) infobox cost: 2 Soul, 4 Chaos, 2 Earth; the text says the spell requires Zuriel's staff, with no count and not listed as a rune. No source gives a different rune count."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "miasmic_barrage-runes"
-claim_hash = "9d7bc10005"
-result = "ok"
-detail = "cache if3:magic_zaros:shroud_barrage (magic_zaros.if3 line 602, magic_init: pvpw_staff 1, bloodrune 4, earthrune 4, soulrune 4) matches the claim. wiki revid 543015 (2011-05-22) infobox cost: 4 Soul, 4 Blood, 4 Earth; the text says the spell requires Zuriel's staff, with no count and not listed as a rune. No source gives a different rune count."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ice_rush-level"
 claim_hash = "ee7e04e233"
 result = "ok"
@@ -1148,5 +1116,37 @@ fact = "edgeville_home_teleport-xp"
 claim_hash = "87c08433d5"
 result = "ok"
 detail = "wiki Edgeville Home Teleport, revid 530377 (2011-04-27, before build 2011-05-23). Full text line 8, inside {{Infobox spell}}: '|exp = 0}}'. The infobox exp field reads 0, which is the claimed value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "miasmic_rush-runes"
+claim_hash = "68691459b6"
+result = "ok"
+detail = "cache if3:magic_zaros:shroud_rush (magic_zaros.if3, onload line 551): pvpw_staff 1, chaosrune 2, earthrune 1, soulrune 1. Claim numbers 2 chaos, 1 earth, 1 soul, 1 pvpw_staff all match. wiki revid 543018 (2011-05-18) infobox: 1 Soul, 2 Chaos, 1 Earth, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "miasmic_blitz-runes"
+claim_hash = "13b5e80281"
+result = "ok"
+detail = "cache if3:magic_zaros:shroud_blitz (magic_zaros.if3, onload line 568): pvpw_staff 1, bloodrune 2, earthrune 3, soulrune 3. Claim numbers 2 blood, 3 earth, 3 soul, 1 pvpw_staff all match. wiki revid 543016 (2011-04-17) infobox: 3 Soul, 2 Blood, 3 Earth, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "miasmic_burst-runes"
+claim_hash = "5260c3ea61"
+result = "ok"
+detail = "cache if3:magic_zaros:shroud_burst (magic_zaros.if3, onload line 585): pvpw_staff 1, chaosrune 4, earthrune 2, soulrune 2. Claim numbers 4 chaos, 2 earth, 2 soul, 1 pvpw_staff all match. wiki revid 543017 (2011-05-18) infobox: 2 Soul, 4 Chaos, 2 Earth, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "miasmic_barrage-runes"
+claim_hash = "6144e1a412"
+result = "ok"
+detail = "cache if3:magic_zaros:shroud_barrage (magic_zaros.if3, onload line 602): pvpw_staff 1, bloodrune 4, earthrune 4, soulrune 4. Claim numbers 4 blood, 4 earth, 4 soul, 1 pvpw_staff all match. wiki revid 543015 (2011-05-22) infobox: 4 Soul, 4 Blood, 4 Earth, match."
 checked = "2026-12-07"
 by = "haiku-5.5"

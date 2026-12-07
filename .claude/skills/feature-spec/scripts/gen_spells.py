@@ -226,7 +226,7 @@ def wiki_spell(name):
 
 def wiki_cost(cost):
     out = {}
-    for n, r in re.findall(r"(\d+)\s*(?:x\s*)?\[\[([A-Za-z]+) rune", cost):
+    for n, r in re.findall(r"(\d+)\s*(?:x\s*)?\[\[([A-Za-z]+) rune", cost, re.I):
         out[RUNE_WORD.get(r.lower(), r.lower() + "rune")] = int(n)
     return out
 
@@ -307,7 +307,12 @@ def gen_book(key):
         else:
             w.fact(f"{base}-level", "levels", f"Magic level {c['level']} to cast.", [cs] + ([ws] if ws and info.get("level") else []),
                    "settled", impl=(db or {}).get("_at"))
-        rtxt = ", ".join(f"{n} x {r}" for r, n in c["runes"]) or "no runes"
+        # magic_init's list also holds items that are not runes (Iban Blast's ibanstaff): those are a
+        # requirement, never a rune, so they are named apart
+        rtxt = ", ".join(f"{n} x {r}" for r, n in c["runes"] if r.endswith("rune")) or "no runes"
+        other = [f"{n} x {r}" for r, n in c["runes"] if not r.endswith("rune")]
+        if other:
+            rtxt += "; the interface also lists " + ", ".join(other) + ", which is not a rune"
         cmp_runes = {r: n for r, n in c["runes"] if r.endswith("rune")}
         wc = wiki_cost(info.get("cost", "")) if ws else None
         if wc and cmp_runes != wc and "rune" in info.get("cost", "").lower() and not re.search(r"staff|elemental|combination", info["cost"], re.I):

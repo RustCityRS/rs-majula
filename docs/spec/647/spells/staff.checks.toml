@@ -527,14 +527,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_staff_spells-magic_dart-runes"
-claim_hash = "b642eac533"
-result = "ok"
-detail = "cache if3:slayer_staff_spells:com_1 (slayer_staff_spells.if3 line 25): magic_init slayer_staff 1, deathrune 1, mindrune 4. wiki Magic Dart revid 541654 (2011-05-17 per spec source list) infobox line 7: '4 Minds 1 Death and Slayer staff or Staff of Light'. The counts agree. The wiki also allows a Staff of Light in place of the slayer staff; the claim does not mention it, which is not a conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "slayer_staff_spells-wind_wave-level"
 claim_hash = "bf4a7ab671"
 result = "ok"
@@ -1507,5 +1499,13 @@ fact = "slayer_staff_spells-fire_wave-xp"
 claim_hash = "88b3f3e24b"
 result = "ok"
 detail = "wiki Fire Wave revid 532249 (2011-05-11), infobox line 8: '|exp = 42.5'. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_staff_spells-magic_dart-runes"
+claim_hash = "3c8ef6d747"
+result = "ok"
+detail = "Cache if3:slayer_staff_spells:com_1 (content/647/interfaces/slayer_staff_spells.if3, [com_1], onload line 25; the _unpack all.* files do not contain this interface, so the .if3 was read directly): magic_init(... 50, 'Magic Dart', ..., slayer_staff, 1, deathrune, 1, mindrune, 4, null, 0). Rune slots: deathrune x1, mindrune x4, plus slayer_staff x1 in the rune-slot position. Wiki Magic Dart revid 541654 (2011-05-17): infobox cost '4 Minds 1 Death and Slayer staff or Staff of Light'; Spell cost table lists only Mind x4 and Death x1; text says a slayer staff or staff of light must be equipped, so the slayer staff is equipment rather than a rune. Numbers checked: 1 (deathrune) = 1, 4 (mindrune) = 4, 1 (slayer_staff) = 1; all match."
 checked = "2026-12-07"
 by = "haiku-5.5"

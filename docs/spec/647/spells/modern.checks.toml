@@ -415,14 +415,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "iban_blast-runes"
-claim_hash = "3a17a350ed"
-result = "ok"
-detail = "wiki revid 537548 (2011-04-30) infobox cost = 5 Fire, 1 Death; text says an Iban staff must be equipped (not a listed rune). cache content/647/interfaces/magic.if3:793 magic_init(..., firerune, 5, deathrune, 1, ibanstaff, 1). Cache label 'sb25' not found by name in content/647; matched by spell name."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "snare-level"
 claim_hash = "ac7dd9fbf4"
 result = "ok"
@@ -443,14 +435,6 @@ fact = "magic_dart-level"
 claim_hash = "ac7dd9fbf4"
 result = "ok"
 detail = "wiki revid 541654 (2011-05-17) infobox |level = 50 Magic and 55 slayer; text 'requires 50 Magic and 55 Slayer'. cache content/647/interfaces/magic.if3:823 magic_init(..., 50, \"Magic Dart\", ...). The 55 Slayer requirement is in the sources but not in this claim; the claim's magic level matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "magic_dart-runes"
-claim_hash = "b642eac533"
-result = "ok"
-detail = "wiki revid 541654 (2011-05-17) infobox |cost = 4 Minds 1 Death and Slayer staff or Staff of Light. cache content/647/interfaces/magic.if3:823 magic_init(..., slayer_staff, 1, deathrune, 1, mindrune, 4)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -511,14 +495,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "charge_water_orb-runes"
-claim_hash = "c037863ca4"
-result = "ok"
-detail = "cache magic.if3 [sb29] onload: waterrune 30, cosmicrune 3, stafforb 1; wiki revid 525225 (2011-04-22) cost: 30 Waters, 3 Cosmics (wiki cost line does not list the orb; no contradiction)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "watchtower_teleport-level"
 claim_hash = "ee7e04e233"
 result = "ok"
@@ -559,14 +535,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "charge_earth_orb-runes"
-claim_hash = "407d0d2eff"
-result = "ok"
-detail = "cache content/647/interfaces/magic.if3:943 [sb33] magic_init level 60: earthrune 30, cosmicrune 3, stafforb 1. all.obj [stafforb] name=Unpowered orb (line 8502). wiki revid 525223 (2011-04-17) line 7 cost: 30 Earths, 3 Cosmics. Wiki line 12 says the spell turns 'an unpowered orb' into an earth orb, so the stafforb input is described, but the wiki cost line does not list it. Rune counts match exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bones_to_peaches-level"
 claim_hash = "6a18a92f25"
 result = "ok"
@@ -591,14 +559,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "saradomin_strike-runes"
-claim_hash = "15eced0d01"
-result = "ok"
-detail = "cache content/647/interfaces/magic.if3:975 [com_66]: firerune 2, bloodrune 2, airrune 4, saradomin_staff 1. wiki revid 552231 (2011-04-24) line 6 infobox cost: 2 Fire, 4 Air, 2 Blood. Line 14 requires wielding a Saradomin staff; line 24 excludes the staff from the rune cost. Rune counts match exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "claws_of_guthix-level"
 claim_hash = "6a18a92f25"
 result = "ok"
@@ -607,26 +567,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "claws_of_guthix-runes"
-claim_hash = "f6aa22ebec"
-result = "ok"
-detail = "cache content/647/interfaces/magic.if3:991 [com_67]: firerune 1, bloodrune 2, airrune 4, pest_interface_staffs 1. wiki revid 525687 (2011-05-16) line 6 infobox cost: 1 Fire, 4 Air, 2 Blood. Line 14 says a Guthix staff or Void knight mace is required. content/647/scripts/skill_magic/client/[proc,magic_runecount].cs2:188-189 resolves pest_interface_staffs to guthix_staff or pest_void_knight_mace. Rune counts match exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "flames_of_zamorak-level"
 claim_hash = "6a18a92f25"
 result = "ok"
 detail = "cache content/647/interfaces/magic.if3:1007 [com_68] magic_init level 60 'Flames of Zamorak'. wiki revid 532543 (2011-03-26) line 5: |level = 60; line 14: 'requires 60 Magic to cast'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "flames_of_zamorak-runes"
-claim_hash = "8089acbc04"
-result = "ok"
-detail = "cache content/647/interfaces/magic.if3:1007 [com_68]: firerune 4, bloodrune 2, airrune 1, zamorak_staff 1. wiki revid 532543 (2011-03-26) line 6 infobox cost: 4 Fire, 1 Air, 2 Blood. Line 14 requires a Zamorak staff; line 22 excludes it from the rune cost. Rune counts match exactly."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -671,26 +615,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "charge_fire_orb-runes"
-claim_hash = "2ec27d7069"
-result = "ok"
-detail = "cache magic.if3 [sb35] onload: firerune, 30, cosmicrune, 3, stafforb, 1. wiki Charge Fire Orb revid 525224 (2011-04-17): cost = 30 Fires, 3 Cosmics (the wiki does not mention the staff orb; that part rests on the cache alone, which states it directly). No conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "teleport_to_ape_atoll-level"
 claim_hash = "9d55c107e2"
 result = "ok"
 detail = "cache magic.if3 [ape_teleport] (lines 1055-1066): onload level 64. wiki Teleport to Ape Atoll revid 557034 (2011-03-21): |level = 64, and text 'Magic level 64'. Both sources agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "teleport_to_ape_atoll-runes"
-claim_hash = "5d51f41cec"
-result = "ok"
-detail = "cache magic.if3 [ape_teleport] onload: firerune, 2, waterrune, 2, lawrune, 2, banana, 1. wiki Teleport to Ape Atoll revid 557034 (2011-03-21): cost = 2 Law, 2 Fire, 2 Water, 1 Banana. Both sources agree."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -715,14 +643,6 @@ fact = "charge_air_orb-level"
 claim_hash = "e307ff3bbf"
 result = "ok"
 detail = "cache magic.if3 [sb37] (lines 1085-1096): onload level 66. wiki Charge Air Orb revid 525222 (2011-05-13): |level = 66. Both sources agree."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "charge_air_orb-runes"
-claim_hash = "16c7ad9b47"
-result = "ok"
-detail = "cache content/647/interfaces/magic.if3 [sb37] line 1096 onload: airrune 30, cosmicrune 3, stafforb 1. wiki revid 525222 (2011-05-13) line 7 cost: 30 Airs, 3 Cosmics. The wiki cost line does not list the stafforb, but line 12 says the spell turns an unpowered orb into an air orb and nothing contradicts the cache's stafforb entry."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -2483,5 +2403,85 @@ fact = "lumbridge_home_teleport-xp"
 claim_hash = "87c08433d5"
 result = "ok"
 detail = "wiki Lumbridge Home Teleport revid 541256 (2011-05-16), full text: infobox line 10 '|exp = 0'; line 15 'nor does it give any magic experience'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iban_blast-runes"
+claim_hash = "ffee195b90"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 793 (block sb25, lines 780-795): firerune 5, deathrune 1, ibanstaff 1 (staff, not rune). Numbers in claim 5, 1, 1 all match. Wiki Iban Blast revid 537548 (2011-04-30) lines 17 and 23 do not list runes; not needed for this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_dart-runes"
+claim_hash = "3c8ef6d747"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 823 (block com_56, lines 810-825): deathrune 1, mindrune 4, slayer_staff 1 (not rune). Numbers in claim 1, 4, 1 all match. Wiki Magic Dart revid 541654 (2011-05-17) line 7 shows cost = 4 Minds 1 Death and Slayer staff or Staff of Light, consistent."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_water_orb-runes"
+claim_hash = "829fa15cbc"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 883 (block sb29, lines 872-886): waterrune 30, cosmicrune 3, stafforb 1 (not rune). Numbers in claim 30, 3, 1 all match. Wiki Charge Water Orb revid 525225 (2011-04-22) line 7: cost = 30 Waters 3 Cosmics."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_earth_orb-runes"
+claim_hash = "81ba95d6b2"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 943 (block sb33, lines 932-946): earthrune 30, cosmicrune 3, stafforb 1 (not rune). Numbers in claim 30, 3, 1 all match. Wiki Charge Earth Orb revid 525223 (2011-04-17) line 7: cost = 30 Earths 3 Cosmics."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "saradomin_strike-runes"
+claim_hash = "f69a4ac7da"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 975 (block com_66, lines 962-977): firerune 2, bloodrune 2, airrune 4, saradomin_staff 1 (not rune). Numbers in claim 2, 2, 4, 1 all match. Wiki Saradomin Strike revid 552231 (2011-04-24) line 6: cost = 2 Fire runes 4 Air rune 2 Blood runes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "claws_of_guthix-runes"
+claim_hash = "37aa07f4f1"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 991 (block com_67, lines 978-993): firerune 1, bloodrune 2, airrune 4, pest_interface_staffs 1 (not rune). Also content/647/interfaces/pest_mace.if3 line 25 has the same list. Numbers in claim 1, 2, 4, 1 all match. Wiki Claws of Guthix revid 525687 (2011-05-16) line 18 has no rune list; not needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flames_of_zamorak-runes"
+claim_hash = "14d8baa998"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 1007 (block com_68, lines 994-1009): firerune 4, bloodrune 2, airrune 1, zamorak_staff 1 (not rune). Numbers in claim 4, 2, 1, 1 all match. Wiki Flames of Zamorak revid 532543 (2011-03-26) line 14 has no rune list; not needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_fire_orb-runes"
+claim_hash = "607f1d358c"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 1051 (block sb35, lines 1040-1054): firerune 30, cosmicrune 3, stafforb 1 (not rune). Numbers in claim 30, 3, 1 all match. Wiki Charge Fire Orb revid 525224 (2011-04-17) line 7: cost = 30 Fires 3 Cosmics."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "teleport_to_ape_atoll-runes"
+claim_hash = "b03623e570"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 1066 (block ape_teleport, lines 1055-1068): firerune 2, waterrune 2, lawrune 2, banana 1 (not rune). Numbers in claim 2, 2, 2, 1 all match. Wiki Teleport to Ape Atoll revid 557034 (2011-03-21) line 6: cost = 2 Law 2 Fire 2 Water 1 Banana."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "charge_air_orb-runes"
+claim_hash = "22929102cc"
+result = "ok"
+detail = "cache if3 content/647/interfaces/magic.if3 line 1096 (block sb37, lines 1085-1099): airrune 30, cosmicrune 3, stafforb 1 (not rune). Numbers in claim 30, 3, 1 all match. Wiki Charge Air Orb revid 525222 (2011-05-13) line 7: cost = 30 Airs 3 Cosmics; the wiki's 2052 xp and GE-price lines are not part of this claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
