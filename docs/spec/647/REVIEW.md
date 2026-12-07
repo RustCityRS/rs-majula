@@ -12,12 +12,12 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 |---|---|---|---|---|
 | interfaces | #217 | REVIEW/interfaces.md | 2 | the blank options rule, hand-picked wiki pages |
 | npcs | #218 | REVIEW/npcs.md | 395 | Void 634 max hits, drop tables and immunities our npcs still use |
-| spells, prayers, combat | #219 | REVIEW/spells.md | 166 | OSRS/289 prayer drain, formulas and stand-ins in our scripts |
+| spells, prayers, combat | #219 | REVIEW/spells.md | 173 | OSRS/289 prayer drain, formulas and stand-ins in our scripts; seven spells where the cache runes or level disagree with a dated 2011 wiki page |
 | skills | #220 | REVIEW/skills.md | 0 | nothing from outside May 2011 |
 | world | #221 | REVIEW/world.md | 1,072 | mapsquares where the 289 or Void npc spawn counts differ from 647 |
 | shops | #222 | REVIEW/shops.md | 192 | stock lists whose comments cite OSRS, the classic wiki or 2004-06 screenshots |
-| systems | #223 | REVIEW/systems.md | 9 | lodestones, wiki rule sentences, six 2011 source conflicts (Glow1, GE trade limits, RFD count, duel styles, familiar moves, trade Decline) |
-| activities | #224 | REVIEW/activities.md | 5 | unnamed random event keys, four activities with no 2011 page |
+| systems | #223 | REVIEW/systems.md | 12 | lodestones, wiki rule sentences, the Magic footnote, eight 2011 source conflicts (Glow1, GE trade limits, RFD count, duel styles, familiar moves, trade Decline, gravestone in one world, duel stake limit) |
+| activities | #224 | REVIEW/activities.md | 15 | unnamed random event keys, four activities with no 2011 page, ten places where two 2011 sources disagree (Ape Atoll, Mage Arena, task count, Clan Wars, Blast Furnace, Champions' Challenge, Tai Bwo Wannai, Swarm, Fight Cave Tokkul, Warriors' Guild) |
 | items | #225 | REVIEW/items.md | 196 | Void animation ids for the 190 weapons that punch, wiki examine/member conflicts |
 
 ## Decisions that cut across categories
