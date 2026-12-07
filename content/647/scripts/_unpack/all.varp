@@ -7747,31 +7747,45 @@ transmit=yes
 transmit=yes
 
 // 2160
-[varplayer_2160]
+// Bank PIN, server-only (the cache leaves 2160 empty): the PIN, four digits as one number.
+[bankpin_pin]
+scope=perm
 
 // 2161
-[varplayer_2161]
+// Bank PIN, server-only (the cache leaves 2161 empty): 0 none, 1 PIN coming soon, 2 a PIN, 3 a PIN being deleted.
+[bankpin_status]
+scope=perm
 
 // 2162
 [varplayer_2162]
 
 // 2163
-[varplayer_2163]
+// Bank PIN, server-only (the cache leaves 2163 empty): date_minutes when a coming PIN starts, or a PIN being deleted goes.
+[bankpin_due]
+scope=perm
 
 // 2164
-[varplayer_2164]
+// Bank PIN, server-only (the cache leaves 2164 empty): 1: the recovery delay is 7 days, else 3.
+[bankpin_long_recovery]
+scope=perm
 
 // 2165
-[varplayer_2165]
+// Bank PIN, server-only (the cache leaves 2165 empty): wrong PINs in a row.
+[bankpin_fails]
+scope=perm
 
 // 2166
-[varplayer_2166]
+// Bank PIN, server-only (the cache leaves 2166 empty): date_minutes, rounded up, when a lockout ends (after a logout).
+[bankpin_lockout]
+scope=perm
 
 // 2167
-[varplayer_2167]
+// Bank PIN, server-only (the cache leaves 2167 empty): 1 once the PIN is right, until logout.
+[bankpin_unlocked]
 
 // 2168
-[varplayer_2168]
+// Bank PIN, server-only (the cache leaves 2168 empty): map_clock when this session's lockout ends.
+[bankpin_lockout_clock]
 
 // 2169
 [easter11_base]
