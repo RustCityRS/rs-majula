@@ -6891,21 +6891,26 @@ stock2=crayfish_cage,1
 
 // 562
 [fishingshop_lum]
+// Restock rates: Gerrant's for the same items, raw crayfish raw shrimps' (no source found).
 size=18
-stock1=net,5
-stock2=fishing_rod,10
-stock3=fly_fishing_rod,10
-stock4=crayfish_cage,10
-stock5=fishing_bait,1000
-stock6=feather,1000
-stock7=raw_shrimp,0
-stock8=raw_sardine,0
-stock9=raw_herring,0
-stock10=raw_anchovies,0
-stock11=raw_trout,0
-stock12=raw_pike,0
-stock13=raw_salmon,0
-stock14=raw_crayfish,0
+scope=shared
+restock=yes
+stackall=yes
+allstock=no
+stock1=net,5,100
+stock2=fishing_rod,10,100
+stock3=fly_fishing_rod,10,100
+stock4=crayfish_cage,10,100
+stock5=fishing_bait,1000,1
+stock6=feather,1000,1
+stock7=raw_shrimp,0,300
+stock8=raw_sardine,0,1
+stock9=raw_herring,0,900
+stock10=raw_anchovies,0,1200
+stock11=raw_trout,0,1500
+stock12=raw_pike,0,1800
+stock13=raw_salmon,0,2100
+stock14=raw_crayfish,0,300
 
 // 563
 [evq_inv_bow]
