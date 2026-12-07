@@ -1,40 +1,361 @@
 
 [[checks]]
-fact = "if-pmchat-pm1-op10"
-claim_hash = "3e86cdd6c5"
+fact = "rule-40134b65"
+claim_hash = "40134b6547"
 result = "ok"
-detail = "wiki Chat, revid 525270 (2011-05-21), opening 'Chat Interface' section, line 6: 'It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim verbatim. The page does not name pmchat components; the claim text itself is supported."
+detail = "wiki Friends List revid 533391 (2011-05-18) line 6: if a player's private chat is set to Friends, only people on the player's Friends List can send them private messages. Corroborated by wayback RuneScape Game Guide controls_chat (2011-01-03): 'If set to Friends, only people on your friends list will be able to send you messages.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4dbb3efd"
+claim_hash = "4dbb3efddf"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18) line 10: 'Before 25 May 2010 free players could only have 100 friends.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e796eb6d"
+claim_hash = "e796eb6d7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18) line 23: 'An update on 12 November 2009, the divider between both usernames/friends and the status is movable.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-aef4d6ee"
+claim_hash = "aef4d6ee7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18) line 31: 'An update on 8 July 2009 made it impossible to add friends to your friend list that don't exist.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f913cadc"
+claim_hash = "f913cadc55"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21) line 7: 'Update: 21 May 2008: Another option is added, Quick chat.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-8e1c7bf9"
+claim_hash = "8e1c7bf983"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21) line 72: 'Prior to 14 November 2001, players had four privacy controls, public chat, private chat, trade, and online status.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b5774d98"
+claim_hash = "b5774d9836"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21) line 78: 'On 25 May 2010, the option to change the colour of your split private chat was added.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2dc69136"
+claim_hash = "2dc6913638"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21) line 179: 'The word \"Google\" was removed from the chat filter on 09/26/09'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-cdac8b57"
+claim_hash = "cdac8b5746"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18) line 10: 'The friends list can hold up to 200 names for both free and member players.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-976b8ef0"
+claim_hash = "976b8ef02f"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18) line 33: 'Players with friends who were deemed inactive, will note usernames such as [#123456789] on their Friends' List.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d7d40b5b"
+claim_hash = "d7d40b5bcb"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 53: 'Anyone who is within 8 squares (including diagonal) can hear what you say, regardless of your chat settings.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f28e4e19"
+claim_hash = "f28e4e19c2"
+result = "wrong"
+detail = "wiki Chat revid 525270 (2011-05-21), lines 293-297: Glow1 is listed with five colours (red, orange, yellow, green, cyan); Glow2 with seven (red, pink, purple, blue, purple, pink, red); Glow3 with six (white, light green, green, light green, white, cyan). Glow1 has the fewest colours, not the most."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-edcd80fe"
+claim_hash = "edcd80fe56"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 6: 'If a player's private chat is set to off, then it will always appear as offline and it will not be possible to send them a private message.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f47c3d7d"
+claim_hash = "f47c3d7d6d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 16: 'The Friends List is not always used for contacting or keeping track of friends.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-95b24d30"
+claim_hash = "95b24d3008"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 16 (full text): 'Some players might add another player's name to their Friends List to spy on them, or to locate them on the minimap for a trade opportunity, although this would only be possible if the other player had private chat set to on.' Exact match, including 'on'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-07cb4258"
+claim_hash = "07cb42586a"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 11: 'Left clicking a button toggles the dialogue window to show only messages related to that button. To see all messages the player must click the All button.' Exact match for the claim's first sentence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0d70cddd"
+claim_hash = "0d70cddd39"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 11: 'To see all messages the player must click the All button.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-5a48f650"
+claim_hash = "5a48f65036"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 15: '* - Only friends and moderators' messages are shown in the message box and main screen.' Exact match (curly apostrophe in source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e42e375e"
+claim_hash = "e42e375ebf"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 19: 'Many players use the option when they go into heavy populated areas so that the sheer quantity of messages won't flood the message box, thus allowing trades to be easily seen.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-493976b1"
+claim_hash = "493976b1a9"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 21: 'Note: Chat from player moderators and Jagex moderators (excluding the Quick Chat) is always shown in the main screen and message box, regardless of your chat settings.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-96735c92"
+claim_hash = "96735c92f9"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 67: 'Only the player's friends and Jagex moderators can private message the player.' Line 68 ('Only Jagex moderators...') is the Off mode, a separate bullet, so the claim matches the friends mode bullet exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-baa51f71"
+claim_hash = "baa51f71b8"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 78: 'To change the colour, check the bubble next to the \"Private Chat only appears in chatbox\" option in the options menu.' Exact match (the event is dated 25 May 2010, before the revid date)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-339ee590"
+claim_hash = "339ee59034"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 93 (clan chat 'friends' mode): 'Only friends and moderators' clan chat messages are shown in the messages window.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b59d438a"
+claim_hash = "b59d438af4"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 122 (trade 'friends' mode): 'Only the player's friends can request a trade or challenge the player.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c19ea17d"
+claim_hash = "c19ea17d66"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 187: 'Players cannot be reported for filtered messages; in such cases Jagex claims no rule was broken as the chat filter did its job.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0028ac8b"
+claim_hash = "0028ac8b9a"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wiki-525270.txt line 219 (Chat Effects): 'In order to see chat effects, the player must have the chat effects option turned on in the options screen.' Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-43989211"
+claim_hash = "439892119b"
+result = "ok"
+detail = "wayback RuneScape Game Guide: Controls - Friends, 2011-01-03 (web/20110103214431), wayback-20110103214431-controls_friends.txt line 42: 'After you have added a person to your friends list you will be informed whenever your friend logs in or out of RuneScape (unless their privacy settings block this - see below).' Exact match. Source date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d7ab295e"
+claim_hash = "d7ab295e6b"
+result = "ok"
+detail = "wayback RuneScape Game Guide: Controls - Chat, 2011-01-03 (web/20110103223133), wayback-20110103223133-controls_chat.txt line 41: 'The first seven buttons are chat controls that can be left-clicked, and will cause the chat box to only display the selected information/chat.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-1d4ecfba"
+claim_hash = "1d4ecfbae5"
+result = "ok"
+detail = "wayback RuneScape Game Guide: Controls - Chat, 2011-01-03 (web/20110103223133), wayback-20110103223133-controls_chat.txt line 46 (All filter): 'Selecting the All filter will display all types of chat together in one place with your filter settings applied (e.g. if you have Public, Clan and Trade turned on, you will see all of these, but if you have Private turned off, you will not see that).' The claim is the parenthetical from this line; it matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3ff010be"
+claim_hash = "3ff010be96"
+result = "ok"
+detail = "wayback RuneScape Game Guide: Controls - Chat, 2011-01-03 (web/20110103223133), wayback-20110103223133-controls_chat.txt line 48 (Game filter): 'Selecting the Game filter will show only information from the game itself and not any chat sent to you by other players, regardless of your other filter settings.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d441adc9"
+claim_hash = "d441adc90f"
+result = "ok"
+detail = "wayback 2011-01-03 (20110103223133) controls_chat, full text line 51: 'Left-clicking this will display only public chat in the chat box.' Sits under the Public: heading (line 50). Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-dd61d092"
+claim_hash = "dd61d09260"
+result = "ok"
+detail = "wayback 2011-01-03 controls_chat, full text line 51: 'You will not see any clan chat, for instance.' Same sentence as the Public: left-click text. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-38bd2177"
+claim_hash = "38bd2177f6"
+result = "ok"
+detail = "wayback 2011-01-03 controls_chat, full text line 52 (Public right-click): 'When set to Friends , the chat interface will display the chat lines for you and all your friends only.' Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-1d960020"
+claim_hash = "1d9600207e"
+result = "ok"
+detail = "wayback 2011-01-03 controls_chat, full text line 55 (Private right-click): 'Off means you will not receive any private messages.' Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4286cfa3"
+claim_hash = "4286cfa349"
+result = "ok"
+detail = "wayback 2011-01-03 controls_chat, full text line 57: 'Note: Jagex staff moderators will always be able to send you messages regardless of your message settings.' Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d3c11504"
+claim_hash = "d3c11504b4"
+result = "ok"
+detail = "wayback 2011-01-03 controls_chat, full text line 59 (Clan: heading at line 58): 'Left-clicking this button will cause the chat window to display only messages from any clan chat channel you are connected to.' Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "rule-cca97887"
+claim_hash = "cca97887f6"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 17 (Chat Interface, Public-button hide option): 'All local messages are shown in the main screen, but no messages appear in the player's message box except, once again, that of a Player or Jagex Moderator. This option only appears for the Public button.' Matches the claim exactly. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-68e93e2c"
+claim_hash = "68e93e2ca1"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 11: 'Left clicking a button toggles the dialogue window to show only messages related to that button. To see all messages the player must click the All button.' Line 63 (Private Chat): 'Also, pressing the Tab key will allow you to quickly respond to your most recent message.' Both sentences of the claim are present. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-687da6a7"
+claim_hash = "687da6a7c7"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_chat, captured 2011-01-03 (20110103223133), line 41: 'The first seven buttons are chat controls that can be left-clicked, and will cause the chat box to only display the selected information/chat. These buttons can also be right-clicked, giving you a set of options to restrict whether or not you will receive those types of messages at all.' Matches the claim exactly. Capture is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d0d83590"
+claim_hash = "d0d8359041"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_chat, captured 2011-01-03 (20110103223133), line 55: 'Right-clicking this sets how players can contact you with private messages. ... Off means you will not receive any private messages.' Line 56: 'This button also controls how other players will see your online status. Anyone that can send you a message will be able to see whether you are online or offline.' Both sentences match. Capture is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-pmchat-pm1-op10"
+claim_hash = "25001e9006"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), line 6 (Chat Interface): 'The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim exactly. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-pmchat-pm2-op10"
-claim_hash = "3e86cdd6c5"
+claim_hash = "25001e9006"
 result = "ok"
-detail = "wiki Chat, revid 525270 (2011-05-21), 'Chat Interface' section, line 6: 'It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim verbatim. The page does not name pmchat components; the claim text itself is supported."
+detail = "wiki Chat revid 525270 (2011-05-21), line 6 (Chat Interface): 'The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim exactly. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-pmchat-pm3-op10"
-claim_hash = "3e86cdd6c5"
+claim_hash = "25001e9006"
 result = "ok"
-detail = "wiki Chat, revid 525270 (2011-05-21), 'Chat Interface' section, line 6: 'It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim verbatim. The page does not name pmchat components; the claim text itself is supported."
+detail = "wiki Chat revid 525270 (2011-05-21), line 6 (Chat Interface): 'The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim exactly. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-pmchat-pm4-op10"
-claim_hash = "3e86cdd6c5"
+claim_hash = "25001e9006"
 result = "ok"
-detail = "wiki Chat, revid 525270 (2011-05-21), 'Chat Interface' section, line 6: 'It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim verbatim. The page does not name pmchat components; the claim text itself is supported."
+detail = "wiki Chat revid 525270 (2011-05-21), line 6 (Chat Interface): 'The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim exactly. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-pmchat-pm5-op10"
-claim_hash = "3e86cdd6c5"
+claim_hash = "25001e9006"
 result = "ok"
-detail = "wiki Chat, revid 525270 (2011-05-21), 'Chat Interface' section, line 6: 'It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim verbatim. The page does not name pmchat components; the claim text itself is supported."
+detail = "wiki Chat revid 525270 (2011-05-21), line 6 (Chat Interface): 'The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons.' Matches the claim exactly. Revid is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

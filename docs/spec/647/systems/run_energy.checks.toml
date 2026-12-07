@@ -1,8 +1,152 @@
 
 [[checks]]
-fact = "if-topstat_run-run_background-op2"
-claim_hash = "8196b23fc2"
+fact = "rule-2cd08f02"
+claim_hash = "2cd08f0295"
 result = "ok"
-detail = "wiki Energy revid 530965 (2011-05-19), line 126 (Trivia): 'After the updates of 25 March 2009, if you right-clicked the Run icon, an option would appear saying \"Rest\".' Matches the claim."
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 8: 'a player with 70 agility can fully regenerate run energy to 100% after about 1 minute 47 seconds while a player with 90 agility can fully regenerate to 100% in 1 minute 27 seconds.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-24bf60b5"
+claim_hash = "24bf60b59f"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 10: 'Clicking rest will allow the player to sit down and recover run energy at a much faster rate (2.8 energy per second instead of 0.45 for agility level 1).'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-9011870f"
+claim_hash = "9011870f2f"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 30: '35 seconds to restore from 0-100 which is approximately 2.85 Energy/Second' (Energy Recovery Rates - Resting); also line 96 table row 'With 1 agility; approximately 2.85 every second (35 seconds to restore from 0-100%)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-685689c6"
+claim_hash = "685689c69c"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 4: 'Running is exactly twice as fast as walking. A player running covers 20 squares per 6 seconds, while a player walking covers 10 squares per 6 seconds.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4a579b89"
+claim_hash = "4a579b89d0"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 6: 'Free players and players with agility level of 1, have a recovery rate of 0.45 energy per second.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-904636a8"
+claim_hash = "904636a8c4"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), full text line 22 (Recovering energy): 'The natural recovery rate at level 1 agility is 1% per 2.25 seconds.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b6ab8eb4"
+claim_hash = "b6ab8eb456"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19, before build 2011-05-23), line 113: 'Resting takes 35 seconds to recover your run energy from 0 to 100%.' Also lines 30 and 129 agree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-11aa052e"
+claim_hash = "11aa052e82"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 8: 'Each Agility level above 1 that a player has seems to reduce the time required to regenerate energy back to 100% by 1 second.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4cd3296b"
+claim_hash = "4cd3296b9e"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 107: 'Listening to them will recover 100% of your energy in just 25 seconds.' Line 34 agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a7df5013"
+claim_hash = "a7df50132a"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 120 (As a First Resort / Oo'glog salt-water spring): 'Their energy will deplete more slowly than normal by restoring itself every 3 points that are lost for a limited amount of time, and energy is restored to 100%.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2c5b4295"
+claim_hash = "2c5b429551"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 4: 'Players all run at the same rate, unless their energy is at 0%, in which case they cannot run at all.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f9efabe3"
+claim_hash = "f9efabe39c"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 15: 'Energy starts at 100% by default, but decreases as the player runs around.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b232fb97"
+claim_hash = "b232fb9700"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 15: 'The rate at which energy decreases by running can be improved by having a negative weight (by wearing weight-reducing equipment such as the boots of lightness) instead of 0 kg.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-781a373b"
+claim_hash = "781a373bef"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 17: 'When the energy reaches 0%, the player can only walk until their energy recovers.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6dbe0e48"
+claim_hash = "6dbe0e481e"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 22: 'Energy gradually recovers (increasing up to a maximum of 100%) any time that the player is not running, i.e. walking or standing still, except at certain times when the player is doing something else, such as crossing an agility obstacle.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e5b09bca"
+claim_hash = "e5b09bcaf4"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 121: 'Players who have 52 Summoning can make use of the Spirit Terrorbird familiar which has a Tireless Run Scroll. This allows players to run indefinitely.' Claim matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-fa07256e"
+claim_hash = "fa07256e1c"
+result = "ok"
+detail = "wiki Energy revid 530965 (2011-05-19), line 6: 'The energy level is displayed in the game's options screen and is displayed (along with Summoning for members, Life Points and Prayer) on the left-hand side of the minimap.' Claim matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-topstat_run-run_background-op2"
+claim_hash = "62cfbc568e"
+result = "ok"
+detail = "Wayback RuneScape Game Guide controls_movement, capture 2011-01-04 (20110104001140), paragraph 42: 'You can replenish your run energy by right-clicking on the run button or status globe and selecting 'Rest'. If you do so near a musician, your run energy will replenish even faster.' Claim matches the first sentence exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a902df32"
+claim_hash = "a902df3242"
+result = "ok"
+detail = "wiki-energy, revid 530965, 2011-05-19 (before build 2011-05-23). Line 118 states: running and walking is slightly slower than running and resting, because the tiles-travelled to time-taken ratio is approximately 1.81 for running and walking and 2.06 for running and resting. Both the comparison and the two ratios match the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

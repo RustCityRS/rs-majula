@@ -212,3 +212,331 @@ result = "ok"
 detail = "kb-controls-banks, wayback 2011-01-03 (20110103213842), full text line 58: 'Each of these sections will be marked in your main account window, or you can click on the tab to view only those items.' The sentence matches exactly. The source does not map tab indexes to components; that mapping is owned by interfaces/bank_v2_main.toml and was not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "inv-bank-size-vs-kb-controls-banks"
+claim_hash = "5eb79bc61e"
+result = "alt-1"
+detail = "cache inv:bank (content/647/scripts/_unpack/all.inv:1869-1874) has size=516. kb-controls-banks (wayback 2011-01-03) line 72 says the maximum is 516 bank spaces for members with an email registered, and line 69 says 506 (68 non-member + 438 member). wiki Bank revid 520675 (2011-05-21) line 217 says members have 438 additional spaces for a maximum of 516. These settle members = 516, which is alt-1. The kb line 48 'hundreds of spaces ... non-members have 68' does not contradict 516 for members. The non-member figure (68, or 78 with email) is a separate per-account rule that the cache size does not state, and it is not settled here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0adaf25f"
+claim_hash = "0adaf25f81"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 171: 'Items in note form cannot be wielded, equipped, or used in most skills.' Exact match. kb-controls-banks (wayback 2011-01-03) line 75 agrees: 'cannot be wielded or equipped, and cannot be used in most skills.' Both sources are dated before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c45b39cb"
+claim_hash = "c45b39cb6e"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 219: 'Players can stack up to 2,147,483,647 (2<sup>31</sup> minus 1) items of the same type (this includes money...), as long as at least one item of that type is already in the bank account.' Exact match. Single source only; no second source checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d8a3509d"
+claim_hash = "d8a3509d29"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16) line 49: 'Pins such as 4,4,4,4 (4 same digits), 3,4,5,6 (4 digits in sequence) and 8,7,6,5 (in reverse sequence) cannot be used.' Exact match. Single source only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-1de47110"
+claim_hash = "1de471109a"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 231: 'The maximum number of items the bank could hold would be 1,108,101,561,852.' Exact match. Single source only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-67661ca0"
+claim_hash = "67661ca0b5"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 231: 'Should they happen, a player would need to have 2,147,483,647 of every item in their \"full\" bank account.' Exact match. Single source only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-7a4d0c38"
+claim_hash = "7a4d0c3843"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 98: 'Players can deposit 1, 5, 10, a custom amount (n), \"All\", or \"X\" items in one menu.' Exact match. Single source only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-11c92ca0"
+claim_hash = "11c92ca0f6"
+result = "ok"
+detail = "kb-controls-banks (wayback 2011-01-03) line 69: 'Members can freely use the full 506 bank slots (68 non-member + 438 member).' Exact match. Single source only. Note: the same kb page (line 72) and wiki Bank revid 520675 (line 217) give 516 with email registration, which is a separate figure and does not change this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-165c3bd1"
+claim_hash = "165c3bd18b"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 141: 'The tabbed feature was introduced by Jagex on 14 July 2008, as players found it hard to organise items within the bank.' Exact match. Line 22 also gives the 14 July 2008 Bank Update and Item Lending date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-ffabcccc"
+claim_hash = "ffabcccccb"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21) line 179: 'With the Deposit-all feature and more update on 3 March 2009, the Dump backpack button was introduced.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2fbd98aa"
+claim_hash = "2fbd98aae5"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21, before build), line 208: 'After an update on February 15 2011, the bank pin will no longer have a delay randomizing the numbers after clicking on a digit, making it slightly faster to get into your bank.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-31ff6c07"
+claim_hash = "31ff6c07cf"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16, before build), line 3: 'A small update on 15 February 2011 removed the delay when randomizing the numbers after each entry, which made entering your PIN slightly faster.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-46691d3c"
+claim_hash = "46691d3cda"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16, before build), line 15: 'Their bank will then have a bank PIN in either 3 or 7 days, at the player's discretion.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-bb656af8"
+claim_hash = "bb656af8c3"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16, before build), line 15: 'The reason for a 3 (or 7) day delay is that if a person hacks the player's account before the PIN is set, the player can cancel the PIN the next time he/she logs back on.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-9d704088"
+claim_hash = "9d70408828"
+result = "ok"
+detail = "wiki Deposit Box revid 528160 (2011-05-16, before build), line 12: 'A player who has forgotten their PIN can cancel it and use a deposit box to store items during the 3 to 7 day cancellation period.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a07df5a0"
+claim_hash = "a07df5a096"
+result = "ok"
+detail = "wiki Deposit Box revid 528160 (2011-05-16, before build), line 53: 'Beefy Bill, north of Lumbridge in the cow patch, banks cowhides and raw meat for a 10% commission (0% if wearing Ring of charos (a))'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-09ee6484"
+claim_hash = "09ee64848a"
+result = "ok"
+detail = "wiki Deposit Box revid 528160 (2011-05-16, before build), line 54: 'Dwarven Ferryman, near the Arzinian Mine in Keldagrim, banks gold ore for a 20% commission (10% if wearing Ring of charos (a))'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2f228129"
+claim_hash = "2f2281296e"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_banks (capture 2011-01-03, before build), line 67: 'In this instance, the player has only used 45 of their available 438 member bank slots.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-29de0e11"
+claim_hash = "29de0e1169"
+result = "ok"
+detail = "wayback capture 2011-01-03 (web.archive.org/web/20110103213842) of controls_banks, line 72: everyone with a registered email gets ten 'free' bank spaces, max 78 free-player / 516 member. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-cbf9a89a"
+claim_hash = "cbf9a89a3b"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 9: 'There are currently 74 banks, deposit boxes and other banking facilities throughout RuneScape.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6316b577"
+claim_hash = "6316b5775f"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 141: 'For members, it is recommended to make at least a Quest tab, a Tool tab and an Armour & Weapons tab, as there are lots of items that fall within these 3 categories.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-04cb4a46"
+claim_hash = "04cb4a463c"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 200: 'The use of a 4-digit Bank PIN (Personal Identification Number) adds a significant extra layer of security to an account.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3da71103"
+claim_hash = "3da71103e4"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 229: 'NOTE: If a player's membership has expired, some F2P items may take up space on his/her member bank space.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-5130df84"
+claim_hash = "5130df8461"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 229: 'Therefore he/she will be able to take F2P items out, but not replace them (however he/she can deposit and withdraw member items, provided he/she has enough member space).' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f9fbece8"
+claim_hash = "f9fbece82b"
+result = "ok"
+detail = "wiki Bank revid 520675, 2011-05-21, line 229: 'When F2P items are taken out, they are taken out from member bank space.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-33f5286c"
+claim_hash = "33f5286cd3"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21), line 229: 'He/she must clear out his/her bank until the F2P bank spaces are under the limit.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-efc11163"
+claim_hash = "efc1116360"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21), line 229: 'Member's items are placed into a different category, and do not take up f2p bank space.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-168bacd9"
+claim_hash = "168bacd9f8"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 5: 'Trying to find out someone's bank PIN goes against Rule 3 - Password Scamming (see Rules of RuneScape).' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-adccf5cb"
+claim_hash = "adccf5cb80"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 13: 'Once they have done this, they may then set a 4-digit PIN.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6c83f3d3"
+claim_hash = "6c83f3d36f"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 24: 'When a player has a bank PIN, they must then click on the 4 numbers they set it to.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f1cb399d"
+claim_hash = "f1cb399d17"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 26: 'After two failed attempts to enter the bank PIN, the system locks the player out for 10 seconds and tells him or her to use the cancel option if he or she has made a mistake in entering their PIN.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e59f2e5d"
+claim_hash = "e59f2e5d08"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 47: 'The last 4 digits of a Social Security Number (SSN) - If anyone finds the PIN to be a SSN, the player may be in trouble in real life.' Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-cdb040ff"
+claim_hash = "cdb040ff74"
+result = "ok"
+detail = "Wayback RuneScape Game Guide controls_banks (snapshot 2011-01-03), line 48: 'Members have hundreds of spaces in their bank, while non-members have 68.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4d58caa9"
+claim_hash = "4d58caa940"
+result = "ok"
+detail = "Wayback RuneScape Game Guide controls_banks (snapshot 2011-01-03), line 57: 'At the top of the interface, you will see two main tabs; the first of these is the All tab, and is marked with the infinity symbol (which looks like a sideways 8).' Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-63d5c663"
+claim_hash = "63d5c663d1"
+result = "ok"
+detail = "Wayback snapshot of RuneScape Game Guide controls_banks, captured 2011-01-03 (20110103213842), before the 2011-05-23 build date. Line 60: 'Up to 8 tabs can be created at any one time.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-16e32903"
+claim_hash = "16e3290389"
+result = "ok"
+detail = "wiki Bank PIN revid 520679 (2011-05-16), line 3: 'A Bank PIN (short form for personal identification number) is a security feature that players can use to protect their banks. It was introduced in the Bank PIN update on 19 September 2005.' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f26b79db"
+claim_hash = "f26b79db6d"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21), line 57: 'Some banking services charge commission. It may be a percentage of what's being deposited, or coins; An example of this is Beefy Bill, who will store players' cowhides and/or raw beef for 10 percent commission.' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c7f755d1"
+claim_hash = "c7f755d1b7"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21), line 73: 'Beefy Bill now replaces the deposit boxes at the Gnomecopter Tours, and can bank flour, cowhides, and raw beef to your bank. However, he charges 10% commission.' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-699c766e"
+claim_hash = "699c766e18"
+result = "ok"
+detail = "wiki Bank revid 520675 (2011-05-21), line 204: 'This means that even if a hacker is able to log in with someone else's username and password, the most they will be able to steal is any wielded items and whatever is in the inventory. They will not be able to access the contents of the bank, or any cash or items on the Grand Exchange without knowing the PIN. However, it is essential that the PIN is hard to guess, as the 4-digit PIN may be known if it is based on common numbers, such as birth dates or numbers within the RuneScape username.' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c82d51c2"
+claim_hash = "c82d51c2e7"
+result = "ok"
+detail = "wiki Deposit Box revid 528160 (2011-05-16), line 6: 'As the name implies, a deposit box allows the player to deposit items into their bank account, which can be done without the entry of the player's bank PIN. However, players cannot use the bank deposit boxes to withdraw items and they also cannot check their bank content using the bank deposit box. They were added at the same time as bank PINs, in September 2005.' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f0d255b2"
+claim_hash = "f0d255b23e"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_banks (2011-01-03), line 66: 'In this instance, the player has filled all of their non-member bank space (68 items in 68 bank spaces).' Matches the claim. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

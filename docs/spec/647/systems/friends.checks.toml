@@ -16,14 +16,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-friends2-add_ignore_button_active_layer-op1"
-claim_hash = "b45916575f"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), Trivia line 39 (8 July 2009 update): glitch letting players add themselves to both friends and ignore lists by typing their username with an added space. Line 39 also says it has since been fixed. The source does not name an add-ignore button, so the component attribution is not supported by the source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "if-friends2-friends_button-op1"
 claim_hash = "63a7cabcca"
 result = "ok"
@@ -56,17 +48,97 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-lobbyscreen_pane_friendslist-ignore_add_button-op1"
-claim_hash = "b9cbbed1ee"
+fact = "rule-4dbb3efd"
+claim_hash = "4dbb3efddf"
 result = "ok"
-detail = "wayback Controls - Friends snapshot 20110103214431 (2011-01-03), Ignore List section, line 48: 'To do this, click on the button at the bottom marked 'Add Name' and enter the name of the person that you wish to block.' Matches the claim. Caveat: this snapshot shows the Ignore List as a separate tab. The wiki (revid 533391, 2011-05-18) says the Friends and Ignore lists were merged on 12 April 2011, and it does not describe the Add Name button, so the wording is confirmed only for the pre-merge layout."
+detail = "wiki Friends List revid 533391 (2011-05-18), line 10: 'Before 25 May 2010 free players could only have 100 friends.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-lobbyscreen_pane_friendslist-ignore_delete_button-op1"
-claim_hash = "eba5ae7de8"
-result = "wrong"
-detail = "The cited wiki text (revid 533391, 2011-05-18, line 10) describes deleting a Friends List entry via right-click Delete or the red Remove friend button. It does not describe the Ignore List. The wayback Controls - Friends snapshot (20110103214431, 2011-01-03), line 50, says for the Ignore List: 'To remove someone from the list, click on the \"Del Name\" button and type in the name of the person that you want to remove.' The claim is about the Friends List but is attached to ignore_delete_button, and the Ignore List control is 'Del Name'."
+fact = "rule-e796eb6d"
+claim_hash = "e796eb6d7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 23: 'An update on 12 November 2009, the divider between both usernames/friends and the status is movable.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-aef4d6ee"
+claim_hash = "aef4d6ee7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 31: 'An update on 8 July 2009 made it impossible to add friends to your friend list that don't exist.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-cdac8b57"
+claim_hash = "cdac8b5746"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 10: 'The friends list can hold up to 200 names for both free and member players.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-976b8ef0"
+claim_hash = "976b8ef02f"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 33: inactive-account friends show usernames such as [#123456789] on their Friends' List."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-edcd80fe"
+claim_hash = "edcd80fe56"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 6: private chat off means the player always appears offline and cannot be sent a private message."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-40134b65"
+claim_hash = "40134b6547"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 6: if private chat is set to friends, only people on the player's Friends List can send them private messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f47c3d7d"
+claim_hash = "f47c3d7d6d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 16: 'The Friends List is not always used for contacting or keeping track of friends.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-95b24d30"
+claim_hash = "95b24d3008"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 16: adding a name to spy on someone or locate them on the minimap for trade is only possible if that player's private chat is set to on."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-43989211"
+claim_hash = "439892119b"
+result = "ok"
+detail = "wayback RuneScape Game Guide Controls - Friends (2011-01-03, web.archive.org/web/20110103214431), line 42: after adding a person you are informed when they log in or out, unless their privacy settings block this."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-friends2-add_ignore_button_active_layer-op1"
+claim_hash = "1e7a915f15"
+result = "ok"
+detail = "kb-controls-friends, Wayback snapshot 2011-01-03 (20110103214431), Game Guide > Controls - Friends, 'The Ignore List' section, line 49: \"You can also add players to your ignore list by right-clicking their name in the chat window and selecting the appropriate option.\" Matches the claim exactly. Snapshot date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-ignore_add_button-op1"
+claim_hash = "1e7a915f15"
+result = "ok"
+detail = "kb-controls-friends, Wayback snapshot 2011-01-03 (20110103214431), Game Guide > Controls - Friends, 'The Ignore List' section, line 49: \"You can also add players to your ignore list by right-clicking their name in the chat window and selecting the appropriate option.\" Matches the claim exactly. Snapshot date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

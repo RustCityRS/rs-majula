@@ -851,6 +851,14 @@ status = "settled"
 impl = "content/647/scripts/_unpack/all.varc:2762"
 
 [[facts]]
+id = "rule-b793cb52"
+section = "other"
+claim = "This starts at 5,000 coins' worth for all players. This can be raised if: You have completed a number of quests Both you and your trade partner have been on each other's friends' list for a month or more If both you and your trade partner have been listed on each other's friends' lists for a month or more, your trade limit will be x2; for two months or more, your trade limit will be x3; for four months or more your trade limit will be x4."
+sources = ["kb-controls-trading"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-ee8fecc4"
 section = "other"
 claim = "For example, if Player A has a trade margin of 6,000 coins and earned 1,500 coins from a trade, they could then complete another trade that lost them 6,000 coins."
@@ -862,14 +870,6 @@ needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 id = "rule-f836cc8b"
 section = "other"
 claim = "Your trade limit can increase up to a maximum of 40,000 coins on free worlds or 240,000 coins on members' worlds."
-sources = ["kb-controls-trading"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-99e5a88d"
-section = "other"
-claim = "This starts at 5,000 coins' worth for all players."
 sources = ["kb-controls-trading"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -915,17 +915,9 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-2ee348ee"
+id = "rule-0c2af301"
 section = "other"
-claim = "They will receive a x2 multiplier to their trade limit."
-sources = ["kb-controls-trading"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-1de1e8b0"
-section = "other"
-claim = "This means that, once you have reached 34 Quest Points, your ability to trade does not increase any further."
+claim = "For example, if Player X has been on Player Y's friends' list for two months, while Player Y has been on Player X's friends' list for one month, they will be considered as friends for just one month. They will receive a x2 multiplier to their trade limit."
 sources = ["kb-controls-trading"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -939,9 +931,9 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-db7ac57a"
+id = "rule-bfec3670"
 section = "other"
-claim = "That person must then accept the invitation by clicking on that message."
+claim = "The message \"Sending trade offer...\" will appear in the chat box, and [player name] wishes to trade with you will appear in the other player's chat box. That person must then accept the invitation by clicking on that message."
 sources = ["wiki-trading"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -1129,7 +1121,7 @@ sources = []
 id = "mes-trade-45"
 element = "handler:_"
 action = "branch in [opplayer4,_] when .busy = true"
-outcome = "However, if one of the traders has a certain interface up, such as bank, equipment stats or trading interface with another player, The other player is busy at the moment message will show up in the chat."
+outcome = "After the acceptance a trade windows will open. However, if one of the traders has a certain interface up, such as bank, equipment stats or trading interface with another player, The other player is busy at the moment message will show up in the chat."
 sources = ["wiki-trading"]
 status = "single"
 impl = "content/647/scripts/interface_trade/scripts/trade.rs2:45"

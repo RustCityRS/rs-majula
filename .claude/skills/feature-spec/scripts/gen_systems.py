@@ -358,14 +358,28 @@ RULE = re.compile(r"\d|cannot|can't|can not|only|maximum|minimum|limit|must|neve
                   r"at most|at least|no more|not allowed|requires?|will not|won't|unlock|free|members", re.I)
 
 
+# a sentence that leans on the one before it ("This means ...", "However ...") keeps that one with it,
+# or it loses its subject or condition (the KB's 34 quest point trade cap is for free worlds only)
+ANAPHOR = re.compile(r"^(This|That|These|Those|It|They|However|But|Also|Otherwise|Instead)\b")
+MARKUP = re.compile(r"\{\{|\}\}|style=|class=|\w+=\"|<span|<div|\{\|")
+
+
 def sentences(text):
-    out = []
-    for line in re.split(r"[\n\r]+", text):
-        line = line.strip(" *#:|!-")
+    out, prev = [], None
+    for raw in re.split(r"[\n\r]+", text):
+        if raw.lstrip().startswith(("|", "!", "{|")):  # table cells: a row fragment has no subject
+            prev = None
+            continue
+        line = raw.strip(" *#:|!-")
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'(])", line):
             s = s.strip()
-            if 25 <= len(s) <= 320 and not s.startswith(("{|", "|", "[[Category", "==")):
-                out.append(s)
+            if MARKUP.search(s):
+                prev = None
+                continue
+            full = f"{prev} {s}" if prev and ANAPHOR.match(s) else s
+            if 25 <= len(s) and len(full) <= 480 and not s.startswith(("[[Category", "==")):
+                out.append(full)
+            prev = s
     return out
 
 
@@ -397,8 +411,12 @@ def corpus(cfg):
         ts = d["ts"]
         srcs[sid] = dict(kind="wayback", ref=f"RuneScape Game Guide: {slug}", date=f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}", url=d["url"])
         for s in sentences(re.sub(r"\s+", " ", d["text"]).replace(". ", ".\n")):
-            sents.append((sid, s))
+            if not KB_CHROME.search(s):  # site menus, search form and footer, not game text
+                sents.append((sid, s))
     return srcs, sents
+
+
+KB_CHROME = re.compile(r"Search for:|copyright|Jagex Ltd|Search Tips|Player Submissions Game Guide", re.I)
 
 
 # Wiki sections that describe the past, bugs or other games, not how the game works in May 2011.
@@ -429,6 +447,7 @@ def _current_sections(text):
 def _strip_keep_lines(text):
     """strip_wiki collapses newlines; keep them so bullets and table rows stay separate sentences."""
     text = re.sub(r"(?s)<!--.*?-->", "", text)
+    text = re.sub(r"(?s)<ref[^>/]*>.*?</ref>|<ref[^>]*/>", "", text)  # footnotes glue onto the sentence before them
     return "\n".join(G.strip_wiki(l) for l in text.split("\n"))
 
 

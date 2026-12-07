@@ -497,14 +497,6 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-0e053d3f"
-section = "other"
-claim = "The Minimap (also called mini-map in RuneScape documentationhttp://www.runescape.com/lang/en/aff/runescape/kbase/viewarticle.ws?article_id=1993 Knowledge Base Manual > Controls > Controls - The Basics, or radar amongst players) is the area of the game interface in the upper-right of the screen."
-sources = ["wiki-minimap"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
 id = "rule-75af05c4"
 section = "other"
 claim = "Each familiar has a unique ability that requires a Summoning scroll, made from a corresponding pouch, to use."
@@ -556,38 +548,6 @@ needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 id = "rule-5f171204"
 section = "other"
 claim = "Summoning points must be recharged at a Summoning Obelisk or by using Summoning potions."
-sources = ["wiki-summoning"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-900521c0"
-section = "other"
-claim = "Familiars will only fight in multi-combat areas."
-sources = ["wiki-summoning"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-62af9fcf"
-section = "other"
-claim = "These familiars can either temporarily raise your level in a given skill, or provide an 'invisible' boost that is always active."
-sources = ["wiki-summoning"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-9cc3513d"
-section = "other"
-claim = "Certain familiars can only carry specific items, and only abyssal familiars can carry rune essence and pure essence."
-sources = ["wiki-summoning"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-aac308a8"
-section = "other"
-claim = "Players are only able to withdraw items from these familiars, not deposit items in them."
 sources = ["wiki-summoning"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -681,9 +641,9 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-1e647d63"
+id = "rule-62eb8e5a"
 section = "other"
-claim = "These items can only store Summoning scroll that are used to attack."
+claim = "=== Headdresses === These items can only store Summoning scroll that are used to attack."
 sources = ["wiki-summoning"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -713,10 +673,50 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-6e6d41ff"
+section = "other"
+claim = "Mini obelisks are partially-charged with summoning energy and may be used to recharge summoning points, but not to infuse pouches or scrolls. They have many locations, such as Edgeville or even, if the player has the required construction level and materials, in a players POH."
+sources = ["wiki-summoning"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-858a6391"
 section = "other"
 claim = "Notice: Obsidian, abyssal, talon beast, and all Void charms are not regular summoning charms as they are for specific summoning pouches and still require a charm plus the tertiary charm to make."
 sources = ["wiki-summoning"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-5fcdf785"
+section = "other"
+claim = "Only the first three icons will appear to players; once the proper conditions are met the Summoning icon can be unlocked (for Members only though)."
+sources = ["wiki-minimap"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-69c16ec2"
+section = "other"
+claim = "If the player has the Prayer book from The Great Brain Robbery, the icon will not cure the poison; the player has to manually use the prayer book."
+sources = ["wiki-minimap"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-f7f580d8"
+section = "other"
+claim = "The Summoning icon only appears on the minimap if you are a member and you have completed the Wolf Whistle quest, which is required for the Summoning skill."
+sources = ["wiki-minimap"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-8625852f"
+section = "other"
+claim = "Summoning and Wolf Whistle are only for members."
+sources = ["wiki-minimap"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
@@ -746,7 +746,7 @@ impl_gap = "no [if_button1,topstat_prayer:topstat_background_prayer] or [if_butt
 id = "if-topstat_prayer-topstat_background_prayer-op2"
 element = "interface:topstat_prayer:topstat_background_prayer"
 action = "click \"Select Quick Prayers\" (op2) on topstat_prayer:topstat_background_prayer [749:1]"
-outcome = "These quick prayers can be set by right-clicking the Prayer icon and choosing \"select quick prayers\" this opens a menu which a player can choose which prayers they want activated when enabling quick prayer."
+outcome = "This now has the option to toggle quick prayers on and off. These quick prayers can be set by right-clicking the Prayer icon and choosing \"select quick prayers\" this opens a menu which a player can choose which prayers they want activated when enabling quick prayer."
 sources = ["wiki-minimap"]
 status = "single"
 note = "interfaces/topstat_prayer.toml owns the component"

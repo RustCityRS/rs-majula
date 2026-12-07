@@ -195,6 +195,14 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-cca97887"
+section = "other"
+claim = "All local messages are shown in the main screen, but no messages appear in the player's message box except, once again, that of a Player or Jagex Moderator. This option only appears for the Public button."
+sources = ["wiki-chat"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-e42e375e"
 section = "other"
 claim = "Many players use the option when they go into heavy populated areas so that the sheer quantity of messages won't flood the message box, thus allowing trades to be easily seen."
@@ -206,6 +214,14 @@ needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 id = "rule-493976b1"
 section = "other"
 claim = "Note: Chat from player moderators and Jagex moderators (excluding the Quick Chat) is always shown in the main screen and message box, regardless of your chat settings."
+sources = ["wiki-chat"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-68e93e2c"
+section = "other"
+claim = "To see all messages the player must click the All button. Also, pressing the Tab key will allow you to quickly respond to your most recent message."
 sources = ["wiki-chat"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -275,6 +291,14 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-687da6a7"
+section = "other"
+claim = "The first seven buttons are chat controls that can be left-clicked, and will cause the chat box to only display the selected information/chat. These buttons can also be right-clicked, giving you a set of options to restrict whether or not you will receive those types of messages at all."
+sources = ["kb-controls-chat"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-1d4ecfba"
 section = "other"
 claim = "if you have Public, Clan and Trade turned on, you will see all of these, but if you have Private turned off, you will not see that)."
@@ -323,6 +347,14 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-d0d83590"
+section = "other"
+claim = "Off means you will not receive any private messages. This button also controls how other players will see your online status."
+sources = ["kb-controls-chat"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-4286cfa3"
 section = "other"
 claim = "Note: Jagex staff moderators will always be able to send you messages regardless of your message settings."
@@ -338,35 +370,11 @@ sources = ["kb-controls-chat"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
-[[facts]]
-id = "rule-7e774d99"
-section = "other"
-claim = "Trade : You can left-click on this option to make the chat box only show trade requests, challenges, etc."
-sources = ["kb-controls-chat"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-5b51cda8"
-section = "other"
-claim = "Context-sensitive Subsections vary depending on where you are Context-sensitive chat depends on your location or what you have been training, and you will notice that it often changes to match whatever your current activities are."
-sources = ["kb-controls-chat"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-ff521f38"
-section = "other"
-claim = "If the words that you type appear in any of the Quick Chat phrases, you will be presented with the phrases that most closely match what you would like to say."
-sources = ["kb-controls-chat"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
 [[interactions]]
 id = "if-pmchat-pm1-op10"
 element = "interface:pmchat:pm1"
 action = "click \"Report Abuse\" (op10) on pmchat:pm1 [754:1]"
-outcome = "It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
+outcome = "The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
 sources = ["wiki-chat"]
 status = "single"
 note = "interfaces/pmchat.toml owns the component"
@@ -377,7 +385,7 @@ impl_gap = "no [if_button10,pmchat:pm1] or [if_button,pmchat:pm1] handler; the c
 id = "if-pmchat-pm2-op10"
 element = "interface:pmchat:pm2"
 action = "click \"Report Abuse\" (op10) on pmchat:pm2 [754:2]"
-outcome = "It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
+outcome = "The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
 sources = ["wiki-chat"]
 status = "single"
 note = "interfaces/pmchat.toml owns the component"
@@ -388,7 +396,7 @@ impl_gap = "no [if_button10,pmchat:pm2] or [if_button,pmchat:pm2] handler; the c
 id = "if-pmchat-pm3-op10"
 element = "interface:pmchat:pm3"
 action = "click \"Report Abuse\" (op10) on pmchat:pm3 [754:3]"
-outcome = "It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
+outcome = "The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
 sources = ["wiki-chat"]
 status = "single"
 note = "interfaces/pmchat.toml owns the component"
@@ -399,7 +407,7 @@ impl_gap = "no [if_button10,pmchat:pm3] or [if_button,pmchat:pm3] handler; the c
 id = "if-pmchat-pm4-op10"
 element = "interface:pmchat:pm4"
 action = "click \"Report Abuse\" (op10) on pmchat:pm4 [754:4]"
-outcome = "It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
+outcome = "The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
 sources = ["wiki-chat"]
 status = "single"
 note = "interfaces/pmchat.toml owns the component"
@@ -410,7 +418,7 @@ impl_gap = "no [if_button10,pmchat:pm4] or [if_button,pmchat:pm4] handler; the c
 id = "if-pmchat-pm5-op10"
 element = "interface:pmchat:pm5"
 action = "click \"Report Abuse\" (op10) on pmchat:pm5 [754:5]"
-outcome = "It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
+outcome = "The chat interface is located in the bottom left of the game window. It displays various chat and game messages in the message box and has a series of buttons to control what is displayed in the message box, namely the All, Game, Public chat, Private chat, Clan chat, Trade, Assist and Report abuse buttons."
 sources = ["wiki-chat"]
 status = "single"
 note = "interfaces/pmchat.toml owns the component"

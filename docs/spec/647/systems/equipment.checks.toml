@@ -22,3 +22,27 @@ result = "ok"
 detail = "Wayback capture 2011-01-04 00:11:44 (controls_inventory). Line 60: 'Along the bottom of the worn inventory menu are the Show Equipment Stats button, the Show Price-checker button and the Show Items Kept on Death button.' Exact match. Capture predates build 2011-05-23. Component ownership (interfaces/wornitems.toml) not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3db02762"
+claim_hash = "3db02762e7"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_inventory 2011-01-04 (web.archive.org/web/20110104001144), line 42: 'All together this gives you a grand total of 39 slots to use.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-973ebcb3"
+claim_hash = "973ebcb3ea"
+result = "ok"
+detail = "kb-controls-inventory, wayback snapshot 2011-01-04 (20110104001144), before the 2011-05-23 build date. Line 41: 'The backpack inventory section has 28 slots available for items; the equipped inventory section has 11 separate spaces for clothes and weapons and other adornments.' Line 37 gives 'split into two'. Line 42 gives a total of 39 slots."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-26553a4c"
+claim_hash = "26553a4c88"
+result = "ok"
+detail = "kb-controls-inventory, wayback snapshot 2011-01-04 (20110104001144), before the 2011-05-23 build date. Line 73: 'On the left side will be a list of all of the items you are wearing, wielding or carrying in your inventory. Those listed above the line are your most valuable and will not be dropped when you die.' The line is cut off after the alchemy-value sentence, but the claim's text is fully contained in it."
+checked = "2026-12-07"
+by = "haiku-5.5"

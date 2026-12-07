@@ -304,6 +304,14 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-a59a9767"
+section = "other"
+claim = "After logging in, the player is shown a screen - shown below - where they can check and change email settings, recovery questions, check their inbox for messages, see the date and time that their membership credit will run out (before the Elemental Workshop IV update, this showed the amount, in days, of membership credit remaining), and view the message of the day."
+sources = ["wiki-runescape-lobby"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-145543c8"
 section = "other"
 claim = "If the player does not have a registered email address, recovery questions, membership credit, or have messages, red crosses will be shown instead of the green ticks seen in the picture."
@@ -328,9 +336,17 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-288d0b48"
+id = "rule-1c2496e3"
 section = "other"
-claim = "However, users will not automatically join their last Friends Chat nor are they required to start their message(s) with \"/\" to chat."
+claim = "Currently some characters cannot be used in lobbies, such as . Also you are not able to click a specific part of your message to change it like you can in-game."
+sources = ["wiki-runescape-lobby"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-e43147ab"
+section = "other"
+claim = "This is almost exactly the same as the Friends Chat in-game. However, users will not automatically join their last Friends Chat nor are they required to start their message(s) with \"/\" to chat."
 sources = ["wiki-runescape-lobby"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -344,6 +360,14 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
+id = "rule-9aee8b8b"
+section = "other"
+claim = "Users also cannot change their friends chat settings from the lobby. Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not."
+sources = ["wiki-runescape-lobby"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
 id = "rule-6031813c"
 section = "other"
 claim = "Users cannot change settings or invite users while in the lobby."
@@ -352,9 +376,17 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-1e9de329"
+id = "rule-41a5b4d3"
 section = "other"
-claim = "However, when re-entering the game from the Lobby they will not have to re-enter their name and password."
+claim = "Users cannot change settings or invite users while in the lobby. However, those who are able to kick users from the clan chat can do so."
+sources = ["wiki-runescape-lobby"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-255eeb21"
+section = "other"
+claim = "The player will stay logged in for up to an hour in the Lobby. However, when re-entering the game from the Lobby they will not have to re-enter their name and password."
 sources = ["wiki-runescape-lobby"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -514,7 +546,7 @@ sources = []
 id = "if-lobbyscreen-com_191-op1"
 element = "interface:lobbyscreen:com_191"
 action = "click \"Friends Chat\" (op1) on lobbyscreen:com_191 [906:191]"
-outcome = "This is almost exactly the same as the Friends Chat in-game."
+outcome = "== Friends Chat == This is almost exactly the same as the Friends Chat in-game."
 sources = ["wiki-runescape-lobby"]
 status = "single"
 note = "interfaces/lobbyscreen.toml owns the component"
@@ -602,7 +634,7 @@ sources = []
 id = "if-lobbyscreen_pane_friendschat-kick_button_layer-op1"
 element = "interface:lobbyscreen_pane_friendschat:kick_button_layer"
 action = "click \"Kick/ban\" (op1) on lobbyscreen_pane_friendschat:kick_button_layer [589:50]"
-outcome = "Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not."
+outcome = "Users also cannot change their friends chat settings from the lobby. Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not."
 sources = ["wiki-runescape-lobby"]
 status = "single"
 note = "interfaces/lobbyscreen_pane_friendschat.toml owns the component"

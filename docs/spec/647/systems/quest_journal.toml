@@ -96,14 +96,6 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-9937a7fc"
-section = "other"
-claim = "Light 6, 10, or 14 beacons in All Fired Up activity"
-sources = ["wiki-quests"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
 id = "rule-6c4a6359"
 section = "other"
 claim = "Players who have the maximum number of quest points are able to wear the Quest Point Cape, a Cape of Accomplishment which can be bought from the Wise Old Man for 99,000 coins."
@@ -168,14 +160,6 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-4a4d32a4"
-section = "other"
-claim = "84 buckets of sand delivered to the player's bank."
-sources = ["wiki-quests"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
 id = "rule-bf753dd0"
 section = "other"
 claim = "There are rare instances of players with a combat level lower than 85 being able to wear the cape due to their levels being reset because of abuse, though these people will likely lose the ability to wield the cape when the next combat-related quest is released."
@@ -232,26 +216,10 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-e7a37bd9"
+id = "rule-81fb1b74"
 section = "other"
-claim = "Levels requiredto complete every quest"
+claim = "All quests that have a \"Quest overview\" window also have a unique quest icon. These are currently limited to"
 sources = ["wiki-quests"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-b6bf1bfd"
-section = "other"
-claim = "However, whenever a new quest is available, the cape and hood will automatically be unequipped until a player completes the new quest."
-sources = ["wiki-quests"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-2f22625c"
-section = "other"
-claim = "This feature enabled members to sort quests based on"
-sources = ["wiki-quest-list"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
@@ -264,9 +232,9 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-2a094ead"
+id = "rule-f5b4332a"
 section = "other"
-claim = "This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
+claim = "When this feature was first introduced, players were unaware of the changes made to the Quest List, and noticed that some quests were missing from their list. This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
 sources = ["wiki-quest-list"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -283,6 +251,14 @@ needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 id = "rule-0ae924bd"
 section = "other"
 claim = "We know it can be very frustrating to get partway through a quest only to hit a puzzle you can't solve."
+sources = ["kb-the-questhelp-system"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-4ffdbbd1"
+section = "other"
+claim = "We know it can be very frustrating to get partway through a quest only to hit a puzzle you can't solve. However, we also know that simply resorting to looking up the entire solution can take all the fun out of the quest and often results in you seeing more of the solution than you wanted to see."
 sources = ["kb-the-questhelp-system"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -331,7 +307,7 @@ needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 id = "if-questlist_v4-button_filter-op1"
 element = "interface:questlist_v4:button_filter"
 action = "click \"Filter quests\" (op1) on questlist_v4:button_filter [190:9]"
-outcome = "This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
+outcome = "When this feature was first introduced, players were unaware of the changes made to the Quest List, and noticed that some quests were missing from their list. This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
 sources = ["wiki-quest-list"]
 status = "single"
 note = "interfaces/questlist_v4.toml owns the component"
@@ -342,7 +318,7 @@ impl_gap = "no [if_button1,questlist_v4:button_filter] or [if_button,questlist_v
 id = "if-questlist_v4-radio_filter-op1"
 element = "interface:questlist_v4:radio_filter"
 action = "click \"Filter quests\" (op1) on questlist_v4:radio_filter [190:10]"
-outcome = "This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
+outcome = "When this feature was first introduced, players were unaware of the changes made to the Quest List, and noticed that some quests were missing from their list. This can be fixed by unchecking the \"Filter\" option, as the default setting was to filter quests that players were unable to start."
 sources = ["wiki-quest-list"]
 status = "single"
 note = "interfaces/questlist_v4.toml owns the component"

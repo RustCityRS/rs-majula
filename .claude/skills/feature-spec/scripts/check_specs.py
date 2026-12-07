@@ -59,9 +59,35 @@ def spec_hashes(spec):
     return ids
 
 
+def prune_stale(spec, known):
+    """Drop checks whose entry is gone, whose claim changed since (hash differs), or whose outcome is
+    now 'unknown': a regenerated spec must not keep verdicts on text it no longer says."""
+    side = Path(Path(spec).with_suffix("").as_posix() + ".checks.toml")
+    if not side.exists():
+        return 0
+    head, *blocks = re.split(r"(?m)^(?=\[\[checks\]\])", side.read_text())
+    keep = []
+    for b in blocks:
+        try:
+            c = tomllib.loads(b)["checks"][0]
+        except (tomllib.TOMLDecodeError, KeyError, IndexError):
+            keep.append(b); continue
+        if known.get(c.get("fact")) == c.get("claim_hash") and c.get("claim_hash") != UNKNOWN_HASH:
+            keep.append(b)
+    if len(keep) < len(blocks):
+        side.write_text(head + "".join(keep))
+    return len(blocks) - len(keep)
+
+
+UNKNOWN_HASH = hashlib.sha1(b"unknown").hexdigest()[:10]
+
+
 def run_one(spec, model, today, max_briefs):
     out, k = [], 0
     known = spec_hashes(spec)
+    gone = prune_stale(spec, known)
+    if gone:
+        out.append(f"{spec}\t-\t0\t0\t0\tpruned {gone} stale checks")
     while k < max_briefs:
         try:
             n, text = brief(spec, model)
@@ -130,25 +156,36 @@ def run_one(spec, model, today, max_briefs):
     return out
 
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--model", required=True, choices=BY)
-ap.add_argument("--jobs", type=int, default=3)
-ap.add_argument("--max-briefs", type=int, default=50)
-ap.add_argument("--today", default=time.strftime("%Y-%m-%d"))
-ap.add_argument("--work", help="folder for the wiki dump and rejects.toml (default: a new temp folder)")
-ap.add_argument("--add-dir", action="append", default=[], help="another folder the checker may read (recording frames)")
-ap.add_argument("specs", nargs="+")
-a = ap.parse_args()
-work = Path(a.work or tempfile.mkdtemp(prefix="check-specs-"))
-DUMP, REJECTS, EXTRA = str(work / "wiki-dump"), str(work / "rejects.toml"), a.add_dir
-Path(DUMP).mkdir(parents=True, exist_ok=True)
-print(f"# work folder {work}", file=sys.stderr)
-with cf.ThreadPoolExecutor(a.jobs) as ex:
-    futs = [ex.submit(run_one, s, a.model, a.today, a.max_briefs) for s in a.specs]
-    for fu in cf.as_completed(futs):
-        try:
-            res = fu.result()
-        except Exception as e:  # one spec's failure must not stop the others
-            res = [f"?\t-\t0\t0\t0\terror: {e!r}"]
-        for line in res:
-            print(line, flush=True)
+def main():
+    global DUMP, REJECTS, EXTRA
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True, choices=BY)
+    ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--max-briefs", type=int, default=50)
+    ap.add_argument("--today", default=time.strftime("%Y-%m-%d"))
+    ap.add_argument("--work", help="folder for the wiki dump and rejects.toml (default: a new temp folder)")
+    ap.add_argument("--add-dir", action="append", default=[], help="another folder the checker may read (recording frames)")
+    ap.add_argument("--prune-only", action="store_true", help="only drop stale checks, ask no model")
+    ap.add_argument("specs", nargs="+")
+    a = ap.parse_args()
+    if a.prune_only:
+        for s in a.specs:
+            print(f"{s}\t{prune_stale(s, spec_hashes(s))} pruned")
+        return
+    work = Path(a.work or tempfile.mkdtemp(prefix="check-specs-"))
+    DUMP, REJECTS, EXTRA = str(work / "wiki-dump"), str(work / "rejects.toml"), a.add_dir
+    Path(DUMP).mkdir(parents=True, exist_ok=True)
+    print(f"# work folder {work}", file=sys.stderr)
+    with cf.ThreadPoolExecutor(a.jobs) as ex:
+        futs = [ex.submit(run_one, s, a.model, a.today, a.max_briefs) for s in a.specs]
+        for fu in cf.as_completed(futs):
+            try:
+                res = fu.result()
+            except Exception as e:  # one spec's failure must not stop the others
+                res = [f"?\t-\t0\t0\t0\terror: {e!r}"]
+            for line in res:
+                print(line, flush=True)
+
+
+if __name__ == "__main__":
+    main()

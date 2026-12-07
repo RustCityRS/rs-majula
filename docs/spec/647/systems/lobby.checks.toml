@@ -1,25 +1,9 @@
 
 [[checks]]
-fact = "if-lobbyscreen-com_91-op1"
-claim_hash = "443c77e1b1"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), wikitext line 54 (Trivia): 'There was a glitch where-by if you log out of RuneScape, instead of going to the lobby, you go back to the RuneScape menu.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "if-lobbyscreen-worldselect_tab-op1"
 claim_hash = "2b7ce4675a"
 result = "ok"
 detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), wikitext line 18 (World Select): 'The World Select is similar to the previous World select, however you can change worlds without leaving the game.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-lobbyscreen-com_191-op1"
-claim_hash = "38228939bd"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends Chat section, line 26: 'This is almost exactly the same as the [[Friends Chat]] in-game.' Matches the claim wording. Component ownership (interfaces/lobbyscreen.toml) not checked."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -32,49 +16,153 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-lobbyscreen_pane_clanchat-report_abuse_button-op1"
-claim_hash = "df2c239f37"
-result = "unsupported"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21): the only report abuse sentence is in the Friends section, line 22: 'The report abuse button is also present on this interface...' The Clan Chat section (lines 30-32) does not mention a report abuse button, so the claim that it is on the clan chat pane is not in the source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-lobbyscreen_pane_clanchat-kick_button_layer-op1"
-claim_hash = "835bd6c590"
-result = "wrong"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Clan Chat section, line 32: 'those who are able to kick users from the clan chat can do so.' No temporary ban is mentioned. The temporary-ban sentence (line 28: 'may ban users temporarily from the friends chat channel') is in the Friends Chat section and is about friends chat, not clan chat."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-lobbyscreen_pane_friendschat-report_abuse_button-op1"
-claim_hash = "df2c239f37"
-result = "unsupported"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21): the report abuse sentence (line 22) is in the Friends section, not the Friends Chat section (lines 24-28). The Friends Chat section does not mention a report abuse button, so the claim for the friends chat pane is not in the source."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-lobbyscreen_pane_friendschat-clan_join_button-op1"
-claim_hash = "608e1989bb"
+fact = "rule-2d4e965c"
+claim_hash = "2d4e965c5f"
 result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), intro line 4: 'The lobby allows you to see what world friends are online, as well as join a [[Clan Chat|clan chat]].' Exact match."
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47 (Instant Demo section): 'On [[9 June]] [[2010]], the ability to start an account in instant demo was removed, but players who already had an active account could still log in until it was removed completely on [[6 October]] [[2010]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-17a58523"
+claim_hash = "17a5852323"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 2: 'The RuneScape Lobby was introduced on 3 March 2010, along with the updates of Constitution, the iron smelting, and the Shattered Heart. It replaced the previous login screen.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-075dfd19"
+claim_hash = "075dfd19d0"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'The option to play on the instant demo was introduced on 29 March 2010 on Runescape affiliate sites such as Miniclip.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-41194250"
+claim_hash = "4119425078"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'Players got access to 9 quests and a restricted world and their progress was saved to their computer however players did not have access to several main features including chat (Quick chat was available).'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f18d6f3e"
+claim_hash = "f18d6f3e9f"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'Instant Demo was played on world [[901]].'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-145543c8"
+claim_hash = "145543c8dd"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 12: 'If the player does not have a registered email address, recovery questions, membership credit, or have messages, red crosses will be shown instead of the green ticks seen in the picture.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c88ab7bb"
+claim_hash = "c88ab7bb1f"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 18 (World Select): 'The Green highlight is your favourite worlds (It's always at the top of down-right corner even while in other tabs).'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c8e7bcb2"
+claim_hash = "c8e7bcb273"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 18 (World Select): 'The white text is for non-member worlds while the yellow text is for members.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3562b57b"
+claim_hash = "3562b57bab"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 26 (Friends Chat): 'Users also cannot change their friends chat settings from the lobby.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6031813c"
+claim_hash = "6031813c96"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), Clan Chat section, line 32: 'Users cannot change settings or invite users while in the lobby.' Verbatim match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-59a0fdff"
+claim_hash = "59a0fdff22"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), Exiting section, line 43: 'To return to the Lobby, you must then wait for a short amount of time then log back in, using your account details.' Verbatim match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a59a9767"
+claim_hash = "a59a976704"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 10: after logging in the player sees a screen to check/change email settings, recovery questions, inbox messages, membership credit end date and time (before Elemental Workshop IV, the amount in days), and the message of the day. Parenthetical matches the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-1c2496e3"
+claim_hash = "1c2496e3dc"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 22: some characters cannot be used in lobbies, such as '<' and '>'; you cannot click a specific part of your message to change it as in-game. The claim's example list is blank in the claim text, so it asserts no specific character; the source names < and >."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e43147ab"
+claim_hash = "e43147ab9e"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 26 (under '== Friends Chat =='): almost exactly the same as the in-game Friends Chat; users do not automatically join their last Friends Chat and are not required to start messages with '/'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-9aee8b8b"
+claim_hash = "9aee8b8b82"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 26: users cannot change friends chat settings from the lobby; line 28: those with permission to kick may temporarily ban users from the friends chat channel whether or not they are in the channel."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-41a5b4d3"
+claim_hash = "41a5b4d36a"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 32 (under '== Clan Chat =='): users cannot change settings or invite users while in the lobby; those able to kick users from the clan chat can still do so."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-255eeb21"
+claim_hash = "255eeb213a"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 40 (under '== Exiting =='): the player stays logged in for up to an hour in the Lobby; re-entering the game from the Lobby does not require re-entering name and password."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen-com_191-op1"
+claim_hash = "5ca4fdb806"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), section '== Friends Chat ==' (line 24) and line 26: 'This is almost exactly the same as the Friends Chat in-game.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-lobbyscreen_pane_friendschat-kick_button_layer-op1"
-claim_hash = "835bd6c590"
+claim_hash = "9aee8b8b82"
 result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends Chat section, line 28: 'Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-lobbyscreen_pane_friendslist-report_abuse_button-op1"
-claim_hash = "df2c239f37"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends section, line 22: 'The report abuse button is also present on this interface allowing users to still report abusive users should any arise.' Exact match."
+detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 26: 'Users also cannot change their friends chat settings from the lobby.' and line 28: 'Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not.'"
 checked = "2026-12-07"
 by = "haiku-5.5"
