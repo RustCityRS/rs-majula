@@ -90,6 +90,15 @@ const PRAYER_SMITE: u8 = 4;
 #[cfg(since_530)]
 const PRAYER_REDEMPTION: u8 = 5;
 
+/// Protect from Summoning's headicon bit. Alone it draws `headicons_prayer`
+/// frame 7, and with Protect from Melee, Missiles or Magic frames 8, 9 or 10
+/// (the same frames at 530, 647 and 742; void-634's Prayers.kt counts them
+/// the same way).
+#[cfg(since_530)]
+const HEADICON_PROTECT_SUMMONING: u16 = 1 << 11;
+#[cfg(since_530)]
+const PRAYER_PROTECT_SUMMONING: u8 = 7;
+
 /// Not hidden from other players' minimaps and menus.
 #[cfg(since_647)]
 const VISIBLE: u8 = 0;
@@ -257,6 +266,18 @@ impl Appearance<'_> {
     /// The prayer icon the 2011 client draws for the headicon bits.
     #[cfg(since_530)]
     fn prayer(&self) -> u8 {
+        if self.headicons & HEADICON_PROTECT_SUMMONING != 0 {
+            return PRAYER_PROTECT_SUMMONING
+                + if self.headicons & HEADICON_PROTECT_MAGIC != 0 {
+                    3
+                } else if self.headicons & HEADICON_PROTECT_RANGE != 0 {
+                    2
+                } else if self.headicons & HEADICON_PROTECT_MELEE != 0 {
+                    1
+                } else {
+                    0
+                };
+        }
         if self.headicons & HEADICON_PROTECT_MAGIC != 0 {
             PRAYER_PROTECT_MAGIC
         } else if self.headicons & HEADICON_PROTECT_RANGE != 0 {
