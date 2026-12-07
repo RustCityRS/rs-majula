@@ -1210,12 +1210,37 @@ fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
         }
         let (statue, wanted) = evil_bob_state(engine, client.pid);
         assert_eq!(wanted, 1);
-        // The statue's view (clientscripts 2114-2115): the camera ends looking
-        // at that statue once ame_evilbob_start (679) is set.
+        // The statue's view (clientscripts 2114-2115, recording N0OaCs61f6Q
+        // @ 0:34-0:37): once ame_evilbob_start (679) is set the camera runs
+        // from behind the player out to stand before the statue, looking past
+        // it to the sea; never from the player's tile down at that tile.
         let (sx, sz) = [(29, 31), (42, 41), (30, 50), (18, 40)][statue - 1];
-        let packed = i32::from(ISLAND.0 + sx) << 14 | i32::from(ISLAND.1 + sz);
+        let (sx, sz) = (i32::from(ISLAND.0 + sx), i32::from(ISLAND.1 + sz));
         let varcs = rs_test::server::varcs(&told.packets);
-        assert!(varcs.contains(&(678, packed)), "lookat2: {varcs:?}");
+        let varc = |id: u16| {
+            let v = varcs
+                .iter()
+                .rev()
+                .find(|(i, _)| *i == id)
+                .unwrap_or_else(|| panic!("varc {id}: {varcs:?}"))
+                .1;
+            (v >> 14 & 0x3fff, v & 0x3fff)
+        };
+        let (moveto1, moveto2, lookat1, lookat2) = (varc(675), varc(676), varc(677), varc(678));
+        assert_ne!(moveto1, lookat1, "the camera looks along, not down");
+        let to_statue = |(x, z): (i32, i32)| (sx - x).abs().max((sz - z).abs());
+        assert!(
+            to_statue(moveto1) > to_statue(lookat1),
+            "starts behind the player"
+        );
+        assert!(
+            (3..=8).contains(&to_statue(moveto2)),
+            "ends before the statue: {moveto2:?}"
+        );
+        assert!(
+            (1..=4).contains(&to_statue(lookat2)) && to_statue(moveto2) < to_statue(moveto1),
+            "looks past the statue: {lookat2:?}"
+        );
         assert!(varcs.contains(&(679, 1)), "start: {varcs:?}");
         take_net(engine, &mut client, statue);
         let said = catch_and_uncook(engine, &mut client, statue);
