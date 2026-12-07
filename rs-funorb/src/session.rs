@@ -1,0 +1,304 @@
+use crate::store::Games;
+
+/// Handshake: `0x0c`, protocol u16, game u16, server id u16, language u8.
+const HANDSHAKE: u8 = 0x0c;
+const PROTOCOL: u16 = 0x11;
+/// After the handshake, or again from the update stream: switch to login.
+const LOGIN: u8 = 0x0e;
+/// Opens the update stream; followed by the game's CRC.
+const UPDATE: u8 = 0x0f;
+/// The reply to `UPDATE` when the client's CRC matches.
+const CRC_OK: u8 = 0;
+/// The reply when it doesn't, as RuneScape's JS5 answers an outdated client.
+const CRC_OUTDATED: u8 = 6;
+/// Update-stream blocks are 512 bytes; each one after the first starts with this.
+const BLOCK: usize = 512;
+const CONTINUATION: u8 = 0xff;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum State {
+    Handshake,
+    Mode,
+    Crc,
+    Update,
+}
+
+/// What the session asks of its transport after taking some bytes.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Event {
+    /// Send these bytes to the client.
+    Send(Vec<u8>),
+    /// Close the connection, with the reason for the log.
+    Close(&'static str),
+}
+
+/// One client connection, fed the bytes it sends. Transport-free, so a
+/// WebSocket and a test drive it the same way.
+#[derive(Debug)]
+pub struct Session {
+    state: State,
+    buf: Vec<u8>,
+    game: Option<u16>,
+}
+
+impl Default for Session {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Session {
+    pub fn new() -> Self {
+        Self {
+            state: State::Handshake,
+            buf: Vec::new(),
+            game: None,
+        }
+    }
+
+    /// The game id from the handshake, once it has arrived.
+    pub fn game(&self) -> Option<u16> {
+        self.game
+    }
+
+    /// Takes bytes from the client and returns what to do, in order.
+    /// Stops at the first `Close`.
+    pub fn feed(&mut self, games: &Games, bytes: &[u8]) -> Vec<Event> {
+        let mut buf = std::mem::take(&mut self.buf);
+        buf.extend_from_slice(bytes);
+        let mut events = Vec::new();
+        let mut pos = 0;
+        loop {
+            let rest = &buf[pos..];
+            let step = match self.state {
+                State::Handshake => self.handshake(games, rest),
+                State::Mode => self.mode(rest),
+                State::Crc => self.crc(games, rest),
+                State::Update => self.update(games, rest),
+            };
+            match step {
+                Step::More => break,
+                Step::Took(n, event) => {
+                    pos += n;
+                    if let Some(event) = event {
+                        let close = matches!(event, Event::Close(_));
+                        events.push(event);
+                        if close {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        buf.drain(..pos);
+        self.buf = buf;
+        events
+    }
+
+    fn handshake(&mut self, games: &Games, b: &[u8]) -> Step {
+        if b.len() < 8 {
+            return Step::More;
+        }
+        let protocol = u16::from_be_bytes([b[1], b[2]]);
+        let game = u16::from_be_bytes([b[3], b[4]]);
+        if b[0] != HANDSHAKE || protocol != PROTOCOL {
+            return Step::close(8, "bad handshake");
+        }
+        if games.get(game).is_none() {
+            return Step::close(8, "unknown game");
+        }
+        self.game = Some(game);
+        self.state = State::Mode;
+        Step::Took(8, None)
+    }
+
+    fn mode(&mut self, b: &[u8]) -> Step {
+        match b.first() {
+            None => Step::More,
+            Some(&UPDATE) => {
+                self.state = State::Crc;
+                Step::Took(1, None)
+            }
+            // Guest single-player never logs in; accounts and the lobby come later.
+            Some(&LOGIN) => Step::close(1, "login not supported yet"),
+            Some(_) => Step::close(1, "unknown mode"),
+        }
+    }
+
+    fn crc(&mut self, games: &Games, b: &[u8]) -> Step {
+        if b.len() < 4 {
+            return Step::More;
+        }
+        let crc = i32::from_be_bytes([b[0], b[1], b[2], b[3]]);
+        if Some(crc) != self.game.and_then(|g| games.get(g)).map(|g| g.crc) {
+            return Step::Took(4, Some(Event::Send(vec![CRC_OUTDATED])));
+        }
+        self.state = State::Update;
+        Step::Took(4, Some(Event::Send(vec![CRC_OK])))
+    }
+
+    fn update(&mut self, games: &Games, b: &[u8]) -> Step {
+        match b.first() {
+            None => return Step::More,
+            // Switching to login: `mode` re-reads this byte.
+            Some(&LOGIN) => {
+                self.state = State::Mode;
+                return Step::Took(0, None);
+            }
+            _ => {}
+        }
+        if b.len() < 6 {
+            return Step::More;
+        }
+        match b[0] {
+            // 1 is urgent and 0 prefetch; both are answered in order.
+            0 | 1 => {
+                let archive = b[1];
+                let group = u32::from_be_bytes([b[2], b[3], b[4], b[5]]);
+                let game = self.game.and_then(|g| games.get(g));
+                match game.and_then(|g| g.get(archive, group)) {
+                    Some(container) => {
+                        Step::Took(6, Some(Event::Send(response(archive, group, container))))
+                    }
+                    // AlterOrb's server leaves a missing group unanswered and keeps the stream open.
+                    None => {
+                        tracing::debug!(archive, group, "funorb: no such group");
+                        Step::Took(6, None)
+                    }
+                }
+            }
+            // Sent once after the CRC (`06 00 00 03 00 00`, `03 00 00 00 00 00` from Pool);
+            // shattered-plans skips them too.
+            2..=7 => Step::Took(6, None),
+            _ => Step::close(6, "unknown update request"),
+        }
+    }
+}
+
+enum Step {
+    More,
+    Took(usize, Option<Event>),
+}
+
+impl Step {
+    fn close(n: usize, why: &'static str) -> Self {
+        Step::Took(n, Some(Event::Close(why)))
+    }
+}
+
+/// Frames one group: archive, group, then the container, split into 512-byte
+/// blocks of which every one after the first begins with `0xff`.
+pub(crate) fn response(archive: u8, group: u32, container: &[u8]) -> Vec<u8> {
+    let mut body = Vec::with_capacity(5 + container.len());
+    body.push(archive);
+    body.extend_from_slice(&group.to_be_bytes());
+    body.extend_from_slice(container);
+    let mut out = Vec::with_capacity(body.len() + body.len() / (BLOCK - 1) + 1);
+    let (first, mut rest) = body.split_at(body.len().min(BLOCK));
+    out.extend_from_slice(first);
+    while !rest.is_empty() {
+        let (chunk, tail) = rest.split_at(rest.len().min(BLOCK - 1));
+        out.push(CONTINUATION);
+        out.extend_from_slice(chunk);
+        rest = tail;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::store::Game;
+
+    const POOL: u16 = 0x3d;
+    const POOL_CRC: i32 = -533_694_515;
+
+    fn games() -> Games {
+        let mut game = Game::new(POOL_CRC);
+        game.insert(255, 3, vec![0, 0, 0, 0, 1, 7]);
+        game.insert(9, 0, (0..2000u32).map(|i| i as u8).collect());
+        let mut games = Games::default();
+        games.insert(POOL, game);
+        games
+    }
+
+    fn hex(s: &str) -> Vec<u8> {
+        (0..s.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// The bytes Pool sends, from the browser trace against AlterOrb's server.
+    #[test]
+    fn pool_handshake_and_request() {
+        let games = games();
+        let mut s = Session::new();
+        assert_eq!(
+            s.feed(&games, &hex("0c0011003d1f43000fe03077cd")),
+            vec![Event::Send(vec![0])]
+        );
+        assert_eq!(s.feed(&games, &hex("060000030000030000000000")), vec![]);
+        let events = s.feed(&games, &hex("01ff00000003"));
+        assert_eq!(events, vec![Event::Send(hex("ff00000003000000000107"))]);
+    }
+
+    #[test]
+    fn requests_split_across_frames() {
+        let games = games();
+        let mut s = Session::new();
+        s.feed(&games, &hex("0c0011003d1f43"));
+        assert_eq!(s.feed(&games, &hex("000fe0")), vec![]);
+        assert_eq!(
+            s.feed(&games, &hex("3077cd01ff")),
+            vec![Event::Send(vec![0])]
+        );
+        assert_eq!(s.feed(&games, &hex("00000003")).len(), 1);
+    }
+
+    #[test]
+    fn missing_group_is_unanswered() {
+        let games = games();
+        let mut s = Session::new();
+        s.feed(&games, &hex("0c0011003d1f43000fe03077cd"));
+        assert_eq!(s.feed(&games, &hex("010100000000")), vec![]);
+        assert_eq!(s.feed(&games, &hex("01ff00000003")).len(), 1);
+    }
+
+    #[test]
+    fn wrong_crc_is_outdated() {
+        let games = games();
+        let mut s = Session::new();
+        assert_eq!(
+            s.feed(&games, &hex("0c0011003d1f43000f00000001")),
+            vec![Event::Send(vec![6])]
+        );
+    }
+
+    #[test]
+    fn unknown_game_closes() {
+        let games = games();
+        let mut s = Session::new();
+        assert!(matches!(
+            s.feed(&games, &hex("0c001100191f4300"))[..],
+            [Event::Close(_)]
+        ));
+    }
+
+    /// Matches AlterOrb's framing: 9/0 (2000 bytes) is 512, then 0xff + 511 per block.
+    #[test]
+    fn large_group_framing() {
+        let games = games();
+        let container = games.get(POOL).unwrap().get(9, 0).unwrap();
+        let out = response(9, 0, container);
+        assert_eq!(out.len(), 5 + 2000 + 3);
+        assert_eq!(out[512], 0xff);
+        assert_eq!(out[1024], 0xff);
+        assert_eq!(out[1536], 0xff);
+        let mut back = Vec::new();
+        for (i, chunk) in out.chunks(512).enumerate() {
+            back.extend_from_slice(if i == 0 { chunk } else { &chunk[1..] });
+        }
+        assert_eq!(&back[5..], &container[..]);
+    }
+}
