@@ -82,6 +82,82 @@ def prune_stale(spec, known):
 UNKNOWN_HASH = hashlib.sha1(b"unknown").hexdigest()[:10]
 
 
+ORDER = {"conflict", "settled", "single", "gap"}
+
+
+def wanted_entries(d, model):
+    """The entries verify_brief would send to this model, with the spec's sources by id."""
+    srcs = {x["id"]: x for x in d.get("sources", [])}
+    out = []
+    pool = d.get("facts", []) + [i for i in d.get("interactions", []) if i.get("outcome") not in (None, "unknown")]
+    if model == "sonnet":
+        pool += d.get("dialogue", [])
+    for e in pool:
+        ids = e.get("sources", []) + [x for a in e.get("alternatives", []) for x in a.get("sources", [])]
+        k = {srcs.get(x, {}).get("kind") for x in ids}
+        if not k or k == {"cache"} or ("recording" in k) != (model == "sonnet"):
+            continue
+        if e in d.get("dialogue", []) or e.get("status") in ORDER:
+            out.append((e, srcs))
+    return out
+
+
+def entry_key(e, srcs):
+    """Same claim, same alternatives and the same sources (by content, not id): the same check."""
+    ids = e.get("sources", []) + [x for a in e.get("alternatives", []) for x in a.get("sources", [])]
+    return json.dumps([e.get("claim") or e.get("outcome") or e.get("text"), e.get("alternatives", []),
+                       sorted(json.dumps(srcs.get(x), sort_keys=True) for x in ids)], sort_keys=True)
+
+
+def dedupe(specs, model, skip_file):
+    """Many facts repeat the same claim from the same sources (Casket (medium) on every medium clue).
+    Check one of each: copy a finished check to every unchecked twin (with same_as naming the one
+    actually checked), and write the other twins to skip_file so verify_brief leaves them out of
+    this run. Returns the number of checks copied."""
+    done, todo = {}, []
+    for s in specs:
+        d = tomllib.load(open(s, "rb"))
+        side = sidecar(s)
+        blocks = {}
+        if side.exists():
+            for b in re.split(r"(?m)^(?=\[\[checks\]\])", side.read_text())[1:]:
+                try:
+                    c = tomllib.loads(b)["checks"][0]
+                except (tomllib.TOMLDecodeError, KeyError, IndexError):
+                    continue
+                blocks[(c.get("fact"), c.get("claim_hash"))] = (b.rstrip(), c)
+        for e, srcs in wanted_entries(d, model):
+            h = hashlib.sha1((e.get("claim") or e.get("outcome") or e.get("text")).encode()).hexdigest()[:10]
+            key = entry_key(e, srcs)
+            got = blocks.get((e["id"], h))
+            if got:
+                done.setdefault(key, (s, e["id"], got[0], got[1]))
+            else:
+                todo.append((s, e["id"], key))
+    copies, skip, owner = {}, [], set()
+    for s, fid, key in todo:
+        if key in done:
+            src_spec, src_fid, b, c = done[key]
+            nb = re.sub(r'(?m)^fact = ".*"$', f'fact = "{fid}"', b, count=1)
+            nb = re.sub(r'(?m)^same_as = ".*"\n?', "", nb)
+            nb += f'\nsame_as = "{c.get("same_as") or Path(src_spec).stem + ":" + src_fid}"'
+            copies.setdefault(s, []).append(nb)
+        elif key in owner:
+            skip.append([str(s), fid])
+        else:
+            owner.add(key)
+    n = 0
+    for s, bs in copies.items():
+        side = sidecar(s)
+        with lock, open(side, "a") as f:
+            if side.exists() and side.stat().st_size:
+                f.write("\n")
+            f.write("\n\n".join(bs) + "\n")
+        n += len(bs)
+    Path(skip_file).write_text(json.dumps(skip))
+    return n
+
+
 def sidecar(spec):
     return Path(Path(spec).with_suffix("").as_posix() + ".checks.toml")
 
@@ -238,6 +314,14 @@ def main():
     DUMP, REJECTS, EXTRA = str(work / "wiki-dump"), str(work / "rejects.toml"), a.add_dir
     Path(DUMP).mkdir(parents=True, exist_ok=True)
     print(f"# work folder {work}", file=sys.stderr)
+    skip_file = work / "skip.json"
+    os.environ["VERIFY_SKIP"] = str(skip_file)
+
+    def copy_twins():
+        copied = dedupe(a.specs, a.model, skip_file)
+        print(f"# copied {copied} checks to facts with the same claim and sources; "
+              f"{len(json.loads(skip_file.read_text()))} twins wait for theirs", file=sys.stderr)
+    copy_twins()
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         futs = [ex.submit(run_one, s, a.model, a.today, a.max_briefs) for s in a.specs]
         for fu in cf.as_completed(futs):
@@ -247,6 +331,7 @@ def main():
                 res = [f"?\t-\t0\t0\t0\terror: {e!r}"]
             for line in res:
                 print(line, flush=True)
+    copy_twins()
 
 
 if __name__ == "__main__":
