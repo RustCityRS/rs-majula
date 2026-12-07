@@ -134,6 +134,11 @@ def run_one(spec, model, today, max_briefs):
                 if not c.get(key):
                     c[key] = val
                     blk = blk.rstrip() + f'\n{key} = "{val}"'
+            if c.get("fact") not in known:  # the model sometimes writes the table name ("interaction") for the id
+                same = [f for f, h in known.items() if h == c.get("claim_hash")]
+                if len(same) == 1:
+                    blk = re.sub(r'(?m)^fact = ".*"$', f'fact = "{same[0]}"', blk, count=1)
+                    c["fact"] = same[0]
             ok = all(c.get(x) for x in ("fact", "claim_hash", "result", "checked", "by"))
             ok = ok and known.get(c["fact"]) == c["claim_hash"]  # a real fact, its current claim
             blk = blk.replace(DUMP + "/", "").replace(str(Path.home()), "~")  # no machine paths in the repo
