@@ -20,6 +20,9 @@ Print the [[checks]] entries as TOML in your final answer, one per fact, each wi
 fact, claim_hash, result, detail, checked = "{today}", by = "{by}".
 Wiki pages: read the "full text" file named under the source (the url cannot be fetched).
 Void sources: the code is in {void}; search it with Grep/Glob.
+Numbers: before you give result "ok", list every number in the claim (amounts, levels, xp,
+prices, ids, revids, coordinates) and find each one in the source. If any number in the claim
+differs from the source, the result is "wrong", even when the rest matches; say both numbers.
 Print nothing else after them."""
 VOID = os.environ.get("VOID_DIR", str(Path.home() / "src/void"))
 DUMP = REJECTS = None  # set from --work
