@@ -44,6 +44,8 @@ if (%life_points = 0) {
     return;
 }
 
+// Redemption heals before a Ring of life saves (skill_prayer/prayer_effects.rs2).
+~prayer_redemption;
 ~ring_of_life_check;
 
 [queue,damage_player](int $amount)

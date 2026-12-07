@@ -1,5 +1,6 @@
 //! Prayer ported from 289: burying bones, praying at an altar, and 289's
-//! fifteen prayers on 2011's prayer book.
+//! fifteen prayers on 2011's prayer book, with 2011's ranged and magic
+//! prayers.
 //!
 //! Each case drives the engine as the client would: Bury is the backpack's
 //! first op (IF_BUTTON1), praying is OPLOC1 on the altar, and a prayer is
@@ -34,6 +35,39 @@ const THICK_SKIN: (u16, u32) = (0, 0);
 const ROCK_SKIN: (u16, u32) = (5, 3);
 #[cfg(since_647)]
 const PROTECT_FROM_MELEE: (u16, u32) = (19, 14);
+#[cfg(since_647)]
+const BURST_OF_STRENGTH: (u16, u32) = (1, 1);
+#[cfg(since_647)]
+const CLARITY_OF_THOUGHT: (u16, u32) = (2, 2);
+/// 2011's ranged and magic prayers: book slots (enum 2279) and the bits of
+/// varp 1395 the client reads for them (clientscript 2296: varbits
+/// 5960-5965, bits 18-23).
+#[cfg(since_647)]
+const SHARP_EYE: (u16, u32) = (3, 18);
+#[cfg(since_647)]
+const MYSTIC_WILL: (u16, u32) = (4, 19);
+#[cfg(since_647)]
+const HAWK_EYE: (u16, u32) = (11, 20);
+#[cfg(since_647)]
+const EAGLE_EYE: (u16, u32) = (20, 22);
+#[cfg(since_647)]
+const MYSTIC_MIGHT: (u16, u32) = (21, 23);
+/// Retribution, Redemption and Smite: book slots 22-24, varbits 5957-5959
+/// (bits 15-17 of varp 1395).
+#[cfg(since_647)]
+const RETRIBUTION: (u16, u32) = (22, 15);
+#[cfg(since_647)]
+const REDEMPTION: (u16, u32) = (23, 16);
+#[cfg(since_647)]
+const SMITE: (u16, u32) = (24, 17);
+#[cfg(since_647)]
+const PROTECT_FROM_MAGIC: (u16, u32) = (17, 12);
+#[cfg(since_647)]
+const DEFENCE: usize = 1;
+#[cfg(since_647)]
+const RANGED: usize = 4;
+#[cfg(since_647)]
+const MAGIC: usize = 6;
 /// Synths: 289's thick_skin and cancel_prayer at void-634's ids, and
 /// prayer_off (2673, which clientscript 2295 plays).
 #[cfg(since_647)]
@@ -203,10 +237,12 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
     packets
 }
 
-/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen.
+/// 2011's book draws all thirty prayers; Activate goes to 289's fifteen,
+/// 2011's six ranged and magic prayers (slots 3, 4, 11, 12, 20, 21) and
+/// Retribution, Redemption and Smite (22-24).
 #[cfg(since_647)]
 #[test]
-fn the_book_unlocks_289s_prayers() {
+fn the_book_unlocks_the_ported_prayers() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("praybook").expect("login");
@@ -228,7 +264,7 @@ fn the_book_unlocks_289s_prayers() {
             })
             .collect();
         slots.sort();
-        assert_eq!(slots, [(0, 2), (5, 10), (13, 15), (17, 19)]);
+        assert_eq!(slots, [(0, 15), (17, 24)]);
     });
 }
 
@@ -361,5 +397,478 @@ fn no_points_says_recharge_at_an_altar() {
                 "You need to recharge your Prayer at an altar.".to_string()
             )]
         );
+    });
+}
+
+/// The value of a varp by its name.
+#[cfg(since_647)]
+fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
+}
+
+/// Jagex's "Prayer - The Basics" (Wayback 2011-05-09): one attack-method
+/// prayer at a time, Attack and Strength together counting as melee. Sharp
+/// Eye puts out Clarity, Burst and Mystic Will, and keeps Thick Skin; Clarity
+/// then puts Sharp Eye out.
+#[cfg(since_647)]
+#[test]
+fn a_ranged_prayer_puts_out_the_melee_and_magic_prayers() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "sharpeye", 45);
+        for slot in [THICK_SKIN.0, BURST_OF_STRENGTH.0, CLARITY_OF_THOUGHT.0] {
+            click(engine, &mut client, slot);
+        }
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << BURST_OF_STRENGTH.1 | 1 << CLARITY_OF_THOUGHT.1
+        );
+        click(engine, &mut client, MYSTIC_WILL.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << MYSTIC_WILL.1,
+            "Mystic Will puts out Burst and Clarity"
+        );
+        let packets = click(engine, &mut client, SHARP_EYE.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << SHARP_EYE.1
+        );
+        // sharp_eye (2685), as named in the synth pack and played by void-634.
+        assert_eq!(synths(&packets), [2685]);
+
+        click(engine, &mut client, HAWK_EYE.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << HAWK_EYE.1,
+            "no stacking with a better version"
+        );
+        click(engine, &mut client, CLARITY_OF_THOUGHT.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << CLARITY_OF_THOUGHT.1
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Below Eagle Eye's level: its struct's line (struct 682, param 738).
+#[cfg(since_647)]
+#[test]
+fn eagle_eye_needs_level_44() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "loweagle", 43);
+        client.packets();
+        let packets = click(engine, &mut client, EAGLE_EYE.0);
+        assert_eq!(active(engine, &client), 0);
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains("You need a Prayer level of at least 44 to use Eagle Eye."),
+            "{said:?}"
+        );
+    });
+}
+
+/// Sharp Eye drains 1 point per 12 seconds (20 ticks) at a Prayer bonus of 0
+/// (wiki Prayer rev 547940's table).
+#[cfg(since_647)]
+#[test]
+fn sharp_eye_drains_a_point_every_twelve_seconds() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "sharpdrain", 8);
+        assert_eq!(varp(engine, &client, "prayer_drain_resistance"), 60);
+        click(engine, &mut client, SHARP_EYE.0);
+        let mut ticks = 0;
+        while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 8 {
+            engine.cycle();
+            ticks += 1;
+            assert!(ticks < 40, "never drained");
+        }
+        // The prayer is on from the click's first tick; settimer(prayer_drain,
+        // 5) first runs 5 ticks later and adds 15 a run, so the counter reaches
+        // 60 on the 4th run, 20 ticks after the click: the 19th after click()'s
+        // two.
+        assert_eq!(ticks, 19);
+        let start = ticks;
+        while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 7 {
+            engine.cycle();
+            ticks += 1;
+            assert!(ticks < 80, "never drained again");
+        }
+        assert_eq!(ticks - start, 20, "a point per 20 ticks");
+    });
+}
+
+/// Eagle Eye and Mystic Might raise Ranged and Magic by 15% (clientscript
+/// 1709's stat adjustments) in the attack rolls: (level * 115 / 100 + 8 +
+/// style) * (bonus + 64). Mystic Might also lifts the magic defence roll,
+/// (7 * magic + 3 * defence) / 10 + 8, and nothing else.
+#[cfg(since_647)]
+#[test]
+fn eagle_eye_and_mystic_might_raise_ranged_and_magic_rolls() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "eagle", 99);
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        if let Some(worn) = player.invs.get_mut(&worn) {
+            worn.clear();
+        }
+        for (stat, level) in [(RANGED, 99), (MAGIC, 99), (DEFENCE, 1)] {
+            player.stats.base_levels[stat] = level;
+            player.stats.levels[stat] = level;
+        }
+        // Clarity's own recalculation sets the bare rolls; it adds nothing to
+        // Ranged or Magic.
+        click(engine, &mut client, CLARITY_OF_THOUGHT.0);
+        let ranged = varp(engine, &client, "com_rangeattack");
+        assert_eq!(varp(engine, &client, "com_magicattack"), (99 + 8 + 1) * 64);
+        assert_eq!(
+            varp(engine, &client, "com_magicdef"),
+            ((7 * 99 + 3) / 10 + 8) * 64
+        );
+
+        click(engine, &mut client, EAGLE_EYE.0);
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack") - ranged,
+            (99 * 115 / 100 - 99) * 64
+        );
+        assert_eq!(varp(engine, &client, "com_magicattack"), (99 + 8 + 1) * 64);
+
+        click(engine, &mut client, MYSTIC_MIGHT.0);
+        assert_eq!(
+            varp(engine, &client, "com_rangeattack"),
+            ranged,
+            "Eagle Eye is out"
+        );
+        assert_eq!(
+            varp(engine, &client, "com_magicattack"),
+            (99 * 115 / 100 + 8 + 1) * 64
+        );
+        assert_eq!(
+            varp(engine, &client, "com_magicdef"),
+            ((7 * (99 * 115 / 100) + 3) / 10 + 8) * 64
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The appearance's prayer head icon: flags, title, skull, prayer on 647;
+/// flags, skull, prayer on 742.
+#[cfg(since_647)]
+fn prayer_icon(engine: &Engine, client: &HarnessClient) -> i8 {
+    #[cfg(before_742)]
+    const PRAYER_ICON: usize = 3;
+    #[cfg(since_742)]
+    const PRAYER_ICON: usize = 2;
+    let player = engine.harness_player(client.pid).unwrap();
+    let block = player
+        .info
+        .last_appearance_info
+        .as_ref()
+        .expect("appearance");
+    block[PRAYER_ICON] as i8
+}
+
+/// One overhead prayer at a time (the 2011 Prayer page, rev 547940: Smite
+/// puts out Protect from Melee), each with its headicons_prayer frame:
+/// Retribution 3, Smite 4, Redemption 5 (the sheet at 647 and 742).
+#[cfg(since_647)]
+#[test]
+fn the_overhead_prayers_put_each_other_out_with_their_icons() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "overhead", 52);
+        click(engine, &mut client, PROTECT_FROM_MELEE.0);
+        click(engine, &mut client, THICK_SKIN.0);
+        let packets = click(engine, &mut client, SMITE.0);
+        assert_eq!(active(engine, &client), 1 << THICK_SKIN.1 | 1 << SMITE.1);
+        assert_eq!(prayer_icon(engine, &client), 4, "Smite's");
+        // smite (2686), as the synth pack names it and void-634 plays it.
+        assert_eq!(synths(&packets), [2686]);
+
+        click(engine, &mut client, RETRIBUTION.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << RETRIBUTION.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 3, "Retribution's");
+
+        click(engine, &mut client, REDEMPTION.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << REDEMPTION.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 5, "Redemption's");
+
+        click(engine, &mut client, PROTECT_FROM_MAGIC.0);
+        assert_eq!(
+            active(engine, &client),
+            1 << THICK_SKIN.1 | 1 << PROTECT_FROM_MAGIC.1
+        );
+        assert_eq!(prayer_icon(engine, &client), 2, "Protect from Magic's");
+
+        click(engine, &mut client, PROTECT_FROM_MAGIC.0);
+        assert_eq!(prayer_icon(engine, &client), -1, "none");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Smite needs 52 Prayer: its struct's line (struct 677, param 738).
+#[cfg(since_647)]
+#[test]
+fn smite_needs_level_52() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "lowsmite", 51);
+        client.packets();
+        let packets = click(engine, &mut client, SMITE.0);
+        assert_eq!(active(engine, &client), 0);
+        let said = texts(&packets).join(" ");
+        assert!(
+            said.contains("You need a Prayer level of at least 52 to use Smite."),
+            "{said:?}"
+        );
+    });
+}
+
+/// The three are members' prayers (structs 675-677, param 739): a free world
+/// refuses them.
+#[cfg(since_647)]
+#[test]
+fn a_free_world_refuses_retribution() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = prayer_player(engine, "freeret", 99);
+        engine.members = false;
+        client.packets();
+        let packets = click(engine, &mut client, RETRIBUTION.0);
+        engine.members = true;
+        assert_eq!(active(engine, &client), 0);
+        assert_eq!(
+            HarnessClient::game_messages(&packets),
+            [(
+                0,
+                "You need to be on a members' server to use this Prayer.".to_string()
+            )]
+        );
+    });
+}
+
+/// `name`'s id in content's `<kind>.pack`.
+#[cfg(since_647)]
+fn pack_id(kind: &str, name: &str) -> i32 {
+    let path = format!(
+        "{}/../../{}/pack/{kind}.pack",
+        env!("CARGO_MANIFEST_DIR"),
+        rs_pack::CONTENT_DIR
+    );
+    std::fs::read_to_string(&path)
+        .expect(&path)
+        .lines()
+        .filter_map(|l| l.split_once('='))
+        .find(|(_, n)| *n == name)
+        .and_then(|(id, _)| id.parse().ok())
+        .unwrap_or_else(|| panic!("{name} is not in {kind}.pack"))
+}
+
+/// From 15 February 2011 imps drop impious ashes and lesser and greater demons accursed ashes,
+/// every time ("Impious ashes" rev 537811: "a 100% drop from imps"; "Accursed ashes" rev 517460:
+/// "100% drops from Lesser demons, Greater demons"; "Ashes" rev 519901: they replaced plain
+/// ashes on that date). Each one's drop table drops its `death_drop`.
+#[cfg(since_647)]
+#[test]
+fn imps_and_demons_drop_2011_s_ashes() {
+    runner::on_loaded_engine(|engine| {
+        let death_drop = TypeId::from_int(pack_id("param", "death_drop"));
+        let cases = [
+            ("imp", "impious_ashes"),
+            ("godwars_ancient_imp", "impious_ashes"),
+            ("lesser_demon", "accursed_ashes"),
+            ("lesser_demon_4694", "accursed_ashes"),
+            ("lesser_demon_4695", "accursed_ashes"),
+            ("lesser_demon_4696", "accursed_ashes"),
+            ("lesser_demon_4697", "accursed_ashes"),
+            ("greater_demon", "accursed_ashes"),
+            ("greater_demon_4698", "accursed_ashes"),
+            ("greater_demon_4699", "accursed_ashes"),
+            ("greater_demon_4700", "accursed_ashes"),
+            ("greater_demon_4701", "accursed_ashes"),
+        ];
+        let mut wrong = Vec::new();
+        for (npc, ashes) in cases {
+            let want = engine.cache.objs.get_by_debugname(ashes).unwrap().id.int();
+            let got = engine
+                .cache
+                .npcs
+                .get_by_debugname(npc)
+                .unwrap_or_else(|| panic!("no npc {npc}"))
+                .params
+                .as_deref()
+                .and_then(|p| p.get(&death_drop))
+                .and_then(|v| match v {
+                    rs_pack::ParamValue::Int(v) => Some(*v),
+                    _ => None,
+                });
+            if got != Some(want) {
+                wrong.push(format!("{npc}: death_drop {got:?}, not {ashes} ({want})"));
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+    });
+}
+
+/// Scattering 2011's ashes (Scatter, the backpack's first op) gives the Prayer xp each page gives:
+/// impious 4, accursed 12.5 (in tenths here). No source gives a message, so none is checked.
+#[cfg(since_647)]
+#[test]
+fn scattering_impious_and_accursed_ashes_gives_prayer_xp() {
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (ashes, xp) in [("impious_ashes", 40), ("accursed_ashes", 125)] {
+            let obj = engine.cache.objs.get_by_debugname(ashes).unwrap().id;
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("scatterer").expect("login");
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, obj, 1);
+            let before = player.stats.xp[PRAYER];
+
+            client.if_button(1, BACKPACK, 0, obj);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.invs.get(&inv).unwrap().get(0).is_none(),
+                "the {ashes} are scattered"
+            );
+            assert_eq!(player.stats.xp[PRAYER] - before, xp, "{ashes}");
+        }
+    });
+}
+
+/// Falador's only prayer altar, on the White Knights' Castle's second floor ("White Knights' Castle"
+/// rev 561196: "Prayer altar ... on the second floor of the castle ... the only altar in Falador").
+/// It is `falador_altar`, a multiloc on `atfal_altar_rededicated` that shows `altar` (category
+/// `prayer_altar`) until the quest rededicates it, so Pray-at reaches `[oploc1,_prayer_altar]`
+/// through the loc it shows.
+#[cfg(since_647)]
+#[test]
+fn falador_castle_s_altar_recharges_prayer() {
+    runner::on_loaded_engine(|engine| {
+        let altar = engine
+            .cache
+            .locs
+            .get_by_debugname("falador_altar")
+            .unwrap()
+            .id;
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("whiteknight")
+            .expect("login");
+        engine.cycle();
+        // On the rug in front of the altar (2x1 at 2982,3345, level 2).
+        engine.harness_telejump(client.pid, 2982, 2, 3344);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.base_levels[PRAYER] = 20;
+        player.stats.levels[PRAYER] = 3;
+        engine.cycle();
+        client.packets();
+
+        client.op_loc(1, 2982, 3345, altar);
+        let mut said = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            if !said.is_empty() {
+                break;
+            }
+        }
+        assert_eq!(said, ["You recharge your Prayer points."]);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.stats.levels[PRAYER], 20, "back to the base level");
+    });
+}
+
+/// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
+/// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
+/// 547940's table, and each bone's page: Bat bones 521026, Wyvern bones
+/// 562188, Zogre bones 562982, Fayrg bones 531955, Raurg bones 549256, Ourg
+/// bones 546257, Dagannoth bones 527558, Frost dragon bones 533456, Long bone
+/// 541033, Curved bone 527296, Ancient bones 518849, Monkey bones 544005,
+/// Monkey bones (Zombie) 544006, Monkey bones (large) 544007 ("18 or 20").
+/// The ninja monkeys' and skeleton's bones keep 289's (no 2011 page).
+#[cfg(since_647)]
+#[test]
+fn bones_bury_for_2011s_xp() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("bonexp").expect("login");
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (name, xp) in [
+            ("bat_bones", 53),
+            ("wyvern_bones", 500),
+            ("zogre_bones", 225),
+            ("zogre_ancestral_bones_fayg", 840),
+            ("zogre_ancestral_bones_raurg", 960),
+            ("zogre_ancestral_bones_ourg", 1400),
+            ("ourg_bones", 1400),
+            ("dagannoth_king_bones", 1250),
+            ("frost_dragon_bones", 1800),
+            ("dorgesh_construction_bone", 150),
+            ("dorgesh_construction_bone_curved", 150),
+            ("restless_bones", 2000),
+            ("mm_normal_monkey_bones", 50),
+            ("mm_small_zombie_monkey_bones", 50),
+            ("mm_large_zombie_monkey_bones", 50),
+            ("mm_normal_gorilla_monkey_bones", 180),
+            ("mm_bearded_gorilla_monkey_bones", 200),
+            ("mm_small_ninja_monkey_bones", 160),
+            ("mm_medium_ninja_monkey_bones", 180),
+            ("mm_skeleton_bones", 30),
+        ] {
+            let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, obj, 1);
+            let before = player.stats.xp[PRAYER];
+            client.packets();
+            client.if_button(1, BACKPACK, 0, obj);
+            let mut said = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                said.extend(HarnessClient::game_messages(&client.packets()));
+            }
+            // The xp adds up over the bones, so some of them level Prayer up
+            // (levelup.rs2's "You've just advanced a Prayer level!").
+            said.retain(|(_, m)| !m.starts_with("You've just advanced"));
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.invs.get(&inv).unwrap().get(0).is_none(),
+                "{name} buried"
+            );
+            assert_eq!(player.stats.xp[PRAYER] - before, xp, "{name}");
+            assert_eq!(
+                said,
+                [
+                    (0, "You dig a hole in the ground...".to_string()),
+                    (0, "You bury the bones.".to_string()),
+                ],
+                "{name}"
+            );
+        }
+        assert!(engine.script_errors.take().is_empty());
     });
 }

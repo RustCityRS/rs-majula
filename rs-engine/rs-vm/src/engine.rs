@@ -1523,14 +1523,14 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// Returns the player's current overhead head icon bitfield.
     ///
     /// # Returns
-    /// The head icon flags as `u8`.
-    fn headicons_get(&self) -> u8;
+    /// The head icon flags as `u16`.
+    fn headicons_get(&self) -> u16;
 
     /// Sets the player's overhead head icon bitfield.
     ///
     /// # Arguments
     /// * `headicons` - The new head icon flags.
-    fn headicons_set(&mut self, headicons: u8);
+    fn headicons_set(&mut self, headicons: u16);
 
     /// Sets (or clears, when `value` is empty) a right-click option shown on
     /// this player's context menu for other players.

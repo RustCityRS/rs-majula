@@ -317,7 +317,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2025
         active_player_mut!(m, HEADICONS_SET => |s, player| {
-            player.headicons_set(s.pop_int_as::<u8>()?);
+            player.headicons_set(s.pop_int_as::<u16>()?);
         });
 
         // 2026

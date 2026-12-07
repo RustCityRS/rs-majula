@@ -745,7 +745,14 @@ impl ScriptPlayer for ActivePlayer {
     fn add_xp(&mut self, stat: usize, xp: i32) {
         #[cfg(since_530)]
         let before = self.player.stats.base_level(stat);
-        if !self.player.stats.add_xp(stat, xp) {
+        #[cfg(since_647)]
+        let before_xp = self.player.stats.xp[stat];
+        let levelled = self.player.stats.add_xp(stat, xp);
+        // 2011's XP counter orb (varp `xp_counter`) counts every xp a stat is paid, whichever
+        // script paid it (wiki "XP Counter", rev 562201), so it is kept here, with the stat.
+        #[cfg(since_647)]
+        self.count_xp(self.player.stats.xp[stat] - before_xp);
+        if !levelled {
             return;
         }
         self.change_stat(stat);
@@ -1458,7 +1465,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** reads `self.player.headicons`
-    fn headicons_get(&self) -> u8 {
+    fn headicons_get(&self) -> u16 {
         self.player.headicons
     }
 
@@ -1468,7 +1475,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** sets `self.player.headicons`
-    fn headicons_set(&mut self, headicons: u8) {
+    fn headicons_set(&mut self, headicons: u16) {
         self.player.headicons = headicons;
     }
 

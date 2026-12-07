@@ -1627,6 +1627,8 @@ mod client_decode_tests {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_647)]
+            email_status: 0,
             #[cfg(since_530)]
             last_login_ip: None,
             last_report: None,
@@ -1885,6 +1887,10 @@ mod client_decode_tests {
                 (32, -1, 2),
                 (56, -1, 2),
                 (1 | 16, 0, 1),
+                (256, -1, 3),
+                (512, -1, 4),
+                (1024, -1, 5),
+                (1 | 1024, 0, 5),
             ] {
                 active.player.headicons = headicons;
                 active.generateappearance(17);

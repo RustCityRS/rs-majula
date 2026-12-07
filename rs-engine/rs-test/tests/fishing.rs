@@ -108,7 +108,7 @@ fn a_2011_spot_gives_shrimps() {
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counter,
-            1000,
+            100,
             "2011's xp counter counts the shrimps"
         );
         assert_eq!(
@@ -466,6 +466,80 @@ fn ape_atoll_spots_move_between_289s_tiles() {
         for (id, to) in APE_ATOLL {
             let (_, x, z) = spot(engine, id, to);
             assert_eq!((x, z), to, "npc {id} moves to its other tile");
+        }
+    });
+}
+
+/// 2011's crayfish spots (cache 786 spawns 0_50_50_crayfish, op1 Cage, at Fred the Farmer's pond and
+/// behind Lumbridge church) catch a raw crayfish with a crayfish cage, for 10 Fishing xp
+/// (2011 wiki, "Raw crayfish" rev 549331, 2011-03-25). Without a cage the game asks for one. The
+/// catch is certain at Fishing 99 (48 to 256 out of 256), so the case doesn't wait on the dice.
+#[cfg(since_647)]
+#[test]
+fn crayfish_spots_cage_crayfish() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let raw = engine
+            .cache
+            .objs
+            .get_by_debugname("raw_crayfish")
+            .unwrap()
+            .id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let id = engine
+            .cache
+            .npcs
+            .get_by_debugname("0_50_50_crayfish")
+            .unwrap()
+            .id;
+        for (name, near) in [
+            ("Fred the Farmer's pond", (3168, 3266)),
+            ("behind Lumbridge church", (3259, 3204)),
+        ] {
+            let (nid, x, z) = spot(engine, id.g2(), near);
+            assert!(
+                x.abs_diff(near.0) <= 8 && z.abs_diff(near.1) <= 8,
+                "{name}: a spot at {x},{z}"
+            );
+
+            let mut client = fisher(engine, "crayfisher", (x, z), 99, &["crayfish_cage"]);
+            let _ = engine.script_errors.take();
+            let xp = engine.harness_player(client.pid).unwrap().stats.xp[FISHING];
+            op_npc1(&mut client, nid);
+            let pid = client.pid;
+            let (said, _) = run(engine, &mut client, 60, |engine| {
+                let player = engine.harness_player(pid).unwrap();
+                player.invs.get(&inv).unwrap().total(raw) > 0
+            });
+            let player = engine.harness_player(client.pid).unwrap();
+            assert_eq!(
+                player.invs.get(&inv).unwrap().total(raw),
+                1,
+                "{name}: one raw crayfish; the game said {said:?}"
+            );
+            assert_eq!(player.stats.xp[FISHING] - xp, 100, "{name}: 10 Fishing xp");
+            assert_eq!(
+                said.first().map(String::as_str),
+                Some("You attempt to catch a crayfish."),
+                "{name}"
+            );
+            assert_eq!(
+                said.last().map(String::as_str),
+                Some("You catch a crayfish."),
+                "{name}"
+            );
+            let errors = engine.script_errors.take();
+            assert!(errors.is_empty(), "{name}: {errors:?}");
+
+            let mut client = fisher(engine, "caged_out", (x, z), 1, &[]);
+            op_npc1(&mut client, nid);
+            let (_, texts) = run(engine, &mut client, 10, |_| false);
+            assert!(
+                texts
+                    .iter()
+                    .any(|t| t == "You need a crayfish cage to catch these fish."),
+                "{name}: {texts:?}"
+            );
         }
     });
 }
