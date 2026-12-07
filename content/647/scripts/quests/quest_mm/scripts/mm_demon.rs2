@@ -101,7 +101,9 @@ cam_moveto(1_42_143_27_31, 300, 232, 232);
 cam_lookat(1_42_143_27_34, 150, 232, 232);
 cam_lookat(1_42_143_27_34, 150, 10, 10);
 cam_moveto(1_42_143_27_25, 1000, 2, 0);
-p_delay(15);
+p_delay(1);
+if_openoverlay(null);
+p_delay(13);
 
 // duration of gnomes seems to have some randomess?
 npc_add(map_findsquare(coord, 1, 5, ^map_findsquare_lineofwalk), mm_garkor_final_battle, add(2000, random(200)));

@@ -175,6 +175,8 @@ if(npc_findexact(0_40_71_43_38, mm_foreman_cutscene) = true & .npc_findexact(0_4
     cam_lookat(0_40_71_49_37, 160, 232, 232);
     ~fade_in;
     if_settab(null, ^tab_magic);
+    p_delay(1);
+    if_openoverlay(null);
     @mm_ch2_cutscene_dialogue;
 }
 
@@ -220,6 +222,8 @@ if(npc_findexact(0_41_71_46_15, mm_waydar_cutscene) = true & .npc_findexact(0_41
     cam_lookat(0_41_71_47_15, 160, 232, 232);
     ~fade_in;
     if_settab(null, ^tab_magic);
+    p_delay(1);
+    if_openoverlay(null);
     @mm_ch3_cutscene_dialogue;
 }
 
@@ -265,6 +269,8 @@ if(npc_findexact(1_41_71_54_35, mm_awowogei_cutscene) = true) {
         midi_song(suspicious);
         cam_moveto(1_41_71_47_35, 740, 232, 232);
         cam_lookat(1_41_71_53_35, 240, 232, 232);
+        p_delay(1);
+        if_openoverlay(null);
         @mm_ch4_cutscene_dialogue;
     }
 }
