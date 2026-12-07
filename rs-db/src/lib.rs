@@ -67,6 +67,7 @@ mod script_error;
 mod session;
 mod snapshot;
 mod staff;
+mod stockmarket;
 mod world;
 
 pub use account::{Account, AccountDeleted, AccountLogin};
@@ -121,6 +122,7 @@ pub use staff::{
     PlayerRecord, ReportRecord, SanctionRecord, TIMELINE_KINDS, TimelineCursor, TimelineRow,
     WealthRecord,
 };
+pub use stockmarket::StockmarketSlot;
 pub use world::WorldStatus;
 
 use sqlx::PgConnection;

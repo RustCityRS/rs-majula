@@ -131,6 +131,13 @@ impl Engine {
         {
             profile.exit = self.saved_exit(active.player.pathing.coord, active.player.region_entry);
         }
+        // Rev-647: the Grand Exchange slots, each box as its inv holds it now
+        // (so a logout save has what a script took on the last tick).
+        #[cfg(all(since_647, before_742))]
+        {
+            profile.stockmarket =
+                active.stockmarket_now(crate::stockmarket::collect_invs(self.cache));
+        }
         profile
     }
 
@@ -341,6 +348,10 @@ impl Engine {
 
         if let Some(profile) = &profile {
             apply_profile(profile, &mut active.player, self.cache);
+            #[cfg(all(since_647, before_742))]
+            {
+                active.stockmarket = profile.stockmarket;
+            }
         }
         if active.player.stats.xp.iter().all(|&s| s == 0) {
             apply_new_player_defaults(&mut active.player);
