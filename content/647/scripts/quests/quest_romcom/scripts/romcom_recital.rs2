@@ -292,7 +292,8 @@ p_delay(2);
 %romcom_dororan_house = 1;
 %romcom_gudrun_house = 1;
 if_openoverlay(fade_from_black);
-p_delay(0);
+p_delay(1);
+if_openoverlay(null);
 @romcom_complete;
 
 // The scroll, read by eye (0Znx_CUB3VM @649.5s, ZMMTaQDWxX8 @486.0s): "Quest complete: Gunnar's
