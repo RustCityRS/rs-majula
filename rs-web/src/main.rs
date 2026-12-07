@@ -258,7 +258,7 @@ async fn main() -> Result<()> {
             "FunOrb update server at {}",
             rs_funorb::PATH
         );
-        router = router.merge(rs_funorb::router(Arc::new(games)));
+        router = router.merge(rs_funorb::router(Arc::new(games), None));
     }
     let addr: SocketAddr = format!("{}:{}", args.host, args.port)
         .parse()

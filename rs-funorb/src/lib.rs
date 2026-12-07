@@ -7,10 +7,12 @@
 //! `ShatteredPlansServer.java`) and the bytes AlterOrb's server
 //! (mgg-server.alterorb.net:43594) sends the Pool client.
 
+mod login;
 mod session;
 mod store;
 mod ws;
 
+pub use login::{Account, Credentials, Denied, Login, LoginRequest};
 pub use session::{Event, Session};
 pub use store::{Game, Games};
 pub use ws::{PATH, router};

@@ -2979,8 +2979,13 @@ name = "rs-funorb"
 version = "0.1.27"
 dependencies = [
  "axum",
+ "getrandom 0.4.3",
+ "num-bigint 0.5.1",
+ "rs-crypto",
+ "rs-db",
  "tokio",
  "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
