@@ -14,6 +14,18 @@
 
 ^macro_maze = 8
 
+// 2011's Sandwich lady (general/macro_event_sandwich_lady.rs2): the event, the
+// right food chosen, and the base of the waiting state (base + the tray's
+// order * 7 + the food offered).
+^macro_sandwich_lady = 9
+^macro_sandwich_lady_solved = 110
+^macro_sandwich_lady_offer = 1000
+
+// 2011's Drill Demon (general/macro_event_drill_demon.rs2): the event, and the
+// base of the drill's state (base + 4 * exercises done + the order, 0-3).
+^macro_drill_demon = 10
+^macro_drill_demon_state = 2000
+
 // 2011's Freaky Forester (general/macro_event_freaky_forester.rs2): the event,
 // the hunt (base + the tail feathers wanted, 1-4) and the right pheasant
 // given. Below 1000, clear of the other events' steps.
