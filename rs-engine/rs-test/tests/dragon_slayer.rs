@@ -937,6 +937,90 @@ fn ned_takes_the_map_as_2011s() {
     });
 }
 
+/// Ned on the Lady Lumbridge's deck (void-634's spawn, 3048,3207 level 1) sails the player to
+/// Crandor once he has the map, in the 2011-05-04 recording's words (mYqjoMQCOHI 157.4-163s and
+/// 208s), and the quest moves to stage 9 (sailed to Crandor), which Elvarg's head needs.
+const SHIP_NED: (u16, u16, u8) = (3048, 3207, 1);
+
+#[test]
+fn ned_on_the_ship_sails_to_crandor() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ds_sail");
+        set_var(engine, &client, "dragonquest", 8);
+        set_var(engine, &client, "dragon_ned_hired", 1);
+        let mut t = talk_on(
+            engine,
+            &mut client,
+            "dragonslayer_ned_on_ship",
+            SHIP_NED,
+            &["Yes, let's go!"],
+        );
+        assert_eq!(t.unanswered, None, "{:?}", t.texts);
+        // The voyage's map stays up for 11 ticks with no box open: one converse for each side.
+        let after = converse(engine, &mut client, &[], 120);
+        t.texts.extend(after.texts);
+        says(
+            &t,
+            &[
+                "Ah, it's good to be on board a ship again! No matter how long I live on land, a ship will always seem better. Are you ready to depart?",
+                "Yes, let's go!",
+                "No, I'm not quite ready yet.",
+                "You are knocked unconscious and later awake on an ash-strewn beach.",
+            ],
+        );
+        assert_eq!(var(engine, &client, "dragonquest"), 9, "sailed to Crandor");
+        assert_eq!(var(engine, &client, "dragon_ned_hired"), 0);
+        let (x, level, z) = at(engine, &client);
+        assert_eq!((x / 64, z / 64, level), (44, 50, 0), "on Crandor");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Not ready yet: Ned waits and the quest stays at stage 8.
+#[test]
+fn ned_on_the_ship_waits_until_the_player_is_ready() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ds_wait");
+        set_var(engine, &client, "dragonquest", 8);
+        let t = talk_on(
+            engine,
+            &mut client,
+            "dragonslayer_ned_on_ship",
+            SHIP_NED,
+            &["No, I'm not quite ready yet."],
+        );
+        assert_eq!(t.unanswered, None, "{:?}", t.texts);
+        says(&t, &["I'll wait here for you until you're ready."]);
+        assert_eq!(var(engine, &client, "dragonquest"), 8);
+        let (x, level, z) = at(engine, &client);
+        assert_eq!((x / 64, z / 64, level), (47, 50, 1), "still on deck");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Ned on the wreck on Crandor (dragonslayer_ned_on_crandor, from stage 8) answers with 289's
+/// lines.
+#[test]
+fn ned_on_crandor_talks() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ds_wreck");
+        set_var(engine, &client, "dragonquest", 9);
+        let t = talk_on(
+            engine,
+            &mut client,
+            "dragonslayer_ned_on_crandor",
+            (2849, 3235, 1),
+            &["Is the ship ready to sail back?"],
+        );
+        assert_eq!(t.unanswered, None, "{:?}", t.texts);
+        says(&t, &["the ship took a nasty jar from those rocks."]);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 /// 2011's island (map squares 44_50 and 44_150): the hole down to Elvarg's cave and the rope
 /// back up, at void-634's destinations; the low wall of spikes before her ("You climb over the
 /// low wall.", the 2011-05-04 recording mYqjoMQCOHI, 290-295.4s); and 289's secret door, which
