@@ -1,0 +1,32 @@
+# REVIEW: what Tyler decides
+
+Every value in docs/spec/647 that is not proven for May 2011 is on this list or in one of the
+category lists below. Nothing here is treated as a 2011 fact until Tyler says so.
+Each line is: element | value | source | why.
+
+## Category lists
+
+Each category PR has its own list. They are kept per category so the PRs merge in any order.
+
+| category | PR | file | lines | what is on it |
+|---|---|---|---|---|
+| interfaces | #217 | REVIEW/interfaces.md | 2 | the blank options rule, hand-picked wiki pages |
+| npcs | #218 | REVIEW/npcs.md | 395 | Void 634 max hits, drop tables and immunities our npcs still use |
+| spells, prayers, combat | #219 | REVIEW/spells.md | 166 | OSRS/289 prayer drain, formulas and stand-ins in our scripts |
+| skills | #220 | REVIEW/skills.md | 0 | nothing from outside May 2011 |
+| world | #221 | REVIEW/world.md | 1,072 | mapsquares where the 289 or Void npc spawn counts differ from 647 |
+| shops | #222 | REVIEW/shops.md | 192 | stock lists whose comments cite OSRS, the classic wiki or 2004-06 screenshots |
+| systems | #223 | REVIEW/systems.md | 3 | bank slot count, lodestones, wiki rule sentences |
+| activities | #224 | REVIEW/activities.md | 5 | unnamed random event keys, four activities with no 2011 page |
+| items | pending | REVIEW/items.md | - | written by gen_items.py |
+
+## Decisions that cut across categories
+
+- npc:romcom_haakon | life points 350, attack speed 5 | wiki "Haakon the Champion" oldid 536339 (2011-05-22) only | one source, no cache value; in #142 as `hitpoints=350`, `param=attackrate,5`. Max hit 42 is not set anywhere yet.
+- interfaces | 10,407 options with a blank label | if3 | treated as no-ops (frames, borders, click blockers), not build tasks. Say if a 2011 source shows one doing something.
+- shops | 174 stock conflicts | cache inv vs wiki revision | both sides are in each conflict's `alternatives`; decide which wins, or keep the cache.
+- systems | bank size | cache 516 slots vs the wiki "Bank" page | conflict in systems/bank.toml.
+- activities | Dominion Tower, Flash Powder Factory, Fight Kiln, Sinkholes | no wiki page before 2011-05-23, no cache keys or names | left out as not in May 2011. Add them back only with a 2011 source.
+- activities | Bounty Hunter | only historical wiki pages, single source | its May 2011 state (rules, rewards) is not settled.
+- world | npc spawns | 289 and Void are gap sources only | the 647 maps are the cache and win; the world list is for squares where the old trees disagree.
+- GE colour | 7f7fff | Tyler: "Okay, go with that color for now then." | kept until a 2011 capture shows otherwise.
