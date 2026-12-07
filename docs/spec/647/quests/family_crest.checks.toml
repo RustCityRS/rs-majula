@@ -1,0 +1,199 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "fbaa94996a"
+result = "ok"
+detail = "cache quest:family_crest (content/647/scripts/_unpack/all.quest:717-719): questpoints=1, name=Family Crest. wiki Family Crest revid 531819 (2011-05-22), line 112: '*1 Quest Point'. Both sources agree; revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), line 8 '| members = Yes' and line 35 '|members = Yes'. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "4d5099d2aa"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), lines 36-40: '|requirements =' followed by four Skillreq lines (Crafting 40, Smithing 40, Mining 40, Magic 59), each followed by '(can be boosted)'. Four '(can be boosted)' entries, as claimed. Skill names and levels are not in the claim text."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "742d9d38b1"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), items field lines 41-59 contain all 17 claimed entries. Lines 52-59 sit under a 'Recommended:' label (teleports, Amulet of Glory, Explorer's Ring, Combat Bracelet, Mind Bomb/Magic Potion, Silverlight/Darklight, armour/weapons/food). The claim lists them without that label. Line 100, which the claim cites, is the Chronozon paragraph and does not contain the item list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "22594b6cde"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), line 60: '|kills = *[[Chronozon]] (Level 170)'. Revid date is before build 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "7a5a505853"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), line 31: '|start = Talk to [[Dimintheis]] in south-east Varrock.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "c673f8a815"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), lines 27-64: Quest details template matches the claim (description, released 9 April 2002, update, start, difficulty Experienced, length Medium, members Yes, requirements with four '(can be boosted)', items including the Recommended list, kills Chronozon (Level 170)), followed by line 64 'Beware: This quest will take you into the wilderness'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-crest"
+claim_hash = "407549c01b"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), line 67: 'To start, talk with [[Dimintheis]], who lives in the fenced-off area in the south-east corner of [[Varrock]]...' with Caleb in Catherby, matching the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-caleb"
+claim_hash = "828b79e4d5"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), line 70 (Catherby chef, three parts, fish request) and line 72 (shrimp, salmon, tuna, bass, swordfish all cooked; fly-fishing spot north-west of Camelot; gem trader in Al Kharid; ask Caleb about brothers' whereabouts or Avan is not in dialogue options). Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-avan-man"
+claim_hash = "390bbe7f39"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22), lines 77-95: gem trader directs to Al Kharid Mine; yellow cape Avan; Boot the Dwarf in Falador dwarven mines; small dungeon between Ardougne and Witchaven; level 28 Hobgoblins, level 53 Ogres, level 122 Hellhounds; lever steps 85-90 in the same order as the claim; '# Locked Room: Mine two perfect ores' at line 91; gold ring/necklace and second crest piece at lines 93-95. All match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-johnathon"
+claim_hash = "86e14a554f"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text lines 98, 100 and 104 (### Johnathon section) say the claimed text after stripping wiki markup: Jolly Boar Inn second floor far north room, anti-poison antidote, Johnathon bitten by poison spider, Chronozon, Edgeville Dungeon Wilderness by Earth obelisk, four Blast spells must hit, safe spot, teleport/log out rule, and crest piece not ashes with Chronozon not respawning."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-crest-reassembled"
+claim_hash = "74e3725562"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 107 (### The Crest Reassembled) says: put the three crest pieces together, return to Varrock, give the crest to Dimintheis, Congratulations, Quest complete!"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "51d4554e2e"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 113 (== Reward ==) reads '*[[Family gauntlets]]', which is 'Family gauntlets'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "3e0d25c6f6"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 114 (== Reward ==) reads '*Access to the hellhounds in Witchaven dungeon'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "dcc5a94b9a"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 118 reads '*[[Cooking gauntlets|Cooking Gauntlets]] ([[Caleb]]): Reduces the chance of [[Burnt fish|burning]] certain '''[[fish]]''' significantly.' After stripping markup this matches the claim: Cooking Gauntlets (Caleb), reduces the chance of burning certain fish significantly."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "c81a0b1705"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 119 reads 'Goldsmithing gauntlets|Goldsmith Gauntlets]] ([[Avan]]): Increases the '''Smithing''' experience of smelting gold from 22.5 to 56.25.' After stripping markup this matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "b5e8100b0a"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 120 reads '*[[Chaos gauntlets|Chaos Gauntlets]] ([[Johnathon]]): Increases the damage done by '''[[Bolt spells|Bolt]]''' ([[Chaos rune]]) spells.' After stripping markup this matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "f4952fe641"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 123 under '==Required for Completing==' (line 122) reads '*[[Defender of Varrock]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "314a04b04f"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 124 under '==Required for Completing==' (line 122) reads '*[[Legends' Quest]]'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-3"
+claim_hash = "8a7e63e276"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full text line 125 under '==Required for Completing==' (line 122) reads '*Hard [[Seers' Village Tasks]]', which is Hard Seers' Village Tasks."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-4"
+claim_hash = "44f7a32e7f"
+result = "ok"
+detail = "wiki-quest revid 531819 (2011-05-22, before build date 2011-05-23). Raw wikitext line 126 under '== Required for Completing ==' reads '*Hard [[Varrock Tasks]]', which is the claimed 'Hard Varrock Tasks'. Line 125 is the Seers' Village entry. Full text checked at wiki-531819.txt."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "24c0a56ebe"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full wikitext lines 37-40 under |requirements: {{Skillreq|Crafting|40}} (can be boosted); {{Skillreq|Smithing|40}} (can be boosted); {{Skillreq|Mining|40}} (can be boosted); {{Skillreq|Magic|59}} (can be boosted). Matches all four claimed requirements."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-recommended"
+claim_hash = "b4a4560339"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full wikitext lines 52-59 under Recommended: teleports to Al Kharid, Falador, Ardougne, Varrock (line 53); charged Amulet of Glory (54); Lumbridge Explorer's Ring 1-4 (55); charged Combat Bracelet, monastery teleport to Boot (56); below 59 magic, more than 1 Wizard's Mind Bomb or more than 1 Magic Potion, 2 to 4 advised (57); Silverlight or Darklight after Shadow of the Storm (58); armour/weapons/food for Chronozon (59). Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "61d3dcd2be"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full wikitext lines 41-51: cooked shrimp, salmon, tuna, bass, swordfish; a pickaxe; 2 cut rubies; a ring mould; a necklace mould; 2 anti-poison potion; Normal Spell book and runes to cast all 4 elemental Blast spells at least once (13 air, 3 water, 4 earth, 5 fire, 4 death runes), blast spells must hit so bring extra (line 51). Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "e13674b020"
+result = "ok"
+detail = "wiki Family Crest revid 531819 (2011-05-22, before build 2011-05-23). Full wikitext line 64: 'Beware: This quest will take you into the wilderness'. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
