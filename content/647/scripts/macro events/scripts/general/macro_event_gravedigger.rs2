@@ -1,0 +1,489 @@
+// GRAVEDIGGER RANDOM EVENT (2011)
+//
+// 2011's Gravedigger (2011 wiki, Gravedigger, revid 535303, 18 May 2011;
+// "members = No"): "a gravedigger named Leo will immediately teleport the
+// player to an old graveyard that contains five open graves, each containing
+// a coffin." "First remove the five coffins from their graves. Inspecting the
+// coffins, identify what relates the items. Reading the gravestone shows an
+// item that matches items from one of the coffins. Place coffins in graves
+// that match to complete the random event." "After placing the coffins into
+// their corresponding graves, speak again with Leo. He will take a look at the
+// graves to ensure that they are correct. If they are not, he will tell the
+// player to take a look at them again. If they are correct Leo will thank the
+// player and teleport him back to the place from which he were teleported."
+// "you can use Leo's Mausoleum as a deposit box" (its Deposit is the deposit
+// box's, interface_bank/scripts/bank_deposit_box.rs2). "Very rarely, you can
+// start the event with all the graves already in the right spot." Random
+// events (revid 549062, 13 May 2011): "Leo the Gravedigger may appear and
+// quickly teleport the player into his graveyard ... Failing to place any
+// coffin in the right spot or doing nothing will result in being unable to
+// leave (check with Leo to see what is what)!"
+//
+// Cache 786: the graveyard is the fenced south-west 16x16 of map square 30_78
+// (zones 0-1 east, 0-1 north; Pinball's arena is the square's north-east).
+// Leo is npc 3508 macro_digger_hanz. Its five graves are locs
+// macro_digger_open_grave_coffin_1-5 (op Take-coffin) at 4,4 6,7 8,4 10,7
+// 12,4, each with its emptied form macro_digger_open_grave_empty_1-5; the
+// gravestones macro_digger_gravestone_1-5 (op Read) stand at 4,6 6,9 8,6 10,9
+// 12,6, and the 3x3 mausoleum (op Deposit) at 7,12. The coffins are objs
+// 7587-7591 macro_digger_coffin_object_1-5 (op Check); a coffin's view is
+// interface 141 gravedigger_macro2 (nine spinning items gd_1-9, spun by
+// clientscript 113 gravedigger_spin from their onload), a gravestone's
+// interface 143 gravedigger_macro3 (its carved stone,
+// grave_digger_profession). The carvings are objs 7614-7618 and the items
+// 7597-7613. Varp 696 macro_digger_var holds the graves' coffins
+// (macro_digger_grave_1-5) and the coffins' trades (macro_digger_coffin_1-5).
+//
+// The trades: RSBot's 2011-era solver (GraveDigger.java, 9 May 2010) matches
+// each carving to three items: the axe (7614) to the hatchet, knife and logs,
+// the cook's (7615) to the cake, chef's hat and kebab, the miner's (7616) to
+// the apron, nuggets and pickaxe, the spade (7617) to the dibber, seed potato
+// and secateurs, the vase (7618) to the bowl, plant pot and pot; the 2011
+// wiki's pictures name them Woodcutting, Cooking, Mining, Farming and
+// Crafting. It reads a coffin's items from 141's gd_1-9 and a carving from
+// 143's grave_digger_profession; Leo's Talk-to and his teleport out follow.
+//
+// Recordings: ueYla6_99uQ (uploaded 4 July 2010, 720p: Leo's lines, the game
+// messages, the scroll; no 2011 one with the chat box was found) and
+// d85-yXOKs-Y (19 February 2011: the same scroll, a coffin's view of bones, a
+// skull and three items, a gravestone's spinning carving, Leo before the
+// mausoleum).
+//
+// No source found, so kept as small as the sources allow (each is marked):
+// how Leo takes the player away (here he appears beside them and they are
+// teleported, as the Drill Demon), the chatheads' expressions, how many bones
+// and skulls fill a coffin, whether the gravestones' trades change between
+// events (here they are dealt anew with the coffins), what Leo says to a wrong
+// grave (here only his "Okay, let's have a look..."), and what a log out
+// keeps (here the event starts again). A coffin put in the bank through the
+// mausoleum cannot be buried; 2011's answer, no source shows: here a log out
+// starts the event again, and each start takes every coffin out of the
+// backpack and the bank.
+
+// Each player gets their own copy of the graveyard: its graves are locs that
+// change as coffins come and go. The copy's exit is the graveyard's own tile,
+// so a player who logs out in it comes back there, and logging in starts the
+// event again (gravedigger_login).
+[proc,macro_gravedigger_spawn]
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+p_delay(1);
+npc_del;
+%macro_event_target_coord = coord;
+~gravedigger_start;
+
+[proc,gravedigger_start]
+%macro_event = ^macro_gravedigger;
+~gravedigger_take_coffins;
+~gravedigger_deal;
+region_create(1, 2, 2);
+region_set(0, 0, 0, 0_30_78_0_0, 0);
+region_set(0, 1, 0, 0_30_78_8_0, 0);
+region_set(0, 0, 1, 0_30_78_0_8, 0);
+region_set(0, 1, 1, 0_30_78_8_8, 0);
+region_setexitcoord(0_30_78_8_10);
+// Recording ueYla6_99uQ @ 0:04: Leo before the mausoleum's door, the player a
+// step south of him.
+npc_add(region_getcoord(0, 8, 11), macro_digger_hanz, 0);
+npc_setmode(none);
+p_teleport(region_getcoord(0, 8, 10));
+p_delay(0);
+// 2011's lines: recording ueYla6_99uQ @ 0:02-0:16.
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>I'm so sorry to drag you away like that, but I need your help.");
+~chatplayer("<p,neutral>What do you want?");
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>I've put the wrong coffins into these graves.");
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>I need you to pick up the coffins and put them in the right graves.");
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>If you need to free up some space in your inventory, just store things in the mausoleum and I'll take them to the bank for you.");
+~chatplayer("<p,neutral>Okay, I'll get right on it.");
+~gravedigger_scroll;
+
+// The instructions (interface 220 messagescroll): ueYla6_99uQ @ 0:18.5 reads
+// them at 720p, d85-yXOKs-Y @ 0:00-0:35 (2011) has the same eight lines on
+// rows 4-11.
+[proc,gravedigger_scroll]
+if_settext(messagescroll:messcroll1, ^string_empty);
+if_settext(messagescroll:messcroll2, ^string_empty);
+if_settext(messagescroll:messcroll3, ^string_empty);
+if_settext(messagescroll:messcroll4, "You need to:");
+if_settext(messagescroll:messcroll5, "Pick up the coffins.");
+if_settext(messagescroll:messcroll6, "Check the body inside.");
+if_settext(messagescroll:messcroll7, "Find out where they need to be buried.");
+if_settext(messagescroll:messcroll8, "Put all five coffins in the correct graves.");
+if_settext(messagescroll:messcroll9, "Then talk to Leo to get a reward.");
+if_settext(messagescroll:messcroll10, "You can store items in the mausoleum if you need more");
+if_settext(messagescroll:messcroll11, "inventory space.");
+if_settext(messagescroll:messcroll12, ^string_empty);
+~messagescroll_open;
+
+// Whether the player is in the graveyard of map square 30_78 itself, where a
+// log out in the copy brings them back.
+[proc,gravedigger_in_graveyard]()(boolean)
+return(inzone(0_30_78_0_0, 0_30_78_15_15, coord));
+
+// A log out, or a world restart, in the graveyard: %macro_event is not saved
+// and the copy is gone, so the event starts again, from the dealing.
+[label,gravedigger_login]
+~gravedigger_start;
+
+// A new deal: each coffin a trade (1-5), each gravestone a trade, each grave a
+// coffin, all at random.
+[proc,gravedigger_deal]
+%macro_digger_var = 0;
+%macro_digger_var_4 = 0;
+// Each a shuffle: each place takes one of those left.
+def_int $taken = 0;
+def_int $pick;
+def_int $n = 1;
+while ($n <= 5) {
+    $pick = ~gravedigger_nth_unused($taken, add(random(sub(6, $n)), 1));
+    $taken = setbit($taken, $pick);
+    ~gravedigger_set_coffin_trade($n, $pick);
+    $n = add($n, 1);
+}
+$taken = 0;
+$n = 1;
+while ($n <= 5) {
+    $pick = ~gravedigger_nth_unused($taken, add(random(sub(6, $n)), 1));
+    $taken = setbit($taken, $pick);
+    ~gravedigger_set_stone_trade($n, $pick);
+    $n = add($n, 1);
+}
+$taken = 0;
+$n = 1;
+while ($n <= 5) {
+    $pick = ~gravedigger_nth_unused($taken, add(random(sub(6, $n)), 1));
+    $taken = setbit($taken, $pick);
+    ~gravedigger_set_grave($n, $pick);
+    $n = add($n, 1);
+}
+
+// The `$n`th (from 1) of 1-5 not in bit set `$taken`.
+[proc,gravedigger_nth_unused](int $taken, int $n)(int)
+def_int $i = 1;
+while ($i <= 5) {
+    if (testbit($taken, $i) = false) {
+        $n = sub($n, 1);
+        if ($n = 0) {
+            return($i);
+        }
+    }
+    $i = add($i, 1);
+}
+return(1);
+
+// Takes every coffin out of the backpack and the bank.
+[proc,gravedigger_take_coffins]
+def_int $n = 1;
+def_obj $coffin;
+while ($n <= 5) {
+    $coffin = ~gravedigger_coffin_obj($n);
+    inv_del(inv, $coffin, inv_total(inv, $coffin));
+    inv_del(bank, $coffin, inv_total(bank, $coffin));
+    $n = add($n, 1);
+}
+
+[proc,gravedigger_coffin_obj](int $n)(obj)
+switch_int ($n) {
+    case 1 : return(macro_digger_coffin_object_1);
+    case 2 : return(macro_digger_coffin_object_2);
+    case 3 : return(macro_digger_coffin_object_3);
+    case 4 : return(macro_digger_coffin_object_4);
+    case 5 : return(macro_digger_coffin_object_5);
+}
+return(null);
+
+// Which coffin (1-5) obj `$obj` is, or 0.
+[proc,gravedigger_coffin_of](obj $obj)(int)
+def_int $n = 1;
+while ($n <= 5) {
+    if ($obj = ~gravedigger_coffin_obj($n)) {
+        return($n);
+    }
+    $n = add($n, 1);
+}
+return(0);
+
+// Grave `$n`'s coffin (1-5), or 0 for none.
+[proc,gravedigger_grave](int $n)(int)
+switch_int ($n) {
+    case 1 : return(%macro_digger_grave_1);
+    case 2 : return(%macro_digger_grave_2);
+    case 3 : return(%macro_digger_grave_3);
+    case 4 : return(%macro_digger_grave_4);
+    case 5 : return(%macro_digger_grave_5);
+}
+return(0);
+
+[proc,gravedigger_set_grave](int $n, int $coffin)
+switch_int ($n) {
+    case 1 : %macro_digger_grave_1 = $coffin;
+    case 2 : %macro_digger_grave_2 = $coffin;
+    case 3 : %macro_digger_grave_3 = $coffin;
+    case 4 : %macro_digger_grave_4 = $coffin;
+    case 5 : %macro_digger_grave_5 = $coffin;
+}
+
+// Coffin `$n`'s trade (1 woodcutting, 2 cooking, 3 mining, 4 farming, 5
+// crafting).
+[proc,gravedigger_coffin_trade](int $n)(int)
+switch_int ($n) {
+    case 1 : return(%macro_digger_coffin_1);
+    case 2 : return(%macro_digger_coffin_2);
+    case 3 : return(%macro_digger_coffin_3);
+    case 4 : return(%macro_digger_coffin_4);
+    case 5 : return(%macro_digger_coffin_5);
+}
+return(0);
+
+[proc,gravedigger_set_coffin_trade](int $n, int $trade)
+switch_int ($n) {
+    case 1 : %macro_digger_coffin_1 = $trade;
+    case 2 : %macro_digger_coffin_2 = $trade;
+    case 3 : %macro_digger_coffin_3 = $trade;
+    case 4 : %macro_digger_coffin_4 = $trade;
+    case 5 : %macro_digger_coffin_5 = $trade;
+}
+
+// Gravestone `$n`'s trade. The cache has no varbit for it: bits 5-19 of varp
+// 699 macro_digger_var_4, past its varbits' (0-4), three bits each.
+[proc,gravedigger_stone_trade](int $n)(int)
+def_int $low = add(5, multiply(sub($n, 1), 3));
+return(getbit_range(%macro_digger_var_4, $low, add($low, 2)));
+
+[proc,gravedigger_set_stone_trade](int $n, int $trade)
+def_int $low = add(5, multiply(sub($n, 1), 3));
+%macro_digger_var_4 = setbit_range_toint(%macro_digger_var_4, $trade, $low, add($low, 2));
+
+// Trade `$trade`'s carving.
+[proc,gravedigger_carving](int $trade)(obj)
+switch_int ($trade) {
+    case 1 : return(macro_digger_stoneaxe);
+    case 2 : return(macro_digger_stonecook);
+    case 3 : return(macro_digger_stonemine);
+    case 4 : return(macro_digger_stonespade);
+    case 5 : return(macro_digger_stonevase);
+}
+return(null);
+
+// Trade `$trade`'s item `$i` (1-3).
+[proc,gravedigger_trade_item](int $trade, int $i)(obj)
+switch_int (add(multiply($trade, 10), $i)) {
+    case 11 : return(macro_digger_hatchet);
+    case 12 : return(macro_digger_knife);
+    case 13 : return(macro_digger_woodlogs);
+    case 21 : return(macro_digger_cake);
+    case 22 : return(macro_digger_chefshat);
+    case 23 : return(macro_digger_kebab);
+    case 31 : return(macro_digger_apron);
+    case 32 : return(macro_digger_nuggets);
+    case 33 : return(macro_digger_pick_axe);
+    case 41 : return(macro_digger_dibber);
+    case 42 : return(macro_digger_potato_seeded);
+    case 43 : return(macro_digger_secateurs);
+    case 51 : return(macro_digger_bowl_empty);
+    case 52 : return(macro_digger_plant_pot_empty);
+    case 53 : return(macro_digger_pot_empty);
+}
+return(null);
+
+// Grave `$n`'s locs: with a coffin, and empty.
+[proc,gravedigger_grave_loc](int $n)(loc)
+switch_int ($n) {
+    case 1 : return(macro_digger_open_grave_coffin_1);
+    case 2 : return(macro_digger_open_grave_coffin_2);
+    case 3 : return(macro_digger_open_grave_coffin_3);
+    case 4 : return(macro_digger_open_grave_coffin_4);
+    case 5 : return(macro_digger_open_grave_coffin_5);
+}
+return(null);
+
+[proc,gravedigger_empty_loc](int $n)(loc)
+switch_int ($n) {
+    case 1 : return(macro_digger_open_grave_empty_1);
+    case 2 : return(macro_digger_open_grave_empty_2);
+    case 3 : return(macro_digger_open_grave_empty_3);
+    case 4 : return(macro_digger_open_grave_empty_4);
+    case 5 : return(macro_digger_open_grave_empty_5);
+}
+return(null);
+
+// Take-coffin. 2011's message: ueYla6_99uQ; the action "resembles that of
+// burying bones" (the 2011 wiki) and RSBot waits on the player's seq 827
+// (human_pickupfloor), as burying bones plays.
+[oploc1,macro_digger_open_grave_coffin_1] @gravedigger_take(1);
+[oploc1,macro_digger_open_grave_coffin_2] @gravedigger_take(2);
+[oploc1,macro_digger_open_grave_coffin_3] @gravedigger_take(3);
+[oploc1,macro_digger_open_grave_coffin_4] @gravedigger_take(4);
+[oploc1,macro_digger_open_grave_coffin_5] @gravedigger_take(5);
+
+[label,gravedigger_take](int $n)
+def_int $coffin = ~gravedigger_grave($n);
+if (%macro_event ! ^macro_gravedigger | $coffin = 0) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+anim(human_pickupfloor, 0);
+inv_add(inv, ~gravedigger_coffin_obj($coffin), 1);
+~gravedigger_set_grave($n, 0);
+loc_change(~gravedigger_empty_loc($n), ^gravedigger_loc_duration);
+mes("You take the coffin from the grave.");
+
+// A coffin used on an empty grave. 2011's message: ueYla6_99uQ. Any other
+// item: "If the player attempts to bury an item from his inventory in a grave,
+// he/she receives the message: "Burying that here would be very silly.""
+// (the 2011 wiki).
+[oplocu,macro_digger_open_grave_empty_1] @gravedigger_bury(1, last_useitem);
+[oplocu,macro_digger_open_grave_empty_2] @gravedigger_bury(2, last_useitem);
+[oplocu,macro_digger_open_grave_empty_3] @gravedigger_bury(3, last_useitem);
+[oplocu,macro_digger_open_grave_empty_4] @gravedigger_bury(4, last_useitem);
+[oplocu,macro_digger_open_grave_empty_5] @gravedigger_bury(5, last_useitem);
+
+[label,gravedigger_bury](int $n, obj $item)
+def_int $coffin = ~gravedigger_coffin_of($item);
+if ($coffin = 0) {
+    mes("Burying that here would be very silly.");
+    return;
+}
+if (%macro_event ! ^macro_gravedigger | ~gravedigger_grave($n) ! 0) {
+    return;
+}
+anim(human_pickupfloor, 0);
+inv_del(inv, $item, 1);
+~gravedigger_set_grave($n, $coffin);
+loc_change(~gravedigger_grave_loc($n), ^gravedigger_loc_duration);
+mes("You put the coffin into the grave.");
+
+[oplocu,macro_digger_open_grave_coffin_1] @gravedigger_bury_full(last_useitem);
+[oplocu,macro_digger_open_grave_coffin_2] @gravedigger_bury_full(last_useitem);
+[oplocu,macro_digger_open_grave_coffin_3] @gravedigger_bury_full(last_useitem);
+[oplocu,macro_digger_open_grave_coffin_4] @gravedigger_bury_full(last_useitem);
+[oplocu,macro_digger_open_grave_coffin_5] @gravedigger_bury_full(last_useitem);
+
+// A grave with its coffin: an item is as silly to bury there; a coffin, no
+// source shows (here nothing happens).
+[label,gravedigger_bury_full](obj $item)
+if (~gravedigger_coffin_of($item) = 0) {
+    mes("Burying that here would be very silly.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+// Read: 2011's message, ueYla6_99uQ; the carving spins (143's onload).
+[oploc1,macro_digger_gravestone_1] @gravedigger_read(1);
+[oploc1,macro_digger_gravestone_2] @gravedigger_read(2);
+[oploc1,macro_digger_gravestone_3] @gravedigger_read(3);
+[oploc1,macro_digger_gravestone_4] @gravedigger_read(4);
+[oploc1,macro_digger_gravestone_5] @gravedigger_read(5);
+
+[label,gravedigger_read](int $n)
+if (%macro_event ! ^macro_gravedigger) {
+    return;
+}
+mes("You look at the gravestone.");
+if_openmain(gravedigger_macro3);
+if_setobject(gravedigger_macro3:grave_digger_profession, ~gravedigger_carving(~gravedigger_stone_trade($n)), 1);
+
+// Check: the coffin's nine places, its trade's three items among bones and
+// skulls (d85-yXOKs-Y @ 1:40-2:30), each in a place at random.
+[opheld1,macro_digger_coffin_object_1] @gravedigger_check(1);
+[opheld1,macro_digger_coffin_object_2] @gravedigger_check(2);
+[opheld1,macro_digger_coffin_object_3] @gravedigger_check(3);
+[opheld1,macro_digger_coffin_object_4] @gravedigger_check(4);
+[opheld1,macro_digger_coffin_object_5] @gravedigger_check(5);
+
+[label,gravedigger_check](int $n)
+def_int $trade = ~gravedigger_coffin_trade($n);
+if ($trade = 0) {
+    return;
+}
+if_openmain(gravedigger_macro2);
+// The three places of its items.
+def_int $places = 0;
+def_int $i = 1;
+def_int $place;
+while ($i <= 3) {
+    $place = random(9);
+    while (testbit($places, $place) = true) {
+        $place = random(9);
+    }
+    $places = setbit($places, $place);
+    $i = add($i, 1);
+}
+$i = 1;
+$place = 0;
+def_obj $item;
+while ($place < 9) {
+    if (testbit($places, $place) = true) {
+        $item = ~gravedigger_trade_item($trade, $i);
+        $i = add($i, 1);
+    } else if (random(2) = 0) {
+        $item = macro_digger_bones;
+    } else {
+        $item = macro_digger_skull;
+    }
+    if_setobject(~gravedigger_place_com($place), $item, 1);
+    $place = add($place, 1);
+}
+
+[proc,gravedigger_place_com](int $place)(component)
+switch_int ($place) {
+    case 0 : return(gravedigger_macro2:gd_1);
+    case 1 : return(gravedigger_macro2:gd_2);
+    case 2 : return(gravedigger_macro2:gd_3);
+    case 3 : return(gravedigger_macro2:gd_4);
+    case 4 : return(gravedigger_macro2:gd_5);
+    case 5 : return(gravedigger_macro2:gd_6);
+    case 6 : return(gravedigger_macro2:gd_7);
+    case 7 : return(gravedigger_macro2:gd_8);
+    case 8 : return(gravedigger_macro2:gd_9);
+}
+return(null);
+
+// Talk-to: Leo looks at the graves. 2011's lines: ueYla6_99uQ @ 1:58-2:09,
+// then home with "You've received a random event gift!".
+[opnpc1,macro_digger_hanz]
+if (%macro_event ! ^macro_gravedigger) {
+    return;
+}
+~chatplayer("<p,neutral>How am I getting on?");
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>Okay, let's have a look...");
+if (~gravedigger_all_right = false) {
+    // "he will tell the player to take a look at them again" (the 2011
+    // wiki): his words, no source shows.
+    return;
+}
+~chatnpc_specific(nc_name(macro_digger_hanz), macro_digger_hanz, "<p,neutral>Wonderful! That's taken care of all of them.");
+~macro_return_teleport;
+%macro_digger_var = 0;
+%macro_digger_var_4 = 0;
+~macro_events_varps_reset;
+~macro_event_give_gift(^macro_gravedigger);
+
+// Whether each grave holds a coffin of its gravestone's trade.
+[proc,gravedigger_all_right]()(boolean)
+def_int $n = 1;
+def_int $coffin;
+while ($n <= 5) {
+    $coffin = ~gravedigger_grave($n);
+    if ($coffin = 0) {
+        return(false);
+    }
+    if (~gravedigger_coffin_trade($coffin) ! ~gravedigger_stone_trade($n)) {
+        return(false);
+    }
+    $n = add($n, 1);
+}
+return(true);
+
+// "Players who use an axe on one of the dead trees will receive the message
+// "You don't need any wood. What are you planning on doing, making them a
+// fresh coffin?"" (the 2011 wiki). An axe: an obj with a woodcutting seq.
+[oplocu,macro_digger_tree]
+if (oc_param(last_useitem, woodcutting_anim) ! null) {
+    mes("You don't need any wood. What are you planning on doing, making them a fresh coffin?");
+    return;
+}
+mes("Nothing interesting happens.");
