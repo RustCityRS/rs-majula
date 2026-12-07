@@ -1,5 +1,12 @@
 [proc,cc_open_interface]()
 %character_part = 1;
+// 2011's design screen has two pages: Select Style, which shows Continue alone, then Customise
+// Character, which shows Back and Confirm (8jKH_7To46o 2011-05-11 @0:10-0:55 and Qh_-AMJpVd0
+// 2011-05-10 @0:45-2:39). Cache 786's clientscripts (playerdesign4_switchpage, cs2 387 and 2741)
+// hide Confirm on page 0 when varbit 8246 (character_creation_multipage) is set; the screen
+// opens on page 0.
+%character_creation_multipage = 1;
+%character_creation_page = 0;
 
 def_int $hair_count = enum_getoutputcount(enum_3304);
 def_int $hair_index = random($hair_count);
@@ -73,6 +80,8 @@ if_setevents(playerdesign4:menu, 0, 200, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(playerdesign4:colours, 0, 200, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(playerdesign4:colour_set, 0, 0, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(playerdesign4:confirm, 0, 0, ^if_op1, 0, 0, ^false, ^false)
+if_setevents(playerdesign4:com_115, 0, 0, ^if_op1, 0, 0, false, false)
+if_setevents(playerdesign4:back, 0, 0, ^if_op1, 0, 0, false, false)
 if_setevents(playerdesign4:male, 0, 0, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(playerdesign4:female, 0, 0, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(playerdesign4:skin, 0, 0, ^if_op1, 0, 0, ^false, ^false)
