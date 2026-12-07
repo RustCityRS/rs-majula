@@ -1,0 +1,90 @@
+// 289's duel_arena_finish.rs2 on 2011: a death in the arena ends the duel, the
+// winner gets 2011's win screen (interface_633 for a friendly duel,
+// interface_634 with the spoils for a staked one), and both are taken back to
+// the lobby with everything restored (the 2011 wiki's Duel Arena, revid
+// 529635: "players are transported back to the building beside the arena and
+// all the stats are healed, along with fully recharged running energy (poison
+// and stat-reducing effects are negated as well)", and ranged ammunition
+// that fell is "automatically returned").
+[label,player_death_duel]
+if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
+    %duelstatus = ^duelstatus_lost;
+    ~player_death;
+    // 647's player_death leaves %death set for the death screen, which a duel death skips.
+    %death = ^false;
+
+    ~combat_clearqueue;
+    clearqueue(duel_finish);
+    queue(duel_finish, 0, 0);
+
+    if (%duelstatus = ^duelstatus_lost & .finduid(%duel2accept) = true) {
+        session_log(^log_moderator, "Lost a duel against <.name>");
+        .if_close;
+        .%duelstatus = ^duelstatus_victory;
+        both_moveinv(dueloffer, duelwinnings);
+        .clearqueue(duel_finish);
+        .queue(duel_finish, 0, 0);
+    }
+    // ur able to get double mes if opponent kills u with knives: https://youtu.be/KRDZJKa1whI?list=PLn23LiLYLb1bQ7Hwp77KoNBjKvpZQTfJT&t=12
+    ~music_jingle(death2);
+}
+mes("Oh dear, you are dead!"); // 647's death.rs2: the wording 2011 has
+
+[queue,duel_finish]
+if (.finduid(%duel2accept) = true) {
+    if (%duelstatus = ^duelstatus_victory) {
+        mes("Well done! You have defeated <.displayname>!");
+        session_log(^log_moderator, "Won a duel against <.name>");
+        ~duel_adjust_scoreboard(displayname, ~player_combat_level, .displayname, ~.player_combat_level);
+        ~duel_reset_all;
+        ~duel_spoils(.displayname, ~.player_combat_level);
+        return;
+    } else if (%duelstatus = ^duelstatus_opponent_resigned) {
+        mes("Well done! <.displayname> resigned!"); // 2006
+        session_log(^log_moderator, "Won a duel by forfeit against <.name>");
+        ~duel_adjust_scoreboard(displayname, ~player_combat_level, .displayname, ~.player_combat_level);
+        ~duel_reset_all;
+        ~duel_spoils(.displayname, ~.player_combat_level);
+        return;
+    }
+}
+if (%duelstatus = ^duelstatus_lost) {
+    ~duel_reset_all;
+}
+
+// 2011's win screens show the beaten player's name (varcstr 1793) and combat
+// level; the staked one lists the spoils (inv 136) and its button reads "Claim!".
+[proc,duel_spoils](string $loser, int $loser_level)
+~music_jingle("duel win2");
+%varclient_1793 = $loser;
+~moveallinv(dueloffer, inv);
+if (%varplayerbit_4157 = ^duel_type_staked) {
+    if_settext(interface_634:duel_level, tostring($loser_level));
+    inv_transmit(duelwinnings, interface_634:spoils);
+    if_openmain(interface_634);
+    runclientscript("interface_inv_init_big(interface_634:spoils, duelwinnings, 3, 3, 0, null, \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\")");
+} else {
+    if_settext(interface_633:duel_level, tostring($loser_level));
+    if_openmain(interface_633);
+}
+
+// The loser logged out, so there is no one left to name: the logout hands the
+// name over in varclient 1793 and the combat level in the queue's argument.
+[queue,duel_win_by_logout](int $loser_level)
+mes("Well done! <%varclient_1793> resigned!"); // 2006's forfeit line, as duel_finish's
+session_log(^log_moderator, "Won a duel by the other logging out");
+~duel_reset_all;
+~duel_spoils(%varclient_1793, $loser_level);
+
+[if_button,interface_633:duel_claim] if_close;
+[if_button,interface_633:com_25] if_close;
+[if_button,interface_634:duel_claim] if_close;
+[if_button,interface_634:com_26] if_close;
+
+[if_close,interface_634]
+inv_stoptransmit(interface_634:spoils);
+if (~moveallinv_itemspace(duelwinnings, inv) = false) {
+    inv_dropall(duelwinnings, coord, ^lootdrop_duration);
+    return;
+}
+~moveallinv(duelwinnings, inv);
