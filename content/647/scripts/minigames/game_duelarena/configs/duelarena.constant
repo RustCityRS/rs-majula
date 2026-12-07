@@ -1,7 +1,10 @@
+// dueloptions' bits, as 2011's client reads them (cache 786: varbits
+// 4159-4169 and 4275 for the rules, duelwornoptions, bits 14-27, for the worn
+// slots a duel can lock: one bit per wearpos). 289's no_weapons, no_armour and
+// no_jewelry (bits 2, 3 and 11) have no 2011 varbit: 2011 locks the slots one
+// by one.
 ^no_forfeit = 0
 ^no_movement = 1
-^no_weapons = 2
-^no_armour = 3
 ^no_ranged = 4
 ^no_melee = 5
 ^no_magic = 6
@@ -9,9 +12,16 @@
 ^no_food = 8
 ^no_prayer = 9
 ^obstacles = 10
-^no_jewelry = 11
 ^flower_power = 12
 ^no_specs = 13
+^duel_worn_bits = 14
+^summoning = 28
+
+// varplayerbit_4157 (varp 283, bits 26-29): 2011's duel2_select_type reads 1
+// as Friendly Duel and 2 as Staked Duel.
+^duel_type_none = 0
+^duel_type_friendly = 1
+^duel_type_staked = 2
 
 ^north_camera = 0
 ^south_camera = 1

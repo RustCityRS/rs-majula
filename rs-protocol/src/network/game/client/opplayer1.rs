@@ -1,4 +1,8 @@
+#[cfg(since_530)]
+use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
+#[cfg(since_530)]
+use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
@@ -35,5 +39,32 @@ impl ClientProtMessage for OpPlayer1 {
         #[cfg(since_742)]
         let (ctrl, pid) = (buf.g1() != 0, buf.g2_alt1());
         OpPlayer1 { pid, ctrl }
+    }
+}
+
+#[cfg(all(since_530, before_647))]
+impl ClientProtEncode for OpPlayer1 {
+    const PROT: ClientProt = ClientProt::OpPlayer1;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.pid);
+    }
+}
+
+#[cfg(since_647)]
+impl ClientProtEncode for OpPlayer1 {
+    const PROT: ClientProt = ClientProt::OpPlayer1;
+
+    fn encode(&self, buf: &mut Packet) {
+        #[cfg(before_742)]
+        {
+            buf.p1_alt1(self.ctrl as u8);
+            buf.p2_alt2(self.pid);
+        }
+        #[cfg(since_742)]
+        {
+            buf.p1(self.ctrl as u8);
+            buf.p2_alt1(self.pid);
+        }
     }
 }
