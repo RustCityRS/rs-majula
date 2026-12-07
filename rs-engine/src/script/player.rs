@@ -1211,8 +1211,7 @@ impl ScriptPlayer for ActivePlayer {
         count: i32,
         price: i32,
     ) -> bool {
-        let seq = engine().date_millis();
-        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price, seq)
+        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price)
     }
 
     #[cfg(all(since_647, before_742))]

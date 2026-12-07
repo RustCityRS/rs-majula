@@ -1650,6 +1650,8 @@ mod client_decode_tests {
             stockmarket: Default::default(),
             #[cfg(all(since_647, before_742))]
             stockmarket_save: false,
+            #[cfg(all(since_647, before_742))]
+            stockmarket_book: Default::default(),
             #[cfg(since_647)]
             count_prompt_tick: None,
         }

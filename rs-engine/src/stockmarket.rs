@@ -6,24 +6,31 @@
 //!
 //! The database is the one book every world shares, as 2011's one Grand
 //! Exchange served every world. A player's slots are read with their save
-//! when they log in and kept on them while they play here. They are written
-//! with their save, in its transaction and under its claim on the player's
-//! session, so only the world that holds a player ever writes their slots.
-//! A change to a slot or its box saves the player on the next tick.
+//! when they log in. While they play, what they do to their slots (place,
+//! abort, collect) is a numbered step, sent with their next save; the
+//! database applies each step once, trades new offers against the book, and
+//! answers with its copy of the slots (`rs_db::stockbook`). Another world's
+//! trade with one of their offers reaches this world as a Postgres NOTIFY,
+//! and the database's new copy follows. The player sees the database's copy
+//! with their own unapplied steps on top ([`StockBook::shown`]). A world
+//! without a database keeps its own book ([`LocalBook`]) under the same
+//! rules.
 //!
 //! While a player is online, their collection boxes are ordinary invs that
-//! scripts change; each tick's changes are copied back to their slots. The
+//! scripts take from; each tick's takes become steps. The
 //! client learns a slot's offer from UPDATE_STOCKMARKET_SLOT: all six at
 //! login and on a reconnect, and a slot whenever it changes.
 
 use crate::active_player::ActivePlayer;
 use crate::core::Engine;
-use rs_db::StockmarketSlot;
+use rs_db::stockbook::{self, Applied};
+use rs_db::{StockmarketOp, StockmarketSlot, StockmarketState};
 use rs_inv::{Inventory, StackMode};
 use rs_io::Packet;
 use rs_pack::cache::CacheStore;
 use rs_protocol::network::game::server::update_stockmarket_slot::UpdateStockmarketSlot;
 use rs_ver::TypeId;
+use rustc_hash::FxHashMap;
 use std::sync::OnceLock;
 
 /// Offer slots per player: the client's `SetMemberRank.offers` has six.
@@ -93,7 +100,7 @@ impl StockSlot {
         }
     }
 
-    fn to_row(self, slot: usize) -> StockmarketSlot {
+    pub(crate) fn to_row(self, slot: usize) -> StockmarketSlot {
         let o = self.offer.unwrap_or_default();
         StockmarketSlot {
             slot: slot as i16,
@@ -114,6 +121,7 @@ impl StockSlot {
                 .iter()
                 .map(|c| c.map_or(0, |(_, count)| count))
                 .collect(),
+            rev: 0,
         }
     }
 
@@ -162,9 +170,14 @@ pub fn from_rows(rows: &[StockmarketSlot]) -> [StockSlot; SLOTS] {
     slots
 }
 
-/// Writes the slots that hold something to a `.sav` file (v11): a count,
-/// then [`SAV_STOCKMARKET_SLOT_BYTES`](crate::save::SAV_STOCKMARKET_SLOT_BYTES) per slot.
-pub fn write_binary(sav: &mut Packet, slots: &[StockSlot; SLOTS]) {
+/// Writes a player's book to a `.sav` file. v11: the book's copy of the
+/// slots that hold something, a count then
+/// [`SAV_STOCKMARKET_SLOT_BYTES`](crate::save::SAV_STOCKMARKET_SLOT_BYTES)
+/// each. v12: then the book's `op_seq` and `rev`, and the steps it has not
+/// applied, a count then
+/// [`SAV_STOCKMARKET_OP_BYTES`](crate::save::SAV_STOCKMARKET_OP_BYTES) each.
+pub fn write_binary(sav: &mut Packet, book: &StockBook) {
+    let slots = from_rows(&book.state.slots);
     let held: Vec<(usize, &StockSlot)> = slots
         .iter()
         .enumerate()
@@ -187,10 +200,34 @@ pub fn write_binary(sav: &mut Packet, slots: &[StockSlot; SLOTS]) {
             sav.p4(count);
         }
     }
+    sav.p8(book.state.op_seq);
+    sav.p8(book.state.rev);
+    sav.p2(book.ops.len() as u16);
+    for (n, op) in &book.ops {
+        let (kind, slot, sell, obj, count, price) = match *op {
+            StockmarketOp::Place {
+                slot,
+                sell,
+                obj,
+                count,
+                price,
+            } => (0, slot, sell, obj, count, price),
+            StockmarketOp::Abort { slot } => (1, slot, false, 0, 0, 0),
+            StockmarketOp::Take { slot, obj, count } => (2, slot, false, obj, count, 0),
+        };
+        sav.p8(*n);
+        sav.p1(kind);
+        sav.p1(slot as u8);
+        sav.p1(sell as u8);
+        sav.p4(obj);
+        sav.p4(count);
+        sav.p4(price);
+    }
 }
 
-/// Reads what [`write_binary`] wrote.
-pub fn read_binary(sav: &mut Packet) -> [StockSlot; SLOTS] {
+/// Reads what [`write_binary`] wrote in a `.sav` of `version`. A v11 file's
+/// slots were the player's whole truth then, and its book has no steps.
+pub fn read_binary(sav: &mut Packet, version: u16) -> StockBook {
     let mut slots = [StockSlot::default(); SLOTS];
     for _ in 0..sav.g1() {
         let i = sav.g1() as usize;
@@ -218,7 +255,41 @@ pub fn read_binary(sav: &mut Packet) -> [StockSlot; SLOTS] {
             };
         }
     }
-    slots
+    let mut state = StockmarketState {
+        slots: to_rows(&slots),
+        ..Default::default()
+    };
+    let mut ops = Vec::new();
+    if version >= 12 {
+        state.op_seq = sav.g8s();
+        state.rev = sav.g8s();
+        for _ in 0..sav.g2() {
+            let n = sav.g8s();
+            let (kind, slot, sell) = (sav.g1(), sav.g1() as i16, sav.g1() != 0);
+            let (obj, count, price) = (sav.g4s(), sav.g4s(), sav.g4s());
+            let op = match kind {
+                0 => StockmarketOp::Place {
+                    slot,
+                    sell,
+                    obj,
+                    count,
+                    price,
+                },
+                1 => StockmarketOp::Abort { slot },
+                _ => StockmarketOp::Take { slot, obj, count },
+            };
+            ops.push((n, op));
+        }
+    }
+    let last_op = ops
+        .last()
+        .map_or(state.op_seq, |(n, _)| *n)
+        .max(state.op_seq);
+    StockBook {
+        state,
+        ops,
+        last_op,
+    }
 }
 
 /// The six collection-box invs, slot by slot: each one's id and size.
@@ -232,22 +303,6 @@ pub fn collect_invs(cache: &CacheStore) -> &'static [Option<(TypeId, usize)>; SL
                 .map(|inv| (inv.id, inv.size as usize))
         })
     })
-}
-
-/// Adds `n` of `obj` to collection box `collect`: onto its stack of `obj`,
-/// else into an empty space. Returns `false` if it has no room.
-fn put(collect: &mut [Option<(u16, i32)>; COLLECT], obj: u16, n: i32) -> bool {
-    if let Some((_, count)) = collect.iter_mut().flatten().find(|(o, _)| *o == obj) {
-        *count = count.saturating_add(n);
-        return true;
-    }
-    match collect.iter_mut().find(|space| space.is_none()) {
-        Some(space) => {
-            *space = Some((obj, n));
-            true
-        }
-        None => false,
-    }
 }
 
 /// Fills `inv` with collection box `collect`.
@@ -271,6 +326,100 @@ fn read(inv: &Inventory) -> [Option<(u16, i32)>; COLLECT] {
             .filter(|item| item.num > 0)
             .map(|item| (item.obj.g2(), item.num.min(i32::MAX as u32) as i32))
     })
+}
+
+/// What this world knows of a player's slots: the book's copy, the newest
+/// it has been told about, and the player's steps the book has not applied
+/// yet. The player sees the two together ([`StockBook::shown`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct StockBook {
+    pub state: StockmarketState,
+    /// Numbered steps, oldest first.
+    pub ops: Vec<(i64, StockmarketOp)>,
+    /// The number of the player's last step.
+    pub last_op: i64,
+}
+
+impl StockBook {
+    /// The book's copy as `state` (at login).
+    pub fn new(state: StockmarketState) -> Self {
+        let last_op = state.op_seq;
+        Self {
+            state,
+            ops: Vec::new(),
+            last_op,
+        }
+    }
+
+    /// The slots as the player sees them: the book's copy with their steps
+    /// on top. A placed offer shows as being submitted until the book has
+    /// it. An abort shows once the book has applied it, with what the book
+    /// gives back: a box never shows more than the book holds, so nothing
+    /// can be collected twice.
+    pub fn shown(&self) -> [StockSlot; SLOTS] {
+        let mut rows = self.state.slots.clone();
+        for (_, op) in &self.ops {
+            if matches!(op, StockmarketOp::Abort { .. }) {
+                continue;
+            }
+            if stockbook::apply(&mut rows, op, coins(), 0) == Applied::Placed
+                && let Some(row) = rows.iter_mut().find(|r| r.slot == op.slot())
+            {
+                row.state = stockbook::status::ADDING | (row.state & stockbook::SELL);
+            }
+        }
+        from_rows(&rows)
+    }
+
+    /// Numbers `op` and keeps it until the book applies it.
+    fn step(&mut self, op: StockmarketOp) {
+        self.last_op += 1;
+        self.ops.push((self.last_op, op));
+    }
+
+    /// Takes `state` if it is newer than the copy held, slot by slot, and
+    /// drops the steps it has applied. Returns whether anything changed.
+    pub fn take(&mut self, state: StockmarketState) -> bool {
+        let newer = state.newer_than(&self.state);
+        if state.rev > self.state.rev {
+            self.state = state;
+        } else if let Some(newer) = &newer {
+            for &slot in newer {
+                self.state.slots.retain(|s| s.slot != slot);
+                if let Some(row) = state.slots.iter().find(|s| s.slot == slot) {
+                    self.state.slots.push(row.clone());
+                }
+            }
+            self.state.slots.sort_by_key(|s| s.slot);
+        }
+        // The steps the copy held now has applied are in it.
+        let applied = self.state.op_seq;
+        let pending = self.ops.len();
+        self.ops.retain(|(n, _)| *n > applied);
+        self.last_op = self.last_op.max(applied);
+        newer.is_some() || self.ops.len() != pending
+    }
+}
+
+/// The coins obj, which trades and refunds pay in (set from the cache when
+/// the engine starts: [`set_coins`]).
+static COINS: OnceLock<i32> = OnceLock::new();
+
+/// Records the coins obj.
+pub fn set_coins(cache: &CacheStore) {
+    if let Some(obj) = cache.objs.get_by_debugname("coins") {
+        set_coins_obj(obj.id.g2().into());
+    }
+}
+
+/// Records `obj` as the coins obj (once; later calls change nothing).
+pub fn set_coins_obj(obj: i32) {
+    let _ = COINS.set(obj);
+}
+
+/// The coins obj.
+pub fn coins() -> i32 {
+    COINS.get().copied().unwrap_or(-1)
 }
 
 impl ActivePlayer {
@@ -301,12 +450,35 @@ impl ActivePlayer {
         }
     }
 
+    /// Shows the slots that the book's copy or a step changed. What scripts
+    /// took from the boxes since they were last shown becomes steps first,
+    /// as a box shown again is filled again.
+    fn stockmarket_refresh(&mut self, invs: &[Option<(TypeId, usize)>; SLOTS]) {
+        for op in self.stockmarket_box_takes(invs) {
+            self.stockmarket_book.step(op);
+            self.stockmarket_save = true;
+        }
+        let shown = self.stockmarket_book.shown();
+        for (i, slot) in shown.iter().enumerate() {
+            if *slot != self.stockmarket[i] {
+                self.stockmarket[i] = *slot;
+                self.stockmarket_show_slot(i, slot, invs[i]);
+            }
+        }
+    }
+
+    /// A step on the player's slots: kept until the book applies it, and
+    /// sent with a save on the next tick.
+    fn stockmarket_step(&mut self, op: StockmarketOp) {
+        self.stockmarket_book.step(op);
+        self.stockmarket_save = true;
+        self.stockmarket_refresh(collect_invs(crate::core::engine().cache));
+    }
+
     /// Places an offer in slot `slot`, `count` of `obj` at `price` gp each,
-    /// to buy or to `sell`, placed at `seq` (the world's clock in ms: the
-    /// earlier offer trades first). The slot must be empty: no offer and
-    /// nothing to collect. It shows as being submitted (status 1, "Submitting..."
-    /// in 2011's window) until the next tick, when it trades (see
-    /// [`Engine::stockmarket_submit`]). Returns whether it was placed.
+    /// to buy or to `sell`. The slot must be empty: no offer and nothing to
+    /// collect. It shows as being submitted ("Submitting offer..." in 2011's
+    /// window) until the book has it. Returns whether it was placed.
     pub(crate) fn stockmarket_place_offer(
         &mut self,
         slot: usize,
@@ -314,92 +486,228 @@ impl ActivePlayer {
         obj: u16,
         count: i32,
         price: i32,
-        seq: i64,
     ) -> bool {
-        let invs = collect_invs(crate::core::engine().cache);
-        let Some(now) = self.stockmarket_now(invs).get(slot).copied() else {
-            return false;
-        };
-        if !now.is_empty() {
+        if !self.stockmarket.get(slot).is_some_and(StockSlot::is_empty) {
             return false;
         }
-        let value = StockSlot {
-            offer: Some(StockOffer {
-                state: status::ADDING | if sell { SELL } else { 0 },
-                obj,
-                price,
-                count,
-                completed_count: 0,
-                completed_gold: 0,
-                seq: seq.max(0) as u64,
-            }),
-            collect: [None; COLLECT],
-        };
-        self.stockmarket_set(slot, value, invs);
+        self.stockmarket_step(StockmarketOp::Place {
+            slot: slot as i16,
+            sell,
+            obj: obj.into(),
+            count,
+            price,
+        });
         true
     }
 
-    /// Aborts the offer in slot `slot`: it is finished, and what it has not
-    /// traded goes to its collection box. A sell gets back its unsold objs;
-    /// a buy the coins held for the objs it has not bought, `price` each
-    /// (the change on a trade at a lower price is returned when the trade
-    /// is made). Returns `false` if the slot has no offer still trading.
+    /// Aborts the offer in slot `slot`: once the book has applied it, the
+    /// offer is finished and what it has not traded is in its box. Returns
+    /// `false` if the slot has no offer still trading, or one already being
+    /// aborted.
     pub(crate) fn stockmarket_abort_offer(&mut self, slot: usize) -> bool {
-        let cache = crate::core::engine().cache;
-        let invs = collect_invs(cache);
-        let Some(mut value) = self.stockmarket_now(invs).get(slot).copied() else {
-            return false;
-        };
-        let Some(mut offer) = value.offer else {
-            return false;
-        };
-        if offer.state & 7 == status::FINISHED {
-            return false;
-        }
-        let left = (offer.count - offer.completed_count).max(0);
-        let back = if offer.state & SELL == SELL {
-            Some((offer.obj, left))
-        } else {
-            let coins = cache.objs.get_by_debugname("coins").map(|o| o.id.g2());
-            let gold = (left as i64 * offer.price as i64).min(i32::MAX as i64) as i32;
-            coins.map(|coins| (coins, gold))
-        };
-        if let Some((obj, n)) = back.filter(|&(_, n)| n > 0)
-            && !put(&mut value.collect, obj, n)
-        {
+        let trading = self
+            .stockmarket
+            .get(slot)
+            .and_then(|s| s.offer)
+            .is_some_and(|o| o.state & 7 != status::FINISHED);
+        let aborting =
+            self.stockmarket_book.ops.iter().any(
+                |(_, op)| matches!(*op, StockmarketOp::Abort { slot: s } if s as usize == slot),
+            );
+        if !trading || aborting {
             return false;
         }
-        offer.state = status::FINISHED | (offer.state & SELL);
-        value.offer = Some(offer);
-        self.stockmarket_set(slot, value, invs);
+        self.stockmarket_step(StockmarketOp::Abort { slot: slot as i16 });
         true
     }
 
-    /// Sets slot `slot` to `value`: shows it, and saves the player on the
-    /// next tick.
-    fn stockmarket_set(
-        &mut self,
-        slot: usize,
-        value: StockSlot,
-        invs: &[Option<(TypeId, usize)>; SLOTS],
-    ) {
-        self.stockmarket[slot] = value;
-        self.stockmarket_save = true;
-        self.stockmarket_show_slot(slot, &value, invs[slot]);
-    }
-
-    /// The player's slots, with each collection box as its inv holds it now.
-    pub(crate) fn stockmarket_now(
+    /// What scripts took from the collection boxes since the slots were
+    /// last shown: each a step, in slot order.
+    pub(crate) fn stockmarket_box_takes(
         &self,
         invs: &[Option<(TypeId, usize)>; SLOTS],
-    ) -> [StockSlot; SLOTS] {
-        let mut slots = self.stockmarket;
-        for (slot, id) in slots.iter_mut().zip(invs) {
-            if let Some(inv) = id.and_then(|(id, _)| self.player.invs.get(&id)) {
-                slot.collect = read(inv);
+    ) -> Vec<StockmarketOp> {
+        let mut takes = Vec::new();
+        for (i, id) in invs.iter().enumerate() {
+            let Some(inv) = id.and_then(|(id, _)| self.player.invs.get(&id)) else {
+                continue;
+            };
+            let now = read(inv);
+            for (obj, had) in self.stockmarket[i].collect.iter().flatten() {
+                let left: i32 = now
+                    .iter()
+                    .flatten()
+                    .filter(|(o, _)| o == obj)
+                    .map(|(_, n)| *n)
+                    .sum();
+                if left < *had {
+                    takes.push(StockmarketOp::Take {
+                        slot: i as i16,
+                        obj: (*obj).into(),
+                        count: had - left,
+                    });
+                }
             }
         }
-        slots
+        takes
+    }
+
+    /// The player's steps for a save: the ones kept, then what scripts took
+    /// from the boxes this tick, numbered as [`Engine::stockmarket_sync`]
+    /// will number them.
+    pub(crate) fn stockmarket_ops_now(
+        &self,
+        invs: &[Option<(TypeId, usize)>; SLOTS],
+    ) -> Vec<(i64, StockmarketOp)> {
+        let mut ops = self.stockmarket_book.ops.clone();
+        let mut n = self.stockmarket_book.last_op;
+        for op in self.stockmarket_box_takes(invs) {
+            n += 1;
+            ops.push((n, op));
+        }
+        ops
+    }
+
+    /// Takes the book's copy `state` if it is newer, and tells the player
+    /// what changed ([`news`]). `name` names an obj.
+    pub(crate) fn stockmarket_take(
+        &mut self,
+        state: StockmarketState,
+        invs: &[Option<(TypeId, usize)>; SLOTS],
+        name: impl Fn(u16) -> String,
+    ) {
+        let before = self.stockmarket;
+        if !self.stockmarket_book.take(state) {
+            return;
+        }
+        self.stockmarket_refresh(invs);
+        for (kind, text) in news(&before, &self.stockmarket, name) {
+            self.message_game_typed(kind, &text);
+        }
+    }
+}
+
+/// The book of a world without a database (a local server, the tests): its
+/// own players' slots, kept under the same rules as the database's book
+/// (`rs_db::stockbook`). A save applies a player's steps here at once; the
+/// players it changed hear of it on the next tick, as from the database.
+#[derive(Debug, Default)]
+pub struct LocalBook {
+    players: FxHashMap<u64, StockmarketState>,
+    seq: i64,
+    rev: i64,
+    /// Copies to give to the players they belong to, on the next tick.
+    due: Vec<(u64, StockmarketState)>,
+}
+
+impl LocalBook {
+    /// Player `user37`'s slots at login: the book's copy, as the database
+    /// would give; `saved` (their save's) if the book does not have them.
+    pub fn login(&mut self, user37: u64, saved: &StockmarketState) -> StockmarketState {
+        self.players
+            .entry(user37)
+            .or_insert_with(|| saved.clone())
+            .clone()
+    }
+
+    /// Puts `state` in the book as player `user37`'s (for tests: what the
+    /// database holds).
+    pub fn put(&mut self, user37: u64, state: StockmarketState) {
+        self.players.insert(user37, state);
+    }
+
+    fn next_rev(&mut self) -> i64 {
+        self.rev += 1;
+        self.rev
+    }
+
+    /// Applies player `user37`'s steps the book has not, then trades each
+    /// new offer, as the database does in a save. The player, and every
+    /// other player whose offer traded, get their new copy on the next tick.
+    pub fn apply(&mut self, user37: u64, ops: &[(i64, StockmarketOp)]) {
+        let coins = coins();
+        let done = self.players.get(&user37).map_or(0, |s| s.op_seq);
+        let mut told = vec![user37];
+        let mut stepped = false;
+        for (n, op) in ops.iter().filter(|(n, _)| *n > done) {
+            self.seq += 1;
+            let seq = self.seq;
+            let rev = self.next_rev();
+            let state = self.players.entry(user37).or_default();
+            let applied = stockbook::apply(&mut state.slots, op, coins, seq);
+            if applied != Applied::Nothing
+                && let Some(row) = state.slots.iter_mut().find(|r| r.slot == op.slot())
+            {
+                row.rev = rev;
+            }
+            state.op_seq = *n;
+            stepped = true;
+            if let (Applied::Placed, StockmarketOp::Place { obj, .. }) = (applied, *op) {
+                told.extend(self.match_obj(obj, coins));
+            }
+        }
+        if stepped {
+            let rev = self.next_rev();
+            self.players.entry(user37).or_default().rev = rev;
+        }
+        told.sort_unstable();
+        told.dedup();
+        for who in told {
+            if let Some(state) = self.players.get(&who) {
+                self.due.push((who, state.clone()));
+            }
+        }
+    }
+
+    /// Trades the crossing offers of `obj`, oldest first. Returns the
+    /// players whose offers traded.
+    fn match_obj(&mut self, obj: i32, coins: i32) -> Vec<u64> {
+        let mut offers: Vec<(u64, StockmarketSlot)> = self
+            .players
+            .iter()
+            .flat_map(|(who, state)| state.slots.iter().map(move |s| (*who, s.clone())))
+            .filter(|(_, s)| s.obj == obj && s.state & 7 == stockbook::status::TRADING)
+            .collect();
+        offers.sort_by_key(|(who, s)| (s.seq, *who, s.slot));
+        let owners: Vec<u64> = offers.iter().map(|(w, _)| *w).collect();
+        let mut rows: Vec<StockmarketSlot> = offers.into_iter().map(|(_, s)| s).collect();
+        let traded = stockbook::match_offers(&mut rows, coins);
+        let mut told = Vec::new();
+        for i in traded {
+            let rev = self.next_rev();
+            let Some(state) = self.players.get_mut(&owners[i]) else {
+                continue;
+            };
+            if let Some(row) = state.slots.iter_mut().find(|r| r.slot == rows[i].slot) {
+                *row = rows[i].clone();
+                row.rev = rev;
+            }
+            told.push(owners[i]);
+        }
+        told
+    }
+
+    /// Sets slot `slot` of player `user37` to `row` (`None` empties it), as
+    /// a trade would. The player gets the new copy on the next tick.
+    pub fn set(&mut self, user37: u64, slot: i16, row: Option<StockmarketSlot>) {
+        let rev = self.next_rev();
+        let state = self.players.entry(user37).or_default();
+        state.slots.retain(|s| s.slot != slot);
+        if let Some(mut row) = row {
+            row.slot = slot;
+            row.rev = rev;
+            state.slots.push(row);
+            state.slots.sort_by_key(|s| s.slot);
+        } else {
+            state.rev = rev;
+        }
+        let state = state.clone();
+        self.due.push((user37, state));
+    }
+
+    /// The copies due this tick.
+    pub fn take_due(&mut self) -> Vec<(u64, StockmarketState)> {
+        std::mem::take(&mut self.due)
     }
 }
 
@@ -413,8 +721,8 @@ impl Engine {
 
     /// The Grand Exchange's guide price of `obj`: its price on 2011-05-12, the
     /// 647 client's build (the database's `stockmarket_prices`). A note's is
-    /// its obj's (`certlink`, as `oc_uncert`). `None` for an obj not on the exchange, or before the world
-    /// has read the prices.
+    /// its obj's (`certlink`, as `oc_uncert`). `None` for an obj not on the
+    /// exchange, or before the world has read the prices.
     pub fn guide_price(&self, obj: TypeId) -> Option<i32> {
         let obj = match self.cache.objs.get_by_id(obj) {
             Some(o) if o.certtemplate.is_some() => o.certlink.unwrap_or(obj),
@@ -423,39 +731,8 @@ impl Engine {
         self.stockmarket_prices.get(&obj.g2()).copied()
     }
 
-    /// Offers placed last tick start trading (status 2): 2011's box showed
-    /// "Submitting..." for about a second, then its bar (recordings
-    /// 3ussM7P1j00 @ 310 and 576, 2011-05-13; -Gn-5jo_nAI @ 120, 2011-05-22).
-    /// Each is saved to the database, the one shared book, this tick. Runs
-    /// before the tick's input, so an offer placed this tick waits for the
-    /// next.
-    pub(crate) fn stockmarket_submit(&mut self) {
-        let invs = collect_invs(self.cache);
-        for &pid in self.player_list.processing.iter() {
-            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
-                continue;
-            };
-            for slot in 0..SLOTS {
-                let mut value = active.stockmarket[slot];
-                let Some(offer) = value
-                    .offer
-                    .as_mut()
-                    .filter(|o| o.state & 7 == status::ADDING)
-                else {
-                    continue;
-                };
-                offer.state = status::IN_PROGRESS | (offer.state & SELL);
-                active.stockmarket[slot] = value;
-                active.stockmarket_save = true;
-                active.stockmarket_show_slot(slot, &value, invs[slot]);
-            }
-        }
-    }
-
-    /// Copies this tick's changes to the collection boxes of the player in
-    /// slot `pid` back to their slots, to be saved on the next tick. A
-    /// finished offer whose box is now empty is cleared, and its slot sent
-    /// empty.
+    /// Turns this tick's takes from the collection boxes of the player in
+    /// slot `pid` into steps, saved on the next tick.
     pub(crate) fn stockmarket_sync(&mut self, pid: u16) {
         let invs = collect_invs(self.cache);
         let Some(active) = self.player_list.get_mut(pid) else {
@@ -468,45 +745,147 @@ impl Engine {
         if active.player.bot || !changed {
             return;
         }
-        let mut now = active.stockmarket_now(invs);
-        for (i, slot) in now.iter_mut().enumerate() {
-            // A finished offer whose box has been emptied is gone: the box
-            // shows "Empty" again (2011: 2uLy7NXh9aU @ 17-22, 2011-02-24).
-            let finished = slot.offer.is_some_and(|o| o.state & 7 == status::FINISHED);
-            if finished && slot.collect.iter().all(Option::is_none) {
-                *slot = StockSlot::default();
-                active.write(slot.packet(i as u8));
-            }
-        }
-        if now != active.stockmarket {
-            active.stockmarket = now;
-            active.stockmarket_save = true;
+        active.stockmarket_refresh(invs);
+    }
+
+    /// The book's copy of player `user37`'s slots (a save's answer, or a
+    /// trade another world made): shown to them if they are here, with
+    /// 2011's message when an offer traded.
+    pub(crate) fn stockmarket_state_read(&mut self, user37: u64, state: StockmarketState) {
+        let Some(pid) = self.find_pid_by_user37(user37) else {
+            return;
+        };
+        let Some(active) = self.player_list.get_mut(pid) else {
+            return;
+        };
+        let cache = self.cache;
+        active.stockmarket_take(state, collect_invs(cache), |obj| {
+            cache
+                .objs
+                .get_by_id(TypeId::new(obj))
+                .and_then(|o| o.name.as_deref())
+                .unwrap_or("null")
+                .to_owned()
+        });
+    }
+
+    /// A world without a database: applies the steps of the player in slot
+    /// `pid` to its own book.
+    pub(crate) fn stockmarket_apply_local(&mut self, pid: u16) {
+        let invs = collect_invs(self.cache);
+        let Some(active) = self.player_list.get(pid) else {
+            return;
+        };
+        let user37 = active.player.uid.username37();
+        let ops = active.stockmarket_ops_now(invs);
+        self.stockmarket_local.apply(user37, &ops);
+    }
+
+    /// Gives the copies a world without a database made last tick to the
+    /// players they belong to.
+    pub(crate) fn stockmarket_deliver_local(&mut self) {
+        for (user37, state) in self.stockmarket_local.take_due() {
+            self.stockmarket_state_read(user37, state);
         }
     }
 
-    /// Sets slot `slot` of the player named `user37` if they are online
-    /// here: shows it to them and saves them on the next tick. Returns
-    /// whether they were. Another world's players, and players who are
-    /// offline, have their slots in the database only.
+    /// Sets slot `slot` of the player named `user37`, as a trade would: in
+    /// a world without a database, its own book (for tests). Returns whether
+    /// they are online here.
     pub fn stockmarket_update(&mut self, user37: u64, slot: usize, value: StockSlot) -> bool {
-        let invs = collect_invs(self.cache);
-        let Some(pid) = self.find_pid_by_user37(user37) else {
-            return false;
-        };
-        let Some(active) = self.player_list.get_mut(pid) else {
-            return false;
-        };
-        active.stockmarket[slot] = value;
-        active.stockmarket_save = true;
-        active.stockmarket_show_slot(slot, &value, invs[slot]);
-        true
+        let row = (!value.is_empty()).then(|| value.to_row(slot));
+        self.stockmarket_local.set(user37, slot as i16, row);
+        self.find_pid_by_user37(user37).is_some()
     }
+}
+
+/// May 2011's line when the book has applied an abort: once, however many
+/// (3ussM7P1j00 @ 397.5, 2011-05-13: two aborts, one line). After a trade
+/// it was gone by then (see [`news`]).
+const UPDATED: &str = "One or more of your Grand Exchange offers have been updated.";
+
+/// The chat type of [`UPDATED`]: 109, the one the Game "Filter" hides (the
+/// 647 client's `filtertest`). With Game on "Filter", 4y1sAc3N20Q
+/// (2011-05-15) shows aborts without the line, and the "Finished" lines.
+const FILTERABLE: i32 = 109;
+
+/// The colour of the "Finished" lines, lavender in 2011's recordings.
+/// Measured from video (vxZTur6E5QE @ 768.8, XfqvQ3UmQG0 @ 262, calibrated
+/// by the black and the public-chat blue in the same frames): the exact
+/// value is unknown.
+const FINISHED_COLOUR: &str = "<col=4d4ccf>";
+
+/// `n` with commas: 2,206.
+fn commas(n: i32) -> String {
+    let digits = n.unsigned_abs().to_string();
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    if n < 0 { format!("-{out}") } else { out }
+}
+
+/// What the player is told when the book's copy changes their offers from
+/// `before` to `after`, as from April 2011 (vxZTur6E5QE 2011-04-23,
+/// XfqvQ3UmQG0 2011-05-03, 4y1sAc3N20Q and mBvmKIsn044 2011-05-15). `name`
+/// names an obj. For each offer that traded, in slot order:
+/// - still trading: "Grand Exchange: Bought 3/10 x Armadyl chestplate" (or
+///   "Sold"), in black;
+/// - done: "Grand Exchange: Finished buying 10 x Armadyl chestplate" (or
+///   "selling"), in lavender.
+///
+/// Then, once, [`UPDATED`] if an offer was aborted.
+pub fn news(
+    before: &[StockSlot; SLOTS],
+    after: &[StockSlot; SLOTS],
+    name: impl Fn(u16) -> String,
+) -> Vec<(i32, String)> {
+    let mut lines = Vec::new();
+    let mut aborted = false;
+    for (a, b) in before.iter().zip(after) {
+        let (Some(x), Some(y)) = (a.offer, b.offer) else {
+            continue;
+        };
+        // The same offer: a placed one shows before the book has it.
+        if (x.obj, x.state & SELL, x.count, x.price) != (y.obj, y.state & SELL, y.count, y.price) {
+            continue;
+        }
+        let sell = y.state & SELL == SELL;
+        if y.completed_count > x.completed_count {
+            let item = name(y.obj);
+            lines.push(if y.completed_count >= y.count {
+                let done = if sell { "selling" } else { "buying" };
+                let n = commas(y.count);
+                (
+                    0,
+                    format!("{FINISHED_COLOUR}Grand Exchange: Finished {done} {n} x {item}"),
+                )
+            } else {
+                let did = if sell { "Sold" } else { "Bought" };
+                let (n, of) = (commas(y.completed_count), commas(y.count));
+                (0, format!("Grand Exchange: {did} {n}/{of} x {item}"))
+            });
+        }
+        if y.state & 7 == status::FINISHED
+            && x.state & 7 != status::FINISHED
+            && y.completed_count < y.count
+        {
+            aborted = true;
+        }
+    }
+    if aborted {
+        lines.push((FILTERABLE, UPDATED.to_owned()));
+    }
+    lines
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::save::SAV_STOCKMARKET_SLOT_BYTES;
+    use crate::save::{SAV_STOCKMARKET_OP_BYTES, SAV_STOCKMARKET_SLOT_BYTES};
 
     fn coal() -> StockSlot {
         StockSlot {
@@ -544,12 +923,97 @@ mod tests {
         assert_eq!(from_rows(&rows), slots());
     }
 
+    fn book() -> StockBook {
+        StockBook {
+            state: StockmarketState {
+                slots: to_rows(&slots()),
+                op_seq: 4,
+                rev: 99,
+            },
+            ops: vec![
+                (
+                    5,
+                    StockmarketOp::Place {
+                        slot: 0,
+                        sell: false,
+                        obj: 453,
+                        count: 10,
+                        price: 214,
+                    },
+                ),
+                (6, StockmarketOp::Abort { slot: 2 }),
+                (
+                    7,
+                    StockmarketOp::Take {
+                        slot: 5,
+                        obj: 1333,
+                        count: 1,
+                    },
+                ),
+            ],
+            last_op: 7,
+        }
+    }
+
     #[test]
-    fn a_players_slots_survive_a_save_file() {
-        let mut sav = Packet::new(1 + SLOTS * SAV_STOCKMARKET_SLOT_BYTES);
-        write_binary(&mut sav, &slots());
-        assert_eq!(sav.pos, 1 + 2 * SAV_STOCKMARKET_SLOT_BYTES);
+    fn a_players_book_survives_a_save_file() {
+        let size = 1 + SLOTS * SAV_STOCKMARKET_SLOT_BYTES + 18 + 3 * SAV_STOCKMARKET_OP_BYTES;
+        let mut sav = Packet::new(size);
+        write_binary(&mut sav, &book());
+        assert_eq!(
+            sav.pos,
+            1 + 2 * SAV_STOCKMARKET_SLOT_BYTES + 18 + 3 * SAV_STOCKMARKET_OP_BYTES
+        );
         sav.pos = 0;
-        assert_eq!(read_binary(&mut sav), slots());
+        assert_eq!(read_binary(&mut sav, 12), book());
+    }
+
+    #[test]
+    fn a_v11_files_slots_are_the_books_copy_without_steps() {
+        let mut sav = Packet::new(1 + SLOTS * SAV_STOCKMARKET_SLOT_BYTES + 18);
+        write_binary(&mut sav, &StockBook::new(book().state));
+        sav.pos = 0;
+        let read = read_binary(&mut sav, 11);
+        assert_eq!(read.state.slots, book().state.slots);
+        assert_eq!((read.state.op_seq, read.ops.len(), read.last_op), (0, 0, 0));
+    }
+
+    #[test]
+    fn the_player_sees_their_steps_on_the_books_copy() {
+        let shown = book().shown();
+        let placed = shown[0].offer.unwrap();
+        assert_eq!(
+            (placed.state, placed.obj, placed.count),
+            (status::ADDING, 453, 10),
+            "submitting until the book has it"
+        );
+        assert_eq!(shown[2], coal(), "an abort shows once the book applies it");
+        assert!(shown[5].is_empty(), "taken: the slot is empty");
+    }
+
+    #[test]
+    fn a_newer_copy_is_taken_slot_by_slot_and_drops_the_steps_it_applied() {
+        let mut held = book();
+        // A trade: the same rev, one slot newer.
+        let mut traded = held.state.clone();
+        traded.slots[0].completed_count = 500;
+        traded.slots[0].rev = 1;
+        assert!(held.take(traded.clone()));
+        assert_eq!(held.state.slots[0].completed_count, 500);
+        assert_eq!(held.ops.len(), 3, "no step applied yet");
+        assert!(!held.take(traded), "the same copy again: nothing new");
+
+        // The book applied steps 5 and 6.
+        let mut stepped = held.state.clone();
+        stepped.rev = 100;
+        stepped.op_seq = 6;
+        assert!(held.take(stepped));
+        assert_eq!(held.ops.iter().map(|(n, _)| *n).collect::<Vec<_>>(), [7]);
+
+        // An older copy, read before, arrives late: ignored.
+        let mut old = book().state;
+        old.rev = 99;
+        assert!(!held.take(old));
+        assert_eq!(held.state.rev, 100);
     }
 }

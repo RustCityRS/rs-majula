@@ -164,6 +164,13 @@ pub enum DbRequest {
     MoreSuggestions {
         user37: u64,
     },
+    /// Rev-647: trade the Grand Exchange offers in the book that cross (sent
+    /// when the world connects: offers saved before the book matched).
+    /// `coins` is the coins obj.
+    #[cfg(all(since_647, before_742))]
+    StockmarketMatchBook {
+        coins: i32,
+    },
 }
 
 /// Outcome of a rev-647 display-name claim.
@@ -313,6 +320,18 @@ pub enum DbResponse {
         username: String,
         outcome: SaveOutcome,
         logout: bool,
+        /// Rev-647: the book's copy of the player's Grand Exchange slots
+        /// once the save's steps are applied, for a save that had steps.
+        #[cfg(all(since_647, before_742))]
+        stockmarket: Option<Box<rs_db::StockmarketState>>,
+    },
+    /// Rev-647: the book's copy of a player's Grand Exchange slots after
+    /// another player's offer traded with theirs (a NOTIFY on
+    /// [`rs_db::STOCKMARKET_CHANNEL`]).
+    #[cfg(all(since_647, before_742))]
+    StockmarketState {
+        user37: u64,
+        state: Box<rs_db::StockmarketState>,
     },
     LoadResponse {
         login: u32,
@@ -361,6 +380,54 @@ impl Drop for AbortOnDrop {
 /// its own, reporting each renewal to the engine as a [`DbResponse::Lease`].
 /// Each attempt is bounded by a timeout, and a failure drops the connection
 /// for a fresh one next time.
+/// Rev-647: hears of players whose Grand Exchange offers traded (a NOTIFY
+/// on [`rs_db::STOCKMARKET_CHANNEL`], sent by the world that made the trade,
+/// maybe this one) and sends the book's copy of their slots to the engine,
+/// which shows it if it holds them. On its own two connections (the
+/// listener's, and one to read the slots), so a notice never waits behind a
+/// save. `listening` is told once it first listens. Notices sent while it
+/// reconnects are missed; each player's next save reads their slots again.
+#[cfg(all(since_647, before_742))]
+async fn stockmarket_task(
+    config: DbConfig,
+    response_tx: UnboundedSender<DbResponse>,
+    listening: oneshot::Sender<()>,
+) {
+    let mut listening = Some(listening);
+    loop {
+        let served = async {
+            let db = Db::connect(&config, 2).await?;
+            let mut listener = db.stockmarket_listen().await?;
+            if let Some(listening) = listening.take() {
+                let _ = listening.send(());
+            }
+            loop {
+                let Some(user37) = listener.recv().await? else {
+                    warn!("Grand Exchange notices may have been missed while reconnecting");
+                    continue;
+                };
+                if let Some(state) = db.stockmarket_state(user37).await? {
+                    let state = Box::new(state);
+                    if response_tx
+                        .send(DbResponse::StockmarketState { user37, state })
+                        .is_err()
+                    {
+                        return Ok::<(), rs_db::Error>(());
+                    }
+                }
+            }
+        }
+        .await;
+        match served {
+            Ok(()) => return,
+            Err(e) => warn!("Grand Exchange listener lost: {}", e),
+        }
+        // Not listening yet: the world goes on connecting without waiting.
+        drop(listening.take());
+        sleep(Duration::from_secs(5)).await;
+    }
+}
+
 async fn lease_task(config: DbConfig, node_id: u8, response_tx: UnboundedSender<DbResponse>) {
     let mut db: Option<Db> = None;
     loop {
@@ -503,6 +570,8 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
             username,
             outcome: SaveOutcome::Failed,
             logout,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: None,
         });
     }
 }
@@ -580,6 +649,7 @@ pub async fn db_client_task(
     let mut first_connect = true;
     let mut lease: Option<AbortOnDrop> = None;
     let _pruner = AbortOnDrop(tokio::spawn(prune_logs_task(config.db.clone())));
+    let mut stockmarket: Option<AbortOnDrop> = None;
 
     loop {
         // The password checks query beside the requests in order.
@@ -590,6 +660,7 @@ pub async fn db_client_task(
                 &config,
                 &mut first_connect,
                 &mut lease,
+                &mut stockmarket,
                 &mut request_rx,
                 &response_tx,
             )
@@ -655,6 +726,9 @@ async fn serve(
     config: &DbClientConfig,
     first_connect: &mut bool,
     lease: &mut Option<AbortOnDrop>,
+    #[cfg_attr(not(all(since_647, before_742)), allow(unused_variables))] stockmarket: &mut Option<
+        AbortOnDrop,
+    >,
     request_rx: &mut UnboundedReceiver<DbRequest>,
     response_tx: &UnboundedSender<DbResponse>,
 ) -> Served {
@@ -710,6 +784,26 @@ async fn serve(
             let _ = response_tx.send(DbResponse::StockmarketPrices(prices));
         }
         Err(e) => return Served::Lost(e),
+    }
+    // Rev-647: the Grand Exchange's notices, listened for before the world
+    // takes logins, so none of its players' trades is missed. The listener
+    // keeps its own connections: this one closes on a reconnect and at
+    // shutdown, and its close waits for every connection it lent.
+    #[cfg(all(since_647, before_742))]
+    if stockmarket.is_none() {
+        let (listening_tx, listening) = oneshot::channel();
+        *stockmarket = Some(AbortOnDrop(tokio::spawn(stockmarket_task(
+            config.db.clone(),
+            response_tx.clone(),
+            listening_tx,
+        ))));
+        if !matches!(
+            timeout(Duration::from_secs(10), listening).await,
+            Ok(Ok(()))
+        ) {
+            *stockmarket = None;
+            return Served::Retry(Duration::from_secs(5));
+        }
     }
     if lease.is_none() {
         *lease = Some(AbortOnDrop(tokio::spawn(lease_task(
@@ -991,6 +1085,25 @@ async fn run_requests(
                 } else {
                     db.store_save(user37, node_id, &save).await
                 };
+                // Rev-647: the book's copy after the save's steps (read after
+                // the commit, so it may hold a later trade too: the world
+                // keeps the newest copy).
+                // A player with offers or steps gets it with every save, which
+                // also makes up for a missed notice.
+                #[cfg(all(since_647, before_742))]
+                let stockmarket = match &result {
+                    Ok(SaveResult::Stored)
+                        if !logout
+                            && (save.stockmarket.is_some() || !save.stockmarket_ops.is_empty()) =>
+                    {
+                        db.stockmarket_state(user37)
+                            .await
+                            .ok()
+                            .flatten()
+                            .map(Box::new)
+                    }
+                    _ => None,
+                };
                 let outcome = match &result {
                     Ok(SaveResult::Stored) => SaveOutcome::Stored,
                     Ok(SaveResult::Unregistered) => {
@@ -1016,6 +1129,8 @@ async fn run_requests(
                     username,
                     outcome,
                     logout,
+                    #[cfg(all(since_647, before_742))]
+                    stockmarket,
                 });
                 result?;
             }
@@ -1089,6 +1204,16 @@ async fn run_requests(
                 let _ = response_tx.send(DbResponse::Clan { user37, clan });
             }
             #[cfg(since_647)]
+            #[cfg(all(since_647, before_742))]
+            DbRequest::StockmarketMatchBook { coins } => {
+                let traded = db.stockmarket_match_book(coins).await?;
+                if traded > 0 {
+                    info!(
+                        "Grand Exchange: offers of {} objs traded at connect",
+                        traded
+                    );
+                }
+            }
             DbRequest::MoreSuggestions { user37 } => {
                 let suggestions = free_name_suggestions(db, user37, 3).await;
                 let _ = response_tx.send(DbResponse::MoreSuggestions {
@@ -1544,10 +1669,14 @@ pub(crate) fn to_save(profile: &PlayerProfile) -> PlayerSave {
         exit_y: profile.exit.map_or(-1, |exit| exit.y() as i16),
         ..Default::default()
     };
-    // Rev-647: the Grand Exchange slots go in the save's transaction.
+    // Rev-647: the player's Grand Exchange steps, applied in the save's
+    // transaction; the slots only for a first save imported at registration.
     #[cfg(all(since_647, before_742))]
     {
-        save.stockmarket = Some(crate::stockmarket::to_rows(&profile.stockmarket));
+        let book = &profile.stockmarket;
+        save.stockmarket = (!book.state.slots.is_empty()).then(|| book.state.slots.clone());
+        save.stockmarket_ops = book.ops.clone();
+        save.stockmarket_coins = crate::stockmarket::coins();
     }
     for inv in &profile.invs {
         for &(slot, obj_id, count) in &inv.items {
@@ -1638,7 +1767,11 @@ pub fn profile_from_save(save: PlayerSave) -> PlayerProfile {
         #[cfg(since_647)]
         display_name: None,
         #[cfg(all(since_647, before_742))]
-        stockmarket: crate::stockmarket::from_rows(save.stockmarket.as_deref().unwrap_or_default()),
+        stockmarket: crate::stockmarket::StockBook::new(rs_db::StockmarketState {
+            slots: save.stockmarket.clone().unwrap_or_default(),
+            op_seq: save.stockmarket_op_seq,
+            rev: save.stockmarket_rev,
+        }),
     }
 }
 
@@ -1929,6 +2062,9 @@ mod tests {
         /// The Grand Exchange's guide prices, as the task last sent them.
         #[cfg(all(since_647, before_742))]
         prices: Vec<(u16, i32)>,
+        /// The Grand Exchange notices the task sent: (player, slots).
+        #[cfg(all(since_647, before_742))]
+        notices: Vec<(u64, rs_db::StockmarketState)>,
     }
 
     const HOPPER: &str = "hopper";
@@ -1956,6 +2092,8 @@ mod tests {
                 leases: 0,
                 #[cfg(all(since_647, before_742))]
                 prices: Vec::new(),
+                #[cfg(all(since_647, before_742))]
+                notices: Vec::new(),
             };
             assert!(matches!(world.next().await, DbResponse::DbReady));
             // The world holds a lease before it accepts any login.
@@ -1975,6 +2113,10 @@ mod tests {
                     DbResponse::Lease { .. } => self.leases += 1,
                     #[cfg(all(since_647, before_742))]
                     DbResponse::StockmarketPrices(prices) => self.prices = prices,
+                    #[cfg(all(since_647, before_742))]
+                    DbResponse::StockmarketState { user37, state } => {
+                        self.notices.push((user37, *state))
+                    }
                     response => return response,
                 }
             }
@@ -2055,16 +2197,17 @@ mod tests {
             }
         }
 
-        /// Saves hopper with Grand Exchange slots `slots` as the engine does:
-        /// in the save (a logout save with `logout`). Returns the outcome.
+        /// Saves hopper with Grand Exchange steps `ops` as the engine does:
+        /// in the save (a logout save with `logout`). Returns the outcome,
+        /// and the book's copy of their slots that comes back.
         #[cfg(all(since_647, before_742))]
         async fn write_stockmarket(
             &mut self,
-            slots: Vec<rs_db::StockmarketSlot>,
+            ops: Vec<(i64, rs_db::StockmarketOp)>,
             logout: bool,
-        ) -> SaveOutcome {
+        ) -> (SaveOutcome, Option<rs_db::StockmarketState>) {
             let mut profile = profile_from_save(PlayerSave::default());
-            profile.stockmarket = crate::stockmarket::from_rows(&slots);
+            profile.stockmarket.ops = ops;
             let _ = self.tx.send(DbRequest::Save {
                 user37: to_userhash(HOPPER),
                 username: HOPPER.to_owned(),
@@ -2073,8 +2216,33 @@ mod tests {
                 logout,
             });
             match self.next().await {
-                DbResponse::SaveAck { outcome, .. } => outcome,
+                DbResponse::SaveAck {
+                    outcome,
+                    stockmarket,
+                    ..
+                } => (outcome, stockmarket.map(|s| *s)),
                 _ => panic!("expected a save ack"),
+            }
+        }
+
+        /// The next Grand Exchange notice the task sends.
+        #[cfg(all(since_647, before_742))]
+        async fn notice(&mut self) -> (u64, rs_db::StockmarketState) {
+            loop {
+                if !self.notices.is_empty() {
+                    return self.notices.remove(0);
+                }
+                let response = timeout(Duration::from_secs(10), self.rx.recv())
+                    .await
+                    .expect("no notice")
+                    .expect("db task stopped");
+                match response {
+                    DbResponse::Lease { .. } => self.leases += 1,
+                    DbResponse::StockmarketState { user37, state } => {
+                        self.notices.push((user37, *state))
+                    }
+                    _ => panic!("unexpected response"),
+                }
             }
         }
 
@@ -2085,7 +2253,7 @@ mod tests {
                 LoadResult::Loaded {
                     profile: Some(profile),
                     ..
-                } => crate::stockmarket::to_rows(&profile.stockmarket),
+                } => profile.stockmarket.state.slots,
                 _ => panic!("expected hopper's save"),
             }
         }
@@ -2209,39 +2377,41 @@ mod tests {
         assert_eq!(prices.get(&453), Some(&214), "coal");
     }
 
-    /// Rev-647: two worlds on one database never overwrite each other's Grand
-    /// Exchange rows. World 1 holds hopper and writes their offer; world 2,
-    /// which does not hold them, writes its own (empty) copy of their slots
-    /// and then restarts; world 1's offer is still there, and goes to world
-    /// 2 when hopper moves there.
+    /// Rev-647: two worlds on one database share the Grand Exchange's book.
+    /// World 1 holds hopper and places their offer; world 2, which does not
+    /// hold them, has its steps for them refused, and restarts without
+    /// writing anything. A buyer on world 2 trades with hopper's offer, and
+    /// world 1 hears of it at once. The offer, traded, goes to world 2 when
+    /// hopper moves there.
     #[cfg(all(since_647, before_742))]
     #[sqlx::test(migrator = "rs_db::MIGRATOR")]
     #[ignore = "needs DATABASE_URL"]
     async fn two_worlds_never_overwrite_each_others_stockmarket_rows(pool: sqlx::PgPool) {
+        use rs_db::StockmarketOp::{Abort, Place};
         let db = Db::from_pool(pool.clone());
         let hash = Passwords::new(AUTH_PEPPER).hash("secret").unwrap();
-        db.create_player(&NewPlayer {
-            name_hash: to_userhash(HOPPER),
-            display_name: "Hopper",
-            password_hash: &hash,
-            staff_mod_level: 0,
-            registration_ip: None,
-        })
-        .await
-        .unwrap();
-        // Selling 1000 coal at 228 each, 400 sold so far.
-        let coal = rs_db::StockmarketSlot {
-            slot: 2,
-            state: 2 | 8,
-            obj: 453,
-            price: 228,
-            count: 1000,
-            completed_count: 400,
-            completed_gold: 91_200,
-            seq: 7,
-            collect_objs: vec![-1, 995],
-            collect_counts: vec![0, 91_200],
-        };
+        for (name_hash, display_name) in [(to_userhash(HOPPER), "Hopper"), (77, "Buyer")] {
+            db.create_player(&NewPlayer {
+                name_hash,
+                display_name,
+                password_hash: &hash,
+                staff_mod_level: 0,
+                registration_ip: None,
+            })
+            .await
+            .unwrap();
+        }
+        // Selling 1000 coal at 228 each.
+        let sale = (
+            1,
+            Place {
+                slot: 2,
+                sell: true,
+                obj: 453,
+                count: 1000,
+                price: 228,
+            },
+        );
         let rows = || async {
             sqlx::query_as::<_, (i16, i32, i32)>(
                 "SELECT slot, obj, completed_count FROM stockmarket_slots ORDER BY slot",
@@ -2251,21 +2421,30 @@ mod tests {
             .unwrap()
         };
 
+        // The engine records the coins obj from the cache before any save.
+        crate::stockmarket::set_coins_obj(995);
         let mut one = World::start(&pool, 1).await;
         let mut two = World::start(&pool, 2).await;
         assert!(matches!(one.auth().await, AuthResult::Accepted { .. }));
         assert_eq!(loaded_x(one.load().await), Some(0));
         assert!(one.heartbeat_online().await.is_empty());
 
-        one.write_stockmarket(vec![coal.clone()], false).await;
-        assert_eq!(rows().await, [(2, 453, 400)]);
+        let (outcome, book) = one.write_stockmarket(vec![sale], false).await;
+        assert_eq!(outcome, SaveOutcome::Stored);
+        let book = book.expect("the book's copy comes back with the save");
+        assert_eq!((book.op_seq, book.slots.len()), (1, 1));
+        assert_eq!(rows().await, [(2, 453, 0)]);
 
         // World 2 doesn't hold hopper.
-        two.write_stockmarket(Vec::new(), false).await;
+        let abort = (2, Abort { slot: 2 });
+        assert_eq!(
+            two.write_stockmarket(vec![abort], false).await,
+            (SaveOutcome::NotOwner, None)
+        );
         assert_eq!(
             rows().await,
-            [(2, 453, 400)],
-            "world 2 overwrote world 1's offer"
+            [(2, 453, 0)],
+            "world 2 changed world 1's offer"
         );
 
         // A world restarting writes nothing.
@@ -2273,16 +2452,46 @@ mod tests {
         while two.rx.recv().await.is_some() {}
         let mut two = World::start(&pool, 2).await;
         assert!(one.heartbeat_online().await.is_empty());
-        assert_eq!(
-            rows().await,
-            [(2, 453, 400)],
-            "a restart overwrote the offer"
-        );
+        assert_eq!(rows().await, [(2, 453, 0)], "a restart changed the offer");
 
-        // World 1's logout save hands hopper and their offer to world 2.
-        one.write_stockmarket(vec![coal.clone()], true).await;
+        // A buyer on world 2 takes 400 at 230: world 1 is told.
+        db.claim_session(77, 2, 60).await.unwrap();
+        let buy = PlayerSave {
+            stockmarket_ops: vec![(
+                1,
+                Place {
+                    slot: 0,
+                    sell: false,
+                    obj: 453,
+                    count: 400,
+                    price: 230,
+                },
+            )],
+            stockmarket_coins: 995,
+            ..PlayerSave::default()
+        };
+        assert_eq!(
+            db.store_save(77, 2, &buy).await.unwrap(),
+            SaveResult::Stored
+        );
+        let (user37, traded) = one.notice().await;
+        assert_eq!(user37, to_userhash(HOPPER));
+        assert_eq!(
+            (
+                traded.slots[0].completed_count,
+                traded.slots[0].completed_gold
+            ),
+            (400, 400 * 228),
+            "at hopper's price, the earlier offer's"
+        );
+        assert!(traded.slots[0].rev > book.slots[0].rev);
+        assert_eq!(rows().await, [(0, 453, 400), (2, 453, 400)]);
+
+        // World 1's logout save, its step sent again, hands hopper and their
+        // offer to world 2.
+        one.write_stockmarket(vec![sale], true).await;
         assert!(matches!(two.auth().await, AuthResult::Accepted { .. }));
-        assert_eq!(two.loaded_stockmarket().await, [coal]);
+        assert_eq!(two.loaded_stockmarket().await, traded.slots);
     }
 
     /// A flood of logins never holds up a save, and a login past the queue

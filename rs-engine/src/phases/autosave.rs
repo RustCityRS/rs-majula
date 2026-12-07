@@ -70,8 +70,9 @@ impl Engine {
             });
         }
 
-        // Rev-647: a player whose Grand Exchange slots changed is saved now,
-        // the slots in the save's transaction.
+        // Rev-647: a player with new Grand Exchange steps is saved now; the
+        // database applies the steps in the save's transaction (a world
+        // without one, in its own book).
         #[cfg(all(since_647, before_742))]
         {
             let players = &mut self.player_list.players;
@@ -87,7 +88,9 @@ impl Engine {
                 })
                 .collect();
             for pid in due {
-                if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+                if self.db_tx.is_none() {
+                    self.stockmarket_apply_local(pid);
+                } else if let Some(active) = self.player_list.players[pid as usize].as_ref() {
                     self.send_save(active);
                 }
             }
