@@ -13,8 +13,10 @@ use tracing::warn;
 /// [`LoginResponse::BadSave`].
 const LOGIN_TIMEOUT_TICKS: u32 = 10;
 
-/// Maximum playing sessions (distinct accounts) allowed per IP across all
-/// nodes, enforced cluster-wide by the ether sidecar during the login check.
+/// Default maximum playing sessions (distinct accounts) allowed per IP across
+/// all nodes, enforced cluster-wide by the ether sidecar during the login
+/// check and by the database's claim. A server started with
+/// `--max-playing-per-ip` uses that instead (see [`Engine::max_playing_per_ip`]).
 /// Distinct from the transport socket cap in rs-server, which only limits
 /// concurrent TCP/WS connections (and is sized at twice this so a reconnect's
 /// old and new socket can briefly coexist per playing session).
@@ -120,7 +122,7 @@ impl Engine {
                 {
                     let _ = ether.send(EtherOutbound::LoginCheck {
                         user37,
-                        max_per_ip: MAX_PLAYING_PER_IP,
+                        max_per_ip: self.max_playing_per_ip,
                         ip: Some(ip),
                     });
                 }
@@ -202,7 +204,7 @@ impl Engine {
         if let Some(tx) = &self.ether_tx {
             let _ = tx.send(EtherOutbound::LoginCheck {
                 user37: pending.user37,
-                max_per_ip: MAX_PLAYING_PER_IP,
+                max_per_ip: self.max_playing_per_ip,
                 ip: Some(pending.request.remote_addr.ip()),
             });
         }
