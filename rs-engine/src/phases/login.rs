@@ -151,6 +151,8 @@ impl Engine {
                     member: false,
                     #[cfg(since_647)]
                     jcoins: 0,
+                    #[cfg(since_647)]
+                    email_status: 0,
                     #[cfg(since_530)]
                     last_login_ip: None,
                     claim_sent: false,

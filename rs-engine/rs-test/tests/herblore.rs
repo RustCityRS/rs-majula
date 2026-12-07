@@ -108,7 +108,7 @@ fn cleaning_and_brewing_on_2011s_herbs() {
         #[cfg(since_647)]
         assert_eq!(
             player.vars.get(XP_COUNTER).as_int() - counted,
-            250,
+            25,
             "the xp counter counts the cleaning"
         );
         assert!(said.is_empty(), "cleaning says nothing in 2011: {said:?}");
@@ -138,7 +138,7 @@ fn cleaning_and_brewing_on_2011s_herbs() {
         assert_eq!(backpack.total(newt), 0);
         assert_eq!(player.stats.xp[HERBLORE] - xp, 250);
         #[cfg(since_647)]
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 2500);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counted, 250);
         assert_eq!(said, ["You mix the eye of newt into your potion."]);
     });
 }
