@@ -104,6 +104,10 @@ def run_one(spec, model, today, max_briefs):
                 c = tomllib.loads(blk)["checks"][0]
             except (tomllib.TOMLDecodeError, KeyError, IndexError):
                 bad.append(blk); continue
+            for key, val in (("checked", today), ("by", BY[model])):  # the model often leaves these two out
+                if not c.get(key):
+                    c[key] = val
+                    blk = blk.rstrip() + f'\n{key} = "{val}"'
             ok = all(c.get(x) for x in ("fact", "claim_hash", "result", "checked", "by"))
             ok = ok and known.get(c["fact"]) == c["claim_hash"]  # a real fact, its current claim
             blk = blk.replace(DUMP + "/", "").replace(str(Path.home()), "~")  # no machine paths in the repo

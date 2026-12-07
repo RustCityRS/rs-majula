@@ -169,7 +169,7 @@ def load_checks(spec):
 def main():
     args = sys.argv[1:]
     if not args or args[0].startswith("-"):
-        print(__doc__, file=sys.stderr)
+        sys.stderr.write(__doc__)
         return 1
     spec = pathlib.Path(args[0])
     n = int(args[args.index("--n") + 1]) if "--n" in args else 10
