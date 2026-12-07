@@ -1,0 +1,28 @@
+{#- A news post as January 2011 showed one (services/m=news/newsitem.ws):
+    the category links, then "17-Jan-2011 - Title" between arrows to the
+    category's previous and next posts, then the text. 2011's advert beside
+    the text and the bookmark bar under it are left out. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment, category_menu, dmy, post_styles %}
+
+{% call rs_page(post.title, trail=[["/news", "News List"], ["", post.title]], css=["news-3"], heading="News", description=excerpt) %}
+{{ post_styles() }}
+{% call parchment() %}
+{{ category_menu(categories) }}
+                 <div id="newsTitle">
+                  {%- if prev_href %}
+                  <a href="{{ prev_href }}"><img class="imiddle arrowBack" border="0" width="30" height="15" alt="Previous" title="Previous" src="/img/news/arrow_forward.gif"></a>
+                  {%- else %}
+                  <img class="imiddle" border="0" width="30" height="15" alt="" src="/img/news/blank.gif">
+                  {%- endif %} &nbsp; <b>{{ dmy(post.short_date) }} - </b>
+                  <h2>{{ post.title }}</h2> &nbsp;
+                  {%- if next_href %}
+                  <a href="{{ next_href }}"><img class="imiddle" border="0" width="30" height="15" alt="Next" title="Next" src="/img/news/arrow_forward.gif"></a>
+                  {%- endif %}
+                 </div>
+                 <br>
+                 <div class="newsJustify">
+{{ post.content|safe }}
+                 </div>
+                 <div class="clear"></div>
+{% endcall %}
+{% endcall %}

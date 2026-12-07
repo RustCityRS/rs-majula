@@ -1,0 +1,52 @@
+{#- The news list as January 2011 had it (services/m=news/list.ws): the
+    category links, the page arrows, and a table of category, title and date.
+    It numbered its pages out of a total ("Page 1 of 59"); this one knows
+    only whether there's a page either side, so it shows the arrows those
+    have. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment, category_icon, category_menu, dmy %}
+
+{%- macro arrows() %}
+                 {%- if prev_href %}<a href="{{ prev_href }}"><img class="arrowBack" width="30" height="15" alt="Previous" title="Previous" src="/img/news/arrow_forward.gif"></a>&nbsp;{% else %}<img width="30" height="15" alt="" src="/img/news/blank.gif">&nbsp;{% endif %}
+                 Page {{ page }}
+                 {%- if next_href %}&nbsp;<a href="{{ next_href }}"><img width="30" height="15" alt="Next" title="Next" src="/img/news/arrow_forward.gif"></a>{% else %}&nbsp;<img width="30" height="15" alt="" src="/img/news/blank.gif">{% endif %}
+{%- endmacro %}
+
+{% call rs_page("News", trail=[["", "News List"]], css=["news-3"], heading=heading) %}
+  <style type="text/css">img.arrowBack { transform: scaleX(-1); }</style>
+{% call parchment() %}
+{{ category_menu(categories) }}
+                 <div class="topnav">
+{{ arrows() }}
+                 </div>
+                 <div class="newsBorder">
+                  <table border="0" class="width100" cellspacing=0 id="newsList">
+                   <tr class="row_a">
+                    <td width="30%" id="titleCat" class="1 first"><b>Category</b></td>
+                    <td width="50%" id="titleTitle" class="item"><b>News Item</b></td>
+                    <td width="20%" align="right" class="date"><b>Date</b></td>
+                   </tr>
+                   {%- for post in news %}
+                   <tr class="pad">
+                    <td valign="top">
+                     {%- set cat = (categories|selectattr("name", "eq", post.category_name)|first) %}
+                     <a class="catLink" href="/news{% if cat %}?cat={{ cat.id }}{% endif %}">
+                      {{ category_icon(post.category_style) }}
+                      <span>{{ post.category_name }}</span>
+                     </a>
+                    </td>
+                    <td valign="middle"><a class="titleLink" href="/news/{{ post.id }}">{{ post.title }}</a></td>
+                    <td align="right" class="date" valign="middle">{{ dmy(post.short_date) }}</td>
+                   </tr>
+                   {%- else %}
+                   <tr class="pad">
+                    <td colspan="3" align="center">There are no posts here yet.</td>
+                   </tr>
+                   {%- endfor %}
+                  </table>
+                 </div>
+                 <div class="bottomnav">
+{{ arrows() }}
+                 </div>
+                 <hr>
+{% endcall %}
+{% endcall %}
