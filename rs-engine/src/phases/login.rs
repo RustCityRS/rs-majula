@@ -130,6 +130,7 @@ impl Engine {
                     let _ = db_tx.send(DbRequest::Authenticate {
                         login: id,
                         user37,
+                        typed_email: crate::clients::client_db::is_email(&request.username),
                         password: request.password.clone(),
                         ip,
                         uid: request.uid,
