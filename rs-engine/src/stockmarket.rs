@@ -812,8 +812,8 @@ const FILTERABLE: i32 = 109;
 /// The colour of the "Finished" lines, lavender in 2011's recordings.
 /// Measured from video (vxZTur6E5QE @ 768.8, XfqvQ3UmQG0 @ 262, calibrated
 /// by the black and the public-chat blue in the same frames): the exact
-/// value is unknown.
-const FINISHED_COLOUR: &str = "<col=4d4ccf>";
+/// value is unknown; 7f7fff is the estimate Tyler chose (2026-12-07).
+const FINISHED_COLOUR: &str = "<col=7f7fff>";
 
 /// `n` with commas: 2,206.
 fn commas(n: i32) -> String {

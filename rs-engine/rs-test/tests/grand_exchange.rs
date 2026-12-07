@@ -1550,7 +1550,7 @@ const UPDATED: &str = "One or more of your Grand Exchange offers have been updat
 /// mBvmKIsn044, 2011-05-15): part-way in black, done in lavender (measured
 /// from video).
 fn finished(what: &str) -> String {
-    format!("<col=4d4ccf>Grand Exchange: Finished {what}")
+    format!("<col=7f7fff>Grand Exchange: Finished {what}")
 }
 
 /// Two players' offers that cross trade, at the earlier offer's price
