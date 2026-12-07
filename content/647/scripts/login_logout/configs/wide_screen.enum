@@ -10,14 +10,18 @@
 // details (lvl_scroll, 741), whose root is a full-slot backdrop like the
 // skill guide's, in the same brown but more translucent (void-634 types it
 // `main_screen`, which left it boxed).
+// Only interfaces whose root is sized to its slot (widthmode/heightmode
+// proportion in the 2011 cache, content/647/interfaces) belong here. The
+// message scrolls and the gravestone plaque have fixed roots built for the
+// 512x334 main slot (messagescroll 492x336, messagescroll_handwriting 487x324,
+// gravestone_plaque 512x335), so they open in the main slot, which the
+// resizable toplevel centres over the game view. In the full-size slot they
+// sat in the top-left corner.
 [wide_screen_enum]
 inputtype=interface
 outputtype=boolean
 val=aide_compass,true
 val=letter_lj,true
-val=messagescroll,true
-val=messagescroll_handwriting,true
-val=gravestone_plaque,true
 val=questjournal_scroll,true
 val=skill_guide_v2,true
 val=lvl_scroll,true
