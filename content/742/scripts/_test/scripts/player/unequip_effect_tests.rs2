@@ -9,6 +9,10 @@
 setup_player("test_player");
 inv_clear(inv);
 inv_clear(worn);
+// The cache asks Attack 60 and Lost City (quest-list id 68, %zanaris 6) to
+// wield a dragon dagger (wear_requirements.rs2).
+stat_advance(attack, 130344310);
+%zanaris = 6;
 inv_add(inv, dragon_dagger, 1);
 ~equip(0);
 assert_eq(inv_total(worn, dragon_dagger), 1);
@@ -21,6 +25,10 @@ assert_eq(%sa_attack, ^false);
 setup_player("test_player");
 inv_clear(inv);
 inv_clear(worn);
+// The cache asks Attack 60 and Lost City (quest-list id 68, %zanaris 6) to
+// wield a dragon dagger (wear_requirements.rs2).
+stat_advance(attack, 130344310);
+%zanaris = 6;
 inv_add(inv, dragon_dagger, 1);
 inv_add(inv, bronze_sword, 1);
 ~equip(0);
