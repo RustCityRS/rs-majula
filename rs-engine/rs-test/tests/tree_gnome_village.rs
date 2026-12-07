@@ -430,7 +430,8 @@ fn commander_montai_wants_logs_then_trackers() {
 }
 
 /// The trackers, as the 2011 wiki has them: the first two tell their coordinate without the
-/// player hearing a number to enter, and the third gives 289's riddle for 3.
+/// player hearing a number to enter, and the third gives 289's riddle for 3. The first two
+/// boxes are 2011's own (video suukbLTKIqc @90 s and @104 s), the coordinate's name in blue.
 #[test]
 fn the_trackers_give_their_coordinates() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -441,7 +442,7 @@ fn the_trackers_give_their_coordinates() {
             &t,
             &[
                 "Do you know the coordinates of the Khazard stronghold?",
-                "The gnome tells you the height coordinate.",
+                "The gnome tells you the <col=0000ff>height</col> coordinate.",
             ],
         );
         assert!(!t.said("The height coordinate is 4."), "no number to enter");
@@ -451,7 +452,7 @@ fn the_trackers_give_their_coordinates() {
             &t,
             &[
                 "They caught me spying on the stronghold.",
-                "The gnome tells you the y coordinate.",
+                "The gnome tells you the <col=0000ff>y coordinate</col>.",
             ],
         );
         assert!(!t.said("The y coordinate is 5."), "no number to enter");
@@ -470,8 +471,8 @@ fn the_trackers_give_their_coordinates() {
     });
 }
 
-/// The ballista asks the third coordinate alone (2011 wiki): a wrong one misses, 289's 3 hits
-/// the stronghold.
+/// The ballista asks the third coordinate alone (2011 wiki), in 2011's lines (video
+/// suukbLTKIqc @150-183 s): four choices, a wrong one misses, 289's 3 hits the stronghold.
 #[test]
 fn the_ballista_takes_the_third_coordinate() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -505,12 +506,15 @@ fn the_ballista_takes_the_third_coordinate() {
         says(
             &t,
             &[
-                "To fire the ballista you must first set the coordinates.",
+                "That tracker gnome was a bit vague about the x coordinate! What could it be?",
                 "Enter the x-coordinate of the stronghold",
-                "You fire the ballista.",
-                "You've missed the target.",
+                "0004",
+                "You enter the height and y coordinates you got from the tracker gnomes.",
+                "The huge spear completely misses the Khazard stronghold!",
+                "Evidently that wasn't the right x coordinate.",
             ],
         );
+        assert!(!t.said("0005"), "four choices: {:?}", t.texts);
         assert!(
             !t.said("Enter the height-coordinate of the stronghold")
                 && !t.said("Enter the y-coordinate of the stronghold"),
@@ -520,7 +524,14 @@ fn the_ballista_takes_the_third_coordinate() {
         assert_eq!(var(engine, &client, "treequest"), FINDING_TRACKERS);
 
         let t = op_loc2(engine, &mut client, "catabow", BALLISTA, &["0003"]);
-        says(&t, &["front entrance is reduced to rubble."]);
+        says(
+            &t,
+            &[
+                "The huge spear flies through the air and screams down directly into the Khazard \
+               stronghold. A deafening crash echoes over the battlefield as the front entrance \
+               is reduced to rubble.",
+            ],
+        );
         assert_eq!(var(engine, &client, "treequest"), BALLISTA_FIRED);
 
         let t = op_loc2(engine, &mut client, "catabow", BALLISTA, &[]);
@@ -621,14 +632,29 @@ fn elkoy_leads_the_orb_to_the_king() {
         );
         assert_eq!(coord(engine, &client), MAZE_INSIDE, "led into the village");
 
-        // Follow, 2011's second op on him, is the walk itself: out with the one in the village,
-        // in again with the one at the entrance.
+        // Follow, 2011's second op on him, escorts without a word (video suukbLTKIqc
+        // @244.5-247.5 s): a box with no continue, a fade to black, and the player is through:
+        // out with the one in the village, in again with the one at the entrance.
         for (elkoy, to) in [("elkoy_village", MAZE_ENTRANCE), ("elkoy", MAZE_INSIDE)] {
             let nid = stand_near(engine, &mut client, elkoy, 2);
             let mut p = ClientPacket::new();
             p.p1_alt3(0).p2_alt2(nid as i32);
             client.send(ClientProt::OpNpc3, &p.finish());
-            settle(engine, &mut client, 6);
+            let mut texts: Vec<String> = Vec::new();
+            for _ in 0..8 {
+                engine.cycle();
+                texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            }
+            assert!(
+                texts
+                    .iter()
+                    .any(|t| t == "Elkoy escorts you through the maze..."),
+                "{elkoy}'s Follow: {texts:?}"
+            );
+            assert!(
+                !texts.iter().any(|t| t.contains("follow me")),
+                "{elkoy}'s Follow says nothing: {texts:?}"
+            );
             assert_eq!(coord(engine, &client), to, "{elkoy}'s Follow");
         }
 

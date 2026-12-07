@@ -15,8 +15,9 @@ switch_int(%treequest) {
         ~chatnpc("<p,happy>I managed to get one, although it wasn't easy.");
         // W: the first two trackers' coordinates are ones "you'll automatically commit to
         // memory". 289 has him say it ("The height coordinate is 4."); its own note has the
-        // later box, used here.
-        ~mesbox("The gnome tells you the height coordinate.");
+        // later box, used here. 2011's box (YouTube suukbLTKIqc, uploaded 2011-03-29, @90s) has
+        // "height" alone in blue; that blue reaches 255 in the frame's blue channel, so 0000ff.
+        ~mesbox("The gnome tells you the <col=0000ff>height</col> coordinate.");
         ~chatplayer("<p,happy>Well done.");
         ~chatnpc("<p,neutral>The other two tracker gnomes|should have the other coordinates|if they're still alive.");
         ~chatplayer("<p,neutral>OK, take care.");
@@ -49,8 +50,9 @@ switch_int(%treequest) {
         ~chatnpc("<p,angry>But I didn't crack. I told them nothing. They can't break me!");
         ~chatplayer("<p,sad>I'm sorry little man.");
         ~chatnpc("<p,shifty>Don't be. I have the position of the stronghold!");
-        // As the first tracker's (289: "The y coordinate is 5.").
-        ~mesbox("The gnome tells you the y coordinate.");
+        // As the first tracker's (289: "The y coordinate is 5."). 2011's box (YouTube
+        // suukbLTKIqc, @104s) has "y coordinate" in the same blue.
+        ~mesbox("The gnome tells you the <col=0000ff>y coordinate</col>.");
         ~chatplayer("<p,happy>Well done.");
         ~chatnpc("<p,shifty>Now leave before they find you and all is lost.");
         ~chatplayer("<p,neutral>Hang in there.");

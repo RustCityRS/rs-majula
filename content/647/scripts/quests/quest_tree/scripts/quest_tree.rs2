@@ -17,23 +17,26 @@ switch_int(%treequest) {
         // for it (289's notes name varbits 599-601, empty sections there) and W gives the
         // riddles only in its own words, so the x stays 289's 3, whose riddle W's matches
         // ("more than we but less than our feet").
-        ~mesbox("To fire the ballista you must first set the coordinates.");
-        def_int $x_coord = ~p_choice5_header("0001", 1, "0002", 2, "0003", 3, "0004", 4, "0005", 5, "Enter the x-coordinate of the stronghold");
-        ~mesbox("You fire the ballista.|The huge spear flies through the air...");
+        // 2011 flow from video suukbLTKIqc (2011-03-29): the player's line @150 s, the four
+        // choices under "Enter the x-coordinate of the stronghold" @151 s, the height/y mesbox
+        // @152 s, the box closing as the ballista fires, then the miss box and the player's
+        // line @162-165 s, and the single hit box @179.5 s.
+        ~chatplayer("<p,quiz>That tracker gnome was a bit vague about the x coordinate! What could it be?");
+        def_int $x_coord = ~p_choice4_header("0001", 1, "0002", 2, "0003", 3, "0004", 4, "Enter the x-coordinate of the stronghold");
+        ~mesbox("You enter the height and y coordinates you got from the tracker gnomes.");
         def_coord $projectile_start = 0_39_50_13_13;
         if_close;
         loc_anim(catabow_launch);
         // play synth treevillage_catabow_launch, added in early 2007 I think?
         ~coord_projectile($projectile_start, movecoord($projectile_start, 0, 0, 41), ballista_travel, 23, 0, 110, 7, 0, 0, 0);
         p_delay(1);
-        // Fixed values, this is changed to use a random value for the height and unmentioned values for the x/y using varbits
         if($x_coord = 3) {
-            // https://web.archive.org/web/20051025140108im_/http://www.runeweb.net/fireball/Tree%20Gnome%20Images/TreeGnome4.PNG
-            ~mesbox("...and screams down directly into the|Khazard stronghold. A deafening crash|echoes over the battlefield as the|front entrance is reduced to rubble.");
+            ~mesbox("The huge spear flies through the air and screams down directly into the Khazard stronghold. A deafening crash echoes over the battlefield as the front entrance is reduced to rubble.");
             %treequest = ^tree_ballista_fired;
             return;
         }
-        ~mesbox("...straight over the Khazard stronghold, into the valleys beyond. You've missed the target.");
+        ~mesbox("The huge spear completely misses the Khazard stronghold!");
+        ~chatplayer("<p,neutral>Evidently that wasn't the right x coordinate.");
     case default :
         ~mesbox("The Khazard stronghold has already been breached.");
 }
