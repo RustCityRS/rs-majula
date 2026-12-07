@@ -1,0 +1,259 @@
+// Thessalia, in Thessalia's Fine Clothes, Varrock: her shop (the shop_keeper Trade, in shop.rs2), her talk and
+// her makeover, on 2011's interface (player_kit_tailor, 729).
+//
+// 2011 sources (2011 wiki mirror, "Thessalia's Makeovers" rev 557596 of 2011-04-02, "Thessalia's Fine Clothes"
+// rev 557595 of 2011-05-11, "Makeover" rev 541985 of 2011-05-11, "Thessalia" rev 557593 of 2011-05-18):
+// - the makeover is free (289's 500 coins is gone; "Thessalia" alone still says 1000 coins, against the other
+//   three);
+// - it changes the top, the sleeves, the wrists and the legs, and the colours of the top and the legs;
+// - a top from the 25 August 2010 update takes no custom sleeves or wrist bands (the cache's outfit structs,
+//   enum_3278, name which tops those are).
+// The cache gives the interface its lists: its clientscripts (player_kit_body_*) draw the kits and the colours
+// from the enums and keep the choice in the playerdesign3 varcs, which the server reads back (applydesign), as
+// at the character design screen. Each click reaches the server as IF_BUTTON, so the server redoes what the
+// client's own script does with it (player_kit_body_kitbutton and _colourbutton). Both draw one kit, or one
+// colour, as two components, a graphic and a text, so the slot clicked is twice the index.
+//
+// Not here, for want of a source: the wiki says everything worn but rings must be taken off first, with no
+// message; Thessalia's returning of lost bunny ears and scythes (289's two varps do not exist in 647, and
+// nothing set them in 289 either).
+//
+// The dialogue is 289's, whose video sources are of 2004/2005: no 2011 transcript has been found. Only what
+// the 2011 sources contradict is changed: 289's fees (500 coins) are taken out of its sentences.
+
+[opnpc1,thessalia]
+~chatnpc("<p,quiz>Do you want to buy any fine clothes?");
+@multi2("What have you got?", thessalia_b1_s1,
+        "No, thank you.", thessalia_b1_s2);
+
+[opnpc4,thessalia] ~thessalia_open(0);
+
+[label,thessalia_b1_s1]
+~chatplayer("<p,quiz>What have you got?");
+~chatnpc("<p,happy>Well, I have a number of fine pieces of clothing on sale, or if you prefer I can offer you an exclusive total clothing makeover?");
+@multi2("Tell me more about this makeover.", thessalia_b2_s1,
+        "I'd just like to buy some clothes.", thessalia_b2_s2);
+
+[label,thessalia_b1_s2]
+~chatplayer("<p,neutral>No, thank you.");
+~chatnpc("<p,happy>Well, please return if you change your mind.");
+
+[label,thessalia_b2_s1]
+~chatplayer("<p,neutral>Tell me more about this makeover.");
+~chatnpc("<p,happy>Certainly!");
+~chatnpc("<p,happy>Here at Thessalia's fine clothing boutique, we offer a unique service where we will totally revamp your outfit to your choosing.");
+~chatnpc("<p,happy>Tired of always wearing the same old outfit, day in, day out? This is the service for you!");
+~chatnpc("<p,happy>So what do you say? Interested? We can change either your top, or your legwear!");
+@multi4("I'd like to change my top please.", thessalia_b3_s1,
+        "I'd like to change my legwear please.", thessalia_b3_s2,
+        "I'd just like to buy some clothes.", thessalia_b2_s2,
+        "No, thank you.", thessalia_b1_s2);
+
+[label,thessalia_b3_s1]
+~chatnpc("<p,happy>Just select what style and colour you would like from this catalogue.");
+~thessalia_open(0);
+
+[label,thessalia_b3_s2]
+~chatnpc("<p,happy>Just select what style and colour you would like from this catalogue.");
+~thessalia_open(3);
+
+[label,thessalia_b2_s2]
+~chatplayer("<p,neutral>I'd just like to buy some clothes.");
+~openshop_activenpc;
+
+// Opens the interface on a tab (0 top, 1 sleeves, 2 wrists, 3 legs), with the player's own kits and colours
+// chosen. buildappearance mirrors them into the playerdesign3 varcs on the server; assigning them sends each
+// to the client, whose interface marks the kit and the colour in force by them.
+[proc,thessalia_open](int $tab)
+buildappearance(worn);
+def_int $torso = %playerdesign3_torso;
+def_int $arms = %playerdesign3_arms;
+def_int $hands = %playerdesign3_hands;
+def_int $legs = %playerdesign3_legs;
+def_int $torsocol = %playerdesign3_torsocol;
+def_int $legscol = %playerdesign3_legscol;
+%playerdesign3_torso = $torso;
+%playerdesign3_arms = $arms;
+%playerdesign3_hands = $hands;
+%playerdesign3_legs = $legs;
+%playerdesign3_torsocol = $torsocol;
+%playerdesign3_legscol = $legscol;
+%player_kit_body_viewing = $tab;
+%player_kit_body_layer = $tab;
+if_openmain(player_kit_tailor);
+if_setevents(player_kit_tailor:menu, 0, 300, ^if_op1, 0, 0, false, false);
+if_setevents(player_kit_tailor:colours, 0, 300, ^if_op1, 0, 0, false, false);
+
+// ---- the tabs: Top, Arms, Wrists, Legs. The sleeves and the wrists are shut while the top is one of an outfit.
+
+[if_button,player_kit_tailor:torso_tab] %player_kit_body_layer = 0;
+
+[if_button,player_kit_tailor:arms_tab]
+if (~thessalia_outfit(%playerdesign3_torso, 3) ! -1) {
+    return;
+}
+%player_kit_body_layer = 1;
+
+[if_button,player_kit_tailor:hands_tab]
+if (~thessalia_outfit(%playerdesign3_torso, 3) ! -1) {
+    return;
+}
+%player_kit_body_layer = 2;
+
+[if_button,player_kit_tailor:legs_tab] %player_kit_body_layer = 3;
+
+// ---- a kit: the index is half the slot (a graphic and a text to each kit).
+
+[if_button1,player_kit_tailor:menu]
+def_int $tab = %player_kit_body_layer;
+def_int $index = calc(last_slot / 2);
+if ($index >= ~thessalia_kit_count($tab)) {
+    return;
+}
+def_int $kit = ~thessalia_kit($tab, $index);
+def_int $arms = %playerdesign3_arms;
+def_int $hands = %playerdesign3_hands;
+if ($tab = 0) {
+    def_int $outfit = ~thessalia_outfit($kit, 3);
+    if ($outfit ! -1) {
+        // A top of an outfit brings its own sleeves and wrists.
+        %playerdesign3_torso = struct_param($outfit, param_1182);
+        %playerdesign3_arms = struct_param($outfit, param_1183);
+        %playerdesign3_hands = struct_param($outfit, param_1184);
+        return;
+    }
+    %playerdesign3_torso = $kit;
+    // An ordinary top keeps ordinary sleeves and wrists: the bare ones, if it had an outfit's.
+    if ($arms = -1 | ~thessalia_outfit($arms, 4) ! -1) {
+        if (gender = 1) {
+            %playerdesign3_arms = idkit_61;
+        } else {
+            %playerdesign3_arms = idkit_26;
+        }
+    }
+    if ($hands = -1 | ~thessalia_outfit($hands, 5) ! -1) {
+        if (gender = 1) {
+            %playerdesign3_hands = idkit_68;
+        } else {
+            %playerdesign3_hands = idkit_34;
+        }
+    }
+} else if ($tab = 1) {
+    if (~thessalia_outfit(%playerdesign3_torso, 3) = -1) {
+        %playerdesign3_arms = $kit;
+    }
+} else if ($tab = 2) {
+    if (~thessalia_outfit(%playerdesign3_torso, 3) = -1) {
+        %playerdesign3_hands = $kit;
+    }
+} else {
+    %playerdesign3_legs = $kit;
+}
+
+// ---- a colour: the top's (also the sleeves') or the legs'.
+
+[if_button1,player_kit_tailor:colours]
+def_int $tab = %player_kit_body_layer;
+def_int $index = calc(last_slot / 2);
+if ($tab = 0 | $tab = 1) {
+    if ($index < enum_getoutputcount(enum_3282)) {
+        %playerdesign3_torsocol = enum(int, int, enum_3282, $index);
+    }
+} else if ($tab = 3) {
+    if ($index < enum_getoutputcount(enum_3284)) {
+        %playerdesign3_legscol = enum(int, int, enum_3284, $index);
+    }
+}
+
+[if_button,player_kit_tailor:confirm]
+applydesign;
+buildappearance(worn);
+if_close;
+if (npc_find(coord, thessalia, 4, 0) = false) {
+    return;
+}
+def_int $rand = random(6);
+if ($rand = 0) {
+    ~chatnpc("<p,happy>Totally cool! That outfit looks great!");
+} else if ($rand = 1) {
+    ~chatnpc("<p,happy>Very stylish! It really suits you!");
+} else if ($rand = 2) {
+    ~chatnpc("<p,happy>Woah! Fabulous! You look absolutely great!");
+} else if ($rand = 3) {
+    ~chatnpc("<p,happy>Wow! Good choice! You're looking great!");
+} else if ($rand = 4) {
+    ~chatnpc("<p,happy>WoooOOOooo! Hot stuff!");
+} else if ($rand = 5) {
+    ~chatnpc("<p,happy>Fantastic! You should be a model!");
+}
+~chatplayer("<p,happy>Thanks!");
+
+// ---- the cache's lists, by tab: the clientscript player_kit_body_redraw's.
+
+[proc,thessalia_kit_count](int $tab)(int)
+if (gender = 1) {
+    switch_int ($tab) {
+        case 0 : return(enum_getoutputcount(enum_1591));
+        case 1 : return(enum_getoutputcount(enum_693));
+        case 2 : return(enum_getoutputcount(enum_751));
+        case 3 : return(enum_getoutputcount(enum_1607));
+    }
+    return(0);
+}
+switch_int ($tab) {
+    case 0 : return(enum_getoutputcount(enum_690));
+    case 1 : return(enum_getoutputcount(enum_711));
+    case 2 : return(enum_getoutputcount(enum_749));
+    case 3 : return(enum_getoutputcount(enum_1586));
+}
+return(0);
+
+[proc,thessalia_kit](int $tab, int $index)(int)
+if (gender = 1) {
+    switch_int ($tab) {
+        case 0 : return(enum(int, idkit, enum_1591, $index));
+        case 1 : return(enum(int, idkit, enum_693, $index));
+        case 2 : return(enum(int, idkit, enum_751, $index));
+        case 3 : return(enum(int, idkit, enum_1607, $index));
+    }
+    return(-1);
+}
+switch_int ($tab) {
+    case 0 : return(enum(int, idkit, enum_690, $index));
+    case 1 : return(enum(int, idkit, enum_711, $index));
+    case 2 : return(enum(int, idkit, enum_749, $index));
+    case 3 : return(enum(int, idkit, enum_1586, $index));
+}
+return(-1);
+
+// The outfit (a struct of enum_3278's styles, -1 for none) that has $kit as its top (part 3), sleeves (4) or
+// wrists (5): the clientscript script361. A style's outfits are its params 1169-1174 for a man, 1175-1180 for
+// a woman (cc_sub_param, character_creation.rs2).
+[proc,thessalia_outfit](int $kit, int $part)(int)
+if ($kit = -1 | $part < 3 | $part > 5) {
+    return(-1);
+}
+def_int $style = calc(enum_getoutputcount(enum_3278) - 1);
+while ($style >= 0) {
+    def_int $style_struct = enum(int, struct, enum_3278, $style);
+    if ($style_struct ! -1) {
+        def_int $i = 0;
+        while ($i < 6) {
+            def_int $outfit = struct_param($style_struct, ~cc_sub_param($i, gender));
+            if ($outfit ! -1) {
+                if ($part = 3 & struct_param($outfit, param_1182) = $kit) {
+                    return($outfit);
+                }
+                if ($part = 4 & struct_param($outfit, param_1183) = $kit) {
+                    return($outfit);
+                }
+                if ($part = 5 & struct_param($outfit, param_1184) = $kit) {
+                    return($outfit);
+                }
+            }
+            $i = calc($i + 1);
+        }
+    }
+    $style = calc($style - 1);
+}
+return(-1);
