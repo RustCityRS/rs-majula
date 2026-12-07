@@ -23,6 +23,27 @@ date = "2011-03-08"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517273"
 
 [[sources]]
+id = "wiki-drop-529528"
+kind = "wiki"
+ref = "Drop, revid 529528"
+date = "2011-02-16"
+url = "http://138.197.104.72:8090/index.php?oldid=529528&action=raw"
+
+[[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.100guide_airrune_dum"
 kind = "cache"
 ref = "obj:100guide_airrune_dum"
@@ -2950,23 +2971,21 @@ status = "settled"
 id = "lunar_tiara-opheld5"
 element = "obj:lunar_tiara"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lunar_tiara-opheld5-confirm"
 element = "obj:lunar_tiara"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lunar_tiara-opheld5-cancel"
@@ -2992,11 +3011,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "lunar_tiara-take"
 element = "obj:lunar_tiara"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lunar_tiara-gexamine"
@@ -3011,12 +3029,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "lunar_tiara-use-default"
 element = "obj:lunar_tiara"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_airrune_dum-examine"
@@ -3031,11 +3048,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "100guide_airrune_dum-take"
 element = "obj:100guide_airrune_dum"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_airrune_dum-gexamine"
@@ -3050,12 +3066,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "100guide_airrune_dum-use-default"
 element = "obj:100guide_airrune_dum"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "airrune-examine-2"
@@ -3070,11 +3085,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "airrune-take"
 element = "obj:airrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "airrune-gexamine"
@@ -3089,12 +3103,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "airrune-use-default"
 element = "obj:airrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_airrune-opheld4"
@@ -3119,11 +3132,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_airrune-take"
 element = "obj:rand_airrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_airrune-gexamine"
@@ -3138,12 +3150,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_airrune-use-default"
 element = "obj:rand_airrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_airrune-examine"
@@ -3158,11 +3169,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_airrune-take"
 element = "obj:roguetrader_airrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_airrune-gexamine"
@@ -3177,34 +3187,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_airrune-use-default"
 element = "obj:roguetrader_airrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air-opheld5"
 element = "obj:slug2_rune_air"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air-opheld5-confirm"
 element = "obj:slug2_rune_air"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air-opheld5-cancel"
@@ -3230,11 +3237,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_air-take"
 element = "obj:slug2_rune_air"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air-gexamine"
@@ -3249,12 +3255,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_air-use-default"
 element = "obj:slug2_rune_air"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "air_talisman-opheld4"
@@ -3400,11 +3405,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "air_talisman-take"
 element = "obj:air_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "air_talisman-gexamine"
@@ -3419,12 +3423,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "air_talisman-use-default"
 element = "obj:air_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "digtalisman-examine-2"
@@ -3439,11 +3442,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "digtalisman-take"
 element = "obj:digtalisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "digtalisman-gexamine"
@@ -3458,12 +3460,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "digtalisman-use-default"
 element = "obj:digtalisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "astralrune-examine-2"
@@ -3478,11 +3479,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "astralrune-take"
 element = "obj:astralrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "astralrune-gexamine"
@@ -3497,12 +3497,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "astralrune-use-default"
 element = "obj:astralrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_astralrune-opheld4"
@@ -3527,11 +3526,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_astralrune-take"
 element = "obj:rand_astralrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_astralrune-gexamine"
@@ -3546,34 +3544,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_astralrune-use-default"
 element = "obj:rand_astralrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air_blank-opheld5"
 element = "obj:slug2_rune_air_blank"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air_blank-opheld5-confirm"
 element = "obj:slug2_rune_air_blank"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air_blank-opheld5-cancel"
@@ -3599,11 +3594,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_air_blank-take"
 element = "obj:slug2_rune_air_blank"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_air_blank-gexamine"
@@ -3618,34 +3612,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_air_blank-use-default"
 element = "obj:slug2_rune_air_blank"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth_blank-opheld5"
 element = "obj:slug2_rune_earth_blank"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth_blank-opheld5-confirm"
 element = "obj:slug2_rune_earth_blank"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth_blank-opheld5-cancel"
@@ -3671,11 +3662,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_earth_blank-take"
 element = "obj:slug2_rune_earth_blank"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth_blank-gexamine"
@@ -3690,34 +3680,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_earth_blank-use-default"
 element = "obj:slug2_rune_earth_blank"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire_blank-opheld5"
 element = "obj:slug2_rune_fire_blank"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire_blank-opheld5-confirm"
 element = "obj:slug2_rune_fire_blank"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire_blank-opheld5-cancel"
@@ -3743,11 +3730,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_fire_blank-take"
 element = "obj:slug2_rune_fire_blank"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire_blank-gexamine"
@@ -3762,34 +3748,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_fire_blank-use-default"
 element = "obj:slug2_rune_fire_blank"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind_blank-opheld5"
 element = "obj:slug2_rune_mind_blank"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind_blank-opheld5-confirm"
 element = "obj:slug2_rune_mind_blank"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind_blank-opheld5-cancel"
@@ -3815,11 +3798,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_mind_blank-take"
 element = "obj:slug2_rune_mind_blank"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind_blank-gexamine"
@@ -3834,34 +3816,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_mind_blank-use-default"
 element = "obj:slug2_rune_mind_blank"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water_blank-opheld5"
 element = "obj:slug2_rune_water_blank"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water_blank-opheld5-confirm"
 element = "obj:slug2_rune_water_blank"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water_blank-opheld5-cancel"
@@ -3887,11 +3866,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_water_blank-take"
 element = "obj:slug2_rune_water_blank"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water_blank-gexamine"
@@ -3906,12 +3884,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_water_blank-use-default"
 element = "obj:slug2_rune_water_blank"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bloodrune-examine-2"
@@ -3926,11 +3903,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bloodrune-take"
 element = "obj:bloodrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bloodrune-gexamine"
@@ -3945,12 +3921,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bloodrune-use-default"
 element = "obj:bloodrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_bloodrune-opheld4"
@@ -3975,11 +3950,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_bloodrune-take"
 element = "obj:rand_bloodrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_bloodrune-gexamine"
@@ -3994,12 +3968,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_bloodrune-use-default"
 element = "obj:rand_bloodrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "blood_talisman-opheld4"
@@ -4145,11 +4118,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "blood_talisman-take"
 element = "obj:blood_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "blood_talisman-gexamine"
@@ -4164,12 +4136,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "blood_talisman-use-default"
 element = "obj:blood_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bodyrune-examine-2"
@@ -4184,11 +4155,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bodyrune-take"
 element = "obj:bodyrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bodyrune-gexamine"
@@ -4203,12 +4173,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bodyrune-use-default"
 element = "obj:bodyrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_bodyrune-opheld4"
@@ -4233,11 +4202,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_bodyrune-take"
 element = "obj:rand_bodyrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_bodyrune-gexamine"
@@ -4252,12 +4220,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_bodyrune-use-default"
 element = "obj:rand_bodyrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_bodyrune-examine"
@@ -4272,11 +4239,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_bodyrune-take"
 element = "obj:roguetrader_bodyrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_bodyrune-gexamine"
@@ -4291,12 +4257,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_bodyrune-use-default"
 element = "obj:roguetrader_bodyrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "body_talisman-opheld4"
@@ -4442,11 +4407,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "body_talisman-take"
 element = "obj:body_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "body_talisman-gexamine"
@@ -4461,23 +4425,21 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "body_talisman-use-default"
 element = "obj:body_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_catalytic_rune-opheld5"
 element = "obj:hvh_catalytic_rune"
 action = "opheld5 Drop (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item appears on the ground at the player's feet, seen only by the dropper for 1 minute, then by everyone if worth 3,000 coins or less (KB Controls - Inventory; wiki \"Drop\")."
+sources = ["kb-controls-inventory", "wiki-drop-529528"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_catalytic_rune-opheld5-b1"
@@ -4514,11 +4476,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "hvh_catalytic_rune-take"
 element = "obj:hvh_catalytic_rune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_catalytic_rune-gexamine"
@@ -4533,12 +4494,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "hvh_catalytic_rune-use-default"
 element = "obj:hvh_catalytic_rune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_chaosrune_dum-examine"
@@ -4553,11 +4513,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "100guide_chaosrune_dum-take"
 element = "obj:100guide_chaosrune_dum"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_chaosrune_dum-gexamine"
@@ -4572,12 +4531,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "100guide_chaosrune_dum-use-default"
 element = "obj:100guide_chaosrune_dum"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "chaosrune-examine-2"
@@ -4592,11 +4550,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "chaosrune-take"
 element = "obj:chaosrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "chaosrune-gexamine"
@@ -4611,12 +4568,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "chaosrune-use-default"
 element = "obj:chaosrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_chaosrune-opheld4"
@@ -4641,11 +4597,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_chaosrune-take"
 element = "obj:rand_chaosrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_chaosrune-gexamine"
@@ -4660,12 +4615,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_chaosrune-use-default"
 element = "obj:rand_chaosrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_chaosrune-examine"
@@ -4680,11 +4634,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_chaosrune-take"
 element = "obj:roguetrader_chaosrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_chaosrune-gexamine"
@@ -4699,12 +4652,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_chaosrune-use-default"
 element = "obj:roguetrader_chaosrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "chaos_talisman-opheld4"
@@ -4850,11 +4802,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "chaos_talisman-take"
 element = "obj:chaos_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "chaos_talisman-gexamine"
@@ -4869,12 +4820,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "chaos_talisman-use-default"
 element = "obj:chaos_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "cosmicrune-examine-2"
@@ -4889,11 +4839,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "cosmicrune-take"
 element = "obj:cosmicrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "cosmicrune-gexamine"
@@ -4908,12 +4857,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "cosmicrune-use-default"
 element = "obj:cosmicrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_cosmicrune-opheld4"
@@ -4938,11 +4886,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_cosmicrune-take"
 element = "obj:rand_cosmicrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_cosmicrune-gexamine"
@@ -4957,12 +4904,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_cosmicrune-use-default"
 element = "obj:rand_cosmicrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "cosmic_talisman-opheld4"
@@ -5130,11 +5076,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "cosmic_talisman-take"
 element = "obj:cosmic_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "cosmic_talisman-gexamine"
@@ -5149,12 +5094,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "cosmic_talisman-use-default"
 element = "obj:cosmic_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "deathrune-examine-2"
@@ -5169,11 +5113,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "deathrune-take"
 element = "obj:deathrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "deathrune-gexamine"
@@ -5188,12 +5131,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "deathrune-use-default"
 element = "obj:deathrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_deathrune-opheld4"
@@ -5218,11 +5160,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_deathrune-take"
 element = "obj:rand_deathrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_deathrune-gexamine"
@@ -5237,12 +5178,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_deathrune-use-default"
 element = "obj:rand_deathrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_deathrune-examine"
@@ -5257,11 +5197,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_deathrune-take"
 element = "obj:roguetrader_deathrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_deathrune-gexamine"
@@ -5276,12 +5215,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_deathrune-use-default"
 element = "obj:roguetrader_deathrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "death_talisman-opheld4"
@@ -5427,11 +5365,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "death_talisman-take"
 element = "obj:death_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "death_talisman-gexamine"
@@ -5446,12 +5383,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "death_talisman-use-default"
 element = "obj:death_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dustrune-examine-2"
@@ -5466,11 +5402,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dustrune-take"
 element = "obj:dustrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dustrune-gexamine"
@@ -5485,12 +5420,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dustrune-use-default"
 element = "obj:dustrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "earthrune-examine-2"
@@ -5505,11 +5439,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "earthrune-take"
 element = "obj:earthrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "earthrune-gexamine"
@@ -5524,12 +5457,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "earthrune-use-default"
 element = "obj:earthrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_earthrune-opheld4"
@@ -5554,11 +5486,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_earthrune-take"
 element = "obj:rand_earthrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_earthrune-gexamine"
@@ -5573,12 +5504,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_earthrune-use-default"
 element = "obj:rand_earthrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_earthrune-examine"
@@ -5594,11 +5524,10 @@ sources = []
 id = "roguetrader_earthrune-take"
 element = "obj:roguetrader_earthrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_earthrune-gexamine"
@@ -5614,34 +5543,31 @@ sources = []
 id = "roguetrader_earthrune-use-default"
 element = "obj:roguetrader_earthrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth-opheld5"
 element = "obj:slug2_rune_earth"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth-opheld5-confirm"
 element = "obj:slug2_rune_earth"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth-opheld5-cancel"
@@ -5667,11 +5593,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_earth-take"
 element = "obj:slug2_rune_earth"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_earth-gexamine"
@@ -5686,12 +5611,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_earth-use-default"
 element = "obj:slug2_rune_earth"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "earth_talisman-opheld4"
@@ -5837,11 +5761,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "earth_talisman-take"
 element = "obj:earth_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "earth_talisman-gexamine"
@@ -5856,23 +5779,21 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "earth_talisman-use-default"
 element = "obj:earth_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_elemental_rune-opheld5"
 element = "obj:hvh_elemental_rune"
 action = "opheld5 Drop (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item appears on the ground at the player's feet, seen only by the dropper for 1 minute, then by everyone if worth 3,000 coins or less (KB Controls - Inventory; wiki \"Drop\")."
+sources = ["kb-controls-inventory", "wiki-drop-529528"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_elemental_rune-opheld5-b1"
@@ -5909,11 +5830,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "hvh_elemental_rune-take"
 element = "obj:hvh_elemental_rune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "hvh_elemental_rune-gexamine"
@@ -5928,12 +5848,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "hvh_elemental_rune-use-default"
 element = "obj:hvh_elemental_rune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "elemental_talisman-opheld4"
@@ -5958,11 +5877,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "elemental_talisman-take"
 element = "obj:elemental_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "elemental_talisman-gexamine"
@@ -5977,12 +5895,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "elemental_talisman-use-default"
 element = "obj:elemental_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_firerune_dum-examine"
@@ -5997,11 +5914,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "100guide_firerune_dum-take"
 element = "obj:100guide_firerune_dum"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_firerune_dum-gexamine"
@@ -6016,12 +5932,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "100guide_firerune_dum-use-default"
 element = "obj:100guide_firerune_dum"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "firerune-examine-2"
@@ -6036,11 +5951,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "firerune-take"
 element = "obj:firerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "firerune-gexamine"
@@ -6055,12 +5969,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "firerune-use-default"
 element = "obj:firerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_firerune-opheld4"
@@ -6085,11 +5998,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_firerune-take"
 element = "obj:rand_firerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_firerune-gexamine"
@@ -6104,12 +6016,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_firerune-use-default"
 element = "obj:rand_firerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_firerune-examine"
@@ -6125,11 +6036,10 @@ sources = []
 id = "roguetrader_firerune-take"
 element = "obj:roguetrader_firerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_firerune-gexamine"
@@ -6145,34 +6055,31 @@ sources = []
 id = "roguetrader_firerune-use-default"
 element = "obj:roguetrader_firerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire-opheld5"
 element = "obj:slug2_rune_fire"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire-opheld5-confirm"
 element = "obj:slug2_rune_fire"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire-opheld5-cancel"
@@ -6198,11 +6105,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_fire-take"
 element = "obj:slug2_rune_fire"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_fire-gexamine"
@@ -6217,12 +6123,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_fire-use-default"
 element = "obj:slug2_rune_fire"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "fire_talisman-opheld4"
@@ -6368,11 +6273,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "fire_talisman-take"
 element = "obj:fire_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "fire_talisman-gexamine"
@@ -6387,34 +6291,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "fire_talisman-use-default"
 element = "obj:fire_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dream_groundastral-opheld5"
 element = "obj:dream_groundastral"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dream_groundastral-opheld5-confirm"
 element = "obj:dream_groundastral"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dream_groundastral-opheld5-cancel"
@@ -6440,11 +6341,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dream_groundastral-take"
 element = "obj:dream_groundastral"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dream_groundastral-gexamine"
@@ -6459,12 +6359,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dream_groundastral-use-default"
 element = "obj:dream_groundastral"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "viking_draugen_talisman-opheld1"
@@ -6489,11 +6388,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "viking_draugen_talisman-take"
 element = "obj:viking_draugen_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "viking_draugen_talisman-gexamine"
@@ -6508,12 +6406,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "viking_draugen_talisman-use-default"
 element = "obj:viking_draugen_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "viking_draugen_talisman_uncharged-opheld1"
@@ -6538,11 +6435,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "viking_draugen_talisman_uncharged-take"
 element = "obj:viking_draugen_talisman_uncharged"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "viking_draugen_talisman_uncharged-gexamine"
@@ -6557,12 +6453,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "viking_draugen_talisman_uncharged-use-default"
 element = "obj:viking_draugen_talisman_uncharged"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lavarune-examine-2"
@@ -6577,11 +6472,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "lavarune-take"
 element = "obj:lavarune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lavarune-gexamine"
@@ -6596,12 +6490,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "lavarune-use-default"
 element = "obj:lavarune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lawrune-examine-2"
@@ -6616,11 +6509,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "lawrune-take"
 element = "obj:lawrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "lawrune-gexamine"
@@ -6635,12 +6527,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "lawrune-use-default"
 element = "obj:lawrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_lawrune-opheld4"
@@ -6665,11 +6556,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_lawrune-take"
 element = "obj:rand_lawrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_lawrune-gexamine"
@@ -6684,12 +6574,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_lawrune-use-default"
 element = "obj:rand_lawrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_lawrune-examine"
@@ -6704,11 +6593,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_lawrune-take"
 element = "obj:roguetrader_lawrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_lawrune-gexamine"
@@ -6723,12 +6611,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_lawrune-use-default"
 element = "obj:roguetrader_lawrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "law_talisman-opheld4"
@@ -6874,11 +6761,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "law_talisman-take"
 element = "obj:law_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "law_talisman-gexamine"
@@ -6893,12 +6779,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "law_talisman-use-default"
 element = "obj:law_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mindrune-examine-2"
@@ -6913,11 +6798,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mindrune-take"
 element = "obj:mindrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mindrune-gexamine"
@@ -6932,12 +6816,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mindrune-use-default"
 element = "obj:mindrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_mindrune-opheld4"
@@ -6962,11 +6845,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_mindrune-take"
 element = "obj:rand_mindrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_mindrune-gexamine"
@@ -6981,12 +6863,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_mindrune-use-default"
 element = "obj:rand_mindrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_mindrune-examine"
@@ -7001,11 +6882,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "roguetrader_mindrune-take"
 element = "obj:roguetrader_mindrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_mindrune-gexamine"
@@ -7020,34 +6900,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "roguetrader_mindrune-use-default"
 element = "obj:roguetrader_mindrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind-opheld5"
 element = "obj:slug2_rune_mind"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind-opheld5-confirm"
 element = "obj:slug2_rune_mind"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind-opheld5-cancel"
@@ -7073,11 +6950,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_mind-take"
 element = "obj:slug2_rune_mind"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_mind-gexamine"
@@ -7092,12 +6968,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_mind-use-default"
 element = "obj:slug2_rune_mind"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mind_talisman-opheld4"
@@ -7243,11 +7118,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mind_talisman-take"
 element = "obj:mind_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mind_talisman-gexamine"
@@ -7262,12 +7136,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mind_talisman-use-default"
 element = "obj:mind_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mistrune-examine-2"
@@ -7282,11 +7155,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mistrune-take"
 element = "obj:mistrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mistrune-gexamine"
@@ -7301,12 +7173,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mistrune-use-default"
 element = "obj:mistrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mm_monkey_talisman-opheld2"
@@ -7331,11 +7202,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mm_monkey_talisman-take"
 element = "obj:mm_monkey_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mm_monkey_talisman-gexamine"
@@ -7350,12 +7220,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mm_monkey_talisman-use-default"
 element = "obj:mm_monkey_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mudrune-examine-2"
@@ -7370,11 +7239,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mudrune-take"
 element = "obj:mudrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mudrune-gexamine"
@@ -7389,12 +7257,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mudrune-use-default"
 element = "obj:mudrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "naturerune-examine-2"
@@ -7409,11 +7276,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "naturerune-take"
 element = "obj:naturerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "naturerune-gexamine"
@@ -7428,12 +7294,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "naturerune-use-default"
 element = "obj:naturerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_naturerune-opheld4"
@@ -7458,11 +7323,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_naturerune-take"
 element = "obj:rand_naturerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_naturerune-gexamine"
@@ -7477,12 +7341,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_naturerune-use-default"
 element = "obj:rand_naturerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "nature_talisman-opheld4"
@@ -7628,11 +7491,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "nature_talisman-take"
 element = "obj:nature_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "nature_talisman-gexamine"
@@ -7647,12 +7509,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "nature_talisman-use-default"
 element = "obj:nature_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "smokerune-examine-2"
@@ -7667,11 +7528,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "smokerune-take"
 element = "obj:smokerune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "smokerune-gexamine"
@@ -7686,12 +7546,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "smokerune-use-default"
 element = "obj:smokerune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_soulrune-opheld4"
@@ -7716,11 +7575,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_soulrune-take"
 element = "obj:rand_soulrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_soulrune-gexamine"
@@ -7735,12 +7593,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_soulrune-use-default"
 element = "obj:rand_soulrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulrune-examine-2"
@@ -7755,11 +7612,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "soulrune-take"
 element = "obj:soulrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulrune-gexamine"
@@ -7774,12 +7630,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "soulrune-use-default"
 element = "obj:soulrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soul_talisman-opheld4"
@@ -7925,11 +7780,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "soul_talisman-take"
 element = "obj:soul_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soul_talisman-gexamine"
@@ -7944,12 +7798,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "soul_talisman-use-default"
 element = "obj:soul_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steamrune-examine-2"
@@ -7964,11 +7817,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steamrune-take"
 element = "obj:steamrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steamrune-gexamine"
@@ -7983,34 +7835,31 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steamrune-use-default"
 element = "obj:steamrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "glomem_rune-opheld5"
 element = "obj:glomem_rune"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "glomem_rune-opheld5-confirm"
 element = "obj:glomem_rune"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "glomem_rune-opheld5-cancel"
@@ -8036,11 +7885,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "glomem_rune-take"
 element = "obj:glomem_rune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "glomem_rune-gexamine"
@@ -8055,12 +7903,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "glomem_rune-use-default"
 element = "obj:glomem_rune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "thigui_talisman-opheld1"
@@ -8076,23 +7923,21 @@ sources = []
 id = "thigui_talisman-opheld5"
 element = "obj:thigui_talisman"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "thigui_talisman-opheld5-confirm"
 element = "obj:thigui_talisman"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "thigui_talisman-opheld5-cancel"
@@ -8118,11 +7963,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "thigui_talisman-take"
 element = "obj:thigui_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "thigui_talisman-gexamine"
@@ -8137,12 +7981,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "thigui_talisman-use-default"
 element = "obj:thigui_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_waterrune_dum-examine"
@@ -8157,11 +8000,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "100guide_waterrune_dum-take"
 element = "obj:100guide_waterrune_dum"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "100guide_waterrune_dum-gexamine"
@@ -8176,12 +8018,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "100guide_waterrune_dum-use-default"
 element = "obj:100guide_waterrune_dum"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_waterrune-opheld4"
@@ -8206,11 +8047,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_waterrune-take"
 element = "obj:rand_waterrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rand_waterrune-gexamine"
@@ -8225,12 +8065,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_waterrune-use-default"
 element = "obj:rand_waterrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_waterrune-examine"
@@ -8246,11 +8085,10 @@ sources = []
 id = "roguetrader_waterrune-take"
 element = "obj:roguetrader_waterrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "roguetrader_waterrune-gexamine"
@@ -8266,34 +8104,31 @@ sources = []
 id = "roguetrader_waterrune-use-default"
 element = "obj:roguetrader_waterrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water-opheld5"
 element = "obj:slug2_rune_water"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water-opheld5-confirm"
 element = "obj:slug2_rune_water"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water-opheld5-cancel"
@@ -8319,11 +8154,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "slug2_rune_water-take"
 element = "obj:slug2_rune_water"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "slug2_rune_water-gexamine"
@@ -8338,12 +8172,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "slug2_rune_water-use-default"
 element = "obj:slug2_rune_water"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "waterrune-examine-2"
@@ -8358,11 +8191,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "waterrune-take"
 element = "obj:waterrune"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "waterrune-gexamine"
@@ -8377,12 +8209,11 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "waterrune-use-default"
 element = "obj:waterrune"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "water_talisman-opheld4"
@@ -8528,11 +8359,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "water_talisman-take"
 element = "obj:water_talisman"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "water_talisman-gexamine"
@@ -8547,9 +8377,8 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "water_talisman-use-default"
 element = "obj:water_talisman"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

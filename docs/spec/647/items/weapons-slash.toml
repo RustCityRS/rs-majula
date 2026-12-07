@@ -30,6 +30,20 @@ date = "2011-04-17"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517823"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.adamant_scimitar"
 kind = "cache"
 ref = "obj:adamant_scimitar"
@@ -275,6 +289,13 @@ kind = "wiki"
 ref = "Silverlight, revid 553480, Infobox Bonuses"
 date = "2011-05-13"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553480"
+
+[[sources]]
+id = "wiki-worn-equipment-562130"
+kind = "wiki"
+ref = "Worn Equipment, revid 562130"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
 
 [[sources]]
 id = "c.steel_longsword"
@@ -1549,11 +1570,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "adamant_longsword-take"
 element = "obj:adamant_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_longsword-gexamine"
@@ -1568,11 +1588,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "adamant_longsword-worn-1"
 element = "obj:adamant_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_longsword-worn-10"
@@ -1587,12 +1606,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "adamant_longsword-use-default"
 element = "obj:adamant_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_scimitar-opheld2"
@@ -1661,11 +1679,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "adamant_scimitar-take"
 element = "obj:adamant_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_scimitar-gexamine"
@@ -1680,11 +1697,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "adamant_scimitar-worn-1"
 element = "obj:adamant_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_scimitar-worn-10"
@@ -1699,12 +1715,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "adamant_scimitar-use-default"
 element = "obj:adamant_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_longsword-opheld2"
@@ -1773,11 +1788,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "black_longsword-take"
 element = "obj:black_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_longsword-gexamine"
@@ -1792,11 +1806,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "black_longsword-worn-1"
 element = "obj:black_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_longsword-worn-10"
@@ -1811,12 +1824,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "black_longsword-use-default"
 element = "obj:black_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_scimitar-opheld2"
@@ -1885,11 +1897,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "black_scimitar-take"
 element = "obj:black_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_scimitar-gexamine"
@@ -1904,11 +1915,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "black_scimitar-worn-1"
 element = "obj:black_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_scimitar-worn-10"
@@ -1923,12 +1933,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "black_scimitar-use-default"
 element = "obj:black_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_longsword-opheld2"
@@ -1997,11 +2006,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bronze_longsword-take"
 element = "obj:bronze_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_longsword-gexamine"
@@ -2016,11 +2024,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bronze_longsword-worn-1"
 element = "obj:bronze_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_longsword-worn-10"
@@ -2035,12 +2042,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "bronze_longsword-use-default"
 element = "obj:bronze_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_scimitar-opheld2"
@@ -2109,11 +2115,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bronze_scimitar-take"
 element = "obj:bronze_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_scimitar-gexamine"
@@ -2128,11 +2133,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bronze_scimitar-worn-1"
 element = "obj:bronze_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_scimitar-worn-10"
@@ -2147,12 +2151,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "bronze_scimitar-use-default"
 element = "obj:bronze_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_longsword-opheld2"
@@ -2221,11 +2224,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dragon_longsword-take"
 element = "obj:dragon_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_longsword-gexamine"
@@ -2240,11 +2242,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dragon_longsword-worn-1"
 element = "obj:dragon_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_longsword-worn-10"
@@ -2259,12 +2260,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "dragon_longsword-use-default"
 element = "obj:dragon_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_longsword-opheld2"
@@ -2333,11 +2333,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "iron_longsword-take"
 element = "obj:iron_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_longsword-gexamine"
@@ -2352,11 +2351,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "iron_longsword-worn-1"
 element = "obj:iron_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_longsword-worn-10"
@@ -2371,12 +2369,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "iron_longsword-use-default"
 element = "obj:iron_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_scimitar-opheld2"
@@ -2445,11 +2442,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "iron_scimitar-take"
 element = "obj:iron_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_scimitar-gexamine"
@@ -2464,11 +2460,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "iron_scimitar-worn-1"
 element = "obj:iron_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_scimitar-worn-10"
@@ -2483,12 +2478,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "iron_scimitar-use-default"
 element = "obj:iron_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_longsword-opheld2"
@@ -2557,11 +2551,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mithril_longsword-take"
 element = "obj:mithril_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_longsword-gexamine"
@@ -2576,11 +2569,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mithril_longsword-worn-1"
 element = "obj:mithril_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_longsword-worn-10"
@@ -2595,12 +2587,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "mithril_longsword-use-default"
 element = "obj:mithril_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_scimitar-opheld2"
@@ -2669,11 +2660,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mithril_scimitar-take"
 element = "obj:mithril_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_scimitar-gexamine"
@@ -2688,11 +2678,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mithril_scimitar-worn-1"
 element = "obj:mithril_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_scimitar-worn-10"
@@ -2707,12 +2696,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "mithril_scimitar-use-default"
 element = "obj:mithril_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_longsword-opheld2"
@@ -2781,11 +2769,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_longsword-take"
 element = "obj:rune_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_longsword-gexamine"
@@ -2800,11 +2787,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_longsword-worn-1"
 element = "obj:rune_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_longsword-worn-10"
@@ -2819,12 +2805,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rune_longsword-use-default"
 element = "obj:rune_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_scimitar-opheld2"
@@ -2893,11 +2878,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_scimitar-take"
 element = "obj:rune_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_scimitar-gexamine"
@@ -2912,11 +2896,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_scimitar-worn-1"
 element = "obj:rune_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_scimitar-worn-10"
@@ -2931,23 +2914,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rune_scimitar-use-default"
 element = "obj:rune_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "silverlight-opheld2"
 element = "obj:silverlight"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "silverlight-opheld2-b1"
@@ -2995,11 +2976,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "silverlight-take"
 element = "obj:silverlight"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "silverlight-gexamine"
@@ -3014,11 +2994,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "silverlight-worn-1"
 element = "obj:silverlight"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "silverlight-worn-10"
@@ -3033,12 +3012,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "silverlight-use-default"
 element = "obj:silverlight"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_longsword-opheld2"
@@ -3107,11 +3085,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_longsword-take"
 element = "obj:steel_longsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_longsword-gexamine"
@@ -3126,11 +3103,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_longsword-worn-1"
 element = "obj:steel_longsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_longsword-worn-10"
@@ -3145,12 +3121,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_longsword-use-default"
 element = "obj:steel_longsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_scimitar-opheld2"
@@ -3219,11 +3194,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_scimitar-take"
 element = "obj:steel_scimitar"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_scimitar-gexamine"
@@ -3238,11 +3212,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_scimitar-worn-1"
 element = "obj:steel_scimitar"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_scimitar-worn-10"
@@ -3257,9 +3230,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_scimitar-use-default"
 element = "obj:steel_scimitar"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

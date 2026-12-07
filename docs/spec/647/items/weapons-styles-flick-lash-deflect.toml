@@ -29,6 +29,27 @@ ref = "Abyssal whip, revid 517432, Infobox Bonuses"
 date = "2011-05-22"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517432"
 
+[[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-worn-equipment-562130"
+kind = "wiki"
+ref = "Worn Equipment, revid 562130"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
 [[facts]]
 id = "abyssal_whip-id"
 section = "identity"
@@ -114,12 +135,11 @@ sources = []
 id = "abyssal_whip-opheld2"
 element = "obj:abyssal_whip"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "abyssal_whip-opheld2-b1"
@@ -167,11 +187,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "abyssal_whip-take"
 element = "obj:abyssal_whip"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "abyssal_whip-gexamine"
@@ -186,11 +205,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "abyssal_whip-worn-1"
 element = "obj:abyssal_whip"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "abyssal_whip-worn-10"
@@ -205,9 +223,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "abyssal_whip-use-default"
 element = "obj:abyssal_whip"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

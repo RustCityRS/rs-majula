@@ -30,6 +30,20 @@ date = "2011-04-17"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517899"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.tbwt_adamant_spear_kp"
 kind = "cache"
 ref = "obj:tbwt_adamant_spear_kp"
@@ -1897,11 +1911,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "adamant_spear-take"
 element = "obj:adamant_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_spear-gexamine"
@@ -1916,11 +1929,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "adamant_spear-worn-1"
 element = "obj:adamant_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_spear-worn-10"
@@ -1946,12 +1958,11 @@ sources = []
 id = "adamant_spear-use-default"
 element = "obj:adamant_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_adamant_spear_kp-opheld2"
@@ -2020,11 +2031,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_adamant_spear_kp-take"
 element = "obj:tbwt_adamant_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_adamant_spear_kp-gexamine"
@@ -2039,11 +2049,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_adamant_spear_kp-worn-1"
 element = "obj:tbwt_adamant_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_adamant_spear_kp-worn-10"
@@ -2069,12 +2078,11 @@ sources = []
 id = "tbwt_adamant_spear_kp-use-default"
 element = "obj:tbwt_adamant_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_spear_p-opheld2"
@@ -2143,11 +2151,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "adamant_spear_p-take"
 element = "obj:adamant_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_spear_p-gexamine"
@@ -2162,11 +2169,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "adamant_spear_p-worn-1"
 element = "obj:adamant_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_spear_p-worn-10"
@@ -2192,12 +2198,11 @@ sources = []
 id = "adamant_spear_p-use-default"
 element = "obj:adamant_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear-opheld2"
@@ -2266,11 +2271,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bronze_spear-take"
 element = "obj:bronze_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear-gexamine"
@@ -2285,11 +2289,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bronze_spear-worn-1"
 element = "obj:bronze_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear-worn-10"
@@ -2315,12 +2318,11 @@ sources = []
 id = "bronze_spear-use-default"
 element = "obj:bronze_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-opheld2"
@@ -2389,11 +2391,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_bronze_spear_kp-take"
 element = "obj:tbwt_bronze_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-gexamine"
@@ -2408,11 +2409,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_bronze_spear_kp-worn-1"
 element = "obj:tbwt_bronze_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-worn-10"
@@ -2438,12 +2438,11 @@ sources = []
 id = "tbwt_bronze_spear_kp-use-default"
 element = "obj:tbwt_bronze_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear_p-opheld2"
@@ -2512,11 +2511,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bronze_spear_p-take"
 element = "obj:bronze_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear_p-gexamine"
@@ -2531,11 +2529,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bronze_spear_p-worn-1"
 element = "obj:bronze_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_spear_p-worn-10"
@@ -2561,12 +2558,11 @@ sources = []
 id = "bronze_spear_p-use-default"
 element = "obj:bronze_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear-opheld2"
@@ -2635,11 +2631,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dragon_spear-take"
 element = "obj:dragon_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear-gexamine"
@@ -2654,11 +2649,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dragon_spear-worn-1"
 element = "obj:dragon_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear-worn-10"
@@ -2684,12 +2678,11 @@ sources = []
 id = "dragon_spear-use-default"
 element = "obj:dragon_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_dragon_spear_kp-opheld2"
@@ -2758,11 +2751,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_dragon_spear_kp-take"
 element = "obj:tbwt_dragon_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_dragon_spear_kp-gexamine"
@@ -2777,11 +2769,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_dragon_spear_kp-worn-1"
 element = "obj:tbwt_dragon_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_dragon_spear_kp-worn-10"
@@ -2807,12 +2798,11 @@ sources = []
 id = "tbwt_dragon_spear_kp-use-default"
 element = "obj:tbwt_dragon_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear_p-opheld2"
@@ -2881,11 +2871,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dragon_spear_p-take"
 element = "obj:dragon_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear_p-gexamine"
@@ -2900,11 +2889,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dragon_spear_p-worn-1"
 element = "obj:dragon_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_spear_p-worn-10"
@@ -2930,12 +2918,11 @@ sources = []
 id = "dragon_spear_p-use-default"
 element = "obj:dragon_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear-opheld2"
@@ -3004,11 +2991,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "iron_spear-take"
 element = "obj:iron_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear-gexamine"
@@ -3023,11 +3009,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "iron_spear-worn-1"
 element = "obj:iron_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear-worn-10"
@@ -3053,12 +3038,11 @@ sources = []
 id = "iron_spear-use-default"
 element = "obj:iron_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-opheld2"
@@ -3127,11 +3111,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_iron_spear_kp-take"
 element = "obj:tbwt_iron_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-gexamine"
@@ -3146,11 +3129,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_iron_spear_kp-worn-1"
 element = "obj:tbwt_iron_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-worn-10"
@@ -3176,12 +3158,11 @@ sources = []
 id = "tbwt_iron_spear_kp-use-default"
 element = "obj:tbwt_iron_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear_p-opheld2"
@@ -3250,11 +3231,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "iron_spear_p-take"
 element = "obj:iron_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear_p-gexamine"
@@ -3269,11 +3249,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "iron_spear_p-worn-1"
 element = "obj:iron_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_spear_p-worn-10"
@@ -3299,12 +3278,11 @@ sources = []
 id = "iron_spear_p-use-default"
 element = "obj:iron_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear-opheld2"
@@ -3373,11 +3351,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mithril_spear-take"
 element = "obj:mithril_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear-gexamine"
@@ -3392,11 +3369,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mithril_spear-worn-1"
 element = "obj:mithril_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear-worn-10"
@@ -3422,12 +3398,11 @@ sources = []
 id = "mithril_spear-use-default"
 element = "obj:mithril_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-opheld2"
@@ -3496,11 +3471,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_mithril_spear_kp-take"
 element = "obj:tbwt_mithril_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-gexamine"
@@ -3515,11 +3489,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_mithril_spear_kp-worn-1"
 element = "obj:tbwt_mithril_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-worn-10"
@@ -3545,12 +3518,11 @@ sources = []
 id = "tbwt_mithril_spear_kp-use-default"
 element = "obj:tbwt_mithril_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear_p-opheld2"
@@ -3619,11 +3591,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mithril_spear_p-take"
 element = "obj:mithril_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear_p-gexamine"
@@ -3638,11 +3609,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mithril_spear_p-worn-1"
 element = "obj:mithril_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_spear_p-worn-10"
@@ -3668,12 +3638,11 @@ sources = []
 id = "mithril_spear_p-use-default"
 element = "obj:mithril_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear-opheld2"
@@ -3742,11 +3711,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_spear-take"
 element = "obj:rune_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear-gexamine"
@@ -3761,11 +3729,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_spear-worn-1"
 element = "obj:rune_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear-worn-10"
@@ -3791,12 +3758,11 @@ sources = []
 id = "rune_spear-use-default"
 element = "obj:rune_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_rune_spear_kp-opheld2"
@@ -3865,11 +3831,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_rune_spear_kp-take"
 element = "obj:tbwt_rune_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_rune_spear_kp-gexamine"
@@ -3884,11 +3849,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_rune_spear_kp-worn-1"
 element = "obj:tbwt_rune_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_rune_spear_kp-worn-10"
@@ -3914,12 +3878,11 @@ sources = []
 id = "tbwt_rune_spear_kp-use-default"
 element = "obj:tbwt_rune_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear_p-opheld2"
@@ -3988,11 +3951,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_spear_p-take"
 element = "obj:rune_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear_p-gexamine"
@@ -4007,11 +3969,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_spear_p-worn-1"
 element = "obj:rune_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_spear_p-worn-10"
@@ -4037,12 +3998,11 @@ sources = []
 id = "rune_spear_p-use-default"
 element = "obj:rune_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear-opheld2"
@@ -4111,11 +4071,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_spear-take"
 element = "obj:steel_spear"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear-gexamine"
@@ -4130,11 +4089,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_spear-worn-1"
 element = "obj:steel_spear"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear-worn-10"
@@ -4160,12 +4118,11 @@ sources = []
 id = "steel_spear-use-default"
 element = "obj:steel_spear"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_steel_spear_kp-opheld2"
@@ -4234,11 +4191,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tbwt_steel_spear_kp-take"
 element = "obj:tbwt_steel_spear_kp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_steel_spear_kp-gexamine"
@@ -4253,11 +4209,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tbwt_steel_spear_kp-worn-1"
 element = "obj:tbwt_steel_spear_kp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "tbwt_steel_spear_kp-worn-10"
@@ -4283,12 +4238,11 @@ sources = []
 id = "tbwt_steel_spear_kp-use-default"
 element = "obj:tbwt_steel_spear_kp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear_p-opheld2"
@@ -4357,11 +4311,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_spear_p-take"
 element = "obj:steel_spear_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear_p-gexamine"
@@ -4376,11 +4329,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_spear_p-worn-1"
 element = "obj:steel_spear_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_spear_p-worn-10"
@@ -4406,9 +4358,8 @@ sources = []
 id = "steel_spear_p-use-default"
 element = "obj:steel_spear_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

@@ -30,6 +30,20 @@ date = "2011-04-13"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=517734"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.black_halberd"
 kind = "cache"
 ref = "obj:black_halberd"
@@ -792,11 +806,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "adamant_halberd-take"
 element = "obj:adamant_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_halberd-gexamine"
@@ -811,11 +824,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "adamant_halberd-worn-1"
 element = "obj:adamant_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "adamant_halberd-worn-10"
@@ -830,12 +842,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "adamant_halberd-use-default"
 element = "obj:adamant_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_halberd-opheld2"
@@ -904,11 +915,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "black_halberd-take"
 element = "obj:black_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_halberd-gexamine"
@@ -923,11 +933,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "black_halberd-worn-1"
 element = "obj:black_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "black_halberd-worn-10"
@@ -942,12 +951,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "black_halberd-use-default"
 element = "obj:black_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_halberd-opheld2"
@@ -1016,11 +1024,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "bronze_halberd-take"
 element = "obj:bronze_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_halberd-gexamine"
@@ -1035,11 +1042,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "bronze_halberd-worn-1"
 element = "obj:bronze_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "bronze_halberd-worn-10"
@@ -1054,12 +1060,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "bronze_halberd-use-default"
 element = "obj:bronze_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_halberd-opheld2"
@@ -1128,11 +1133,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dragon_halberd-take"
 element = "obj:dragon_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_halberd-gexamine"
@@ -1147,11 +1151,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dragon_halberd-worn-1"
 element = "obj:dragon_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "dragon_halberd-worn-10"
@@ -1166,12 +1169,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "dragon_halberd-use-default"
 element = "obj:dragon_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_halberd-opheld2"
@@ -1240,11 +1242,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "iron_halberd-take"
 element = "obj:iron_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_halberd-gexamine"
@@ -1259,11 +1260,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "iron_halberd-worn-1"
 element = "obj:iron_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "iron_halberd-worn-10"
@@ -1278,12 +1278,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "iron_halberd-use-default"
 element = "obj:iron_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_halberd-opheld2"
@@ -1352,11 +1351,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "mithril_halberd-take"
 element = "obj:mithril_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_halberd-gexamine"
@@ -1371,11 +1369,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "mithril_halberd-worn-1"
 element = "obj:mithril_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "mithril_halberd-worn-10"
@@ -1390,12 +1387,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "mithril_halberd-use-default"
 element = "obj:mithril_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_halberd-opheld2"
@@ -1464,11 +1460,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_halberd-take"
 element = "obj:rune_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_halberd-gexamine"
@@ -1483,11 +1478,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_halberd-worn-1"
 element = "obj:rune_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "rune_halberd-worn-10"
@@ -1502,12 +1496,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rune_halberd-use-default"
 element = "obj:rune_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_halberd-opheld2"
@@ -1576,11 +1569,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_halberd-take"
 element = "obj:steel_halberd"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_halberd-gexamine"
@@ -1595,11 +1587,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_halberd-worn-1"
 element = "obj:steel_halberd"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "steel_halberd-worn-10"
@@ -1614,9 +1605,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_halberd-use-default"
 element = "obj:steel_halberd"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

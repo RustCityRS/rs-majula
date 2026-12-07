@@ -16,6 +16,27 @@ kind = "cache"
 ref = "obj:ring_of_dueling_1"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-worn-equipment-562130"
+kind = "wiki"
+ref = "Worn Equipment, revid 562130"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.ring_of_dueling_2"
 kind = "cache"
 ref = "obj:ring_of_dueling_2"
@@ -562,12 +583,11 @@ status = "settled"
 id = "ring_of_dueling_1-opheld2"
 element = "obj:ring_of_dueling_1"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_1-opheld2-b1"
@@ -680,11 +700,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_1-take"
 element = "obj:ring_of_dueling_1"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_1-gexamine"
@@ -699,11 +718,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_1-worn-1"
 element = "obj:ring_of_dueling_1"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_1-worn-10"
@@ -718,23 +736,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_1-use-default"
 element = "obj:ring_of_dueling_1"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_2-opheld2"
 element = "obj:ring_of_dueling_2"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_2-opheld2-b1"
@@ -847,11 +863,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_2-take"
 element = "obj:ring_of_dueling_2"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_2-gexamine"
@@ -866,11 +881,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_2-worn-1"
 element = "obj:ring_of_dueling_2"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_2-worn-10"
@@ -885,23 +899,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_2-use-default"
 element = "obj:ring_of_dueling_2"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_3-opheld2"
 element = "obj:ring_of_dueling_3"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_3-opheld2-b1"
@@ -1014,11 +1026,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_3-take"
 element = "obj:ring_of_dueling_3"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_3-gexamine"
@@ -1033,11 +1044,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_3-worn-1"
 element = "obj:ring_of_dueling_3"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_3-worn-10"
@@ -1052,23 +1062,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_3-use-default"
 element = "obj:ring_of_dueling_3"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_4-opheld2"
 element = "obj:ring_of_dueling_4"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_4-opheld2-b1"
@@ -1181,11 +1189,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_4-take"
 element = "obj:ring_of_dueling_4"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_4-gexamine"
@@ -1200,11 +1207,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_4-worn-1"
 element = "obj:ring_of_dueling_4"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_4-worn-10"
@@ -1219,23 +1225,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_4-use-default"
 element = "obj:ring_of_dueling_4"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_5-opheld2"
 element = "obj:ring_of_dueling_5"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_5-opheld2-b1"
@@ -1348,11 +1352,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_5-take"
 element = "obj:ring_of_dueling_5"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_5-gexamine"
@@ -1367,11 +1370,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_5-worn-1"
 element = "obj:ring_of_dueling_5"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_5-worn-10"
@@ -1386,23 +1388,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_5-use-default"
 element = "obj:ring_of_dueling_5"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_6-opheld2"
 element = "obj:ring_of_dueling_6"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_6-opheld2-b1"
@@ -1515,11 +1515,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_6-take"
 element = "obj:ring_of_dueling_6"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_6-gexamine"
@@ -1534,11 +1533,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_6-worn-1"
 element = "obj:ring_of_dueling_6"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_6-worn-10"
@@ -1553,23 +1551,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_6-use-default"
 element = "obj:ring_of_dueling_6"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_7-opheld2"
 element = "obj:ring_of_dueling_7"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_7-opheld2-b1"
@@ -1682,11 +1678,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_7-take"
 element = "obj:ring_of_dueling_7"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_7-gexamine"
@@ -1701,11 +1696,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_7-worn-1"
 element = "obj:ring_of_dueling_7"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_7-worn-10"
@@ -1720,23 +1714,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_7-use-default"
 element = "obj:ring_of_dueling_7"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_8-opheld2"
 element = "obj:ring_of_dueling_8"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_8-opheld2-b1"
@@ -1849,11 +1841,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_dueling_8-take"
 element = "obj:ring_of_dueling_8"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_8-gexamine"
@@ -1868,11 +1859,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_dueling_8-worn-1"
 element = "obj:ring_of_dueling_8"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_dueling_8-worn-10"
@@ -1887,23 +1877,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_dueling_8-use-default"
 element = "obj:ring_of_dueling_8"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_forging-opheld2"
 element = "obj:ring_of_forging"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_forging-opheld2-b1"
@@ -1951,11 +1939,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_forging-take"
 element = "obj:ring_of_forging"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_forging-gexamine"
@@ -1970,11 +1957,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_forging-worn-1"
 element = "obj:ring_of_forging"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_forging-worn-10"
@@ -1989,23 +1975,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_forging-use-default"
 element = "obj:ring_of_forging"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_life-opheld2"
 element = "obj:ring_of_life"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_life-opheld2-b1"
@@ -2053,11 +2037,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_life-take"
 element = "obj:ring_of_life"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_life-gexamine"
@@ -2072,11 +2055,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_life-worn-1"
 element = "obj:ring_of_life"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_life-worn-10"
@@ -2091,23 +2073,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_life-use-default"
 element = "obj:ring_of_life"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_recoil-opheld2"
 element = "obj:ring_of_recoil"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_recoil-opheld2-b1"
@@ -2155,11 +2135,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_recoil-take"
 element = "obj:ring_of_recoil"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_recoil-gexamine"
@@ -2174,11 +2153,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_recoil-worn-1"
 element = "obj:ring_of_recoil"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_recoil-worn-10"
@@ -2193,23 +2171,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_recoil-use-default"
 element = "obj:ring_of_recoil"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_wealth-opheld2"
 element = "obj:ring_of_wealth"
 action = "opheld2 Wear"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_wealth-opheld2-b1"
@@ -2267,11 +2243,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ring_of_wealth-take"
 element = "obj:ring_of_wealth"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_wealth-gexamine"
@@ -2286,11 +2261,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ring_of_wealth-worn-1"
 element = "obj:ring_of_wealth"
 action = "worn Remove (equipment tab, ring)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:52"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ring_of_wealth-worn-10"
@@ -2305,9 +2279,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:53"
 id = "ring_of_wealth-use-default"
 element = "obj:ring_of_wealth"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

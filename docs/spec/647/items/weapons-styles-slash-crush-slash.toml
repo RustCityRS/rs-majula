@@ -16,6 +16,27 @@ kind = "cache"
 ref = "obj:myq4_flail_of_ivandis_inv_01"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-worn-equipment-562130"
+kind = "wiki"
+ref = "Worn Equipment, revid 562130"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.myq4_flail_of_ivandis_inv_10"
 kind = "cache"
 ref = "obj:myq4_flail_of_ivandis_inv_10"
@@ -1724,12 +1745,11 @@ sources = []
 id = "myq4_flail_of_ivandis_inv_01-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_01"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_01-opheld2-b1"
@@ -1787,11 +1807,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_01-take"
 element = "obj:myq4_flail_of_ivandis_inv_01"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_01-gexamine"
@@ -1806,11 +1825,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_01-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_01"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_01-worn-10"
@@ -1825,23 +1843,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_01-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_01"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_10-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_10"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_10-opheld2-b1"
@@ -1899,11 +1915,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_10-take"
 element = "obj:myq4_flail_of_ivandis_inv_10"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_10-gexamine"
@@ -1918,11 +1933,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_10-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_10"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_10-worn-10"
@@ -1937,23 +1951,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_10-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_10"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_11-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_11"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_11-opheld2-b1"
@@ -2011,11 +2023,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_11-take"
 element = "obj:myq4_flail_of_ivandis_inv_11"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_11-gexamine"
@@ -2030,11 +2041,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_11-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_11"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_11-worn-10"
@@ -2049,23 +2059,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_11-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_11"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_12-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_12"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_12-opheld2-b1"
@@ -2123,11 +2131,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_12-take"
 element = "obj:myq4_flail_of_ivandis_inv_12"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_12-gexamine"
@@ -2142,11 +2149,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_12-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_12"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_12-worn-10"
@@ -2161,23 +2167,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_12-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_12"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_13-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_13"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_13-opheld2-b1"
@@ -2235,11 +2239,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_13-take"
 element = "obj:myq4_flail_of_ivandis_inv_13"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_13-gexamine"
@@ -2254,11 +2257,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_13-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_13"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_13-worn-10"
@@ -2273,23 +2275,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_13-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_13"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_14-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_14"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_14-opheld2-b1"
@@ -2347,11 +2347,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_14-take"
 element = "obj:myq4_flail_of_ivandis_inv_14"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_14-gexamine"
@@ -2366,11 +2365,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_14-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_14"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_14-worn-10"
@@ -2385,23 +2383,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_14-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_14"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_15-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_15"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_15-opheld2-b1"
@@ -2459,11 +2455,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_15-take"
 element = "obj:myq4_flail_of_ivandis_inv_15"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_15-gexamine"
@@ -2478,11 +2473,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_15-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_15"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_15-worn-10"
@@ -2497,23 +2491,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_15-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_15"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_16-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_16"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_16-opheld2-b1"
@@ -2571,11 +2563,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_16-take"
 element = "obj:myq4_flail_of_ivandis_inv_16"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_16-gexamine"
@@ -2590,11 +2581,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_16-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_16"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_16-worn-10"
@@ -2609,23 +2599,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_16-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_16"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_17-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_17"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_17-opheld2-b1"
@@ -2683,11 +2671,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_17-take"
 element = "obj:myq4_flail_of_ivandis_inv_17"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_17-gexamine"
@@ -2702,11 +2689,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_17-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_17"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_17-worn-10"
@@ -2721,23 +2707,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_17-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_17"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_18-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_18"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_18-opheld2-b1"
@@ -2795,11 +2779,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_18-take"
 element = "obj:myq4_flail_of_ivandis_inv_18"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_18-gexamine"
@@ -2814,11 +2797,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_18-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_18"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_18-worn-10"
@@ -2833,23 +2815,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_18-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_18"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_19-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_19"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_19-opheld2-b1"
@@ -2907,11 +2887,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_19-take"
 element = "obj:myq4_flail_of_ivandis_inv_19"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_19-gexamine"
@@ -2926,11 +2905,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_19-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_19"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_19-worn-10"
@@ -2945,23 +2923,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_19-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_19"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_02-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_02"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_02-opheld2-b1"
@@ -3019,11 +2995,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_02-take"
 element = "obj:myq4_flail_of_ivandis_inv_02"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_02-gexamine"
@@ -3038,11 +3013,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_02-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_02"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_02-worn-10"
@@ -3057,23 +3031,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_02-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_02"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_20-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_20"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_20-opheld2-b1"
@@ -3131,11 +3103,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_20-take"
 element = "obj:myq4_flail_of_ivandis_inv_20"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_20-gexamine"
@@ -3150,11 +3121,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_20-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_20"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_20-worn-10"
@@ -3169,23 +3139,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_20-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_20"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_21-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_21"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_21-opheld2-b1"
@@ -3243,11 +3211,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_21-take"
 element = "obj:myq4_flail_of_ivandis_inv_21"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_21-gexamine"
@@ -3262,11 +3229,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_21-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_21"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_21-worn-10"
@@ -3281,23 +3247,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_21-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_21"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_22-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_22"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_22-opheld2-b1"
@@ -3355,11 +3319,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_22-take"
 element = "obj:myq4_flail_of_ivandis_inv_22"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_22-gexamine"
@@ -3374,11 +3337,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_22-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_22"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_22-worn-10"
@@ -3393,23 +3355,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_22-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_22"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_23-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_23"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_23-opheld2-b1"
@@ -3467,11 +3427,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_23-take"
 element = "obj:myq4_flail_of_ivandis_inv_23"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_23-gexamine"
@@ -3486,11 +3445,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_23-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_23"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_23-worn-10"
@@ -3505,23 +3463,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_23-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_23"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_24-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_24"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_24-opheld2-b1"
@@ -3579,11 +3535,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_24-take"
 element = "obj:myq4_flail_of_ivandis_inv_24"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_24-gexamine"
@@ -3598,11 +3553,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_24-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_24"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_24-worn-10"
@@ -3617,23 +3571,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_24-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_24"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_25-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_25"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_25-opheld2-b1"
@@ -3691,11 +3643,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_25-take"
 element = "obj:myq4_flail_of_ivandis_inv_25"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_25-gexamine"
@@ -3710,11 +3661,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_25-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_25"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_25-worn-10"
@@ -3729,23 +3679,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_25-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_25"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_26-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_26"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_26-opheld2-b1"
@@ -3803,11 +3751,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_26-take"
 element = "obj:myq4_flail_of_ivandis_inv_26"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_26-gexamine"
@@ -3822,11 +3769,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_26-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_26"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_26-worn-10"
@@ -3841,23 +3787,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_26-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_26"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_27-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_27"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_27-opheld2-b1"
@@ -3915,11 +3859,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_27-take"
 element = "obj:myq4_flail_of_ivandis_inv_27"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_27-gexamine"
@@ -3934,11 +3877,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_27-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_27"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_27-worn-10"
@@ -3953,23 +3895,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_27-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_27"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_28-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_28"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_28-opheld2-b1"
@@ -4027,11 +3967,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_28-take"
 element = "obj:myq4_flail_of_ivandis_inv_28"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_28-gexamine"
@@ -4046,11 +3985,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_28-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_28"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_28-worn-10"
@@ -4065,23 +4003,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_28-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_28"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_29-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_29"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_29-opheld2-b1"
@@ -4139,11 +4075,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_29-take"
 element = "obj:myq4_flail_of_ivandis_inv_29"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_29-gexamine"
@@ -4158,11 +4093,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_29-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_29"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_29-worn-10"
@@ -4177,23 +4111,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_29-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_29"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_03-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_03"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_03-opheld2-b1"
@@ -4251,11 +4183,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_03-take"
 element = "obj:myq4_flail_of_ivandis_inv_03"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_03-gexamine"
@@ -4270,11 +4201,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_03-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_03"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_03-worn-10"
@@ -4289,23 +4219,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_03-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_03"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_30-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_30"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_30-opheld2-b1"
@@ -4363,11 +4291,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_30-take"
 element = "obj:myq4_flail_of_ivandis_inv_30"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_30-gexamine"
@@ -4382,11 +4309,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_30-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_30"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_30-worn-10"
@@ -4401,23 +4327,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_30-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_30"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_04-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_04"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_04-opheld2-b1"
@@ -4475,11 +4399,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_04-take"
 element = "obj:myq4_flail_of_ivandis_inv_04"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_04-gexamine"
@@ -4494,11 +4417,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_04-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_04"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_04-worn-10"
@@ -4513,23 +4435,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_04-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_04"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_05-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_05"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_05-opheld2-b1"
@@ -4587,11 +4507,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_05-take"
 element = "obj:myq4_flail_of_ivandis_inv_05"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_05-gexamine"
@@ -4606,11 +4525,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_05-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_05"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_05-worn-10"
@@ -4625,23 +4543,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_05-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_05"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_06-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_06"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_06-opheld2-b1"
@@ -4699,11 +4615,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_06-take"
 element = "obj:myq4_flail_of_ivandis_inv_06"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_06-gexamine"
@@ -4718,11 +4633,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_06-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_06"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_06-worn-10"
@@ -4737,23 +4651,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_06-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_06"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_07-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_07"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_07-opheld2-b1"
@@ -4811,11 +4723,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_07-take"
 element = "obj:myq4_flail_of_ivandis_inv_07"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_07-gexamine"
@@ -4830,11 +4741,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_07-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_07"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_07-worn-10"
@@ -4849,23 +4759,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_07-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_07"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_08-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_08"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_08-opheld2-b1"
@@ -4923,11 +4831,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_08-take"
 element = "obj:myq4_flail_of_ivandis_inv_08"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_08-gexamine"
@@ -4942,11 +4849,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_08-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_08"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_08-worn-10"
@@ -4961,23 +4867,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_08-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_08"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_09-opheld2"
 element = "obj:myq4_flail_of_ivandis_inv_09"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_09-opheld2-b1"
@@ -5035,11 +4939,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "myq4_flail_of_ivandis_inv_09-take"
 element = "obj:myq4_flail_of_ivandis_inv_09"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_09-gexamine"
@@ -5054,11 +4957,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "myq4_flail_of_ivandis_inv_09-worn-1"
 element = "obj:myq4_flail_of_ivandis_inv_09"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "myq4_flail_of_ivandis_inv_09-worn-10"
@@ -5073,9 +4975,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "myq4_flail_of_ivandis_inv_09-use-default"
 element = "obj:myq4_flail_of_ivandis_inv_09"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []

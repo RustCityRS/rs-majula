@@ -38,6 +38,53 @@ from speclib import ROOT, SCRIPTS, SPEC, SpecWriter, cache, handlers  # noqa: E4
 GEN = "gen_items.py"
 MAX_BYTES = 850_000
 NEED = "a 2011 source for this outcome"
+# Generic 2011 sources for what the default handlers do. Every quote was read from the page on 2026-12-07.
+KB_INV = ("kb-controls-inventory", "wayback", dict(
+    ref="RuneScape Knowledge Base: Controls - Inventory", date="2010-01-24",
+    url="https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"))
+GEN_SRC = {
+    "use": [("wiki-use-559834", "wiki", dict(ref="Use, revid 559834", date="2011-05-11",
+             url="http://138.197.104.72:8090/index.php?oldid=559834&action=raw"))],
+    "take": [KB_INV],
+    "wear": [KB_INV, ("wiki-worn-equipment-562130", "wiki", dict(ref="Worn Equipment, revid 562130", date="2011-05-21",
+             url="http://138.197.104.72:8090/index.php?oldid=562130&action=raw"))],
+    "remove": [KB_INV],
+    "drop": [KB_INV, ("wiki-drop-529528", "wiki", dict(ref="Drop, revid 529528", date="2011-02-16",
+             url="http://138.197.104.72:8090/index.php?oldid=529528&action=raw"))],
+    "destroy": [("wiki-drop-529528", "wiki", dict(ref="Drop, revid 529528", date="2011-02-16",
+                url="http://138.197.104.72:8090/index.php?oldid=529528&action=raw"))],
+}
+# Parts of the generic outcomes that no 2011 source states (research 2026-12-07); listed on REVIEW/items.md.
+GEN_UNSOURCED = [
+    ("take", "exact full-inventory message", "You don't have enough inventory space to hold that item.",
+     "only our cache scripts; 2011 wiki pages paraphrase it (Coins 2011-05-21, Draynor Bank Robbery 2011-05-09)"),
+    ("wear/wield", "level-requirement message", "You are not a high enough level to use this item.",
+     "no 2011 source; only a glitch note on Black spear (oldid 522107, 2011-05-21)"),
+    ("wear/wield", "occupied single slot: old item goes back to the inventory", "swap",
+     "no 2011 page states it; only the two-handed case is stated (wiki Worn Equipment oldid 562130)"),
+    ("remove", "full-inventory message when taking equipment off", "unknown", "no 2011 source; probably the take text"),
+    ("destroy", "Yes/No dialogue and the generic fallback text", "Are you sure you want to destroy this object? Yes / No",
+     "2011 infoboxes show only the message; Yes removes, No keeps is inferred"),
+    ("drop", "despawn timing", "visible to others after 1 minute (KB); gone after 3 minutes (wiki Drop oldid 529528 only)",
+     "the 3 minute figure has no KB source"),
+    ("examine", "stacks over 100k show '<n> x <name>'", "<n> x <name>", "wiki Examine oldid 531285 only, no primary source"),
+]
+
+GEN_OUT = {
+    "use": ('Shows "Nothing interesting happens." (wiki "Use": "most of the time, this will yield the message '
+            '\'Nothing interesting happens\'").'),
+    "take": ("The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up "
+             "or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."),
+    "wear": ("The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your "
+             "equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."),
+    "remove": ("The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot "
+               "... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."),
+    "drop": ("The item appears on the ground at the player's feet, seen only by the dropper for 1 minute, then by everyone "
+             "if worth 3,000 coins or less (KB Controls - Inventory; wiki \"Drop\")."),
+    "destroy": ("A warning is always shown first; confirming removes the item for good, it is not put on the ground "
+                "(wiki \"Drop\", Destroy section)."),
+    "destroy-yes": "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section).",
+}
 OBJ = cache("obj")
 NPCS, LOCS = cache("npc"), cache("loc")
 REFS = pathlib.Path.home() / "src/rs-majula-refs/weapon-anims"
@@ -565,6 +612,10 @@ def do_item(w, key, b, grp):
         w.fact(f"{key}-light", "requirements", f"Light source needing {p.get('param_771')} {p['param_770']}.", [c], "settled")
 
     # ---- interactions
+    def gen(kind):  # (outcome, "settled", source ids) for a generic default handler
+        ids = [w.source(sid, k, **kw) for sid, k, kw in GEN_SRC[kind.split("-")[0]]]
+        return GEN_OUT[kind if kind in GEN_OUT else kind.split("-")[0]], "settled" if len(ids) > 1 else "single", ids
+
     def inter(suffix, action, outcome, status, impl=None, gap=None, srcs=None, note=None):
         kw = dict(note=note)
         if impl:
@@ -594,8 +645,11 @@ def do_item(w, key, b, grp):
         if label in ("Drop", "Destroy"):
             action += " (held)"
         if impl:
-            inter(trig, action, "unknown", "unknown", impl=impl,
-                  note="generic handler" if impl == dflt and not spec else None)
+            generic = impl == dflt and not spec
+            kind = {"Wield": "wear", "Wear": "wear", "Drop": "drop", "Destroy": "destroy"}.get(label) if generic else None
+            out, st, ss = gen(kind) if kind else ("unknown", "unknown", None)
+            inter(trig, action, out, st, impl=impl, srcs=ss,
+                  note="generic handler" if generic else None)
             subj = key if h.exact(trig, key) else ("_" + cat if spec else "_")
             if label in ("Wield", "Wear") and dflt:
                 brs = []
@@ -608,7 +662,8 @@ def do_item(w, key, b, grp):
             elif label == "Drop":
                 branch_entries(trig, branches("opheld5", "_"), "opheld5 Drop")
             elif label == "Destroy":
-                inter(f"{trig}-confirm", "opheld5 Destroy, confirm Yes", "unknown", "unknown", impl="content/647/scripts/player/scripts/drop.rs2:" + str(
+                out, st, ss = gen("destroy-yes") if impl == dflt and not spec else ("unknown", "unknown", None)
+                inter(f"{trig}-confirm", "opheld5 Destroy, confirm Yes", out, st, srcs=ss, impl="content/647/scripts/player/scripts/drop.rs2:" + str(
                     DEFS[("proc", "destroyslot")][1]), note="ours: confirm_destroy interface, Yes removes the item")
                 inter(f"{trig}-cancel", "opheld5 Destroy, confirm No", "unknown", "unknown", impl="content/647/scripts/player/scripts/drop.rs2:" + str(
                     DEFS[("proc", "destroyslot")][1]), note="ours: interface closes, item kept")
@@ -630,14 +685,16 @@ def do_item(w, key, b, grp):
             inter(trig, f"{trig} {label} (ground)", "unknown", "unknown", impl=spec)
             branch_entries(trig, branches(trig, key if h.exact(trig, key) else "_" + cat), f"{trig} {label}")
         elif n == 3:
-            inter(trig, f"{trig} {label} (ground)", "unknown", "unknown", impl=h.exact("opobj3", "_"), note="generic pickup")
+            out, st, ss = gen("take")
+            inter(trig, f"{trig} {label} (ground)", out, st, srcs=ss, impl=h.exact("opobj3", "_"), note="generic pickup")
             branch_entries(trig, branches("opobj3", "_"), f"{trig} {label}")
         else:
             inter(trig, f"{trig} {label} (ground)", "unknown", "unknown",
                   gap=f"no [{trig},{key}] handler; the client shows '{label}' on the ground item")
     if 3 not in gops:
         impl = h.exact("opobj3", key) or (h.exact("opobj3", "_" + cat) if cat else None) or h.exact("opobj3", "_")
-        inter("take", "opobj3 Take (ground, implicit)", "unknown", "unknown", impl=impl)
+        out, st, ss = gen("take") if impl == h.exact("opobj3", "_") else ("unknown", "unknown", None)
+        inter("take", "opobj3 Take (ground, implicit)", out, st, srcs=ss, impl=impl)
         branch_entries("take", branches("opobj3", key if h.exact("opobj3", key) else "_"), "Take")
     inter("gexamine", "Examine (ground)", f'Shows the examine text "{b.get("desc")}".' if b.get("desc") else "unknown",
           "settled" if b.get("desc") else "unknown", impl=ENGINE["ground_examine"])
@@ -648,6 +705,10 @@ def do_item(w, key, b, grp):
             impl = WORN.get((comp, opn))
             action = f"worn {lab} (equipment tab, {wp})"
             if impl:
+                if opn == 1:
+                    out, st, ss = gen("remove")
+                    inter(f"worn-{opn}", action, out, st, srcs=ss, impl=impl)
+                    continue
                 inter(f"worn-{opn}", action, f'Shows the examine text "{b.get("desc")}".' if opn == 10 and b.get("desc") else "unknown",
                       "settled" if opn == 10 and b.get("desc") else "unknown", impl=impl)
             else:
@@ -664,7 +725,8 @@ def do_item(w, key, b, grp):
               "unknown", "unknown", impl=impl, note=f"handler {impl.rpartition('/')[2]}")
         brs = branches(trig, split_subject(impl, trig))
         branch_entries(f"{trig}-{len(seen)}", brs, f"{trig}")
-    inter("use-default", "Use on any item/npc/loc with no handler", "Shows \"Nothing interesting happens.\" (opheldu default)", "unknown",
+    out, st, ss = gen("use")
+    inter("use-default", "Use on any item/npc/loc with no handler", out, st, srcs=ss,
           impl=ENGINE["use_default"], note="ours: message_game nothing_interesting")
     # variants
     if key in CERT_OF:
@@ -697,6 +759,11 @@ def main():
     if "--limit" in a:
         limit = int(a[a.index("--limit") + 1])
     t0 = time.time()
+    if not only and limit is None and out.is_dir():
+        # a full run rewrites every group, so old chunk files (a group that now splits or merges) must go
+        for f in out.glob("*.toml"):
+            if not f.name.endswith(".checks.toml") and "GENERATED by .claude/skills/feature-spec/scripts/gen_items.py" in f.open().readline():
+                f.unlink()
     groups = {}
     byg = collections.defaultdict(list)
     for key, b in OBJ.items():
@@ -739,6 +806,9 @@ def main():
                   " from the 2026-12-07 punching-weapons list plus 71 staff-style items with no bonus (ibanstaff, dramen staff,"
                   " wands). Void ids below are leads only; nothing is chosen until 2011 footage matches.", ""]
         lines += [f"- `{e}`: {v} (source: {s}); {why}" for e, v, s, why in REVIEW]
+        lines += ["", "## Generic item actions with no 2011 source", "",
+                  "These parts of the generic outcomes stay unknown; the rest of each outcome is settled from the sources in GEN_SRC.", ""]
+        lines += [f"- `{a}`: {what} | candidate: {cand} | {basis}" for a, what, cand, basis in GEN_UNSOURCED]
         (rv / "items.md").write_text("\n".join(lines) + "\n")
     print(f"{n_el} elements, {time.time() - t0:.0f}s", file=sys.stderr)
 

@@ -194,3 +194,15 @@ Rule 1 (spec_rules.py): a righthand item with a non-zero attack/defence/strength
 - `obj:tzhaar_splitsword`: [["stab", "stab", 386, "dagger_stab"], ["lunge", "stab", 386, "dagger_lunge"], ["slash", "slash", 390, "dagger_slash"], ["block", "stab", 386, "dagger_block"]] (source: ~/src/void (634)); Void attack animation candidate, non-2011; weapon punches in 647 until a 2011 source picks the seq
 - `obj:white_dagger`: [["stab", "stab", 386, "dagger_stab"], ["lunge", "stab", 386, "dagger_lunge"], ["slash", "slash", 390, "dagger_slash"], ["block", "stab", 386, "dagger_block"]] (source: ~/src/void (634)); Void attack animation candidate, non-2011; weapon punches in 647 until a 2011 source picks the seq
 - `obj:white_sword`: [["stab", "stab", 386, "dagger_stab"], ["lunge", "stab", 386, "dagger_lunge"], ["slash", "slash", 390, "dagger_slash"], ["block", "stab", 386, "dagger_block"]] (source: ~/src/void (634)); Void attack animation candidate, non-2011; weapon punches in 647 until a 2011 source picks the seq
+
+## Generic item actions with no 2011 source
+
+These parts of the generic outcomes stay unknown; the rest of each outcome is settled from the sources in GEN_SRC.
+
+- `take`: exact full-inventory message | candidate: You don't have enough inventory space to hold that item. | only our cache scripts; 2011 wiki pages paraphrase it (Coins 2011-05-21, Draynor Bank Robbery 2011-05-09)
+- `wear/wield`: level-requirement message | candidate: You are not a high enough level to use this item. | no 2011 source; only a glitch note on Black spear (oldid 522107, 2011-05-21)
+- `wear/wield`: occupied single slot: old item goes back to the inventory | candidate: swap | no 2011 page states it; only the two-handed case is stated (wiki Worn Equipment oldid 562130)
+- `remove`: full-inventory message when taking equipment off | candidate: unknown | no 2011 source; probably the take text
+- `destroy`: Yes/No dialogue and the generic fallback text | candidate: Are you sure you want to destroy this object? Yes / No | 2011 infoboxes show only the message; Yes removes, No keeps is inferred
+- `drop`: despawn timing | candidate: visible to others after 1 minute (KB); gone after 3 minutes (wiki Drop oldid 529528 only) | the 3 minute figure has no KB source
+- `examine`: stacks over 100k show '<n> x <name>' | candidate: <n> x <name> | wiki Examine oldid 531285 only, no primary source

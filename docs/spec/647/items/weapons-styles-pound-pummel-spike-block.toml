@@ -30,6 +30,27 @@ date = "2011-05-19"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=518880"
 
 [[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com:80/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-worn-equipment-562130"
+kind = "wiki"
+ref = "Worn Equipment, revid 562130"
+date = "2011-05-21"
+url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
+
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
 id = "c.soulbane_anger_maceq"
 kind = "cache"
 ref = "obj:soulbane_anger_maceq"
@@ -66,6 +87,13 @@ kind = "wiki"
 ref = "Barrelchest anchor, revid 520894, Infobox Bonuses"
 date = "2011-05-17"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=520894"
+
+[[sources]]
+id = "wiki-drop-529528"
+kind = "wiki"
+ref = "Drop, revid 529528"
+date = "2011-02-16"
+url = "http://138.197.104.72:8090/index.php?oldid=529528&action=raw"
 
 [[sources]]
 id = "c.pvpw_dragon_mace"
@@ -755,12 +783,11 @@ sources = []
 id = "ancient_goblin_mace-opheld2"
 element = "obj:ancient_goblin_mace"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ancient_goblin_mace-opheld2-b1"
@@ -808,11 +835,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "ancient_goblin_mace-take"
 element = "obj:ancient_goblin_mace"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ancient_goblin_mace-gexamine"
@@ -827,11 +853,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "ancient_goblin_mace-worn-1"
 element = "obj:ancient_goblin_mace"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "ancient_goblin_mace-worn-10"
@@ -846,23 +871,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "ancient_goblin_mace-use-default"
 element = "obj:ancient_goblin_mace"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulbane_anger_maceq-opheld2"
 element = "obj:soulbane_anger_maceq"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulbane_anger_maceq-opheld2-b1"
@@ -910,11 +933,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "soulbane_anger_maceq-take"
 element = "obj:soulbane_anger_maceq"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulbane_anger_maceq-gexamine"
@@ -929,11 +951,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "soulbane_anger_maceq-worn-1"
 element = "obj:soulbane_anger_maceq"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "soulbane_anger_maceq-worn-10"
@@ -948,23 +969,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "soulbane_anger_maceq-use-default"
 element = "obj:soulbane_anger_maceq"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-opheld2"
 element = "obj:brain_anchor"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-opheld2-b1"
@@ -1003,23 +1022,21 @@ sources = []
 id = "brain_anchor-opheld5"
 element = "obj:brain_anchor"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-opheld5-confirm"
 element = "obj:brain_anchor"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-opheld5-cancel"
@@ -1045,11 +1062,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "brain_anchor-take"
 element = "obj:brain_anchor"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-gexamine"
@@ -1064,11 +1080,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "brain_anchor-worn-1"
 element = "obj:brain_anchor"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "brain_anchor-worn-10"
@@ -1083,23 +1098,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "brain_anchor-use-default"
 element = "obj:brain_anchor"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace-opheld2"
 element = "obj:pvpw_dragon_mace"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace-opheld2-b1"
@@ -1147,11 +1160,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "pvpw_dragon_mace-take"
 element = "obj:pvpw_dragon_mace"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace-gexamine"
@@ -1166,11 +1178,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "pvpw_dragon_mace-worn-1"
 element = "obj:pvpw_dragon_mace"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace-worn-10"
@@ -1185,23 +1196,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "pvpw_dragon_mace-use-default"
 element = "obj:pvpw_dragon_mace"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-opheld2"
 element = "obj:pvpw_dragon_mace_used"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-opheld2-b1"
@@ -1240,23 +1249,21 @@ sources = []
 id = "pvpw_dragon_mace_used-opheld5"
 element = "obj:pvpw_dragon_mace_used"
 action = "opheld5 Destroy (held)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-opheld5-confirm"
 element = "obj:pvpw_dragon_mace_used"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
+sources = ["wiki-drop-529528"]
+status = "single"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-opheld5-cancel"
@@ -1282,11 +1289,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "pvpw_dragon_mace_used-take"
 element = "obj:pvpw_dragon_mace_used"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-gexamine"
@@ -1301,11 +1307,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "pvpw_dragon_mace_used-worn-1"
 element = "obj:pvpw_dragon_mace_used"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "pvpw_dragon_mace_used-worn-10"
@@ -1320,23 +1325,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "pvpw_dragon_mace_used-use-default"
 element = "obj:pvpw_dragon_mace_used"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon-opheld2"
 element = "obj:barrows_verac_weapon"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon-opheld2-b1"
@@ -1384,11 +1387,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "barrows_verac_weapon-take"
 element = "obj:barrows_verac_weapon"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon-gexamine"
@@ -1403,11 +1405,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "barrows_verac_weapon-worn-1"
 element = "obj:barrows_verac_weapon"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon-worn-10"
@@ -1422,12 +1423,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "barrows_verac_weapon-use-default"
 element = "obj:barrows_verac_weapon"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_broken-examine"
@@ -1442,11 +1442,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "barrows_verac_weapon_broken-take"
 element = "obj:barrows_verac_weapon_broken"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_broken-gexamine"
@@ -1461,11 +1460,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "barrows_verac_weapon_broken-worn-1"
 element = "obj:barrows_verac_weapon_broken"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_broken-worn-10"
@@ -1480,23 +1478,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "barrows_verac_weapon_broken-use-default"
 element = "obj:barrows_verac_weapon_broken"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_100-opheld2"
 element = "obj:barrows_verac_weapon_100"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_100-opheld2-b1"
@@ -1544,11 +1540,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "barrows_verac_weapon_100-take"
 element = "obj:barrows_verac_weapon_100"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_100-gexamine"
@@ -1563,11 +1558,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "barrows_verac_weapon_100-worn-1"
 element = "obj:barrows_verac_weapon_100"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "barrows_verac_weapon_100-worn-10"
@@ -1582,23 +1576,21 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "barrows_verac_weapon_100-use-default"
 element = "obj:barrows_verac_weapon_100"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "white_mace-opheld2"
 element = "obj:white_mace"
 action = "opheld2 Wield"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/equip.rs2:1"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "white_mace-opheld2-b1"
@@ -1646,11 +1638,10 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_mace-take"
 element = "obj:white_mace"
 action = "opobj3 Take (ground, implicit)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "white_mace-gexamine"
@@ -1665,11 +1656,10 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_mace-worn-1"
 element = "obj:white_mace"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
-needs = "a 2011 source for this outcome"
-sources = []
 
 [[interactions]]
 id = "white_mace-worn-10"
@@ -1684,9 +1674,8 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_mace-use-default"
 element = "obj:white_mace"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (opheldu default)"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+sources = ["wiki-use-559834"]
+status = "single"
 note = "ours: message_game nothing_interesting"
 impl = "rs-engine/src/handlers/opheldu.rs:101"
-needs = "a 2011 source for this outcome"
-sources = []
