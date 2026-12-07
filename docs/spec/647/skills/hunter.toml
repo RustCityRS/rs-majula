@@ -55,7 +55,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -1313,7 +1313,7 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_hunter]
 [[facts]]
 id = "wiki-levels-tracking-1"
 section = "levels"
-claim = "Hunter: Tracking: level 1."
+claim = "Hunter, table with columns 'Level | Equipment | Cost | Uses': Tracking: level 1. The page also lists 'Tracking' at level 1 in the table with columns 'Level | Method'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1321,15 +1321,15 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-bird-snaring-1"
 section = "levels"
-claim = "Hunter: Bird Snaring: level 1."
+claim = "Hunter, table with columns 'Level | Equipment | Cost | Uses': Bird Snaring: level 1. The page also lists 'Bird Snaring' at level 1 in the table with columns 'Level | Method'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-butterfly-netting-15"
+id = "wiki-levels-butterfly-netting-rows"
 section = "levels"
-claim = "Hunter: Butterfly netting: level 15."
+claim = "Hunter, table(s) with columns 'Level | Equipment | Cost | Uses': 2 rows are named 'Butterfly netting', at levels 15, 15."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1337,7 +1337,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-box-trapping-27"
 section = "levels"
-claim = "Hunter: Box trapping: level 27."
+claim = "Hunter: Box trapping needs level 53, or 27 after the Eagles' Peak quest or with 10+ Summoning (Box Trapping section: 'Level 53+ (27+ after completing Eagles' Peak quest or with 10+ Summoning)'. The Hunter items table lists the box trap at level 27 for Box trapping; the bait and Hunting Styles tables list Box Trapping at 53)."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1345,7 +1345,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-rabbit-snaring-27"
 section = "levels"
-claim = "Hunter: Rabbit Snaring: level 27."
+claim = "Hunter, table with columns 'Level | Equipment | Cost | Uses': Rabbit Snaring: level 27. The page also lists 'Rabbit Snaring' at level 27 in the table with columns 'Level | Method'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1353,7 +1353,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-pitfall-trapping-31"
 section = "levels"
-claim = "Hunter: Pitfall trapping: level 31."
+claim = "Hunter, table with columns 'Level | Equipment | Cost | Uses': Pitfall trapping: level 31. The page also lists 'Pitfall trapping' at level 31 in the table with columns 'Level | Method'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1471,6 +1471,30 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
+id = "wiki-levels-tracking-1-2"
+section = "levels"
+claim = "Hunter, table with columns 'Level | Method': Tracking: level 1. The page also lists 'Tracking' at level 1 in the table with columns 'Level | Equipment | Cost | Uses'."
+sources = ["wiki-hunter"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-bird-snaring-1-2"
+section = "levels"
+claim = "Hunter, table with columns 'Level | Method': Bird Snaring: level 1. The page also lists 'Bird Snaring' at level 1 in the table with columns 'Level | Equipment | Cost | Uses'."
+sources = ["wiki-hunter"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-butterfly-netting-15"
+section = "levels"
+claim = "Hunter, table with columns 'Level | Method': Butterfly Netting: level 15. The page also lists 'Butterfly Netting' at level 15 in the table with columns 'Level | Equipment | Cost | Uses'; 15 in the table with columns 'Level | Equipment | Cost | Uses'."
+sources = ["wiki-hunter"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
 id = "wiki-levels-deadfall-trapping-23"
 section = "levels"
 claim = "Hunter: Deadfall Trapping: level 23."
@@ -1487,9 +1511,25 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
+id = "wiki-levels-rabbit-snaring-27-2"
+section = "levels"
+claim = "Hunter, table with columns 'Level | Method': Rabbit Snaring: level 27. The page also lists 'Rabbit Snaring' at level 27 in the table with columns 'Level | Equipment | Cost | Uses'."
+sources = ["wiki-hunter"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
 id = "wiki-levels-net-trapping-29"
 section = "levels"
 claim = "Hunter: Net Trapping: level 29."
+sources = ["wiki-hunter"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-pitfall-trapping-31-2"
+section = "levels"
+claim = "Hunter, table with columns 'Level | Method': Pitfall Trapping: level 31. The page also lists 'Pitfall Trapping' at level 31 in the table with columns 'Level | Equipment | Cost | Uses'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1505,7 +1545,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-box-trapping-53"
 section = "levels"
-claim = "Hunter: Box Trapping: level 53."
+claim = "Hunter, table with columns 'Level | Method': Box Trapping: level 53. The page also lists 'Box Trapping' at level 27 in the table with columns 'Level | Equipment | Cost | Uses'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1514,46 +1554,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-magical-imp-boxes-71"
 section = "levels"
 claim = "Hunter: Magical Imp Boxes: level 71."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-1-1"
-section = "levels"
-claim = "Hunter: 1: level 1."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-2-20"
-section = "levels"
-claim = "Hunter: 2: level 20."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-3-40"
-section = "levels"
-claim = "Hunter: 3: level 40."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-4-60"
-section = "levels"
-claim = "Hunter: 4: level 60."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-5-80"
-section = "levels"
-claim = "Hunter: 5: level 80."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1593,7 +1593,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-penguin-45"
 section = "levels"
-claim = "Hunter: Penguin: level 45, xp 250."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Drops': Penguin: level 45, xp 250. The page also lists 'Penguin' at level 51 in the table with columns 'Level | Image | Creature | Location | Exp | Bait | Drops (bones plus) | Drop use'; 56 in the table with columns 'Level | Image | Creature | Location | Experience | Reward'; 50 in the table with columns 'Level | Image | Creature | Location | Bait | Exp'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1657,7 +1657,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-ruby-harvest-15"
 section = "levels"
-claim = "Hunter: Ruby Harvest: level 15, xp 24."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Effect': Ruby Harvest: level 15, xp 24. The page also lists 'Ruby Harvest' at level 80 in the table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1665,7 +1665,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-sapphire-glacialis-25"
 section = "levels"
-claim = "Hunter: Sapphire Glacialis: level 25, xp 34."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Effect': Sapphire Glacialis: level 25, xp 34. The page also lists 'Sapphire Glacialis' at level 85 in the table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1673,7 +1673,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-snowy-knight-35"
 section = "levels"
-claim = "Hunter: Snowy Knight: level 35, xp 44."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Effect': Snowy Knight: level 35, xp 44. The page also lists 'Snowy Knight' at level 90 in the table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1681,7 +1681,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-black-warlock-45"
 section = "levels"
-claim = "Hunter: Black Warlock: level 45, xp 54."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Effect': Black Warlock: level 45, xp 54. The page also lists 'Black Warlock' at level 95 in the table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1689,7 +1689,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-ruby-harvest-80"
 section = "levels"
-claim = "Hunter: Ruby Harvest: level 80, xp 300."
+claim = "Hunter, table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience': Ruby Harvest: level 80, xp 300. The page also lists 'Ruby Harvest' at level 15 in the table with columns 'Level | Image | Creature | Location | Experience | Effect'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1697,7 +1697,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-sapphire-glacialis-85"
 section = "levels"
-claim = "Hunter: Sapphire Glacialis: level 85, xp 400."
+claim = "Hunter, table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience': Sapphire Glacialis: level 85, xp 400. The page also lists 'Sapphire Glacialis' at level 25 in the table with columns 'Level | Image | Creature | Location | Experience | Effect'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1705,7 +1705,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-snowy-knight-90"
 section = "levels"
-claim = "Hunter: Snowy Knight: level 90, xp 500."
+claim = "Hunter, table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience': Snowy Knight: level 90, xp 500. The page also lists 'Snowy Knight' at level 35 in the table with columns 'Level | Image | Creature | Location | Experience | Effect'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1713,7 +1713,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-black-warlock-95"
 section = "levels"
-claim = "Hunter: Black Warlock: level 95, xp 650."
+claim = "Hunter, table with columns 'Hunter Level | Agility Level | Image | Creature | Location | Hunter Experience | Agility Experience': Black Warlock: level 95, xp 650. The page also lists 'Black Warlock' at level 45 in the table with columns 'Level | Image | Creature | Location | Experience | Effect'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1761,7 +1761,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-penguin-51"
 section = "levels"
-claim = "Hunter: Penguin: level 51, xp 210."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Exp | Bait | Drops (bones plus) | Drop use': Penguin: level 51, xp 210. The page also lists 'Penguin' at level 45 in the table with columns 'Level | Image | Creature | Location | Experience | Drops'; 56 in the table with columns 'Level | Image | Creature | Location | Experience | Reward'; 50 in the table with columns 'Level | Image | Creature | Location | Bait | Exp'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1770,38 +1770,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-ferret-27"
 section = "levels"
 claim = "Hunter: Ferret: level 27, xp 115."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gecko-27"
-section = "levels"
-claim = "Hunter: Gecko: level 27, xp 100."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-raccoon-27"
-section = "levels"
-claim = "Hunter: Raccoon: level 27, xp 100."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-monkey-27"
-section = "levels"
-claim = "Hunter: Monkey: level 27, xp 100."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-platypus-48"
-section = "levels"
-claim = "Hunter: Platypus: level 48."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1817,7 +1785,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-penguin-56"
 section = "levels"
-claim = "Hunter: Penguin: level 56, xp 150."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Experience | Reward': Penguin: level 56, xp 150. The page also lists 'Penguin' at level 45 in the table with columns 'Level | Image | Creature | Location | Experience | Drops'; 51 in the table with columns 'Level | Image | Creature | Location | Exp | Bait | Drops (bones plus) | Drop use'; 50 in the table with columns 'Level | Image | Creature | Location | Bait | Exp'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1881,7 +1849,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-penguin-50"
 section = "levels"
-claim = "Hunter: Penguin: level 50, xp 250."
+claim = "Hunter, table with columns 'Level | Image | Creature | Location | Bait | Exp': Penguin: level 50, xp 250. The page also lists 'Penguin' at level 45 in the table with columns 'Level | Image | Creature | Location | Experience | Drops'; 51 in the table with columns 'Level | Image | Creature | Location | Exp | Bait | Drops (bones plus) | Drop use'; 56 in the table with columns 'Level | Image | Creature | Location | Experience | Reward'."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1898,38 +1866,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-black-salamander-67"
 section = "levels"
 claim = "Hunter: Black Salamander: level 67, xp 304."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-swamp-lizard-weapon-30"
-section = "levels"
-claim = "Hunter: Swamp lizard (weapon): level 30."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-orange-salamander-weapon-50"
-section = "levels"
-claim = "Hunter: Orange salamander (weapon): level 50."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-red-salamander-weapon-60"
-section = "levels"
-claim = "Hunter: Red salamander (weapon): level 60."
-sources = ["wiki-hunter"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-black-salamander-weapon-70"
-section = "levels"
-claim = "Hunter: Black salamander (weapon): level 70."
 sources = ["wiki-hunter"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -2031,14 +1967,6 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-xp-desert-devilgolden-warbler-13"
-section = "xp"
-claim = "Hunter training: Desert DevilGolden Warbler: level 13, xp 6648."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
 id = "wiki-xp-tropical-wagtail-19"
 section = "xp"
 claim = "Hunter training: Tropical Wagtail: level 19, xp 95.8."
@@ -2086,86 +2014,6 @@ sources = ["wiki-hunter-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
-[[facts]]
-id = "wiki-xp-crimson-swift-1"
-section = "xp"
-claim = "Hunter training: Crimson Swift: level 1, xp 32."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-copper-longtail-ruby-harvest-9"
-section = "xp"
-claim = "Hunter training: Copper Longtail / Ruby Harvest: level 9, xp 61."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-after-priest-in-peril-swamp-lizard-29"
-section = "xp"
-claim = "Hunter training: (After Priest in Peril) Swamp Lizard: level 29, xp 152."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-barb-tailed-kebbit-33"
-section = "xp"
-claim = "Hunter training: Barb-tailed Kebbit: level 33, xp 168."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-spotted-kebbit-43"
-section = "xp"
-claim = "Hunter training: Spotted Kebbit: level 43, xp 104."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-dark-kebbit-57"
-section = "xp"
-claim = "Hunter training: Dark Kebbit: level 57, xp 132."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-chinchompa-53"
-section = "xp"
-claim = "Hunter training: Chinchompa: level 53, xp 198.33."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-red-salamander-59"
-section = "xp"
-claim = "Hunter training: Red Salamander: level 59, xp 272."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-dashing-kebbit-dark-kebbit-69"
-section = "xp"
-claim = "Hunter training: Dashing Kebbit, Dark Kebbit: level 69, xp 156 and 132, respectively."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-carnivorous-chinchompa-80"
-section = "xp"
-claim = "Hunter training: Carnivorous Chinchompa: level 80, xp 265."
-sources = ["wiki-hunter-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
 [[interactions]]
 id = "ix-wiki-feeding-rabbits-1"
 element = "wiki:hunter:feeding-rabbits"
@@ -2182,19 +2030,17 @@ element = "wiki:hunter:copper-longtail"
 action = "train Hunter with Copper Longtail"
 outcome = "Wiki: level 9, xp 61.5"
 sources = ["wiki-hunter-training"]
-status = "single"
+status = "conflict"
 impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
+note = "2011 sources disagree; on REVIEW/skills.md"
 
-[[interactions]]
-id = "ix-wiki-desert-devilgolden-warbler-13"
-element = "wiki:hunter:desert-devilgolden-warbler"
-action = "train Hunter with Desert DevilGolden Warbler"
-outcome = "Wiki: level 13, xp 6648"
+[[interactions.alternatives]]
+claim = "Copper longtail: level 9, 61.5 xp (wiki Hunter training, catch table)"
 sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions.alternatives]]
+claim = "Copper longtail: levels 9-19 band, 61 xp (wiki Hunter training, training guide table)"
+sources = ["wiki-hunter-training"]
 
 [[interactions]]
 id = "ix-wiki-tropical-wagtail-19"
@@ -2251,106 +2097,6 @@ id = "ix-wiki-black-warlock-95"
 element = "wiki:hunter:black-warlock"
 action = "train Hunter with Black Warlock"
 outcome = "Wiki: level 95, xp 650"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-crimson-swift-1"
-element = "wiki:hunter:crimson-swift"
-action = "train Hunter with Crimson Swift"
-outcome = "Wiki: level 1, xp 32"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-copper-longtail-ruby-harvest-9"
-element = "wiki:hunter:copper-longtail-ruby-harvest"
-action = "train Hunter with Copper Longtail / Ruby Harvest"
-outcome = "Wiki: level 9, xp 61"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-after-priest-in-peril-swamp-lizard-29"
-element = "wiki:hunter:after-priest-in-peril-swamp-lizard"
-action = "train Hunter with (After Priest in Peril) Swamp Lizard"
-outcome = "Wiki: level 29, xp 152"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-barb-tailed-kebbit-33"
-element = "wiki:hunter:barb-tailed-kebbit"
-action = "train Hunter with Barb-tailed Kebbit"
-outcome = "Wiki: level 33, xp 168"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-spotted-kebbit-43"
-element = "wiki:hunter:spotted-kebbit"
-action = "train Hunter with Spotted Kebbit"
-outcome = "Wiki: level 43, xp 104"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-dark-kebbit-57"
-element = "wiki:hunter:dark-kebbit"
-action = "train Hunter with Dark Kebbit"
-outcome = "Wiki: level 57, xp 132"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-chinchompa-53"
-element = "wiki:hunter:chinchompa"
-action = "train Hunter with Chinchompa"
-outcome = "Wiki: level 53, xp 198.33"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-red-salamander-59"
-element = "wiki:hunter:red-salamander"
-action = "train Hunter with Red Salamander"
-outcome = "Wiki: level 59, xp 272"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-dashing-kebbit-dark-kebbit-69"
-element = "wiki:hunter:dashing-kebbit-dark-kebbit"
-action = "train Hunter with Dashing Kebbit, Dark Kebbit"
-outcome = "Wiki: level 69, xp 156 and 132, respectively"
-sources = ["wiki-hunter-training"]
-status = "single"
-impl_gap = "no skill_hunter scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-carnivorous-chinchompa-80"
-element = "wiki:hunter:carnivorous-chinchompa"
-action = "train Hunter with Carnivorous Chinchompa"
-outcome = "Wiki: level 80, xp 265"
 sources = ["wiki-hunter-training"]
 status = "single"
 impl_gap = "no skill_hunter scripts"

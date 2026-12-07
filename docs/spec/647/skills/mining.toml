@@ -55,7 +55,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -827,29 +827,29 @@ sources = []
 [[facts]]
 id = "method-limestone-rock3"
 section = "xp"
-claim = "Training method 'limestone_rock3': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths). wiki 'Limestone': level 10, xp 26.5."
-sources = ["cs2-guide-mining", "wiki-mining"]
+claim = "Training method 'limestone_rock3': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:397"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:397: rock=pile_of_rock; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=10"
+note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:397: rock=pile_of_rock; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=10"
 
 [[facts]]
 id = "method-limestone-rock2"
 section = "xp"
-claim = "Training method 'limestone_rock2': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths). wiki 'Limestone': level 10, xp 26.5."
-sources = ["cs2-guide-mining", "wiki-mining"]
+claim = "Training method 'limestone_rock2': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:407"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:407: rock=pile_of_rock_4028; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=20"
+note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:407: rock=pile_of_rock_4028; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=20"
 
 [[facts]]
 id = "method-limestone-rock1"
 section = "xp"
-claim = "Training method 'limestone_rock1': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths). wiki 'Limestone': level 10, xp 26.5."
-sources = ["cs2-guide-mining", "wiki-mining"]
+claim = "Training method 'limestone_rock1': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:417"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:417: rock=pile_of_rock_4029; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=40"
+note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:417: rock=pile_of_rock_4029; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=40"
 
 [[facts]]
 id = "wiki-levels-bronze-1"
@@ -862,7 +862,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-iron-1"
 section = "levels"
-claim = "Mining: Iron: level 1."
+claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Iron: level 1. The page also lists 'Iron' at level 15 in the table with columns 'Image | Ore | Level | Xp | Notes'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -878,7 +878,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-mithril-21"
 section = "levels"
-claim = "Mining: Mithril: level 21."
+claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Mithril: level 21. The page also lists 'Mithril' at level 55 in the table with columns 'Image | Ore | Level | Xp | Notes'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -974,7 +974,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-iron-15"
 section = "levels"
-claim = "Mining: Iron: level 15, xp 35."
+claim = "Mining, table with columns 'Image | Ore | Level | Xp | Notes': Iron: level 15, xp 35. The page also lists 'Iron' at level 1 in the table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1022,7 +1022,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-sandstone-35"
 section = "levels"
-claim = "Mining: Sandstone: level 35, xp 30, 40, 50 or 60."
+claim = "Mining: Sandstone: level 35."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1046,7 +1046,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-perfect-gold-ore-40"
 section = "levels"
-claim = "Mining: 'Perfect' gold ore: level 40, xp -."
+claim = "Mining: 'Perfect' gold ore: level 40."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1054,7 +1054,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-granite-45"
 section = "levels"
-claim = "Mining: Granite: level 45, xp 50, 60 or 75."
+claim = "Mining: Granite: level 45."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1070,7 +1070,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-mithril-55"
 section = "levels"
-claim = "Mining: Mithril: level 55, xp 80."
+claim = "Mining, table with columns 'Image | Ore | Level | Xp | Notes': Mithril: level 55, xp 80. The page also lists 'Mithril' at level 21 in the table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1078,7 +1078,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-lunar-60"
 section = "levels"
-claim = "Mining: Lunar: level 60, xp &nbsp;?."
+claim = "Mining: Lunar: level 60."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -2039,34 +2039,34 @@ sources = []
 id = "ix-method-limestone-rock3-oploc1"
 element = "loc:pile_of_rock"
 action = "oploc1 Mine (limestone_rock3)"
-outcome = "Wiki: level 10, xp 26.5"
-sources = ["wiki-mining"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:397 (level 10, xp 26.5);"
-needs = "a second 2011 source"
+needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_mining/scripts/mining.rs2:2"
+sources = []
 
 [[interactions]]
 id = "ix-method-limestone-rock2-oploc1"
 element = "loc:pile_of_rock_4028"
 action = "oploc1 Mine (limestone_rock2)"
-outcome = "Wiki: level 10, xp 26.5"
-sources = ["wiki-mining"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:407 (level 10, xp 26.5);"
-needs = "a second 2011 source"
+needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_mining/scripts/mining.rs2:2"
+sources = []
 
 [[interactions]]
 id = "ix-method-limestone-rock1-oploc1"
 element = "loc:pile_of_rock_4029"
 action = "oploc1 Mine (limestone_rock1)"
-outcome = "Wiki: level 10, xp 26.5"
-sources = ["wiki-mining"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:417 (level 10, xp 26.5);"
-needs = "a second 2011 source"
+needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_mining/scripts/mining.rs2:2"
+sources = []
 
 [[interactions]]
 id = "ix-wiki-bronze-pickaxe-1"

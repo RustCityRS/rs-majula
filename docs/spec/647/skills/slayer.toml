@@ -21,13 +21,6 @@ ref = "Experience, revid 531309"
 date = "2011-05-20"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=531309"
 
-[[sources]]
-id = "wiki-slayer"
-kind = "wiki"
-ref = "Slayer, revid 553885"
-date = "2011-05-20"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553885"
-
 [[facts]]
 id = "identity-stat"
 section = "identity"
@@ -48,7 +41,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -734,62 +727,6 @@ claim = "Level 99: Skill mastery (Milestones). Guide text: Congratulations! You 
 sources = ["cs2-guide-slayer"]
 status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_slayer].cs2:186"
-
-[[facts]]
-id = "wiki-levels-turael-spria-3"
-section = "levels"
-claim = "Slayer: Turael / Spria: level 3."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-mazchna-achtryn-20"
-section = "levels"
-claim = "Slayer: Mazchna / Achtryn: level 20."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-vannaka-40"
-section = "levels"
-claim = "Slayer: Vannaka: level 40."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-chaeldar-70"
-section = "levels"
-claim = "Slayer: Chaeldar: level 70."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-sumona-85"
-section = "levels"
-claim = "Slayer: Sumona: level 85."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-duradel-lapalok-100"
-section = "levels"
-claim = "Slayer: Duradel / Lapalok: level 100."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-kuradal-110"
-section = "levels"
-claim = "Slayer: Kuradal: level 110."
-sources = ["wiki-slayer"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
 
 [[interactions]]
 id = "ix-cache-npc-nulodion-3"

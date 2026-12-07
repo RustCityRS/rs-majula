@@ -103,7 +103,9 @@ SKIP_ROW_COLS = re.compile(r"msg|message|name|fail|text|string|desc", re.I)
 LEVEL_COL = re.compile(r"level", re.I)
 XP_COL = re.compile(r"exp|xp", re.I)
 TOOL_COL = re.compile(r"tool|hatchet|axe|pick|needle|rod|net|knife|hammer|chisel", re.I)
-PRODUCT_COL = re.compile(r"product|output|ore|log|item|bar|reward|result|obj", re.I)
+PRODUCT_COL = re.compile(r"product|output|ore|log|item|bar|reward|result|obj|^cooked$", re.I)
+# columns that name an input or hold message text: never the product of a method
+NOT_PRODUCT_COL = re.compile(r"message|fail|text|uncooked|raw|input|ingredient|required|req$", re.I)
 LOC_COL = re.compile(r"^(loc|npc|tree|rock|spot|stall|trap|plant|patch|obj|tree_loc|rocks?)$", re.I)
 
 stats_enum = {}  # filled in load_stats
@@ -320,7 +322,6 @@ def methods_from(rows):
         if not lv and not xc:
             continue
         level = first_int(cols[lv]) if lv else None
-        level = max(level, 1) if level is not None else None
         xp = first_int(cols[xc]) if xc else None
         out.append(dict(name=name, path=path, line=line, cols=cols, level=level, xp=xp))
     return out
@@ -335,52 +336,131 @@ def parse_tables(text):
         chunks = re.split(r"\n\|-[^\n]*", body)
         header, rows = None, []
         for ch in chunks:
+            ch = re.sub(r"<br\s*/?>", " / ", ch)
             lines = [l for l in ch.split("\n") if l.strip()]
-            hs = [l for l in lines if l.startswith("!")]
-            ds = [l for l in lines if l.startswith("|") and not l.startswith("|+") and not l.startswith("|}")]
-            if hs and not ds:
+            cl = [l for l in lines if (l.startswith("!") or l.startswith("|")) and not l.startswith("|+") and not l.startswith("|}")]
+            hs = [l for l in cl if l.startswith("!")]
+            ds = [l for l in cl if l.startswith("|")]
+            if hs and not ds and header is None:
                 cells = []
                 for l in hs:
                     cells += re.split(r"!!", l[1:])
                 header = [strip_wiki(re.sub(r"^[^|]*\|(?!\|)", "", c)) if "|" in c and "[[" not in c.split("|")[0] else strip_wiki(c) for c in cells]
-            elif ds:
+            elif cl and header is not None:
+                # row-header cells (! lines inside a row) are cells too, in line order
                 cells = []
-                for l in ds:
-                    cells += re.split(r"\|\|", l[1:])
+                for l in cl:
+                    cells += re.split(r"!!" if l.startswith("!") else r"\|\|", l[1:])
                 row = []
                 for c in cells:
                     if "|" in c and "[[" not in c.split("|")[0] and "{{" not in c.split("|")[0]:
                         c = c.split("|", 1)[1]
                     row.append(strip_wiki(c))
-                if hs:
-                    pass
                 rows.append(row)
-        if header and rows:
-            out.append((header, rows))
+        if not (header and rows):
+            continue
+        # two-row header: "Gemstone | Cutting | Ring ..." over "Level | exp. | Level | exp. ...".
+        # Split into one (Item, Level, Exp) table per group, item named "<row name> <group>".
+        sub = [c.lower().strip(" .") for c in rows[0]]
+        groups = header[1:]
+        if groups and len(sub) == 2 * len(groups) and all(c in ("level", "lvl", "exp", "xp", "experience") for c in sub):
+            for gi, g in enumerate(groups):
+                trows = []
+                for r in rows[1:]:
+                    if len(r) != 1 + 2 * len(groups):
+                        continue
+                    base = r[0].strip()
+                    if gi == 0 and g.lower() == "cutting":
+                        name = base
+                    else:
+                        name = f"{'Gold' if base.lower() == 'none' else base} {g.lower()}"
+                    trows.append([name, r[1 + 2 * gi], r[2 + 2 * gi]])
+                if trows:
+                    out.append((["Item", "Level", "Exp"], trows))
+            continue
+        # image cells the header has no column for ("[[File:..]]" -> ""): drop empty cells, leftmost first,
+        # only when that makes the row exactly as wide as the header
+        fixed = []
+        for r in rows:
+            extra = len(r) - len(header)
+            if extra > 0 and sum(1 for c in r if not c.strip()) >= extra:
+                r = list(r)
+                for _ in range(extra):
+                    r.pop(next(i for i, c in enumerate(r) if not c.strip()))
+            fixed.append(r)
+        out.append((header, fixed))
     return out
 
 
-def wiki_rows(text):
-    """[(level:int, name:str, xp:str|None)] from the level/name/xp columns of every table."""
-    res = []
-    for header, rows in parse_tables(text):
-        low = [h.lower() for h in header]
-        li = next((i for i, h in enumerate(low) if "level" in h or h in ("lvl", "req", "requirement")), None)
-        if li is None:
+SKILL_WORDS = ("attack", "defence", "strength", "constitution", "hitpoints", "ranged", "prayer", "magic", "cooking",
+               "woodcutting", "fletching", "fishing", "firemaking", "crafting", "smithing", "mining", "herblore",
+               "agility", "thieving", "slayer", "farming", "runecrafting", "runecraft", "hunter", "construction",
+               "summoning", "dungeoneering", "combat")
+
+
+def drop_outdated(text):
+    """Remove wiki sections the page itself flags as out of date (e.g. Crafting 'Crafting experience table')."""
+    parts = re.split(r"(?m)^(?===[^=])", text)
+    keep = []
+    for part in parts:
+        head = "\n".join(part.split("\n")[:4]).lower()
+        if re.search(r"out of date|\{\{\s*(outdated|update)", head):
             continue
-        xi = next((i for i, h in enumerate(low) if "xp" in h or "experience" in h), None)
-        ni = next((i for i, h in enumerate(low) if i != li and i != xi and re.search(r"name|item|tree|rock|ore|fish|creature|method|activity|product|log|herb|bar|rune|spell|animal|monster|obstacle|course|potion|pouch|familiar|seed|plant|cape|armou?r|weapon|trap|trick|stall|npc|unlock|use|reward", h)), None)
+        keep.append(part)
+    return "".join(keep)
+
+
+def wiki_rows(text, skill=""):
+    """[(level:int, name:str, xp:str|None)] from the level/name/xp columns of every table.
+
+    Strict on purpose (each rule removed facts the verify pass proved wrong):
+    - the level column is "level"/"lvl"/"req" or "<this skill> level"; a header naming another skill,
+      combat, a floor, a boost or members is not a level column;
+    - a level cell must be one plain number ("53", "53+"); bands ("8-60", "68 - 80"), two requirements
+      ("85 Combat; 35 Slayer") and notes ("53+ (27+ ...)") are skipped;
+    - xp columns per hour/hr are not xp per action; an xp cell that is not one plain number gives no xp;
+    - a name must hold letters and not be a yes/no flag.
+    """
+    skill = skill.lower()
+    res = []
+    for ti, (header, rows) in enumerate(parse_tables(drop_outdated(text))):
+        low = [h.lower().strip() for h in header]
+
+        def is_level(h):
+            if h in ("level", "lvl", "req", "requirement", "level required", "level req", "levels", f"{skill} level",
+                     f"{skill} level required", f"level ({skill})"):
+                return True
+            if "level" not in h or re.search(r"boost|floor|member|combat|cost|price|bonus|time|hour|start|finish|end|target|goal", h):
+                return False
+            return not any(w in h for w in SKILL_WORDS if not (skill and (w in skill or skill in w)))
+        li = next((i for i, h in enumerate(low) if is_level(h)), None)
+        if li is None or any(re.search(r"destination|route", h) for h in low):
+            continue  # travel tables (balloon "Destination | Log type | Firemaking level") are not training levels
+        xi = next((i for i, h in enumerate(low) if re.search(r"\bxp\b|exp|experience", h)
+                   and not re.search(r"hour|/h\b|\bhr\b|per h|total|time|bonus|needed", h)), None)
+        ni = next((i for i, h in enumerate(low) if i != li and i != xi and not re.search(r"member|p2p|f2p|butler|cost|price", h)
+                   and re.search(r"name|item|tree|rock|ore|fish|creature|method|activity|product|log|herb|bar|rune|spell|animal|monster|obstacle|course|potion|pouch|familiar|seed|plant|cape|armou?r|weapon|trap|trick|stall|npc|unlock|use|reward|^what\b", h)), None)
         for r in rows:
             if li >= len(r):
                 continue
-            m = re.search(r"\d+", r[li])
-            if not m:
+            m = re.fullmatch(rf"\s*(?:(?:level|{re.escape(skill)})\s*)?(\d{{1,3}})\s*\+?\s*(?:\([^()]*\))?\s*", r[li], re.I)
+            if not m or not 0 < int(m.group(1)) <= 120:
                 continue
-            name = r[ni] if ni is not None and ni < len(r) else next((c for i, c in enumerate(r) if i not in (li, xi) and c), "")
-            if not name:
+            def ok_name(c):
+                c = c.strip()
+                return bool(re.search(r"[A-Za-z]{2}", c)) and c.lower() not in ("yes", "no", "n/a", "none", "members", "free")
+            if ni is not None:
+                name = r[ni] if ni < len(r) and ok_name(r[ni]) else ""
+            else:
+                name = next((c for i, c in enumerate(r) if i not in (li, xi) and ok_name(c)), "")
+            name = name.strip(" /")
+            name = re.sub(r"^([a-z]+)(?=[A-Z])", lambda mm: "" if name[len(mm.group(1)):].lower().startswith(mm.group(1)) else mm.group(1), name)
+            if not name or " / " in name:
                 continue
-            xp = r[xi] if xi is not None and xi < len(r) else None
-            res.append((int(m.group(0)), name, xp))
+            xp = r[xi].strip() if xi is not None and xi < len(r) else None
+            if xp is not None and not re.fullmatch(r"\d[\d,]*(\.\d+)?", xp):
+                xp = None
+            res.append((int(m.group(1)), name.strip(), xp, ti, " | ".join(h.strip() for h in header)))
     return res
 
 
@@ -445,7 +525,7 @@ def gen_skill(sk, xp_sites, review, tally):
     exp_pg = fetch("Experience")
     if exp_pg and "13,034,431" in exp_pg[3]:
         src = w.source("wiki-experience", "wiki", ref=f"Experience, revid {exp_pg[1]}", date=exp_pg[2], url=f"{gen_spec.WIKI_URL}{exp_pg[1]}")
-        w.fact("xp-table", "xp", "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page).",
+        w.fact("xp-table", "xp", "Level 99 needs 13,034,431 xp (wiki Experience page, level table).",
                [src], "single", impl="rs-engine/rs-stat/src/lib.rs:177",
                note=f"get_level_by_exp is lib.rs:177, get_exp_by_level lib.rs:191; our LEVEL_XP table has {n99} levels (xp stored at 10x)",
                needs="a second 2011 source (recording of a level-99 xp bar)")
@@ -478,22 +558,20 @@ def gen_skill(sk, xp_sites, review, tally):
 
     # ---- wiki rows
     wrows = []  # (level, name, xp, source id, page title, section)
+    wtab = {}  # wrows index -> (table index, columns, revid)
+    seen_rev = set()
     for suffix_title in (wpage, f"Free-to-play {wpage} training", f"Pay-to-play {wpage} training", f"{wpage} training"):
         pg = fetch(suffix_title)
         time.sleep(0)
-        if not pg:
+        if not pg or pg[1] in seen_rev:
             continue
+        seen_rev.add(pg[1])
         src = w.source(f"wiki-{slug(pg[0])}", "wiki", ref=f"{pg[0]}, revid {pg[1]}", date=pg[2], url=f"{gen_spec.WIKI_URL}{pg[1]}")
-        for lvl, name, xp in wiki_rows(pg[3]):
+        for lvl, name, xp, ti, cols in wiki_rows(pg[3], disp):
             wrows.append((lvl, name, xp, src, pg[0], "xp" if "training" in pg[0].lower() else "levels"))
+            wtab[len(wrows) - 1] = (cols, cols, pg[1])
     # dedupe identical rows from several pages
-    seen, uniq = set(), []
-    for r in wrows:
-        k = (r[0], norm(r[1]), r[3])
-        if k not in seen:
-            seen.add(k)
-            uniq.append(r)
-    wrows = uniq
+    # a page reached under two titles (redirects) is read once: see seen_rev above
 
     # ---- training methods from configs
     methods = []
@@ -505,6 +583,8 @@ def gen_skill(sk, xp_sites, review, tally):
     for mt in methods:
         prod = None
         for col, vals in mt["cols"].items():
+            if NOT_PRODUCT_COL.search(col):
+                continue
             for v in vals:
                 if v in objs and (PRODUCT_COL.search(col) or prod is None):
                     prod = v if prod is None or PRODUCT_COL.search(col) else prod
@@ -526,6 +606,15 @@ def gen_skill(sk, xp_sites, review, tally):
         pn = norm(objs[prod].get("name", "")) if prod in objs else ""
         gm = [g for g in gobj.get(prod, []) if g["level"] >= 0 and pn and pn == norm(re.sub(r"^Members:\s*", "", g["title"]))] if prod else []
         mt["guide"] = gm[0] if len(gm) == 1 else None
+    shared = {}
+    for mt in methods:
+        if mt["wiki"]:
+            shared.setdefault(mt["wiki"][0], []).append(mt["name"])
+    for mt in methods:
+        if mt["wiki"] and len(shared[mt["wiki"][0]]) > 1:
+            mt["shared_note"] = (f"wiki row '{mt['wiki'][1][1]}' (level {mt['wiki'][1][0]}) fits {len(shared[mt['wiki'][0]])} config methods "
+                                 f"({', '.join(shared[mt['wiki'][0]])}) and names none of them, so it is not used as a source for any")
+            mt["wiki"] = None
 
     for mt in methods:
         notes = []
@@ -549,6 +638,39 @@ def gen_skill(sk, xp_sites, review, tally):
                 srcs = srcs + [r[3]]
             if lvl is not None and lvl != r[0] and not g:
                 notes.append(f"IMPL MISMATCH: config level {lvl}, wiki level {r[0]}")
+            try:
+                wxp = float(r[2].replace(",", "")) if r[2] else None
+            except ValueError:
+                wxp = None
+            tol = 0.99 if wxp == int(wxp) and "." not in r[2] else 0.051
+            # a wiki total that includes an earlier step (Cooking "Meat pizza" 169 = plain pizza bake 143 + topping 26):
+            # another row of the same table, same last word, holds exactly the difference
+            base_step = None
+            if wxp is not None and mt["xp"] is not None and abs(mt["xp"] / 10 - wxp) > tol:
+                last = norm(r[1]).split()[-1:] if norm(r[1]) else []
+                for o in wrows:
+                    if o is r or o[3] != r[3] or not o[2] or norm(o[1]).split()[-1:] != last:
+                        continue
+                    try:
+                        ox = float(o[2].replace(",", ""))
+                    except ValueError:
+                        continue
+                    if abs(mt["xp"] / 10 + ox - wxp) <= tol:
+                        base_step = o
+                        break
+            if wxp is not None and mt["xp"] is not None and 0 < abs(mt["xp"] / 10 - wxp) <= tol:
+                claim += f" The config stores xp in tenths ({mt['xp']}), so the wiki's {r[2]} is kept as {mt['xp'] / 10}."
+            if base_step is not None:
+                review.append(f"skill:{key}:{mt['name']} | config xp {mt['xp'] / 10} vs wiki xp {r[2]} | {mt['path']}:{mt['line']}; wiki {r[4]} "
+                              f"(source {r[3]}) | config equals wiki {r[2]} minus '{base_step[1]}' {base_step[2]}; the wiki does not say {r[2]} is cumulative")
+                notes.append(f"wiki xp {r[2]} for '{r[1]}' is the total with '{base_step[1]}' ({base_step[2]} xp); "
+                             f"this step alone: {r[2]} - {base_step[2]} = config xp {mt['xp'] / 10}")
+            elif wxp is not None and mt["xp"] is not None and abs(mt["xp"] / 10 - wxp) > tol:
+                notes.append(f"XP CONFLICT: config xp {mt['xp'] / 10}, wiki xp {r[2]}")
+                review.append(f"skill:{key}:{mt['name']} | config xp {mt['xp'] / 10} vs wiki xp {r[2]} | "
+                              f"{mt['path']}:{mt['line']}; wiki {r[4]} (source {r[3]}) | config and dated 2011 wiki disagree; decide which is 2011")
+        if mt.get("shared_note"):
+            notes.append(mt["shared_note"])
         cols = "; ".join(f"{c}={','.join(v)[:60]}" for c, v in list(mt["cols"].items())[:14])
         notes.append(f"config row {mt['path']}:{mt['line']}: {cols}")
         if status == "unknown":
@@ -561,11 +683,38 @@ def gen_skill(sk, xp_sites, review, tally):
     # ---- wiki facts (levels conflicts with the cache guide)
     gnames = {}
     for fid, g in gfacts.items():
-        gnames.setdefault(norm(re.sub(r"^Members:\s*", "", g["title"]).split("(")[0]), []).append((fid, g))
+        if "(" in g["title"] or g["sec"] != 0:
+            continue  # other sections are sub-methods (barbarian firemaking) with their own levels
+        gnames.setdefault(norm(re.sub(r"^Members:\s*", "", g["title"])), []).append((fid, g))
     conflicts = 0
+    def rkey(n):  # row identity keeps "+" (Antipoison+ is not Antipoison)
+        return re.sub(r"\s+", " ", strip_wiki(str(n)).lower()).strip()
+    same, tabs = {}, {}
+    for i, (lvl, name, xp, src, ptitle, sect) in enumerate(wrows):
+        same.setdefault((rkey(name), src, wtab[i][0]), []).append(lvl)
+        tabs.setdefault((rkey(name), src), set()).add(wtab[i][0])
+    done_groups = set()
     for i, (lvl, name, xp, src, ptitle, sect) in enumerate(wrows):
         gm = gnames.get(norm(name))
+        ti, cols = wtab[i][0], wtab[i][1]
         claim = f"{ptitle}: {name}: level {lvl}" + (f", xp {xp}" if xp else "") + "."
+        lv = same[(rkey(name), src, ti)]
+        if len(tabs[(rkey(name), src)]) > 1:
+            gm = None
+            others = [f"{wrows[j][0]} in the table with columns '{wtab[j][1]}'" for j in range(len(wrows))
+                      if wrows[j][3] == src and rkey(wrows[j][1]) == rkey(name) and wtab[j][0] != ti]
+            claim = (f"{ptitle}, table with columns '{cols}': {name}: level {lvl}" + (f", xp {xp}" if xp else "")
+                     + f". The page also lists '{name}' at level {'; '.join(others)}.")
+        if len(lv) > 1:
+            gm = None
+            if (rkey(name), src, ti) in done_groups:
+                continue
+            done_groups.add((rkey(name), src, ti))
+            claim = (f"{ptitle}, table(s) with columns '{cols}': {len(lv)} rows are named '{name}', at levels "
+                     f"{', '.join(str(x) for x in sorted(lv))}.")
+            w.fact(f"wiki-{sect}-{slug(name)[:40]}-rows", sect, claim, [src], "single",
+                   needs="a second 2011 source (recording or the 647 cache)")
+            continue
         if gm and len(gm) == 1 and gm[0][1]["level"] != lvl and sect == "levels":
             fid, g = gm[0]
             # replace the settled guide fact by a conflict that keeps both sides
@@ -689,6 +838,7 @@ def gen_skill(sk, xp_sites, review, tally):
                "Summoning outcomes (pouch infusing, familiar timers, special moves, Beast of Burden) need dated recordings frame by frame, not analogy.",
                [], "unknown", needs="dated 2010-11 recordings (see recordings-matrix and the summoning proof-by-media rule)")
     tally["sweep"] += sweep
+    apply_known_conflicts(w, key)
     return w, nint[0], bool(wrows), bool(guide)
 
 
@@ -732,6 +882,57 @@ def write_parts(w, path):
     return written
 
 
+# Conflicts between two dated 2011 sources, found by the verify pass (docs/spec/647/skills/*.checks.toml).
+# entries where 2011 sources disagree with each other: (skill key, entry id) -> alternatives [(claim, source id)]
+# The generator turns these entries into conflicts that keep both sides; each one is also on SOURCE_CONFLICTS.
+KNOWN_CONFLICTS = {
+    ("cooking", "guide-0-9-members-karambwan"): [
+        ("Level 1 (647 skill guide 'Members: Karambwan')", "cs2-guide-cooking"),
+        ("Level 30 for Karambwan, level 1 for Poison karambwan (wiki Cooking)", "wiki-cooking")],
+    ("crafting", "method-craft-snakeskin-chaps"): [
+        ("Snakeskin chaps: level 51, 50 xp (wiki Crafting, Snakeskin table)", "wiki-crafting"),
+        ("Snakeskin chaps: level 51, 47 xp (wiki Crafting, training table)", "wiki-crafting")],
+    ("hunter", "ix-wiki-copper-longtail-9"): [
+        ("Copper longtail: level 9, 61.5 xp (wiki Hunter training, catch table)", "wiki-hunter-training"),
+        ("Copper longtail: levels 9-19 band, 61 xp (wiki Hunter training, training guide table)", "wiki-hunter-training")],
+}
+
+
+# a wiki table cell that leaves out the condition its own section states
+CLAIM_FIX = {
+    ("hunter", "wiki-levels-box-trapping-27"):
+        "Hunter: Box trapping needs level 53, or 27 after the Eagles' Peak quest or with 10+ Summoning "
+        "(Box Trapping section: 'Level 53+ (27+ after completing Eagles' Peak quest or with 10+ Summoning)'. "
+        "The Hunter items table lists the box trap at level 27 for Box trapping; the bait and Hunting Styles tables list Box Trapping at 53).",
+}
+
+
+def apply_known_conflicts(w, key):
+    for e in w.facts:
+        if (key, e["id"]) in CLAIM_FIX:
+            e["claim"] = CLAIM_FIX[(key, e["id"])]
+    for e in w.facts + w.interactions:
+        alts = KNOWN_CONFLICTS.get((key, e["id"]))
+        if not alts:
+            continue
+        have = {s["id"] for s in w.sources}
+        sides = [dict(claim=c, sources=[sid] if sid in have else list(e.get("sources", []))) for c, sid in alts]
+        e["status"] = "conflict"
+        e["alternatives"] = sides
+        e["note"] = ((e.get("note") + " | ") if e.get("note") else "") + "2011 sources disagree; on REVIEW/skills.md"
+        e.pop("needs", None)
+
+
+SOURCE_CONFLICTS = [
+    "skill:cooking:karambwan | level 1 vs 30 | 647 skill guide 'Members: Karambwan' (cs2 skill_advance_guide_entry_cooking:25) gives 1; "
+    "wiki Cooking revid 526447 (2011-05-18) gives Karambwan 30 and Poison karambwan 1 | the guide line may mean poison karambwan; decide which the guide entry is",
+    "skill:crafting:snakeskin chaps | xp 50 vs 47 | wiki Crafting revid 526889 (2011-05-18): Snakeskin table 50, training table 47; "
+    "config 50 | the page disagrees with itself",
+    "skill:hunter:copper longtail | xp 61.5 vs 61 | wiki Hunter training revid 537485 (2011-05-10): catch table 61.5, "
+    "training guide table 61 (9-19 band) | the page disagrees with itself; 61 looks rounded",
+]
+
+
 def main():
     t0 = time.time()
     load_stats()
@@ -752,10 +953,12 @@ def main():
     rv = SPEC / "REVIEW"
     rv.mkdir(exist_ok=True)
     if not want:
+        lines = [f"- {r}" for r in SOURCE_CONFLICTS + sorted(set(review))]
         (rv / "skills.md").write_text(
             "# REVIEW: skills\n\nNo value from Void, OSRS or any post-May-2011 source is used in docs/spec/647/skills. "
-            "Every wiki fact comes from a revision on or before 2011-05-23; every guide fact from the 647 cache's skill guide client scripts.\n"
-            "Items for Tyler to decide: none yet. When a later pass takes a value from Void/OSRS for a skill, list it here as: element | value | source | why.\n")
+            "Every wiki fact comes from a revision on or before 2011-05-23; every guide fact from the 647 cache's skill guide client scripts.\n\n"
+            "Below: places where two 2011 sources (or our config and a 2011 source) disagree. Each line is: element | value | source | why.\n\n"
+            + ("\n".join(lines) if lines else "None.") + "\n")
     print(f"done in {time.time() - t0:.1f}s; conflicts={tally['conflict']} sweep={tally['sweep']} interactions={total_int}")
 
 

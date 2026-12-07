@@ -21,13 +21,6 @@ ref = "Experience, revid 531309"
 date = "2011-05-20"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=531309"
 
-[[sources]]
-id = "wiki-constitution"
-kind = "wiki"
-ref = "Constitution, revid 526347"
-date = "2011-05-12"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=526347"
-
 [[facts]]
 id = "identity-stat"
 section = "identity"
@@ -56,7 +49,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -238,38 +231,6 @@ claim = "Level 99: Skill mastery (section 2). Guide text: Congratulations! You a
 sources = ["cs2-guide-hitpoints"]
 status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_hitpoints].cs2:67"
-
-[[facts]]
-id = "wiki-levels-void-spinner-34"
-section = "levels"
-claim = "Constitution: Void Spinner: level 34."
-sources = ["wiki-constitution"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-bunyip-68"
-section = "levels"
-claim = "Constitution: Bunyip: level 68."
-sources = ["wiki-constitution"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-fire-moss-ice-titans-79"
-section = "levels"
-claim = "Constitution: Fire, Moss, Ice titans: level 79."
-sources = ["wiki-constitution"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-unicorn-stallion-88"
-section = "levels"
-claim = "Constitution: Unicorn Stallion: level 88."
-sources = ["wiki-constitution"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
 id = "xpsite-quest-ball-238"

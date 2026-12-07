@@ -48,7 +48,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -114,11 +114,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemak
 [[facts]]
 id = "guide-0-7-oak-logs"
 section = "levels"
-claim = "Level to use 'Oak logs': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 15: Oak logs (Firemaking). Guide text: You can now light oak logs."
+sources = ["cs2-guide-firemaking"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemaking].cs2:21"
-alternatives = [{ claim = "Level 15 (cache skill guide 'Oak logs')", sources = ["cs2-guide-firemaking"] }, { claim = "Level 30 (wiki Firemaking, row 'Oak logs')", sources = ["wiki-firemaking"] }]
 
 [[facts]]
 id = "guide-0-8-members-iron-spit"
@@ -147,11 +146,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemak
 [[facts]]
 id = "guide-0-11-willow-logs"
 section = "levels"
-claim = "Level to use 'Willow logs': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 30: Willow logs (Firemaking). Guide text: You can now light willow logs."
+sources = ["cs2-guide-firemaking"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemaking].cs2:29"
-alternatives = [{ claim = "Level 30 (cache skill guide 'Willow logs')", sources = ["cs2-guide-firemaking"] }, { claim = "Level 40 (wiki Firemaking, row 'Willow logs')", sources = ["wiki-firemaking"] }]
 
 [[facts]]
 id = "guide-0-12-members-harpie-bug-lantern-not"
@@ -276,11 +274,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemak
 [[facts]]
 id = "guide-0-27-yew-logs"
 section = "levels"
-claim = "Level to use 'Yew logs': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 60: Yew logs (Firemaking). Guide text: You can now light yew logs."
+sources = ["cs2-guide-firemaking"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemaking].cs2:61"
-alternatives = [{ claim = "Level 60 (cache skill guide 'Yew logs')", sources = ["cs2-guide-firemaking"] }, { claim = "Level 50 (wiki Firemaking, row 'Yew logs')", sources = ["wiki-firemaking"] }]
 
 [[facts]]
 id = "guide-0-28-members-eucalyptus-pyre-logs"
@@ -309,11 +306,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemak
 [[facts]]
 id = "guide-0-31-members-magic-logs"
 section = "levels"
-claim = "Level to use 'Magic logs': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 75: Members: Magic logs (Firemaking). Guide text: Members can now light magic logs."
+sources = ["cs2-guide-firemaking"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemaking].cs2:69"
-alternatives = [{ claim = "Level 75 (cache skill guide 'Members: Magic logs')", sources = ["cs2-guide-firemaking"] }, { claim = "Level 60 (wiki Firemaking, row 'Magic logs')", sources = ["wiki-firemaking"] }]
 
 [[facts]]
 id = "guide-0-32-members-magic-pyre-logs"
@@ -422,11 +418,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemak
 [[facts]]
 id = "guide-2-2-members-achey-with-11-crafting"
 section = "levels"
-claim = "Level to use 'Achey': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 11: Members: Achey (with 11 Crafting) (Pyre ships). Guide text: Members versed in the art of barbarian firemaking now have the Firemaking level required to light pyre ships made out of achey tree logs. (They also need level 11 Crafting.)"
+sources = ["cs2-guide-firemaking"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_firemaking].cs2:107"
-alternatives = [{ claim = "Level 11 (cache skill guide 'Members: Achey (with 11 Crafting)')", sources = ["cs2-guide-firemaking"] }, { claim = "Level 1 (wiki Firemaking, row 'Achey')", sources = ["wiki-firemaking"] }]
 
 [[facts]]
 id = "guide-2-3-members-oak-with-25-crafting"
@@ -845,6 +840,14 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
+id = "wiki-levels-achey-1"
+section = "levels"
+claim = "Firemaking: Achey: level 1, xp 40."
+sources = ["wiki-firemaking"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
 id = "wiki-levels-oak-15"
 section = "levels"
 claim = "Firemaking: Oak: level 15, xp 60."
@@ -1096,14 +1099,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-mining-helmet-65"
 section = "levels"
 claim = "Firemaking: Mining helmet: level 65."
-sources = ["wiki-firemaking"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-logs-20"
-section = "levels"
-claim = "Firemaking: Logs: level 20."
 sources = ["wiki-firemaking"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"

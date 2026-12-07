@@ -48,7 +48,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -410,11 +410,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing
 [[facts]]
 id = "guide-2-2-members-tuna-with-35-strength"
 section = "levels"
-claim = "Level to use 'Tuna': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 55: Members: Tuna (with 35 Strength) (Barbarian). Guide text: Members who are versed in the art of barbarian fishing now have the Fishing level required to catch tuna without a harpoon. (They also need level 35 Strength.)"
+sources = ["cs2-guide-fishing"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing].cs2:103"
-alternatives = [{ claim = "Level 55 (cache skill guide 'Members: Tuna (with 35 Strength)')", sources = ["cs2-guide-fishing"] }, { claim = "Level 35 (wiki Fishing, row 'Tuna')", sources = ["wiki-fishing"] }]
 
 [[facts]]
 id = "guide-2-3-members-possibility-of-catchin"
@@ -435,11 +434,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing
 [[facts]]
 id = "guide-2-5-members-swordfish-with-50-stre"
 section = "levels"
-claim = "Level to use 'Swordfish': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 70: Members: Swordfish (with 50 Strength) (Barbarian). Guide text: Members who are versed in the art of barbarian fishing now have the Fishing level required to catch swordfish without a harpoon. (They also need level 50 Strength.)"
+sources = ["cs2-guide-fishing"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing].cs2:109"
-alternatives = [{ claim = "Level 70 (cache skill guide 'Members: Swordfish (with 50 Strength)')", sources = ["cs2-guide-fishing"] }, { claim = "Level 50 (wiki Fishing, row 'Swordfish')", sources = ["wiki-fishing"] }]
 
 [[facts]]
 id = "guide-2-6-members-possibility-of-catchin"
@@ -460,11 +458,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing
 [[facts]]
 id = "guide-2-8-members-shark-with-76-strength"
 section = "levels"
-claim = "Level to use 'Shark': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 96: Members: Shark (with 76 Strength) (Barbarian). Guide text: Members who are versed in the art of barbarian fishing now have the Fishing level required to catch sharks without a harpoon. (They also need level 76 Strength.)"
+sources = ["cs2-guide-fishing"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_fishing].cs2:115"
-alternatives = [{ claim = "Level 96 (cache skill guide 'Members: Shark (with 76 Strength)')", sources = ["cs2-guide-fishing"] }, { claim = "Level 76 (wiki Fishing, row 'Shark')", sources = ["wiki-fishing"] }]
 
 [[facts]]
 id = "guide-2-9-members-possibility-of-catchin"
@@ -875,7 +872,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-tuna-55"
 section = "levels"
-claim = "Fishing: Tuna: level 55, xp 80."
+claim = "Fishing, table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained': Tuna: level 55, xp 80. The page also lists 'Tuna' at level 35 in the table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)'."
 sources = ["wiki-fishing"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -883,7 +880,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-swordfish-70"
 section = "levels"
-claim = "Fishing: Swordfish: level 70, xp 100."
+claim = "Fishing, table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained': Swordfish: level 70, xp 100. The page also lists 'Swordfish' at level 50 in the table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)'."
 sources = ["wiki-fishing"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -891,7 +888,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-shark-96"
 section = "levels"
-claim = "Fishing: Shark: level 96, xp 110."
+claim = "Fishing, table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained': Shark: level 96, xp 110. The page also lists 'Shark' at level 76 in the table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)'."
 sources = ["wiki-fishing"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -900,6 +897,30 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-baron-shark-96"
 section = "levels"
 claim = "Fishing: Baron Shark ^: level 96, xp 110."
+sources = ["wiki-fishing"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-tuna-35"
+section = "levels"
+claim = "Fishing, table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)': Tuna: level 35. The page also lists 'Tuna' at level 55 in the table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained'."
+sources = ["wiki-fishing"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-swordfish-50"
+section = "levels"
+claim = "Fishing, table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)': Swordfish: level 50. The page also lists 'Swordfish' at level 70 in the table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained'."
+sources = ["wiki-fishing"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-shark-76"
+section = "levels"
+claim = "Fishing, table with columns 'Fish | Fishing Level | Agility Level | Agility Level / (Upper Limit)': Shark: level 76. The page also lists 'Shark' at level 96 in the table with columns 'Fish | Fishing Level Required | Strength Level Required | Fishing experience gained | Strength experience gained'."
 sources = ["wiki-fishing"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"

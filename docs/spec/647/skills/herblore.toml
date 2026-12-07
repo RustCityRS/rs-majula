@@ -48,7 +48,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -1680,7 +1680,7 @@ needs = "a second 2011 source"
 [[facts]]
 id = "method-snakeweed-mixture"
 section = "xp"
-claim = "Training method 'snakeweed_mixture': our config says level 1, xp ? per action (config xp is in tenths)."
+claim = "Training method 'snakeweed_mixture': our config says level 0, xp ? per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_herblore/configs/brewing/brew_potion.struct:211"
 note = "config row content/647/scripts/skill_herblore/configs/brewing/brew_potion.struct:211: brew_potion_ingredient=snake_weed; brew_potion_solvent=vial_water; brew_potion_level=0; brew_potion_message=You mix the snake weed into the vial of water.; brew_potion_mixture=snakeweed_sol"
@@ -1690,7 +1690,7 @@ sources = []
 [[facts]]
 id = "method-ardrigal-mixture"
 section = "xp"
-claim = "Training method 'ardrigal_mixture': our config says level 1, xp ? per action (config xp is in tenths)."
+claim = "Training method 'ardrigal_mixture': our config says level 0, xp ? per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_herblore/configs/brewing/brew_potion.struct:218"
 note = "config row content/647/scripts/skill_herblore/configs/brewing/brew_potion.struct:218: brew_potion_ingredient=ardrigal; brew_potion_solvent=vial_water; brew_potion_level=0; brew_potion_message=You mix the Ardrigal into the water.; brew_potion_mixture=ardrigal_sol"
@@ -2082,7 +2082,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-sanfew-serum-65"
 section = "levels"
-claim = "Herblore: Sanfew serum: level 65, xp 96,128,160,or192."
+claim = "Herblore: Sanfew serum: level 65."
 sources = ["wiki-herblore"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -2387,14 +2387,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-super-defence-mix-71"
 section = "levels"
 claim = "Herblore: Super defence mix: level 71, xp 50."
-sources = ["wiki-herblore"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-extra-stronganti-poison-mix-74"
-section = "levels"
-claim = "Herblore: Extra stronganti-poison mix: level 74, xp 52."
 sources = ["wiki-herblore"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"

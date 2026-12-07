@@ -48,7 +48,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -1242,7 +1242,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-brimhaven-agility-arena-1"
 section = "levels"
-claim = "Agility: Brimhaven Agility Arena: level 1, xp Varies*."
+claim = "Agility: Brimhaven Agility Arena: level 1."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1306,7 +1306,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-bandos-agility-course-60"
 section = "levels"
-claim = "Agility: Bandos Agility Course: level 60, xp 380**."
+claim = "Agility: Bandos Agility Course: level 60."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1314,7 +1314,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-dorgesh-kaan-agility-course-80"
 section = "levels"
-claim = "Agility: Dorgesh-Kaan Agility Course: level 80, xp 2375***."
+claim = "Agility: Dorgesh-Kaan Agility Course: level 80."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1368,9 +1368,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-stepping-stones-12"
+id = "wiki-levels-stepping-stones-rows"
 section = "levels"
-claim = "Agility: Stepping stones: level 12, xp 3."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 3 rows are named 'Stepping stones', at levels 12, 30, 31."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1384,17 +1384,17 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-monkey-bars-15"
+id = "wiki-levels-monkey-bars-rows"
 section = "levels"
-claim = "Agility: Monkey bars: level 15, xp 20."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Monkey bars', at levels 15, 57."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-rock-climb-15"
+id = "wiki-levels-rock-climb-rows"
 section = "levels"
-claim = "Agility: Rock climb: level 15, xp 1."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Rock climb', at levels 15, 25."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1408,9 +1408,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-underwall-tunnel-16"
+id = "wiki-levels-underwall-tunnel-rows"
 section = "levels"
-claim = "Agility: Underwall tunnel: level 16, xp 0."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 3 rows are named 'Underwall tunnel', at levels 16, 21, 26."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1424,25 +1424,17 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-log-balance-20"
+id = "wiki-levels-log-balance-rows"
 section = "levels"
-claim = "Agility: Log balance: level 20, xp 8.5."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 4 rows are named 'Log balance', at levels 20, 33, 45, 48."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-underwall-tunnel-21"
+id = "wiki-levels-pipe-squeeze-rows"
 section = "levels"
-claim = "Agility: Underwall tunnel: level 21, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pipe-squeeze-22"
-section = "levels"
-claim = "Agility: Pipe squeeze: level 22, xp 8.5."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 5 rows are named 'Pipe squeeze', at levels 22, 34, 49, 51, 70."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1451,22 +1443,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-rope-climb-25"
 section = "levels"
 claim = "Agility: Rope climb: level 25, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rock-climb-25"
-section = "levels"
-claim = "Agility: Rock climb: level 25, xp 1."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-underwall-tunnel-26"
-section = "levels"
-claim = "Agility: Underwall tunnel: level 26, xp 0."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1488,22 +1464,6 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-stepping-stones-30"
-section = "levels"
-claim = "Agility: Stepping stones: level 30, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-stepping-stones-31"
-section = "levels"
-claim = "Agility: Stepping stones: level 31, xp 3 xp,1 xp if failed."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
 id = "wiki-levels-rock-slide-32"
 section = "levels"
 claim = "Agility: Rock slide: level 32, xp 0."
@@ -1512,33 +1472,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-log-balance-33"
+id = "wiki-levels-rocks-rows"
 section = "levels"
-claim = "Agility: Log balance: level 33, xp 4 xp,2 xp if failed."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pipe-squeeze-34"
-section = "levels"
-claim = "Agility: Pipe squeeze: level 34, xp 10."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-37"
-section = "levels"
-claim = "Agility: Rocks: level 37, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-38"
-section = "levels"
-claim = "Agility: Rocks: level 38, xp 0."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 11 rows are named 'Rocks', at levels 37, 38, 41, 43, 44, 47, 59, 60, 64, 68, 85."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1552,89 +1488,17 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-rocks-41"
+id = "wiki-levels-narrow-crevice-rows"
 section = "levels"
-claim = "Agility: Rocks: level 41, xp 0."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Narrow crevice', at levels 42, 62."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-narrow-crevice-42"
+id = "wiki-levels-narrow-walkway-rows"
 section = "levels"
-claim = "Agility: Narrow crevice: level 42, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-43"
-section = "levels"
-claim = "Agility: Rocks: level 43, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-44"
-section = "levels"
-claim = "Agility: Rocks: level 44, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-log-balance-45"
-section = "levels"
-claim = "Agility: Log balance: level 45, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-narrow-walkway-46"
-section = "levels"
-claim = "Agility: Narrow walkway: level 46, xp 10."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-47"
-section = "levels"
-claim = "Agility: Rocks: level 47, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-log-balance-48"
-section = "levels"
-claim = "Agility: Log balance: level 48, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pipe-squeeze-49"
-section = "levels"
-claim = "Agility: Pipe squeeze: level 49, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pipe-squeeze-51"
-section = "levels"
-claim = "Agility: Pipe squeeze: level 51, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-monkey-bars-57"
-section = "levels"
-claim = "Agility: Monkey bars: level 57, xp 18."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Narrow walkway', at levels 46, 66."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1648,41 +1512,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-rocks-59"
+id = "wiki-levels-spiked-chain-rows"
 section = "levels"
-claim = "Agility: Rocks: level 59, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-60"
-section = "levels"
-claim = "Agility: Rocks: level 60, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-spiked-chain-61"
-section = "levels"
-claim = "Agility: Spiked chain: level 61, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-narrow-crevice-62"
-section = "levels"
-claim = "Agility: Narrow crevice: level 62, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-64"
-section = "levels"
-claim = "Agility: Rocks: level 64, xp 0."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Spiked chain', at levels 61, 71."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1704,41 +1536,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-narrow-walkway-66"
-section = "levels"
-claim = "Agility: Narrow walkway: level 66, xp 10."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
 id = "wiki-levels-pile-of-rubble-67"
 section = "levels"
 claim = "Agility: Pile of rubble: level 67, xp 6."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rocks-68"
-section = "levels"
-claim = "Agility: Rocks: level 68, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pipe-squeeze-70"
-section = "levels"
-claim = "Agility: Pipe squeeze: level 70, xp 10."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-spiked-chain-71"
-section = "levels"
-claim = "Agility: Spiked chain: level 71, xp 0."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1768,25 +1568,9 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-rocks-85"
+id = "wiki-levels-wall-rows"
 section = "levels"
-claim = "Agility: Rocks: level 85, xp 0."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-wall-86"
-section = "levels"
-claim = "Agility: Wall: level 86, xp 6."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-wall-90"
-section = "levels"
-claim = "Agility: Wall: level 90, xp 6."
+claim = "Agility, table(s) with columns 'Level | Obstacle | Location | Description | Xp': 2 rows are named 'Wall', at levels 86, 90."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1800,17 +1584,17 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-wall-11"
+id = "wiki-levels-wall-rows-2"
 section = "levels"
-claim = "Agility: Wall: level 11, xp 0."
+claim = "Agility, table(s) with columns 'Agility / Level | Strength / Level | Ranged Level | Obstacle | Location | Description | Xp | ': 2 rows are named 'Wall', at levels 11, 39."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-rock-32"
+id = "wiki-levels-rock-rows"
 section = "levels"
-claim = "Agility: Rock: level 32, xp 15."
+claim = "Agility, table(s) with columns 'Agility / Level | Strength / Level | Ranged Level | Obstacle | Location | Description | Xp | ': 2 rows are named 'Rock', at levels 32, 53."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1819,22 +1603,6 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "wiki-levels-grapple-tree-36"
 section = "levels"
 claim = "Agility: Grapple Tree: level 36, xp 15."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-wall-39"
-section = "levels"
-claim = "Agility: Wall: level 39, xp 15."
-sources = ["wiki-agility"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-rock-53"
-section = "levels"
-claim = "Agility: Rock: level 53, xp 0."
 sources = ["wiki-agility"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"

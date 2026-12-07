@@ -55,7 +55,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -617,11 +617,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_craftin
 [[facts]]
 id = "guide-3-15-members-plant-pot"
 section = "levels"
-claim = "Level to use 'Plant pot': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 19: Members: Plant pot (Pottery). Guide text: Members can now craft and fire clay plant pots."
+sources = ["cs2-guide-crafting"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_crafting].cs2:154"
-alternatives = [{ claim = "Level 19 (cache skill guide 'Members: Plant pot')", sources = ["cs2-guide-crafting"] }, { claim = "Level 18 (wiki Crafting, row 'Plant pot')", sources = ["wiki-crafting"] }]
 
 [[facts]]
 id = "guide-3-16-members-pot-lid-after-starting"
@@ -866,11 +865,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_craftin
 [[facts]]
 id = "guide-5-5-gold-amulet"
 section = "levels"
-claim = "Level to use 'Gold amulet': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 8: Gold amulet (Jewellery). Guide text: You can now craft gold amulets."
+sources = ["cs2-guide-crafting"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_crafting].cs2:222"
-alternatives = [{ claim = "Level 8 (cache skill guide 'Gold amulet')", sources = ["cs2-guide-crafting"] }, { claim = "Level 1 (wiki Crafting, row 'Gold amulet')", sources = ["wiki-crafting"] }]
 
 [[facts]]
 id = "guide-5-6-members-cut-jade"
@@ -979,11 +977,10 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_craftin
 [[facts]]
 id = "guide-5-19-members-emerald-bracelet"
 section = "levels"
-claim = "Level to use 'Emerald bracelet': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
+claim = "Level 30: Members: Emerald bracelet (Jewellery). Guide text: Members can now craft emerald bracelets."
+sources = ["cs2-guide-crafting"]
+status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_crafting].cs2:250"
-alternatives = [{ claim = "Level 30 (cache skill guide 'Members: Emerald bracelet')", sources = ["cs2-guide-crafting"] }, { claim = "Level 29 (wiki Crafting, row 'Emerald bracelet')", sources = ["wiki-crafting"] }]
 
 [[facts]]
 id = "guide-5-20-emerald-amulet"
@@ -2817,7 +2814,7 @@ note = "config row content/647/scripts/skill_crafting/configs/jewellery/jeweller
 [[facts]]
 id = "method-dragonstone-ring"
 section = "xp"
-claim = "Training method 'dragonstone_ring': level 55 to use (647 skill guide 'Members: Dragonstone ring'); our config says level 55, xp 100.0 per action (config xp is in tenths). wiki 'Dragonstone ring': level 55, xp 95."
+claim = "Training method 'dragonstone_ring': level 55 to use (647 skill guide 'Members: Dragonstone ring'); our config says level 55, xp 100.0 per action (config xp is in tenths). wiki 'Dragonstone ring': level 55, xp 100."
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:33"
@@ -2871,7 +2868,7 @@ note = "config row content/647/scripts/skill_crafting/configs/jewellery/jeweller
 [[facts]]
 id = "method-dragonstone-necklace"
 section = "xp"
-claim = "Training method 'dragonstone_necklace': our config says level 72, xp 105.0 per action (config xp is in tenths). wiki 'Dragon necklace': level 72, xp 100."
+claim = "Training method 'dragonstone_necklace': our config says level 72, xp 105.0 per action (config xp is in tenths). wiki 'Dragonstone necklace': level 72, xp 105."
 sources = ["wiki-crafting"]
 status = "single"
 impl = "content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:68"
@@ -2881,11 +2878,11 @@ needs = "a second 2011 source"
 [[facts]]
 id = "method-unstrung-gold-amulet"
 section = "xp"
-claim = "Training method 'unstrung_gold_amulet': our config says level 8, xp 30.0 per action (config xp is in tenths). wiki 'Gold amulet': level 1, xp 4."
+claim = "Training method 'unstrung_gold_amulet': our config says level 8, xp 30.0 per action (config xp is in tenths). wiki 'Gold amulet': level 8, xp 30."
 sources = ["wiki-crafting"]
 status = "single"
 impl = "content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:74"
-note = "IMPL MISMATCH: config level 8, wiki level 1 | config row content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:74: product=unstrung_gold_amulet; strung=strung_gold_amulet; levelrequired=8; productexp=300"
+note = "config row content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:74: product=unstrung_gold_amulet; strung=strung_gold_amulet; levelrequired=8; productexp=300"
 needs = "a second 2011 source"
 
 [[facts]]
@@ -2981,8 +2978,8 @@ sources = []
 [[facts]]
 id = "method-silver-sickle"
 section = "xp"
-claim = "Training method 'silver_sickle': level 18 to use (647 skill guide 'Members: Silver sickle'); our config says level 18, xp 50.0 per action (config xp is in tenths). wiki 'Silver sickle': level 18, xp 50."
-sources = ["cs2-guide-crafting", "wiki-crafting"]
+claim = "Training method 'silver_sickle': level 18 to use (647 skill guide 'Members: Silver sickle'); our config says level 18, xp 50.0 per action (config xp is in tenths)."
+sources = ["cs2-guide-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:146"
 note = "config row content/647/scripts/skill_crafting/configs/jewellery/jewellery.struct:146: product=silver_sickle; levelrequired=18; productexp=500; name_text=Silver sickle; mould=sickle_mould"
@@ -2999,7 +2996,7 @@ note = "config row content/647/scripts/skill_crafting/configs/leather/leather.db
 [[facts]]
 id = "method-craft-leather-boots"
 section = "xp"
-claim = "Training method 'craft_leather_boots': level 7 to use (647 skill guide 'Leather boots'); our config says level 7, xp 16.3 per action (config xp is in tenths). wiki 'Leather boots': level 7, xp 16.25."
+claim = "Training method 'craft_leather_boots': level 7 to use (647 skill guide 'Leather boots'); our config says level 7, xp 16.3 per action (config xp is in tenths). wiki 'Leather boots': level 7, xp 16.25. The config stores xp in tenths (163), so the wiki's 16.25 is kept as 16.3."
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/leather/leather.dbrow:12"
@@ -3212,9 +3209,17 @@ id = "method-craft-snakeskin-chaps"
 section = "xp"
 claim = "Training method 'craft_snakeskin_chaps': level 51 to use (647 skill guide 'Members: Snakeskin chaps'); our config says level 51, xp 50.0 per action (config xp is in tenths). wiki 'Snakeskin chaps': level 51, xp 50."
 sources = ["cs2-guide-crafting", "wiki-crafting"]
-status = "settled"
+status = "conflict"
 impl = "content/647/scripts/skill_crafting/configs/leather/leather.dbrow:240"
-note = "config row content/647/scripts/skill_crafting/configs/leather/leather.dbrow:240: members=true; levelrequired=51; name=a pair of snakeskin chaps; leather=village_snake_skin,12; product=snakeskin_chaps; productexp=500"
+note = "config row content/647/scripts/skill_crafting/configs/leather/leather.dbrow:240: members=true; levelrequired=51; name=a pair of snakeskin chaps; leather=village_snake_skin,12; product=snakeskin_chaps; productexp=500 | 2011 sources disagree; on REVIEW/skills.md"
+
+[[facts.alternatives]]
+claim = "Snakeskin chaps: level 51, 50 xp (wiki Crafting, Snakeskin table)"
+sources = ["wiki-crafting"]
+
+[[facts.alternatives]]
+claim = "Snakeskin chaps: level 51, 47 xp (wiki Crafting, training table)"
+sources = ["wiki-crafting"]
 
 [[facts]]
 id = "method-craft-snakeskin-body"
@@ -3258,7 +3263,7 @@ sources = []
 [[facts]]
 id = "method-unfired-piedish"
 section = "xp"
-claim = "Training method 'unfired_piedish': level 7 to use (647 skill guide 'Pie dish'); our config says level 7, xp 15.0 per action (config xp is in tenths). wiki 'Pie dish': level 7, xp 25."
+claim = "Training method 'unfired_piedish': level 7 to use (647 skill guide 'Pie dish'); our config says level 7, xp 15.0 per action (config xp is in tenths). wiki 'Pie dish': level 7, xp 15."
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/pottery/pottery.struct:13"
@@ -3267,7 +3272,7 @@ note = "config row content/647/scripts/skill_crafting/configs/pottery/pottery.st
 [[facts]]
 id = "method-unfired-bowl"
 section = "xp"
-claim = "Training method 'unfired_bowl': level 8 to use (647 skill guide 'Bowl'); our config says level 8, xp 18.0 per action (config xp is in tenths). wiki 'Bowl': level 8, xp 33."
+claim = "Training method 'unfired_bowl': level 8 to use (647 skill guide 'Bowl'); our config says level 8, xp 18.0 per action (config xp is in tenths). wiki 'Bowl': level 8, xp 18."
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/pottery/pottery.struct:20"
@@ -3276,12 +3281,12 @@ note = "config row content/647/scripts/skill_crafting/configs/pottery/pottery.st
 [[facts]]
 id = "method-flax"
 section = "xp"
-claim = "Training method 'flax': our config says level 10, xp 15.0 per action (config xp is in tenths)."
-status = "unknown"
+claim = "Training method 'flax': our config says level 10, xp 15.0 per action (config xp is in tenths). wiki 'Bow string': level 10, xp 15."
+sources = ["wiki-crafting"]
+status = "single"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:3"
 note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:3: processmessage=You spin the flax into a Bow String.; productmessage=You make the flax into a bow string.; product=bow_string; levelrequire=10; productexp=150; ingredient=flax"
-needs = "the 2011 wiki training page or guide entry for this method"
-sources = []
+needs = "a second 2011 source"
 
 [[facts]]
 id = "method-wool"
@@ -3296,12 +3301,12 @@ needs = "a second 2011 source"
 [[facts]]
 id = "method-black-wool"
 section = "xp"
-claim = "Training method 'black_wool': our config says level ?, xp 2.5 per action (config xp is in tenths)."
-status = "unknown"
+claim = "Training method 'black_wool': our config says level ?, xp 2.5 per action (config xp is in tenths). wiki 'Ball of black wool': level 1, xp 2.5."
+sources = ["wiki-crafting"]
+status = "single"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:21"
 note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:21: processmessage=You spin the wool into a nice ball of wool.; productmessage=You spin the wool into a nice ball of wool.; product=black_ball_of_wool; productexp=25; ingredient=black_wool"
-needs = "the 2011 wiki training page or guide entry for this method"
-sources = []
+needs = "a second 2011 source"
 
 [[facts]]
 id = "method-xbows-sinew"
@@ -3309,7 +3314,7 @@ section = "xp"
 claim = "Training method 'xbows_sinew': our config says level 10, xp 15.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:33"
-note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:33: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=xbows_sinew"
+note = "wiki row 'Crossbow string' (level 10) fits 5 config methods (xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:33: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=xbows_sinew"
 needs = "the 2011 wiki training page or guide entry for this method"
 sources = []
 
@@ -3319,7 +3324,7 @@ section = "xp"
 claim = "Training method 'oak_roots': our config says level 10, xp 15.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:39"
-note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:39: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=oak_roots"
+note = "wiki row 'Crossbow string' (level 10) fits 5 config methods (xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:39: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=oak_roots"
 needs = "the 2011 wiki training page or guide entry for this method"
 sources = []
 
@@ -3329,7 +3334,7 @@ section = "xp"
 claim = "Training method 'willow_roots': our config says level 10, xp 15.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:45"
-note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:45: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=willow_roots"
+note = "wiki row 'Crossbow string' (level 10) fits 5 config methods (xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:45: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=willow_roots"
 needs = "the 2011 wiki training page or guide entry for this method"
 sources = []
 
@@ -3339,7 +3344,7 @@ section = "xp"
 claim = "Training method 'maple_roots': our config says level 10, xp 15.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:51"
-note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:51: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=maple_roots"
+note = "wiki row 'Crossbow string' (level 10) fits 5 config methods (xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:51: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=maple_roots"
 needs = "the 2011 wiki training page or guide entry for this method"
 sources = []
 
@@ -3349,7 +3354,7 @@ section = "xp"
 claim = "Training method 'yew_roots': our config says level 10, xp 15.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:57"
-note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:57: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=yew_roots"
+note = "wiki row 'Crossbow string' (level 10) fits 5 config methods (xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:57: product=xbows_crossbow_string; levelrequire=10; productexp=150; ingredient=yew_roots"
 needs = "the 2011 wiki training page or guide entry for this method"
 sources = []
 
@@ -3366,12 +3371,12 @@ needs = "a second 2011 source"
 [[facts]]
 id = "method-yak-hair"
 section = "xp"
-claim = "Training method 'yak_hair': our config says level 30, xp 25.0 per action (config xp is in tenths)."
-status = "unknown"
+claim = "Training method 'yak_hair': our config says level 30, xp 25.0 per action (config xp is in tenths). wiki 'Rope': level 30, xp 25."
+sources = ["wiki-crafting"]
+status = "single"
 impl = "content/647/scripts/skill_crafting/configs/spinning/spinning.struct:69"
 note = "config row content/647/scripts/skill_crafting/configs/spinning/spinning.struct:69: product=rope; levelrequire=30; productexp=250; ingredient=yak_hair"
-needs = "the 2011 wiki training page or guide entry for this method"
-sources = []
+needs = "a second 2011 source"
 
 [[facts]]
 id = "method-studded-body"
@@ -3380,7 +3385,7 @@ claim = "Training method 'studded_body': level 41 to use (647 skill guide 'Membe
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/studded/studded.struct:3"
-note = "config row content/647/scripts/skill_crafting/configs/studded/studded.struct:3: levelfailure=You need a Crafting level of 41 to make a studded body.; productmessage=You make a studded body.; levelrequired=41; productexp=400; product=studded_body; ingredient=leather_armour"
+note = "wiki xp 65 for 'Studded body' is the total with 'Leather body' (25 xp); this step alone: 65 - 25 = config xp 40.0 | config row content/647/scripts/skill_crafting/configs/studded/studded.struct:3: levelfailure=You need a Crafting level of 41 to make a studded body.; productmessage=You make a studded body.; levelrequired=41; productexp=400; product=studded_body; ingredient=leather_armour"
 
 [[facts]]
 id = "method-studded-chaps"
@@ -3389,7 +3394,255 @@ claim = "Training method 'studded_chaps': level 44 to use (647 skill guide 'Memb
 sources = ["cs2-guide-crafting", "wiki-crafting"]
 status = "settled"
 impl = "content/647/scripts/skill_crafting/configs/studded/studded.struct:11"
-note = "config row content/647/scripts/skill_crafting/configs/studded/studded.struct:11: levelfailure=You need a Crafting level of 44 to make studded chaps.; productmessage=You make some studded chaps.; levelrequired=44; productexp=420; product=studded_chaps; ingredient=leather_chaps"
+note = "wiki xp 69 for 'Studded chaps' is the total with 'Leather chaps' (27 xp); this step alone: 69 - 27 = config xp 42.0 | config row content/647/scripts/skill_crafting/configs/studded/studded.struct:11: levelfailure=You need a Crafting level of 44 to make studded chaps.; productmessage=You make some studded chaps.; levelrequired=44; productexp=420; product=studded_chaps; ingredient=leather_chaps"
+
+[[facts]]
+id = "wiki-levels-pot-1"
+section = "levels"
+claim = "Crafting: Pot: level 1, xp 6.3."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-pie-dish-7"
+section = "levels"
+claim = "Crafting: Pie dish: level 7, xp 15."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-bowl-8"
+section = "levels"
+claim = "Crafting: Bowl: level 8, xp 18."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-plant-pot-19"
+section = "levels"
+claim = "Crafting: Plant pot: level 19, xp 20."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-pot-lid-25"
+section = "levels"
+claim = "Crafting: Pot lid: level 25, xp 20."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cracked-mining-urn-1"
+section = "levels"
+claim = "Crafting: Cracked mining urn: level 1, xp 11.8."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cracked-cooking-urn-2"
+section = "levels"
+claim = "Crafting: Cracked cooking urn: level 2, xp 12."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cracked-fishing-urn-2"
+section = "levels"
+claim = "Crafting: Cracked fishing urn: level 2, xp 12."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-impious-urn-2"
+section = "levels"
+claim = "Crafting: Impious urn: level 2, xp 12."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cracked-woodcutting-urn-4"
+section = "levels"
+claim = "Crafting: Cracked woodcutting urn: level 4, xp 15.4."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cracked-smelting-urn-4"
+section = "levels"
+claim = "Crafting: Cracked smelting urn: level 4, xp 15.4."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fragile-cooking-urn-12"
+section = "levels"
+claim = "Crafting: Fragile cooking urn: level 12, xp 16."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fragile-fishing-urn-15"
+section = "levels"
+claim = "Crafting: Fragile fishing urn: level 15, xp 20."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fragile-woodcutting-urn-15"
+section = "levels"
+claim = "Crafting: Fragile woodcutting urn: level 15, xp 20."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fragile-mining-urn-17"
+section = "levels"
+claim = "Crafting: Fragile mining urn: level 17, xp 21.2."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fragile-smelting-urn-17"
+section = "levels"
+claim = "Crafting: Fragile smelting urn: level 17, xp 21.2."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-accursed-urn-26"
+section = "levels"
+claim = "Crafting: Accursed urn: level 26, xp 25."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-mining-urn-32"
+section = "levels"
+claim = "Crafting: Mining urn: level 32, xp 27.2."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-smelting-urn-35"
+section = "levels"
+claim = "Crafting: Smelting urn: level 35, xp 28."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-cooking-urn-36"
+section = "levels"
+claim = "Crafting: Cooking urn: level 36, xp 28.6."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-fishing-urn-41"
+section = "levels"
+claim = "Crafting: Fishing urn: level 41, xp 31.2."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-woodcutting-urn-44"
+section = "levels"
+claim = "Crafting: Woodcutting urn: level 44, xp 32."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-strong-mining-urn-48"
+section = "levels"
+claim = "Crafting: Strong mining urn: level 48, xp 30.8."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-strong-smelting-urn-49"
+section = "levels"
+claim = "Crafting: Strong smelting urn: level 49, xp 33.8."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-strong-cooking-urn-51"
+section = "levels"
+claim = "Crafting: Strong cooking urn: level 51, xp 38."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-strong-fishing-urn-53"
+section = "levels"
+claim = "Crafting: Strong fishing urn: level 53, xp 38."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-decorated-mining-urn-59"
+section = "levels"
+claim = "Crafting: Decorated mining urn: level 59, xp 38."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-strong-woodcutting-urn-61"
+section = "levels"
+claim = "Crafting: Strong woodcutting urn: level 61, xp 38.8."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-infernal-urn-62"
+section = "levels"
+claim = "Crafting: Infernal urn: level 62, xp 40."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-decorated-fishing-urn-76"
+section = "levels"
+claim = "Crafting: Decorated fishing urn: level 76, xp 48."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-decorated-cooking-urn-81"
+section = "levels"
+claim = "Crafting: Decorated cooking urn: level 81, xp 52."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
 id = "wiki-levels-leather-gloves-1"
@@ -3736,6 +3989,278 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
+id = "wiki-levels-sapphire-20"
+section = "levels"
+claim = "Crafting: Sapphire: level 20, xp 50."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-emerald-27"
+section = "levels"
+claim = "Crafting: Emerald: level 27, xp 67.5."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-ruby-34"
+section = "levels"
+claim = "Crafting: Ruby: level 34, xp 85."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-diamond-43"
+section = "levels"
+claim = "Crafting: Diamond: level 43, xp 107.5."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-dragonstone-55"
+section = "levels"
+claim = "Crafting: Dragonstone: level 55, xp 137.5."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-onyx-67"
+section = "levels"
+claim = "Crafting: Onyx: level 67, xp 167.5."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-gold-ring-5"
+section = "levels"
+claim = "Crafting: Gold ring: level 5, xp 15."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-sapphire-ring-20"
+section = "levels"
+claim = "Crafting: Sapphire ring: level 20, xp 40."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-emerald-ring-27"
+section = "levels"
+claim = "Crafting: Emerald ring: level 27, xp 55."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-ruby-ring-34"
+section = "levels"
+claim = "Crafting: Ruby ring: level 34, xp 70."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-diamond-ring-43"
+section = "levels"
+claim = "Crafting: Diamond ring: level 43, xp 85."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-dragonstone-ring-55"
+section = "levels"
+claim = "Crafting: Dragonstone ring: level 55, xp 100."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-onyx-ring-67"
+section = "levels"
+claim = "Crafting: Onyx ring: level 67, xp 115."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-gold-necklace-6"
+section = "levels"
+claim = "Crafting: Gold necklace: level 6, xp 20."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-sapphire-necklace-22"
+section = "levels"
+claim = "Crafting: Sapphire necklace: level 22, xp 55."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-emerald-necklace-29"
+section = "levels"
+claim = "Crafting: Emerald necklace: level 29, xp 60."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-ruby-necklace-40"
+section = "levels"
+claim = "Crafting: Ruby necklace: level 40, xp 75."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-diamond-necklace-56"
+section = "levels"
+claim = "Crafting: Diamond necklace: level 56, xp 90."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-dragonstone-necklace-72"
+section = "levels"
+claim = "Crafting: Dragonstone necklace: level 72, xp 105."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-onyx-necklace-82"
+section = "levels"
+claim = "Crafting: Onyx necklace: level 82, xp 120."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-gold-bracelet-7"
+section = "levels"
+claim = "Crafting: Gold bracelet: level 7, xp 25."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-sapphire-bracelet-23"
+section = "levels"
+claim = "Crafting: Sapphire bracelet: level 23, xp 60."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-emerald-bracelet-30"
+section = "levels"
+claim = "Crafting: Emerald bracelet: level 30, xp 65."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-ruby-bracelet-42"
+section = "levels"
+claim = "Crafting: Ruby bracelet: level 42, xp 80."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-diamond-bracelet-58"
+section = "levels"
+claim = "Crafting: Diamond bracelet: level 58, xp 95."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-dragonstone-bracelet-74"
+section = "levels"
+claim = "Crafting: Dragonstone bracelet: level 74, xp 110."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-onyx-bracelet-84"
+section = "levels"
+claim = "Crafting: Onyx bracelet: level 84, xp 125."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-gold-amulet-8"
+section = "levels"
+claim = "Crafting: Gold amulet: level 8, xp 30."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-sapphire-amulet-24"
+section = "levels"
+claim = "Crafting: Sapphire amulet: level 24, xp 65."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-emerald-amulet-31"
+section = "levels"
+claim = "Crafting: Emerald amulet: level 31, xp 70."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-ruby-amulet-50"
+section = "levels"
+claim = "Crafting: Ruby amulet: level 50, xp 85."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-diamond-amulet-70"
+section = "levels"
+claim = "Crafting: Diamond amulet: level 70, xp 100."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-dragonstone-amulet-80"
+section = "levels"
+claim = "Crafting: Dragonstone amulet: level 80, xp 150."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-onyx-amulet-90"
+section = "levels"
+claim = "Crafting: Onyx amulet: level 90, xp 165."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
 id = "wiki-levels-opal-1"
 section = "levels"
 claim = "Crafting: Opal: level 1, xp 15."
@@ -3768,33 +4293,81 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-12-4"
+id = "wiki-levels-ball-of-wool-1"
 section = "levels"
-claim = "Crafting: 12: level 4, xp 10."
+claim = "Crafting: Ball of wool: level 1, xp 2.5."
 sources = ["wiki-crafting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-38-4"
+id = "wiki-levels-ball-of-black-wool-1"
 section = "levels"
-claim = "Crafting: 38: level 4, xp 21."
+claim = "Crafting: Ball of black wool: level 1, xp 2.5."
 sources = ["wiki-crafting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-56-6"
+id = "wiki-levels-strip-of-cloth-10"
 section = "levels"
-claim = "Crafting: 56: level 6, xp 36."
+claim = "Crafting: Strip of cloth: level 10, xp 12."
 sources = ["wiki-crafting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-83-5"
+id = "wiki-levels-bow-string-10"
 section = "levels"
-claim = "Crafting: 83: level 5, xp 52."
+claim = "Crafting: Bow string: level 10, xp 15."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-crossbow-string-10"
+section = "levels"
+claim = "Crafting: Crossbow string: level 10, xp 15."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-magic-string-19"
+section = "levels"
+claim = "Crafting: Magic string: level 19, xp 30."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-empty-sack-21"
+section = "levels"
+claim = "Crafting: Empty sack: level 21, xp 38."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-rope-30"
+section = "levels"
+claim = "Crafting: Rope: level 30, xp 25."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-basket-36"
+section = "levels"
+claim = "Crafting: Basket: level 36, xp 56."
+sources = ["wiki-crafting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-levels-seaweed-net-52"
+section = "levels"
+claim = "Crafting: Seaweed net: level 52, xp 83."
 sources = ["wiki-crafting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -3840,745 +4413,33 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-pot-1"
-section = "levels"
-claim = "Crafting: Pot: level 1, xp 12.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gloves-1"
-section = "levels"
-claim = "Crafting: Gloves: level 1, xp 13.8."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ball-of-wool-1"
-section = "levels"
-claim = "Crafting: Ball of wool: level 1, xp 2.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-dyed-1"
-section = "levels"
-claim = "Crafting: Dyed: level 1, xp 2.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-opal-1"
-section = "levels"
-claim = "Crafting: Cut Opal: level 1, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-limestone-brick-1"
-section = "levels"
-claim = "Crafting: Limestone brick: level 1, xp 6."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gold-ring-5"
-section = "levels"
-claim = "Crafting: Gold ring: level 5, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gold-necklace-6"
-section = "levels"
-claim = "Crafting: Gold necklace: level 6, xp 20."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pie-dish-7"
-section = "levels"
-claim = "Crafting: Pie dish: level 7, xp 25."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gold-bracelet-7"
-section = "levels"
-claim = "Crafting: Gold bracelet: level 7, xp 25."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-boots-7"
-section = "levels"
-claim = "Crafting: Boots: level 7, xp 16.3."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-bowl-8"
-section = "levels"
-claim = "Crafting: Bowl: level 8, xp 33."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-gold-amulet-8"
-section = "levels"
-claim = "Crafting: Gold amulet: level 8, xp 30."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-clockwork-mechanism-8"
-section = "levels"
-claim = "Crafting: Clockwork Mechanism: level 8, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-strip-of-cloth-10"
-section = "levels"
-claim = "Crafting: Strip of Cloth: level 10, xp 12."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-bowstring-10"
-section = "levels"
-claim = "Crafting: Bowstring: level 10, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-toy-horsey-10"
-section = "levels"
-claim = "Crafting: Toy horsey: level 10, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-vambraces-11"
-section = "levels"
-claim = "Crafting: Vambraces: level 11, xp 22."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-jade-13"
-section = "levels"
-claim = "Crafting: Cut Jade: level 13, xp 20."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-snelm-15"
-section = "levels"
-claim = "Crafting: Snelm: level 15, xp 32.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-toy-soldier-15"
-section = "levels"
-claim = "Crafting: Toy soldier: level 15, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-holy-symbol-16"
-section = "levels"
-claim = "Crafting: Holy symbol: level 16, xp 50."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-topaz-16"
-section = "levels"
-claim = "Crafting: Cut Topaz: level 16, xp 25."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-unholy-symbol-17"
-section = "levels"
-claim = "Crafting: Unholy symbol: level 17, xp 50."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-silver-sickle-18"
-section = "levels"
-claim = "Crafting: Silver sickle: level 18, xp 50."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-toy-doll-18"
-section = "levels"
-claim = "Crafting: Toy doll: level 18, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-magic-string-19"
-section = "levels"
-claim = "Crafting: Magic string: level 19, xp 30."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-sapphire-20"
-section = "levels"
-claim = "Crafting: Cut Sapphire: level 20, xp 50."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-sapphire-ring-20"
-section = "levels"
-claim = "Crafting: Sapphire ring: level 20, xp 40."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-vegetable-sack-21"
-section = "levels"
-claim = "Crafting: Vegetable sack: level 21, xp 38."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-sapphire-necklace-22"
-section = "levels"
-claim = "Crafting: Sapphire necklace: level 22, xp 55."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-sapphire-bracelet-23"
-section = "levels"
-claim = "Crafting: Sapphire bracelet: level 23, xp 60."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-tiara-23"
-section = "levels"
-claim = "Crafting: Tiara: level 23, xp 52.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-sapphire-amulet-24"
-section = "levels"
-claim = "Crafting: Sapphire amulet: level 24, xp 65."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-pot-lid-25"
-section = "levels"
-claim = "Crafting: Pot lid: level 25, xp 40."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-emerald-27"
-section = "levels"
-claim = "Crafting: Cut Emerald: level 27, xp 67.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-emerald-ring-27"
-section = "levels"
-claim = "Crafting: Emerald ring: level 27, xp 55."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-hard-leather-body-28"
-section = "levels"
-claim = "Crafting: Hard leather body: level 28, xp 35."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-emerald-necklace-29"
-section = "levels"
-claim = "Crafting: Emerald necklace: level 29, xp 60."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-penguin-suit-30"
-section = "levels"
-claim = "Crafting: Penguin suit: level 30, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-emerald-amulet-31"
-section = "levels"
-claim = "Crafting: Emerald amulet: level 31, xp 70."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-toy-mouse-33"
-section = "levels"
-claim = "Crafting: Toy mouse: level 33, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-ruby-34"
-section = "levels"
-claim = "Crafting: Cut ruby: level 34, xp 85."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ruby-ring-34"
-section = "levels"
-claim = "Crafting: Ruby ring: level 34, xp 70."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-basket-36"
-section = "levels"
-claim = "Crafting: Basket: level 36, xp 56."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ruby-necklace-40"
-section = "levels"
-claim = "Crafting: Ruby necklace: level 40, xp 75."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ruby-bracelet-42"
-section = "levels"
-claim = "Crafting: Ruby bracelet: level 42, xp 80."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-diamond-43"
-section = "levels"
-claim = "Crafting: Cut Diamond: level 43, xp 107.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-diamond-ring-43"
-section = "levels"
-claim = "Crafting: Diamond ring: level 43, xp 85."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ruby-amulet-50"
-section = "levels"
-claim = "Crafting: Ruby amulet: level 50, xp 85."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-seaweed-net-52"
-section = "levels"
-claim = "Crafting: Seaweed net: level 52, xp 83."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-dragonstone-ring-55"
-section = "levels"
-claim = "Crafting: Dragonstone ring: level 55, xp 95."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-dragonstone-55"
-section = "levels"
-claim = "Crafting: Cut Dragonstone: level 55, xp 127.5."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-diamond-necklace-56"
-section = "levels"
-claim = "Crafting: Diamond necklace: level 56, xp 90."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-green-dragonhide-vambraces-57"
-section = "levels"
-claim = "Crafting: Green dragonhide vambraces: level 57, xp 62."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-diamond-bracelet-58"
-section = "levels"
-claim = "Crafting: Diamond bracelet: level 58, xp 95."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-green-dragonhide-chaps-60"
-section = "levels"
-claim = "Crafting: Green dragonhide chaps: level 60, xp 124."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-green-dragonhide-body-63"
-section = "levels"
-claim = "Crafting: Green dragonhide body: level 63, xp 186."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-blue-dragonhide-vambraces-66"
-section = "levels"
-claim = "Crafting: Blue dragonhide vambraces: level 66, xp 70."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-cut-onyx-67"
-section = "levels"
-claim = "Crafting: Cut Onyx: level 67, xp 168."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-onyx-ring-67"
-section = "levels"
-claim = "Crafting: Onyx ring: level 67, xp 115."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-blue-dragonhide-chaps-68"
-section = "levels"
-claim = "Crafting: Blue dragonhide chaps: level 68, xp 140."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-diamond-amulet-70"
-section = "levels"
-claim = "Crafting: Diamond amulet: level 70, xp 100."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-blue-dragonhide-body-71"
-section = "levels"
-claim = "Crafting: Blue dragonhide body: level 71, xp 210."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-dragon-necklace-72"
-section = "levels"
-claim = "Crafting: Dragon necklace: level 72, xp 100."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-red-dragonhide-vambraces-73"
-section = "levels"
-claim = "Crafting: Red dragonhide vambraces: level 73, xp 78."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-dragonstone-bracelet-74"
-section = "levels"
-claim = "Crafting: Dragonstone bracelet: level 74, xp 110."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-ring-of-slaying-after-unlocking-75"
-section = "levels"
-claim = "Crafting: Ring of slaying (after unlocking): level 75, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-red-dragonhide-body-77"
-section = "levels"
-claim = "Crafting: Red dragonhide body: level 77, xp 234."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-black-dragonhide-vambraces-79"
-section = "levels"
-claim = "Crafting: Black dragonhide vambraces: level 79, xp 86."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-feather-headdress-79"
-section = "levels"
-claim = "Crafting: Feather headdress: level 79, xp 50."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-dragonstone-amulet-80"
-section = "levels"
-claim = "Crafting: Dragonstone amulet: level 80, xp 150."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-black-dragonhide-chaps-82"
-section = "levels"
-claim = "Crafting: Black dragonhide chaps: level 82, xp 172."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-onyx-necklace-82"
-section = "levels"
-claim = "Crafting: Onyx necklace: level 82, xp 120."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-onyx-bracelet-84"
-section = "levels"
-claim = "Crafting: Onyx bracelet: level 84, xp 125."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-black-dragonhide-body-84"
-section = "levels"
-claim = "Crafting: Black dragonhide body: level 84, xp 258."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-clockwork-cat-85"
-section = "levels"
-claim = "Crafting: Clockwork cat: level 85, xp 15."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-empty-light-orb-87"
-section = "levels"
-claim = "Crafting: Empty light orb: level 87, xp 70."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-light-orb-87"
-section = "levels"
-claim = "Crafting: Light orb: level 87, xp 104."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-levels-onyx-amulet-90"
-section = "levels"
-claim = "Crafting: Onyx amulet: level 90, xp 165."
-sources = ["wiki-crafting"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-leather-armour-1"
+id = "wiki-xp-water-battlestaff-rows"
 section = "xp"
-claim = "Pay-to-play Crafting training: Leather armour: level 1."
+claim = "Pay-to-play Crafting training, table(s) with columns 'Type of battlestaff | Crafting level | XP/battlestaff | XP/hour | Profit/XP | Profit/battlestaff': 2 rows are named 'Water battlestaff', at levels 54, 54."
 sources = ["wiki-pay-to-play-crafting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-xp-clay-bowls-8"
+id = "wiki-xp-earth-battlestaff-rows"
 section = "xp"
-claim = "Pay-to-play Crafting training: Clay bowls: level 8, xp 9,075."
+claim = "Pay-to-play Crafting training, table(s) with columns 'Type of battlestaff | Crafting level | XP/battlestaff | XP/hour | Profit/XP | Profit/battlestaff': 2 rows are named 'Earth battlestaff', at levels 58, 58."
 sources = ["wiki-pay-to-play-crafting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-xp-gold-amulets-8"
+id = "wiki-xp-fire-battlestaff-rows"
 section = "xp"
-claim = "Pay-to-play Crafting training: Gold amulets: level 8, xp 36,000."
+claim = "Pay-to-play Crafting training, table(s) with columns 'Type of battlestaff | Crafting level | XP/battlestaff | XP/hour | Profit/XP | Profit/battlestaff': 2 rows are named 'Fire battlestaff', at levels 62, 62."
 sources = ["wiki-pay-to-play-crafting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-xp-bow-strings-10"
+id = "wiki-xp-air-battlestaff-rows"
 section = "xp"
-claim = "Pay-to-play Crafting training: Bow strings: level 10, xp 18,000."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-unstrung-symbols-16"
-section = "xp"
-claim = "Pay-to-play Crafting training: Unstrung symbols: level 16, xp 40,000."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-hard-leather-body-28"
-section = "xp"
-claim = "Pay-to-play Crafting training: Hard leather body: level 28, xp 65,000+."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-coif-38"
-section = "xp"
-claim = "Pay-to-play Crafting training: Coif: level 38, xp 65,000+, possibly a bit more (applies only to the actual crafting phase, not tanning hides)."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-elemental-battlestaff-54"
-section = "xp"
-claim = "Pay-to-play Crafting training: Elemental battlestaff: level 54."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-dragonhide-armour-57"
-section = "xp"
-claim = "Pay-to-play Crafting training: Dragonhide armour: level 57, xp 300,000+ (with sacred clay needle)."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-water-battlestaff-54"
-section = "xp"
-claim = "Pay-to-play Crafting training: Water battlestaff: level 54, xp 100."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-earth-battlestaff-58"
-section = "xp"
-claim = "Pay-to-play Crafting training: Earth battlestaff: level 58, xp 112.5."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-fire-battlestaff-62"
-section = "xp"
-claim = "Pay-to-play Crafting training: Fire battlestaff: level 62, xp 125."
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-air-battlestaff-66"
-section = "xp"
-claim = "Pay-to-play Crafting training: Air battlestaff: level 66, xp 137.5."
+claim = "Pay-to-play Crafting training, table(s) with columns 'Type of battlestaff | Crafting level | XP/battlestaff | XP/hour | Profit/XP | Profit/battlestaff': 2 rows are named 'Air battlestaff', at levels 66, 66."
 sources = ["wiki-pay-to-play-crafting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -7352,96 +7213,6 @@ needs = "the 2011 outcome of this action (wiki, guide or recording)"
 sources = []
 
 [[interactions]]
-id = "ix-wiki-leather-armour-1"
-element = "wiki:crafting:leather-armour"
-action = "train Crafting with Leather armour"
-outcome = "Wiki: level 1"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Leather armour' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-clay-bowls-8"
-element = "wiki:crafting:clay-bowls"
-action = "train Crafting with Clay bowls"
-outcome = "Wiki: level 8, xp 9,075"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Clay bowls' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-gold-amulets-8"
-element = "wiki:crafting:gold-amulets"
-action = "train Crafting with Gold amulets"
-outcome = "Wiki: level 8, xp 36,000"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Gold amulets' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-bow-strings-10"
-element = "wiki:crafting:bow-strings"
-action = "train Crafting with Bow strings"
-outcome = "Wiki: level 10, xp 18,000"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Bow strings' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-unstrung-symbols-16"
-element = "wiki:crafting:unstrung-symbols"
-action = "train Crafting with Unstrung symbols"
-outcome = "Wiki: level 16, xp 40,000"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Unstrung symbols' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-hard-leather-body-28"
-element = "wiki:crafting:hard-leather-body"
-action = "train Crafting with Hard leather body"
-outcome = "Wiki: level 28, xp 65,000+"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Hard leather body' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-coif-38"
-element = "wiki:crafting:coif"
-action = "train Crafting with Coif"
-outcome = "Wiki: level 38, xp 65,000+, possibly a bit more (applies only to the actual crafting phase, not tanning hides)"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Coif' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-elemental-battlestaff-54"
-element = "wiki:crafting:elemental-battlestaff"
-action = "train Crafting with Elemental battlestaff"
-outcome = "Wiki: level 54"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Elemental battlestaff' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-dragonhide-armour-57"
-element = "wiki:crafting:dragonhide-armour"
-action = "train Crafting with Dragonhide armour"
-outcome = "Wiki: level 57, xp 300,000+ (with sacred clay needle)"
-sources = ["wiki-pay-to-play-crafting-training"]
-status = "single"
-impl_gap = "no script found by name match for 'Dragonhide armour' in skill_crafting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
 id = "ix-wiki-water-battlestaff-54"
 element = "wiki:crafting:water-battlestaff"
 action = "train Crafting with Water battlestaff"
@@ -7473,6 +7244,46 @@ needs = "a second 2011 source (recording or the 647 cache)"
 
 [[interactions]]
 id = "ix-wiki-air-battlestaff-66"
+element = "wiki:crafting:air-battlestaff"
+action = "train Crafting with Air battlestaff"
+outcome = "Wiki: level 66, xp 137.5"
+sources = ["wiki-pay-to-play-crafting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Air battlestaff' in skill_crafting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-water-battlestaff-54-2"
+element = "wiki:crafting:water-battlestaff"
+action = "train Crafting with Water battlestaff"
+outcome = "Wiki: level 54, xp 100"
+sources = ["wiki-pay-to-play-crafting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Water battlestaff' in skill_crafting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-earth-battlestaff-58-2"
+element = "wiki:crafting:earth-battlestaff"
+action = "train Crafting with Earth battlestaff"
+outcome = "Wiki: level 58, xp 112.5"
+sources = ["wiki-pay-to-play-crafting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Earth battlestaff' in skill_crafting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-fire-battlestaff-62-2"
+element = "wiki:crafting:fire-battlestaff"
+action = "train Crafting with Fire battlestaff"
+outcome = "Wiki: level 62, xp 125"
+sources = ["wiki-pay-to-play-crafting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Fire battlestaff' in skill_crafting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-air-battlestaff-66-2"
 element = "wiki:crafting:air-battlestaff"
 action = "train Crafting with Air battlestaff"
 outcome = "Wiki: level 66, xp 137.5"

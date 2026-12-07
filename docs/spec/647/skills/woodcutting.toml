@@ -29,6 +29,13 @@ date = "2011-05-12"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561880"
 
 [[sources]]
+id = "wiki-free-to-play-woodcutting-training"
+kind = "wiki"
+ref = "Free-to-play Woodcutting training, revid 533150"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533150"
+
+[[sources]]
 id = "wiki-pay-to-play-woodcutting-training"
 kind = "wiki"
 ref = "Pay-to-play Woodcutting training, revid 546757"
@@ -55,7 +62,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -697,7 +704,7 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_woodcut
 [[facts]]
 id = "method-normal-tree-table"
 section = "xp"
-claim = "Training method 'normal_tree_table': our config says level 1, xp 25.0 per action (config xp is in tenths)."
+claim = "Training method 'normal_tree_table': our config says level 0, xp 25.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_woodcutting/configs/trees.dbrow:8"
 note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:8: tree=tree,lighttree,tree2,lighttree2,deadtree1,deadtree1_large,de; levelrequired=0; productexp=250; product=logs; respawnrate=0; successchance=bronze_axe,64,200,iron_axe,96,300,steel_axe,128,400,black_ax"
@@ -707,7 +714,7 @@ sources = []
 [[facts]]
 id = "method-jungle-tree-table"
 section = "xp"
-claim = "Training method 'jungle_tree_table': our config says level 1, xp 100.0 per action (config xp is in tenths)."
+claim = "Training method 'jungle_tree_table': our config says level 0, xp 100.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_woodcutting/configs/trees.dbrow:81"
 note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:81: tree=kharazi_jungle_tree_logs,kharazi_jungle_tree1,kharazi_jungle; levelrequired=0; productexp=1000; product=logs; respawnrate=4"
@@ -717,7 +724,7 @@ sources = []
 [[facts]]
 id = "method-burnt-tree-table"
 section = "xp"
-claim = "Training method 'burnt_tree_table': our config says level 1, xp 25.0 per action (config xp is in tenths)."
+claim = "Training method 'burnt_tree_table': our config says level 0, xp 25.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_woodcutting/configs/trees.dbrow:94"
 note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:94: tree=deadtree_burnt; levelrequired=0; productexp=250; product=charcoal; respawnrate=0; successchance=bronze_axe,64,200,iron_axe,96,300,steel_axe,128,400,black_ax"
@@ -727,7 +734,7 @@ sources = []
 [[facts]]
 id = "method-achey-tree-table"
 section = "xp"
-claim = "Training method 'achey_tree_table': our config says level 1, xp 25.0 per action (config xp is in tenths)."
+claim = "Training method 'achey_tree_table': our config says level 0, xp 25.0 per action (config xp is in tenths)."
 status = "unknown"
 impl = "content/647/scripts/skill_woodcutting/configs/trees.dbrow:111"
 note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:111: tree=achey_tree; levelrequired=0; productexp=250; product=achey_tree_logs; respawnrate=0; successchance=bronze_axe,64,200,iron_axe,96,300,steel_axe,128,400,black_ax"
@@ -867,7 +874,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-maple-45"
 section = "levels"
-claim = "Woodcutting: Maple: level 45, xp 100 110 when wearing a Seers' headband 2 or better."
+claim = "Woodcutting: Maple: level 45."
 sources = ["wiki-woodcutting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -875,7 +882,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-hollow-45"
 section = "levels"
-claim = "Woodcutting: Hollow: level 45, xp 82.5 or357.7."
+claim = "Woodcutting: Hollow: level 45."
 sources = ["wiki-woodcutting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1075,7 +1082,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-fremennik-round-shield-54"
 section = "levels"
-claim = "Woodcutting: Fremennik round shield: level 54, xp 30 (crafting)."
+claim = "Woodcutting: Fremennik round shield: level 54."
 sources = ["wiki-woodcutting"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1085,6 +1092,102 @@ id = "wiki-levels-split-arctic-pine-logs-54"
 section = "levels"
 claim = "Woodcutting: Split arctic pine logs: level 54, xp 43."
 sources = ["wiki-woodcutting"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-bronze-hatchet-1"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Bronze hatchet: level 1."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-iron-hatchet-1"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Iron hatchet: level 1."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-steel-hatchet-6"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Steel hatchet: level 6."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-black-hatchet-6"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Black hatchet: level 6."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-mithril-hatchet-21"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Mithril hatchet: level 21."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-adamant-hatchet-31"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Adamant hatchet: level 31."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-rune-hatchet-41"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Rune hatchet: level 41."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-trees-1"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Trees: level 1."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-oak-trees-15"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Oak trees: level 15."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-willow-trees-30"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Willow trees: level 30."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-maple-trees-45"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Maple trees: level 45."
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[facts]]
+id = "wiki-xp-yew-trees-60"
+section = "xp"
+claim = "Free-to-play Woodcutting training: Yew trees: level 60."
+sources = ["wiki-free-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
@@ -1155,7 +1258,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-normal-1"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Normal: level 1, xp 10 - 15k."
+claim = "Pay-to-play Woodcutting training: Normal: level 1."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1163,7 +1266,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-achey-1"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Achey: level 1, xp 17 - 18k."
+claim = "Pay-to-play Woodcutting training: Achey: level 1."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1171,7 +1274,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-oak-15"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Oak: level 15, xp 18 - 45k."
+claim = "Pay-to-play Woodcutting training: Oak: level 15."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1179,7 +1282,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-willow-30"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Willow: level 30, xp 70k."
+claim = "Pay-to-play Woodcutting training: Willow: level 30."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1187,7 +1290,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-teak-35"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Teak: level 35, xp 60 - 75k."
+claim = "Pay-to-play Woodcutting training: Teak: level 35."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1195,7 +1298,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-maple-45"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Maple: level 45, xp 36k."
+claim = "Pay-to-play Woodcutting training: Maple: level 45."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1203,7 +1306,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-hollow-45"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Hollow: level 45, xp 70k."
+claim = "Pay-to-play Woodcutting training: Hollow: level 45."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1211,7 +1314,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-mahogany-50"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Mahogany: level 50, xp 45 - 48k."
+claim = "Pay-to-play Woodcutting training: Mahogany: level 50."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1219,7 +1322,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-arctic-pine-54"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Arctic pine: level 54, xp 65k."
+claim = "Pay-to-play Woodcutting training: Arctic pine: level 54."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1227,7 +1330,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-eucalyptus-logs-58"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Eucalyptus logs: level 58, xp 48 - 72k."
+claim = "Pay-to-play Woodcutting training: Eucalyptus logs: level 58."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1235,7 +1338,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-yew-60"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Yew: level 60, xp 35 - 48K."
+claim = "Pay-to-play Woodcutting training: Yew: level 60."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1243,7 +1346,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-ivy-68"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Ivy: level 68, xp varies by level (see below)."
+claim = "Pay-to-play Woodcutting training: Ivy: level 68."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1251,7 +1354,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-magic-75"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Magic: level 75, xp 17 - 30k."
+claim = "Pay-to-play Woodcutting training: Magic: level 75."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1259,55 +1362,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-cursed-magic-82"
 section = "xp"
-claim = "Pay-to-play Woodcutting training: Cursed Magic: level 82, xp 17k."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-21-hours-68"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 21 Hours: level 68, xp 61250."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-22-hours-81"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 22 hours: level 81, xp 71500."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-27-hours-86"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 27 hours: level 86, xp 80000."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-41-hours-91"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 41 hours: level 91, xp 82500."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-49-hours-96"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 49 hours: level 96, xp 90000."
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-160-hours-68"
-section = "xp"
-claim = "Pay-to-play Woodcutting training: 160 hours: level 68, xp -."
+claim = "Pay-to-play Woodcutting training: Cursed Magic: level 82."
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -1616,7 +1671,7 @@ element = "loc:tree"
 action = "oploc1 Chop down (normal_tree_table)"
 outcome = "unknown"
 status = "unknown"
-note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:8 (level 1, xp 25.0); other locs in the row: lighttree, tree2, lighttree2, deadtree1, deadtree1_large"
+note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:8 (level 0, xp 25.0); other locs in the row: lighttree, tree2, lighttree2, deadtree1, deadtree1_large"
 needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_woodcutting/scripts/woodcut.rs2:1"
 sources = []
@@ -1627,7 +1682,7 @@ element = "loc:kharazi_jungle_tree_logs"
 action = "oploc1 Chop-down (jungle_tree_table)"
 outcome = "unknown"
 status = "unknown"
-note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:81 (level 1, xp 100.0); other locs in the row: kharazi_jungle_tree1, kharazi_jungle_tree2, kharazi_jungle_plant1, kharazi_jungle_plant2"
+note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:81 (level 0, xp 100.0); other locs in the row: kharazi_jungle_tree1, kharazi_jungle_tree2, kharazi_jungle_plant1, kharazi_jungle_plant2"
 needs = "a 2011 source showing what this action did"
 impl_gap = "no [oploc1,kharazi_jungle_tree_logs] handler"
 sources = []
@@ -1638,7 +1693,7 @@ element = "loc:deadtree_burnt"
 action = "oploc1 Chop down (burnt_tree_table)"
 outcome = "unknown"
 status = "unknown"
-note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:94 (level 1, xp 25.0);"
+note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:94 (level 0, xp 25.0);"
 needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_woodcutting/scripts/woodcut.rs2:1"
 sources = []
@@ -1649,7 +1704,7 @@ element = "loc:achey_tree"
 action = "oploc1 Chop (achey_tree_table)"
 outcome = "unknown"
 status = "unknown"
-note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:111 (level 1, xp 25.0);"
+note = "config row content/647/scripts/skill_woodcutting/configs/trees.dbrow:111 (level 0, xp 25.0);"
 needs = "a 2011 source showing what this action did"
 impl = "content/647/scripts/skill_woodcutting/scripts/woodcut.rs2:1"
 sources = []
@@ -1743,6 +1798,126 @@ impl = "content/647/scripts/skill_woodcutting/scripts/woodcut.rs2:1"
 sources = []
 
 [[interactions]]
+id = "ix-wiki-bronze-hatchet-1"
+element = "wiki:woodcutting:bronze-hatchet"
+action = "train Woodcutting with Bronze hatchet"
+outcome = "Wiki: level 1"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Bronze hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-iron-hatchet-1"
+element = "wiki:woodcutting:iron-hatchet"
+action = "train Woodcutting with Iron hatchet"
+outcome = "Wiki: level 1"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Iron hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-steel-hatchet-6"
+element = "wiki:woodcutting:steel-hatchet"
+action = "train Woodcutting with Steel hatchet"
+outcome = "Wiki: level 6"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Steel hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-black-hatchet-6"
+element = "wiki:woodcutting:black-hatchet"
+action = "train Woodcutting with Black hatchet"
+outcome = "Wiki: level 6"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Black hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-mithril-hatchet-21"
+element = "wiki:woodcutting:mithril-hatchet"
+action = "train Woodcutting with Mithril hatchet"
+outcome = "Wiki: level 21"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Mithril hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-adamant-hatchet-31"
+element = "wiki:woodcutting:adamant-hatchet"
+action = "train Woodcutting with Adamant hatchet"
+outcome = "Wiki: level 31"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Adamant hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-rune-hatchet-41"
+element = "wiki:woodcutting:rune-hatchet"
+action = "train Woodcutting with Rune hatchet"
+outcome = "Wiki: level 41"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Rune hatchet' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-trees-1"
+element = "wiki:woodcutting:trees"
+action = "train Woodcutting with Trees"
+outcome = "Wiki: level 1"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Trees' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-oak-trees-15"
+element = "wiki:woodcutting:oak-trees"
+action = "train Woodcutting with Oak trees"
+outcome = "Wiki: level 15"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Oak trees' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-willow-trees-30"
+element = "wiki:woodcutting:willow-trees"
+action = "train Woodcutting with Willow trees"
+outcome = "Wiki: level 30"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Willow trees' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-maple-trees-45"
+element = "wiki:woodcutting:maple-trees"
+action = "train Woodcutting with Maple trees"
+outcome = "Wiki: level 45"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Maple trees' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
+id = "ix-wiki-yew-trees-60"
+element = "wiki:woodcutting:yew-trees"
+action = "train Woodcutting with Yew trees"
+outcome = "Wiki: level 60"
+sources = ["wiki-free-to-play-woodcutting-training"]
+status = "single"
+impl_gap = "no script found by name match for 'Yew trees' in skill_woodcutting"
+needs = "a second 2011 source (recording or the 647 cache)"
+
+[[interactions]]
 id = "ix-wiki-steel-6"
 element = "wiki:woodcutting:steel"
 action = "train Woodcutting with Steel"
@@ -1826,7 +2001,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-normal-1"
 element = "wiki:woodcutting:normal"
 action = "train Woodcutting with Normal"
-outcome = "Wiki: level 1, xp 10 - 15k"
+outcome = "Wiki: level 1"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Normal' in skill_woodcutting"
@@ -1836,7 +2011,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-achey-1"
 element = "wiki:woodcutting:achey"
 action = "train Woodcutting with Achey"
-outcome = "Wiki: level 1, xp 17 - 18k"
+outcome = "Wiki: level 1"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Achey' in skill_woodcutting"
@@ -1846,7 +2021,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-oak-15"
 element = "wiki:woodcutting:oak"
 action = "train Woodcutting with Oak"
-outcome = "Wiki: level 15, xp 18 - 45k"
+outcome = "Wiki: level 15"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Oak' in skill_woodcutting"
@@ -1856,7 +2031,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-willow-30"
 element = "wiki:woodcutting:willow"
 action = "train Woodcutting with Willow"
-outcome = "Wiki: level 30, xp 70k"
+outcome = "Wiki: level 30"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Willow' in skill_woodcutting"
@@ -1866,7 +2041,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-teak-35"
 element = "wiki:woodcutting:teak"
 action = "train Woodcutting with Teak"
-outcome = "Wiki: level 35, xp 60 - 75k"
+outcome = "Wiki: level 35"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Teak' in skill_woodcutting"
@@ -1876,7 +2051,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-maple-45"
 element = "wiki:woodcutting:maple"
 action = "train Woodcutting with Maple"
-outcome = "Wiki: level 45, xp 36k"
+outcome = "Wiki: level 45"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Maple' in skill_woodcutting"
@@ -1886,7 +2061,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-hollow-45"
 element = "wiki:woodcutting:hollow"
 action = "train Woodcutting with Hollow"
-outcome = "Wiki: level 45, xp 70k"
+outcome = "Wiki: level 45"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Hollow' in skill_woodcutting"
@@ -1896,7 +2071,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-mahogany-50"
 element = "wiki:woodcutting:mahogany"
 action = "train Woodcutting with Mahogany"
-outcome = "Wiki: level 50, xp 45 - 48k"
+outcome = "Wiki: level 50"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Mahogany' in skill_woodcutting"
@@ -1906,7 +2081,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-arctic-pine-54"
 element = "wiki:woodcutting:arctic-pine"
 action = "train Woodcutting with Arctic pine"
-outcome = "Wiki: level 54, xp 65k"
+outcome = "Wiki: level 54"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Arctic pine' in skill_woodcutting"
@@ -1916,7 +2091,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-eucalyptus-logs-58"
 element = "wiki:woodcutting:eucalyptus-logs"
 action = "train Woodcutting with Eucalyptus logs"
-outcome = "Wiki: level 58, xp 48 - 72k"
+outcome = "Wiki: level 58"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Eucalyptus logs' in skill_woodcutting"
@@ -1926,7 +2101,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-yew-60"
 element = "wiki:woodcutting:yew"
 action = "train Woodcutting with Yew"
-outcome = "Wiki: level 60, xp 35 - 48K"
+outcome = "Wiki: level 60"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Yew' in skill_woodcutting"
@@ -1936,7 +2111,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-ivy-68"
 element = "wiki:woodcutting:ivy"
 action = "train Woodcutting with Ivy"
-outcome = "Wiki: level 68, xp varies by level (see below)"
+outcome = "Wiki: level 68"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Ivy' in skill_woodcutting"
@@ -1946,7 +2121,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-magic-75"
 element = "wiki:woodcutting:magic"
 action = "train Woodcutting with Magic"
-outcome = "Wiki: level 75, xp 17 - 30k"
+outcome = "Wiki: level 75"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Magic' in skill_woodcutting"
@@ -1956,70 +2131,10 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-cursed-magic-82"
 element = "wiki:woodcutting:cursed-magic"
 action = "train Woodcutting with Cursed Magic"
-outcome = "Wiki: level 82, xp 17k"
+outcome = "Wiki: level 82"
 sources = ["wiki-pay-to-play-woodcutting-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Cursed Magic' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-21-hours-68"
-element = "wiki:woodcutting:21-hours"
-action = "train Woodcutting with 21 Hours"
-outcome = "Wiki: level 68, xp 61250"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '21 Hours' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-22-hours-81"
-element = "wiki:woodcutting:22-hours"
-action = "train Woodcutting with 22 hours"
-outcome = "Wiki: level 81, xp 71500"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '22 hours' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-27-hours-86"
-element = "wiki:woodcutting:27-hours"
-action = "train Woodcutting with 27 hours"
-outcome = "Wiki: level 86, xp 80000"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '27 hours' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-41-hours-91"
-element = "wiki:woodcutting:41-hours"
-action = "train Woodcutting with 41 hours"
-outcome = "Wiki: level 91, xp 82500"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '41 hours' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-49-hours-96"
-element = "wiki:woodcutting:49-hours"
-action = "train Woodcutting with 49 hours"
-outcome = "Wiki: level 96, xp 90000"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '49 hours' in skill_woodcutting"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-160-hours-68"
-element = "wiki:woodcutting:160-hours"
-action = "train Woodcutting with 160 hours"
-outcome = "Wiki: level 68, xp -"
-sources = ["wiki-pay-to-play-woodcutting-training"]
-status = "single"
-impl_gap = "no script found by name match for '160 hours' in skill_woodcutting"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[interactions]]

@@ -56,7 +56,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -2328,14 +2328,6 @@ status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-xp-morrigan-s-coif-78"
-section = "xp"
-claim = "Pay-to-play Ranged training: Morrigan's coif: level 78."
-sources = ["wiki-pay-to-play-ranged-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
 id = "wiki-xp-sacred-clay-body-40"
 section = "xp"
 claim = "Pay-to-play Ranged training: Sacred clay body: level 40."
@@ -2933,16 +2925,6 @@ outcome = "Wiki: level 70"
 sources = ["wiki-pay-to-play-ranged-training"]
 status = "single"
 impl_gap = "Ranged training lives in combat/spell scripts (see links); no per-method handler matched 'Armadyl helmet'"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-morrigan-s-coif-78"
-element = "wiki:ranged:morrigan-s-coif"
-action = "train Ranged with Morrigan's coif"
-outcome = "Wiki: level 78"
-sources = ["wiki-pay-to-play-ranged-training"]
-status = "single"
-impl_gap = "Ranged training lives in combat/spell scripts (see links); no per-method handler matched 'Morrigan's coif'"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[interactions]]

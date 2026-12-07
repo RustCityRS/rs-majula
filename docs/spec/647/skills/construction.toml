@@ -55,7 +55,7 @@ sources = []
 [[facts]]
 id = "xp-table"
 section = "xp"
-claim = "Level 99 needs 13,034,431 xp; the xp table is the same for every skill (wiki Experience page)."
+claim = "Level 99 needs 13,034,431 xp (wiki Experience page, level table)."
 sources = ["wiki-experience"]
 status = "single"
 impl = "rs-engine/rs-stat/src/lib.rs:177"
@@ -3503,130 +3503,90 @@ status = "settled"
 note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_construction].cs2:912"
 
 [[facts]]
-id = "wiki-levels-1-5"
+id = "wiki-levels-rimmington-1"
 section = "levels"
-claim = "Construction: 1: level 5."
+claim = "Construction: Rimmington: level 1."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-10-5"
+id = "wiki-levels-taverley-10"
 section = "levels"
-claim = "Construction: 10: level 5."
+claim = "Construction: Taverley: level 10."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-20-7"
+id = "wiki-levels-pollnivneach-20"
 section = "levels"
-claim = "Construction: 20: level 7."
+claim = "Construction: Pollnivneach: level 20."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-30-10"
+id = "wiki-levels-rellekka-30"
 section = "levels"
-claim = "Construction: 30: level 10."
+claim = "Construction: Rellekka: level 30."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-50-25"
+id = "wiki-levels-yanille-50"
 section = "levels"
-claim = "Construction: 50: level 25."
+claim = "Construction: Yanille: level 50."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-1-5"
+id = "wiki-levels-basic-wood-1"
 section = "levels"
-claim = "Construction: Construction 1: level 5."
+claim = "Construction: Basic Wood: level 1."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-10-5"
+id = "wiki-levels-basic-stone-10"
 section = "levels"
-claim = "Construction: Construction 10: level 5."
+claim = "Construction: Basic Stone: level 10."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-20-7"
+id = "wiki-levels-whitewashed-stone-20"
 section = "levels"
-claim = "Construction: Construction 20: level 7."
+claim = "Construction: Whitewashed Stone: level 20."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-30-10"
+id = "wiki-levels-fremennik-style-wood-30"
 section = "levels"
-claim = "Construction: Construction 30: level 10."
+claim = "Construction: Fremennik-style Wood: level 30."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-40-15"
+id = "wiki-levels-tropical-wood-40"
 section = "levels"
-claim = "Construction: Construction 40: level 15."
+claim = "Construction: Tropical Wood: level 40."
 sources = ["wiki-construction"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[facts]]
-id = "wiki-levels-construction-50-25"
+id = "wiki-levels-fancy-stone-50"
 section = "levels"
-claim = "Construction: Construction 50: level 25."
+claim = "Construction: Fancy Stone: level 50."
 sources = ["wiki-construction"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-no-375"
-section = "xp"
-claim = "Construction training: No: level 375."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-no-750"
-section = "xp"
-claim = "Construction training: No: level 750."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-yes-2"
-section = "xp"
-claim = "Construction training: Yes: level 2."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-yes-3"
-section = "xp"
-claim = "Construction training: Yes: level 3."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-yes-7"
-section = "xp"
-claim = "Construction training: Yes: level 7."
-sources = ["wiki-construction-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
 
@@ -3780,88 +3740,6 @@ section = "xp"
 claim = "Construction training: Mounted Cape of Legends: level 47, xp 300."
 sources = ["wiki-construction-training"]
 status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-crude-wooden-chair-1"
-section = "xp"
-claim = "Construction training: Crude wooden chair: level 1."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-oak-larder-33"
-section = "xp"
-claim = "Construction training: Oak larder: level 33."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-oak-dungeon-doors-74"
-section = "xp"
-claim = "Construction training: Oak dungeon doors: level 74."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[facts]]
-id = "wiki-xp-mahogany-table-52"
-section = "xp"
-claim = "Construction training: Mahogany table: level 52."
-sources = ["wiki-construction-training"]
-status = "single"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-no-375"
-element = "wiki:construction:no"
-action = "train Construction with No"
-outcome = "Wiki: level 375"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-no-750"
-element = "wiki:construction:no"
-action = "train Construction with No"
-outcome = "Wiki: level 750"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-yes-2"
-element = "wiki:construction:yes"
-action = "train Construction with Yes"
-outcome = "Wiki: level 2"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-yes-3"
-element = "wiki:construction:yes"
-action = "train Construction with Yes"
-outcome = "Wiki: level 3"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-yes-7"
-element = "wiki:construction:yes"
-action = "train Construction with Yes"
-outcome = "Wiki: level 7"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
 needs = "a second 2011 source (recording or the 647 cache)"
 
 [[interactions]]
@@ -4049,46 +3927,6 @@ id = "ix-wiki-mounted-cape-of-legends-47"
 element = "wiki:construction:mounted-cape-of-legends"
 action = "train Construction with Mounted Cape of Legends"
 outcome = "Wiki: level 47, xp 300"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-crude-wooden-chair-1"
-element = "wiki:construction:crude-wooden-chair"
-action = "train Construction with Crude wooden chair"
-outcome = "Wiki: level 1"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-oak-larder-33"
-element = "wiki:construction:oak-larder"
-action = "train Construction with Oak larder"
-outcome = "Wiki: level 33"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-oak-dungeon-doors-74"
-element = "wiki:construction:oak-dungeon-doors"
-action = "train Construction with Oak dungeon doors"
-outcome = "Wiki: level 74"
-sources = ["wiki-construction-training"]
-status = "single"
-impl_gap = "no skill_construction scripts"
-needs = "a second 2011 source (recording or the 647 cache)"
-
-[[interactions]]
-id = "ix-wiki-mahogany-table-52"
-element = "wiki:construction:mahogany-table"
-action = "train Construction with Mahogany table"
-outcome = "Wiki: level 52"
 sources = ["wiki-construction-training"]
 status = "single"
 impl_gap = "no skill_construction scripts"
