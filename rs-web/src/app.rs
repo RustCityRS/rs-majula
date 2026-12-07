@@ -38,6 +38,9 @@ pub struct App {
     /// The 2011 site's login cookie (`m=weblogin`).
     #[cfg(since_647)]
     pub sessions: SignInTokens,
+    /// Sends the email registration pages' codes; `None` if no key is set.
+    #[cfg(since_647)]
+    pub mail: Option<crate::mail::Mailer>,
     /// Registration's person check; `None` leaves it off.
     pub turnstile: Option<Turnstile>,
     /// `/create` submissions, each of which checks a username.

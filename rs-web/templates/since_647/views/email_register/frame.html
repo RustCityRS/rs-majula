@@ -1,0 +1,65 @@
+{#- The frame of 2011's email pages: the "Email Help" page's own layout
+    (www.runescape.com/email_registration.ws, Wayback 20110117220711): the
+    plaque heading, the shadowed article, its registration styles and the
+    sub-headings with their icons. The pages behind its links were never
+    captured; their forms are built in the same frame. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment %}
+{% macro frame(heading) -%}
+{#- Taken here: minijinja gives a macro its caller only if it uses it at
+    its own level, not just inside the call blocks below. -#}
+{%- set body = caller() %}
+{% call rs_page(heading, trail=[["/email_registration.html", "Email Help"], ["", heading]], robots="noindex") %}
+{% call parchment(class="containregistration") %}
+<style type="text/css">
+.registration {
+ margin-left: 10px;
+ margin-top: 12px;
+}
+.containregistration {
+ padding: 45px 40px 65px;
+}
+.registration table td {
+ padding: 4px;
+}
+.registration .error {
+ color: #a00;
+ font-weight: bold;
+}
+</style>
+                 <div class="registration">
+{{ body }}
+                 </div>
+{% endcall %}
+{% endcall %}
+{%- endmacro %}
+
+{#- A sub-heading with its icon, as on the Email Help page. -#}
+{% macro heading(title, icon, alt) -%}
+                  <div class="headings"> <span class="headertitleleft"><span class="headertitleright">{{ title }}</span></span>
+                  </div>
+                  <div style="float:left; width:62px; margin:5px;">
+                   <img src="/img/main/account_management/{{ icon }}" alt="{{ alt }}">
+                  </div>
+{%- endmacro %}
+
+{#- The lobby's words for each status (the 647 client, proc script2999). -#}
+{% macro status_line(reg) -%}
+{%- if reg.status == 3 -%}
+Your email address is now registered.
+{%- elif reg.status == 2 -%}
+Your email address is currently pending confirmation.
+{%- elif reg.status == 4 -%}
+Your account no longer has a registered email address.
+{%- else -%}
+You do not currently have an email address registered.
+{%- endif -%}
+{%- endmacro %}
+
+{% macro notices(message, error) -%}
+{%- if message %}
+                  <p><b>{{ message }}</b></p>
+{%- endif %}
+{%- if error %}
+                  <p class="error">{{ error }}</p>
+{%- endif %}
+{%- endmacro %}

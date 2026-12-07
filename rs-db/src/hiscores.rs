@@ -5,9 +5,27 @@ use sqlx::PgConnection;
 
 /// The hiscore tables, in display order: 0 is Overall, any other is a stat id
 /// + 1. Stats 18 and 19 are unused, so there are no tables 19 and 20.
+#[cfg(before_647)]
 pub const HISCORE_CATEGORIES: [i16; 20] = [
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21,
 ];
+
+/// The hiscore tables, in display order: 0 is Overall, and any other is its
+/// stat's id plus one, Attack (1) to Dungeoneering (25). May 2011's site
+/// numbered its skill tables the same way (`overall.ws?table=N&category_type=0`).
+#[cfg(since_647)]
+pub const HISCORE_CATEGORIES: [i16; 26] = [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+];
+
+/// The lowest level a skill's table ranks. In 2011 a player needed level 30
+/// in a skill to appear on its table (wiki "Hiscores" revid 537137,
+/// 2011-05-15); Overall had no such floor. Earlier sites ranked any trained
+/// skill.
+#[cfg(before_647)]
+pub const MIN_RANKED_LEVEL: i16 = 1;
+#[cfg(since_647)]
+pub const MIN_RANKED_LEVEL: i16 = 30;
 
 /// A row of a hiscore table.
 #[derive(Clone, Debug, Serialize, sqlx::FromRow)]
@@ -189,13 +207,14 @@ impl Db {
     ) -> Result<Vec<HiscoreEntry>, Error> {
         let rows: Vec<(String, i16, i64)> = sqlx::query_as(
             "SELECT display_name, level, xp / 10 FROM ranked_hiscores
-             WHERE category = $1
+             WHERE category = $1 AND (category = 0 OR level >= $4)
              ORDER BY -level, -xp, reached_at, player_id
              OFFSET $2 LIMIT $3",
         )
         .bind(category)
         .bind(offset)
         .bind(limit)
+        .bind(MIN_RANKED_LEVEL)
         .fetch_all(&self.pool)
         .await?;
         Ok(rows
@@ -212,10 +231,14 @@ impl Db {
 
     /// How many players table `category` ranks.
     pub async fn hiscores_count(&self, category: i16) -> Result<i64, Error> {
-        sqlx::query_scalar("SELECT count(*) FROM ranked_hiscores WHERE category = $1")
-            .bind(category)
-            .fetch_one(&self.pool)
-            .await
+        sqlx::query_scalar(
+            "SELECT count(*) FROM ranked_hiscores
+             WHERE category = $1 AND (category = 0 OR level >= $2)",
+        )
+        .bind(category)
+        .bind(MIN_RANKED_LEVEL)
+        .fetch_one(&self.pool)
+        .await
     }
 
     /// A player's ranks by base37 name. `None` if they aren't on the
@@ -245,10 +268,11 @@ impl Db {
                             < (-me.level, -me.xp, me.reached_at, me.player_id)
                     ), me.level, me.xp / 10
              FROM ranked_hiscores me
-             WHERE me.name_hash = $1
+             WHERE me.name_hash = $1 AND (me.category = 0 OR me.level >= $2)
              ORDER BY me.category",
         )
         .bind(name_hash as i64)
+        .bind(MIN_RANKED_LEVEL)
         .fetch_all(&self.pool)
         .await?;
         let Some(name) = rows.first().map(|row| row.0.clone()) else {

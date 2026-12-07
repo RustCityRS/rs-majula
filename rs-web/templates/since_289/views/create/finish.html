@@ -23,6 +23,15 @@
 
 <p>Your account has now been created with the username and password you
     have chosen</p>
+{%- if email is defined and email %}
+{%- if email_sent %}
+<p>We have sent a code to {{ email }}. To register your email address, enter the address and the code on the
+    <a class=c href="/secure/m=email-register/enter_code.ws">Enter Code</a> page.</p>
+{%- else %}
+<p>We couldn't send an email to {{ email }} just now. You can register your email address later on the
+    <a class=c href="/secure/m=email-register/set_address.ws">Email Registration</a> page.</p>
+{%- endif %}
+{%- endif %}
 <p>We have many guides and manuals on the RuneScape website that you
     will find extremely helpful. The following are some of the most
     important that you will need to be aware of:</p>

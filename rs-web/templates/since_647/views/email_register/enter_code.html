@@ -1,0 +1,60 @@
+{#- m=email-register/enter_code.ws, open to anyone: the "Email Verification"
+    page as captured on 20110302013918 (the same since 20101206220945).
+    Links are this site's; an error from submit_code.ws shows above the
+    form (unsourced). -#}
+{% from "views/email_register/jagex.html" import page, notices %}
+{% call page("Email Verification") %}
+<div id="info" class="padded">
+<p>If you have received an email from us regarding code validation for a Jagex account, please complete the form by entering your email address and one of the following codes:
+<ul>
+<li><b>Confirmation codes</b> allow you to sign up for one of our services. Please note that if you do not submit your confirmation code before it expires, you will remain unregistered. You will not be sent any additional emails from us, nor will you be subscribed to any mailing lists.</li>
+<li><b>Abort codes</b> allow you to cancel a pending change.</li>
+<li><b>Unsubscribe codes</b> allow you to remove the association of your email address with a Jagex account.</li>
+</ul>
+</p>
+<p>Please ensure that you copy the code exactly as it appears in the email and that you are entering it before the expiry date shown in the email.</p>
+<p>Our unsubscription process has recently changed. If you wish to unsubscribe but the email you received did not contain an unsubscribe code, click <a href="./resend_codes.ws?type=address">here</a>. You will be asked to log in before being sent another email containing your unsubscribe code.</p>
+</div>
+{{ notices(message, error) }}
+<div id="form_title"class="inner_title">
+<span>Verify your email</span>
+</div>
+<div id="form" class="inner_box">
+<form action="./submit_code.ws" method="post" onSubmit="">
+<table>
+<tr class="form_row">
+<td>
+<label for="address">
+Please enter your email address:
+</label>
+</td>
+<td>
+<div class="inputLong">
+<input id="address" type="text" value="{{ address }}" size="40" name="address"/>
+</div>
+</td>
+</tr>
+<tr class="form_row">
+<td>
+<label for="code">
+Please enter the code we sent you:
+</label>
+</td>
+<td>
+<div class="inputLong">
+<input id="code" type="text" value="" size="40" name="code"/>
+</div>
+</td>
+</tr>
+</table>
+<div style="padding:5px 0 10px 0">
+<input class="buttonlarge2" type="submit" name="submit" value="Submit" style="margin:auto;"/>
+</div>
+</form>
+</div>
+<div class="inner_bottom"></div>
+<div class="padded">
+<p>If you need us to send new codes to you, click <a href="./resend_codes.ws?type=address">here</a></p>
+<p>Please note that if you submit too many invalid codes, you will be temporarily blocked from submitting any more.</p>
+</div>
+{% endcall %}

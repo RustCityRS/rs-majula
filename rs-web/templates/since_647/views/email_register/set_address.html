@@ -1,0 +1,18 @@
+{#- m=email-register/set_address.ws: register an address, or change the
+    one used to contact you. Never captured logged in; see frame.html. -#}
+{% from "views/email_register/frame.html" import frame, heading, status_line, notices %}
+{% call frame("Email Registration") %}
+                  <p>&nbsp;</p>
+{{ heading("Email Registration", "icon_register2.gif", "Email registration icon") }}
+                  <p>{{ status_line(reg) }}{% if reg.email %} The address we use to contact you is <b>{{ reg.email }}</b>.{% endif %}</p>
+                  <br>
+{{ notices(message, error) }}
+                  <p>{% if reg.registered %}To change the address we use to contact you, enter the new one twice below.{% else %}Enter your email address twice below.{% endif %} We will email you a code to enter, with the address, on the <a href="/secure/m=email-register/enter_code.ws">Enter Code</a> page.</p>
+                  <form method="post" action="/secure/m=email-register/set_address.ws" autocomplete="off">
+                   <table>
+                    <tr><td align="right">Email:</td><td><input type="email" name="email" size="30" maxlength="254" value="{{ reg.pending or '' }}"></td></tr>
+                    <tr><td align="right">Confirm Email:</td><td><input type="email" name="email2" size="30" maxlength="254"></td></tr>
+                    <tr><td></td><td><input type="submit" value="Submit"></td></tr>
+                   </table>
+                  </form>
+{% endcall %}
