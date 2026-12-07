@@ -264,8 +264,12 @@ def run_one(spec, model, today, max_briefs):
                 if not c.get(key):
                     c[key] = val
                     blk = blk.rstrip() + f'\n{key} = "{val}"'
-            if c.get("fact") not in known:  # the model sometimes writes the table name ("interaction") for the id
+            if c.get("fact") not in known:  # the model sometimes writes the table name ("interaction") for the id, or adds words to it
                 same = [f for f, h in known.items() if h == c.get("claim_hash")]
+                if len(same) > 1:  # a shared claim (the generic Attack text): only this brief's facts
+                    same = [f for f in same if re.search(rf"(?<![\w-]){re.escape(f)}(?![\w-])", text)]
+                if len(same) > 1:  # "<id> (cache: Attack option)": the id the model started from
+                    same = [f for f in same if str(c.get("fact", "")).startswith(f)]
                 if len(same) == 1:
                     blk = re.sub(r'(?m)^fact = ".*"$', f'fact = "{same[0]}"', blk, count=1)
                     c["fact"] = same[0]
