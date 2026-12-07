@@ -50,6 +50,7 @@ switch_int ($event) {
     case ^macro_sandwich_lady : ~macro_sandwich_lady_spawn;
     case ^macro_drill_demon : ~macro_drill_demon_spawn;
     case ^macro_freaky_forester : ~macro_freaky_forester_spawn;
+    case ^macro_evil_bob : ~macro_evil_bob_spawn;
 }
 
 [proc,macro_event_area](coord $coord)(boolean)
@@ -108,8 +109,8 @@ if (~drill_demon_in_yard = true) {
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, the Sandwich lady's offer, the Drill
-// Demon's orders, the Freaky Forester's hunt) is no event id, and has no npc
-// to follow the player.
+// Demon's orders, the Freaky Forester's hunt, Evil Bob's island) is no event
+// id, and has no npc to follow the player.
 def_npc $npc = ~macro_event_npc($macro_event);
 if ($npc ! null & nc_param($npc, follow_player_on_logout) = ^true) {
     ~macro_event_general_spawn($macro_event);
@@ -125,8 +126,8 @@ return(enum(int, npc, general_macro_events, $event));
 
 [proc,macro_event_set_random]()(int)
 // 2011: every random event is a teleport (2011 wiki, Random events), and of
-// 289's only the Maze and the Mime remain; 2011's Sandwich lady, Drill Demon
-// and Freaky Forester are ported too
+// 289's only the Maze and the Mime remain; 2011's Sandwich lady, Drill Demon,
+// Freaky Forester and Evil Bob are ported too
 // (others are not yet). 289 gave a rolled teleport event a quarter of the
 // time and none above level 20 of the Wilderness; that is kept for these,
 // with no 2011 source found for the odds or the Wilderness limit. No source
@@ -134,7 +135,7 @@ return(enum(int, npc, general_macro_events, $event));
 if (random(4) ! 0 | ~wilderness_level(coord) > 20) {
     return(^no_macro_event);
 }
-return(~random_range(^macro_mime, ^macro_freaky_forester));
+return(~random_range(^macro_mime, ^macro_evil_bob));
 // def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
 
 // if ($random >= ^teleport_macro_start & (random(4) ! 0 | ~wilderness_level(coord) > 20)) {
