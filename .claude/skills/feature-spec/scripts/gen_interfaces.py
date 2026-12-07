@@ -64,7 +64,7 @@ WIKI = {
     "trade_pricechecker": "Price checker", "duel2_side": "Duel Arena", "stats": "Skills",
     "magic_lunar": "Lunar spellbook", "magic_zaros": "Ancient Magicks", "staff_spells": "Magic",
     "exchange_interface_experts": "Grand Exchange", "stockmarket": "Grand Exchange",
-    "skill_guide_v2": "Skill guide", "questlist_v4": "Quests", "shop_template": "Shop",
+    "skill_guide_v2": "Stats", "questlist_v4": "Quest List", "shop_template": "Shop",
     "combat_side": "Combat options", "smithing_new": "Smithing", "crafting_gold": "Crafting",
     "tanner": "Tanner", "canoe": "Canoe", "glidermap": "Gnome Glider", "spirittree": "Spirit tree",
 }
