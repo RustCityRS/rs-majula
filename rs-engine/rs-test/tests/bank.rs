@@ -1133,10 +1133,6 @@ const SETTINGS: u16 = 14;
 #[cfg(since_647)]
 const NO_SLOT: u16 = 0xFFFF;
 #[cfg(all(since_647, before_742))]
-<<<<<<< HEAD
-=======
-#[cfg(since_647)]
->>>>>>> origin/fix/647-bankpin-fourth-digit
 const REMINDER: &str = "Customers are reminded that they should NEVER tell anyone their Bank PINs or passwords, nor should they ever enter their PINs on any website form.<br><br>Have you read the PIN guide on the website?";
 
 #[cfg(since_647)]

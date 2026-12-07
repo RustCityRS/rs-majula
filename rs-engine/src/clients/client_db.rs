@@ -303,10 +303,7 @@ pub enum DbResponse {
     /// before [`DbResponse::DbReady`].
     #[cfg(all(since_647, before_742))]
     StockmarketPrices(Vec<(u16, i32)>),
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/fix/647-bankpin-fourth-digit
     /// Rev-647: the clan a [`DbRequest::LoadClan`] found, if any.
     #[cfg(all(since_647, before_742))]
     Clan {
