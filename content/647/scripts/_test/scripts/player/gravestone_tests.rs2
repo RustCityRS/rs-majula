@@ -1,0 +1,316 @@
+#testscript
+
+// 2011's gravestones (gravestone/scripts/gravestone.rs2, gravestone_shop.rs2 and the
+// engine's hold on a private obj under a standing gravestone, rs-engine core/objs.rs).
+// Square 0_38_53, by the Gnome Stronghold agility course, is far from Lumbridge, where a death
+// sends you. Every case dies on a tile of its own: a gravestone, with its timer, outlives the
+// case that put it up. A wooden grave marker stands 500 ticks (cache 786: gravestone_time of
+// gravestone_wood_1), broken for its last 100 ticks and collapsing for its last 50.
+
+// A death outside the Wilderness puts the player's gravestone where they died, with the life
+// its npc type gives, and the player's client is told.
+[label,test_a_death_puts_up_a_gravestone]
+setup_player("test_player")
+p_telejump(0_38_53_20_44)
+%life_points = 100
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_true(npc_find(0_38_53_20_44, gravestone_wood_1, 0, ^vis_off))
+assert_true(~gravestone_is_mine = true)
+assert_true(%gravestone_coord ! null)
+// It was put up on the tick of the death, 500 ticks of life from then.
+assert_eq(calc(%gravestone_expiry - %gravestone_died), 500)
+assert_called_with("mes", "Your gravestone has appeared and will last 5 minutes before crumbling to dust.")
+
+// What the respawn drops is the owner's alone while the gravestone stands, and still is after
+// the engine's 100 ticks, when a drop would show to everyone.
+[label,test_what_a_death_drops_stays_under_the_gravestone]
+setup_player("test_player")
+p_telejump(0_38_53_23_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_true(obj_find(0_38_53_23_44, lobster))
+assert_called_with("mes", "Your items have been dropped at your gravestone, where they'll remain until it crumbles. Look at the world map to help find your gravestone.")
+setup_player("passer_by")
+p_telejump(0_38_53_23_44)
+assert_false(obj_find(0_38_53_23_44, lobster))
+test_tick(200)
+assert_false(obj_find(0_38_53_23_44, lobster))
+setup_player("test_player")
+assert_true(obj_find(0_38_53_23_44, lobster))
+
+// When it collapses everyone sees the items for one minute, and then they are gone.
+[label,test_a_collapsed_gravestone_shows_its_items_for_a_minute]
+setup_player("test_player")
+p_telejump(0_38_53_26_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+npc_find(0_38_53_26_44, gravestone_wood_1, 0, ^vis_off)
+def_int $left = calc(%gravestone_expiry - map_clock)
+setup_player("passer_by")
+p_telejump(0_38_53_26_44)
+test_tick(calc($left - 5))
+assert_false(obj_find(0_38_53_26_44, lobster))
+test_tick(10)
+assert_false(npc_find(0_38_53_26_44, gravestone_wood_3, 0, ^vis_off))
+assert_true(obj_find(0_38_53_26_44, lobster))
+test_tick(90)
+assert_true(obj_find(0_38_53_26_44, lobster))
+test_tick(20)
+assert_false(obj_find(0_38_53_26_44, lobster))
+
+// The gravestone is broken for its last minute and collapsing for the last 30 seconds.
+[label,test_a_gravestone_breaks_and_then_collapses]
+setup_player("test_player")
+p_telejump(0_38_53_29_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+npc_find(0_38_53_29_44, gravestone_wood_1, 0, ^vis_off)
+def_int $left = calc(%gravestone_expiry - map_clock)
+test_tick(calc($left - 105))
+assert_true(npc_find(0_38_53_29_44, gravestone_wood_1, 0, ^vis_off))
+test_tick(10)
+assert_true(npc_find(0_38_53_29_44, gravestone_wood_2, 0, ^vis_off))
+test_tick(50)
+assert_true(npc_find(0_38_53_29_44, gravestone_wood_3, 0, ^vis_off))
+
+// A death that drops nothing leaves no gravestone ("Players must also have dropped at least
+// one item upon death in order to receive a gravestone").
+[label,test_a_death_that_drops_nothing_leaves_no_gravestone]
+setup_player("test_player")
+p_telejump(0_38_53_32_44)
+%life_points = 100
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_false(npc_find(0_38_53_32_44, gravestone_wood_1, 0, ^vis_off))
+assert_false(%gravestone_coord ! null)
+
+// No gravestone in the Wilderness: what is dropped there is a plain drop.
+[label,test_no_gravestone_in_the_wilderness]
+setup_player("test_player")
+p_telejump(0_50_57_0_52)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, vial_water, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_false(npc_find(0_50_57_0_52, gravestone_wood_1, 0, ^vis_off))
+if_close;
+test_tick(4)
+assert_false(npc_find(0_50_57_0_52, gravestone_wood_1, 0, ^vis_off))
+assert_true(obj_find(0_50_57_0_52, vial_water))
+
+// The gravestone type is the player's choice (the enum of cache 786's shop): a Flag lasts 600
+// ticks, and the grave is the Flag's npc.
+[label,test_the_chosen_gravestone_is_the_one_that_stands]
+setup_player("test_player")
+%gravestone_type = 1
+p_telejump(0_38_53_35_44)
+%life_points = 100
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_true(npc_find(0_38_53_35_44, gravestone_flag_1, 0, ^vis_off))
+assert_eq(calc(%gravestone_expiry - %gravestone_died), 600)
+
+// Repair adds five minutes, at Prayer level 2; the gravestone stands again at once.
+[label,test_repairing_adds_five_minutes_and_mends_it]
+setup_player("test_player")
+p_telejump(0_38_53_38_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+npc_find(0_38_53_38_44, gravestone_wood_1, 0, ^vis_off)
+// a minute left: the grave is broken now
+%gravestone_expiry = calc(map_clock + 60)
+~gravestone_refresh
+assert_true(npc_find(0_38_53_38_44, gravestone_wood_2, 0, ^vis_off))
+def_int $before = %gravestone_expiry
+setup_player("repairer")
+npc_find(0_38_53_38_44, gravestone_wood_2, 0, ^vis_off)
+assert_eq(stat(prayer), 1)
+~gravestone_repair
+assert_eq(%gravestone_expiry, $before)
+stat_add(prayer, 1, 0)
+~gravestone_repair
+assert_eq(%gravestone_expiry, calc($before + 500))
+assert_true(npc_find(0_38_53_38_44, gravestone_wood_1, 0, ^vis_off))
+
+// Bless, at Prayer level 70, makes it an hour: not on one's own gravestone.
+[label,test_blessing_makes_it_an_hour_but_not_on_ones_own]
+setup_player("test_player")
+p_telejump(0_38_53_41_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+npc_find(0_38_53_41_44, gravestone_wood_1, 0, ^vis_off)
+def_int $before = %gravestone_expiry
+~gravestone_bless
+assert_eq(%gravestone_expiry, $before)
+setup_player("blesser")
+npc_find(0_38_53_41_44, gravestone_wood_1, 0, ^vis_off)
+stat_add(prayer, 68, 0)
+~gravestone_bless
+assert_eq(%gravestone_expiry, $before)
+stat_add(prayer, 1, 0)
+~gravestone_bless
+assert_eq(calc(%gravestone_expiry - map_clock), 6000)
+
+// Demolish: the owner may, and the grave is gone, its timer too; another player may not.
+[label,test_only_its_owner_may_demolish_a_gravestone]
+def_playeruid $owner = setup_player("test_player")
+p_telejump(0_38_53_44_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+setup_player("passer_by")
+npc_find(0_38_53_44_44, gravestone_wood_1, 0, ^vis_off)
+~gravestone_demolish
+assert_true(npc_find(0_38_53_44_44, gravestone_wood_1, 0, ^vis_off))
+p_finduid($owner)
+npc_find(0_38_53_44_44, gravestone_wood_1, 0, ^vis_off)
+~gravestone_demolish
+test_tick(2)
+assert_false(npc_find(0_38_53_44_44, gravestone_wood_1, 0, ^vis_off))
+assert_false(%gravestone_coord ! null)
+
+// A second death collapses the first gravestone and puts up the new one.
+[label,test_a_second_death_replaces_the_gravestone]
+def_playeruid $owner = setup_player("test_player")
+p_telejump(0_38_53_47_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+p_finduid($owner)
+p_telejump(0_38_53_47_50)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+test_tick(5)
+assert_false(npc_find(0_38_53_47_44, gravestone_wood_1, 0, ^vis_off))
+assert_true(npc_find(0_38_53_47_50, gravestone_wood_1, 0, ^vis_off))
+
+// Father Aereck's shop: a Flag costs 50 coins; without them nothing changes.
+[label,test_buying_a_gravestone_costs_its_price]
+setup_player("test_player")
+%gravestone_transmit = ^gravestone_church_types
+assert_false(~gravestone_buy(1))
+assert_eq(%gravestone_type, 0)
+inv_add(inv, coins, 60)
+assert_true(~gravestone_buy(1))
+assert_eq(%gravestone_type, 1)
+assert_eq(inv_total(inv, coins), 10)
+// A type the church does not sell is refused, and the plaque is free.
+inv_add(inv, coins, 100000)
+assert_false(~gravestone_buy(4))
+assert_eq(%gravestone_type, 1)
+assert_true(~gravestone_buy(0))
+assert_eq(%gravestone_type, 0)
+
+// The gravestone and what is under it outlive the owner's logout, and its timer runs on
+// (wiki, Gravestone: "a gravestone will remain intact if the player logs out or loses
+// connection, the timer will continue to count down").
+[label,test_a_gravestone_and_its_items_outlive_the_owners_logout]
+def_playeruid $owner = setup_player("test_player")
+p_telejump(0_38_53_53_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+npc_find(0_38_53_53_44, gravestone_wood_1, 0, ^vis_off)
+def_int $left = calc(%gravestone_expiry - map_clock)
+p_finduid($owner)
+p_logout(true)
+test_tick(2)
+setup_player("passer_by")
+p_telejump(0_38_53_53_44)
+test_tick(150)
+assert_false(obj_find(0_38_53_53_44, lobster))
+assert_true(npc_find(0_38_53_53_44, gravestone_wood_1, 0, ^vis_off))
+test_tick(calc($left - 140))
+assert_true(obj_find(0_38_53_53_44, lobster))
+
+// The right half of the Items kept on death screen (deathkeep_info_text): the 2011-04-19
+// recording's lines. Nothing carried is worth nothing, the plaque stands 5:00, and the hub is
+// Lumbridge; with four objs the three dearest are kept, so the risked wealth is the fourth.
+[label,test_the_items_kept_screen_tells_the_gravestone_and_wealth]
+setup_player("test_player")
+assert_str_eq(~deathkeep_commas(0), "0")
+assert_str_eq(~deathkeep_commas(999), "999")
+assert_str_eq(~deathkeep_commas(1000), "1,000")
+assert_str_eq(~deathkeep_commas(1005), "1,005")
+assert_str_eq(~deathkeep_commas(1234567), "1,234,567")
+~deathkeep_info_text(false)
+assert_str_eq(%varclient_1871, "The number of items kept on death is normally 3.<br><br>Gravestone:<br>Memorial plaque<br><br>Initial duration:<br>5:00<br><br>Carried wealth:<br>0<br><br>Risked wealth:<br>0<br><br>Current hub: Lumbridge")
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+%gravestone_type = 2
+~deathkeep_defaults(false)
+~deathkeep_info_text(false)
+def_int $carried = calc(oc_cost(abyssal_whip) + oc_cost(rune_platebody) + oc_cost(rune_scimitar) + oc_cost(lobster))
+def_string $carried_text = ~deathkeep_commas($carried)
+def_string $risked_text = ~deathkeep_commas(oc_cost(lobster))
+assert_str_eq(%varclient_1871, "The number of items kept on death is normally 3.<br><br>Gravestone:<br>Small gravestone<br><br>Initial duration:<br>6:00<br><br>Carried wealth:<br><$carried_text><br><br>Risked wealth:<br><$risked_text><br><br>Current hub: Lumbridge")

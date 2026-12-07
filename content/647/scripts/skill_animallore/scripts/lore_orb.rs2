@@ -2,8 +2,8 @@
 // chooser (880).
 // 2011's: cache 786 (.claude/647-summoning-inventory.md sections 1.1-1.3):
 // - 662: 49 call_animal_button "Call Follower"; 51 dismiss_button "Dismiss Familiar" (op1) and
-//   "Dismiss Now" (op2); 69 lore_renew_button "Renew Familiar". 65 Attack and 67 Take BoB are
-//   familiar combat's and the beast of burden's, the skill's later work.
+//   "Dismiss Now" (op2); 69 lore_renew_button "Renew Familiar". 65 Attack is lore_combat.rs2's,
+//   67 Take BoB lore_bob.rs2's.
 // - 747: each action has an op6 layer for the right-click menu and an op1 twin the client shows
 //   as the left click (varbit 6454, script2671): 9/18 Follower Details, 10/19 Call Follower,
 //   11/20 Dismiss, 12/21 Take BoB, 13/22 Renew Familiar, 14/23 Attack, 15/26 Interact; 7 "Select
@@ -20,16 +20,22 @@ if (p_finduid(uid) = true) {
 // without confirmation screen"; Dismiss Familiar asks first.
 // 2011's: eXsj-KUd-dE 2010-12-15 @26-30 (.claude/647-summoning-recordings.md, 4.13): a beast
 // of burden holding items asks "Are you sure you want to dismiss your familiar? It will drop the
-// items it is carrying if you do.", options "Yes." and "No."; that second sentence is the beast
-// of burden's, the skill's later work.
-// Void's, unconfirmed: the first sentence alone for any other familiar (Summoning.kt,
-// "familiar_details:dismiss").
+// items it is carrying if you do.", options "Yes." and "No.", the swords beside the question.
+// z9Tm36q1Avo 2011-12-24 (after the cache's window: later evidence): an empty spirit terrorbird
+// asks the first sentence alone, "Yes." / "No."; Void's (Summoning.kt) does the same for any
+// familiar.
 // No source found: the refusal while another player attacks (the 2011 wiki's Hidden
 // updates/2010, July 2010: "You can now no longer dismiss your summoned familiar when attacked
 // by another player"); it comes with familiar combat.
 [if_button1,lore_stats_side:dismiss_button]
 if (p_finduid(uid) = true) {
     if (~lore_has_familiar = false) {
+        return;
+    }
+    if (~lore_bob_empty = false) {
+        if (~lore_dismiss_carrying_choice = 1) {
+            ~lore_dismiss;
+        }
         return;
     }
     if (~p_choice2_header("Yes.", 1, "No.", 2, "Are you sure you want to dismiss your familiar?") = 1) {
@@ -148,3 +154,20 @@ if (p_finduid(uid) = true) {
         if_closesub(toplevel_fullscreen:sidemodal);
     }
 }
+
+// The question for a beast of burden carrying items: the two lines between the swords
+// (eXsj-KUd-dE 2010-12-15 @28), as p_choice2 draws them.
+[proc,lore_dismiss_carrying_choice]()(int)
+if_settext(multi2:multi2t, "Are you sure you want to dismiss your familiar?<br>It will drop the items it is carrying if you do.");
+if_settext(multi2:multi2a, "Yes.");
+if_settext(multi2:multi2b, "No.");
+if_sethide(multi2:multi2swords, false);
+if_sethide(multi2:com_9, true);
+if_openchat(multi2);
+if_addresumebutton(multi2:multi2a);
+if_addresumebutton(multi2:multi2b);
+p_pausebutton;
+if (last_com = multi2:multi2a) {
+    return(1);
+}
+return(2);
