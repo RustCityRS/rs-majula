@@ -105,6 +105,12 @@ impl Engine {
     /// * Clears the dirty flag and changed-slot set on each player inventory.
     fn reset_players(&mut self) {
         let pids = self.player_list.take_pids();
+        // Rev-647: this tick's changes to the Grand Exchange collection boxes,
+        // before their dirty flags are cleared.
+        #[cfg(all(since_647, before_742))]
+        for &pid in pids.iter() {
+            self.stockmarket_sync(pid);
+        }
         for (index, &pid) in pids.iter().enumerate() {
             self.prefetch_player_data(pids.get(index + PLAYER_RESET_PREFETCH_AHEAD));
             let Some(active) = self.player_list.players[pid as usize].as_mut() else {
