@@ -1,5 +1,6 @@
 use super::appeal::clean_statement;
 use super::recover::typed_code;
+use super::sign_in::game_password;
 use crate::app::{App, AppError};
 use crate::date::today;
 use axum::Form;
@@ -114,7 +115,7 @@ pub async fn submit(
         .into_iter()
         .filter(|p| !p.is_empty() && is_typeable_password(p))
         .take(MAX_PASSWORDS)
-        .cloned()
+        .map(|p| game_password(p))
         .collect();
     let passwords_given = guesses.len() as i16;
     let key = new_key()?;

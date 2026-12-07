@@ -1,3 +1,4 @@
+use super::sign_in::game_password;
 use crate::app::{App, AppError};
 use axum::Form;
 use axum::extract::{ConnectInfo, State};
@@ -32,6 +33,14 @@ pub struct CreateForm {
     password2: String,
     #[serde(default)]
     terms: String,
+    /// From 647 the account's email, typed twice, as 2011's Create Account
+    /// screen asked for it.
+    #[cfg(since_647)]
+    #[serde(default)]
+    email: String,
+    #[cfg(since_647)]
+    #[serde(default)]
+    email2: String,
     /// The Turnstile widget's token.
     #[serde(default, rename = "cf-turnstile-response")]
     challenge: String,
@@ -75,14 +84,22 @@ pub async fn submit(
         "username" => page(&app, "views/create/terms.html", username, None),
         "terms" => page(&app, "views/create/password.html", username, None),
         "password" => {
+            let again =
+                |error: &str| password_page(&app, username, Some(error), typed_email(&form));
             if let Err(error) = check_password(&form) {
-                return page(&app, "views/create/password.html", username, Some(&error));
+                return again(&error);
+            }
+            #[cfg(since_647)]
+            if let Err(error) =
+                super::email_register::check_address(form.email.trim(), form.email2.trim())
+            {
+                return again(error);
             }
             if let Err(error) = check_person(&app, &form.challenge, ip).await {
-                return page(&app, "views/create/password.html", username, Some(error));
+                return again(error);
             }
 
-            let password = form.password;
+            let password = game_password(&form.password);
             let Some(password_hash) = app.with_passwords(move |p| p.hash(&password)).await? else {
                 return Err(anyhow::anyhow!("password hashing failed").into());
             };
@@ -102,9 +119,22 @@ pub async fn submit(
             }
             info!("Registered player '{}' from {}", username, ip);
             app.metrics.registrations.fetch_add(1, Ordering::Relaxed);
-            Ok(app
-                .templates
-                .render("views/create/finish.html", context! {})?)
+            #[cfg(since_647)]
+            let finish = {
+                let email = form.email.trim();
+                let sent = match app.db.appeal_login(name.hash).await? {
+                    Some(login) => {
+                        super::email_register::send_code(&app, login.id, username, email, None)
+                            .await?
+                            .is_ok()
+                    }
+                    None => false,
+                };
+                context! { email, email_sent => sent }
+            };
+            #[cfg(before_647)]
+            let finish = context! {};
+            Ok(app.templates.render("views/create/finish.html", finish)?)
         }
         _ => username_page(&app, None),
     }
@@ -194,8 +224,35 @@ fn page(
     error: Option<&str>,
 ) -> Result<Html<String>, AppError> {
     let turnstile = app.turnstile.as_ref().map(|t| t.site_key());
-    app.templates
-        .render(template, context! { username, error, turnstile })
+    app.templates.render(
+        template,
+        context! { username, error, turnstile, ask_email => cfg!(since_647) },
+    )
+}
+
+/// The password step again, keeping the email as typed (never the password).
+fn password_page(
+    app: &App,
+    username: &str,
+    error: Option<&str>,
+    email: &str,
+) -> Result<Html<String>, AppError> {
+    let turnstile = app.turnstile.as_ref().map(|t| t.site_key());
+    app.templates.render(
+        "views/create/password.html",
+        context! { username, error, turnstile, ask_email => cfg!(since_647), email },
+    )
+}
+
+/// The email the form held, to fill it in again.
+fn typed_email(form: &CreateForm) -> &str {
+    #[cfg(since_647)]
+    return form.email.trim();
+    #[cfg(before_647)]
+    {
+        let _ = form;
+        ""
+    }
 }
 
 #[cfg(test)]
@@ -215,6 +272,10 @@ mod tests {
             password: password.into(),
             password2: password2.into(),
             terms: terms.into(),
+            #[cfg(since_647)]
+            email: String::new(),
+            #[cfg(since_647)]
+            email2: String::new(),
             challenge: String::new(),
         }
     }
