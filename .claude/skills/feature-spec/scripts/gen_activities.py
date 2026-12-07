@@ -132,7 +132,10 @@ def branches(h, cap=25):
 
 # ---------------------------------------------------------------- cache helpers
 def ent_match(key, prefixes):
-    return any(key == p or key.startswith(p + "_") for p in prefixes)
+    ex = [p[1:] for p in prefixes if p.startswith("!")]
+    if any(key == p or key.startswith(p + "_") for p in ex):
+        return False
+    return any(key == p or key.startswith(p + "_") for p in prefixes if not p.startswith("!"))
 
 
 def find_impl(trig, key, cat):
@@ -549,7 +552,8 @@ def gen_activity(row, apage):
 
 # ---------------------------------------------------------------- random events
 EVENTS = [
-    ("Certer", ["Certer"], r"certer"), ("Drill Demon", ["Drill Demon"], r"drilldemon"),
+    ("Certer", ["Certer"], r"certer|macro_miles|macro_giles|macro_niles|^(miles|giles|niles)\b"),
+    ("Jekyll and Hyde", ["Jekyll and Hyde"], r"macro_jekyll|macro_hyde"), ("Drill Demon", ["Drill Demon"], r"drilldemon"),
     ("Freaky Forester", ["Freaky Forester"], r"freaky|macro_forester"), ("Kiss the Frog", ["Kiss the Frog"], r"^frog_|macro_frog|macro_prince"),
     ("Maze", ["Maze"], r"macro_maze"), ("Mime", ["Mime", "Mime (random event)"], r"macro_mime|macro_theatre|macro_spotlight"),
     ("Cap'n Arnav's Chest", ["Cap'n Arnav's Chest"], r"macro_combilock|combilock"), ("Quiz Master", ["Quiz Master"], r"macro_quiz|macro_magneson"),
@@ -570,6 +574,64 @@ EVENTS = [
     ("Swarm", ["Swarm"], r"macro_swarm"), ("Strange Plant", ["Strange Plant"], r"macro_triffid"), ("Rick Turpentine", ["Rick Turpentine"], r"turpentine"),
     ("Security Guard", ["Security Guard"], r"securityguard"), ("Genie", ["Genie"], r"macro_geni"), ("Lost Pirate", ["Lost Pirate"], r"lostpirate"),
 ]
+
+
+EXTRA = [
+    # (key, name, category, wiki titles, kbase slug, prefixes, folders, files regex, extra loc/npc keys, members)
+    ("evil_tree", "Evil Tree", "activity", ["Evil Tree"], None, ["eviltree"], [], None, [], True),
+    ("shooting_star", "Shooting Star", "activity", ["Shooting Star"], None, ["shootingstar", "shooting_star", "star"], [], None, [], True),
+    ("familiarisation", "Familiarisation", "activity", ["Familiarisation"], None, ["familiarisation"], [], None, [], True),
+    ("penguin_hide_and_seek", "Penguin Hide and Seek", "activity", ["Penguin Hide and Seek"], None, ["penguin", "macaroni_penguin", "lore_penguin_keeper"], ["peng"], None, [], True),
+    ("tears_of_guthix", "Tears of Guthix", "minigame", ["Tears of Guthix"], None, ["tog"], ["tog"], None, [], True),
+    ("fishing_contest", "Fishing Contest", "activity", ["Fishing Contest"], None, ["fishcomp", "fishing_contest"], ["fishcomp"], None, [], True),
+    ("puro_puro", "Puro-Puro", "minigame", ["Puro-Puro"], None, ["puro", "puropuro"], [], None, [], True),
+    ("champions_challenge", "Champions' Challenge", "minigame", ["Champions' Challenge"], None, ["champions_challenge", "champions"], ["champions"], None, [], True),
+    ("warriors_guild", "Warriors' Guild", "minigame", ["Warriors' Guild"], None, ["warguild", "cyclops"], ["warguild"], None, [], True),
+    ("bounty_hunter", "Bounty Hunter", "minigame", ["Bounty Hunter (historical)", "Bounty hunter"], None, ["bounty", "bounty_crater"], [], None, [], True),
+    ("treasure_trails", "Treasure Trails (scrolls, caskets, Uri, puzzles)", "activity", ["Treasure Trails", "Clue scroll"], None, ["trail", "uri", "casket", "!trail_clue"], ["minigames/game_trail", "trail"], None, [], True),
+    ("treasure_trails_easy_clues", "Treasure Trails: easy clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_easy"], [], None, [], True),
+    ("treasure_trails_medium_clues", "Treasure Trails: medium clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_medium"], [], None, [], True),
+    ("treasure_trails_hard_clues", "Treasure Trails: hard clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_hard"], [], None, [], True),
+    ("treasure_trails_elite_clues", "Treasure Trails: elite clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_elite"], [], None, [], True),
+    ("gnome_agility_course", "Gnome Agility Course", "activity", ["Gnome Agility Course"], None, [], [], r"skill_agility/scripts/gnome_course", ["gnome_log_balance1", "obstical_net2", "climbing_branch_low", "balancing_rope", "climbing_tree", "climbing_tree2", "obstical_net3", "hla_pipe_right", "hla_pipe_left"], False),
+    ("barbarian_agility_course", "Barbarian Outpost Agility Course", "activity", ["Barbarian Outpost Agility Course", "Barbarian Agility Course"], None, [], [], r"skill_agility/scripts/barbarian_course", ["agile_barb_ropeswing", "hla_log_balance4", "agility_obstical_net_barbarian", "balancing_ledge1", "castlecrumbly1", "agility_obstical_pipe_barbarian"], True),
+    ("wilderness_agility_course", "Wilderness Agility Course", "activity", ["Wilderness Agility Course"], None, ["wilderness_stepping_stone", "wilderness_log_balance1", "wilderness_rocks"], [], r"skill_agility/scripts/wilderness_course", ["door_2309", "gate_2307", "gate_2308", "obstical_pipe2", "obstical_ropeswing2", "wilderness_stepping_stone", "wilderness_log_balance1", "wilderness_rocks"], True),
+    ("ape_atoll_agility_course", "Ape Atoll Agility Course", "activity", ["Ape Atoll Agility Course"], None, ["ape_atoll_agility", "apeatoll_agility"], [], None, [], True),
+    ("werewolf_agility_course", "Werewolf Agility Course", "activity", ["Werewolf Agility Course"], None, ["werewolf_slide_rope", "werewolf_agility"], [], None, ["werewolf_slide_rope"], True),
+    ("agility_pyramid", "Agility Pyramid", "activity", ["Agility Pyramid"], None, ["agility_pyramid"], [], None, [], True),
+    ("games_necklace_teleports", "Games necklace (minigame teleports)", "activity", ["Games necklace"], None, ["necklace_of_minigames"], [], r"necklace_of_minigames", [], True),
+    ("distractions_and_diversions", "Distractions and Diversions (system)", "activity", ["Distractions and Diversions"], None, ["tog_minigame", "aluft_minigame", "artisan_chance_of_dnd"], [], None, [], True),
+]
+
+
+def gen_extra(cfg):
+    key, name, cat, titles, kb, prefixes, dirs, files_re, extra, members = cfg
+    w = new_writer(f"activity-{key}", name, cat, members)
+    w.feature["wiki_title"] = titles[0]
+    wiki_facts(w, titles, key)
+    if key == "bounty_hunter":
+        for t in ("Bounty worlds (historical)", "Bounty Hunter (historical)"):
+            pg = G.wiki_page(t)
+            if pg:
+                sid = wiki_src(w, "wiki-" + slug(t), pg)
+                w.fact("status-" + slug(t), "timing", f"Wiki page '{t}' (revid {pg[1]}, {pg[2]}) is marked as a historical article: " + clip(G.strip_wiki(G.drop_files(pg[3])), 500),
+                       [sid], "single", needs="A second dated source for the state of Bounty Hunter on 2011-05-23 (Wayback news, recording).")
+    kbase_facts(w, kb, key)
+    tally = collections.Counter()
+    emitted = set()
+    add_entities(w, ("npc", "loc", "obj"), prefixes, tally, extra_keys=set(extra))
+    n = add_handlers(w, prefixes, dirs, emitted, files_re=files_re)
+    if prefixes:
+        cache_misc(w, prefixes)
+    if not any(tally.values()) and not n:
+        w.fact("cache-none", "other", f"No cache npc, loc or obj key and no script matched {prefixes or '[]'}; the entities are not identifiable by name in the 647 cache.", [], "unknown",
+               needs="Find the keys in the cache or confirm it is not in 647.")
+        w.interaction("enter", "activity:" + key, "take part", "unknown", [], "unknown", impl_gap="no cache entities or scripts found for this activity",
+                      needs="How 2011 players took part (wiki page, Knowledge Base, recording).")
+        STATS["activity with no cache entities or scripts"] += 1
+    if dirs or n:
+        code_tally(w, prefixes, dirs or [])
+    write(w, key)
 
 
 def gen_random_events():
@@ -621,6 +683,10 @@ def gen_random_events():
                           impl_gap="no cache entity or script found; random events are not triggered by any handler yet",
                           needs="When and how 2011 started the event (wiki page, recording).")
             STATS["random event with no entities or scripts"] += 1
+        if key == "jekyll_and_hyde":
+            pg = G.wiki_page("Jekyll and Hyde")
+            w.fact("not-live", "timing", "Not live as a random event on 2011-05-23: it was retired by the 25 February 2009 random event rework; Dr Jekyll only wanders Varrock square afterwards.",
+                   [wiki_src(w, "wiki-jekyll-status", pg)], "single", needs="A second dated source (Update: Random Event Update and More, Wayback).")
         write(w, f"random_event_{key}")
     # overview
     w = new_writer("random-events-overview", "Random events (system)", "random_event", False)
@@ -961,6 +1027,9 @@ def main():
     for r in rows:
         k = gen_activity(r, pg)
         print("  activity", k, file=sys.stderr)
+    for cfg in EXTRA:
+        gen_extra(cfg)
+        print("  extra", cfg[0], file=sys.stderr)
     gen_random_events()
     gen_holidays()
     gen_tasks()
@@ -969,6 +1038,8 @@ def main():
     rev.mkdir(parents=True, exist_ok=True)
     lines = ["# REVIEW: activities", "",
              "Values taken from Void, OSRS or anything not from May 2011 (element, value, source, why). The activities generator takes none from Void/OSRS/289; the lines below are generator choices to confirm.", ""]
+    for t in ("Dominion Tower", "Flash Powder Factory", "Fight Kiln", "Sinkholes"):
+        REVIEW.append((t, "no spec file written", "wiki mirror has no page of this title on or before 2011-05-23", "not shown to exist by 2011-05-23; add a file if a 2011 source proves it did"))
     lines += [f"- {e}: {v} ({s}) - {why}" for e, v, s, why in REVIEW] or ["- none"]
     (rev / "activities.md").write_text("\n".join(lines) + "\n")
     print("impl_gap kinds:", file=sys.stderr)

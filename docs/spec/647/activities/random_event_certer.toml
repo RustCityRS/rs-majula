@@ -23,6 +23,51 @@ kind = "cache"
 ref = "npc:atfrem_elite_ore_certer"
 
 [[sources]]
+id = "cache-npc-macro_niles"
+kind = "cache"
+ref = "npc:macro_niles"
+
+[[sources]]
+id = "cache-npc-macro_miles"
+kind = "cache"
+ref = "npc:macro_miles"
+
+[[sources]]
+id = "cache-npc-macro_giles"
+kind = "cache"
+ref = "npc:macro_giles"
+
+[[sources]]
+id = "cache-npc-macro_niles_underwater"
+kind = "cache"
+ref = "npc:macro_niles_underwater"
+
+[[sources]]
+id = "cache-npc-macro_miles_underwater"
+kind = "cache"
+ref = "npc:macro_miles_underwater"
+
+[[sources]]
+id = "cache-npc-macro_giles_underwater"
+kind = "cache"
+ref = "npc:macro_giles_underwater"
+
+[[sources]]
+id = "cache-npc-macro_niles_sitting"
+kind = "cache"
+ref = "npc:macro_niles_sitting"
+
+[[sources]]
+id = "cache-npc-macro_miles_sitting"
+kind = "cache"
+ref = "npc:macro_miles_sitting"
+
+[[sources]]
+id = "cache-npc-macro_giles_sitting"
+kind = "cache"
+ref = "npc:macro_giles_sitting"
+
+[[sources]]
 id = "cache-loc-ame_update_certers_office_table"
 kind = "cache"
 ref = "loc:ame_update_certers_office_table"
@@ -189,6 +234,69 @@ id = "npc-atfrem_elite_ore_certer"
 section = "npcs"
 claim = "npc:atfrem_elite_ore_certer is 'Hallvar'; ops: op1 Talk-to; op3 Cert-ore."
 sources = ["cache-npc-atfrem_elite_ore_certer"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_niles"
+section = "npcs"
+claim = "npc:macro_niles is 'Niles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_niles"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_miles"
+section = "npcs"
+claim = "npc:macro_miles is 'Miles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_miles"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_giles"
+section = "npcs"
+claim = "npc:macro_giles is 'Giles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_giles"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_niles_underwater"
+section = "npcs"
+claim = "npc:macro_niles_underwater is 'Niles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_niles_underwater"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_miles_underwater"
+section = "npcs"
+claim = "npc:macro_miles_underwater is 'Miles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_miles_underwater"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_giles_underwater"
+section = "npcs"
+claim = "npc:macro_giles_underwater is 'Giles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_giles_underwater"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_niles_sitting"
+section = "npcs"
+claim = "npc:macro_niles_sitting is 'Niles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_niles_sitting"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_miles_sitting"
+section = "npcs"
+claim = "npc:macro_miles_sitting is 'Miles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_miles_sitting"]
+status = "settled"
+
+[[facts]]
+id = "npc-macro_giles_sitting"
+section = "npcs"
+claim = "npc:macro_giles_sitting is 'Giles'; ops: op1 Talk-to."
+sources = ["cache-npc-macro_giles_sitting"]
 status = "settled"
 
 [[facts]]
@@ -391,6 +499,96 @@ outcome = "unknown"
 status = "unknown"
 needs = "What 2011 did on Cert-ore of 'Hallvar' (wiki page, Knowledge Base, recording)."
 impl_gap = "no [opnpc3,atfrem_elite_ore_certer] handler, no [opnpc3,_None] category default and no [opnpc3,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_niles-opnpc1"
+element = "npc:macro_niles"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Niles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_niles] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_miles-opnpc1"
+element = "npc:macro_miles"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Miles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_miles] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_giles-opnpc1"
+element = "npc:macro_giles"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Giles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_giles] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_niles_underwater-opnpc1"
+element = "npc:macro_niles_underwater"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Niles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_niles_underwater] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_miles_underwater-opnpc1"
+element = "npc:macro_miles_underwater"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Miles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_miles_underwater] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_giles_underwater-opnpc1"
+element = "npc:macro_giles_underwater"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Giles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_giles_underwater] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_niles_sitting-opnpc1"
+element = "npc:macro_niles_sitting"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Niles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_niles_sitting] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_miles_sitting-opnpc1"
+element = "npc:macro_miles_sitting"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Miles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_miles_sitting] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
+sources = []
+
+[[interactions]]
+id = "npc-macro_giles_sitting-opnpc1"
+element = "npc:macro_giles_sitting"
+action = "opnpc1 Talk-to"
+outcome = "unknown"
+status = "unknown"
+needs = "What 2011 did on Talk-to of 'Giles' (wiki page, Knowledge Base, recording)."
+impl_gap = "no [opnpc1,macro_giles_sitting] handler, no [opnpc1,_None] category default and no [opnpc1,_] default"
 sources = []
 
 [[interactions]]
