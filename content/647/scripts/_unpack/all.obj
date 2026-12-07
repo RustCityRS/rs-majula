@@ -551,6 +551,8 @@ recol1d=2114
 name=Black candle
 cursor1=3,cursor_take
 desc=A spooky candle.
+category=light_source_unlit
+param=product,lit_black_candle
 
 // 39
 [bronze_arrowheads]
@@ -6798,6 +6800,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's empty!
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 457
 [scorpioncagea]
@@ -6813,6 +6817,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 458
 [scorpioncageab]
@@ -6828,6 +6834,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 459
 [scorpioncageac]
@@ -6843,6 +6851,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 460
 [scorpioncageb]
@@ -6858,6 +6868,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 461
 [scorpioncagebc]
@@ -6873,6 +6885,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 462
 [scorpioncagec]
@@ -6888,6 +6902,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 463
 [scorpioncagefull]
@@ -6903,6 +6919,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 3 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 464
 [macro_triffidfruit]
@@ -7903,7 +7921,7 @@ cursor1=3,cursor_take
 desc=Ew, it's a pile of bones.
 category=bones
 weight=300g
-param=bone_exp,45
+param=bone_exp,53
 param=grindable_ingredient_refined,ground_bat_bones
 param=grindable_ingredient_message,You grind the bones to a powder.
 
@@ -8884,6 +8902,8 @@ name=Unlit torch
 certlink=cert_torch_unlit
 cursor1=3,cursor_take
 desc=An unlit home-made torch.
+category=light_source_unlit
+param=product,torch_lit
 
 // 597
 [cert_torch_unlit]
@@ -24813,6 +24833,8 @@ wearpos=righthand
 param=param_0,equip_axe
 param=woodcutting_anim,human_woodcutting_iron_hatchet
 desc=A woodcutter's hatchet.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1350
 [cert_iron_axe]
@@ -29405,6 +29427,8 @@ womanwearoff=3,-11,6
 certlink=cert_sapphire
 cursor1=3,cursor_take
 desc=This looks valuable.
+// 289's ground-spawn respawn time (skill_crafting cut_gems.obj); no 2011 source says otherwise.
+respawnrate=1000
 
 // 1608
 [cert_sapphire]
@@ -29614,6 +29638,8 @@ certtemplate=template_for_cert
 
 // 1623
 [uncut_sapphire]
+// 289's ground-spawn respawn time (skill_crafting uncut_gems.obj); no 2011 source says otherwise.
+respawnrate=500
 cost=25
 model=model_2528
 2dxof=-5
@@ -29859,6 +29885,8 @@ certlink=cert_ruby_ring
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A valuable ring.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1642
 [cert_ruby_ring]
@@ -49536,6 +49564,8 @@ cursor2=4,cursor_firemaking
 desc=These logs are longer than normal.
 category=category_22
 weight=3lb
+param=levelrequire,1
+param=productexp,400
 
 // 2863
 [cert_achey_tree_logs]
@@ -55241,6 +55271,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones.
+category=bones
+param=bone_exp,160
 
 // 3180
 [mm_medium_ninja_monkey_bones]
@@ -55255,6 +55287,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are medium sized monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3181
 [mm_normal_gorilla_monkey_bones]
@@ -55268,6 +55302,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3182
 [mm_bearded_gorilla_monkey_bones]
@@ -55281,6 +55317,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,200
 
 // 3183
 [mm_normal_monkey_bones]
@@ -55296,6 +55334,8 @@ certlink=cert_mm_normal_monkey_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are small monkey bones.
+category=bones
+param=bone_exp,50
 
 // 3184
 [cert_mm_normal_monkey_bones]
@@ -55315,6 +55355,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3186
 [mm_large_zombie_monkey_bones]
@@ -55328,6 +55370,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are large monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3187
 [mm_skeleton_bones]
@@ -55343,6 +55387,8 @@ name=Bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=They seem to shake slightly... It might be a good idea to bury them.
+category=bones
+param=bone_exp,30
 
 // 3188
 [tbwt_cleaning_cloth]
@@ -77109,6 +77155,8 @@ param=param_771,12
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Not the genie sort.
+category=light_source_unlit
+param=product,oil_lamp_lit
 
 // 4523
 [cert_oil_lamp_unlit]
@@ -77194,6 +77242,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_lit
 
 // 4530
 [cert_candle_lantern_unlit]
@@ -77234,6 +77284,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_black_lit
 
 // 4533
 [cert_candle_lantern_black_unlit]
@@ -77296,6 +77348,8 @@ param=param_771,26
 param=param_1397,1
 cursor1=3,cursor_take
 desc=An unlit oil lantern.
+category=light_source_unlit
+param=product,oil_lantern_lit
 
 // 4538
 [cert_oil_lantern_unlit]
@@ -77416,6 +77470,8 @@ param=param_771,49
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A sturdy steel lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit
 
 // 4549
 [cert_bullseye_lantern_unlit]
@@ -79766,6 +79822,8 @@ name=Sapphire lantern
 cursor1=3,cursor_take
 tradeable=no
 desc=A bullseye lantern with a sapphire for a lens.
+category=light_source_unlit
+param=product,tog_sapphire_lantern_lit
 
 // 4702
 [tog_sapphire_lantern_lit]
@@ -81834,6 +81892,8 @@ certlink=cert_zogre_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=A pile of Zombie Ogre bones.
+category=bones
+param=bone_exp,225
 
 // 4813
 [cert_zogre_bones]
@@ -82169,6 +82229,8 @@ certlink=cert_zogre_ancestral_bones_fayg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,840
 
 // 4831
 [cert_zogre_ancestral_bones_fayg]
@@ -82193,6 +82255,8 @@ certlink=cert_zogre_ancestral_bones_raurg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,960
 
 // 4833
 [cert_zogre_ancestral_bones_raurg]
@@ -82217,6 +82281,8 @@ certlink=cert_zogre_ancestral_bones_ourg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,1400
 
 // 4835
 [cert_zogre_ancestral_bones_ourg]
@@ -86065,6 +86131,8 @@ cursor1=3,cursor_take
 desc=A helmet with an unlit lamp on it.
 wearpos=hat
 param=param_0,equip_helmet
+category=light_source_unlit
+param=product,cave_goblin_mining_helmet_lit
 
 // 5015
 [cert_cave_goblin_mining_helmet_unlit]
@@ -101249,6 +101317,7 @@ name=Oak roots
 certlink=cert_oak_roots
 cursor1=3,cursor_take
 desc=The roots of the Oak tree.
+param=crafting_spinning_struct,oak_roots
 
 // 6044
 [cert_oak_roots]
@@ -101270,6 +101339,7 @@ name=Willow roots
 certlink=cert_willow_roots
 cursor1=3,cursor_take
 desc=The roots of the Willow tree.
+param=crafting_spinning_struct,willow_roots
 
 // 6046
 [cert_willow_roots]
@@ -101291,6 +101361,7 @@ name=Maple roots
 certlink=cert_maple_roots
 cursor1=3,cursor_take
 desc=The roots of the Maple tree.
+param=crafting_spinning_struct,maple_roots
 
 // 6048
 [cert_maple_roots]
@@ -101312,6 +101383,7 @@ name=Yew roots
 certlink=cert_yew_roots
 cursor1=3,cursor_take
 desc=The roots of the Yew tree.
+param=crafting_spinning_struct,yew_roots
 
 // 6050
 [cert_yew_roots]
@@ -101333,6 +101405,7 @@ name=Magic roots
 certlink=cert_magic_roots
 cursor1=3,cursor_take
 desc=The roots of the Magic tree.
+param=crafting_spinning_struct,magic_roots
 
 // 6052
 [cert_magic_roots]
@@ -105774,6 +105847,9 @@ certlink=cert_mahogany_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut mahogany logs.
+category=category_22
+param=levelrequire,50
+param=productexp,1575
 
 // 6333
 [teak_logs]
@@ -105798,6 +105874,9 @@ certlink=cert_teak_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut teak logs.
+category=category_22
+param=levelrequire,35
+param=productexp,1050
 
 // 6334
 [cert_teak_logs]
@@ -112168,6 +112247,8 @@ certlink=cert_dagannoth_king_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These would feed a dogfish for months!
+category=bones
+param=bone_exp,1250
 
 // 6730
 [cert_dagannoth_king_bones]
@@ -113636,6 +113717,8 @@ certlink=cert_wyvern_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Bones of a large flying creature.
+category=bones
+param=bone_exp,500
 
 // 6813
 [cert_granite_legs]
@@ -116835,6 +116918,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A lantern to aid attacking Harpie bugs.
 wearpos=lefthand
+category=light_source_unlit
+param=product,slayer_buglan_on
 
 // 7052
 [cert_slayer_buglan_off]
@@ -122029,6 +122114,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7405
 [green_logs]
@@ -122055,6 +122143,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7406
 [blue_logs]
@@ -122081,6 +122172,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7407
 [cert_dragon_2h_sword]
@@ -147524,6 +147618,8 @@ param=param_1397,1
 cursor1=3,cursor_take
 tradeable=no
 desc=A mystical lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit_lunar_quest
 
 // 9065
 [bullseye_lantern_lit_lunar_quest]
@@ -155557,6 +155653,7 @@ name=Sinew
 certlink=cert_xbows_sinew
 cursor1=3,cursor_take
 desc=I can use this to make a crossbow string.
+param=crafting_spinning_struct,xbows_sinew
 
 // 9437
 [cert_xbows_sinew]
@@ -170271,6 +170368,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical-covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10329
 [trail_logs_purple]
@@ -170292,6 +170392,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical- covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10330
 [trail_ranger_torso]
@@ -179144,6 +179247,9 @@ certlink=cert_arctic_pine_log
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Log cut from an arctic pine.
+category=category_22
+param=levelrequire,42
+param=productexp,1250
 
 // 10811
 [cert_arctic_pine_log]
@@ -179187,6 +179293,7 @@ name=Hair
 certlink=cert_yak_hair
 cursor1=3,cursor_take
 desc=I can spin this into rope.
+param=crafting_spinning_struct,yak_hair
 
 // 10815
 [cert_yak_hair]
@@ -181810,6 +181917,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10977
 [dorgesh_construction_bone_curved]
@@ -181825,6 +181934,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A curved Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10978
 [dorgesh_swamp_weed]
@@ -206741,6 +206852,9 @@ certlink=cert_eucalyptus_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Logs cut from a eucalyptus tree.
+category=category_22
+param=levelrequire,58
+param=productexp,1935
 
 // 12582
 [cert_eucalyptus_logs]
@@ -243356,6 +243470,8 @@ certlink=cert_ourg_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=The bones of a mighty ourg.
+category=bones
+param=bone_exp,1400
 
 // 14794
 [cert_ourg_bones]
@@ -253421,6 +253537,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=Bones are for burying.
+category=bones
+param=bone_exp,2000
 
 // 15411
 [cookrange_manual]
@@ -314360,6 +314478,8 @@ certlink=cert_frost_dragon_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Hmm. I doubt a dog would enjoy eating these.
+category=bones
+param=bone_exp,1800
 
 // 18833
 [cert_frost_dragon_bones]

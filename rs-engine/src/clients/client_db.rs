@@ -257,6 +257,8 @@ pub enum AuthResult {
         last_login_ip: Option<Ipv4Addr>,
         member: bool,
         jcoins: i32,
+        /// The account's email status, as the lobby sends it (0-4).
+        email_status: u8,
         played: Vec<PlayedSession>,
     },
     InvalidCredentials,
@@ -1498,6 +1500,7 @@ pub async fn authenticate(
                 .map(Ipv4Addr::from),
             member: creds.member,
             jcoins: creds.jcoins,
+            email_status: creds.email_status.clamp(0, 255) as u8,
             played,
         });
     }
@@ -1570,6 +1573,8 @@ pub async fn authenticate(
         last_login_ip: None,
         member: false,
         jcoins: 0,
+        // A new account has no email address yet: unregistered.
+        email_status: 0,
         played: Vec::new(),
     })
 }

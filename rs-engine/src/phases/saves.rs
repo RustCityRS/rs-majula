@@ -131,6 +131,7 @@ impl Engine {
                                 played,
                                 member,
                                 jcoins,
+                                email_status,
                                 last_login_ip,
                                 ..
                             } => {
@@ -159,9 +160,10 @@ impl Engine {
                                 #[cfg(since_647)]
                                 {
                                     self.pending_logins[idx].jcoins = jcoins;
+                                    self.pending_logins[idx].email_status = email_status;
                                 }
                                 #[cfg(before_647)]
-                                let _ = jcoins;
+                                let _ = (jcoins, email_status);
                                 #[cfg(since_530)]
                                 {
                                     self.pending_logins[idx].last_login_ip = last_login_ip;
