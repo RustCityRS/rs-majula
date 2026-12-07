@@ -71,8 +71,36 @@ def _gen_api():
     return re.search(r'^API = "([^"]+)"', src, re.M).group(1)
 
 
+def wayback_text(url):
+    """Visible text of an archived page, fetched raw (the id_ form, no Wayback toolbar) and cached."""
+    import hashlib, html, time
+    f = WIKI_CACHE / f"wayback-{hashlib.sha1(url.encode()).hexdigest()[:16]}.txt"
+    if f.is_file():
+        return f.read_text()
+    raw_url = re.sub(r"(web\.archive\.org/web/\d+)(?:[a-z]{2}_)?/", r"\1id_/", url)
+    for wait in (0, 5, 20):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(raw_url, headers={"User-Agent": "majula-spec-check"})
+            body = urllib.request.urlopen(req, timeout=60).read().decode("latin-1", "replace")
+            break
+        except OSError:
+            body = None
+    if body is None:
+        return None
+    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", body)
+    body = re.sub(r"(?i)<br\s*/?>|</(p|div|li|tr|h\d|td|table|ul|ol)>", "\n", body)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    text = "\n".join(" ".join(l.split()) for l in text.splitlines() if l.strip())
+    WIKI_CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    return text
+
+
 def source_text(s):
     ref = s.get("ref", "")
+    if s.get("kind") == "wayback" and "web.archive.org/web/" in s.get("url", ""):
+        return wayback_text(s["url"])
     if s.get("kind") == "wiki":
         m = re.search(r"revid (\d+)", ref)
         return wiki_text(m.group(1)) if m else None
@@ -141,7 +169,7 @@ def load_checks(spec):
 def main():
     args = sys.argv[1:]
     if not args or args[0].startswith("-"):
-        print(__doc__, file=sys.stderr)
+        sys.stderr.write(__doc__)
         return 1
     spec = pathlib.Path(args[0])
     n = int(args[args.index("--n") + 1]) if "--n" in args else 10
@@ -207,6 +235,12 @@ def main():
                 dump.mkdir(parents=True, exist_ok=True)
                 (dump / f"wiki-{rid}.txt").write_text(text)
                 print(f"    full text (raw wikitext): {dump / f'wiki-{rid}.txt'}")
+            if dump and text and s.get("kind") == "wayback":
+                stamp = re.search(r"/web/(\d+)", s["url"]).group(1)
+                name = f"wayback-{stamp}-{re.sub(r'[^A-Za-z0-9]+', '_', s['url'].rsplit('/', 1)[-1])[:40]}.txt"
+                dump.mkdir(parents=True, exist_ok=True)
+                (dump / name).write_text(text)
+                print(f"    full text (page text): {dump / name}")
             if text:
                 key = e["id"].split("-", 1)[-1]  # wiki-items, req-members -> infobox |items= / |members=
                 box = [(i + 1, l.strip()[:300]) for i, l in enumerate(text.splitlines()) if re.match(rf"\|\s*{re.escape(key)}\s*=", l)]
