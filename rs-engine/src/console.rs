@@ -2,6 +2,7 @@ use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::clients::client_db::{DbRequest, LoadResult, SaveOutcome};
 use crate::core::Engine;
 use crate::save::{PlayerProfile, PlayerProfileInv, inv_vars};
+use rs_entity::build::STAT_COUNT;
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::CacheStore;
@@ -101,9 +102,33 @@ pub struct ItemForms {
 /// The inventories always listed, even empty, for items to be given into.
 const LISTED_INVS: [&str; 3] = ["inv", "worn", "bank"];
 
-/// The stats players have (the two unused slots left out).
+/// The name of a stat [`PlayerStat`] doesn't name, from 530 on: Slayer and
+/// Farming (289's two unused slots) and the four after Runecraft (`stat.pack`
+/// in `content/530`, `647` and `742`: slayer, farming, hunter, construction,
+/// animallore, rand). Dungeoneering (`rand`) came out on 12 April 2010 (2011
+/// wiki, Dungeoneering, revid 529724), after 530, so only from 647.
+#[cfg(since_530)]
+fn later_stat_name(id: u8) -> Option<&'static str> {
+    match id {
+        18 => Some("Slayer"),
+        19 => Some("Farming"),
+        21 => Some("Hunter"),
+        22 => Some("Construction"),
+        23 => Some("Summoning"),
+        #[cfg(since_647)]
+        24 => Some("Dungeoneering"),
+        _ => None,
+    }
+}
+
+/// The stats players have in this revision: 21 before 530 (its two unused
+/// slots left out), 25 from 530, as `STAT_COUNT` has the save and the player.
 fn stats() -> impl Iterator<Item = (u8, String)> {
-    (0..21u8).filter_map(|id| {
+    (0..STAT_COUNT as u8).filter_map(|id| {
+        #[cfg(since_530)]
+        if let Some(name) = later_stat_name(id) {
+            return Some((id, name.to_owned()));
+        }
         let stat = PlayerStat::try_from(id).ok()?;
         let name = format!("{stat:?}");
         (!name.starts_with("Stat")).then_some((id, name))
@@ -772,4 +797,44 @@ fn teleport(active: &mut ActivePlayer, x: u16, z: u16, level: u8) -> Result<(), 
     active.unset_map_flag();
     active.tele_jump(CoordGrid::new(x, level, z));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[cfg(before_530)]
+    fn names() -> Vec<String> {
+        stats().map(|(_, name)| name).collect()
+    }
+
+    #[cfg(before_530)]
+    #[test]
+    fn rev_289_has_its_19_stats_and_refuses_the_rest() {
+        assert_eq!(stats().count(), 19);
+        assert_eq!(stat_name(20).as_deref(), Ok("Runecraft"));
+        assert!(!names().iter().any(|n| n.starts_with("Stat")));
+        for stat in [18, 19, 21, 22, 23, 24, 25] {
+            assert_eq!(stat_name(stat), Err(format!("There's no stat {stat}.")));
+        }
+    }
+
+    #[cfg(since_530)]
+    #[test]
+    fn from_rev_530_the_released_stats_are_named() {
+        // The client keeps 25 slots; Dungeoneering (24) is listed from 647.
+        assert_eq!(STAT_COUNT, 25);
+        assert_eq!(stats().count(), if cfg!(since_647) { 25 } else { 24 });
+        assert_eq!(stat_name(18).as_deref(), Ok("Slayer"));
+        assert_eq!(stat_name(19).as_deref(), Ok("Farming"));
+        assert_eq!(stat_name(20).as_deref(), Ok("Runecraft"));
+        assert_eq!(stat_name(21).as_deref(), Ok("Hunter"));
+        assert_eq!(stat_name(22).as_deref(), Ok("Construction"));
+        assert_eq!(stat_name(23).as_deref(), Ok("Summoning"));
+        #[cfg(since_647)]
+        assert_eq!(stat_name(24).as_deref(), Ok("Dungeoneering"));
+        #[cfg(before_647)]
+        assert_eq!(stat_name(24), Err("There's no stat 24.".to_owned()));
+        assert_eq!(stat_name(25), Err("There's no stat 25.".to_owned()));
+    }
 }
