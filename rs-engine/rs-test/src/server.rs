@@ -149,6 +149,19 @@ pub fn subs(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
     })
 }
 
+/// Every SET_PLAYER_OP as (op, text, primary): the options other players'
+/// menus offer. "null" clears the op, as the client reads it.
+#[cfg(all(since_647, before_742))]
+pub fn player_ops(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, String, u8)> {
+    read(packets, ServerProt::SetPlayerOp, |b| {
+        let _ = b.g2_alt2();
+        let primary = b.g1_alt3();
+        let value = b.gjstr(STRING_TERMINATOR);
+        let op = b.g1_alt3();
+        (op, value, primary)
+    })
+}
+
 /// Every IF_OPENSUB as (interface, com, type): 0 modal, 1 overlay, 3 a sub
 /// that closes with the interface it is in.
 #[cfg(all(since_647, before_742))]

@@ -1,0 +1,20 @@
+// 289's wilderness.rs2 (wilderness_enter, wilderness_exit), run by the engine
+// when the player's tile crosses the Wilderness's edge (rs-engine
+// ActivePlayer::refresh_pvp_appearance) instead of 289's per-square [mapzone] hooks:
+// the engine's own Wilderness (the same box as the wilderness_zones table) is what the
+// PvP range of the appearance follows, and a hook per square missed the squares 2011's
+// map added (the Forinthry Dungeon among them).
+//
+// 2011's client draws the level in the cache's own overlay, interface 381 (its text
+// counts the level from the player's height, clientscript 54 wilderness_level_update),
+// above 289's separate overlays for the surface and the caves. 2011 offers "Attack" on a
+// player only where the server sets it: the Wilderness Guide (2011 wiki, rev 561461,
+// 2011-05-17) and the Wilderness page (rev 561410) have players "attack" each other there
+// from 1 February 2011.
+[queue,wilderness_enter]
+if_openoverlay(wilderness_overlay);
+set_player_op("Attack", 2, ^false);
+
+[queue,wilderness_exit]
+if_openoverlay(null);
+set_player_op(null, 2, ^false);
