@@ -783,11 +783,11 @@ fn open_exchange(
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.is_member = member;
     for (slot, &(obj, count)) in held.iter().enumerate() {
-        player.invs.get_mut(&backpack).unwrap().set(
-            slot as u16,
-            rs_ver::TypeId::new(obj),
-            count as u32,
-        );
+        player
+            .invs
+            .get_mut(&backpack)
+            .unwrap()
+            .set(slot as u16, rs_ver::TypeId::new(obj), count as u32);
     }
     op_npc(engine, &mut client, "grand_exchange_clerk", 3);
     assert!(

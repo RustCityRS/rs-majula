@@ -82,6 +82,8 @@ pub struct PendingLogin {
     pub member: bool,
     #[cfg(since_647)]
     pub jcoins: i32,
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub claim_sent: bool,
@@ -98,6 +100,8 @@ pub struct LoginAccount {
     pub member: bool,
     #[cfg(since_647)]
     pub jcoins: i32,
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub chat_filters: Option<[u8; 3]>,
@@ -381,6 +385,10 @@ impl Engine {
         active.player.staff_mod_level = account.staff_mod_level;
         active.muted_until = account.muted_until;
         active.unread_messages = account.unread_messages;
+        #[cfg(since_647)]
+        {
+            active.email_status = account.email_status;
+        }
         active.player.is_member = account.member || self.members;
         #[cfg(since_530)]
         {
@@ -516,6 +524,12 @@ impl Engine {
 
         if let (Some(session), Some(tx)) = (session, &self.ether_tx) {
             session.login(tx);
+        }
+        #[cfg(all(since_647, before_742))]
+        if let Some(db) = &self.db_tx {
+            let _ = db.send(DbRequest::LoadClan {
+                user37: uid.username37(),
+            });
         }
 
         let result = self.run_script_by_trigger(
@@ -916,6 +930,8 @@ impl Engine {
                 member: pending.member,
                 #[cfg(since_647)]
                 jcoins: pending.jcoins,
+                #[cfg(since_647)]
+                email_status: pending.email_status,
                 #[cfg(since_530)]
                 last_login_ip: pending.last_login_ip,
                 chat_filters: pending.chat_filters,

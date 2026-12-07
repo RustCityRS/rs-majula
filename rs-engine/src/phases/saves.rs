@@ -147,6 +147,7 @@ impl Engine {
                                 played,
                                 member,
                                 jcoins,
+                                email_status,
                                 last_login_ip,
                                 ..
                             } => {
@@ -175,9 +176,10 @@ impl Engine {
                                 #[cfg(since_647)]
                                 {
                                     self.pending_logins[idx].jcoins = jcoins;
+                                    self.pending_logins[idx].email_status = email_status;
                                 }
                                 #[cfg(before_647)]
-                                let _ = jcoins;
+                                let _ = (jcoins, email_status);
                                 #[cfg(since_530)]
                                 {
                                     self.pending_logins[idx].last_login_ip = last_login_ip;
@@ -327,6 +329,14 @@ impl Engine {
                     name,
                     result,
                 } => self.apply_display_name_result(user37, name, result),
+                #[cfg(all(since_647, before_742))]
+                DbResponse::Clan { user37, clan } => {
+                    if let Some(pid) = self.find_pid_by_user37(user37)
+                        && let Some(active) = self.player_list.get_mut(pid)
+                    {
+                        crate::social::set_clan_settings(active, clan.as_deref());
+                    }
+                }
                 #[cfg(since_647)]
                 DbResponse::MoreSuggestions {
                     user37,
