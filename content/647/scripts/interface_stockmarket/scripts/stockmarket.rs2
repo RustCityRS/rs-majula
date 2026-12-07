@@ -18,16 +18,34 @@
 %varplayer_1113 = -1;
 ~stockmarket_transmit_collect(stockmarket:offersummary0, stockmarket:offersummary1, stockmarket:offersummary2, stockmarket:offersummary3, stockmarket:offersummary4, stockmarket:offersummary5);
 if_openmain(stockmarket);
+// The cache shows the box "Warning: You're trying to sell an item for far
+// less than its guide price!" (stockmarket:warning_layer) over the sell page
+// from the start. It shows only when Confirm triggers it
+// (stockmarket_offers.rs2), so it is hidden each time the exchange opens.
+~stockmarket_unwarn;
+// An offer page's two box spaces: their options are the client's
+// (proc 593, sm_updaterunninglayer); stockmarket_collect.rs2.
+if_setevents(stockmarket:offercollect_a, -1, -1, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+if_setevents(stockmarket:offercollect_b, -1, -1, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
 
 [label,stockcollect_open]
 // 2011's collection box draws each offer's box from its inv
 // (clientscript 654, stockcollect_onload; proc 4114, stockcollect_refresh).
 ~stockmarket_transmit_collect(stockcollect:offerbutton0, stockcollect:offerbutton1, stockcollect:offerbutton2, stockcollect:offerbutton3, stockcollect:offerbutton4, stockcollect:offerbutton5);
-// 2010-11's title is "Grand Exchange - Collection Box" (07PHniIaNZc @ 108,
-// 2011-01-20; M4Sl3DsTtio @ 244, 2010-05-20); the cache's is " Collection
-// Box", and no clientscript sets it.
-if_settext(stockcollect:title, "Grand Exchange - Collection Box");
+// Its title is the cache's own, " Collection Box": "Collection Box" in
+// May 2011 (3ussM7P1j00 @ 398.2, 2011-05-13; 1TgCfiATbLE @ 72, 2011-06-21).
+// Before the exchange's update of 1 February 2011 it was "Grand Exchange -
+// Collection Box" (07PHniIaNZc @ 108, 2011-01-20; M4Sl3DsTtio @ 244,
+// 2010-05-20).
 if_openmain(stockcollect);
+// Each offer's two spaces, the sub-components 0 and 2 the client makes in
+// its stockcollect:offersummary (proc 662); stockmarket_collect.rs2.
+~stockcollect_events(stockcollect:offersummary0);
+~stockcollect_events(stockcollect:offersummary1);
+~stockcollect_events(stockcollect:offersummary2);
+~stockcollect_events(stockcollect:offersummary3);
+~stockcollect_events(stockcollect:offersummary4);
+~stockcollect_events(stockcollect:offersummary5);
 
 [label,exchange_history_open]
 // 2011's history lists the player's last five trades under "Offer type",
@@ -62,3 +80,6 @@ inv_transmit(stockmarket_collect2, $com2);
 inv_transmit(stockmarket_collect3, $com3);
 inv_transmit(stockmarket_collect4, $com4);
 inv_transmit(stockmarket_collect5, $com5);
+
+[proc,stockcollect_events](component $com)
+if_setevents($com, 0, 2, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);

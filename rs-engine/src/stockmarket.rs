@@ -453,7 +453,9 @@ impl Engine {
     }
 
     /// Copies this tick's changes to the collection boxes of the player in
-    /// slot `pid` back to their slots, to be saved on the next tick.
+    /// slot `pid` back to their slots, to be saved on the next tick. A
+    /// finished offer whose box is now empty is cleared, and its slot sent
+    /// empty.
     pub(crate) fn stockmarket_sync(&mut self, pid: u16) {
         let invs = collect_invs(self.cache);
         let Some(active) = self.player_list.get_mut(pid) else {
@@ -466,7 +468,16 @@ impl Engine {
         if active.player.bot || !changed {
             return;
         }
-        let now = active.stockmarket_now(invs);
+        let mut now = active.stockmarket_now(invs);
+        for (i, slot) in now.iter_mut().enumerate() {
+            // A finished offer whose box has been emptied is gone: the box
+            // shows "Empty" again (2011: 2uLy7NXh9aU @ 17-22, 2011-02-24).
+            let finished = slot.offer.is_some_and(|o| o.state & 7 == status::FINISHED);
+            if finished && slot.collect.iter().all(Option::is_none) {
+                *slot = StockSlot::default();
+                active.write(slot.packet(i as u8));
+            }
+        }
         if now != active.stockmarket {
             active.stockmarket = now;
             active.stockmarket_save = true;
