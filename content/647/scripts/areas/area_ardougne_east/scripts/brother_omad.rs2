@@ -1,0 +1,172 @@
+// Brother Omad (cache 786 npc 279 brother_omad), 289's brother_omad.rs2 with 2011's talk. Sources:
+// - A: YouTube AAdiBcBmy8E (uploaded 2011-07-20): the whole quest, read box by box.
+// - O: YouTube Oclqj8AAjKE (uploaded 2010-09-04): the same talk as A, and the "Why would they
+//   steal a kid's blanket?" branch A does not take. As O is older than 647 (May 2011) and A newer,
+//   and both say the same, these are 647's lines.
+// - B: YouTube 6Isl4PuYzeo (2011-06-12) and C: YouTube 3mf7axw-5Cc (2011-07-10): the same path.
+// - W: the 2011 wiki mirror, Brother Omad rev 523736 (2011-05-18): "After the quest is over, you
+//   can talk to Brother Omad again and party even more."
+// Lines no recording shows are 289's, each marked "no 2011 source".
+
+[opnpc1,brother_omad]
+switch_int (%drunkmonkquest) {
+    case ^drunkmonk_not_started : @omad_whats_wrong;
+    case ^drunkmonk_spoken_to_omad : @omad_have_blanket;
+    case ^drunkmonk_retrieved_blanket : @omad_organize_party;
+    case ^drunkmonk_looking_cedric,^drunkmonk_finding_water : @omad_need_wine;
+    case ^drunkmonk_given_water,^drunkmonk_fixing_cart : @omad_hello_again;
+    case ^drunkmonk_fixed_cart : @omad_party;
+    case ^drunkmonk_complete : @omad_postparty;
+}
+
+[label,omad_whats_wrong]
+// A 149-158s, O 45-52s.
+~chatplayer("<p,quiz>Hello there. What's wrong?");
+~chatnpc("<p,sad>*yawn*...oh, hello...*yawn* I'm sorry! I'm just so tired! I haven't slept in a week!");
+switch_int (~p_choice2("Why can't you sleep?", 1, "Sorry, I'm too busy to hear your problems!", 2)) {
+    case 1 : @omad_why;
+    // No 2011 source for what follows the option: kept as 289 (the player's line only).
+    case 2 : ~chatplayer("<p,angry>Sorry, I'm too busy to hear your problems!");
+}
+
+[label,omad_why]
+// A 158-170s.
+~chatplayer("<p,quiz>Why can't you sleep?");
+~chatnpc("<p,sad>It's Brother Androe's son, with his constant 'Waaaaaah! Waaaaaaaaah!' Androe said it's natural, but it's so annoying!");
+~chatplayer("<p,happy>I suppose that's what kids do.");
+~chatnpc("<p,sad>He was fine, up until last week! Thieves broke in! They stole his favourite sleeping blanket!");
+~chatnpc("<p,sad>Now he won't rest until it's returned... ...and that means neither can I!");
+// A 170s, O 63s.
+switch_int (~p_choice3("Why would they steal a kid's blanket?", 1, "Can I help at all?", 2, "Good luck finding the blanket.", 3)) {
+    case 1 : @omad_why_steal;
+    case 2 : @omad_help;
+    case 3 : @omad_good_luck;
+}
+
+[label,omad_why_steal]
+// O 68-73s: then the menu again, without this option.
+~chatplayer("<p,quiz>Why would they steal a kid's blanket?");
+~chatnpc("<p,neutral>Who knows? Young scallywags! You'll find hundreds of people in the city marketplace, pilfering from the stalls while the owners' backs are turned.");
+switch_int (~p_choice2("Can I help at all?", 1, "Good luck finding the blanket.", 2)) {
+    case 1 : @omad_help;
+    case 2 : @omad_good_luck;
+}
+
+[label,omad_good_luck]
+// No 2011 source for what follows the option: the player's line only, as 289's "I'm sorry to
+// hear that! I hope you find his blanket.", which this option replaces.
+~chatplayer("<p,neutral>Good luck finding the blanket.");
+
+[label,omad_help]
+// A 175-185s, O 75-86s.
+~chatplayer("<p,quiz>Can I help at all?");
+~chatnpc("<p,neutral>Would you? We won't be able to help you as we are peaceful men but we would be grateful for your help!");
+~chatplayer("<p,quiz>Do you know where the thieves went?");
+%drunkmonkquest = ^drunkmonk_spoken_to_omad;
+settimer(blanket_ladder, 1);
+~send_quest_progress(^questlist_drunkmonk, %drunkmonkquest, ^drunkmonk_complete);
+~chatnpc("<p,neutral>They hide in a secret cave near the battlefield to the west. It's hidden under a ring of stones.");
+~chatnpc("<p,neutral>Please, bring back the blanket!");
+
+[label,omad_have_blanket]
+// A 304-318s, O 162-176s.
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,sad>*yawn*...oh, hello again...*yawn*");
+~chatnpc("<p,sad>Please tell me you have the blanket.");
+if (inv_total(inv, childs_blanket) >= 1) {
+    ~chatplayer("<p,happy>Yes! I've recovered it from the clutches of the evil thieves!");
+    inv_del(inv, childs_blanket, 1);
+    ~objbox(childs_blanket, "You hand the monk the child's blanket.", 250, 0, divide(^objbox_height, 2));
+    %drunkmonkquest = ^drunkmonk_retrieved_blanket;
+    ~chatnpc("<p,happy>Really, that's excellent, well done! Maybe now I'll be able to get some sleep.");
+    switch_int (~p_choice2("Is there anything else I can help with?", 1, "Farewell!", 2)) {
+        case 1 :
+            ~chatplayer("<p,quiz>Is there anything else I can help with?");
+            ~chatnpc("<p,happy>I'm glad you asked, you see there's this party...");
+            @omad_what_party;
+        // No 2011 source for what follows the option: the player's line only.
+        case 2 : ~chatplayer("<p,neutral>Farewell!");
+    }
+    return;
+}
+// No 2011 source (every recording brings the blanket): 289's.
+~chatplayer("<p,sad>I'm afraid not.");
+~chatnpc("<p,sad>I need some sleep!");
+
+[label,omad_organize_party]
+// After "Farewell!": no 2011 source for these two lines (289's), then 2011's party talk.
+~chatplayer("<p,neutral>Hello, how are you?");
+~chatnpc("<p,happy>Much better now I'm sleeping well! Now I can organise the party.");
+@omad_what_party;
+
+[label,omad_what_party]
+// A 323-337s, O 179-191s.
+~chatplayer("<p,happy>Ooh! What party?");
+~chatnpc("<p,happy>Brother Androe's son's birthday party. He's going to be one year old!");
+~chatplayer("<p,happy>That's sweet!");
+~chatnpc("<p,happy>It's also a great excuse for a drink!");
+~chatnpc("<p,neutral>We just need Brother Cedric to return with the wine.");
+def_int $option = ~p_choice2("Who's Brother Cedric?", 1, "Enjoy it! I'll see you soon!", 2);
+if ($option = 1) {
+    // A 337-348s, O 191-200s.
+    ~chatplayer("<p,quiz>Who's Brother Cedric?");
+    ~chatnpc("<p,neutral>Cedric is a member of the order too. We sent him out three days ago to collect wine. But he didn't return!");
+    ~chatnpc("<p,angry>He most probably got drunk and lost in the forest!");
+    ~chatnpc("<p,quiz>I don't suppose you could look for him?");
+    @multi3("I've no time for that, sorry.", omad_no_time, "Where should I look?", omad_where_look, "Can I come to the party?", omad_come);
+}
+// No 2011 source for the reply: 289's.
+~chatplayer("<p,happy>Enjoy it! I'll see you soon!");
+~chatnpc("<p,neutral>Take care traveller.");
+
+[label,omad_no_time]
+// No 2011 source for the reply: 289's.
+~chatplayer("<p,neutral>I've no time for that, sorry.");
+~chatnpc("<p,sad>Okay traveller, take care.");
+
+[label,omad_where_look]
+// A 350-356s, O 204-210s.
+~chatplayer("<p,quiz>Where should I look?");
+~chatnpc("<p,happy>Oh, he won't be far. He might've taken a wrong turn between here and Ardougne.");
+~chatplayer("<p,neutral>Ok, I'll go and find him.");
+%drunkmonkquest = ^drunkmonk_looking_cedric;
+
+[label,omad_come]
+// No 2011 source for the reply: 289's.
+~chatplayer("<p,happy>Can I come to the party?");
+~chatnpc("<p,neutral>Of course, but we need the wine first.");
+
+[label,omad_need_wine]
+// No 2011 source (no recording speaks to Omad at these stages): 289's.
+~chatplayer("<p,neutral>Hello brother Omad.");
+if (%drunkmonkquest = ^drunkmonk_looking_cedric) {
+    ~chatnpc("<p,neutral>Hello adventurer, have you found Brother Cedric?");
+    ~chatplayer("<p,neutral>Not yet.");
+    ~chatnpc("<p,sad>Well, keep looking, we need that wine!");
+} else if (%drunkmonkquest = ^drunkmonk_finding_water) {
+    ~chatnpc("<p,sad>Hello adventurer, have you found Brother Cedric?");
+    ~chatplayer("<p,happy>Yes I've seen him, he's a bit drunk!");
+    ~chatnpc("<p,happy>Well, try your best to get him back here!");
+}
+
+[label,omad_hello_again]
+// No 2011 source (no recording speaks to Omad at these stages): 289's.
+~chatplayer("<p,neutral>Hello again brother Omad.");
+~chatnpc("<p,quiz>Hello adventurer, where's Brother Cedric?");
+~chatplayer("<p,neutral>He's having a bit of trouble with his cart.");
+~chatnpc("<p,sad>Hmmm! Maybe you could help?");
+
+[label,omad_party]
+// A 480-487s, O 357-363s, B 141s: 289's "Take these Rune Stones", its law rune box and the two
+// lines after it are gone; the party starts as the last box closes and the runes come with the
+// scroll (A 498s: the law runes are in the backpack under it).
+~chatplayer("<p,happy>Hi Omad, Brother Cedric is on his way!");
+~chatnpc("<p,happy>Good! Good! Now we can party!");
+~chatnpc("<p,happy>I have little to repay you with, but I'd like to offer you some rune stones. But first, let's party!");
+@drunkmonk_party(true);
+
+[label,omad_postparty]
+// W: talking to him after the quest starts another party. A 2011-08-27 recording (YouTube
+// _2BUxWBfMOw, 10-17s) clicks Talk-to on him in it and no dialogue box opens: 289's line
+// ("Dum dee do la la! *hiccup* That was some party!") is gone.
+@drunkmonk_party(false);
