@@ -874,6 +874,16 @@ impl ActivePlayer {
             self.player.refresh_modal = false;
         }
 
+        // Subs a script mounted inside a modal go out after the modal.
+        #[cfg(all(since_647, before_742))]
+        for (sub, parent) in take(&mut self.player.pending_subs) {
+            let iface = (parent as u32 >> 16) as u16;
+            if self.player.modal_main == Some(iface) || self.player.modal_chat == Some(iface) {
+                let kind = self.player.sub_kind(parent);
+                self.if_open_sub(sub, parent, kind);
+            }
+        }
+
         // A full-screen toplevel lasts as long as its interface: once the
         // main modal has closed for the tick, the gameframe comes back.
         #[cfg(since_530)]
@@ -2489,6 +2499,8 @@ impl ActivePlayer {
     /// component hash.
     #[cfg(since_530)]
     pub fn if_close_sub(&mut self, com: i32) {
+        #[cfg(all(since_647, before_742))]
+        self.player.pending_subs.retain(|&(_, p)| p != com);
         self.player.subs.closed(com);
         self.write(IfClosesub {
             com,

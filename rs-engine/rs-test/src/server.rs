@@ -162,6 +162,16 @@ pub fn player_ops(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, String, u8)> {
     })
 }
 
+/// Every IF_OPENSUB as (interface, com, type): 0 modal, 1 overlay, 3 a sub
+/// that closes with the interface it is in.
+#[cfg(all(since_647, before_742))]
+pub fn sub_kinds(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32, u8)> {
+    read(packets, ServerProt::IfOpensub, |b| {
+        let (sub, com, kind) = (b.g2_alt3(), b.g4_alt3(), b.g1_alt1());
+        (sub, com, kind)
+    })
+}
+
 /// Every IF_CLOSESUB's parent com.
 pub fn closes(packets: &[(u16, Vec<u8>)]) -> Vec<i32> {
     read(packets, ServerProt::IfClosesub, |b| {
