@@ -254,9 +254,11 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
             .expect("death");
         let mut varp = 0;
         let mut subs = Vec::new();
+        let mut minimap = Vec::new();
         for _ in 0..10 {
             engine.cycle();
             let packets = client.packets();
+            minimap.extend(server::minimap_states(&packets));
             ui.read(&packets);
             subs.extend(server::subs(&packets));
             varp_1747(&packets, &mut varp);
@@ -266,6 +268,8 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
                 .any(|(iface, _)| *iface == rs_test::names::iface("deathkeep_select")),
             "the death opened the screen; subs {subs:?}"
         );
+        // SWAtOlftPmM, 25-35s: the minimap is black while the screen is open.
+        assert_eq!(minimap.last(), Some(&2), "the minimap is blacked out; {minimap:?}");
         let available = com("deathkeep_select:available");
         let protected = com("deathkeep_select:protected");
         let respawns = com("deathkeep_select:com_45");
@@ -338,8 +342,10 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
         for _ in 0..6 {
             engine.cycle();
             let packets = client.packets();
+            minimap.extend(server::minimap_states(&packets));
             ui.read(&packets);
         }
+        assert_eq!(minimap.last(), Some(&0), "Confirm gives the minimap back; {minimap:?}");
         let held = &engine.harness_player(client.pid).unwrap().invs[&inv];
         let have = |o: TypeId| held.slots.iter().flatten().any(|i| i.obj == o);
         assert!(

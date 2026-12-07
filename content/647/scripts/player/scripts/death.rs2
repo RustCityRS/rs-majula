@@ -35,6 +35,13 @@ clearqueue(player_death);
 // their respawn point, and which items they wish to retain"). Confirm closes
 // it, and the close queues the respawn below.
 ~deathkeep_select_open;
+// The minimap goes black while the screen is open. 2011-04-21 recording (SWAtOlftPmM, 25-35s):
+// with "Get Ready to Respawn..." open the minimap is all black and the compass shows no map,
+// and (40s) a "Loading - please wait." follows Confirm. cache 786's deathkeep_select_init does
+// not hide it, so this is the server's minimap state 2 (blacked out, MINIMAP_TOGGLE) rather
+// than a move to an empty square: the player stays on the death square, where what the respawn
+// drops must fall, under the gravestone. The respawn below puts the minimap back.
+minimap_toggle(2);
 
 // The screen closed, by Confirm, or by anything that closes a modal (a logout
 // does, and the player is not let go before this has run): the choices stand.
@@ -47,6 +54,7 @@ if (%death = ^true) {
 if (%death ! ^true) {
     return;
 }
+minimap_toggle(0);
 %varplayer_105 = 0;
 def_obj $prev_wep = inv_getobj(worn, ^wearpos_rhand);
 if (findhero = true) {
