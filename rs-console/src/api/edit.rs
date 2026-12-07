@@ -103,6 +103,7 @@ pub struct EditRequest {
 fn describe(edit: &PlayerEdit) -> String {
     match edit {
         PlayerEdit::SetStat { stat, level } => format!("stat {stat} to {level}"),
+        PlayerEdit::SetVarp { varp, value } => format!("varp {varp} to {value}"),
         PlayerEdit::Give { inv, obj, count } => format!("give {count} x obj {obj} into {inv}"),
         PlayerEdit::Take { inv, obj, count } => format!("take {count} x obj {obj} from {inv}"),
         PlayerEdit::Move { x, z, level } => format!("move to {x}, {z}, level {level}"),
