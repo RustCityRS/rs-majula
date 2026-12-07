@@ -1,0 +1,28 @@
+// The wild berry bushes south-east of Varrock (and the redberry bushes by Draynor), cache 786's
+// fai_varrock_redberrybush_2/1/0 and fai_varrock_cadavabush_2/1/0, each "Pick-from". Not in 289:
+// its cadava berries lay on the ground (289 maps o51_52) and it had no redberry bushes; the Varrock
+// graphical update put both in bushes (2011 wiki, Cadava berries, rev 524265, 2011-04-25).
+// 2011's: "These bushes give two berries each before respawning berries" (Redberry bush, rev
+// 549712, 2010-11-29); "Two berries may be picked from each bush. They take 2 minutes to regrow"
+// (Redberries, rev 549708, 2011-04-17). So the full bush (_2) gives one and becomes _1, which gives
+// one and becomes the empty _0, and 200 ticks after the last berry the bush is full again.
+// Void's, unconfirmed: the cadava bush's two minutes, the pick's anim (picking_low, 2282) and
+// sound, no message on a pick, and the two refusals' text (void-634 BushPicking.kt).
+[oploc1,fai_varrock_redberrybush_2] @wild_berry_bush_pick(redberries, fai_varrock_redberrybush_1);
+[oploc1,fai_varrock_redberrybush_1] @wild_berry_bush_pick(redberries, fai_varrock_redberrybush_0);
+[oploc1,fai_varrock_redberrybush_0] mes("There are no berries on this bush at the moment.");
+
+[oploc1,fai_varrock_cadavabush_2] @wild_berry_bush_pick(cadavaberries, fai_varrock_cadavabush_1);
+[oploc1,fai_varrock_cadavabush_1] @wild_berry_bush_pick(cadavaberries, fai_varrock_cadavabush_0);
+[oploc1,fai_varrock_cadavabush_0] mes("There are no berries on this bush at the moment.");
+
+[label,wild_berry_bush_pick](namedobj $berries, loc $next)
+if (inv_freespace(inv) = 0) {
+    mes("Your inventory is too full to pick the berries from the bush.");
+    return;
+}
+anim(picking_low, 0);
+sound_synth(pick, 1, 0);
+inv_add(inv, $berries, 1);
+// A changed loc changed again reverts to the map's own (the full bush) when this one ends.
+loc_change($next, 200);
