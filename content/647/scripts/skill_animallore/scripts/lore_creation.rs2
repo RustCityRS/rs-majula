@@ -1,0 +1,230 @@
+// Summoning's own creation window at a charged obelisk once Wolf Whistle is done: interface 79,
+// "Summoning Pouch Creation" and "Scroll Creation" in one frame. Wolf Whistle's own window
+// (672 / 666, lore_infuse.rs2) stays the quest's.
+//
+// 2011's: cache 786: interface 79 (lore_pouch_creation_combined) holds both sides on top of each
+// other: pouches in 79:16 (lore_pouch_layer), scrolls in 79:17 (lore_scroll_layer), each side's
+// title (79:14 / 79:15), scrollbar (79:18 / 79:19), tab graphics (79:20-21, 79:24-25 /
+// 79:22-23, 79:26-27); 79:20 "Transform Scrolls" and 79:22 "Infuse Pouches" swap them, both
+// with the tooltip "Swap between creating pouches and scrolls". Clientscript 757
+// (lore_interface_inv_init: component, columns, rows, first slot, last slot, op1-op5, op7)
+// fills a pouch grid from enum 1182 and 763 (lore_interface_magic_inv_init: the same, op1-op5)
+// a scroll grid from enums 1277 / 1188; each slot is five children, the clickable one at
+// slot * 5 + 2, and op6 is always Examine (clientscript 760).
+// 2011's: the 2011 wiki's "Summoning obelisk" (12 May 2011): "a window pops up with two tabs.
+// The first tab consists of the different kinds of pouches ... The second tab ... shows the
+// different scrolls that can be created ... (10 scrolls per pouch)".
+// Void's, unconfirmed: the grid's 8 x 10 and slots 1 to 78 (SummoningCrafting.kt).
+// Void's, unconfirmed: the op strings Infuse, Infuse-5, Infuse-10, Infuse-X, Infuse-All, List
+// and Transform, Transform-5, Transform-10, Transform-X, Transform-All (SummoningCrafting.kt).
+// Every 2009-2011 recording of the window is Wolf Whistle's, whose grid has Infuse alone
+// (.claude/647-wolf-whistle-states.md section 5).
+// No source found: that the server swaps the sides by hiding one (no component of 79 is hidden
+// in the cache and no clientscript swaps them), and that the window opens on its pouch side.
+
+[proc,lore_creation_open]
+if_openmain(lore_pouch_creation_combined);
+runclientscript("lore_interface_inv_init(lore_pouch_creation_combined:lore_pouch_layer, 8, 10, 1, 78, \"Infuse\<col=ff9040>\", \"Infuse-5\<col=ff9040>\", \"Infuse-10\<col=ff9040>\", \"Infuse-X\<col=ff9040>\", \"Infuse-All\<col=ff9040>\", \"List\<col=ff9040>\")");
+runclientscript("lore_interface_magic_inv_init(lore_pouch_creation_combined:lore_scroll_layer, 8, 10, 1, 78, \"Transform\<col=ff9040>\", \"Transform-5\<col=ff9040>\", \"Transform-10\<col=ff9040>\", \"Transform-X\<col=ff9040>\", \"Transform-All\<col=ff9040>\")");
+// 78 slots of five children.
+if_setevents(lore_pouch_creation_combined:lore_pouch_layer, 0, 389, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op6 + ^if_op7), 0, 0, false, false);
+if_setevents(lore_pouch_creation_combined:lore_scroll_layer, 0, 389, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op6), 0, 0, false, false);
+~lore_creation_side(false);
+
+// Shows the window's scroll side ($scrolls true) or its pouch side.
+[proc,lore_creation_side](boolean $scrolls)
+def_boolean $pouches = true;
+if ($scrolls = true) {
+    $pouches = false;
+}
+if_sethide(lore_pouch_creation_combined:pouch_creation_label, $scrolls);
+if_sethide(lore_pouch_creation_combined:lore_pouch_layer, $scrolls);
+if_sethide(lore_pouch_creation_combined:pouch_scroller, $scrolls);
+if_sethide(lore_pouch_creation_combined:com_20, $scrolls);
+if_sethide(lore_pouch_creation_combined:com_21, $scrolls);
+if_sethide(lore_pouch_creation_combined:com_24, $scrolls);
+if_sethide(lore_pouch_creation_combined:com_25, $scrolls);
+if_sethide(lore_pouch_creation_combined:scroll_creation_label, $pouches);
+if_sethide(lore_pouch_creation_combined:lore_scroll_layer, $pouches);
+if_sethide(lore_pouch_creation_combined:scroll_scroller, $pouches);
+if_sethide(lore_pouch_creation_combined:com_22, $pouches);
+if_sethide(lore_pouch_creation_combined:com_23, $pouches);
+if_sethide(lore_pouch_creation_combined:com_26, $pouches);
+if_sethide(lore_pouch_creation_combined:com_27, $pouches);
+
+[if_button1,lore_pouch_creation_combined:com_20]
+if (p_finduid(uid) = false) {
+    return;
+}
+~lore_creation_side(true);
+
+[if_button1,lore_pouch_creation_combined:com_22]
+if (p_finduid(uid) = false) {
+    return;
+}
+~lore_creation_side(false);
+
+// The pouch side's ops: Infuse 1, 5, 10, X and All, Examine and List.
+[if_button1,lore_pouch_creation_combined:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_infuse_slot(1);
+}
+
+[if_button2,lore_pouch_creation_combined:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_infuse_slot(5);
+}
+
+[if_button3,lore_pouch_creation_combined:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_infuse_slot(10);
+}
+
+[if_button4,lore_pouch_creation_combined:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_infuse_slot(^lore_make_x);
+}
+
+[if_button5,lore_pouch_creation_combined:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_infuse_slot(^lore_make_all);
+}
+
+[if_button6,lore_pouch_creation_combined:lore_pouch_layer]
+def_obj $pouch = ~lore_pouch_at(last_slot);
+if ($pouch ! null) {
+    mes(oc_desc($pouch));
+}
+
+// Void's, unconfirmed: List gives the pouch's recipe line (SummoningCrafting.kt's
+// sendIngredientMessage).
+// 2011's: cache 786: the line is enum 1186's ("This pouch requires 1 set of wolf bones, 1 gold
+// charm and 7 spirit shards.").
+[if_button7,lore_pouch_creation_combined:lore_pouch_layer]
+def_obj $pouch = ~lore_pouch_at(last_slot);
+if ($pouch ! null) {
+    mes(enum(obj, string, enum_1186, $pouch));
+}
+
+// The scroll side's ops: Transform 1, 5, 10, X and All, and Examine.
+[if_button1,lore_pouch_creation_combined:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_transform_slot(1);
+}
+
+[if_button2,lore_pouch_creation_combined:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_transform_slot(5);
+}
+
+[if_button3,lore_pouch_creation_combined:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_transform_slot(10);
+}
+
+[if_button4,lore_pouch_creation_combined:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_transform_slot(^lore_make_x);
+}
+
+[if_button5,lore_pouch_creation_combined:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_transform_slot(^lore_make_all);
+}
+
+[if_button6,lore_pouch_creation_combined:lore_scroll_layer]
+if (calc(last_slot % 5) = 2) {
+    def_obj $scroll = enum(int, obj, enum_1188, calc(last_slot / 5 + 1));
+    if ($scroll ! null & $scroll ! lore_pouch_spell_grey) {
+        mes(oc_desc($scroll));
+    }
+}
+
+// The pouch on the pouch grid's child $child, or null.
+[proc,lore_pouch_at](int $child)(obj)
+if (calc($child % 5) ! 2) {
+    return(null);
+}
+def_obj $pouch = enum(int, obj, enum_1182, calc($child / 5 + 1));
+if ($pouch = lore_pouch_grey) {
+    return(null);
+}
+return($pouch);
+
+// Infuse on the clicked pouch slot: $count pouches, or ^lore_make_x / ^lore_make_all.
+[proc,lore_infuse_slot](int $count)
+def_obj $pouch = ~lore_pouch_at(last_slot);
+if ($pouch = null) {
+    return;
+}
+if ($count = ^lore_make_x) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $count = last_int;
+}
+def_int $max = ~lore_pouches_possible($pouch);
+if ($max < 1) {
+    // Void's, unconfirmed: Infuse on a pouch the player cannot make gives its recipe line
+    // (SummoningCrafting.kt: a greyed slot's op sends sendIngredientMessage).
+    // No source found: the same for a pouch above the player's level.
+    mes(enum(obj, string, enum_1186, $pouch));
+    return;
+}
+// A pouch that takes nothing from a slot of its own needs a free slot.
+if (~lore_recipe_frees_slots($pouch) = false) {
+    $max = min($max, inv_freespace(inv));
+    if ($max < 1) {
+        // No source found: the line.
+        mes("You don't have enough inventory space.");
+        return;
+    }
+}
+if ($count = ^lore_make_all | $count > $max) {
+    $count = $max;
+}
+if_close;
+~lore_infuse($pouch, $count);
+
+// Transform on the clicked scroll slot: $count pouches, or ^lore_make_x / ^lore_make_all.
+[proc,lore_transform_slot](int $count)
+if (calc(last_slot % 5) ! 2) {
+    return;
+}
+def_int $slot = calc(last_slot / 5 + 1);
+def_obj $pouch = enum(int, obj, enum_1277, $slot);
+def_obj $scroll = enum(int, obj, enum_1188, $slot);
+if ($pouch = null | $scroll = null | $scroll = lore_pouch_spell_grey) {
+    return;
+}
+// 2011's: cache 786: clientscript 765 lights a scroll only with its pouch held and the base
+// level at the pouch's (enum 1185).
+// No source found: what a click on an unlit scroll says; nothing happens.
+if (stat_base(animallore) < oc_param($pouch, param_394)) {
+    return;
+}
+if ($count = ^lore_make_x) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $count = last_int;
+}
+def_int $held = inv_total(inv, $pouch);
+if ($held < 1) {
+    return;
+}
+if ($count = ^lore_make_all | $count > $held) {
+    $count = $held;
+}
+db_find(lore_familiar:pouch, $pouch);
+def_dbrow $row = db_findnext;
+def_int $xp = 0;
+if ($row ! null) {
+    $xp = db_getfield($row, lore_familiar:scroll_create_xp, 0);
+}
+if_close;
+if (~lore_make_scrolls($pouch, $scroll, $count, $xp) = true) {
+    return;
+}
