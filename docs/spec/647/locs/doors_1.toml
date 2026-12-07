@@ -45,6 +45,13 @@ kind = "cache"
 ref = "loc:elem4_door_cosmic_left_closed"
 
 [[sources]]
+id = "wiki-door-528779"
+kind = "wiki"
+ref = "Door, revid 528779"
+date = "2011-03-27"
+url = "http://138.197.104.72:8090/index.php?oldid=528779&action=raw"
+
+[[sources]]
 id = "c-loc-elem4_door_cosmic_left_open"
 kind = "cache"
 ref = "loc:elem4_door_cosmic_left_open"
@@ -5844,12 +5851,12 @@ sources = []
 id = "cat-door-closed-t0-op1"
 element = "loc:elem4_door_cosmic_left_closed"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doors.rs2:1"
-note = "cache op1='Open' on Cosmic door (165/168 types: elem4_door_cosmic_left_closed, castledoor, thickpoordoor, poordoor (+161 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Cosmic door"
-sources = []
+note = "cache op1='Open' on Cosmic door (165/168 types: elem4_door_cosmic_left_closed, castledoor, thickpoordoor, poordoor (+161 more)); generic handler [oploc1,_door_closed]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-door-closed-t0-op1-2"
@@ -6042,12 +6049,12 @@ sources = []
 id = "cat-door-opened-t0-op1"
 element = "loc:elem4_door_cosmic_left_open"
 action = "op1 Close"
-outcome = "unknown"
-status = "unknown"
+outcome = "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doors.rs2:2"
-note = "cache op1='Close' on Cosmic door (131/131 types: elem4_door_cosmic_left_open, openthickpoordoor, opencastledoor, poordooropen (+127 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Close' did on Cosmic door"
-sources = []
+note = "cache op1='Close' on Cosmic door (131/131 types: elem4_door_cosmic_left_open, openthickpoordoor, opencastledoor, poordooropen (+127 more)); generic handler [oploc1,_door_opened]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "name-bamboo-door-t0-op1"
@@ -6064,12 +6071,12 @@ sources = []
 id = "cat-door-right-closed-t0-op1"
 element = "loc:bankdoor_r"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doubledoors.rs2:4"
-note = "cache op1='Open' on Large door (35/36 types: bankdoor_r, castledoubledoorr, prisondoor_r, metalgateclosedr (+31 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Large door"
-sources = []
+note = "cache op1='Open' on Large door (35/36 types: bankdoor_r, castledoubledoorr, prisondoor_r, metalgateclosedr (+31 more)); generic handler [oploc1,_door_right_closed]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-door-right-closed-t0-op1-2"
@@ -6086,23 +6093,23 @@ sources = []
 id = "cat-door-right-opened-t0-op1"
 element = "loc:openbankdoor_r"
 action = "op1 Close"
-outcome = "unknown"
-status = "unknown"
+outcome = "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doubledoors.rs2:10"
-note = "cache op1='Close' on Large door (30/30 types: openbankdoor_r, opencastledoubledoorr, prisondooropen_r, metalgateopenr (+26 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Close' did on Large door"
-sources = []
+note = "cache op1='Close' on Large door (30/30 types: openbankdoor_r, opencastledoubledoorr, prisondooropen_r, metalgateopenr (+26 more)); generic handler [oploc1,_door_right_opened]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-door-left-closed-t0-op1"
 element = "loc:bankdoor_l"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doubledoors.rs2:1"
-note = "cache op1='Open' on Large door (35/36 types: bankdoor_l, castledoubledoorl, prisondoor_l, metalgateclosedl (+31 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Large door"
-sources = []
+note = "cache op1='Open' on Large door (35/36 types: bankdoor_l, castledoubledoorl, prisondoor_l, metalgateclosedl (+31 more)); generic handler [oploc1,_door_left_closed]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-door-left-closed-t0-op1-2"
@@ -6119,12 +6126,12 @@ sources = []
 id = "cat-door-left-opened-t0-op1"
 element = "loc:openbankdoor_l"
 action = "op1 Close"
-outcome = "unknown"
-status = "unknown"
+outcome = "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/doubledoors.rs2:7"
-note = "cache op1='Close' on Large door (30/30 types: openbankdoor_l, opencastledoubledoorl, prisondooropen_l, metalgateopenl (+26 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Close' did on Large door"
-sources = []
+note = "cache op1='Close' on Large door (30/30 types: openbankdoor_l, opencastledoubledoorl, prisondooropen_l, metalgateopenl (+26 more)); generic handler [oploc1,_door_left_opened]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "name-curtain-t0-op1"
@@ -6339,12 +6346,12 @@ sources = []
 id = "cat-double-door-open-and-close-left-t0-op1-2"
 element = "loc:thttmineexitl"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/open_and_close_double_doors.rs2:1"
-note = "cache op1='Open' on Gate (1/5 types: thttmineexitl)"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (1/5 types: thttmineexitl); generic handler [oploc1,_double_door_open_and_close_left]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-double-door-open-and-close-left-t0-op1-3"
@@ -6405,12 +6412,12 @@ sources = []
 id = "cat-double-door-open-and-close-left-t1-op1"
 element = "loc:miningcampgateclosedl"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/open_and_close_double_doors.rs2:1"
-note = "cache op1='Open' on Gate (3/3 types: miningcampgateclosedl, undergroundcellgatel, undergroundniceminel)"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (3/3 types: miningcampgateclosedl, undergroundcellgatel, undergroundniceminel); generic handler [oploc1,_double_door_open_and_close_left]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-double-door-open-and-close-left-t1-op2"
@@ -6460,12 +6467,12 @@ sources = []
 id = "cat-double-door-open-and-close-right-t0-op1-2"
 element = "loc:thttmineexitr"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/open_and_close_double_doors.rs2:4"
-note = "cache op1='Open' on Gate (1/5 types: thttmineexitr)"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (1/5 types: thttmineexitr); generic handler [oploc1,_double_door_open_and_close_right]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-double-door-open-and-close-right-t0-op1-3"
@@ -6526,12 +6533,12 @@ sources = []
 id = "cat-double-door-open-and-close-right-t1-op1"
 element = "loc:miningcampgateclosedr"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/doors/scripts/open_and_close_double_doors.rs2:4"
-note = "cache op1='Open' on Gate (3/3 types: miningcampgateclosedr, undergroundcellgater, undergroundniceminer)"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (3/3 types: miningcampgateclosedr, undergroundcellgater, undergroundniceminer); generic handler [oploc1,_double_door_open_and_close_right]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-double-door-open-and-close-right-t1-op2"

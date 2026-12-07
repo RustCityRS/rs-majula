@@ -89,6 +89,20 @@ id = "void-item"
 kind = "void"
 ref = "data/area/troll_country/death_plateau/death_plateau.item-spawns.toml@e235f58"
 
+[[sources]]
+id = "kb-controls-inventory"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Inventory"
+date = "2010-01-24"
+url = "https://web.archive.org/web/20100124163844/http://www.runescape.com/kbase/guid/controls_inventory"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
 [[facts]]
 id = "area-multiway"
 section = "areas"
@@ -568,9 +582,8 @@ needs = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
 id = "take-bucket-empty"
 element = "obj:bucket_empty"
 action = "opobj3 Take (spawned ground item)"
-outcome = "unknown"
-status = "unknown"
+outcome = "The item goes into the backpack (KB Controls - Inventory; wiki \"Game controls\"). Respawn time and full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory", "wiki-game-controls-533770"]
+status = "settled"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 note = "1 spawn(s) here respawn after taken (engine EntityLifeTime::Respawn, rs-engine/src/map.rs:1146)"
-needs = "a 2011 recording of taking this item (message, respawn time)"
-sources = []

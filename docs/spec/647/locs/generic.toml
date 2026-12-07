@@ -9,6 +9,20 @@ members = false
 build_date = "2011-05-23"
 status = "generated"
 
+[[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
+id = "wiki-examine-531285"
+kind = "wiki"
+ref = "Examine, revid 531285"
+date = "2011-04-17"
+url = "http://138.197.104.72:8090/index.php?oldid=531285&action=raw"
+
 [[interactions]]
 id = "loc-op-no-handler"
 element = "loc:*"
@@ -24,22 +38,22 @@ sources = []
 id = "loc-use-item-no-handler"
 element = "loc:*"
 action = "oplocu use an item on a loc with no script"
-outcome = "unknown"
-status = "unknown"
+outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": the message for an item used on \"a piece of incompatible scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
 impl = "rs-engine/src/phases/player.rs:1205"
 note = "engine fallback; 647 has [oplocu,x] handlers for 78 loc types/categories"
-needs = "a 2011 source for 'Nothing interesting happens.' on use-item-on-loc"
-sources = []
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "loc-examine"
 element = "loc:*"
 action = "Examine (client menu entry)"
-outcome = "unknown"
-status = "unknown"
+outcome = "A short description of the loc appears in the chat box (wiki \"Examine\")."
+sources = ["wiki-examine-531285"]
+status = "single"
 impl_gap = "the examine text is the cache desc; no engine handler found under rs-engine/src/handlers for loc examine"
-needs = "a 2011 recording of Examine on a loc"
-sources = []
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "loc-spell-magic-sb29"

@@ -1075,3 +1075,16 @@ Void is 634 and 289 is an older tree: both are `gap` sources only. The 647 maps 
 - m97_98 npc spawns: 289 0 / Void 37 vs 647 37; source void data/activity/harvest_hollow.npc-spawns.toml@e235f58; why: gap sources, 2011 value still unproven
 - m98_97 npc spawns: 289 0 / Void 35 vs 647 35; source void data/activity/harvest_hollow.npc-spawns.toml@e235f58; why: gap sources, 2011 value still unproven
 - m98_98 npc spawns: 289 0 / Void 37 vs 647 37; source void data/activity/harvest_hollow.npc-spawns.toml@e235f58; why: gap sources, 2011 value still unproven
+
+## Generic loc actions with no 2011 source
+
+These parts of the generic outcomes stay unknown; the rest cites the sources in GEN_SRC (settled with a Knowledge Base page plus the wiki, single with the wiki alone).
+
+- `oploc1-5 with no handler`: what an op with no script said | candidate: "Nothing interesting happens." | only for single locs: wiki Ladder oldid 540164 (Tutorial Island bank ladders), wiki Door oldid 528779 (Ranging Guild trapdoor)
+- `Open/Close door`: auto-close timer, 5-close limit and its message | candidate: 300 seconds; "The door seems to be stuck." | wiki Door oldid 528779 only; no second source and not in our scripts
+- `Climb on a ladder`: left-click Climb on a ladder that goes both ways | candidate: a choice like the staircase | the 2011 Staircase page covers staircases only
+- `Climb-up/Climb-down`: exact destination tile and the climb message | candidate: unknown | only our loc_tele_2011 table; no 2011 page gives tiles or message text
+- `Pray`: message text and what happens at full prayer | candidate: unknown | wiki Altar oldid 518598 gives no message
+- `Use item on a prayer altar`: message | candidate: "You fear the wrath of the gods!" | wiki Altar oldid 518598 only; not applied, needs a second source and a check of our [oplocu] handlers
+- `Take (spawned item)`: respawn time of world spawns | candidate: unknown | no 2011 source
+- `Examine`: engine path for loc examine | candidate: client-side desc | no 2011 source for client vs server examine

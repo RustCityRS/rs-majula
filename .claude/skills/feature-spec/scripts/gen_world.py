@@ -58,6 +58,110 @@ ENGINE_OPLOC = "rs-engine/src/handlers/oploc.rs:145"
 ENGINE_MULTILOC = "rs-engine/src/handlers/oploc.rs:178"
 MAX_FILE = 900_000
 
+# Generic 2011 sources for what the category/default handlers do. Every quote was read from the page on 2026-12-07.
+_W = "http://138.197.104.72:8090/index.php?oldid={}&action=raw"
+
+
+def _wiki(title, rid, date):
+    return (f"wiki-{title.lower().replace(' ', '-')}-{rid}", "wiki", dict(ref=f"{title}, revid {rid}", date=date, url=_W.format(rid)))
+
+
+def _kb(page, title, ts):
+    return (f"kb-{page.replace('_', '-')}", "wayback", dict(ref=f"RuneScape Knowledge Base: {title}", date=f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}",
+            url=f"https://web.archive.org/web/{ts}/http://www.runescape.com/kbase/guid/{page}"))
+
+
+GEN_SRC = {
+    # Door: "A closed door acts as a physical boundary. If it is unlocked, players can open it simply by left-clicking on it."
+    # (the page covers gates too: "A Door or a Gate is an entrance (or exit) in a wall or fence")
+    "open": [_wiki("Door", 528779, "2011-03-27")],
+    # Door: "Players can close an open door by left-clicking on it (notice that the door itself must be clicked on, not the doorway)."
+    "close": [_wiki("Door", 528779, "2011-03-27")],
+    # Ladder: "Ladders are used to go up and down to the next or previous level of the RuneScape game."
+    "ladder": [_wiki("Ladder", 540164, "2011-05-20")],
+    # Staircase: "If a player chooses the climb-up or climb-down option their character will do just that, either progressing
+    # to the next floor or digressing to the floor below."
+    "stairs": [_wiki("Staircase", 555149, "2011-03-28")],
+    # Staircase: "If a player selects the 'Climb' option, or merely left-clicks the staircase, a message will appear. The message
+    # will ask the player to choose whether they wish to climb up or down the staircase."
+    "stairs-climb": [_wiki("Staircase", 555149, "2011-03-28")],
+    # KB Banks: "By selecting Use Bank booth , you will start a conversation with a banker."
+    # Banker: "Players can speak to a banker either by clicking the banker or by clicking on the bank booth."
+    "booth-use": [_kb("controls_banks", "Controls - Banks", "20110103213842"), _wiki("Banker", 520697, "2011-05-22")],
+    # KB Banks: "To bypass the conversation screens and access your account immediately, select the Use-quickly Bank booth option."
+    # Game controls: "players can avoid the usual dialogue with the banker by using the secondary click option "Use-quickly bank booth""
+    "booth-quick": [_kb("controls_banks", "Controls - Banks", "20110103213842"), _wiki("Game controls", 533770, "2011-04-29")],
+    # Altar: "To pray at an altar, players must left-click on the altar, or right-click and select the pray option. Their
+    # character will then kneel by the altar, and it will recharge prayer points." Prayer: "players usually pray at an altar"
+    "pray": [_wiki("Altar", 518598, "2011-04-16"), _wiki("Prayer", 547940, "2011-05-18")],
+    # KB Inventory: "Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack."
+    # Game controls: "*On an item on the ground: Take the most expensive (in shop value) item from the pile."
+    "take": [_kb("controls_inventory", "Controls - Inventory", "20100124163844"), _wiki("Game controls", 533770, "2011-04-29")],
+    # Use: ""Nothing interesting happens." is the message received when an incompatible item is used on another item or on a
+    # piece of incompatible scenery."
+    "use": [_wiki("Use", 559834, "2011-05-11")],
+    # Examine: "Almost anything in RuneScape can be examined, whether items, non-player characters, interactive scenery, and
+    # even non-interactive scenery." / "A short description of the object will appear on the chat interface."
+    "examine": [_wiki("Examine", 531285, "2011-04-17")],
+}
+GEN_OUT = {
+    "open": "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\").",
+    "close": "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\").",
+    "ladder": "The player climbs the ladder to the next level up or down (wiki \"Ladder\": ladders \"are used to go up and down to the next or previous level\").",
+    "stairs": "The player climbs the staircase to the next floor up or down (wiki \"Staircase\").",
+    "stairs-climb": "A message asks whether to climb up or down the staircase (wiki \"Staircase\").",
+    "booth-use": "Starts a conversation with a banker (KB Controls - Banks: \"By selecting Use Bank booth, you will start a conversation with a banker\"; wiki \"Banker\").",
+    "booth-quick": "Opens the bank account directly, without the banker conversation (KB Controls - Banks; wiki \"Game controls\").",
+    "pray": "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet.",
+    "take": "The item goes into the backpack (KB Controls - Inventory; wiki \"Game controls\"). Respawn time and full-inventory message: no 2011 source yet.",
+    "use": "Shows \"Nothing interesting happens.\" (wiki \"Use\": the message for an item used on \"a piece of incompatible scenery\").",
+    "examine": "A short description of the loc appears in the chat box (wiki \"Examine\").",
+}
+# Parts of generic loc actions that no 2011 source states (research 2026-12-07); listed on REVIEW/world.md.
+GEN_UNSOURCED = [
+    ("oploc1-5 with no handler", "what an op with no script said", "\"Nothing interesting happens.\"",
+     "only for single locs: wiki Ladder oldid 540164 (Tutorial Island bank ladders), wiki Door oldid 528779 (Ranging Guild trapdoor)"),
+    ("Open/Close door", "auto-close timer, 5-close limit and its message", "300 seconds; \"The door seems to be stuck.\"",
+     "wiki Door oldid 528779 only; no second source and not in our scripts"),
+    ("Climb on a ladder", "left-click Climb on a ladder that goes both ways", "a choice like the staircase",
+     "the 2011 Staircase page covers staircases only"),
+    ("Climb-up/Climb-down", "exact destination tile and the climb message", "unknown",
+     "only our loc_tele_2011 table; no 2011 page gives tiles or message text"),
+    ("Pray", "message text and what happens at full prayer", "unknown", "wiki Altar oldid 518598 gives no message"),
+    ("Use item on a prayer altar", "message", "\"You fear the wrath of the gods!\"",
+     "wiki Altar oldid 518598 only; not applied, needs a second source and a check of our [oplocu] handlers"),
+    ("Take (spawned item)", "respawn time of world spawns", "unknown", "no 2011 source"),
+    ("Examine", "engine path for loc examine", "client-side desc", "no 2011 source for client vs server examine"),
+]
+
+
+def gen_entry(w, kind):
+    """(outcome, status, source ids) for a generic handler; settled needs two kinds of dated source (spec_check)."""
+    rows = GEN_SRC[kind]
+    ids = [w.source(sid, k, **kw) for sid, k, kw in rows]
+    return GEN_OUT[kind], "settled" if len({k for _, k, _ in rows}) > 1 else "single", ids
+
+
+GEN_NEED = "a dated 2011 Knowledge Base page or recording of this action"
+DOOR_RE = re.compile(r"^_(reverse_)?(double_)?door_|^_gate_(main|outer)_")
+
+
+def generic_kind(sub, label, name):
+    """Which GEN_SRC outcome a category handler gets, or None. Only category handlers, never per-loc ones."""
+    lab, nm = (label or "").lower(), (name or "").lower()
+    if sub and DOOR_RE.match(sub) and lab in ("open", "close"):
+        return lab
+    if sub == "_loc_tele_2011":
+        if lab in ("climb-up", "climb-down"):
+            return "stairs" if "stair" in nm else ("ladder" if "ladder" in nm else None)
+        if lab == "climb" and "stair" in nm:
+            return "stairs-climb"
+    if sub == "_bank_booth":
+        return {"use": "booth-use", "use-quickly": "booth-quick"}.get(lab)
+    if sub == "_prayer_altar" and lab in ("pray", "pray-at"):
+        return "pray"
+    return None
+
 
 _DBROW = {}
 
@@ -345,6 +449,7 @@ class LocWriter:
             for m in members:
                 self.loc2group[m] = key
         self.stats = collections.Counter()
+        self.hdr = {(t, ref): sub for (t, sub), ref in h.idx.items()}
 
     def gid(self, key):
         return slug(key.replace(":", "-"))
@@ -429,15 +534,24 @@ class LocWriter:
                     eid = f"{gid}-t{ti}-op{n}"
                     sub = f" ({len(hm)}/{len(ms)} types: {short(hm, 4)})" if len(ms) > 1 else ""
                     common = dict(sources=[src], status="unknown", needs=f"a 2011 source (recording or wiki revision) for what '{label}' did on {name}")
-                    if hk:
+                    csub = self.hdr.get((f"oploc{n}", hk)) if hk else None
+                    kind = generic_kind(csub, label, name) if csub and csub.startswith("_") else None
+                    if kind:
+                        out_, st, ids = gen_entry(w, kind)
+                        w.interaction(eid, f"loc:{hm[0]}", f"op{n} {label}", out_, ids, st, impl=hk,
+                                      note=f"cache op{n}='{label}' on {name}{sub}; generic handler [oploc{n},{csub}]",
+                                      needs=None if st == "settled" else GEN_NEED)
+                        self.stats["op_generic"] += 1
+                    elif hk:
                         w.interaction(eid, f"loc:{hm[0]}", f"op{n} {label}", "unknown", [], "unknown",
                                       impl=hk, note=f"cache op{n}='{label}' on {name}{sub}", needs=common["needs"])
                         self.stats["op_impl"] += 1
+                    if hk:  # every mes() branch of the handler stays its own unknown entry, generic or not
                         for ci, (cond, msg, ref) in enumerate(self.sc.branches(hk)):
                             w.interaction(f"{eid}-b{ci}", f"loc:{hm[0]}", f"op{n} {label} [{cond}]", "unknown", [], "unknown",
                                           impl=ref, note=f"ours says: {msg}", needs=f"a 2011 source for this branch of '{label}' on {name}")
                             self.stats["branch"] += 1
-                    else:
+                    if not hk:
                         w.interaction(eid, f"loc:{hm[0]}", f"op{n} {label}", "unknown", [], "unknown",
                                       impl_gap=f"no [oploc{n},{hm[0]}]" + (f" or [oploc{n},_{cat}]" if cat else "") + f" handler{sub}; the engine answers 'Nothing interesting happens' ({ENGINE_NOTHING})",
                                       note=f"cache op{n}='{label}' on {name}", needs=common["needs"])
@@ -462,12 +576,14 @@ class LocWriter:
         w.interaction("loc-op-no-handler", "loc:*", "oploc1-5 on a loc whose script is missing", "unknown", [], "unknown",
                       impl=ENGINE_NOTHING, note="engine fallback: 'Nothing interesting happens.' when no [oploc<n>,loc] or [oploc<n>,_category] script exists",
                       needs="a 2011 source showing what an op with no special handling said")
-        w.interaction("loc-use-item-no-handler", "loc:*", "oplocu use an item on a loc with no script", "unknown", [], "unknown",
+        out_, st, ids = gen_entry(w, "use")
+        w.interaction("loc-use-item-no-handler", "loc:*", "oplocu use an item on a loc with no script", out_, ids, st,
                       impl=ENGINE_NOTHING, note="engine fallback; 647 has [oplocu,x] handlers for 78 loc types/categories",
-                      needs="a 2011 source for 'Nothing interesting happens.' on use-item-on-loc")
-        w.interaction("loc-examine", "loc:*", "Examine (client menu entry)", "unknown", [], "unknown",
+                      needs=GEN_NEED)
+        out_, st, ids = gen_entry(w, "examine")
+        w.interaction("loc-examine", "loc:*", "Examine (client menu entry)", out_, ids, st,
                       impl_gap="the examine text is the cache desc; no engine handler found under rs-engine/src/handlers for loc examine",
-                      needs="a 2011 recording of Examine on a loc")
+                      needs=GEN_NEED)
         h = self.h
         for sub, ref in sorted(h.by_trigger("oploct").items()):
             w.interaction(f"loc-spell-{slug(sub)}", f"spell:{sub}", f"oploct cast {sub} on a loc", "unknown", [], "unknown", impl=ref,
@@ -712,6 +828,15 @@ def main():
     print(f"maps read {time.time() - t0:.1f}s", file=sys.stderr)
 
     lw = LocWriter(L, h, scripts, placed)
+    # a full run rewrites every file of a category, so old chunk files (a bucket that now splits or merges) must go
+    stale = []
+    if only in (None, "locs"):
+        stale += list((out / "locs").glob("*.toml"))
+    if only in (None, "world") and not want:
+        stale += list((out / "world").glob("*.toml"))
+    for f in stale:
+        if not f.name.endswith(".checks.toml") and f"GENERATED by .claude/skills/feature-spec/scripts/{GEN}" in f.open().readline():
+            f.unlink()
     nfiles_written = 0
     if only in (None, "locs"):
         nfiles_written += lw.write_all(out)
@@ -745,6 +870,10 @@ def main():
                       "One line per mapsquare: element, value, source, why. Written by gen_world.py; Tyler decides each.\n"
                       "Void is 634 and 289 is an older tree: both are `gap` sources only. The 647 maps (l*, a*) are the cache.\n\n"
                       + "\n".join(review) + "\n"
+                      + "\n## Generic loc actions with no 2011 source\n\n"
+                      "These parts of the generic outcomes stay unknown; the rest cites the sources in GEN_SRC "
+                      "(settled with a Knowledge Base page plus the wiki, single with the wiki alone).\n\n"
+                      + "\n".join(f"- `{a}`: {what} | candidate: {cand} | {basis}" for a, what, cand, basis in GEN_UNSOURCED) + "\n"
                       + (f"\nVoid-only regions outside the 647 world (not specced, instance/custom spaces): {len(far)} regions, "
                          f"e.g. {short([f'm{x}_{z}' for x, z in sorted(far)], 12)}.\n" if far else ""))
         print(f"world squares {count}  {time.time() - t0:.1f}s", file=sys.stderr)
@@ -937,10 +1066,11 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
                 f["needs"] = "a May 2011 dated source naming this spawn (289/Void are not 2011)"
             fid = w.fact(f"item-{slug(nm)}", "spawns", claim, srcs, status, see=f"items/{nm}", **f)
             if o:
-                w.interaction(f"take-{slug(nm)}", f"obj:{nm}", "opobj3 Take (spawned ground item)", "unknown", [], "unknown",
+                tk = gen_entry(w, "take") if pk and not h.exact("opobj3", nm) else ("unknown", "unknown", [])
+                w.interaction(f"take-{slug(nm)}", f"obj:{nm}", "opobj3 Take (spawned ground item)", tk[0], tk[2], tk[1],
                               impl=pk, impl_gap=None if pk else "no [opobj3,_] handler",
                               note=f"{len(o)} spawn(s) here respawn after taken (engine EntityLifeTime::Respawn, {ENGINE_OBJ})",
-                              needs="a 2011 recording of taking this item (message, respawn time)")
+                              needs=None if tk[1] == "settled" else "a 2011 recording of taking this item (message, respawn time)")
         review.append(f"- m{mx}_{mz} ground items: 647 {len(oo)} / 289 {len(o289rows)} / Void {len(vitems)}; source " +
                       ", ".join(filter(None, [rel(o289[sq]) if sq in o289 else None] + [f"void {x}@{vhash}" for x in sorted({y['file'] for y in vitems})])) +
                       "; why: 289/Void spawn tiles and Void respawn delays are not May 2011")

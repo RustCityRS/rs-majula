@@ -15,6 +15,13 @@ kind = "cache"
 ref = "loc:woodenstairs_gloffset"
 
 [[sources]]
+id = "wiki-staircase-555149"
+kind = "wiki"
+ref = "Staircase, revid 555149"
+date = "2011-03-28"
+url = "http://138.197.104.72:8090/index.php?oldid=555149&action=raw"
+
+[[sources]]
 id = "c-loc-ikov_darkstairs"
 kind = "cache"
 ref = "loc:ikov_darkstairs"
@@ -335,12 +342,12 @@ see = "world/m{x}_{z} (listed above)"
 id = "cat-loc-tele-2011-t0-op1"
 element = "loc:woodenstairstop_gloffset"
 action = "op1 Climb-down"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb-down' on Staircase (171/179 types: woodenstairstop_gloffset, tunnelstairstop, tunnelstairstop2, puzzle_ladder_top (+167 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-down' did on Staircase"
-sources = []
+note = "cache op1='Climb-down' on Staircase (171/179 types: woodenstairstop_gloffset, tunnelstairstop, tunnelstairstop2, puzzle_ladder_top (+167 more)); generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t0-op1-2"
@@ -544,12 +551,12 @@ sources = []
 id = "cat-loc-tele-2011-t1-op1"
 element = "loc:woodenstairs_gloffset"
 action = "op1 Climb-up"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb-up' on Staircase (171/177 types: woodenstairs_gloffset, tunnelstairs, tunnelstairs2, vampire_slayer_qip_basement_stairs (+167 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-up' did on Staircase"
-sources = []
+note = "cache op1='Climb-up' on Staircase (171/177 types: woodenstairs_gloffset, tunnelstairs, tunnelstairs2, vampire_slayer_qip_basement_stairs (+167 more)); generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t1-op1-2"
@@ -720,34 +727,34 @@ sources = []
 id = "cat-loc-tele-2011-t2-op1"
 element = "loc:laddermiddle_directional"
 action = "op1 Climb"
-outcome = "unknown"
-status = "unknown"
+outcome = "A message asks whether to climb up or down the staircase (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb' did on Staircase"
-sources = []
+note = "cache op1='Climb' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more)); generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t2-op2"
 element = "loc:laddermiddle_directional"
 action = "op2 Climb-up"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:10"
-note = "cache op2='Climb-up' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-up' did on Staircase"
-sources = []
+note = "cache op2='Climb-up' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more)); generic handler [oploc2,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t2-op3"
 element = "loc:laddermiddle_directional"
 action = "op3 Climb-down"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:11"
-note = "cache op3='Climb-down' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-down' did on Staircase"
-sources = []
+note = "cache op3='Climb-down' on Staircase (16/16 types: laddermiddle_directional, horror_lighthouse_spiralstairs_middle, dagannoth_ladder_base_ext2, fai_darkwiztower_spiralstairs_middle (+12 more)); generic handler [oploc3,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t2-op4"
@@ -775,12 +782,12 @@ sources = []
 id = "cat-loc-tele-2011-t3-op1"
 element = "loc:horror_ladder_top"
 action = "op1 Climb"
-outcome = "unknown"
-status = "unknown"
+outcome = "A message asks whether to climb up or down the staircase (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb' on Staircase (13/14 types: horror_ladder_top, horror_ladder_base, horror_ladder_base2, horror_ladder_top2 (+9 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb' did on Staircase"
-sources = []
+note = "cache op1='Climb' on Staircase (13/14 types: horror_ladder_top, horror_ladder_base, horror_ladder_base2, horror_ladder_top2 (+9 more)); generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t3-op1-2"
@@ -852,12 +859,12 @@ sources = []
 id = "cat-loc-tele-2011-t4-op1"
 element = "loc:wolf_trapdoor_open"
 action = "op1 Climb-down"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb-down' on Staircase (5/6 types: wolf_trapdoor_open, wolf_fishing_colony_trapdoor_open, trapdoor_30572, swept_bettys_basement_ladder_deep_open (+1 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-down' did on Staircase"
-sources = []
+note = "cache op1='Climb-down' on Staircase (5/6 types: wolf_trapdoor_open, wolf_fishing_colony_trapdoor_open, trapdoor_30572, swept_bettys_basement_ladder_deep_open (+1 more)); generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t4-op1-2"
@@ -1237,23 +1244,23 @@ sources = []
 id = "cat-loc-tele-2011-t9-op2"
 element = "loc:viking_warrior_ladder_gl"
 action = "op2 Climb-down"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:10"
-note = "cache op2='Climb-down' on Staircase (2/2 types: viking_warrior_ladder_gl, viking_warrior_ladder_gl_2)"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-down' did on Staircase"
-sources = []
+note = "cache op2='Climb-down' on Staircase (2/2 types: viking_warrior_ladder_gl, viking_warrior_ladder_gl_2); generic handler [oploc2,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t9-op3"
 element = "loc:viking_warrior_ladder_gl"
 action = "op3 Climb-up"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:11"
-note = "cache op3='Climb-up' on Staircase (2/2 types: viking_warrior_ladder_gl, viking_warrior_ladder_gl_2)"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-up' did on Staircase"
-sources = []
+note = "cache op3='Climb-up' on Staircase (2/2 types: viking_warrior_ladder_gl, viking_warrior_ladder_gl_2); generic handler [oploc3,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t9-op4"
@@ -1281,12 +1288,12 @@ sources = []
 id = "cat-loc-tele-2011-t10-op1"
 element = "loc:totemtrapstairs"
 action = "op1 Climb-up"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb-up' on Staircase"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-up' did on Staircase"
-sources = []
+note = "cache op1='Climb-up' on Staircase; generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t10-op2"
@@ -1391,12 +1398,12 @@ sources = []
 id = "cat-loc-tele-2011-t12-op1"
 element = "loc:100_goblin_ladder_down"
 action = "op1 Climb-Down"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player climbs the staircase to the next floor up or down (wiki \"Staircase\")."
+sources = ["wiki-staircase-555149"]
+status = "single"
 impl = "content/647/scripts/ladders+stairs/scripts/loc_tele_2011.rs2:9"
-note = "cache op1='Climb-Down' on Staircase"
-needs = "a 2011 source (recording or wiki revision) for what 'Climb-Down' did on Staircase"
-sources = []
+note = "cache op1='Climb-Down' on Staircase; generic handler [oploc1,_loc_tele_2011]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-loc-tele-2011-t12-op2"

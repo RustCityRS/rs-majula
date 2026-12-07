@@ -20,6 +20,13 @@ kind = "cache"
 ref = "loc:fishinggateclosedl"
 
 [[sources]]
+id = "wiki-door-528779"
+kind = "wiki"
+ref = "Door, revid 528779"
+date = "2011-03-27"
+url = "http://138.197.104.72:8090/index.php?oldid=528779&action=raw"
+
+[[sources]]
 id = "c-loc-fishinggateclosedr"
 kind = "cache"
 ref = "loc:fishinggateclosedr"
@@ -1077,23 +1084,23 @@ sources = []
 id = "cat-gate-main-closed-t0-op1"
 element = "loc:fishinggateclosedl"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/general_use/scripts/gates.rs2:235"
-note = "cache op1='Open' on Gate (30/30 types: fishinggateclosedl, fencegate_l, zqwoodengateclosed_l, death_fencegate_l (+26 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (30/30 types: fishinggateclosedl, fencegate_l, zqwoodengateclosed_l, death_fencegate_l (+26 more)); generic handler [oploc1,_gate_main_closed]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-gate-outer-closed-t0-op1"
 element = "loc:fishinggateclosedr"
 action = "op1 Open"
-outcome = "unknown"
-status = "unknown"
+outcome = "The closed door or gate opens (wiki \"Door\": \"If it is unlocked, players can open it simply by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/general_use/scripts/gates.rs2:236"
-note = "cache op1='Open' on Gate (21/21 types: fishinggateclosedr, fencegate_r, zqwoodengateclosed_r, death_fencegate_r (+17 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Open' did on Gate"
-sources = []
+note = "cache op1='Open' on Gate (21/21 types: fishinggateclosedr, fencegate_r, zqwoodengateclosed_r, death_fencegate_r (+17 more)); generic handler [oploc1,_gate_outer_closed]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "name-stile-t0-op1"
@@ -1121,23 +1128,23 @@ sources = []
 id = "cat-gate-main-open-t0-op1"
 element = "loc:gate_1552"
 action = "op1 Close"
-outcome = "unknown"
-status = "unknown"
+outcome = "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/general_use/scripts/gates.rs2:238"
-note = "cache op1='Close' on Gate (22/22 types: gate_1552, death_openfencegate_l, farming_openfencegate_l, mourning_orchard_fencegate_open_l (+18 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Close' did on Gate"
-sources = []
+note = "cache op1='Close' on Gate (22/22 types: gate_1552, death_openfencegate_l, farming_openfencegate_l, mourning_orchard_fencegate_open_l (+18 more)); generic handler [oploc1,_gate_main_open]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-gate-outer-open-t0-op1"
 element = "loc:openfencegate_r"
 action = "op1 Close"
-outcome = "unknown"
-status = "unknown"
+outcome = "The open door or gate closes (wiki \"Door\": \"Players can close an open door by left-clicking on it\")."
+sources = ["wiki-door-528779"]
+status = "single"
 impl = "content/647/scripts/general_use/scripts/gates.rs2:239"
-note = "cache op1='Close' on Gate (15/15 types: openfencegate_r, death_openfencegate_r, farming_openfencegate_r, mourning_orchard_fencegate_open_r (+11 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Close' did on Gate"
-sources = []
+note = "cache op1='Close' on Gate (15/15 types: openfencegate_r, death_openfencegate_r, farming_openfencegate_r, mourning_orchard_fencegate_open_r (+11 more)); generic handler [oploc1,_gate_outer_open]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-locked-gate-t0-op1"

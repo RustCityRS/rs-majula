@@ -20,6 +20,27 @@ kind = "cache"
 ref = "loc:bank_booth"
 
 [[sources]]
+id = "kb-controls-banks"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Banks"
+date = "2011-01-03"
+url = "https://web.archive.org/web/20110103213842/http://www.runescape.com/kbase/guid/controls_banks"
+
+[[sources]]
+id = "wiki-banker-520697"
+kind = "wiki"
+ref = "Banker, revid 520697"
+date = "2011-05-22"
+url = "http://138.197.104.72:8090/index.php?oldid=520697&action=raw"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
+
+[[sources]]
 id = "c-loc-ame_update_certers_office_deposit_box"
 kind = "cache"
 ref = "loc:ame_update_certers_office_deposit_box"
@@ -274,12 +295,11 @@ sources = []
 id = "cat-bank-booth-t0-op1"
 element = "loc:bank_booth"
 action = "op1 Use"
-outcome = "unknown"
-status = "unknown"
+outcome = "Starts a conversation with a banker (KB Controls - Banks: \"By selecting Use Bank booth, you will start a conversation with a banker\"; wiki \"Banker\")."
+sources = ["kb-controls-banks", "wiki-banker-520697"]
+status = "settled"
 impl = "content/647/scripts/interface_bank/scripts/bank_booth.rs2:5"
-note = "cache op1='Use' on Bank booth (21/21 types: bank_booth, bankbooth, ahoy_bankbooth, dwarf_keldagrim_bankbooth (+17 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Use' did on Bank booth"
-sources = []
+note = "cache op1='Use' on Bank booth (21/21 types: bank_booth, bankbooth, ahoy_bankbooth, dwarf_keldagrim_bankbooth (+17 more)); generic handler [oploc1,_bank_booth]"
 
 [[interactions]]
 id = "cat-bank-booth-t0-op1-b0"
@@ -329,12 +349,11 @@ sources = []
 id = "cat-bank-booth-t0-op2"
 element = "loc:bank_booth"
 action = "op2 Use-quickly"
-outcome = "unknown"
-status = "unknown"
+outcome = "Opens the bank account directly, without the banker conversation (KB Controls - Banks; wiki \"Game controls\")."
+sources = ["kb-controls-banks", "wiki-game-controls-533770"]
+status = "settled"
 impl = "content/647/scripts/interface_bank/scripts/bank_booth.rs2:12"
-note = "cache op2='Use-quickly' on Bank booth (21/21 types: bank_booth, bankbooth, ahoy_bankbooth, dwarf_keldagrim_bankbooth (+17 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Use-quickly' did on Bank booth"
-sources = []
+note = "cache op2='Use-quickly' on Bank booth (21/21 types: bank_booth, bankbooth, ahoy_bankbooth, dwarf_keldagrim_bankbooth (+17 more)); generic handler [oploc2,_bank_booth]"
 
 [[interactions]]
 id = "cat-bank-booth-t0-op3"

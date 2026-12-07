@@ -15,6 +15,20 @@ kind = "cache"
 ref = "loc:thrantaxaltar"
 
 [[sources]]
+id = "wiki-altar-518598"
+kind = "wiki"
+ref = "Altar, revid 518598"
+date = "2011-04-16"
+url = "http://138.197.104.72:8090/index.php?oldid=518598&action=raw"
+
+[[sources]]
+id = "wiki-prayer-547940"
+kind = "wiki"
+ref = "Prayer, revid 547940"
+date = "2011-05-18"
+url = "http://138.197.104.72:8090/index.php?oldid=547940&action=raw"
+
+[[sources]]
 id = "c-loc-air_altar"
 kind = "cache"
 ref = "loc:air_altar"
@@ -280,12 +294,12 @@ see = "world/m{x}_{z} (listed above)"
 id = "cat-prayer-altar-t0-op1"
 element = "loc:poh_altar_saradomin_1"
 action = "op1 Pray"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray' on Chaos altar (42/42 types: poh_altar_saradomin_1, poh_altar_zamorak_1, poh_altar_guthix_1, poh_altar_saradomin_2 (+38 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray' did on Chaos altar"
-sources = []
+note = "cache op1='Pray' on Chaos altar (42/42 types: poh_altar_saradomin_1, poh_altar_zamorak_1, poh_altar_guthix_1, poh_altar_saradomin_2 (+38 more)); generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t0-op5"
@@ -302,12 +316,12 @@ sources = []
 id = "cat-prayer-altar-t1-op1"
 element = "loc:altar"
 action = "op1 Pray-at"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray-at' on Chaos altar (18/19 types: altar, chaosaltar, trappedchaosaltar, regicide_voyage_temple_altar (+14 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray-at' did on Chaos altar"
-sources = []
+note = "cache op1='Pray-at' on Chaos altar (18/19 types: altar, chaosaltar, trappedchaosaltar, regicide_voyage_temple_altar (+14 more)); generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t1-op1-2"
@@ -324,12 +338,12 @@ sources = []
 id = "cat-prayer-altar-t2-op1"
 element = "loc:rand_abnd_prayer_altar_3x1"
 action = "op1 Pray-at"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray-at' on Chaos altar (8/8 types: rand_abnd_prayer_altar_3x1, rand_frzn_prayer_altar_3x1, rand_furn_prayer_altar_3x1, rand_frzn_start_room_altar_front (+4 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray-at' did on Chaos altar"
-sources = []
+note = "cache op1='Pray-at' on Chaos altar (8/8 types: rand_abnd_prayer_altar_3x1, rand_frzn_prayer_altar_3x1, rand_furn_prayer_altar_3x1, rand_frzn_start_room_altar_front (+4 more)); generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t2-op2"
@@ -346,23 +360,23 @@ sources = []
 id = "cat-prayer-altar-t3-op1"
 element = "loc:slug2_altar_saradomin"
 action = "op1 Pray"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray' on Chaos altar (6/6 types: slug2_altar_saradomin, area_ardougne_church_altar, altar_36972, tutorial2_altar (+2 more))"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray' did on Chaos altar"
-sources = []
+note = "cache op1='Pray' on Chaos altar (6/6 types: slug2_altar_saradomin, area_ardougne_church_altar, altar_36972, tutorial2_altar (+2 more)); generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t4-op1"
 element = "loc:thrantaxaltar"
 action = "op1 Pray-at"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray-at' on Chaos altar"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray-at' did on Chaos altar"
-sources = []
+note = "cache op1='Pray-at' on Chaos altar; generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t4-op2"
@@ -390,12 +404,12 @@ sources = []
 id = "cat-prayer-altar-t6-op1"
 element = "loc:atfal_altar"
 action = "op1 Pray-at"
-outcome = "unknown"
-status = "unknown"
+outcome = "The player kneels at the altar and it recharges their prayer points (wiki \"Altar\"; wiki \"Prayer\"). Message text: no 2011 source yet."
+sources = ["wiki-altar-518598", "wiki-prayer-547940"]
+status = "single"
 impl = "content/647/scripts/skill_prayer/scripts/altar.rs2:1"
-note = "cache op1='Pray-at' on Chaos altar"
-needs = "a 2011 source (recording or wiki revision) for what 'Pray-at' did on Chaos altar"
-sources = []
+note = "cache op1='Pray-at' on Chaos altar; generic handler [oploc1,_prayer_altar]"
+needs = "a dated 2011 Knowledge Base page or recording of this action"
 
 [[interactions]]
 id = "cat-prayer-altar-t6-op2"
