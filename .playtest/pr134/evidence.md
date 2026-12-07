@@ -1,1 +1,0 @@
-World 2, ptc647a (Attack 75, Magic 80). Equipment Bonuses window, Other Bonuses > Magic Damage: nothing worn +0%; staff of light +15%; Ahrim's staff +10%; Ahrim's staff + amulet of magic +10% (amulet not in the PR list). Max hit itself is not observable on cows (8 hp); covered by the PR's script tests.
