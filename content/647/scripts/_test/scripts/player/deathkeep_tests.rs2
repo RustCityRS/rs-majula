@@ -1,0 +1,313 @@
+#testscript
+
+// 2011's death screen and what a death keeps (player/scripts/deathkeep.rs2 and
+// death.rs2). The cache's param 1397 marks the mithril sword and the vial of
+// water kept automatically, the karamja_rum, the fd_ring_visibility and the
+// small runecrafting pouch always lost, and leaves the whip, the platebody,
+// the scimitar and the lobster to choose. Dearest by store value:
+// abyssal whip 120001, rune platebody 65000, rune scimitar 25600, lobster 268.
+
+// A death stops at the screen: nothing has moved, nothing has dropped, and
+// the three dearest objs the player may keep are the ones it shows.
+[label,test_a_death_waits_at_its_screen]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_eq(%death, ^true)
+assert_true(coord = 0_38_53_42_44)
+assert_eq(inv_total(inv, lobster), 1)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_false(obj_find(0_38_53_42_44, lobster))
+assert_eq(%varplayerbit_9227, 3)
+assert_true(~deathkeep_obj(%varplayerbit_9222) = abyssal_whip)
+assert_true(~deathkeep_obj(%varplayerbit_9223) = rune_platebody)
+assert_true(~deathkeep_obj(%varplayerbit_9224) = rune_scimitar)
+assert_eq(%varplayerbit_9225, 0)
+// The respawn list shows (varplayer 105 is -1) and starts on the hub.
+assert_eq(%varplayer_105, -1)
+assert_eq(%varplayerbit_9228, 0)
+
+// Confirm: the three kept and what is kept automatically come back, the lobster
+// is dropped where the player died.
+[label,test_confirming_keeps_the_three_dearest_and_the_automatic]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, mithril_sword, 1)
+inv_add(inv, vial_water, 1)
+inv_add(inv, coins, 500)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_eq(%death, ^false)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_scimitar), 1)
+assert_eq(inv_total(inv, mithril_sword), 1)
+assert_eq(inv_total(inv, vial_water), 1)
+assert_eq(inv_total(inv, coins), 500)
+assert_eq(inv_total(inv, lobster), 0)
+assert_true(obj_find(0_38_53_42_44, lobster))
+assert_false(obj_find(0_38_53_42_44, vial_water))
+
+// A stack counts as one obj of the three: one of the arrows is kept and the rest
+// drop.
+[label,test_one_of_a_stack_is_kept]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_arrow, 100)
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_arrow), 1)
+assert_eq(inv_total(inv, lobster), 0)
+
+// The player's own choice of what to keep is driven over the real packets in
+// rs-test/tests/death.rs (Protect, Unprotect and a drag, then Confirm).
+
+// An obj the client lists as always lost, or kept automatically, is no choice:
+// the screen's slots do not take it.
+[label,test_objs_that_are_not_a_choice_take_no_slot]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, karamja_rum, 1)
+inv_add(inv, mithril_sword, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+~deathkeep_protect(calc(inv_size(worn) + 1))
+~deathkeep_protect(calc(inv_size(worn) + 2))
+assert_eq(%varplayerbit_9222, 0)
+assert_eq(%varplayerbit_9223, 0)
+
+// An obj in no more slots than the player has of it: the one whip fills one.
+[label,test_one_obj_fills_one_slot]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+~deathkeep_protect(calc(inv_size(worn) + 1))
+assert_eq(%varplayerbit_9222, calc(inv_size(worn) + 1))
+assert_eq(%varplayerbit_9223, 0)
+
+// Protect Item keeps a fourth obj: the shark (300), not the lobster (268).
+[label,test_protect_item_keeps_a_fourth_obj]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+%prayer8 = ^true
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, shark, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_eq(%varplayerbit_9227, 4)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, shark), 1)
+assert_eq(inv_total(inv, lobster), 0)
+
+// A skull keeps nothing but what is kept automatically; Protect Item then keeps
+// one (289's rule, and the wiki's "unable to keep their three or four items").
+[label,test_a_skulled_death_keeps_only_the_automatic]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+~pk_skull(500)
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, vial_water, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_eq(%varplayerbit_9227, 0)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 0)
+assert_eq(inv_total(inv, rune_platebody), 0)
+assert_eq(inv_total(inv, vial_water), 1)
+
+[label,test_a_skull_with_protect_item_keeps_one]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+~pk_skull(500)
+%prayer8 = ^true
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_eq(%varplayerbit_9227, 1)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 0)
+
+// What 2011 marks always lost is destroyed, not dropped: the rum, Ring of
+// Visibility and a runecrafting pouch (the wiki's "white outline" items).
+[label,test_always_lost_objs_are_destroyed]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, karamja_rum, 1)
+inv_add(inv, fd_ring_visibility, 1)
+inv_add(inv, rcu_pouch_small, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, karamja_rum), 0)
+assert_eq(inv_total(inv, fd_ring_visibility), 0)
+assert_eq(inv_total(inv, rcu_pouch_small), 0)
+assert_false(obj_find(0_38_53_42_44, karamja_rum))
+assert_false(obj_find(0_38_53_42_44, fd_ring_visibility))
+assert_false(obj_find(0_38_53_42_44, rcu_pouch_small))
+
+// Worn objs go through the same rule: the whip worn is kept, a worn lobster-
+// priced item is not.
+[label,test_what_is_worn_is_kept_or_dropped_the_same_way]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_setslot(worn, ^wearpos_rhand, abyssal_whip, 1)
+inv_setslot(worn, ^wearpos_torso, rune_platebody, 1)
+inv_setslot(worn, ^wearpos_lhand, rune_kiteshield, 1)
+inv_setslot(worn, ^wearpos_hat, rune_full_helm, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_true(~deathkeep_obj(%varplayerbit_9222) = abyssal_whip)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_kiteshield), 1)
+assert_eq(inv_total(inv, rune_full_helm), 0)
+assert_eq(inv_total(worn, rune_full_helm), 0)
+assert_true(obj_find(0_38_53_42_44, rune_full_helm))
+
+// In the Wilderness the dearest objs are kept, not the player's choice, and
+// what is kept automatically is dropped with the rest (wiki, Items Kept on
+// Death: "if you are in the wilderness (and are not skulled) runescape will
+// automatically keep the highest priced items").
+[label,test_the_wilderness_keeps_the_dearest_and_drops_the_automatic]
+setup_player("test_player")
+p_telejump(0_50_57_0_52)
+%life_points = 100
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, vial_water, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_true(~wilderness_level(coord) > 0)
+// The Wilderness's screen sets no events on its lists (deathkeep_select_open),
+// so the player can click no choice there; the slots show the dearest three.
+assert_true(~deathkeep_obj(%varplayerbit_9222) = abyssal_whip)
+assert_true(~deathkeep_obj(%varplayerbit_9223) = rune_platebody)
+assert_true(~deathkeep_obj(%varplayerbit_9224) = rune_scimitar)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_scimitar), 1)
+assert_eq(inv_total(inv, lobster), 0)
+assert_eq(inv_total(inv, vial_water), 0)
+assert_true(obj_find(0_50_57_0_52, vial_water))
+
+// Closing the screen any way at all respawns the player: the choices stand.
+[label,test_a_player_never_leaves_the_screen_unrespawned]
+setup_player("test_player")
+p_telejump(0_38_53_42_44)
+%life_points = 100
+inv_add(inv, lobster, 1)
+queue(damage_player, 0, 100)
+test_tick(10)
+assert_eq(%death, ^true)
+if_close;
+test_tick(4)
+assert_eq(%death, ^false)
+assert_eq(%varplayer_105, 0)
+assert_eq(%life_points, 100)
+assert_eq(inv_total(inv, lobster), 1)
+
+// The worn tab's screen: what a death would keep now, and the Wilderness's.
+[label,test_the_worn_tabs_screen_lists_what_would_be_kept]
+setup_player("test_player")
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, vial_water, 1)
+~deathkeep_defaults(false)
+assert_eq(%varplayerbit_9227, 3)
+assert_true(~deathkeep_obj(%varplayerbit_9222) = abyssal_whip)
+assert_true(~deathkeep_obj(%varplayerbit_9224) = rune_scimitar)
+// The vial is kept automatically and is on no slot; in the Wilderness it could be
+// the next dearest, and is not (it is the cheapest).
+assert_eq(%varplayerbit_9225, 0)
+
+// A death by poison loses what a death by a hit does: the Taverley dungeon (level 0, 2875,
+// 9801) is no Wilderness, and poison is no killer, so the three dearest objs stay and the rest
+// drop where the player died (play-test on #171: a poisoned death there kept everything).
+[label,test_a_poison_death_keeps_three_and_drops_the_rest]
+setup_player("test_player")
+p_telejump(0_44_153_59_9)
+%life_points = 10
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, shark, 1)
+queue(poison_damage, 0, 3)
+test_tick(10)
+assert_called_with("mes", "Oh dear, you are dead!")
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_scimitar), 1)
+assert_eq(inv_total(inv, lobster), 0)
+assert_eq(inv_total(inv, shark), 0)
+assert_true(obj_find(0_44_153_59_9, shark))
+assert_true(obj_find(0_44_153_59_9, lobster))
+
+// With Protect Item the same death keeps a fourth obj, the shark.
+[label,test_a_poison_death_with_protect_item_keeps_four]
+setup_player("test_player")
+p_telejump(0_44_153_59_9)
+%life_points = 10
+%prayer8 = ^true
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, shark, 1)
+queue(poison_damage, 0, 3)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, shark), 1)
+assert_eq(inv_total(inv, lobster), 0)
+assert_true(obj_find(0_44_153_59_9, lobster))
