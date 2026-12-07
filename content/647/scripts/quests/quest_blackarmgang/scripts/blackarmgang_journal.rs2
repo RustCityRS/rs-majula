@@ -9,7 +9,7 @@ def_string $text;
 // ------------------------
 // QUEST NOT STARTED
 // ------------------------
-if (%phoenixgang = ^blackarmgang_not_started & %blackarmgang = ^phoenixgang_not_started) {
+if (%blackarmgang = ^blackarmgang_not_started & %phoenixgang = ^phoenixgang_not_started) {
     $text = append($text, "@dbl@I can start this quest by speaking to @dre@Reldo@dbl@ in @dre@Varrock's|Palace Library@dbl@, or by speaking to the @dre@Tramp@dbl@ near|");
     $text = append($text, "@dbl@the @dre@Blue Moon Inn@dbl@ in @dre@Varrock@dbl@.|");
     $text = append($text, "@dbl@I will need the help of a @dre@Fellow Adventurer@dbl@ and some|combat experience may be an advantage.|");
@@ -18,24 +18,24 @@ if (%phoenixgang = ^blackarmgang_not_started & %blackarmgang = ^phoenixgang_not_
 // ------------------------
 // PHOENIX GANG
 // ------------------------
-if (%phoenixgang < ^blackarmgang_joined) {
-    if (%blackarmgang = ^phoenixgang_started) {
+if (%blackarmgang < ^blackarmgang_joined) {
+    if (%phoenixgang = ^phoenixgang_started) {
         $text = append($text, "@dre@Reldo@dbl@ says there is a @dre@quest@dbl@ hidden in one of the books in|his @dre@library somewhere. I should look for it and see.|");
     }
-    if (%blackarmgang = ^phoenixgang_read_book) {
+    if (%phoenixgang = ^phoenixgang_read_book) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@dbl@I should ask @dre@Reldo@dbl@ in the @dre@Varrock palace library@dbl@ if he knows anything more about this.|");
     }
-    if (%blackarmgang = ^phoenixgang_spoken_reldo) {
+    if (%phoenixgang = ^phoenixgang_spoken_reldo) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@dbl@Reldo told me that the fur trader in @dre@Varrock@dbl@, named|@dre@Baraek@dbl@, knows about the @dre@Phoenix Gang@dbl@. I should speak to|him next.|");
     }
-    if (%blackarmgang = ^phoenixgang_spoken_baraek) {
+    if (%phoenixgang = ^phoenixgang_spoken_baraek) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@dbl@Baraek told me that the @dre@'Phoenix Gang'@dbl@ have a hideout in|the @dre@south-eastern part of Varrock@dbl@, disguising themselves|");
         $text = append($text, "@dbl@as the @dre@VTAM Corporation@dbl@. I should find them and join.|");
     }
-    if (%blackarmgang = ^phoenixgang_spoken_straven) {
+    if (%phoenixgang = ^phoenixgang_spoken_straven) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@str@Baraek told me that the 'Phoenix Gang' have a hideout in|@str@the south-eastern part of Varrock, disguising themselves|");
         $text = append($text, "@str@as the VTAM Corporation.|");
@@ -51,7 +51,7 @@ if (%phoenixgang < ^blackarmgang_joined) {
             $text = append($text, "@dre@Jonny@dbl@ in the @dre@Blue Moon Inn@dbl@.|");
         }
     }
-    if (%blackarmgang = ^phoenixgang_joined) {
+    if (%phoenixgang = ^phoenixgang_joined) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@str@Baraek told me that the 'Phoenix Gang' have a hideout in|@str@the south-eastern part of Varrock, disguising themselves|");
         $text = append($text, "@str@as the VTAM Corporation.|");
@@ -98,7 +98,7 @@ if (%phoenixgang < ^blackarmgang_joined) {
             $text = append($text, "@dbl@ for the @dre@Shield of Arrav@dbl@.");
         }
     }
-    if (%blackarmgang = ^phoenixgang_complete) {
+    if (%phoenixgang = ^phoenixgang_complete) {
         $text = append($text, "@str@I read about a valuable shield stolen long ago by a gang of|@str@thieves with an outstanding reward upon it.|");
         $text = append($text, "@str@Baraek told me that the 'Phoenix Gang' have a hideout in|@str@the south-eastern part of Varrock, disguising themselves|");
         $text = append($text, "@str@as the VTAM Corporation.|");
@@ -116,9 +116,9 @@ if (%phoenixgang < ^blackarmgang_joined) {
 // ------------------------
 // BLACK ARM GANG
 // ------------------------
-if (%blackarmgang < ^phoenixgang_joined) {
-    if (%phoenixgang = ^blackarmgang_started) {
-        if (%blackarmgang >= ^phoenixgang_started) {
+if (%phoenixgang < ^phoenixgang_joined) {
+    if (%blackarmgang = ^blackarmgang_started) {
+        if (%phoenixgang >= ^phoenixgang_started) {
             $text = append($text, "|@str@I also spoke to the Tramp in Varrock.|");
             $text = append($text, "@dbl@According to him there is a criminal organisation known as|the '@dre@Black Arm Gang@dbl@' down an alley near to him. I should|");
             $text = append($text, "@dbl@speak to their @dre@leader, Katrine@dbl@, about joining.|");
@@ -127,8 +127,8 @@ if (%blackarmgang < ^phoenixgang_joined) {
             $text = append($text, "@dbl@He directed me to speak to @dre@Katrine@dbl@ in the @dre@gang HQ@dbl@.|");
         }
     }
-    if (%phoenixgang = ^blackarmgang_spoken_katrine) {
-        if (%blackarmgang >= ^phoenixgang_started) {
+    if (%blackarmgang = ^blackarmgang_spoken_katrine) {
+        if (%phoenixgang >= ^phoenixgang_started) {
             $text = append($text, "|@str@I also spoke to the Tramp in Varrock.|");
             $text = append($text, "@str@According to him there is a criminal organisation known as|@str@the 'Black Arm Gang' down an alley near to him. I should|");
             $text = append($text, "@str@speak to their leader, Katrine, about joining.|");
@@ -147,7 +147,7 @@ if (%blackarmgang < ^phoenixgang_joined) {
             $text = append($text, "@dbl@I should seek help by asking a @dre@Fellow Adventurer@dbl@ to|infiltrate the Phoenix Gang@dbl@.|");
         }
     }
-    if (%phoenixgang = ^blackarmgang_joined) {
+    if (%blackarmgang = ^blackarmgang_joined) {
         $text = append($text, "@str@To start this quest, I spoke to the Tramp in Varrock.|@str@He gave me the location of the Black Arm Gang HQ.|");
         $text = append($text, "@str@He directed me to speak to Katrine in the Gang|@str@Headquarters.|");
         $text = append($text, "@str@I spoke to Katrine in the Black Arm Gang Headquarters.|@str@She offered to let me join the gang in return for|");
@@ -188,7 +188,7 @@ if (%blackarmgang < ^phoenixgang_joined) {
             $text = append($text, "@dbl@allowed me to join the @dre@Black Arm Gang@dbl@. I can now search|the @dre@Gang Headquarters@dbl@ for the @dre@Shield of Arrav@dbl@.|");
         }
     }
-    if (%phoenixgang = ^blackarmgang_complete) {
+    if (%blackarmgang = ^blackarmgang_complete) {
         $text = append($text, "@str@To start this quest, I spoke to the Tramp in Varrock.|@str@He gave me the location of the Black Arm Gang HQ.|");
         $text = append($text, "@str@He directed me to speak to Katrine in the Gang|@str@Headquarters.|");
         $text = append($text, "@str@I spoke to Katrine in the Black Arm Gang Headquarters.|@str@She offered to let me join the gang in return for|");
@@ -205,7 +205,7 @@ if (%blackarmgang < ^phoenixgang_joined) {
 // ------------------------
 // QUEST COMPLETE
 // ------------------------
-if (%phoenixgang = ^blackarmgang_complete | %blackarmgang = ^phoenixgang_complete) {
+if (%blackarmgang = ^blackarmgang_complete | %phoenixgang = ^phoenixgang_complete) {
     $text = append($text, "@red@QUEST COMPLETE!");
 }
 

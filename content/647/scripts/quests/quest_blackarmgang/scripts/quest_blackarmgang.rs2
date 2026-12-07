@@ -10,7 +10,7 @@
 // - 2011's scroll: "You have completed the Shield Of Arrav Quest!", the Phoenix crossbow, "600
 //   coins" (LhbN1Qi39D4 570s, TSNR-A0LI8s 676s).
 [oploc2,questbookcase] // palace bookcase
-if(%blackarmgang ! ^phoenixgang_started) {
+if(%phoenixgang ! ^phoenixgang_started) {
     mes("A large collection of books.");
     return;
 }
@@ -26,15 +26,15 @@ inv_add(inv, the_shield_of_arrav, 1);
 [oploc1,phoenixdoor]
 // 1 tile away from player
 def_boolean $leaving = ~check_axis(coord, loc_coord, loc_angle);
-if(%blackarmgang >= ^phoenixgang_joined | $leaving = true) {
+if(%phoenixgang >= ^phoenixgang_joined | $leaving = true) {
     ~open_hideout_door($leaving, "The door automatically opens for you.");
     return;
 }
 if (npc_find(coord, straven, 1, 0) = true) {
-    if(%phoenixgang >= ^blackarmgang_joined) {
+    if(%blackarmgang >= ^blackarmgang_joined) {
         @straven_blackarmdog;
     }
-    if(%blackarmgang = ^phoenixgang_spoken_straven) {
+    if(%phoenixgang = ^phoenixgang_spoken_straven) {
         @straven_mission;
     }
     @straven_cant_enter;
@@ -45,7 +45,7 @@ mes("The door is securely locked.");
 
 [oploc1,phoenixopenchest]
 ~mesbox("You search the chest.");
-if(%blackarmgang = ^phoenixgang_complete | inv_total(inv, arravshield1) > 0 | inv_total(bank, arravshield1) > 0) {
+if(%phoenixgang = ^phoenixgang_complete | inv_total(inv, arravshield1) > 0 | inv_total(bank, arravshield1) > 0) {
     ~mesbox("The chest is empty.");
     return;
 }
@@ -110,7 +110,7 @@ if (inv_itemspace(inv, obj_type, obj_count, inv_size(inv)) = false) {
 
 [oploc1,blackarmdoor]
 def_boolean $leaving = ~check_axis(coord, loc_coord, loc_angle);
-if(%phoenixgang >= ^blackarmgang_joined) {
+if(%blackarmgang >= ^blackarmgang_joined) {
     ~open_hideout_door($leaving, "You hear heavy bolts being drawn back as the door is unlocked.");
     return;
 }
@@ -120,7 +120,7 @@ mes("This door seems to be locked from the inside.");
 [oploc1,blackarmcupboardopen] @close_cupboard(~cupboards_use_message);
 
 [oploc2,blackarmcupboardopen]
-if(%phoenixgang = ^blackarmgang_complete | inv_total(inv, arravshield2) > 0 | inv_total(bank, arravshield2) > 0) {
+if(%blackarmgang = ^blackarmgang_complete | inv_total(inv, arravshield2) > 0 | inv_total(bank, arravshield2) > 0) {
     ~mesbox("The cupboard is bare.");
     return;
 }
@@ -155,11 +155,11 @@ inv_del(inv, arravcertificate_rht, 1);
 inv_add(inv, arravcertificate, 1);
 
 [queue,blackarmgang_quest_complete]
-if(%blackarmgang = ^phoenixgang_joined) {
-    %blackarmgang = ^phoenixgang_complete;
+if(%phoenixgang = ^phoenixgang_joined) {
+    %phoenixgang = ^phoenixgang_complete;
     session_log(^log_adventure, "Quest complete: Shield of Arrav (Phoenix Gang)");
 } else {
-    %phoenixgang = ^blackarmgang_complete;
+    %blackarmgang = ^blackarmgang_complete;
     session_log(^log_adventure, "Quest complete: Shield of Arrav (Black Arm Gang)");
 }
 ~send_quest_complete2(^questlist_blackarmgang, phoenix_crossbow, 250, ^blackarmgang_questpoints, "You have completed the Shield Of Arrav Quest!", "600 coins");

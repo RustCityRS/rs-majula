@@ -2,6 +2,11 @@
 //! 2011's lines and half-certificates, from the 2011-02-28 recordings (YouTube LhbN1Qi39D4 Phoenix
 //! Gang, TSNR-A0LI8s Black Arm Gang) and the 2011-03-02 one (UgONltQDj38); transcripts in
 //! runescape/target/refs/arrav.
+//!
+//! The Phoenix Gang's way is on varp 145 (`phoenixgang`, done at 7) and the Black Arm Gang's on
+//! 146 (`blackarmgang`, done at 4), as the cache's quest list reads them (all.quest
+//! shield_of_arrav, ql4_getprogress; 530's clientscript_4). 289 had the two names the other way
+//! round and the Phoenix way done at 10.
 
 #![cfg(since_530)]
 
@@ -283,7 +288,7 @@ fn the_phoenix_gang_as_2011s() {
                 "Thank you.",
             ],
         );
-        assert_eq!(var(engine, &client, "blackarmgang"), 1);
+        assert_eq!(var(engine, &client, "phoenixgang"), 1);
         let t = talk(engine, &mut client, "reldo_normal", 3209, 3495, &[]);
         says(
             &t,
@@ -293,7 +298,7 @@ fn the_phoenix_gang_as_2011s() {
             ],
         );
 
-        set_var(engine, &client, "blackarmgang", 2);
+        set_var(engine, &client, "phoenixgang", 2);
         let t = talk(engine, &mut client, "reldo_normal", 3209, 3495, &[]);
         says(
             &t,
@@ -302,7 +307,7 @@ fn the_phoenix_gang_as_2011s() {
                 "If I were you I would talk to Baraek, the fur trader in the market place. I've heard he has connections with the Phoenix Gang.",
             ],
         );
-        assert_eq!(var(engine, &client, "blackarmgang"), 3);
+        assert_eq!(var(engine, &client, "phoenixgang"), 3);
 
         give(engine, &client, 0, "coins", 20);
         let t = talk(
@@ -330,7 +335,7 @@ fn the_phoenix_gang_as_2011s() {
             !t.said("Hello. I am in search of a quest."),
             "not offered in 2011"
         );
-        assert_eq!(var(engine, &client, "blackarmgang"), 4);
+        assert_eq!(var(engine, &client, "phoenixgang"), 4);
         assert_eq!(held(engine, &client, "coins"), 0);
 
         let t = talk(
@@ -353,7 +358,7 @@ fn the_phoenix_gang_as_2011s() {
                 "OBVIOUSLY I know NOTHING about the dealings of the Phoenix Gang, but I bet if SOMEBODY were to kill him and bring back his intelligence report, they would be considered loyal enough to join.",
             ],
         );
-        assert_eq!(var(engine, &client, "blackarmgang"), 8);
+        assert_eq!(var(engine, &client, "phoenixgang"), 5);
 
         give(engine, &client, 0, "intelligence_report", 1);
         let t = talk(engine, &mut client, "straven", 3246, 9780, &[]);
@@ -365,7 +370,7 @@ fn the_phoenix_gang_as_2011s() {
                 "Straven hands you a key.",
             ],
         );
-        assert_eq!(var(engine, &client, "blackarmgang"), 9);
+        assert_eq!(var(engine, &client, "phoenixgang"), 6);
         assert_eq!(held(engine, &client, "phoenixkey2"), 1);
 
         tele(engine, &mut client, 3235, 0, 9762);
@@ -413,7 +418,7 @@ fn the_black_arm_gang_as_2011s() {
                 "You never know. You'll find a lady down there called Katrine. Speak to her.",
             ],
         );
-        assert_eq!(var(engine, &client, "phoenixgang"), 1);
+        assert_eq!(var(engine, &client, "blackarmgang"), 1);
 
         let t = talk(
             engine,
@@ -457,7 +462,7 @@ fn the_black_arm_gang_as_2011s() {
                 t.texts
             );
         }
-        assert_eq!(var(engine, &client, "phoenixgang"), 2);
+        assert_eq!(var(engine, &client, "blackarmgang"), 2);
 
         give(engine, &client, 0, "coins", 10);
         let t = talk(
@@ -497,7 +502,7 @@ fn the_black_arm_gang_as_2011s() {
                 "Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse.",
             ],
         );
-        assert_eq!(var(engine, &client, "phoenixgang"), 3);
+        assert_eq!(var(engine, &client, "blackarmgang"), 3);
 
         tele(engine, &mut client, 3188, 1, 3386);
         oploc1(&mut client, BLACKARM_CUPBOARD);
@@ -519,7 +524,7 @@ fn half_certificates_and_the_king() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "arrav_ending");
-        set_var(engine, &client, "blackarmgang", 9);
+        set_var(engine, &client, "phoenixgang", 6);
         give(engine, &client, 0, "arravshield1", 1);
 
         let t = talk_to_king(engine, &mut client);
@@ -586,7 +591,7 @@ fn half_certificates_and_the_king() {
             ],
         );
         settle(engine, &mut client, 4);
-        assert_eq!(var(engine, &client, "blackarmgang"), 10, "complete");
+        assert_eq!(var(engine, &client, "phoenixgang"), 7, "complete");
         assert_eq!(held(engine, &client, "coins"), 600);
         assert_eq!(held(engine, &client, "arravcertificate"), 0);
     });

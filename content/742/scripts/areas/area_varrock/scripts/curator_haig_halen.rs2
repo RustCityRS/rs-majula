@@ -12,7 +12,7 @@ if (inv_total(inv, digplainletter) > 0) @curator_stamp_letter;
 if (inv_total(inv, level1certificate) > 0) @curator_level_1;
 if (inv_total(inv, level2certificate) > 0) @curator_level_2;
 if (inv_total(inv, level3certificate) > 0) @curator_level_3;
-if(%blackarmgang = ^phoenixgang_joined | %phoenixgang = ^blackarmgang_joined) {
+if(%phoenixgang = ^phoenixgang_joined | %blackarmgang = ^blackarmgang_joined) {
     if(inv_total(inv, arravshield1) > 0 | inv_total(inv, arravshield2) > 0) {
         @curator_arrav_half;
     }
@@ -36,7 +36,7 @@ switch_obj(last_useitem) {
     case level2certificate : @curator_level_2;
     case level3certificate : @curator_level_3;
     case arravshield1, arravshield2 :
-        if(%blackarmgang = ^phoenixgang_joined | %phoenixgang = ^blackarmgang_joined) {
+        if(%phoenixgang = ^phoenixgang_joined | %blackarmgang = ^blackarmgang_joined) {
             @curator_arrav_half;
         }
         ~displaymessage(^dm_default);
