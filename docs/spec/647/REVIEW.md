@@ -13,7 +13,7 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 | interfaces | #217 | REVIEW/interfaces.md | 2 | the blank options rule, hand-picked wiki pages |
 | npcs | #218 | REVIEW/npcs.md | 395 | Void 634 max hits, drop tables and immunities our npcs still use |
 | spells, prayers, combat | #219 | REVIEW/spells.md | 173 | OSRS/289 prayer drain, formulas and stand-ins in our scripts; seven spells where the cache runes or level disagree with a dated 2011 wiki page |
-| skills | #220 | REVIEW/skills.md | 0 | nothing from outside May 2011 |
+| skills | #220 | REVIEW/skills.md | 16 | nothing from outside May 2011; three 2011 source conflicts (Karambwan level, snakeskin chaps xp, copper longtail xp) and the config xp values that differ from the 2011 wiki (pizza toppings, lava eel, drunk dragon, studded leather; cooking xp fix is #230) |
 | world | #221 | REVIEW/world.md | 1,072 | mapsquares where the 289 or Void npc spawn counts differ from 647 |
 | shops | #222 | REVIEW/shops.md | 192 | stock lists whose comments cite OSRS, the classic wiki or 2004-06 screenshots |
 | systems | #223 | REVIEW/systems.md | 12 | lodestones, wiki rule sentences, the Magic footnote, eight 2011 source conflicts (Glow1, GE trade limits, RFD count, duel styles, familiar moves, trade Decline, gravestone in one world, duel stake limit) |
