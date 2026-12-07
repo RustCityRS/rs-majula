@@ -435,6 +435,19 @@ pub struct ActivePlayer {
     pub(crate) last_link: Option<u32>,
     #[cfg(since_647)]
     pub client_session: i64,
+    /// Rev-647: the Grand Exchange slots, loaded with the save and kept
+    /// since (see [`crate::stockmarket`]).
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS],
+    /// Rev-647: the slots changed since the last save.
+    #[cfg(all(since_647, before_742))]
+    pub(crate) stockmarket_save: bool,
+    /// Rev-647: the tick a script last opened the count dialog itself, with
+    /// its own prompt (`runclientscript(meslayer_mode7(...))`). A
+    /// `p_countdialog` that tick only waits for the number, as
+    /// `p_stringdialog` does, and does not reopen the box as "Enter amount:".
+    #[cfg(since_647)]
+    pub(crate) count_prompt_tick: Option<u32>,
     #[cfg(all(since_530, before_647))]
     verify: Cell<u16>,
 }
@@ -585,6 +598,12 @@ impl ActivePlayer {
             last_link: None,
             #[cfg(since_647)]
             client_session: 0,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_save: false,
+            #[cfg(since_647)]
+            count_prompt_tick: None,
             #[cfg(all(since_530, before_647))]
             verify: Cell::new(0),
         }
@@ -2582,6 +2601,10 @@ impl ActivePlayer {
     /// parameters.
     #[cfg(since_530)]
     pub fn run_client_script_with_params(&mut self, script_id: i32, args: Vec<ScriptArgument>) {
+        #[cfg(since_647)]
+        if script_id == engine().layout.count_dialog {
+            self.count_prompt_tick = Some(engine().clock);
+        }
         self.write(RunClientScript {
             script_id,
             params: script_params(args),
@@ -2671,6 +2694,10 @@ impl ActivePlayer {
     pub fn p_countdialog(&mut self) {
         #[cfg(before_530)]
         self.write(PCountDialog);
+        #[cfg(since_647)]
+        if self.count_prompt_tick.take() == Some(engine().clock) {
+            return;
+        }
         #[cfg(since_530)]
         self.write(RunClientScript {
             script_id: engine().layout.count_dialog,
@@ -4607,6 +4634,9 @@ impl EnginePlayer for ActivePlayer {
         }
         self.update_runenergy(self.player.runenergy);
         self.reset_anims();
+        // Rev-647: the Grand Exchange slots, and their collection boxes.
+        #[cfg(all(since_647, before_742))]
+        self.stockmarket_show(crate::stockmarket::collect_invs(engine().cache));
         // The client's own input report, for the replay and the checks.
         #[cfg(before_274)]
         self.write(EnableTracking);
@@ -4667,6 +4697,9 @@ impl EnginePlayer for ActivePlayer {
         }
         self.update_runenergy(self.player.runenergy);
         self.reset_anims();
+        // Rev-647: the slots again, for the client's fresh state.
+        #[cfg(all(since_647, before_742))]
+        self.stockmarket_show(crate::stockmarket::collect_invs(engine().cache));
         self.player.pathing.tele = true;
         self.player.jump();
         Ok(())

@@ -832,6 +832,8 @@ impl Engine {
             exit,
             #[cfg(since_647)]
             display_name: None,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
         })
     }
 
@@ -1036,6 +1038,75 @@ impl Engine {
             self.controllers = Controllers::default();
         }
         self.clock = 0;
+    }
+
+    /// [`harness_login_returning`](Self::harness_login_returning) with Grand
+    /// Exchange slots in the save, as `(slot, value)` pairs.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_login_returning_stockmarket(
+        &mut self,
+        username: &str,
+        slots: &[(usize, crate::stockmarket::StockSlot)],
+    ) -> Option<HarnessClient> {
+        let mut profile = self.returning_profile(CoordGrid::new(3094, 0, 3106), None)?;
+        for &(slot, value) in slots {
+            profile.stockmarket[slot] = value;
+        }
+        self.harness_login_with(username, Some(profile))
+    }
+
+    /// Sets Grand Exchange slot `slot` of the player named `username`, as
+    /// the exchange does. Returns whether they are online here.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_set(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) -> bool {
+        self.stockmarket_update(rs_util::base37::to_userhash(username), slot, value)
+    }
+
+    /// Gives the world the Grand Exchange guide prices `prices`, (obj,
+    /// price), as the database does when the world connects.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_prices(&mut self, prices: &[(u16, i32)]) {
+        self.stockmarket_prices_read(prices.to_vec());
+    }
+
+    /// The Grand Exchange slots player `pid` holds.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket(&self, pid: u16) -> [crate::stockmarket::StockSlot; 6] {
+        self.get_player(pid)
+            .map(|active| active.stockmarket)
+            .unwrap_or_default()
+    }
+
+    /// Whether player `pid` is due a save for a change to their Grand
+    /// Exchange slots.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_save_due(&self, pid: u16) -> bool {
+        self.get_player(pid)
+            .is_some_and(|active| active.stockmarket_save)
+    }
+
+    /// The Grand Exchange slots player `pid` would save now, read back from
+    /// the database rows and from the `.sav` file.
+    #[cfg(all(since_647, before_742))]
+    #[allow(clippy::type_complexity)]
+    pub fn harness_saved_stockmarket(
+        &self,
+        pid: u16,
+    ) -> Option<(
+        [crate::stockmarket::StockSlot; 6],
+        [crate::stockmarket::StockSlot; 6],
+    )> {
+        let profile = self.profile_of(self.get_player(pid)?);
+        let row = profile_from_save(to_save(&profile)).stockmarket;
+        let file = load_binary(&save_binary(&profile, self.cache))
+            .ok()?
+            .stockmarket;
+        Some((row, file))
     }
 
     /// The entity state of a logged-in player, for assertions.

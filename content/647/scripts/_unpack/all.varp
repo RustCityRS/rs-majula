@@ -4260,7 +4260,10 @@ transmit=yes
 transmit=yes
 
 // 1109
+// The obj of the Grand Exchange offer being made, or null; the client's own
+// scripts read it as an obj (clientscripts 590, 865, 4112).
 [varplayer_1109]
+type=obj
 transmit=yes
 
 // 1110
@@ -4284,14 +4287,27 @@ transmit=yes
 transmit=yes
 
 // 1117
-[varplayer_1117]
+// Cache 786's varp 1117 has no fields and no script reads it; it sits in the
+// Grand Exchange's own block (1109-1118). Whether the player has had the
+// Grand Exchange lesson, from Brugsen Bursen or the Grand Exchange Tutor
+// (wiki "Brugsen Bursen", rev 523773, 2011-05-18: "Players must first talk to
+// him or the Grand Exchange tutor before they are able to use the Grand
+// Exchange."): 0 not yet, 1 had it.
+[exchange_tutorial]
+scope=perm
 
 // 1118
 [varplayer_1118]
 transmit=yes
 
 // 1119
-[varplayer_1119]
+// The Grand Exchange's price warning was shown for the sell offer on the
+// page (stockmarket_offers.rs2). Server-only: no 2011 clientscript, varbit
+// or server script uses varp 1119, and it is never sent.
+[stockmarket_warned]
+transmit=no
+scope=temp
+protect=no
 
 // 1120
 [varplayer_1120]
@@ -7793,31 +7809,45 @@ transmit=yes
 transmit=yes
 
 // 2160
-[varplayer_2160]
+// Bank PIN, server-only (the cache leaves 2160 empty): the PIN, four digits as one number.
+[bankpin_pin]
+scope=perm
 
 // 2161
-[varplayer_2161]
+// Bank PIN, server-only (the cache leaves 2161 empty): 0 none, 1 PIN coming soon, 2 a PIN, 3 a PIN being deleted.
+[bankpin_status]
+scope=perm
 
 // 2162
 [varplayer_2162]
 
 // 2163
-[varplayer_2163]
+// Bank PIN, server-only (the cache leaves 2163 empty): date_minutes when a coming PIN starts, or a PIN being deleted goes.
+[bankpin_due]
+scope=perm
 
 // 2164
-[varplayer_2164]
+// Bank PIN, server-only (the cache leaves 2164 empty): 1: the recovery delay is 7 days, else 3.
+[bankpin_long_recovery]
+scope=perm
 
 // 2165
-[varplayer_2165]
+// Bank PIN, server-only (the cache leaves 2165 empty): wrong PINs in a row.
+[bankpin_fails]
+scope=perm
 
 // 2166
-[varplayer_2166]
+// Bank PIN, server-only (the cache leaves 2166 empty): date_minutes, rounded up, when a lockout ends (after a logout).
+[bankpin_lockout]
+scope=perm
 
 // 2167
-[varplayer_2167]
+// Bank PIN, server-only (the cache leaves 2167 empty): 1 once the PIN is right, until logout.
+[bankpin_unlocked]
 
 // 2168
-[varplayer_2168]
+// Bank PIN, server-only (the cache leaves 2168 empty): map_clock when this session's lockout ends.
+[bankpin_lockout_clock]
 
 // 2169
 [easter11_base]

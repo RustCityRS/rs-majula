@@ -514,3 +514,47 @@ pub fn zone_partials(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8)> {
         })
         .collect()
 }
+
+/// A Grand Exchange slot as the 647 client reads UPDATE_STOCKMARKET_SLOT
+/// (`client.java:3074`, `StockMarketOffer.java`).
+#[cfg(all(since_647, before_742))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StockSlot {
+    pub slot: i32,
+    /// `None` for an empty slot (state 0).
+    pub offer: Option<StockOffer>,
+}
+
+/// A slot's offer: `flags & 7` is the status, `flags & 8` a sell.
+#[cfg(all(since_647, before_742))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StockOffer {
+    pub flags: i32,
+    pub item: i32,
+    pub price: i32,
+    pub count: i32,
+    pub completed_count: i32,
+    pub completed_gold: i32,
+}
+
+/// Every UPDATE_STOCKMARKET_SLOT.
+#[cfg(all(since_647, before_742))]
+pub fn stockmarket_slots(packets: &[(u16, Vec<u8>)]) -> Vec<StockSlot> {
+    read(packets, ServerProt::UpdateStockmarketSlot, |b| {
+        let slot = b.g1() as i32;
+        let offer = if b.g1() == 0 {
+            None
+        } else {
+            b.pos -= 1;
+            Some(StockOffer {
+                flags: b.g1s() as i32,
+                item: b.g2() as i32,
+                price: b.g4s(),
+                count: b.g4s(),
+                completed_count: b.g4s(),
+                completed_gold: b.g4s(),
+            })
+        };
+        StockSlot { slot, offer }
+    })
+}
