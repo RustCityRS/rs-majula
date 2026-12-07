@@ -1,0 +1,114 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "204613a901"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 8: '|LP = 1050'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d4e743462d"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 15: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3c36360364"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 16: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0d7fb5f3f8"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 10: '|immune to poison = No' and line 17: '|immune to poison = No' (the field appears twice; both read No)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "854c9bccb1"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 11: '|attack style = [[Magic]]'. Trivia line 35 also says he is the only brother using Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "412ddb79f9"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 18: '|max hit = 200'; lead line 24 'He can hit a max of 200 using Fire Wave'. Same page's trivia line 34 says his staff's 10% Magic Damage makes the max hit 'should be 220'; this is a trivia calculation, not the infobox field, so the infobox value is what is checked here. Our max hit is computed in [proc,npc_melee_maxhit] and was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6e153b08ed"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 13: '|weakness = [[Ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "81994ad6c1"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 12: '|attack speed = 4'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6c82228cf0"
+result = "ok"
+detail = "wiki Ahrim the Blighted revid 518288, 2011-05-18. Infobox line 21: '|examine = A vengeful spirit corrupted by dark magic.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "53dda76c61"
+result = "ok"
+detail = "wiki Ahrim the Blighted, revid 518288 (2011-05-18), raw wikitext line 9: '|slaylvl = No'. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2e8d5efb1a"
+result = "ok"
+detail = "wiki Ahrim the Blighted, revid 518288 (2011-05-18), raw wikitext line 14: '|members = Yes'. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5f0ae57868"
+result = "ok"
+detail = "wiki Ahrim the Blighted, revid 518288 (2011-05-18), raw wikitext line 19: '|always drops = Nothing' (the prompt's line 24 is the prose paragraph; the infobox field is line 19). Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "078689267d"
+result = "ok"
+detail = "wiki Ahrim the Blighted, revid 518288, dated 2011-05-18 (before build 2011-05-23). Infobox Monster line 7: '|level = 98' (lines 2-3 confirm the Infobox Monster for Ahrim the Blighted). Single source; the spec's 'needs' for a second dated source is not addressed here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "barrows_ahrim-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:barrows_ahrim line 61276 op2=Attack. Combat styles and combat messages are not claimed here."
+checked = "2026-12-07"
+by = "haiku-5.5"

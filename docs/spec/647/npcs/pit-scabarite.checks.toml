@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dfe7e72612"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 7: '|LP = 950'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1d2a84b99c"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8cbbfdef09"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "38c2af96d6"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8d40481c03"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 13: '|attack style = [[Ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "69cc539b5f"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 15: '|max hit = 204'. Our computed max hit (npc_melee_maxhit) is not compared here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "793b2193ea"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 14: '|attack speed = 4'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0f2b062573"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20. Full text line 18: '|examine = Two legs, four arms, and a very nasty-looking bow.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f6d859d150"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20 (before build 2011-05-23), infobox line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "33e59e890a"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20 (before build 2011-05-23), infobox line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f3884c3888"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368, 2011-05-20 (before build 2011-05-23), infobox line 17: |always drops = Nothing. Prose line 23 says the pit scabarite in the Wise Old Man's house drops bones (sometimes not) and those in a player's dungeon drop nothing; this is consistent with no always-drop and does not contradict the infobox value"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "66ead0f805"
+result = "ok"
+detail = "wiki Pit scabarite revid 547368 (dated 2011-05-20 in the spec's source record, before build 2011-05-23), line 6: '|level = 150'. Matches. The fact's cited source is the wiki page only, so it remains single. cache npc:poh_pit_scabarite (all.npc:249682) has vislevel=150, which agrees, but that cache entry is not cited by this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "poh_pit_scabarite-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, example list: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc-249679 [poh_pit_scabarite] has op2=Attack (npc-249681). Both sources say the claimed thing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "love_dungeon_scabarite-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, example list: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc-249987 [love_dungeon_scabarite] has op2=Attack (npc-249989). Both sources say the claimed thing."
+checked = "2026-12-07"
+by = "haiku-5.5"

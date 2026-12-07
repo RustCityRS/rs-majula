@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-pheasant_7445"
 kind = "cache"
 ref = "npc:pheasant_7445"
@@ -73,7 +66,7 @@ ref = "npc:pheasant_13250"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Pheasant: 3"
+claim = "2011 wiki Infobox Monster 'level' for Pheasant: 3"
 sources = ["wiki-pheasant"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -371,86 +364,78 @@ status = "settled"
 id = "pheasant-op2"
 element = "npc:pheasant"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_7445-op2"
 element = "npc:pheasant_7445"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_7445"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_7446-op2"
 element = "npc:pheasant_7446"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_7446"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_13246-op2"
 element = "npc:pheasant_13246"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_13246"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_13247-op2"
 element = "npc:pheasant_13247"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_13247"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_13248-op2"
 element = "npc:pheasant_13248"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_13248"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_13249-op2"
 element = "npc:pheasant_13249"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_13249"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "pheasant_13250-op2"
 element = "npc:pheasant_13250"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-pheasant"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-pheasant_13250"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

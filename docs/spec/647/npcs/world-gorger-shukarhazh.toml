@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-rand_warp_beholder_me0ma0ra1_02"
 kind = "cache"
 ref = "npc:rand_warp_beholder_me0ma0ra1_02"
@@ -633,7 +626,7 @@ ref = "npc:rand_warp_beholder_me1ma0ra1_15"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for World-gorger Shukarhazh: Varies (51, 106, 165, 272, 311, 325, 339, 355, 369, 382, 396, 411, 425, 440)"
+claim = "2011 wiki Infobox Monster 'level' for World-gorger Shukarhazh: Varies (51, 106, 165, 272, 311, 325, 339, 355, 369, 382, 396, 411, 425, 440)"
 sources = ["wiki-world-gorger-shukarhazh"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -754,7 +747,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for World-gorger Shukarhazh: Novite spear x1 Random; Bathus spear x1 Random; Marmaros spear x1 Random; Kratonite spear x1 Random; Fractite spear x1 Random; Zephyrium spear x1 Random; Argonite spear x1 Random; Katagon spear x1 Random; Gorgonite spear x1 Random; Promethium spear x1 Random; Primal spear x1 Random; Dungeoneering journals xVarious parts Common"
+claim = "The 2011 wiki Drops section for World-gorger Shukarhazh has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Novite spear x1 Random; Bathus spear x1 Random; Marmaros spear x1 Random; Kratonite spear x1 Random; Fractite spear x1 Random; Zephyrium spear x1 Random; Argonite spear x1 Random; Katagon spear x1 Random; Gorgonite spear x1 Random; Promethium spear x1 Random; Primal spear x1 Random; Dungeoneering journals xVarious parts Common"
 sources = ["wiki-world-gorger-shukarhazh"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -3406,1318 +3399,1198 @@ status = "settled"
 id = "rand_warp_beholder_me0ma0ra1_01-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_02-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_03-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_04-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_05-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_06-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_07-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_08-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_09-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_10-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_11-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_12-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_13-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_14-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra1_15-op2"
 element = "npc:rand_warp_beholder_me0ma0ra1_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra1_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_01-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_02-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_03-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_04-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_05-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_06-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_07-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_08-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_09-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_10-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_11-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_12-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_13-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_14-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra1_15-op2"
 element = "npc:rand_warp_beholder_me1ma1ra1_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra1_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_01-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_02-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_03-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_04-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_05-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_06-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_07-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_08-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_09-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_10-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_11-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_12-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_13-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_14-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra0_15-op2"
 element = "npc:rand_warp_beholder_me0ma1ra0_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra0_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_01-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_02-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_03-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_04-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_05-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_06-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_07-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_08-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_09-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_10-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_11-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_12-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_13-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_14-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma0ra0_15-op2"
 element = "npc:rand_warp_beholder_me0ma0ra0_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma0ra0_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_01-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_02-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_03-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_04-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_05-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_06-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_07-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_08-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_09-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_10-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_11-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_12-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_13-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_14-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma1ra0_15-op2"
 element = "npc:rand_warp_beholder_me1ma1ra0_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma1ra0_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_01-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_02-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_03-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_04-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_05-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_06-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_07-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_08-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_09-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_10-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_11-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_12-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_13-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_14-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me0ma1ra1_15-op2"
 element = "npc:rand_warp_beholder_me0ma1ra1_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me0ma1ra1_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_01-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_02-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_03-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_04-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_05-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_06-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_07-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_08-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_09-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_10-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_11-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_12-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_13-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_14-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra0_15-op2"
 element = "npc:rand_warp_beholder_me1ma0ra0_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra0_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_01-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_02-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_03-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_04-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_05-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_06-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_06"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_06"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_07-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_07"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_07"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_08-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_08"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_08"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_09-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_09"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_09"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_10-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_11-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_11"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_11"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_12-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_12"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_12"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_13-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_13"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_13"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_14-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_14"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_14"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warp_beholder_me1ma0ra1_15-op2"
 element = "npc:rand_warp_beholder_me1ma0ra1_15"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-world-gorger-shukarhazh"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warp_beholder_me1ma0ra1_15"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

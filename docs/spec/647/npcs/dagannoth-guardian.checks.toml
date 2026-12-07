@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "666a7db3c7"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 7: '|LP = 2100'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e6d44bd721"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 11: '|aggressive = Yes'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6f0d122fb3"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 12: '|poisonous = No'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "17ba82baba"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 13: '|immune to poison = No' (line not in the shown lines; found in the full text). Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "19c9c7a967"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 14: '|attack style = [[Melee]] and [[Ranged]]' (line not in the shown lines; found in the full text). Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "33556fdd5a"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 17: '|max hit = 114'. Only the infobox value is judged; the max-hit formula is not compared. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9d5e4f13dc"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 15: '|weakness = [[Balmung]], [[stab]] attacks'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "daa3114e85"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 18: '|examine = The Dagannoth Mother's guardians.' Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "af05529b47"
+result = "ok"
+detail = "wiki revid 527562 (2011-05-18), infobox line 8: '|slaylvl = 1'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "085755f590"
+result = "ok"
+detail = "wiki Dagannoth guardian revid 527562 (2011-05-18), Infobox line 10: '|members = Yes'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e5163344cf"
+result = "ok"
+detail = "wiki Dagannoth guardian revid 527562 (2011-05-18), Infobox line 16: '|always drops = [[Big bones]]'. Also DropsLine 35: 'Big bones, Quantity=1, Rarity=Always'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4c8824c589"
+result = "ok"
+detail = "Wiki Dagannoth guardian revid 527562 (2011-05-18, before build). Infobox line 6: '|level = 148'. Article text line 21: 'Dagannoth guardians are level 148 Dagannoth'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_guardian-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:208320 [evq_guardian] op2=Attack (npc:evq_guardian, vislevel=148). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported and the revid predates the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "256a3ddb7c"
+result = "ok"
+detail = "Wiki Dagannoth guardian revid 527562, 2011-05-18 (before the 2011-05-23 build). Full raw text lines 31-118 match all 57 rows in page order and under the same section headings: 100% drop (Big bones x1 Always); Armour (Warrior, Berserker, Farseer, Archer helm x1 Rare); Weapons (Rune javelin x5 Uncommon, Iron arrow (p) 7-18 Uncommon, Steel arrow 11-33 Uncommon, Dragon spear x1 Rare); Herbs and seeds (10 Grimy herbs x1 Uncommon, 15 seeds x1 Uncommon, Torstol seed x1 Rare); Potions (Super attack (3) and Super defence (3) x1 Common, Super antipoison (1), Super restore (1), Prayer potion (1) x1 Uncommon); Other (Coins 420-1139 Uncommon, Swordfish and Keg of beer x1 Common, Pure essence 2-8 unnoted Common, Water rune 10-36 Uncommon, Water/Nature talisman, four uncut gems, Dagannoth hide, Clue scroll (medium), two key halves x1 Uncommon, Long bone and curved bone x1 Rare). The page has no notes limiting any row."
+checked = "2026-12-07"
+by = "haiku-5.5"

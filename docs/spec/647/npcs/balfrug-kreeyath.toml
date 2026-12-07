@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Balfrug Kreeyath: 151"
+claim = "2011 wiki Infobox Monster 'level' for Balfrug Kreeyath: 151"
 sources = ["wiki-balfrug-kreeyath"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,7 +157,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Balfrug Kreeyath: Infernal ashes x1 Always; Fire rune x60 Uncommon; Wine of zamorak x3 Uncommon; Godsword shard 1 x1 Uncommon; Godsword shard 2 x1 Uncommon; Godsword shard 3 x1 Uncommon; Shark x3 Uncommon; Tuna potato x2 Uncommon; Super strength (3) x1 Uncommon; Super attack (3) x1 Uncommon; Steel arrow x98 Uncommon; Steel dart x98 Uncommon; Clue scroll (elite) x1 Rare; Steam battlestaff x1 Very rare; Zamorakian spear x1 Very rare"
+claim = "The 2011 wiki Drops section for Balfrug Kreeyath has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Infernal ashes x1 Always; Fire rune x60 Uncommon; Wine of zamorak x3 Uncommon; Godsword shard 1 x1 Uncommon; Godsword shard 2 x1 Uncommon; Godsword shard 3 x1 Uncommon; Shark x3 Uncommon; Tuna potato x2 Uncommon; Super strength (3) x1 Uncommon; Super attack (3) x1 Uncommon; Steel arrow x98 Uncommon; Steel dart x98 Uncommon; Clue scroll (elite) x1 Rare; Steam battlestaff x1 Very rare; Zamorakian spear x1 Very rare"
 sources = ["wiki-balfrug-kreeyath"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -182,7 +175,7 @@ status = "settled"
 [[facts]]
 id = "balfrug_kreeyath-void"
 section = "combat"
-claim = "Void (634) npc 'balfrug_kreeyath': drop_table=zamorak_bodyguard"
+claim = "Void npc data for 'balfrug_kreeyath' (not a 2011 source): drop_table=zamorak_bodyguard"
 sources = ["void-balfrug_kreeyath"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -206,9 +199,8 @@ status = "settled"
 id = "balfrug_kreeyath-op2"
 element = "npc:balfrug_kreeyath"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-balfrug-kreeyath"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-balfrug_kreeyath"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

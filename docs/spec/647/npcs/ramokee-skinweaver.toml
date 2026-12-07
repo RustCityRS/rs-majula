@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-rand_ramokee_healer_2"
 kind = "cache"
 ref = "npc:rand_ramokee_healer_2"
@@ -83,7 +76,7 @@ ref = "npc:rand_ramokee_healer_10"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ramokee skinweaver: Varies"
+claim = "2011 wiki Infobox Monster 'level' for Ramokee skinweaver: Varies"
 sources = ["wiki-ramokee-skinweaver"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -408,11 +401,10 @@ status = "settled"
 id = "rand_ramokee_healer_1-op2"
 element = "npc:rand_ramokee_healer_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -431,11 +423,10 @@ sources = []
 id = "rand_ramokee_healer_2-op2"
 element = "npc:rand_ramokee_healer_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -454,11 +445,10 @@ sources = []
 id = "rand_ramokee_healer_3-op2"
 element = "npc:rand_ramokee_healer_3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -477,11 +467,10 @@ sources = []
 id = "rand_ramokee_healer_4-op2"
 element = "npc:rand_ramokee_healer_4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -500,11 +489,10 @@ sources = []
 id = "rand_ramokee_healer_5-op2"
 element = "npc:rand_ramokee_healer_5"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_5"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -523,11 +511,10 @@ sources = []
 id = "rand_ramokee_healer_6-op2"
 element = "npc:rand_ramokee_healer_6"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_6"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -546,11 +533,10 @@ sources = []
 id = "rand_ramokee_healer_7-op2"
 element = "npc:rand_ramokee_healer_7"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_7"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -569,11 +555,10 @@ sources = []
 id = "rand_ramokee_healer_8-op2"
 element = "npc:rand_ramokee_healer_8"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_8"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -592,11 +577,10 @@ sources = []
 id = "rand_ramokee_healer_9-op2"
 element = "npc:rand_ramokee_healer_9"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_9"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -615,11 +599,10 @@ sources = []
 id = "rand_ramokee_healer_10-op2"
 element = "npc:rand_ramokee_healer_10"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ramokee-skinweaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_ramokee_healer_10"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

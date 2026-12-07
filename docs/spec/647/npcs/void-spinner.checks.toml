@@ -1,0 +1,7 @@
+[[checks]]
+fact = "lore_spinner_combat-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:178040-178045 [lore_spinner_combat] has op2=Attack and op1=Interact. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's 'a character that can be attacked' matches that line. Handler content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1 is [opnpc2,_] @player_combat_start and line 2 is [apnpc2,_] @player_combat_start_ap, so the claimed Attack option has a handler."
+checked = "2026-12-07"
+by = "haiku-5.5"

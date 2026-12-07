@@ -1,0 +1,1084 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f483f2e9dd"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 9: |LP = 240-1120."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cf9fb67157"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 13: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c819629eb1"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2dbaa275b8"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 15: |immune to poison = No. The lines shown in the listing did not include this line; found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "876a00f93d"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 16: |attack style = [[Melee]], displayed as Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "aa4a45aef1"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 18: |max hit = ''Varies''. The claim is the wiki text 'Varies'; the computed max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "48e9585346"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 19: |weakness = [[Crush]], [[Crumble Undead]], [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]], displayed as 'Crush, Crumble Undead, Salve amulet (e)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "c6a0b7faec"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 17: |attack speed = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2415ebdebb"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, line 23: |examine = \"Could do with gaining a few pounds.\" ''or'' \"It looks just a bit... underfed.\"<br />Tarn's Lair: \"Put some meat on those bones!\". Same wording as the claim; the claim joins the two parts without the <br /> line break."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "68cdbe2105"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18 (before build 2011-05-23), raw wikitext line 10: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e45038ecf9"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, raw wikitext line 12: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "279816b322"
+result = "ok"
+detail = "wiki Skeleton revid 553641, 2011-05-18, raw wikitext line 20: '|always drops = [[Bones]] ([[Big bones]] for giant skeleton)'. Drops section line 184 (Bones, Always) and line 185 (Big bones, Always, 'Only dropped from Giant Skeletons')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9ca5f63011"
+result = "ok"
+detail = "Wiki Skeleton revid 553641, 2011-05-18 (before build), line 8: '|level = (13 [[Restless ghost]]) 21-142'. The claim's wording matches; the wiki markup only adds the link brackets."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed-void"
+claim_hash = "d2948d412b"
+result = "ok"
+detail = "void ~/src/void/data/entity/npc/monster/undead/skeleton/skeletons.npcs.toml: the [skeleton_unarmed] block (line 47, id = 5333) has drop_table = 'skeleton_unarmed' at line 56. The same drop_table is also at line 89, in the [skeleton_helmet] block (id = 5335, not the unarmed npc). Void is later code, so this is judged on the code only and is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 3362 [skeleton_unarmed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unagressive-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 3403 [skeleton_unagressive]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 3443 [skeleton_armed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giantskeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 3490 [giantskeleton]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_skeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 49254 [mm_skeleton]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_skeleton_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 61547 [barrows_skeleton_unarmed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_skeleton_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 61602 [barrows_skeleton_armed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "draynor_skeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 91373 [draynor_skeleton]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "poh_skeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 97414 [poh_skeleton]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 113765 [sos_death_skeleton_unarmed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [sos_death_skeleton_unarmed2] (line 113804), op2=Attack (line 113807). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [sos_death_skeleton_armed] (line 113846), op2=Attack (line 113849). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_unarmed2] (line 136271), op2=Attack (line 136274). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_unarmed3] (line 136312), op2=Attack (line 136315). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unarmed4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_unarmed4] (line 136354), op2=Attack (line 136357). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unagressive2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_unagressive2] (line 136395), op2=Attack (line 136398). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_unagressive3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_unagressive3] (line 136434), op2=Attack (line 136437). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_armed2] (line 136472), op2=Attack (line 136475). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_armed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_armed3] (line 136514), op2=Attack (line 136517). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_armed4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [skeleton_armed4] (line 136556), op2=Attack (line 136559). Wiki Game controls revid 533770 (2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_armed5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136601 [skeleton_armed5] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giantskeleton2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136644 [giantskeleton2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_unarmed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137455 [sos_death_skeleton_unarmed3] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_unarmed4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137496 [sos_death_skeleton_unarmed4] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137537 [sos_death_skeleton_armed2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_death_skeleton_armed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137580 [sos_death_skeleton_armed3] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_skeleton_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137895 [barrows_skeleton_unarmed2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_mage_skeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138014 [lotr_mage_skeleton] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_77-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138026 [lotr_skeleton_lvl_77] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_45-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138073 [lotr_skeleton_lvl_45] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_25-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138095 [lotr_skeleton_lvl_25] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_22-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138115 [lotr_skeleton_lvl_22] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_21-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138135 [lotr_skeleton_lvl_21] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_lvl_13-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138155 [lotr_skeleton_lvl_13] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_miner1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138173 [lotr_skeleton_miner1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_possesed_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138625 [lotr_skeleton_possesed_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_skeleton_possesed_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138642 [lotr_skeleton_possesed_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_skeleton_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:138778 [barrows_skeleton_armed2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonslayer_skeleton_1_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:153016 [dragonslayer_skeleton_1_key] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonslayer_skeleton_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:153072 [dragonslayer_skeleton_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonslayer_skeleton_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 153129: [dragonslayer_skeleton_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_6764-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 166329: [skeleton_6764] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_6765-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 166351: [skeleton_6765] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_6766-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 166373: [skeleton_6766] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_6767-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 166395: [skeleton_6767] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_6768-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 166417: [skeleton_6768] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton02-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 185714: [smki_npc_skeleton02] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton03-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 185739: [smki_npc_skeleton03] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton04-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 185764: [smki_npc_skeleton04] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton05-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 185789: [smki_npc_skeleton05] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton06-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 185814 [smki_npc_skeleton06]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_skeleton01-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 186040 [smki_npc_skeleton01]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbcat_tomb_wraith_skeleton-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 188641 [lumbcat_tomb_wraith_skeleton]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10629-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234226 [skeleton_10629]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10630-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234250 [skeleton_10630]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10631-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234274 [skeleton_10631]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10632-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234297 [skeleton_10632]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10633-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234321 [skeleton_10633]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10634-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234343 [skeleton_10634]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10635-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 234367 [skeleton_10635]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10636-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234388-234390 [skeleton_10636] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10637-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234412-234414 [skeleton_10637] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10638-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234436-234438 [skeleton_10638] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10639-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234460-234462 [skeleton_10639] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10640-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234484-234486 [skeleton_10640] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10641-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234508-234510 [skeleton_10641] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10642-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234532-234534 [skeleton_10642] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10643-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234556-234558 [skeleton_10643] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10644-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234580-234582 [skeleton_10644] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10645-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:234604-234606 [skeleton_10645] op2=Attack; wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10646-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234630 [skeleton_10646] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10647-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234654 [skeleton_10647] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10648-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234678 [skeleton_10648] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10649-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234702 [skeleton_10649] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10650-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234726 [skeleton_10650] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10651-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234750 [skeleton_10651] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10652-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234774 [skeleton_10652] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10653-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234797 [skeleton_10653] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10654-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234821 [skeleton_10654] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10655-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:234845 [skeleton_10655] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10656-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10656] line 234869: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10657-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10657] line 234893: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10658-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10658] line 234917: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10659-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10659] line 234941: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10660-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10660] line 234965: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10661-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10661] line 234989: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10662-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10662] line 235012: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10663-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10663] line 235036: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10664-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10664] line 235060: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10665-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10665] line 235084: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10666-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235106-235108 [skeleton_10666] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10667-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235130-235132 [skeleton_10667] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10668-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235154-235156 [skeleton_10668] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10669-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235178-235180 [skeleton_10669] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10670-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235202-235204 [skeleton_10670] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10671-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235220-235222 [skeleton_10671] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10672-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235238-235240 [skeleton_10672] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10673-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235256-235258 [skeleton_10673] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10674-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235274-235276 [skeleton_10674] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10675-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc:235292-235294 [skeleton_10675] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10676-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235312 [skeleton_10676] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10677-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235330 [skeleton_10677] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10678-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235348 [skeleton_10678] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10679-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235366 [skeleton_10679] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10680-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235384 [skeleton_10680] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10681-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235402 [skeleton_10681] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10682-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235420 [skeleton_10682] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10683-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235438 [skeleton_10683] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10684-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235456 [skeleton_10684] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10685-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:235474 [skeleton_10685] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10686-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10686] has op2=Attack (line 235492). The claim's 'Attack' option and its wiki-listed click are both supported. Source gives 'usually of a higher level'; the claim does not repeat it, so nothing contradicts it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10687-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10687] has op2=Attack (line 235510). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10688-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10688] has op2=Attack (line 235528). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10689-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10689] has op2=Attack (line 235546). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10690-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10690] has op2=Attack (line 235564). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10691-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10691] has op2=Attack (line 235582). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10692-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10692] has op2=Attack (line 235600). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeleton_10693-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-533770 (Game controls, revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [skeleton_10693] has op2=Attack (line 235618). The claim's 'Attack' option and its wiki-listed click are both supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "drops-skeleton_unarmed"
+claim_hash = "4110d1261e"
+result = "ok"
+detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-skeleton_armed"
+claim_hash = "4110d1261e"
+result = "ok"
+detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "skeleton:drops-skeleton_unarmed"
+
+[[checks]]
+fact = "drops-dragonslayer_skeleton_1_key"
+claim_hash = "4110d1261e"
+result = "ok"
+detail = "Source wiki-skeleton, revid 553641 (2011-05-18), full text lines 179-260. All 14 sections and 73 rows match the claim: 100% (Bones x1 Always, Big bones x1 Always with note 'Only dropped from Giant Skeletons'); Herbs (m) rows 190-200 (guam/marrentill/tarromin/harralander Common, ranarr/irit/avantoe/kwuarm Uncommon, cadantine/dwarf weed/lantadyme Rare); Equipment rows 205-217 (mace, hatchet, kiteshield have empty Rarity; Shield left half, Rune javelin, Rune spear have Namenotes (m) and Very rare); Runes rows 222-230; Gems rows 235-238; Other rows 246-259, with the Key (Melzar's Maze) note at line 247 ('100% drop ... level 22 skeleton with a round shield'), the Clue scroll (medium) note at line 255 ('Level 45 and 77 skeletons and level 80 giant skeletons'), and the Champion scroll note at line 259. Charms row 242 is the unexpanded template {{Charm:Skeleton}}. Numbers checked: 1, 100%, 1-11, 12-15, 2-9, 1-3, 2, 1-25, 3-8, 5, 1-65, 22, 45, 77, 80 all match. Note: the Key row (line 247) sets Rarity= twice (empty, then Common); the effective value is Common, which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "skeleton:drops-skeleton_unarmed"

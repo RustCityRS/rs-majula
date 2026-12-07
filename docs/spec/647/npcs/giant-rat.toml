@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-giantrat1"
 kind = "cache"
 ref = "npc:giantrat1"
@@ -243,7 +236,7 @@ ref = "npc:rand_warped_giant_rat_7"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Giant rat: 2 / 3 / 6 / 26 / 71 / 96"
+claim = "2011 wiki Infobox Monster 'level' for Giant rat: 2 / 3 / 6 / 26 / 71 / 96"
 sources = ["wiki-giant-rat"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -372,7 +365,7 @@ sources = []
 [[facts]]
 id = "drops-giantrat"
 section = "drops"
-claim = "2011 wiki drop list for Giant rat: Bones x1 Always; Raw rat meat x1 Always; Giant rat bone x1 Common"
+claim = "The 2011 wiki Drops section for Giant rat has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always; Raw rat meat x1 Always; Giant rat bone x1 Common"
 sources = ["wiki-giant-rat"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/giant_rat.rs2:1"
@@ -383,7 +376,7 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "drops-newbiegiantrat"
 section = "drops"
-claim = "2011 wiki drop list for Giant rat: Bones x1 Always; Raw rat meat x1 Always; Giant rat bone x1 Common"
+claim = "The 2011 wiki Drops section for Giant rat has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always; Raw rat meat x1 Always; Giant rat bone x1 Common"
 sources = ["wiki-giant-rat"]
 status = "single"
 impl = "content/647/scripts/tutorial/scripts/npcs/tut_giant_rat.rs2:4"
@@ -838,7 +831,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_1-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_1': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_1' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_1"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -868,7 +861,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_2-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_2': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_2' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_2"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -898,7 +891,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_3-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_3': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_3' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_3"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -928,7 +921,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_4-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_4': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_4' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_4"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -958,7 +951,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_5-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_5': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_5' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_5"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -988,7 +981,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_6-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_6': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_6' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_6"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -1018,7 +1011,7 @@ status = "settled"
 [[facts]]
 id = "rand_giant_rat_7-void"
 section = "combat"
-claim = "Void (634) npc 'rand_giant_rat_7': drop_table=dungeoneering_bones"
+claim = "Void npc data for 'rand_giant_rat_7' (not a 2011 source): drop_table=dungeoneering_bones"
 sources = ["void-rand_giant_rat_7"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -1280,45 +1273,42 @@ status = "settled"
 id = "giantrat-op2"
 element = "npc:giantrat"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giantrat"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giantrat1-op2"
 element = "npc:giantrat1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giantrat1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_446-op2"
 element = "npc:giant_rat_446"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_446"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "newbiegiantrat-op2"
 element = "npc:newbiegiantrat"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,newbiegiantrat]; approach [apnpc2,newbiegiantrat] at content/647/scripts/tutorial/scripts/npcs/tut_giant_rat.rs2:64"
+outcome = "unknown"
+status = "unknown"
+note = "cache op2=Attack; our handler [opnpc2,newbiegiantrat]; approach [apnpc2,newbiegiantrat] at content/647/scripts/tutorial/scripts/npcs/tut_giant_rat.rs2:64; own handler; the 2011 wiki has a monster page (wiki-giant-rat) but no text on this click"
 needs = "a dated 2011 recording of the attack click"
 impl = "content/647/scripts/tutorial/scripts/npcs/tut_giant_rat.rs2:54"
+sources = []
 
 [[interactions]]
 id = "newbiegiantrat-op2-b1"
@@ -1731,154 +1721,140 @@ sources = []
 id = "giant_rat_2091-op2"
 element = "npc:giant_rat_2091"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_2091"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "sos_fam_giantrat-op2"
 element = "npc:sos_fam_giantrat"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_fam_giantrat"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_4922-op2"
 element = "npc:giant_rat_4922"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_4922"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_4923-op2"
 element = "npc:giant_rat_4923"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_4923"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_4924-op2"
 element = "npc:giant_rat_4924"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_4924"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_4926-op2"
 element = "npc:giant_rat_4926"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_4926"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_4927-op2"
 element = "npc:giant_rat_4927"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_4927"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "newbiegiantrat2-op2"
 element = "npc:newbiegiantrat2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-newbiegiantrat2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "newbiegiantrat3-op2"
 element = "npc:newbiegiantrat3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-newbiegiantrat3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "sos_fam_giantrat2-op2"
 element = "npc:sos_fam_giantrat2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_fam_giantrat2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "sos_fam_giantrat3-op2"
 element = "npc:sos_fam_giantrat3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_fam_giantrat3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_8828-op2"
 element = "npc:giant_rat_8828"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_8828"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_8829-op2"
 element = "npc:giant_rat_8829"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_8829"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_giant_rat_1-op2"
 element = "npc:rand_giant_rat_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -1897,11 +1873,10 @@ sources = []
 id = "rand_giant_rat_2-op2"
 element = "npc:rand_giant_rat_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -1920,11 +1895,10 @@ sources = []
 id = "rand_giant_rat_3-op2"
 element = "npc:rand_giant_rat_3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -1943,11 +1917,10 @@ sources = []
 id = "rand_giant_rat_4-op2"
 element = "npc:rand_giant_rat_4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -1966,11 +1939,10 @@ sources = []
 id = "rand_giant_rat_5-op2"
 element = "npc:rand_giant_rat_5"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_5"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -1989,11 +1961,10 @@ sources = []
 id = "rand_giant_rat_6-op2"
 element = "npc:rand_giant_rat_6"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_6"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2012,11 +1983,10 @@ sources = []
 id = "rand_giant_rat_7-op2"
 element = "npc:rand_giant_rat_7"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_giant_rat_7"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2035,55 +2005,50 @@ sources = []
 id = "giant_rat_12348-op2"
 element = "npc:giant_rat_12348"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_12348"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_12349-op2"
 element = "npc:giant_rat_12349"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_12349"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_12350-op2"
 element = "npc:giant_rat_12350"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_12350"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giant_rat_12351-op2"
 element = "npc:giant_rat_12351"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giant_rat_12351"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rand_warped_giant_rat_1-op2"
 element = "npc:rand_warped_giant_rat_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2102,11 +2067,10 @@ sources = []
 id = "rand_warped_giant_rat_2-op2"
 element = "npc:rand_warped_giant_rat_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2125,11 +2089,10 @@ sources = []
 id = "rand_warped_giant_rat_3-op2"
 element = "npc:rand_warped_giant_rat_3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2148,11 +2111,10 @@ sources = []
 id = "rand_warped_giant_rat_4-op2"
 element = "npc:rand_warped_giant_rat_4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2171,11 +2133,10 @@ sources = []
 id = "rand_warped_giant_rat_5-op2"
 element = "npc:rand_warped_giant_rat_5"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_5"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2194,11 +2155,10 @@ sources = []
 id = "rand_warped_giant_rat_6-op2"
 element = "npc:rand_warped_giant_rat_6"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_6"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -2217,11 +2177,10 @@ sources = []
 id = "rand_warped_giant_rat_7-op2"
 element = "npc:rand_warped_giant_rat_7"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rand_warped_giant_rat_7"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

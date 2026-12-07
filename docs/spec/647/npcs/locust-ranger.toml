@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Locust ranger: 98"
+claim = "2011 wiki Infobox Monster 'level' for Locust ranger: 98"
 sources = ["wiki-locust-ranger"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Locust ranger: Bones x1 Always; Mystic gloves (dark) x1 ; Splitbark helm x1 ; Splitbark body x1 ; Splitbark legs x1 ; Splitbark boots x1 ; Splitbark gauntlets x1 ; Adamant kiteshield x1 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy ranarr x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Nature rune x30 ; Lava rune x20 ; Blood rune x1-7 ; Cosmic rune x5 ; Battlestaff x1 ; Rune warhammer x1 ; Rune battleaxe x1 ; Rune 2h sword x1 ; Adamant arrow x24 ; Rune arrow x9 ; Raw swordfish x1 ; Swordfish x1 ; Bass x1 ; Meat pizza x1 ; Locust meat x1 ; Coins x60-500 ; Scabarite notes x1 ; Uncut sapphire x1-2 ; Uncut emerald x1-2 ; Dragonstone x1 ; Desert goat horn x3 ; Shield left half x1 ; Starved ancient effigy x1 ; Clue scroll (hard) x1 "
+claim = "The 2011 wiki Drops section for Locust ranger has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Mystic gloves (dark) x1 (no rarity given) [under 'Armour']; Splitbark helm x1 (no rarity given) [under 'Armour']; Splitbark body x1 (no rarity given) [under 'Armour']; Splitbark legs x1 (no rarity given) [under 'Armour']; Splitbark boots x1 (no rarity given) [under 'Armour']; Splitbark gauntlets x1 (no rarity given) [under 'Armour']; Adamant kiteshield x1 (no rarity given) [under 'Armour']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy tarromin x1 (no rarity given) [under 'Herbs']; Grimy harralander x1 (no rarity given) [under 'Herbs']; Grimy ranarr x1 (no rarity given) [under 'Herbs']; Grimy irit x1 (no rarity given) [under 'Herbs']; Grimy avantoe x1 (no rarity given) [under 'Herbs']; Grimy kwuarm x1 (no rarity given) [under 'Herbs']; Grimy cadantine x1 (no rarity given) [under 'Herbs']; Grimy lantadyme x1 (no rarity given) [under 'Herbs']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs']; Nature rune x30 (no rarity given) [under 'Runes']; Lava rune x20 (no rarity given) [under 'Runes']; Blood rune x1-7 (no rarity given) [under 'Runes']; Cosmic rune x5 (no rarity given) [under 'Runes']; Battlestaff x1 (no rarity given) [under 'Weapons']; Rune warhammer x1 (no rarity given) [under 'Weapons']; Rune battleaxe x1 (no rarity given) [under 'Weapons']; Rune 2h sword x1 (no rarity given) [under 'Weapons']; Adamant arrow x24 (no rarity given) [under 'Weapons']; Rune arrow x9 (no rarity given) [under 'Weapons']; Raw swordfish x1 (no rarity given) [under 'Food']; Swordfish x1 (no rarity given) [under 'Food']; Bass x1 (no rarity given) [under 'Food']; Meat pizza x1 (no rarity given) [under 'Food']; Locust meat x1 (no rarity given) [under 'Food']; Coins x60-500 (no rarity given) [under 'Other drops']; Scabarite notes x1 (no rarity given) (wiki note: Dropped during Dealing with Scabaras Scabarites Notes miniquest.) [under 'Other drops']; Uncut sapphire x1-2 (no rarity given) [under 'Other drops']; Uncut emerald x1-2 (no rarity given) [under 'Other drops']; Dragonstone x1 (no rarity given) [under 'Other drops']; Desert goat horn x3 (no rarity given) [under 'Other drops']; Shield left half x1 (no rarity given) [under 'Other drops']; Starved ancient effigy x1 (no rarity given) [under 'Other drops']; Clue scroll (hard) x1 (no rarity given) [under 'Other drops']"
 sources = ["wiki-locust-ranger"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "scab_locust_bow-op2"
 element = "npc:scab_locust_bow"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-scab_locust_bow"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

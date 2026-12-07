@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-spiritual_warrior_6229"
 kind = "cache"
 ref = "npc:spiritual_warrior_6229"
@@ -53,7 +46,7 @@ ref = "npc:spiritual_warrior_6277"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Spiritual warrior: Varies"
+claim = "2011 wiki Infobox Monster 'level' for Spiritual warrior: Varies"
 sources = ["wiki-spiritual-warrior"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -182,11 +175,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Spiritual warrior: Steel longsword x1 Common; Steel sword x1 Common; Mithril mace x1 Common; Mithril spear (p) x1 Common; Black warhammer x1 Uncommon; Rune javelin x5 Uncommon; Black dagger x1 Uncommon; Mithril hatchet x1 Uncommon; Iron sword x1 Uncommon; Iron scimitar x1 Uncommon; Rune halberd x1 Rare; Adamant 2h sword x1 Rare; Rune longsword x1 Uncommon; Dragon spear x1 Very rare; Steel chainbody x1 Common; Adamant full helm x1 Common; Mithril platelegs x1 Common; Leather gloves x1 Common; Black kiteshield x1 Uncommon; Iron plateskirt x1 Uncommon; Rune kiteshield x1 Rare; Uncut sapphire x1 Common; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Clue scroll (hard) x1 Uncommon; Uncut diamond x1 Rare; Nature talisman x1 Rare; Shield left half x1 Very rare; Tooth half of a key x1 Very rare; Loop half of a key x1 Very rare"
+claim = "The 2011 wiki Drops section for Spiritual warrior has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Steel longsword x1 Common [under 'Weapons']; Steel sword x1 Common [under 'Weapons']; Mithril mace x1 Common [under 'Weapons']; Mithril spear (p) x1 Common [under 'Weapons']; Adamant battleaxe x1 Uncommon [under 'Weapons']; Black warhammer x1 Uncommon [under 'Weapons']; Rune javelin x5 Uncommon [under 'Weapons']; Black dagger x1 Uncommon [under 'Weapons']; Mithril hatchet x1 Uncommon [under 'Weapons']; Iron sword x1 Uncommon [under 'Weapons']; Iron scimitar x1 Uncommon [under 'Weapons']; Rune halberd x1 Rare [under 'Weapons']; Adamant 2h sword x1 Rare [under 'Weapons']; Rune spear x1 Rare [under 'Weapons']; Rune longsword x1 Uncommon [under 'Weapons']; Dragon spear x1 Very rare [under 'Weapons']; Steel chainbody x1 Common [under 'Armour']; Adamant full helm x1 Common [under 'Armour']; Mithril platelegs x1 Common [under 'Armour']; Leather gloves x1 Common [under 'Armour']; Black kiteshield x1 Uncommon [under 'Armour']; Iron plateskirt x1 Uncommon [under 'Armour']; Rune kiteshield x1 Rare [under 'Armour']; Uncut sapphire x1 Common [under 'Other']; Uncut emerald x1 Uncommon [under 'Other']; Uncut ruby x1 Uncommon [under 'Other']; Clue scroll (hard) x1 Uncommon [under 'Other']; Uncut diamond x1 Rare [under 'Other']; Nature talisman x1 Rare [under 'Other']; Shield left half x1 Very rare [under 'Other']; Tooth half of a key x1 Very rare [under 'Other']; Loop half of a key x1 Very rare [under 'Other']"
 sources = ["wiki-spiritual-warrior"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Steel longsword, Steel sword, Mithril mace, Mithril spear (p), Black warhammer, Rune javelin, Black dagger, Mithril hatchet, Iron sword, Iron scimitar, Rune halberd, Adamant 2h sword, Rune longsword, Dragon spear, Steel chainbody, Adamant full helm, Mithril platelegs, Leather gloves, Black kiteshield, Iron plateskirt, Rune kiteshield, Uncut sapphire, Uncut emerald, Uncut ruby, Clue scroll (hard), Uncut diamond, Nature talisman, Shield left half, Tooth half of a key, Loop half of a key"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Steel longsword, Steel sword, Mithril mace, Mithril spear (p), Adamant battleaxe, Black warhammer, Rune javelin, Black dagger, Mithril hatchet, Iron sword, Iron scimitar, Rune halberd, Adamant 2h sword, Rune spear, Rune longsword, Dragon spear, Steel chainbody, Adamant full helm, Mithril platelegs, Leather gloves, Black kiteshield, Iron plateskirt, Rune kiteshield, Uncut sapphire, Uncut emerald, Uncut ruby, Clue scroll (hard), Uncut diamond, Nature talisman, Shield left half, Tooth half of a key, Loop half of a key"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -266,42 +259,38 @@ status = "settled"
 id = "godwars_spiritual_zamorak_warrior-op2"
 element = "npc:godwars_spiritual_zamorak_warrior"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_zamorak_warrior"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_warrior_6229-op2"
 element = "npc:spiritual_warrior_6229"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_warrior_6229"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "godwars_spiritual_saradomin_warrior-op2"
 element = "npc:godwars_spiritual_saradomin_warrior"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_saradomin_warrior"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_warrior_6277-op2"
 element = "npc:spiritual_warrior_6277"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_warrior_6277"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

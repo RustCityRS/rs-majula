@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ferocious barbarian spirit: 166"
+claim = "2011 wiki Infobox Monster 'level' for Ferocious barbarian spirit: 166"
 sources = ["wiki-ferocious-barbarian-spirit"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -111,14 +104,6 @@ status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
 
 [[facts]]
-id = "wiki-slaylvl"
-section = "combat"
-claim = "2011 wiki Infobox Monster 'Slayer level' for Ferocious barbarian spirit: "
-sources = ["wiki-ferocious-barbarian-spirit"]
-status = "single"
-needs = "a second dated 2011 source (recording or cache) for this value"
-
-[[facts]]
 id = "wiki-members"
 section = "combat"
 claim = "2011 wiki Infobox Monster 'members' for Ferocious barbarian spirit: Yes"
@@ -161,7 +146,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Ferocious barbarian spirit: Rune battleaxe x1 ; Rune scimitar x1 ; Rune mace x1 ; Adamant battleaxe x1 ; Adamant mace x1 ; Bronze hasta x1 ; Steel scimitar x1 ; Steel longsword x1 ; Iron hasta x1 ; Steel hasta x1 ; Mithril hasta x1 ; Adamant hasta x1 ; Battlestaff x1 ; Mithril sq shield x1 ; Steel full helm x1 ; Steel kiteshield x1 ; Iron kiteshield x1 ; Iron plateskirt x1 ; Dragon med helm x1 ; Adamant knife x20-30 ; Rune arrow x10 ; Mith grapple x2 ; Runite bolts x10 ; Silver bolts x5 ; Death rune x7-9 ; Coins x106,142 ; Tooth half of a key x1 ; Loop half of a key x1 ; Big bones x10 (noted) ; Raw shark x? ; Silver bar x2 ; Shark x3 ; Adamant bar x1 (noted) ; Rune bar x1 (noted) ; Yew shortbow x1 ; Yew logs x3 ; Ancient page x1 ; Clue scroll (medium) x1 Rare; Shield left half x1 Very rare"
+claim = "The 2011 wiki Drops section for Ferocious barbarian spirit has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Rune battleaxe x1 (no rarity given) [under 'Weapons']; Rune scimitar x1 (no rarity given) [under 'Weapons']; Rune mace x1 (no rarity given) [under 'Weapons']; Adamant battleaxe x1 (no rarity given) [under 'Weapons']; Adamant mace x1 (no rarity given) [under 'Weapons']; Bronze hasta x1 (no rarity given) [under 'Weapons']; Steel scimitar x1 (no rarity given) [under 'Weapons']; Steel longsword x1 (no rarity given) [under 'Weapons']; Iron hasta x1 (no rarity given) [under 'Weapons']; Steel hasta x1 (no rarity given) [under 'Weapons']; Mithril hasta x1 (no rarity given) [under 'Weapons']; Adamant hasta x1 (no rarity given) [under 'Weapons']; Battlestaff x1 (no rarity given) [under 'Weapons']; Mithril sq shield x1 (no rarity given) [under 'Armour']; Steel full helm x1 (no rarity given) [under 'Armour']; Steel kiteshield x1 (no rarity given) [under 'Armour']; Iron kiteshield x1 (no rarity given) [under 'Armour']; Iron plateskirt x1 (no rarity given) [under 'Armour']; Dragon med helm x1 (no rarity given) [under 'Armour']; Adamant knife x20-30 (no rarity given) [under 'Arrows and runes']; Rune arrow x10 (no rarity given) [under 'Arrows and runes']; Mith grapple x2 (no rarity given) [under 'Arrows and runes']; Runite bolts x10 (no rarity given) [under 'Arrows and runes']; Silver bolts x5 (no rarity given) [under 'Arrows and runes']; Death rune x7-9 (no rarity given) [under 'Arrows and runes']; Coins x106,142 (no rarity given) [under 'Other']; Tooth half of a key x1 (no rarity given) [under 'Other']; Loop half of a key x1 (no rarity given) [under 'Other']; Big bones x10 (noted) (no rarity given) [under 'Other']; Raw shark x? (no rarity given) [under 'Other']; Silver bar x2 (no rarity given) [under 'Other']; Shark x3 (no rarity given) [under 'Other']; Adamant bar x1 (noted) (no rarity given) [under 'Other']; Rune bar x1 (noted) (no rarity given) [under 'Other']; Yew shortbow x1 (no rarity given) [under 'Other']; Yew logs x3 (no rarity given) [under 'Other']; Ancient page x1 (no rarity given) [under 'Other']; Clue scroll (medium) x1 Rare [under 'Other']; Shield left half x1 Very rare [under 'Other']"
 sources = ["wiki-ferocious-barbarian-spirit"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -195,9 +180,8 @@ status = "settled"
 id = "brut_angry_spirit_bad-op2"
 element = "npc:brut_angry_spirit_bad"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ferocious-barbarian-spirit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-brut_angry_spirit_bad"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

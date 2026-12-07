@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "dc6ab735bb"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 7: |LP = 800"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2f78d1f6c1"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 12: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7e799a0400"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "9fb7820130"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 14: |immune to poison = No (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6b51ad7401"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 15: |attack style = Melee and Dragonfire"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e0908ec949"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 17: |max hit = Melee - 100 / Dragonfire - 580 / Shielded Dragonfire - 110 (joined with <br> in the wikitext; the claim omits the separators). Line 59 gives dragonfire up to 580 without the shield and 110 through it. Max hit computation in the game code is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e5d4f17e64"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 18: |weakness = Stab, [[Ranged]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4292f1f2d1"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 16: |attack speed = 6 (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "933f4556ed"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), full text line 20: |examine = Roar! A dragon!}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a3796ee9e7"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), line 8: |slaylvl = None. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f988d177d7"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), line 10: |members = No. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c99e4a42cd"
+result = "ok"
+detail = "wiki Elvarg revid 530696 (2011-05-20), line 19: |always drops = Elvarg's head (though, not technically a drop). Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "644014d075"
+result = "ok"
+detail = "Wiki Elvarg revid 530696 (dated 2011-05-20 in the source header, before build 2011-05-23), line 6: '|level = 83 (110 in classic)'. The dump file has no timestamp line, so the date rests on the source header. Line 99 also says classic level was 110."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "elvarg-void"
+claim_hash = "aa64c210ce"
+result = "ok"
+detail = "Void (gap source, later code) ~/src/void/data/area/karamja/crandor/crandor.npcs.toml: line 4 [elvarg], line 12 'max_hit_melee = 80', line 20 'drop_table = \"elvarg\"'. Line 21 'max_hit_slash = 80' is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "elvarg-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), 'Primary button' section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:24745 in [elvarg] (line 24740): 'op2=Attack'. The cache line is op2, the second npc option slot."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,119 @@
+[[checks]]
+fact = "deadly_red_spider-lp-conflict"
+claim_hash = "cad4d3d6eb"
+result = "unresolved"
+detail = "Sources disagree. Cache npc:deadly_red_spider (content/647/scripts/_unpack/all.npc:2400) has hitpoints=340; its comment at line 2399 says void-634 has 340. Wiki Deadly red spider revid 527867 (2011-05-18, before build) line 7 has |LP = 350. Void code (data/entity/npc/monster/reptile/spider/spider.npcs.toml:62) has hitpoints = 350, but it is later code (634), so it is not a dated May 2011 source and cannot settle the 2011 value. No dated 2011 recording or second source is available."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "bb73faf0f1"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 7: |LP = 350. The cache hitpoints=340 (all.npc:2400) disagrees; that conflict is recorded separately under deadly_red_spider-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3e00d827c8"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0d1de21715"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "546481b338"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6f692c2054"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8d4bd97a81"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 15: |max hit = 40 (approx). Line 19 text says the spiders can hit up to 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a8426a79d0"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 16: |weakness = Slash and Crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "862eb2252b"
+result = "ok"
+detail = "Wiki revid 527867, dated 2011-05-18 (before build 2011-05-23), line 18: |examine = I think this spider has been magically modified. Cache all.npc:2395 desc matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e8fa3184e2"
+result = "ok"
+detail = "Wiki Deadly red spider revid 527867 (2011-05-18), raw line 6: '|level = 34'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ebeb541b10"
+result = "ok"
+detail = "Wiki Deadly red spider revid 527867 (2011-05-18), raw line 8: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d57e4eb644"
+result = "ok"
+detail = "Wiki Deadly red spider revid 527867 (2011-05-18), raw line 10: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "27c3193fac"
+result = "ok"
+detail = "Wiki Deadly red spider revid 527867 (2011-05-18), raw line 17: '|always drops = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "deadly_red_spider-void"
+claim_hash = "9fd4c5e9d4"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/spider/spider.npcs.toml line 67, inside [deadly_red_spider] (line 60): drop_table = 'deadly_red_spider'. Void code, not a 2011 source, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "deadly_red_spider-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:2373-2376, [deadly_red_spider] has 'op2=Attack'. Both sources support the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

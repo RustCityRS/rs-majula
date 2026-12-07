@@ -1,0 +1,177 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "858715bcf3"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 7 '|LP = 320 (varies in Daemonheim)'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f55853cefb"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 13 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "31a7522224"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 14 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d55c656bc3"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 15 '|immune to poison = No'. Found in the full text, not in the best-match lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "482b30724d"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 16 '|attack style = Melee'. Found in the full text, not in the best-match lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0b0ebf644b"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 17 '|max hit = 36 (level 27)'. Matches the claim exactly. Our computed max hit is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "416957aa44"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 18 '|weakness = Stab'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "70e325861e"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 20 '|examine = <center>*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.</center>'. The claim text matches the examine text without the center tags."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "dc6f9d0a63"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): line 8 '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2dd36b115a"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18, before build 2011-05-23): line 12 '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "11bf3300f4"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): infobox line 19 '|always drops = [[Bat bones]]'; line 23 'always drops Bat bones'; drop table line 46 '{{DropsLine|Name=Bat bones|Quantity=1|Rarity=Always}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9810b8609e"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18): Locations section lines 28-41 list the same 14 locations in the same order: Yanille Dungeon, Near Keep Le Faye, Legends' Guild, Heroes' Guild, Coal Trucks, Temple of Ikov, Deep Wilderness, Karamja Volcano, Taverley Dungeon, Underground Pass, South-west coast of Catherby, Chaos Druid Tower, Brine Rat Cavern, Daemonheim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0524f402b4"
+result = "ok"
+detail = "wiki Giant bat revid 534128 (2011-05-18), line 6: '|level = 27 (varies in Daemonheim: ..., 40, 77, 94, 114, 128,...)'. Matches the claim exactly and predates the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bat-void"
+claim_hash = "195aabd188"
+result = "ok"
+detail = "void data/entity/npc/animal/bat/bat.npcs.toml: section [bat] at line 1, drop_table = 'bat' at line 10. Void code, judged on whether the code says the claim only; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bat-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc block [bat] (line 2966; the label is [bat], not npc:bat), line 2969: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "olaf2_giant_bat-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [olaf2_giant_bat] (line 99820), line 99823: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_bat_10910-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [giant_bat_10910] (line 239517), line 239519: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_bat_10911-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [giant_bat_10911] (line 239537), line 239539: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_bat_10912-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [giant_bat_10912] (line 239557), line 239559: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_bat_10913-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [giant_bat_10913] (line 239577), line 239579: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_bat_10914-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc block [giant_bat_10914] (line 239597), line 239599: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "1eaac202c4"
+result = "ok"
+detail = "Source wiki-giant-bat, revid 534128, 2011-05-18 (before build 2011-05-23, not source-late). Bat bones: line 46, {{DropsLine|Name=Bat bones|Quantity=1|Rarity=Always}} under ===100%===. Giant bat wing: line 54, Quantity=1, Rarity=Always, ref note 'Only dropped during [[Rag and Bone Man]] quest.', under ===Other===. Starved ancient effigy: line 55, Quantity=1, Rarity=Rare, under ===Other===. Row order and section placement match the claim. Numbers in claim: x1 (Bat bones), x1 (Giant bat wing), x1 (Starved ancient effigy); all four quantities in source are 1. Also 'Always' and 'Rare' rarities match. The IMPL GAP note (no drop script) is a code note, not a wiki fact, so it was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"

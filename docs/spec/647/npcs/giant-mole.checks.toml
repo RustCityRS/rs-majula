@@ -1,0 +1,129 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "43294129c3"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 7: '|LP = 2000'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "94f52a2280"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 10: '|aggressive = No'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "116a86c51f"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 11: '|poisonous = No'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "652353b8d0"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 12: '|immune to poison = No'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6e1fd92126"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 14: '|attack style = [[Melee]]'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e2dd926d27"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 15: '|max hit = 214'. Revid date is before build 2011-05-23. Source only; the generator's formula note was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a5c01793ed"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 16: '|weakness = [[Stab]], [[ranged]]'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "ddfcec85e2"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 13: '|attack speed = 4'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6751302d73"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 18: '|examine = Holy Mole-y!}}'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2e02e3a383"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ebcf3acdfc"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "31ad501307"
+result = "ok"
+detail = "wiki Giant Mole revid 534102 (2011-05-21), line 17: |always drops = [[Big bones]], [[Mole claw]] and [[Mole skin]] (1-3)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c78b0bfdf9"
+result = "ok"
+detail = "Wiki Giant Mole revid 534102 (2011-05-21), line 6: '|level = 230'. Predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_mole-void"
+claim_hash = "0ba0db3eec"
+result = "ok"
+detail = "Void data/entity/npc/boss/giant_mole/giant_mole.npcs.toml line 9: 'max_hit_melee = 210' (line 15 also has 'max_hit_crush = 210'). Later-code source, judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_mole-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 92278 under [giant_mole] (line 92275): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say the claimed Attack option and its use on an attackable character. Combat styles and combat messages were not checked, as the claim excludes them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "62b0aa16ca"
+result = "ok"
+detail = "wiki-giant-mole revid 534102 (2011-05-21, before build 2011-05-23), full wikitext lines 93-171. Every row matches its section and its quantity and rarity: 100% drops (lines 95-97: Big bones x1, Mole claw x1, Mole skin x1-3, all Always); Runes and Ammunition (102-111: Air rune 105, Fire rune 105, Blood rune 15, Death rune 7, Law rune 15-45, Iron arrow 500/690, Nature rune 67, Rune arrow 42, Adamant javelin 20, Rune javelin 5,7); Weapons (116-124); Armour (129-134); Gems, ores, and bars (139-147: Iron ore and Silver ore 100 noted); Other (155-170: Yew logs 100 noted, Long sharp claws 1 with the Fur 'n' Seek note at line 156, Coins 3000 Uncommon, Shark 1-5 Uncommon, Mole nose 1 with the Falador shield 4 note at line 160, Rare drop table Varies). Numbers checked against the source: 1, 1-3, 105, 15, 7, 15-45, 500, 690, 67, 42, 20, 5, 7, 100, 3000, 1-5; all match. The Charms row is the {{Charm:Giant_Mole}} template and is excluded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"

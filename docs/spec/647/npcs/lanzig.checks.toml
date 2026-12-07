@@ -1,0 +1,121 @@
+[[checks]]
+fact = "viking_man4-lp-conflict"
+claim_hash = "696fc4555e"
+result = "unresolved"
+detail = "Two sources disagree and no other cited source settles it. content/647/scripts/_unpack/all.npc [viking_man4] (line 44412) has hitpoints=500 and name=Lanzig. wiki Lanzig revid 540253 (2011-05-22), line 7, has |LP = 510. Both revid and cache predate the 2011-05-23 build, so neither is source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b2c0bfd35f"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 7: |LP = 510. The cache disagrees (hitpoints=500); that is covered by the viking_man4-lp-conflict entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ed7395eda3"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ece81a7427"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e1565a17ad"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 13: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "418c27a2fc"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 14: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "93870d7b75"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 15: |max hit = 65 (approx). Only the wiki value is checked here; the formula comparison is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "06c1eca794"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 16: |weakness = Stab attacks"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ff6c20e669"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22), line 18: |examine = One of [[Rellekka]]'s many citizens. With wiki link markup removed this is \"One of Rellekka's many citizens\". The cache desc (all.npc line 44408) matches the same text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e0254c479a"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22) line 9: |slaylvl = Not Assigned (line 8: |slayxp = Not Assigned)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "538f2ccf3c"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22) line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "da99aa3198"
+result = "ok"
+detail = "wiki Lanzig revid 540253 (2011-05-22) line 17: |always drops = [[Bones]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "360f4fb2ad"
+result = "ok"
+detail = "Wiki Lanzig revid 540253 (2011-05-22), line 6: '|level = 48' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "viking_man4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 44373 under [viking_man4]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Source is dated before the 2011-05-23 build. The wiki line adds 'usually of a higher level', which the claim omits; this does not contradict it. Handler, approach and combat-style/message items were not checked, as the claim does not cover them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "13367386c1"
+result = "ok"
+detail = "Wiki Lanzig revid 540253 (2011-05-22, before the 2011-05-23 build), full wikitext, Drops section. All 34 rows match the claim in page order, with the same quantities and rarities: Weapons and armour (6 rows, lines 27-32); Ore and bars (5 rows, lines 37-41); Herbs (11 rows, lines 46-56; Grimy ranarr Uncommon, Grimy dwarf weed Rare, the other nine no rarity); Other (12 rows, lines 61-72). Eye of newt has Rarity empty with Raritynotes = Rare, matching the claim's 'no rarity given (wiki note: Rare)'. Enchanted lyre Very rare, Uncut sapphire Very rare, Coins 15-16, Clue scroll (easy) x1 with no rarity. The claim describes only the wiki page; it does not say the server drops these items, and the separate IMPL GAP note was not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"

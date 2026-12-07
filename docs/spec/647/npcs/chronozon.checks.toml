@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "349cbc8fb1"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 7: |LP = 600"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a7a7fdefac"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3e295f316f"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f33ebac3cc"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6ccfd47ce7"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3c1c04a2c8"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 14: |max hit = 180 (approx)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8a168d1fc7"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 15: |weakness = [[Silverlight]], [[Darklight]], Blast Spells. (links stripped: Silverlight, Darklight, Blast Spells)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "27fa7e1825"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 17: |examine = Chronozon the blood demon."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "965e585d39"
+result = "ok"
+detail = "wiki Chronozon revid 525554, dated 2011-05-18 in the spec source entry; full text line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f6ce470026"
+result = "ok"
+detail = "wiki Chronozon revid 525554 (2011-05-18), wikitext line 9: '|members = Yes'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "96fb609da0"
+result = "ok"
+detail = "wiki Chronozon revid 525554 (2011-05-18), wikitext line 16: '|always drops = [[Infernal ashes]], Crest part for [[Family Crest]]'. Revid date is before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8a3359b640"
+result = "ok"
+detail = "Wiki Chronozon revid 525554, 2011-05-18, inside {{Infobox Monster}} line 6: '|level = 170'. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chronozon-void"
+claim_hash = "512b52b557"
+result = "ok"
+detail = "Void data/quest/members/family_crest/family_crest.npcs.toml, section [chronozon] line 8: 'max_hit_melee = 180'. Later-code source, judged only on whether the code states the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chronozon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache content/647/scripts/_unpack/all.npc line 22322 under [chronozon] (line 22319): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Cache has no date; not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "52d6d80830"
+result = "ok"
+detail = "Wiki Chronozon revid 525554 (2011-05-18), raw wikitext lines 32-35: under ===100%=== the DropsTableHead has {{DropsLine|Name=Infernal ashes|Quantity=1|Rarity=Always}} then {{DropsLine|Name=Crest part|Quantity=1|Rarity=Always|...}}, in that order. Line 20 notes the Crest part does not drop unless most of the quest is complete, which the claim's note allows for. Revid date 2011-05-18 is before build 2011-05-23. Our repo has no drop script (impl gap per the spec note), which does not affect this wiki-side check."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,121 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d8850b189e"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 7: '|LP = 500'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4e320ed9de"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d03e1a6d49"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 12: '|poisonous = Yes (Members only) (60 LP)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6d03b0be89"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a4f033c632"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 14: '|attack style = Melee, Magic and Ranged' (with wiki links)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f0b479a24e"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 16: '|max hit = 220 (approx)'. Prose line 23 says 'up to 220 with melee'. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8dac080907"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 17: '|weakness = [[Salve amulet (unenchanted)|Salve amulet]]', which displays as Salve amulet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b343699e7d"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 15: '|attack speed = 5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e8433ed519"
+result = "ok"
+detail = "wiki revid 550003, 2011-05-22. Infobox line 20: '|examine = The ghost of a [[Werewolf]] slain during the [[God wars]].', which displays as 'The ghost of a Werewolf slain during the God wars.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "24607014e0"
+result = "ok"
+detail = "wiki Revenant werewolf, revid 550003, 2011-05-22 (before build date 2011-05-23). Infobox line 8: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "13fb231d41"
+result = "ok"
+detail = "wiki Revenant werewolf, revid 550003, 2011-05-22. Infobox line 10: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0bf7c45edf"
+result = "ok"
+detail = "wiki Revenant werewolf, revid 550003, 2011-05-22. Infobox line 18: '|always drops = Nothing'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d853f355b4"
+result = "ok"
+detail = "Wiki Revenant werewolf revid 550003 (2011-05-22, before build 2011-05-23) infobox line 6: '|level = 75'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wildyghost_werewolf-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:279282-279284 [wildyghost_werewolf] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources predate the 2011-05-23 build. Combat styles and combat messages are not claimed and not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "e8d2e33565"
+result = "ok"
+detail = "Wiki Revenant werewolf revid 550003 (2011-05-22), Drops section, all 4 tables (Weapons, Armour, Brawling Gloves, Ancient artefacts) plus Other, in page order. 18 weapon rows, 27 armour rows, 13 brawling glove rows, 18 ancient artefact rows and 4 other rows, 80 rows in total, all matching the claim's names, quantities and rarities (Runes Quantity=Unknown, shown as xUnknown). No page note limits any row. Revid 550003 predates the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

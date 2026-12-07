@@ -1,0 +1,136 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "810c3ece0b"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 7 '|LP = 400'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1b2919ce95"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 16 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "fb4972b00e"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 17 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f11ca6a7bc"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 18 '|immune to poison = No' (not in the shown lines; found by opening the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7ac71a53f6"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 19 '|attack style = Melee' (not in the shown lines; found by opening the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a4eb9fe1bf"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 21 '|max hit = 34 (approx)'. Only the wiki value is checked here; the [proc,npc_melee_maxhit] formula output is not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c46cf7404f"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 22 '|weakness = [[Keris]] dagger, Crush attacks'. The [[ ]] is wikilink markup for 'Keris', so the text reads 'Keris dagger, Crush attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0ad9ab1c6f"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 20 '|attack speed = 6' (not in the shown lines; found by opening the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7439a5d457"
+result = "ok"
+detail = "wiki Kalphite Worker revid 539116 (2011-05-18): line 24 '|examine = I don't think insect repellent will work...'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5db2691bdd"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116, 2011-05-18 (before build 2011-05-23): full text line 8 '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "11a199741d"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116, 2011-05-18: full text line 15 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "73556344d2"
+result = "ok"
+detail = "wiki Kalphite Worker, revid 539116, 2011-05-18: full text line 23 '|always drops = Nothing'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "aa0b969675"
+result = "ok"
+detail = "Wiki Kalphite Worker revid 539116 (2011-05-18), infobox line 6: '|level = 28'. Source date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_worker-void"
+claim_hash = "3194baec6a"
+result = "ok"
+detail = "Void 289/later code, data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml: [kalphite_worker] block (lines 26-38), line 36: drop_table = \"kalphite_worker\". Judged on the claim text only; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_worker-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:kalphite_worker (content/647/scripts/_unpack/all.npc:39079-39082) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build. The claim's note that combat styles and combat messages are unclaimed is not part of the check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kalphite_worker_chamber-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:kalphite_worker_chamber (content/647/scripts/_unpack/all.npc:39175-39178) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-kalphite_worker"
+claim_hash = "41376fcc2d"
+result = "ok"
+detail = "Wiki Kalphite Worker revid 539116 (2011-05-18, before build 2011-05-23), full wikitext. Every row matches the claim's name, quantity and rarity, in page order: Runes and talismans (lines 53-62): Water rune 2-4 Uncommon; Fire rune 2 Uncommon; Body rune 6 Uncommon; Cosmic rune 2 Uncommon; Chaos rune 3 Uncommon; Nature rune 4 Uncommon; Law rune 2-3 Uncommon; Blood rune 1 Very rare; Nature talisman 1 Rare. Weapons and armour (lines 66-78): Hardleather body 1 Uncommon; Iron sword 1 Uncommon; Iron javelin 5 Uncommon; Steel dagger 1 Uncommon; Steel sword 1 Rare; Steel longsword 1 Rare; Mithril sq shield 1 Uncommon; Rune dagger 1 Rare; Rune spear 1 Rare; Rune javelin 5 Rare; Shield left half 1 Very rare; Dragon spear 1 Very rare. Herbs (lines 85-96): Grimy guam, marrentill, tarromin 1 Common; Grimy harralander, ranarr, irit 1 Uncommon; Grimy avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare. Other (lines 100-110): Coins 1-1000 Common; Waterskin (4) 1 Common; Uncut sapphire 1 Uncommon; Uncut emerald, ruby, diamond 1 Rare; Loop half of a key 1 Rare; Tooth half of a key 1 Rare; Starved ancient effigy 1 Rare; Rare drop table Varies Rare. Row counts per section match (9, 12, 11, 10). Numbers checked: 2, 3, 4, 5, 6, 1, 1000, 2-4, 2-3 all appear in the source at the lines above; the claim's 'Varies' matches the source's 'Varies'. The Charms template is excluded from the claim, as stated."
+checked = "2026-12-07"
+by = "haiku-5.5"

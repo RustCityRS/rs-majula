@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-ardougne_paladin2"
 kind = "cache"
 ref = "npc:ardougne_paladin2"
@@ -53,7 +46,7 @@ ref = "npc:paladin2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Paladin: 62"
+claim = "2011 wiki Infobox Monster 'level' for Paladin: 62"
 sources = ["wiki-paladin"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-paladin"
 section = "drops"
-claim = "2011 wiki drop list for Paladin: Bones x1 Always; Grimy dwarf weed x1 Rare; Grimy lantadyme x1 Very rare; Grimy cadantine x1 Very rare; Grimy kwuarm x1 Very rare; Grimy avantoe x1 Very rare; Grimy irit x1 Rare; Grimy ranarr x1 Rare; Grimy harralander x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy marrentill x1 Common; Grimy guam x1 Common; Steel sword x1 Common; Steel longsword x1 Uncommon; Steel full helm x1 Uncommon; Water rune x30 Common; Blood rune x Rare; Rune javelin x5 Rare; Mithril bar x1 Uncommon; Steel bar x1 Uncommon; Iron bar x1 Common; Nature talisman x1 Rare; Law talisman x1 Uncommon; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Shield left half x1 Very rare; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Uncut diamond x1 Rare; Court summons x1 Rare; Clue scrollClue scroll (level 2) x1 Rare; Coins x2, 8, 15, 48 or 120 Common"
+claim = "The 2011 wiki Drops section for Paladin has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Grimy dwarf weed x1 Rare [under 'Herbs']; Grimy lantadyme x1 Very rare [under 'Herbs']; Grimy cadantine x1 Very rare [under 'Herbs']; Grimy kwuarm x1 Very rare [under 'Herbs']; Grimy avantoe x1 Very rare [under 'Herbs']; Grimy irit x1 Rare [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy guam x1 Common [under 'Herbs']; Steel sword x1 Common [under 'Armour, weapons and ammunition']; Steel longsword x1 Uncommon [under 'Armour, weapons and ammunition']; Steel full helm x1 Uncommon [under 'Armour, weapons and ammunition']; Water rune x30 Common [under 'Armour, weapons and ammunition']; Blood rune x Rare [under 'Armour, weapons and ammunition']; Rune javelin x5 Rare [under 'Armour, weapons and ammunition']; Mithril bar x1 Uncommon [under 'Other']; Steel bar x1 Uncommon [under 'Other']; Iron bar x1 Common [under 'Other']; Nature talisman x1 Rare [under 'Other']; Law talisman x1 Uncommon [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']; Shield left half x1 Very rare [under 'Other']; Uncut sapphire x1 Uncommon [under 'Other']; Uncut emerald x1 Uncommon [under 'Other']; Uncut ruby x1 Uncommon [under 'Other']; Uncut diamond x1 Rare [under 'Other']; Court summons x1 Rare [under 'Other']; Clue scrollClue scroll (level 2) x1 Rare [under 'Other']; Coins x2, 8, 15, 48 or 120 Common [under 'Other']"
 sources = ["wiki-paladin"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/drop_reissues_2011.rs2:4"
@@ -221,7 +214,7 @@ sources = ["wiki-paladin"]
 [[facts]]
 id = "paladin-void"
 section = "combat"
-claim = "Void (634) npc 'paladin': max_hit_melee=80, drop_table=paladin"
+claim = "Void npc data for 'paladin' (not a 2011 source): max_hit_melee=80, drop_table=paladin"
 sources = ["void-paladin"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -366,31 +359,28 @@ status = "settled"
 id = "paladin-op2"
 element = "npc:paladin"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-paladin"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-paladin"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "ardougne_paladin2-op2"
 element = "npc:ardougne_paladin2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-paladin"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-ardougne_paladin2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "paladin2-op2"
 element = "npc:paladin2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-paladin"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-paladin2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,15 @@
+[[checks]]
+fact = "viyeldi-void"
+claim_hash = "36d3e1f9fa"
+result = "ok"
+detail = "void data/quest/members/legends_quest/legends_quest.npcs.toml, [viyeldi] section (line 14), line 23: max_hit_melee = 80. The line 10 value (max_hit_melee = 180) is in the [nezikchened] section, not viyeldi, so it was not used. Void is not a 2011 source; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viyeldi-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc-31197 [viyeldi]: op2=Attack (line 31201). The claim's cited sources support the Attack option and its use on a character that can be attacked; the note's out-of-scope items (combat styles, combat messages) are not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"

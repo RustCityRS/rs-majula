@@ -1,0 +1,145 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "43228b8490"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 7: |LP = 750"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f8cdaef398"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 14: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bdd6902dad"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 15: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "9d311d1fe5"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 16: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b55fefe927"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 17: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "16ed01312a"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 19: |max hit = 59, 120 (without [[mirror shield]]). Our max hit is computed in [proc,npc_melee_maxhit], not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b105ef64e9"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 20: |weakness = [[Crush]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e5d9d11aff"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 18: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1c8e390f1b"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), infobox line 22: |examine = The eyes of evil."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "24685f1ddb"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), line 8: '|slaylvl = 40'. Line 26 also says Slayer level 40."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e6e21911eb"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), line 13: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "fa2f147ed5"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), line 21: '|always drops = [[Bones]]'. Line 39 (100% drop table): 'Bones | Quantity=1 | Rarity=Always'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "ea4e8a7da7"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), Locations section lines 33-34: 'Fremennik Slayer Dungeon (Players cannot use Dwarf Multicannon in the dungeon.)' and 'Pollnivneach Slayer Dungeon, after defeating the Basilisk boss (Multi-combat area)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3b10ea6ee7"
+result = "ok"
+detail = "wiki Basilisk revid 521000 (2011-05-20), Infobox Monster line 6: '|level = 61'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "basilisk-void"
+claim_hash = "9faea1a8c6"
+result = "ok"
+detail = "void (later code, not a 2011 source) data/area/fremennik_province/rellekka/fremennik_dungeon/basilisk/basilisk.npcs.toml:13 has drop_table = \"basilisk\" under [basilisk] (line 1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "basilisk-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:basilisk, all.npc line 52237 (in [basilisk] block, line 52233): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "basilisk_1617-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:basilisk_1617, all.npc line 52252 (in [basilisk_1617] block, line 52246): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "99203c5ba8"
+result = "ok"
+detail = "Source wiki-basilisk, revid 521000 (2011-05-20, before build 2011-05-23). Full text read at wiki-521000.txt. Every row matches: Bones x1 Always (line 39); Runes section: Water rune 75, 150 Common (44), Nature rune 15, 30, 37 Uncommon (45), Chaos rune 12 Uncommon (46), Law rune 3 Uncommon (47), Blood rune with empty quantity and rarity (48), Chaos talisman 1 Rare (49), Nature talisman 1 Rare (50); Weapons and armour: Steel battleaxe 1 Common (55), Mithril spear/hatchet/kiteshield 1 Uncommon (56-58), Rune dagger 1 Uncommon (59), Adamant full helm 1 Uncommon (60), Rune spear 1 Rare (61), Rune javelin 5 Rare (62), Mystic hat (light) 1 Rare (63), Dragon spear 1 Rare (64), Mystic boots (light) 1 Very rare (65), Shield left half 1 Very rare (66); Gems: sapphire 1 Uncommon, emerald 1 Uncommon, ruby 1 Rare, diamond 1 Rare, dragonstone 1 Very rare (71-75); Herbs: guam, marrentill, tarromin, harralander 1 Common, ranarr, irit, lantadyme, avantoe, cadantine, kwuarm, dwarf weed 1 Uncommon (80-90); Other: Coins 11-440 Common (98), Basilisk bone 1 Common with the Rag and Bone Man wish list quest note (99), Adamantite ore 1 Uncommon (100), Lobster 1 Rare (101), Loop half of a key 1 Rare (102), Tooth half of a key 1 Rare (103), Basilisk head 1 Very rare (104), Clue scroll (medium) 1 Very rare (105), Starved ancient effigy 1 Very rare (106), Rare drop table Varies Rare (107). Numbers checked: 1, 75, 150, 15, 30, 37, 12, 3, 5, 11, 440, all found as stated. Charms template not expanded, so not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"

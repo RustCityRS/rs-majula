@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Blood reaver: 147"
+claim = "2011 wiki Infobox Monster 'level' for Blood reaver: 147"
 sources = ["wiki-blood-reaver"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -156,7 +149,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Blood reaver: Mind rune x20 ; Air rune x250 ; Cosmic rune x15 ; Astral rune x15, 25 ; Blood rune x15 ; Mud rune x15 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy ranarr x1 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Coins x1, 500 ; Pure essence x23 (noted) ; Magic potion (1) x1 ; Super defence (1) x1 ; Prayer potion (2) x1 ; Potato cactus x1 Uncommon; Coal x6, 8, 9, 12 (noted) ; Adamant bar x1, 3 (noted) ; Shield left half x1 Very rare"
+claim = "The 2011 wiki Drops section for Blood reaver has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Mind rune x20 (no rarity given) [under 'Runes']; Air rune x250 (no rarity given) [under 'Runes']; Cosmic rune x15 (no rarity given) [under 'Runes']; Astral rune x15, 25 (no rarity given) [under 'Runes']; Blood rune x15 (no rarity given) [under 'Runes']; Mud rune x15 (no rarity given) [under 'Runes']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy ranarr x1 (no rarity given) [under 'Herbs']; Uncut sapphire x1 (no rarity given) [under 'Gems']; Uncut emerald x1 (no rarity given) [under 'Gems']; Uncut ruby x1 (no rarity given) [under 'Gems']; Uncut diamond x1 (no rarity given) [under 'Gems']; Coins x1, 500 (no rarity given) [under 'Other']; Pure essence x23 (noted) (no rarity given) [under 'Other']; Magic potion (1) x1 (no rarity given) [under 'Other']; Super defence (1) x1 (no rarity given) [under 'Other']; Prayer potion (2) x1 (no rarity given) [under 'Other']; Potato cactus x1 Uncommon [under 'Other']; Coal x6, 8, 9, 12 (noted) (no rarity given) [under 'Other']; Adamant bar x1, 3 (noted) (no rarity given) [under 'Other']; Shield left half x1 Very rare [under 'Other']"
 sources = ["wiki-blood-reaver"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -174,7 +167,7 @@ status = "settled"
 [[facts]]
 id = "blood_reaver-void"
 section = "combat"
-claim = "Void (634) npc 'blood_reaver': drop_table=blood_reaver"
+claim = "Void npc data for 'blood_reaver' (not a 2011 source): drop_table=blood_reaver"
 sources = ["void-blood_reaver"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -198,9 +191,8 @@ status = "settled"
 id = "blood_reaver-op2"
 element = "npc:blood_reaver"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-blood-reaver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-blood_reaver"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

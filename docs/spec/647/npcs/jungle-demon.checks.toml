@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "42250b6119"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 7: '|LP = 1700'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0cb3e20f1d"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c4c7aa33d9"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "38d6cb0919"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 12: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bd302157eb"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 13: '|attack style = [[Melee]], [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "7989bd6bcb"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 15: '|max hit = 320 (approx)'. Our computed max hit from [proc,npc_melee_maxhit] is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7ee71a6053"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 16: '|weakness = [[Ranged]] attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "6eea58db4e"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 14: '|attack speed = 9'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "844a7815e5"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984 (2011-05-22), wikitext line 18: '|examine = A Greater Jungle demon. A magical aura eminates from its hide.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c7a0ca2b53"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984, 2011-05-22 (before build 2011-05-23), infobox line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4ff257e796"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984, 2011-05-22 (before build 2011-05-23), infobox line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2f4c598fe1"
+result = "ok"
+detail = "wiki Jungle demon, revid 538984, 2011-05-22 (before build 2011-05-23), infobox line 17: |always drops = [[Ashes]]; trivia line 46 says it drops regular ashes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1cabf4d732"
+result = "ok"
+detail = "Wiki Jungle demon revid 538984 (2011-05-22, before build date 2011-05-23) Infobox Monster line 6 reads '|level = 195'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_demon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc line 49268, block [mm_demon] at line 49264: op2=Attack. Wiki Game controls revid 533770, dated 2011-04-29 (before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Our handler content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1 is [opnpc2,_] @player_combat_start. The note's approach handler [apnpc2,_] is at line 2. Combat styles and combat messages are not checked here, as the note says."
+checked = "2026-12-07"
+by = "haiku-5.5"

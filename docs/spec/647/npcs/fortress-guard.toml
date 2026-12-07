@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-fortress_guard_4603"
 kind = "cache"
 ref = "npc:fortress_guard_4603"
@@ -63,7 +56,7 @@ ref = "npc:fortress_guard_4606"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Fortress guard: 20"
+claim = "2011 wiki Infobox Monster 'level' for Fortress guard: 20"
 sources = ["wiki-fortress-guard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -184,11 +177,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Fortress guard: Bones x1 Always; Steel arrow xunknown Uncommon; Potato seed xUnknown Common"
+claim = "The 2011 wiki Drops section for Fortress guard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Air rune x1 Uncommon [under 'Runes and Arrows']; Blood rune x1 Rare [under 'Runes and Arrows']; Chaos rune x1 Uncommon [under 'Runes and Arrows']; Earth rune xunknown Common [under 'Runes and Arrows']; Nature rune xunknown Uncommon [under 'Runes and Arrows']; Fire rune xUnknown Common [under 'Runes and Arrows']; Bronze arrow xUnknown Common [under 'Runes and Arrows']; Steel arrow xunknown Uncommon [under 'Runes and Arrows']; Body talisman x1 Common [under 'Other drops']; Cabbage seed xUnknown Common [under 'Other drops']; Coins xUnknown Common [under 'Other drops']; Grain x1 Uncommon [under 'Other drops']; Iron dagger x1 Common [under 'Other drops']; Iron ore x1 Uncommon [under 'Other drops']; Potato seed xUnknown Common [under 'Other drops']"
 sources = ["wiki-fortress-guard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Steel arrow, Potato seed"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Air rune, Blood rune, Chaos rune, Earth rune, Nature rune, Fire rune, Bronze arrow, Steel arrow, Body talisman, Cabbage seed, Coins, Grain, Iron dagger, Iron ore, Potato seed"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -209,7 +202,7 @@ status = "settled"
 [[facts]]
 id = "fortress_guard-void"
 section = "combat"
-claim = "Void (634) npc 'fortress_guard': drop_table=bones"
+claim = "Void npc data for 'fortress_guard' (not a 2011 source): drop_table=bones"
 sources = ["void-fortress_guard"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -355,11 +348,10 @@ sources = []
 id = "fortress_guard-op2"
 element = "npc:fortress_guard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-fortress-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fortress_guard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -377,11 +369,10 @@ sources = []
 id = "fortress_guard_4603-op2"
 element = "npc:fortress_guard_4603"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-fortress-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fortress_guard_4603"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -399,11 +390,10 @@ sources = []
 id = "fortress_guard_4604-op2"
 element = "npc:fortress_guard_4604"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-fortress-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fortress_guard_4604"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -421,11 +411,10 @@ sources = []
 id = "fortress_guard_4605-op2"
 element = "npc:fortress_guard_4605"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-fortress-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fortress_guard_4605"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -443,9 +432,8 @@ sources = []
 id = "fortress_guard_4606-op2"
 element = "npc:fortress_guard_4606"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-fortress-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fortress_guard_4606"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

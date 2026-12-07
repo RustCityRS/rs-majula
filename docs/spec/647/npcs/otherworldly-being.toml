@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Otherworldly being: 64"
+claim = "2011 wiki Infobox Monster 'level' for Otherworldly being: 64"
 sources = ["wiki-otherworldly-being"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,7 +157,7 @@ sources = []
 [[facts]]
 id = "drops-otherworldly_being"
 section = "drops"
-claim = "2011 wiki drop list for Otherworldly being: Chaos rune x4 Common; Cosmic rune x2 Common; Law rune x2 Common; Nature rune x5 Common; Nature rune x10 Uncommon; Death rune x2 Uncommon; Chaos talisman x1 Rare; Cosmic talisman x1 Rare; Nature talisman x1 Rare; Blood rune x2 Uncommon; Battlestaff x1 Uncommon; Mithril arrow x15 Rare; Adamant hatchet x1 Rare; Mithril mace x1 Uncommon; Rune javelin x5 Rare; Rune spear x1 Rare; Dragon spear x1 Very rare; Shield left half x1 Very rare; Dragon med helm x1 Very rare; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Uncut diamond x1 Uncommon; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Rare; Grimy irit x1 Rare; Grimy avantoe x1 Rare; Grimy kwuarm x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Rare; Grimy dwarf weed x1 Rare; Coins x15, 30, 315 Common; Ruby ring x1 Common; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Mackerel x1 Rare; Gold bar x ; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Otherworldly being has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Chaos rune x4 Common [under 'Runes and Talismans']; Cosmic rune x2 Common [under 'Runes and Talismans']; Law rune x2 Common [under 'Runes and Talismans']; Nature rune x5 Common [under 'Runes and Talismans']; Nature rune x10 Uncommon [under 'Runes and Talismans']; Death rune x2 Uncommon [under 'Runes and Talismans']; Chaos talisman x1 Rare [under 'Runes and Talismans']; Cosmic talisman x1 Rare [under 'Runes and Talismans']; Nature talisman x1 Rare [under 'Runes and Talismans']; Blood rune x2 Uncommon [under 'Runes and Talismans']; Battlestaff x1 Uncommon [under 'Weapons and Armour']; Mithril arrow x15 Rare [under 'Weapons and Armour']; Adamant hatchet x1 Rare [under 'Weapons and Armour']; Mithril mace x1 Uncommon [under 'Weapons and Armour']; Rune javelin x5 Rare [under 'Weapons and Armour']; Rune spear x1 Rare [under 'Weapons and Armour']; Dragon spear x1 Very rare [under 'Weapons and Armour']; Shield left half x1 Very rare [under 'Weapons and Armour']; Dragon med helm x1 Very rare [under 'Weapons and Armour']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut emerald x1 Uncommon [under 'Gems']; Uncut ruby x1 Uncommon [under 'Gems']; Uncut diamond x1 Uncommon [under 'Gems']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Grimy irit x1 Rare [under 'Herbs']; Grimy avantoe x1 Rare [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Coins x15, 30, 315 Common [under 'Other']; Ruby ring x1 Common [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']; Mackerel x1 Rare [under 'Other']; Gold bar x (no rarity given) [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-otherworldly-being"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/otherworldly_being.rs2:1"
@@ -189,7 +182,7 @@ status = "settled"
 [[facts]]
 id = "otherworldly_being-void"
 section = "combat"
-claim = "Void (634) npc 'otherworldly_being': drop_table=otherworldly_being"
+claim = "Void npc data for 'otherworldly_being' (not a 2011 source): drop_table=otherworldly_being"
 sources = ["void-otherworldly_being"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -212,9 +205,8 @@ status = "settled"
 id = "otherworldly_being-op2"
 element = "npc:otherworldly_being"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-otherworldly-being"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-otherworldly_being"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

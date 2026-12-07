@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-roots_giant_wasp_shadow"
 kind = "cache"
 ref = "npc:roots_giant_wasp_shadow"
@@ -43,7 +36,7 @@ ref = "npc:roots_giant_wasp_shadow"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Giant wasp: 66"
+claim = "2011 wiki Infobox Monster 'level' for Giant wasp: 66"
 sources = ["wiki-giant-wasp"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -139,7 +132,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Giant wasp: Wergali seed x1 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy ranarr x1 ; Grimy irit x1 ; Grimy wergali x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Chaos rune x2 , 8-10 ; Water rune x37 ; Soul rune x1-3 ; Mushroom & onion x1 ; Jangerberries x1-3 ; Uncut sapphire x1 Rare; Clue scroll (medium) x1 Rare; Left arm x1 Uncommon; Right arm x1 Uncommon; Left leg x1 Uncommon; Right leg x1 Uncommon; Foot x1 Uncommon; Torso (Back to my Roots) x1 Uncommon"
+claim = "The 2011 wiki Drops section for Giant wasp has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Wergali seed x1 (no rarity given) [under 'Herbs and seeds']; Grimy guam x1 (no rarity given) [under 'Herbs and seeds']; Grimy marrentill x1 (no rarity given) [under 'Herbs and seeds']; Grimy tarromin x1 (no rarity given) [under 'Herbs and seeds']; Grimy harralander x1 (no rarity given) [under 'Herbs and seeds']; Grimy ranarr x1 (no rarity given) [under 'Herbs and seeds']; Grimy irit x1 (no rarity given) [under 'Herbs and seeds']; Grimy wergali x1 (no rarity given) [under 'Herbs and seeds']; Grimy avantoe x1 (no rarity given) [under 'Herbs and seeds']; Grimy kwuarm x1 (no rarity given) [under 'Herbs and seeds']; Grimy cadantine x1 (no rarity given) [under 'Herbs and seeds']; Grimy lantadyme x1 (no rarity given) [under 'Herbs and seeds']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs and seeds']; Chaos rune x2 , 8-10 (no rarity given) [under 'Runes']; Water rune x37 (no rarity given) [under 'Runes']; Soul rune x1-3 (no rarity given) [under 'Runes']; Mushroom & onion x1 (no rarity given) [under 'Other']; Jangerberries x1-3 (no rarity given) [under 'Other']; Uncut sapphire x1 Rare [under 'Other']; Clue scroll (medium) x1 Rare [under 'Other']; Left arm x1 Uncommon [under 'Returning Clarence']; Right arm x1 Uncommon [under 'Returning Clarence']; Left leg x1 Uncommon [under 'Returning Clarence']; Right leg x1 Uncommon [under 'Returning Clarence']; Foot x1 Uncommon [under 'Returning Clarence']; Torso (Back to my Roots) x1 Uncommon [under 'Returning Clarence']"
 sources = ["wiki-giant-wasp"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -195,20 +188,18 @@ status = "settled"
 id = "roots_giant_wasp-op2"
 element = "npc:roots_giant_wasp"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-wasp"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-roots_giant_wasp"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "roots_giant_wasp_shadow-op2"
 element = "npc:roots_giant_wasp_shadow"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-wasp"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-roots_giant_wasp_shadow"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,978 @@
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a8f7daaf56"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 6: '|level = 13, 18, 22, 24, 25, 30, 32, 40, 44, 53, 78, 85', matching the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7c5c356ac7"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 7: '|LP = 220, 240, 300, 300, 300, 400, 560, 400, 500, ..., ...', matching the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a88970056e"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 12: '|aggressive = Depends on location and level.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "52b55ceeb6"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "11f25dbfde"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 14: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c1ad85afd9"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 15: '|attack style = Melee, Ranged (Daemonheim)', matching the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f4382fc00d"
+result = "ok"
+detail = "Wiki Zombie revid 562987 (2011-05-18, before build 2011-05-23) line 16: '|max hit = Varies'. Line 111 also reads '* Varies (in Daemonheim)'. The claim is compared only against the wiki value; the computed max hit from the proc is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3a9a32e1e5"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 17: |weakness = [[Crumble Undead]], [[Salve amulet]] [[Salve amulet (e)|(e)]], Slash attacks; line 32 confirms zombies are vulnerable to Crumble Undead and a salve amulet."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "65c6bfa564"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), infobox lines 19-23 list all five examines: The walking dead. / Dead (wo)man walking. / Could his name be 'Lurch'? / He sure looks grave. / A walking, rotten corpse."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "efcbc03a47"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5b1650d389"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 11: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "936809a6fa"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), line 18: |always drops = [[Bones]]; line 125: DropsLine Bones, Quantity 1, Rarity Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "f564c4e120"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), lines 44-56 list the same 13 locations in the claim: Gnome Village Dungeon, Entrana Dungeon, Edgeville Dungeon, Chaos Tunnels, Graveyard of Shadows (level 20 wilderness), Stronghold of Security (second floor), Varrock Sewers (13, 18, 24), Mr. Mordauts classroom (unattackable), Wizards' Guild, Draynor Sewers, Lair of Tarn Razorlor (dungeon), Daemonheim (Abandoned and Warped floors), Melzar's Maze (4th stage)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_human_brentle_vahn-void"
+claim_hash = "8db456afda"
+result = "ok"
+detail = "void ~/src/void/data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml line 31 under [zogre_human_brentle_vahn] (line 24): max_hit_melee = 40. Void code, not a 2011 source, so no build-date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_human_brentle_vahn-void"
+claim_hash = "8db456afda"
+result = "ok"
+detail = "void ~/src/void/data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml line 35 under [zogre_human_brentle_vahn] (line 24): drop_table = \"zogre_human_brentle_vahn\". Void code, not a 2011 source, so no build-date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:2717-2720 [zombie_unarmed] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:2764-2767 [zombie2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:2811-2814 [zombie_armed] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_entranan-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:2866-2869 [zombie_entranan] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_human_brentle_vahn-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:56909-56912 [zogre_human_brentle_vahn] has op2=Attack (op1=Talk-to). Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "templetrek_zombie-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:98170-98172 [templetrek_zombie] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:113959-113962 [sos_fam_zombie_unarmed] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114002-114005 [sos_fam_zombie2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114033-114035 [sos_fam_zombie_armed] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "clanwars_zombie_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:127180-127183 [clanwars_zombie_1] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "clanwars_zombie_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 127210 in [clanwars_zombie_2]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134524 in [zombie_unarmed2]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134569 in [zombie_unarmed3]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134614 in [zombie_unarmed4]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134657 in [zombie_unarmed5]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134702 in [zombie_unarmed6]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134745 in [zombie_unarmed_city1]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134790 in [zombie_unarmed_city2]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134828 in [zombie_unarmed_city3]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "all.npc line 134873 in [zombie_unarmed_city4]: op2=Attack. wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_city5] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_city6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_city6] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_sewer1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_sewer1] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_sewer2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_sewer2] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_sewer3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_sewer3] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_unarmed_sewer4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie_unarmed_sewer4] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_b-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie2_b] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_c-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie2_c] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_rural1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie2_rural1] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_rural2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' cache [zombie2_rural2] in all.npc: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_rural3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135358 [zombie2_rural3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie2_rural4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135403 [zombie2_rural4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135448 [zombie_armed2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135493 [zombie_armed3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_city1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135538 [zombie_armed_city1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_city2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135583 [zombie_armed_city2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_city3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135608 [zombie_armed_city3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_sewer1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135653 [zombie_armed_sewer1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_sewer2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135700 [zombie_armed_sewer2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_sewer3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, per source line), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:135745 [zombie_armed_sewer3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_sewer4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:135787-135790 [zombie_armed_sewer4] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under Primary button (default action). Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_rural1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:135832-135835 [zombie_armed_rural1] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_rural2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:135877-135880 [zombie_armed_rural2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_rural3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:135922-135925 [zombie_armed_rural3] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_rural4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:135967-135970 [zombie_armed_rural4] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_armed_rural5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136012-136015 [zombie_armed_rural5] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_entranan2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136057-136060 [zombie_entranan2] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_entranan3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136111-136114 [zombie_entranan3] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_entranan4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136165-136168 [zombie_entranan4] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zombie_entranan5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:136217-136220 [zombie_entranan5] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137683 [sos_fam_zombie_unarmed2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_unarmed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137728 [sos_fam_zombie_unarmed3] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie2_b-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137774 [sos_fam_zombie2_b] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie2_c-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137804 [sos_fam_zombie2_c] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137834 [sos_fam_zombie_armed2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_zombie_armed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:137865 [sos_fam_zombie_armed3] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_53-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138191 [lotr_zombie1_lvl_53] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_53-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138209 [lotr_zombie2_lvl_53] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_53-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138239 [lotr_zombie3_lvl_53] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_44-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:138269 [lotr_zombie1_lvl_44] op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_44-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie2_lvl_44] (line 138287): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_44-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie3_lvl_44] (line 138317): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_30-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie1_lvl_30] (line 138345): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_30-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie2_lvl_30] (line 138363): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_30-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie3_lvl_30] (line 138391): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_25-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie1_lvl_25] (line 138419): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_25-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie2_lvl_25] (line 138437): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_25-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie3_lvl_25] (line 138461): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_24-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie1_lvl_24] (line 138485): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_24-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [lotr_zombie2_lvl_24] (line 138503): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_24-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [lotr_zombie3_lvl_24] (content/647/scripts/_unpack/all.npc:138526): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie1_lvl_18-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [lotr_zombie1_lvl_18] (content/647/scripts/_unpack/all.npc:138552): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie2_lvl_18-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [lotr_zombie2_lvl_18] (content/647/scripts/_unpack/all.npc:138570): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotr_zombie3_lvl_18-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [lotr_zombie3_lvl_18] (content/647/scripts/_unpack/all.npc:138596): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonslayer_zombie_1_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [dragonslayer_zombie_1_key] (content/647/scripts/_unpack/all.npc:153350): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonslayer_zombie_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [dragonslayer_zombie_2] (content/647/scripts/_unpack/all.npc:153403): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_zombie01-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [smki_npc_zombie01] (content/647/scripts/_unpack/all.npc:186062): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_zombie02-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [smki_npc_zombie02] (content/647/scripts/_unpack/all.npc:186090): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_zombie03-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [smki_npc_zombie03] (content/647/scripts/_unpack/all.npc:186120): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smki_npc_zombie04-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' Cache [smki_npc_zombie04] (content/647/scripts/_unpack/all.npc:186150): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229665 [rand_zombie_melee_1] op2=Attack (line 229667)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229684 [rand_zombie_melee_2] op2=Attack (line 229686)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229703 [rand_zombie_melee_3] op2=Attack (line 229705)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229722 [rand_zombie_melee_4] op2=Attack (line 229724)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229741 [rand_zombie_melee_5] op2=Attack (line 229743)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229760 [rand_zombie_melee_6] op2=Attack (line 229762)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229779 [rand_zombie_melee_7] op2=Attack (line 229781)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229798 [rand_zombie_melee_8] op2=Attack (line 229800)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229817 [rand_zombie_melee_9] op2=Attack (line 229819)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_10-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:229836 [rand_zombie_melee_10] op2=Attack (line 229838)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_melee_11-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229857 [rand_zombie_melee_11] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229876 [rand_zombie_ranged_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229896 [rand_zombie_ranged_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229916 [rand_zombie_ranged_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229936 [rand_zombie_ranged_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229956 [rand_zombie_ranged_5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229976 [rand_zombie_ranged_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:229996 [rand_zombie_ranged_7] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:230016 [rand_zombie_ranged_8] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:230036 [rand_zombie_ranged_9] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_10-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), primary-button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:230054-230056 [rand_zombie_ranged_10] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_zombie_ranged_11-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), primary-button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:230074-230076 [rand_zombie_ranged_11] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "clanwars_zombie_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), primary-button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:262460-262463 [clanwars_zombie_3] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-zombie_unarmed"
+claim_hash = "de28617582"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-zombie_armed"
+claim_hash = "de28617582"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "zombie:drops-zombie_unarmed"
+
+[[checks]]
+fact = "drops-zombie_entranan"
+claim_hash = "de28617582"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "zombie:drops-zombie_unarmed"
+
+[[checks]]
+fact = "drops-dragonslayer_zombie_1_key"
+claim_hash = "de28617582"
+result = "ok"
+detail = "wiki Zombie revid 562987 (2011-05-18), Drops section wikitext lines 120-209. Every row in the claim matches its DropsLine in name, quantity, rarity and section heading: 100% drops (line 125, Bones 1 Always), Herbs (members) (131-141, with the level 18 note at line 133), Weapons and armour (147-159), Gems (164-168), Runes (172-180, Nature talisman (m) at line 180), Quest Items (185-188, with the Melzar's Maze, Lair of Tarn Razorlor and Rag and Bone Man notes), Other drops (194-208). Notes at lines 121 and 212 agree with the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "zombie:drops-zombie_unarmed"

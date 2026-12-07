@@ -1,0 +1,290 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c1e6a88356"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 8: |LP = 280, 290, 490, 510"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "55f7c7d313"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 13: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1c0fe20551"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 14: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c440b9984c"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 15 (not in the shown lines; found in the full text): |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e15d36478b"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 16: |attack style = Crush, but the ones with the spears use Stab attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b32adb6fda"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 18: |max hit = 40 (approx) (level 28), 50 (approx)(level 42 and 47). The wiki value only; the computed max hit in [proc,npc_melee_maxhit] is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b410de26cd"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 19: |weakness = [[Attack types|Slash]], [[Ranged]], [[Magic]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "fb93eec30a"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 17: |attack speed = 40"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7c7914a6a1"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), lines 21-22: |examine = *An ugly, smelly creature.<br /> then *An ugly, smelly creature with a spear."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "96967914b7"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 9: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "552484e8e7"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 12: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a7f209188e"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), line 20: '|always drops = [[Bones]]'. Drops section line 55 also has Bones x1 Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "e1a6aa5a3f"
+result = "ok"
+detail = "wiki Hobgoblin revid 537186 (2011-05-18), Locations section lines 33-46. All 14 listed locations match the claim in the same order with the same qualifiers: Asgarnian Ice Dungeon; Crandor; Daemonheim while Dungeoneering; Hobgoblin Peninsula west of Crafting Guild (Snape grass spawn point); Edgeville Dungeon (Level 42 and 28); God Wars Dungeon (Level 47); Near the Karamja Hunter area; North of the Outpost; North of Rellekka (ranged/magic on islands); Player owned houses; Gnome Village Dungeon; Waterbirth Island; Wilderness (Hobgoblin Mine at level 36-37; Level 28 only); Witchaven Dungeon."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1a866ea0cb"
+result = "ok"
+detail = "Wiki Hobgoblin revid 537186 (2011-05-18, before build 2011-05-23), line 7: '|level = 23, 28, 36, 42, 47'. Matches the claimed 2011 Infobox Monster level list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_armed-void"
+claim_hash = "0160676273"
+result = "ok"
+detail = "void data/entity/npc/monster/goblin/hobgoblin/hobgoblin.npcs.toml line 23, inside [hobgoblin_armed] (line 15): drop_table = \"hobgoblin\". Non-2011 code source, judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:4491 [hobgoblin] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:4534 [hobgoblin_armed] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_2685-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:76492 [hobgoblin_2685] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_2686-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:76520 [hobgoblin_2686] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_2687-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:76558 [hobgoblin_2687] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_2688-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:76598 [hobgoblin_2688] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_3583-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:97442 [hobgoblin_3583] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_4898-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:126175 [hobgoblin_4898] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_6275-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:156801 [hobgoblin_6275] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10236-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' (Primary button examples, line 15). cache all.npc:227212 [hobgoblin_10236] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10237-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10237 (content/647/scripts/_unpack/all.npc:227244, op2 at line 227246) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10238-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10238 (all.npc:227278, op2 at line 227280) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10239-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10239 (all.npc:227312, op2 at line 227314) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10240-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10240 (all.npc:227346, op2 at line 227348) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10241-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10241 (all.npc:227380, op2 at line 227382) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10242-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10242 (all.npc:227414, op2 at line 227416) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10243-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10243 (all.npc:227448, op2 at line 227450) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10244-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10244 (all.npc:227482, op2 at line 227484) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hobgoblin_10245-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:hobgoblin_10245 (all.npc:227516, op2 at line 227518) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-hobgoblin"
+claim_hash = "132f48fddd"
+result = "ok"
+detail = "wiki-hobgoblin, revid 537186, header date 2011-05-18 (before build 2011-05-23; the date is taken from the source header given with the claim, not from a timestamp in the dump file). Drops section (wiki-537186.txt lines 51-152) matches the claim row for row, in the same page order, with the same quantities and rarities: 100% drop Bones 1 Always (l.55); Weapons/Armour 9 rows (l.60-68); Runes 8 rows (l.73-80); Charms template not expanded (l.84); Seeds 27 rows (l.88-114); Herbs 11 rows (l.119-129); Other 18 rows (l.134-151). Numbers checked: 1, 5, 2, 6, 7, 3, 4, 20, 1-2, 1-62, 1-3, 'Unknown', 'level 1' (l.140), revid 537186, all found in the source. Trading sticks note (l.155, Karamja only) is a limit the claim allows but does not restate."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-hobgoblin_armed"
+claim_hash = "132f48fddd"
+result = "ok"
+detail = "wiki-hobgoblin, revid 537186, header date 2011-05-18 (before build 2011-05-23; the date is taken from the source header given with the claim, not from a timestamp in the dump file). Drops section (wiki-537186.txt lines 51-152) matches the claim row for row, in the same page order, with the same quantities and rarities: 100% drop Bones 1 Always (l.55); Weapons/Armour 9 rows (l.60-68); Runes 8 rows (l.73-80); Charms template not expanded (l.84); Seeds 27 rows (l.88-114); Herbs 11 rows (l.119-129); Other 18 rows (l.134-151). Numbers checked: 1, 5, 2, 6, 7, 3, 4, 20, 1-2, 1-62, 1-3, 'Unknown', 'level 1' (l.140), revid 537186, all found in the source. Trading sticks note (l.155, Karamja only) is a limit the claim allows but does not restate."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "hobgoblin:drops-hobgoblin"

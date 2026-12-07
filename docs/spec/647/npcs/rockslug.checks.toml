@@ -1,0 +1,135 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "19e1272d8b"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 7 '|LP = 270'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9d8b9639de"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 12 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2bab494670"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "36dfd56c68"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 14 '|immune to poison = No'. Found in the full text, not in the matched lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7ab1edd656"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 15 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ebdee36051"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 16 '|max hit = 41'. Our max-hit formula ([proc,npc_melee_maxhit]) was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5ea5cf73de"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 17 '|weakness = Bag of salt / Slash attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a92a241369"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 19 '|examine = The slime of evil.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "34a333d9d3"
+result = "ok"
+detail = "wiki revid 550429 (2011-05-18): line 8 '|slaylvl = 20'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "41cd20e0e5"
+result = "ok"
+detail = "wiki Rockslug revid 550429 (2011-05-18), line 11: |members = Yes. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d72a45f385"
+result = "ok"
+detail = "wiki Rockslug revid 550429 (2011-05-18), line 18: |always drops = None. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "6174cb60c9"
+result = "ok"
+detail = "wiki Rockslug revid 550429 (2011-05-18), section ==Locations== lines 26-28: *Fremennik Slayer Dungeon, *Lumbridge Swamp Caves, *Dorgesh-Kaan South Dungeon. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "54d86785b2"
+result = "ok"
+detail = "Wiki Rockslug revid 550429 (2011-05-18, before build 2011-05-23), line 6: '|level = 29' inside {{Infobox Monster}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rockslug-void"
+claim_hash = "55810bd667"
+result = "ok"
+detail = "Void code (not a 2011 source), data/entity/npc/monster/rock/rockslug/rockslug.npcs.toml line 12: drop_table = \"rockslug\" under [rockslug]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rockslug-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:52439-52443 [rockslug] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are stated by the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rockslug_1632-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:52451-52456 [rockslug_1632] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are stated by the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "3aaf849b90"
+result = "ok"
+detail = "Wiki Rockslug revid 550429 (2011-05-18), full raw wikitext. Every row in the claim matches a DropsLine in the source, in the same section and order, with the same quantity and rarity: Runes (lines 36-38), Ores and bars (43-49), Weapons and armour (54-55), Seeds (60-66), Other (71-82, including Coins 449 Uncommon, Rare drop table Varies Rare). No row is missing or extra. The source's 'Other' section has 11 rows and the claim lists 11. The claim's parenthetical about per-place/level/quest notes is not contradicted, as the page has no such limiting notes in the Drops section."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Dagannoth Prime: 303"
+claim = "2011 wiki Infobox Monster 'level' for Dagannoth Prime: 303"
 sources = ["wiki-dagannoth-prime"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Dagannoth Prime: Dagannoth bones x1 Always; Dagannoth hide x1 Always; Air battlestaff x1 Common; Earth battlestaff x1 Common; Water battlestaff x1 Common; Mud battlestaff x1 Rare; Battlestaff x1-3 (noted) Rare; Dragon hatchet x1 Rare; Dragon spear x1 Very rare; Rune battleaxe x1 Very rare; Air talisman x1-80 Uncommon; Earth talisman x1-80 Uncommon; Water talisman x3-146 Uncommon; Blood rune x97 Rare; Death rune x45,60,77 Uncommon; Air rune x155 Uncommon; Mud rune x32 Uncommon; Nature rune x67 Very rare; Law rune x45,74 Uncommon; Skeletal top x1 Rare; Skeletal bottoms x1 Rare; Fremennik shield x1 Uncommon; Rune sq shield x1 Rare; Rune kiteshield x1 Very rare; Farseer helm x1 Rare; Dragon med helm x1 Very rare; Coin x972-3000 Common; Pure essence x150 (noted) Uncommon; Grimy ranarr x1 Uncommon; Belladonna seed x1 Uncommon; Shield left half x1 Very rare; Lantadyme seed x1 Rare; Seers' ring x1 Rare; Rune bar x1 Rare; Court summons x1 Rare; Clue scroll (hard) x1 Rare; Silver ore x100 (noted) Very rare; Clue scroll (elite) x1 Very rare"
+claim = "The 2011 wiki Drops section for Dagannoth Prime has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Dagannoth bones x1 Always [under '100% drops']; Dagannoth hide x1 Always [under '100% drops']; Air battlestaff x1 Common [under 'Weapons']; Earth battlestaff x1 Common [under 'Weapons']; Water battlestaff x1 Common [under 'Weapons']; Mud battlestaff x1 Rare [under 'Weapons']; Battlestaff x1-3 (noted) Rare [under 'Weapons']; Dragon hatchet x1 Rare [under 'Weapons']; Dragon spear x1 Very rare [under 'Weapons']; Rune battleaxe x1 Very rare [under 'Weapons']; Air talisman x1-80 Uncommon [under 'Runes and Talismans']; Earth talisman x1-80 Uncommon [under 'Runes and Talismans']; Water talisman x3-146 Uncommon [under 'Runes and Talismans']; Blood rune x97 Rare [under 'Runes and Talismans']; Death rune x45,60,77 Uncommon [under 'Runes and Talismans']; Air rune x155 Uncommon [under 'Runes and Talismans']; Mud rune x32 Uncommon [under 'Runes and Talismans']; Nature rune x67 Very rare [under 'Runes and Talismans']; Law rune x45,74 Uncommon [under 'Runes and Talismans']; Skeletal top x1 Rare [under 'Armour']; Skeletal bottoms x1 Rare [under 'Armour']; Fremennik shield x1 Uncommon [under 'Armour']; Rune sq shield x1 Rare [under 'Armour']; Rune kiteshield x1 Very rare [under 'Armour']; Farseer helm x1 Rare [under 'Armour']; Dragon med helm x1 Very rare [under 'Armour']; Coin x972-3000 Common [under 'Others']; Pure essence x150 (noted) Uncommon [under 'Others']; Grimy ranarr x1 Uncommon [under 'Others']; Belladonna seed x1 Uncommon [under 'Others']; Shield left half x1 Very rare [under 'Others']; Lantadyme seed x1 Rare [under 'Others']; Seers' ring x1 Rare [under 'Others']; Rune bar x1 Rare [under 'Others']; Court summons x1 Rare [under 'Others']; Clue scroll (hard) x1 Rare [under 'Others']; Silver ore x100 (noted) Very rare [under 'Others']; Clue scroll (elite) x1 Very rare [under 'Others']"
 sources = ["wiki-dagannoth-prime"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "dagcave_magic_boss-op2"
 element = "npc:dagcave_magic_boss"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dagannoth-prime"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dagcave_magic_boss"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

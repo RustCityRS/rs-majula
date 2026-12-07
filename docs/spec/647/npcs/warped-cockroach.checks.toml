@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "28bfb7806e"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 7: |LP = 20"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c62759aa31"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 10: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c31d5fa7c7"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cf4486b3e2"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c76c06f339"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a0563054b2"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 14: |max hit = 15. Only the wiki value was checked here; the engine max-hit formula was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6cddff6e1a"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 15: |weakness = [[Crush]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0ff3ff112e"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 17: |examine = Dark magic has made this cockroach grow to giant size."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1a3e6ab762"
+result = "ok"
+detail = "wiki revid 560736 (2011-05-17), Infobox Monster line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "bb10c282f5"
+result = "ok"
+detail = "wiki Warped cockroach revid 560736 (2011-05-17, before build 2011-05-23), line 9: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f43b6c8c31"
+result = "ok"
+detail = "wiki Warped cockroach revid 560736 (2011-05-17), line 16: '|always drops = Bones'; line 28 under '100% drop': 'DropsLine|Name=Bones|Quantity=1|Rarity=Always'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "851c9a57c4"
+result = "ok"
+detail = "wiki Warped cockroach revid 560736 (2011-05-17, before build date 2011-05-23): line 1 '{{Infobox Monster', line 2 '|name = Warped cockroach', line 6 '|level = 1'. Matches level 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "warped_cockroach-void"
+claim_hash = "ecba2de0ce"
+result = "ok"
+detail = "Void (not a 2011 source, judged on code only): ~/src/void/data/entity/npc/monster/undead/warped/warped.npcs.toml line 6 'drop_table = \"warped_cockroach\"'. Matches drop_table=warped_cockroach."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "warped_cockroach-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:warped_cockroach (content/647/scripts/_unpack/all.npc, block [warped_cockroach], line 188495) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Mouse controls > Primary button, lists 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier but the Attack-on-attackable-character statement matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "7025be221c"
+result = "ok"
+detail = "Wiki Warped cockroach revid 560736 (2011-05-17, before build 2011-05-23) Drops section, full text read. Sections and rows match the claim in page order: '100% drop' Bones x1 Always; Weapons: Bronze arrow x5, Bronze sword x1, Shortbow x1, Staff of air x1 (all Uncommon); Armour: Bronze med helm x1, Leather gloves x1, Leather cowl x1 (all Uncommon); Runes: Fire rune x1, Air rune x3, Earth rune x1, Water rune x1, Mind rune x3-8 (all Uncommon); Other: Feather x2, Coins x40, Fishing bait x10, Thread x12, Leather x1, Copper ore x1, Tin ore x1, Mask part 1 x1 (all Uncommon). The page has no notes limiting any row by place, level or quest."
+checked = "2026-12-07"
+by = "haiku-5.5"

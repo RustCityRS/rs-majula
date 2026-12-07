@@ -1,0 +1,120 @@
+[[checks]]
+fact = "slave_rowdy-lp-conflict"
+claim_hash = "fd9c6c3f66"
+result = "unresolved"
+detail = "Sources disagree and no third source settles it. content/647/scripts/_unpack/all.npc [slave_rowdy] block line 27522: hitpoints=160 (matches alt cache 160). wiki Rowdy slave revid 550641 (2011-05-18) infobox line 7: LP = 180 (matches alt wiki 180). Both sources are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7b88cc80c5"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 7: |LP = 180. The cache conflict (hitpoints=160) is a separate fact and is not decided here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c11d7e9916"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6c22ae1df0"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4022b69904"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "de9daad70c"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1e6599455d"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 15: |max hit = 40 (approx). Formula output is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c053725f80"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 16: |weakness = Fire Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "40247c1c27"
+result = "ok"
+detail = "wiki Rowdy slave revid 550641 (2011-05-18), infobox line 19: |examine = He looks a bit aggressive. The cache desc at all.npc line 27518 says the same."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d8bfd2dc12"
+result = "ok"
+detail = "wiki Rowdy slave, revid 550641, 2011-05-18, line 8: |slaylvl = No (Infobox Monster)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "de49e836ef"
+result = "ok"
+detail = "wiki Rowdy slave, revid 550641, 2011-05-18, line 10: |members = Yes (Infobox Monster)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "919713fdf2"
+result = "ok"
+detail = "wiki Rowdy slave, revid 550641, 2011-05-18, line 17: |always drops = [[Bones]] (Infobox Monster)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4d8a8072aa"
+result = "ok"
+detail = "wiki Rowdy slave, revid 550641, 2011-05-18, lines 24-25: '==Locations==' then '*[[Desert Mining Camp]]'; line 28: [[Category:The Tourist Trap]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9222e75892"
+result = "ok"
+detail = "Wiki Rowdy slave revid 550641 (2011-05-18, before build date 2011-05-23), raw wikitext line 6: '|level      = 10' inside {{Infobox Monster}} (line 1, '|name = Rowdy slave' line 2). Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slave_rowdy-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: all.npc:27486 under [slave_rowdy] reads op2=Attack (op1=Talk-to at 27485). Wiki Game controls revid 533770, 2011-04-29, raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's 'click on a character that can be attacked' matches the primary-button default action described at raw lines 7 and 12."
+checked = "2026-12-07"
+by = "haiku-5.5"

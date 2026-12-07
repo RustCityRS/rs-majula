@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "82505c92d0"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 9: |LP = 500"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7040b7ad67"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 12: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "009be21500"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "122c836cd0"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 14: |immune to poison = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e783806f99"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 15: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9d65cb07e4"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 16: |max hit = 23"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "13ca7ec35c"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 17: |weakness = Slash/Fire spells"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "95f8d76e36"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 19: |examine = A hairy, smelly, grazing animal.|attack speed = 6}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ec826defe0"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18), line 10: |slaylvl = Not assigned"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6e784fb4a9"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18, before build 2011-05-23) line 11: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ce129e1365"
+result = "ok"
+detail = "wiki Yak revid 562230 (2011-05-18) line 18: |always drops = Bones, Yak hide, Yak hair, Raw yak meat"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "938fab8c27"
+result = "ok"
+detail = "wiki-yak (wiki Yak, revid 562230, 2011-05-18, before build 2011-05-23): line 8 '|level = 22' in {{Infobox Monster. Single source; the spec's needs-a-second-source status is not part of this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "yak-void"
+claim_hash = "d4691ace44"
+result = "ok"
+detail = "void-yak (~/src/void/data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npcs.toml, not a 2011 source): [yak] block lines 115-124 contains line 121 'immune_poison = true' and line 123 'drop_table = \"yak\"'. Code-only check, no date judgement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "yak-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: wiki Game controls, revid 533770, 2011-04-29 (before build 2011-05-23). Line 15 reads 'On a character that can be attacked, usually of a higher level: Attack.' Cache c-yak: all.npc [yak] (line 141443-141446) has op2=Attack. Claim matches both sources. Handler coverage and combat messages are not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "2767dec869"
+result = "ok"
+detail = "wiki-yak: wiki Yak, revid 562230, 2011-05-18 (before build 2011-05-23). Drops table in page order: Bones (line 25, Quantity=1 Rarity=Always), Yak-hide (line 26, Quantity=1 Rarity=Always), Hair (line 27, Quantity=1 Rarity=Always), Raw yak meat (line 28, Quantity=1 Rarity=Always). Infobox line 18 'always drops' lists the same four. Page text does not limit any row by place, level or quest. The IMPL GAP note is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

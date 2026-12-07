@@ -1,0 +1,657 @@
+[[checks]]
+fact = "ardougne_guard-level-conflict"
+claim_hash = "99ccb817f3"
+result = "alt-1"
+detail = "alt-1 (cache vislevel 20) is the only candidate the sources settle. Cache: all.npc:1254 'vislevel=20' in [ardougne_guard]. wiki-guard (revid 535855, 2011-05-18, before build 2011-05-23) has an Ardougne-specific line, 'The level 20 guards of Ardougne wield a steel mace...' (line 40). The infobox list 'level = 19, 21, 22' (line 8) is page-wide and does not name Ardougne. Caveat: the 20 wiki line and the 19/21/22 list come from the same source, so this rests on the Ardougne-specific line taking precedence over the general list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ranging_guild_guard-level-conflict"
+claim_hash = "8a6bfd213d"
+result = "unresolved"
+detail = "Cache all.npc:22694 'vislevel=37' ([ranging_guild_guard], npc name 'Guard'). wiki-guard (revid 535855, 2011-05-18) says 'Their level ranges from 19 to 22' (line 29) and infobox 'level = 19, 21, 22' (line 8). The wiki does not mention the Ranging Guild guard by name, and no other source settles 37."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ranging_guild_guard-lp-conflict"
+claim_hash = "c03e0efd1b"
+result = "unresolved"
+detail = "Cache all.npc:22720 'hitpoints=500' ([ranging_guild_guard]). wiki-guard (revid 535855, 2011-05-18) infobox 'LP = 220' (line 9) is page-wide for Guard and does not name the Ranging Guild guard. No other source settles the value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_guard1-level-conflict"
+claim_hash = "800f517d27"
+result = "unresolved"
+detail = "Cache all.npc:35709 'vislevel=37' ([death_guard1], desc 'A Burthorpe Castle guard.'). wiki-guard (revid 535855, 2011-05-18) says 'Their level ranges from 19 to 22' (line 29) and infobox 'level = 19, 21, 22' (line 8). The wiki page does not mention Burthorpe Castle guards, so the wiki's general statement and the cache value conflict with no source settling it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_guard2-level-conflict"
+claim_hash = "b242119550"
+result = "unresolved"
+detail = "Cache all.npc:35765 'vislevel=37' ([death_guard2]). wiki-guard (revid 535855, 2011-05-18) says 'Their level ranges from 19 to 22' (line 29) and infobox 'level = 19, 21, 22' (line 8). The wiki does not name Burthorpe Castle guards; no other source settles 37."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_guard2-lp-conflict"
+claim_hash = "f75c1bada6"
+result = "unresolved"
+detail = "Cache all.npc:35790 'hitpoints=400' ([death_guard2]). wiki-guard (revid 535855, 2011-05-18) infobox 'LP = 220' (line 9) is page-wide for Guard and does not name death_guard2. No other source settles the value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_1-level-conflict"
+claim_hash = "94f637319d"
+result = "unresolved"
+detail = "Cache all.npc:128348 'vislevel=45' ([tourtrap_qip_desert_mining_guard_1]). wiki-guard (revid 535855, 2011-05-18) says 'Their level ranges from 19 to 22' (line 29) and infobox 'level = 19, 21, 22' (line 8). The wiki does not name the desert mining guards; no other source settles 45."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_1-lp-conflict"
+claim_hash = "2c6728bddc"
+result = "unresolved"
+detail = "Cache all.npc:128376 'hitpoints=600' ([tourtrap_qip_desert_mining_guard_1]). wiki-guard (revid 535855, 2011-05-18) infobox 'LP = 220' (line 9) is page-wide for Guard and does not name this npc. No other source settles the value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_6-level-conflict"
+claim_hash = "47239bce38"
+result = "unresolved"
+detail = "Cache all.npc:128546 'vislevel=45' ([tourtrap_qip_desert_mining_guard_6]). wiki-guard (revid 535855, 2011-05-18) says 'Their level ranges from 19 to 22' (line 29) and infobox 'level = 19, 21, 22' (line 8). The wiki does not name the desert mining guards; no other source settles 45."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_6-lp-conflict"
+claim_hash = "aff419413d"
+result = "unresolved"
+detail = "Cache all.npc:128576 'hitpoints=600' ([tourtrap_qip_desert_mining_guard_6]). wiki-guard (revid 535855, 2011-05-18) infobox 'LP = 220' (line 9) is page-wide for Guard and does not name this npc. No other source settles the value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_1-level-conflict"
+claim_hash = "cd47671389"
+result = "unresolved"
+detail = "cache all.npc:128602 [tourtrap_qip_desert_mining_guard_still_1] vislevel=45. wiki Guard revid 535855 (2011-05-18) infobox line 8 '|level = 19, 21, 22' and line 29 'level ranges from 19 to 22' describe Guards in general. The revid 535855 text has no match for 'desert', 'mining', 'tourtrap' or 'rowdy', so it does not cover this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_1-lp-conflict"
+claim_hash = "e56f886019"
+result = "unresolved"
+detail = "cache all.npc:128629 [tourtrap_qip_desert_mining_guard_still_1] hitpoints=600. wiki Guard revid 535855 (2011-05-18) infobox line 9 '|LP = 220' is the generic Guard page and does not name this NPC (no 'desert', 'mining' or 'tourtrap' match in the revid 535855 text). No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_2-level-conflict"
+claim_hash = "86de373e96"
+result = "unresolved"
+detail = "cache all.npc:128654 [tourtrap_qip_desert_mining_guard_still_2] vislevel=45. wiki Guard revid 535855 (2011-05-18) lists levels 19, 21, 22 for Guards in general and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_2-lp-conflict"
+claim_hash = "82e2eea05c"
+result = "unresolved"
+detail = "cache all.npc:128683 [tourtrap_qip_desert_mining_guard_still_2] hitpoints=600. wiki Guard revid 535855 (2011-05-18) '|LP = 220' is the generic Guard page and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_3-level-conflict"
+claim_hash = "d53d59f857"
+result = "unresolved"
+detail = "cache all.npc:128708 [tourtrap_qip_desert_mining_guard_still_3] vislevel=45. wiki Guard revid 535855 (2011-05-18) lists levels 19, 21, 22 for Guards in general and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_3-lp-conflict"
+claim_hash = "d07e7ce902"
+result = "unresolved"
+detail = "cache all.npc:128738 [tourtrap_qip_desert_mining_guard_still_3] hitpoints=600. wiki Guard revid 535855 (2011-05-18) '|LP = 220' is the generic Guard page and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_rowdy_desert_mining_guard_1-level-conflict"
+claim_hash = "1f8cf42102"
+result = "unresolved"
+detail = "cache all.npc:128763 [tourtrap_qip_rowdy_desert_mining_guard_1] vislevel=45. wiki Guard revid 535855 (2011-05-18) lists levels 19, 21, 22 for Guards in general and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_rowdy_desert_mining_guard_1-lp-conflict"
+claim_hash = "b8f6af096d"
+result = "unresolved"
+detail = "cache all.npc:128790 [tourtrap_qip_rowdy_desert_mining_guard_1] hitpoints=600. wiki Guard revid 535855 (2011-05-18) '|LP = 220' is the generic Guard page and does not mention this NPC. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9dd67e03c4"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18, before build 2011-05-23) infobox line 9 '|LP = 220'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "50d12cd957"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 13: |aggressive = If you steal from a stall in [[East Ardougne]]. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "da03852a2a"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 14: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "281013763f"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 15: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9daddd28cc"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 16: |attack style = Melee, Ranged"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a956674fe8"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), lines 18-20: |max hit = *34 (level 19, 20, and 21) / *40 (level 22 longbow) / *45 (level 22 crossbow). Matches the claim. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4be31d3e28"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 21: |weakness = Stab"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5e64497532"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 17: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "af5e0eccc6"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 23: |examine = Varies, refer below."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "01347a6561"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 10: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "07e648ba53"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), line 12: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b903e2dc2b"
+result = "ok"
+detail = "wiki Guard revid 535855 (2011-05-18), infobox line 22: '|always drops = [[Bones]]'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bf4994dcb3"
+result = "ok"
+detail = "Wiki Guard revid 535855 (2011-05-18) infobox line 8: '|level = 19, 21, 22'. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [guard1] line 400: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ardougne_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [ardougne_guard] line 1252: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannonguard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [mcannonguard] line 7690: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [edge_guard1] line 10429: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [edge_guard2] line 10480: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [edge_guard3] line 10531: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [edge_guard4] line 10582: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ranging_guild_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [ranging_guild_guard] line 22693: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_guard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [death_guard1] line 35708: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_guard2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [death_guard2] line 35764: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_2699-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 76938 [guard_2699]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_2700-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 76969 [guard_2700]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_2701-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 76994 [guard_2701]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_2702-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 77023 [guard_2702]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_2703-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 77051 [guard_2703]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3228-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 88864 [guard_3228]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3229-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 88911 [guard_3229]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3230-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 88961 [guard_3230]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3231-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 89008 [guard_3231]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3232-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 89056 [guard_3232]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3233-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:89104 [guard_3233] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_3241-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:89417 [guard_3241] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:93554 [edge_guard5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "edge_guard6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:93604 [edge_guard6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannonguard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:110441 [mcannonguard1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannonguard2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:110469 [mcannonguard2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannonguard3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:110497 [mcannonguard3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannonguard4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:110525 [mcannonguard4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_1_postquest-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112219 [dttd_ham_guard_1_postquest] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_2_postquest-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112259 [dttd_ham_guard_2_postquest] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_3_postquest-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112298 [dttd_ham_guard_3_postquest] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_4_postquest-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112337 [dttd_ham_guard_4_postquest] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_5_postquest-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112376 [dttd_ham_guard_5_postquest] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dttd_ham_guard_mill-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:112937 [dttd_ham_guard_mill] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128346 [tourtrap_qip_desert_mining_guard_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128400 [tourtrap_qip_desert_mining_guard_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128434 [tourtrap_qip_desert_mining_guard_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128469 [tourtrap_qip_desert_mining_guard_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128505 [tourtrap_qip_desert_mining_guard_5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:128544 [tourtrap_qip_desert_mining_guard_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:tourtrap_qip_desert_mining_guard_still_1, all.npc block at line 128597: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:tourtrap_qip_desert_mining_guard_still_2, all.npc block at line 128649: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_desert_mining_guard_still_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:tourtrap_qip_desert_mining_guard_still_3, all.npc block at line 128703: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tourtrap_qip_rowdy_desert_mining_guard_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:tourtrap_qip_rowdy_desert_mining_guard_1, all.npc block at line 128758: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dorgesh_guard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:dorgesh_guard1, all.npc line 146746: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dorgesh_guard2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:dorgesh_guard2, all.npc line 146764: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_varrock_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:fai_varrock_guard, all.npc line 149269: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_varrock_guard_captain-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:fai_varrock_guard_captain, all.npc line 149286: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zemo_fai_varrock_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): '*On a character that can be attacked, usually of a higher level: Attack.'; cache npc:zemo_fai_varrock_guard, all.npc line 192548: op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-guard1"
+claim_hash = "f68459d60e"
+result = "ok"
+detail = "Source wiki-guard, revid 535855, dated 2011-05-18 (before build 2011-05-23), full wikitext read. Every row matches in section and page order: Bones x1 Always under '100% drop' (line 55); seeds under 'Seeds (Members only)' (lines 60-66: Potato 4-6 Common, Onion 4 Common, Cabbage 4 Common, Tomato 3-4 Common, Sweetcorn 3 Uncommon, Strawberry 1-4 Rare, Watermelon 2 Very rare); 'Runes and talismans' (lines 71-78: Air 6 Uncommon, Earth 3,6 Common, Fire 2 Common, Blood 1,3,4 Rare, Nature 1 Rare, Chaos 1 Rare, Body talisman 1 Common, Law talisman 1 Rare); 'Weapons' (lines 83-85: Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare); 'Ammunition' (lines 90-93: Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon); 'Herbs (Members only)' (line 98: Grimy guam 1 Uncommon); 'Other' (lines 108-116: Grain 1 Rare, Coins 1,3,4,8,10,13,17,25,30,32,667 Common, Iron ore 1 Rare, Level 2 Clue scroll 1 Rare, Grapes 3 Common, Hammer 1 Uncommon, Iron platebody 1 Rare, Steel bar 1 Rare, Ancient effigy 1 Very rare). Numbers checked: all quantities in the claim (1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 17, 25, 30, 32, 667, and the ranges 4-6, 3-4, 1-4, 2-12) appear unchanged in the source. Charm rows are omitted from the claim as stated. The source has an extra gemw=54 on Chaos rune and gemw/Image parameters on some rows; these do not affect the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-death_guard1"
+claim_hash = "f68459d60e"
+result = "ok"
+detail = "Source wiki-guard, revid 535855, dated 2011-05-18 (before build 2011-05-23), full wikitext read. Every row matches in section and page order: Bones x1 Always under '100% drop' (line 55); seeds under 'Seeds (Members only)' (lines 60-66: Potato 4-6 Common, Onion 4 Common, Cabbage 4 Common, Tomato 3-4 Common, Sweetcorn 3 Uncommon, Strawberry 1-4 Rare, Watermelon 2 Very rare); 'Runes and talismans' (lines 71-78: Air 6 Uncommon, Earth 3,6 Common, Fire 2 Common, Blood 1,3,4 Rare, Nature 1 Rare, Chaos 1 Rare, Body talisman 1 Common, Law talisman 1 Rare); 'Weapons' (lines 83-85: Iron dagger 1 Common, Steel warhammer 1 Rare, Iron sword 1 Rare); 'Ammunition' (lines 90-93: Bronze arrow 1,2,5 Uncommon, Iron arrow 1,2 Common, Iron bolts 2-12 Common, Steel arrow 1,5,10,11 Uncommon); 'Herbs (Members only)' (line 98: Grimy guam 1 Uncommon); 'Other' (lines 108-116: Grain 1 Rare, Coins 1,3,4,8,10,13,17,25,30,32,667 Common, Iron ore 1 Rare, Level 2 Clue scroll 1 Rare, Grapes 3 Common, Hammer 1 Uncommon, Iron platebody 1 Rare, Steel bar 1 Rare, Ancient effigy 1 Very rare). Numbers checked: all quantities in the claim (1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 17, 25, 30, 32, 667, and the ranges 4-6, 3-4, 1-4, 2-12) appear unchanged in the source. Charm rows are omitted from the claim as stated. The source has an extra gemw=54 on Chaos rune and gemw/Image parameters on some rows; these do not affect the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "guard:drops-guard1"

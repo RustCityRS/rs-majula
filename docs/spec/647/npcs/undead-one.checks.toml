@@ -1,0 +1,224 @@
+[[checks]]
+fact = "zqskeleton_armed-level-conflict"
+claim_hash = "74d55f4c3b"
+result = "unresolved"
+detail = "cache all.npc:16634 [zqskeleton_armed] has vislevel=61, which supports the cache alternative. wiki-undead-one revid 559633 (2010-12-11, before build date) line 6 says '|level = 68, 73' and line 11 says 'Yes (only level 73)', but the page lists two levels without assigning either to zqskeleton_armed. The cache and wiki disagree and no other listed source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed-lp-conflict"
+claim_hash = "b366aefc1c"
+result = "unresolved"
+detail = "cache all.npc:16743-16769 [zqzombie_armed] has no hitpoints= line (only vislevel=73), so the cache block does not show 590. wiki-undead-one revid 559633 (2010-12-11) line 7 says '|LP = 470, 600' without assigning either value to a variant. Neither source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqskeleton_armed2-level-conflict"
+claim_hash = "2c8240ba9e"
+result = "unresolved"
+detail = "cache all.npc:137090-137117 [zqskeleton_armed2] has vislevel=61, which supports the cache alternative. The block's trailing comment says it is a void-634 clone of 289's zqskeleton_armed, so it is not an independent 2011 cache entry. wiki-undead-one revid 559633 (2010-12-11) line 6 says '|level = 68, 73' with no variant assignment. The two sources disagree and nothing else in the list settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed2-lp-conflict"
+claim_hash = "7aed5a7c1f"
+result = "unresolved"
+detail = "cache all.npc:137245-137271 [zqzombie_armed2] has no hitpoints= line (only vislevel=73), so the cache block does not show 590. wiki-undead-one revid 559633 (2010-12-11) line 7 says '|LP = 470, 600' without assigning either value to a variant. Neither source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed3-lp-conflict"
+claim_hash = "31d2972c1e"
+result = "unresolved"
+detail = "cache all.npc:137298-137324 [zqzombie_armed3] has no hitpoints= line (only vislevel=73), so the cache block does not show 590. wiki-undead-one revid 559633 (2010-12-11) line 7 says '|LP = 470, 600' without assigning either value to a variant. Neither source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b4ca29cbd8"
+result = "ok"
+detail = "wiki-undead-one revid 559633 (2010-12-11) line 7: '|LP = 470, 600'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "82b103d51d"
+result = "ok"
+detail = "wiki-undead-one revid 559633 (2010-12-11) line 11: '|aggressive = Yes (only level 73)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2bec4cca67"
+result = "ok"
+detail = "wiki-undead-one revid 559633 (2010-12-11) line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "423278f38d"
+result = "ok"
+detail = "wiki-undead-one revid 559633 (2010-12-11) line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8209648196"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 14: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ed5a4850c2"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 16: '|max hit = 77 (approx) (68), 84 (73)'; line 6: '|level = 68, 73'. Formula not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "bfb7af1424"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 17: '|weakness = [[Salve amulet (unenchanted)|Salve Amulet]] [[Salve Amulet|(e)]], [[Crumble Undead]]', which renders as Salve Amulet (e), Crumble Undead."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8c71b27027"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 15: '|attack speed = 10'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a6cd7564eb"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 19: '|examine = The animated dead; a minion of [[Rashiliya]].', which renders as 'The animated dead; a minion of Rashiliya.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6d898e9a48"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 8: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "32f23b2175"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ea503f3cee"
+result = "ok"
+detail = "wiki Undead one revid 559633 (2010-12-11), line 18: '|always drops = Nothing'; line 24 text: 'They do not drop anything'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3fc3a3bc6d"
+result = "ok"
+detail = "wiki Undead one, revid 559633, dated 2010-12-11 (before build 2011-05-23). Infobox line 6 reads '|level = 68, 73', matching the claim exactly. This is the only source for the value; the fact's second-source requirement is not met, but the cited source says exactly the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqskeleton_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:16586 ([zqskeleton_unarmed]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqskeleton_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:16637 ([zqskeleton_armed]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_unarmed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:16695 ([zqzombie_unarmed]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:16746 ([zqzombie_armed]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqskeleton_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137044 ([zqskeleton_unarmed2]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqskeleton_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137093 ([zqskeleton_armed2]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_unarmed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137150 ([zqzombie_unarmed2]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_unarmed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137199 ([zqzombie_unarmed3]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137248 ([zqzombie_armed2]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zqzombie_armed3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137301 ([zqzombie_armed3]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"

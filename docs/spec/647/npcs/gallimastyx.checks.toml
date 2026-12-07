@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a21cb135cf"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 7: |LP = 420"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2df6a7c1f8"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "89ed98929c"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b90c31804d"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 13: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "12d4fcebfa"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 14: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ea3f6ceb5e"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 18: |max hit = 21}}. Only the wiki value was checked; the note says our computed max hit from [proc,npc_melee_maxhit] was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "21750f99a2"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 15: |weakness = Stab"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c52a708a49"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 17: |examine = A big, slow creature with a tough leathery hide. (Tier 7)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "87b54093c9"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), line 8: |slaylvl = Not assigned"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4bfcd25710"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), infobox line 10: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "08bccbca8a"
+result = "ok"
+detail = "wiki Gallimastyx revid 533750 (2011-05-20), infobox line 16: '|always drops = Big Bones'. Drops section line 35 lists 'Big bones', Quantity=1, Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "29da98b5ab"
+result = "ok"
+detail = "Wiki Gallimastyx revid 533750 (2011-05-20, before build 2011-05-23), raw line 6: '|level = 16' inside {{Infobox Monster}}. The claim matches. Note: the cache block [rand_huntable_npc_7] at all.npc:241909 has vislevel=18; that is a different field and is not judged by this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_huntable_npc_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:241903-241905 ([rand_huntable_npc_7], name=Gallimastyx) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build (cache is current 647 content, no date check needed)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "917f7014bf"
+result = "ok"
+detail = "Wiki Gallimastyx revid 533750 (2011-05-20), Drops section. Under '===100% drops===': {{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}} (line 35). Under '===Hides===': {{DropsLine|Name=Gallimastyx hide|Quantity=1|Rarity=Common}} (line 40). Page order and headings match the claim. Date is before the 2011-05-23 build. Implementation gap noted in the spec (no drop script) is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"

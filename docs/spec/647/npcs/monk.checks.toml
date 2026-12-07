@@ -1,0 +1,159 @@
+[[checks]]
+fact = "monk_ardougne-level-conflict"
+claim_hash = "f32aabaf33"
+result = "unresolved"
+detail = "Conflict: cache npc:monk_ardougne vislevel=3 (content/647/scripts/_unpack/all.npc line 9989) vs wiki Monk revid 543949 (2011-05-22) infobox |level = 5 (line 7). The wiki trivia (line 37) gives 5 combat for first-floor monastery monks, which is a different group from the claim's monk_ardougne. The cache file's comment at line 10019 cites an OSRS dump, but that is not one of the cited sources, so nothing else settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "monk_ardougne-lp-conflict"
+claim_hash = "018d6b5dac"
+result = "unresolved"
+detail = "Conflict: cache npc:monk_ardougne hitpoints=50 (content/647/scripts/_unpack/all.npc line 10013) vs wiki Monk revid 543949 (2011-05-22) infobox |LP = 150 (line 8). The wiki's healing trivia (line 38) does not give a maximum LP. No other source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "41343e1352"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 8: '|LP = 150'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0e0f680cfd"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 12: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "72a3941302"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "122abb295e"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 14: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e2e511f16f"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 15: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "bfda30f925"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 17: '|max hit = 15 (approx)'. The source states the claim exactly; the note about our max-hit formula is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "115d36d673"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22), infobox line 18: '|weakness = Stab, Ranged.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e5d49af65c"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22) line 16: '|attack speed = Same as the normal punch attack speed'. Same wording as the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "935b0d48a1"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22) line 20: '|examine = A holy man.' (line 22 caption also reads 'A holy man.')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e065504ab2"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22) line 9: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e2bca16cbf"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22) line 11: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e60a51035c"
+result = "ok"
+detail = "wiki Monk revid 543949 (2011-05-22) line 19: '|always drops = [[Bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6307fb9caa"
+result = "ok"
+detail = "wiki Monk revid 543949, dated 2011-05-22 (before build 2011-05-23), raw wikitext line 7 inside {{Infobox Monster}} (name = Monk at line 3): '|level = 5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "entrana_monk-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc [entrana_monk] line 8199: op2=Attack (op1=Talk-to at line 8198). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "monk_ardougne-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc [monk_ardougne] line 9988: op2=Attack (op1=Talk-to at line 9987). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "monk-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc [monk] line 26729: op2=Attack (op1=Talk-to at line 26728). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "icemt_monk-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc [icemt_monk] line 184823: op2=Attack (op1=Talk-to at line 184822). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "393ad31729"
+result = "ok"
+detail = "Wiki Monk revid 543949, 2011-05-22, Drops section line 32: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} is the only row in the DropsTableHead table (lines 31-33). Infobox line 19 also reads 'always drops = Bones'. Predates build 2011-05-23. Claim 'Bones x1 Always' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"

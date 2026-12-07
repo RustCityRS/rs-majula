@@ -1,0 +1,127 @@
+[[checks]]
+fact = "mmsnailpoint_swamp-lp-conflict"
+claim_hash = "e711f50abc"
+result = "unresolved"
+detail = "cache npc:mmsnailpoint_swamp, content/647/scripts/_unpack/all.npc line 41517: hitpoints=130. wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 7: |LP = 80, 90. The two cited sources disagree and no cited source settles it beyond them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "bf42e41f56"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 7: |LP = 80, 90. The cache value (hitpoints=130) conflicts with this and is handled by mmsnailpoint_swamp-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "fc0f23b23d"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "38aa67bd46"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f7edb5054a"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 13: |immune to poison = No (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4fe905038d"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 14: |attack style = [[Ranged]] (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5167277642"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 15: |max hit = 20 (approx). Our computed max hit was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "956a2813f7"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 16: |weakness = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "22072823b1"
+result = "ok"
+detail = "wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23), line 18: |examine = A marsh coloured blamish snail, these types are said to spit acid."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c559b1e417"
+result = "ok"
+detail = "wiki Myre Blamish Snail revid 544601 (2011-04-12), line 8: '|slaylvl = 1'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "43783526d0"
+result = "ok"
+detail = "wiki Myre Blamish Snail revid 544601 (2011-04-12), line 10: '|members = Yes'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "29e6ac0ba4"
+result = "ok"
+detail = "wiki Myre Blamish Snail revid 544601 (2011-04-12), line 17: '|always drops = Thin snail, Blamish myre shell'; line 24: 'drops two items upon its death; a Blamish myre shell and a Thin snail'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "4b596b7242"
+result = "ok"
+detail = "Wiki Myre Blamish Snail revid 544601 (2011-04-12, before build 2011-05-23): '|level = 9, 10' (line 6). Same revid: '|name = Myre Blamish Snail' (line 2) and '|always drops = Thin snail, Blamish myre shell' (line 17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mmsnailround_swamp-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls, revid 533770, 2011-04-29 (before build 2011-05-23): Primary button examples, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier, which does not change the click mapping. Cache npc:mmsnailround_swamp (all.npc line 41244): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mmsnailpoint_swamp-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls, revid 533770, 2011-04-29 (before build 2011-05-23): Primary button examples, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier, which does not change the click mapping. Cache npc:mmsnailpoint_swamp (all.npc line 41496): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "2a1c5bba15"
+result = "ok"
+detail = "Wiki Myre Blamish Snail, revid 544601, 2011-04-12 (before build 2011-05-23). Full text lines 29-34: under '===100% Drops===' the table has {{DropsLine|Name=Thin snail|Quantity=1|Rarity=Always}} (line 32) then {{DropsLine|Name=Blamish myre shell|Quantity=1|Rarity=Always}} (line 33). No note on the page limits either row. Matches the claimed rows, order and section. The IMPL GAP note (no drop script) is not a wiki claim and was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"

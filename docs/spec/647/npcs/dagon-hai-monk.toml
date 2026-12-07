@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-dsd_dagonhai_monk2"
 kind = "cache"
 ref = "npc:dsd_dagonhai_monk2"
@@ -48,7 +41,7 @@ ref = "npc:dsd_dagonhai_monk3"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Dagon'hai Monk: 97"
+claim = "2011 wiki Infobox Monster 'level' for Dagon'hai Monk: 97"
 sources = ["wiki-dagon-hai-monk"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -177,7 +170,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Dagon'hai Monk: Earth rune x10, 18, or 36 Common; Air rune x10 or 36 Common; Body rune x10 or 36 Common; Fire rune x10 or 36 Common; Mind rune x10, 18, or 36 Common; Nature rune x4 Uncommon; Chaos rune x4 Uncommon; Law rune x3 Uncommon; Cosmic rune x2 Uncommon; Blood rune x2 Uncommon; Fire talisman x1 Uncommon; Wizard hat (black) x1 Uncommon; Black robe x1 Uncommon; Dagon'hai robe bottom x1 Rare; Dagon'hai robe top x1 Rare; Dagon'hai hat x1 Rare; Staff x1 Uncommon; Rune dagger x1 Uncommon; Coins x1, 2, or 4 Common"
+claim = "The 2011 wiki Drops section for Dagon'hai Monk has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Earth rune x10, 18, or 36 Common [under 'Runes and talismans']; Air rune x10 or 36 Common [under 'Runes and talismans']; Body rune x10 or 36 Common [under 'Runes and talismans']; Fire rune x10 or 36 Common [under 'Runes and talismans']; Mind rune x10, 18, or 36 Common [under 'Runes and talismans']; Nature rune x4 Uncommon [under 'Runes and talismans']; Chaos rune x4 Uncommon [under 'Runes and talismans']; Law rune x3 Uncommon [under 'Runes and talismans']; Cosmic rune x2 Uncommon [under 'Runes and talismans']; Blood rune x2 Uncommon [under 'Runes and talismans']; Fire talisman x1 Uncommon [under 'Runes and talismans']; Wizard hat (black) x1 Uncommon [under 'Armour and weapons']; Black robe x1 Uncommon [under 'Armour and weapons']; Dagon'hai robe bottom x1 Rare [under 'Armour and weapons']; Dagon'hai robe top x1 Rare [under 'Armour and weapons']; Dagon'hai hat x1 Rare [under 'Armour and weapons']; Staff x1 Uncommon [under 'Armour and weapons']; Rune dagger x1 Uncommon [under 'Armour and weapons']; Coins x1, 2, or 4 Common [under 'Other']"
 sources = ["wiki-dagon-hai-monk"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -231,31 +224,28 @@ status = "settled"
 id = "dsd_dagonhai_monk1-op2"
 element = "npc:dsd_dagonhai_monk1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dagon-hai-monk"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dsd_dagonhai_monk1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "dsd_dagonhai_monk2-op2"
 element = "npc:dsd_dagonhai_monk2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dagon-hai-monk"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dsd_dagonhai_monk2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "dsd_dagonhai_monk3-op2"
 element = "npc:dsd_dagonhai_monk3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dagon-hai-monk"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dsd_dagonhai_monk3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

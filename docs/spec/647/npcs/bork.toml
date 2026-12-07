@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-dsd_bork"
 kind = "cache"
 ref = "npc:dsd_bork"
@@ -43,7 +36,7 @@ ref = "npc:dsd_bork"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Bork: 267"
+claim = "2011 wiki Infobox Monster 'level' for Bork: 267"
 sources = ["wiki-bork"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Bork: Big bones x1 Always; Coins x2,000-10,000 Always; Blue charm x5 Always; Crimson charm x7 Always; Green charm x2 Always; Uncut ruby x1 Always; Uncut emerald x1 Always; Uncut sapphire x1 Always; Femur bone x1 Common; Clue scrollClue scroll (hard) x1 Rare; Starved Ancient Effigy x1 Rare; Rare drop table xVaries Rare; Clue scrollClue scroll (elite) x1 Very rare; Gold Charm x10 Very rare; Rune kiteshield x1 Very rare; Rune med helm x1 Very rare"
+claim = "The 2011 wiki Drops section for Bork has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Always [under '100% drops']; Coins x2,000-10,000 Always [under '100% drops']; Blue charm x5 Always [under '100% drops']; Crimson charm x7 Always [under '100% drops']; Green charm x2 Always [under '100% drops']; Uncut ruby x1 Always [under '100% drops']; Uncut emerald x1 Always [under '100% drops']; Uncut sapphire x1 Always [under '100% drops']; Femur bone x1 Common (wiki note: Note that you may only receive the femur bone during the [[Fur 'n' Seek/Wish list) [under 'Other drops']; Clue scrollClue scroll (hard) x1 Rare [under 'Other drops']; Starved Ancient Effigy x1 Rare [under 'Other drops']; Rare drop table xVaries Rare [under 'Other drops']; Clue scrollClue scroll (elite) x1 Very rare [under 'Other drops']; Gold Charm x10 Very rare [under 'Other drops']; Rune kiteshield x1 Very rare [under 'Other drops']; Rune med helm x1 Very rare [under 'Other drops']"
 sources = ["wiki-bork"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -230,20 +223,18 @@ status = "settled"
 id = "dsd_bork_cutscene_only-op2"
 element = "npc:dsd_bork_cutscene_only"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bork"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dsd_bork_cutscene_only"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "dsd_bork-op2"
 element = "npc:dsd_bork"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bork"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dsd_bork"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -24,7 +24,7 @@ ref = "npc:trail_hard"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Zamorak wizard: 65"
+claim = "2011 wiki Infobox Monster 'level' for Zamorak wizard: 65"
 sources = ["wiki-zamorak-wizard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -153,7 +153,7 @@ sources = []
 [[facts]]
 id = "drops-trail_hard"
 section = "drops"
-claim = "2011 wiki drop list for Zamorak wizard: Bones x1 Always; Air battlestaff x1 Uncommon; Earth battlestaff x1 Uncommon; Fire battlestaff x1 Uncommon; Water battlestaff x1 Uncommon; Zamorak robe (bottom) x1 Uncommon; Zamorak robe (top) x1 Uncommon; Air rune x60, 189, 192 Common; Blood rune x8 Uncommon; Cosmic rune x25 Uncommon; Death rune x45 Uncommon; Earth rune x79, 86, 107 Common; Fire rune x51, 180, 189 Common; Law rune x9 Uncommon; Nature rune x12, 28 Uncommon; Water rune x86, 107, 146 Common; Coins x77, 89, 240 Common"
+claim = "The 2011 wiki Drops section for Zamorak wizard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Air battlestaff x1 Uncommon [under 'Weapons/Armour']; Earth battlestaff x1 Uncommon [under 'Weapons/Armour']; Fire battlestaff x1 Uncommon [under 'Weapons/Armour']; Water battlestaff x1 Uncommon [under 'Weapons/Armour']; Zamorak robe (bottom) x1 Uncommon [under 'Weapons/Armour']; Zamorak robe (top) x1 Uncommon [under 'Weapons/Armour']; Air rune x60, 189, 192 Common [under 'Runes']; Blood rune x8 Uncommon [under 'Runes']; Cosmic rune x25 Uncommon [under 'Runes']; Death rune x45 Uncommon [under 'Runes']; Earth rune x79, 86, 107 Common [under 'Runes']; Fire rune x51, 180, 189 Common [under 'Runes']; Law rune x9 Uncommon [under 'Runes']; Nature rune x12, 28 Uncommon [under 'Runes']; Water rune x86, 107, 146 Common [under 'Runes']; Coins x77, 89, 240 Common [under 'Other']"
 sources = ["wiki-zamorak-wizard"]
 status = "single"
 impl = "content/647/scripts/minigames/game_trail/scripts/hard/zamorak_wizard.rs2:39"
@@ -214,12 +214,12 @@ status = "settled"
 id = "trail_hard-op2"
 element = "npc:trail_hard"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-zamorak-wizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,trail_hard]; approach [apnpc2,trail_hard] at content/647/scripts/minigames/game_trail/scripts/hard/zamorak_wizard.rs2:8"
+outcome = "unknown"
+status = "unknown"
+note = "cache op2=Attack; our handler [opnpc2,trail_hard]; approach [apnpc2,trail_hard] at content/647/scripts/minigames/game_trail/scripts/hard/zamorak_wizard.rs2:8; own handler; the 2011 wiki has a monster page (wiki-zamorak-wizard) but no text on this click"
 needs = "a dated 2011 recording of the attack click"
 impl = "content/647/scripts/minigames/game_trail/scripts/hard/zamorak_wizard.rs2:1"
+sources = []
 
 [[interactions]]
 id = "trail_hard-op2-b1"

@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d56b68727d"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 9: '|LP = 450'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "50e9641508"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 12: '|aggressive = Yes, when awoken.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4a49c3b3a6"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 13: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "27bd3fbf2b"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 14: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "261d25a5ac"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 15: '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3746507a24"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 17: '|max hit = 70 (approx)'. Comparison with the code's computed max hit was not made here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e89fa0e9dc"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 18: '|weakness = [[Crush]] attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "dad3a7e696"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), line 16: '|attack speed = 6'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3ddd3b2f60"
+result = "ok"
+detail = "wiki Ork statue, revid 546203 (2011-05-16), lines 20-21: '|examine = * Dead stone defending a dead throne room.' followed by '* Forever standing guard.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "74f0141522"
+result = "ok"
+detail = "wiki Ork statue revid 546203 (2011-05-16), infobox line 10: '|slaylvl = no'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "671f24993d"
+result = "ok"
+detail = "wiki Ork statue revid 546203 (2011-05-16), infobox line 11: '|members = Yes'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4e4aa45860"
+result = "ok"
+detail = "wiki Ork statue revid 546203 (2011-05-16), infobox line 19: '|always drops = Nothing'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a1436e796a"
+result = "ok"
+detail = "Wiki Ork statue revid 546203 (2011-05-16), Infobox Monster line 8: '|level = 63'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chosen_ork_statue-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:172548-172551, [chosen_ork_statue] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), 'Primary button' section line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim and predate the build date. The claim does not cover combat styles or combat messages, which the note marks as unsourced."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "27e32a5188"
+result = "ok"
+detail = "Wiki Ork statue revid 546203 (2011-05-16, before build date 2011-05-23). Full wikitext matches all 53 rows in page order: Weapons and armour (15 rows, lines 35-49), Ore and bars (7 rows, lines 54-60), Runes and Talismans (7 rows, lines 65-71), Gems (9 rows, lines 76-84), Other drops (7 rows, lines 89-94). Names, quantities and rarities match, including Rune arrow with no rarity and both Coins rows. The page has no notes that limit any row. Code note: no drop script exists for this npc, so only the default death_drop runs; that is an implementation gap, not a source conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-luc2_elite_dark_ranger_pray_melee"
 kind = "cache"
 ref = "npc:luc2_elite_dark_ranger_pray_melee"
@@ -58,7 +51,7 @@ ref = "npc:luc2_elite_dark_ranger_pray_magic"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Elite Dark Ranger: 79"
+claim = "2011 wiki Infobox Monster 'level' for Elite Dark Ranger: 79"
 sources = ["wiki-elite-dark-ranger"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -186,7 +179,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Elite Dark Ranger: Mithril bolts x ; Adamant bolts x3 ; Steel arrow x ; Mithril arrow x ; Black dart x3-4 ; Black kiteshield x1 ; Black d'hide body x1 ; Black d'hide chaps x1 ; Black d'hide vambraces x1 ; Apple pie x3 ; Mushroom & onion x1 ; Uncut sapphire x1 ; Ruby bolt tips x1-5 ; Crossbow string x3 (noted) ; Bow string x1 (noted) ; Black dragonhide x1 ; Clue scroll (medium) x1 "
+claim = "The 2011 wiki Drops section for Elite Dark Ranger has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Mithril bolts x (no rarity given) [under 'Weapons, Armour, and Ammunition']; Adamant bolts x3 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Steel arrow x (no rarity given) [under 'Weapons, Armour, and Ammunition']; Mithril arrow x (no rarity given) [under 'Weapons, Armour, and Ammunition']; Black dart x3-4 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Black kiteshield x1 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Black d'hide body x1 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Black d'hide chaps x1 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Black d'hide vambraces x1 (no rarity given) [under 'Weapons, Armour, and Ammunition']; Apple pie x3 (no rarity given) [under 'Food']; Mushroom & onion x1 (no rarity given) [under 'Food']; Uncut sapphire x1 (no rarity given) [under 'Other']; Ruby bolt tips x1-5 (no rarity given) [under 'Other']; Crossbow string x3 (noted) (no rarity given) [under 'Other']; Bow string x1 (noted) (no rarity given) [under 'Other']; Black dragonhide x1 (no rarity given) [under 'Other']; Clue scroll (medium) x1 (no rarity given) [under 'Other']. The Charms rows are the template {{Charm:Elite Dark Ranger}}, not expanded on the page, so not listed"
 sources = ["wiki-elite-dark-ranger"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -254,42 +247,38 @@ status = "settled"
 id = "luc2_elite_dark_ranger_pray_none-op2"
 element = "npc:luc2_elite_dark_ranger_pray_none"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-dark-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_elite_dark_ranger_pray_none"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_elite_dark_ranger_pray_melee-op2"
 element = "npc:luc2_elite_dark_ranger_pray_melee"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-dark-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_elite_dark_ranger_pray_melee"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_elite_dark_ranger_pray_range-op2"
 element = "npc:luc2_elite_dark_ranger_pray_range"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-dark-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_elite_dark_ranger_pray_range"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_elite_dark_ranger_pray_magic-op2"
 element = "npc:luc2_elite_dark_ranger_pray_magic"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-dark-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_elite_dark_ranger_pray_magic"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,113 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5af578f2bf"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 9: |LP = 1000. Only one wiki source; the second-source 'needs' is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b02a81ce28"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 13: |aggressive = Yes. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d7d0f874df"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 14: |poisonous = No. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6d80521421"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 15: |immune to poison = No. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a7ed0e1560"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 16: |attack style = Melee. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c5cac548fc"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 18: |max hit = 680 (approx). Lead text line 24 also says up to 680. Infobox value only; our max hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "08c71b6257"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 19: |weakness = Magic. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "f12d5747cb"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 17: |attack speed = 3. Only one wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dbfe188464"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, 2011-05-18, wikitext line 21: |examine = A vengeful spirit corrupted by dark magic. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3df3bccf99"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376 (2011-05-18, date from the spec source entry; the dump has no timestamp): line 10 '|slaylvl = No' inside '{{Infobox Monster' (line 2) with '|name = Dharok the Wretched' (line 3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0ee18bee76"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376 (2011-05-18, date from the spec source entry): line 12 '|members = Yes' inside '{{Infobox Monster' (line 2) with '|name = Dharok the Wretched' (line 3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5b76da6b67"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376 (2011-05-18, date from the spec source entry): line 20 '|always drops = nothing' inside the Infobox Monster template opened at line 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f1ce484c91"
+result = "ok"
+detail = "wiki Dharok the Wretched, revid 528376, dated 2011-05-18 (before build 2011-05-23), raw wikitext line 8: '|level = 115'. This is the only source checked, and the spec's needs field asks for a second dated 2011 source (recording or cache), which this check does not supply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "barrows_dharok-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc:61288-61290 is [barrows_dharok] with op2=Attack. Wiki: Game controls, revid 533770 (2011-04-29 per the entry; the dump file has no date header), wiki-533770.txt line 15: '*On a character that can be attacked, usually of a higher level: Attack.' The claim's 'lists Attack as the click on a character that can be attacked' matches. Combat styles and combat messages are not claimed here, so they are not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"

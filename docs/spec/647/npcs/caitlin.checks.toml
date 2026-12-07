@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ce27071b52"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 7: |LP = 20."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "db37da0708"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "00dc26a7a2"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5aa8aa4cfe"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "93e3801835"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 14: |attack style = Magic."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "596e08f823"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 15: |max hit = 3. The claim matches the infobox value; the computed max hit from [proc,npc_melee_maxhit] was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "02fcf80dcf"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 16: |weakness = Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "39f984da63"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 18: |examine = A cruel-looking wizard."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "45a800878d"
+result = "ok"
+detail = "wiki Caitlin revid 524288, dated 2011-04-17 (before build 2011-05-23). Line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b4088d277d"
+result = "ok"
+detail = "wiki Caitlin revid 524288, 2011-04-17 (before build 2011-05-23), line 10: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a0ac0c12da"
+result = "ok"
+detail = "wiki Caitlin revid 524288, 2011-04-17, line 17: |always drops = Bones, Caitlin's Staff, 50 Air Runes, 50 Mind Runes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b4b1a3c634"
+result = "ok"
+detail = "wiki Caitlin revid 524288 (2011-04-17, before build 2011-05-23) line 6: '|level = 3' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "caitlin-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:caitlin (content/647/scripts/_unpack/all.npc:217715-217721) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) says: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are in the sources. Combat styles and combat messages are not claimed here and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "dc9ac25367"
+result = "ok"
+detail = "Wiki Caitlin revid 524288 (2011-04-17, before build 2011-05-23) line 33: {{DropsLine|Name = Caitlin's staff|gemw = No|Image = Caitlin's Staff.png|Quantity = 1|Rarity = Always}} inside the Drops table. This is the row 'Caitlin's staff x1 Always'. Line 17 (infobox) also lists Caitlin's Staff under always drops. The cache has no drop script for this npc (not a claim; IMPL GAP noted in the request)."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Warped fly: 5"
+claim = "2011 wiki Infobox Monster 'level' for Warped fly: 5"
 sources = ["wiki-warped-fly"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,11 +152,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Warped fly: Bones x1 Always; Water rune x3 Unknown; Earth rune x3 Unknown; Fire rune x3 Unknown; Mind rune x16 Unknown; Air rune x10 Unknown; Leather cowl x1 Unknown; Leather body x1 Unknown; Leather gloves x1 Unknown; Leather boots x1 Unknown; Bronze med helm x1 Common; Bronze sq shield x1 Unknown; Bronze chainbody x1 Uncommon; Bronze arrow x15 Unknown; Shortbow x1 Unknown; Bronze mace x1 Unknown; Staff x1 Unknown; Sling x1 Unknown; Tin ore x1 Unknown; Bronze bar x1 Unknown; Copper ore x1 Unknown; Iron bar x1 Unknown"
+claim = "The 2011 wiki Drops section for Warped fly has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Water rune x3 Unknown [under 'Runes']; Earth rune x3 Unknown [under 'Runes']; Fire rune x3 Unknown [under 'Runes']; Mind rune x16 Unknown [under 'Runes']; Air rune x10 Unknown [under 'Runes']; Leather cowl x1 Unknown [under 'Armour']; Leather body x1 Unknown [under 'Armour']; Leather gloves x1 Unknown [under 'Armour']; Leather boots x1 Unknown [under 'Armour']; Bronze med helm x1 Common [under 'Armour']; Bronze sq shield x1 Unknown [under 'Armour']; Bronze chainbody x1 Uncommon [under 'Armour']; Bronze arrow x15 Unknown [under 'Weapons/Ammunition']; Shortbow x1 Unknown [under 'Weapons/Ammunition']; Bronze mace x1 Unknown [under 'Weapons/Ammunition']; Staff x1 Unknown [under 'Weapons/Ammunition']; Sling x1 Unknown [under 'Weapons/Ammunition']; Tin ore x1 Unknown [under 'Bars/Ores']; Bronze bar x1 Unknown [under 'Bars/Ores']; Copper ore x1 Unknown [under 'Bars/Ores']; Iron bar x1 Unknown [under 'Bars/Ores']; Coins x80 Unknown [under 'Miscellaneous']; Gold amulet x1 Unknown [under 'Miscellaneous']; Gold ring x1 Unknown [under 'Miscellaneous']; Feather x5, 7 Unknown [under 'Miscellaneous']; Fishing bait x30 Unknown [under 'Miscellaneous']; Thread x15 Unknown [under 'Miscellaneous']; Holy symbol x1 Unknown [under 'Miscellaneous']; Mask part 1 x1 Unknown [under 'Miscellaneous']. The page closes the Drops section early with the top-level heading(s) ==Miscellaneous==, whose rows are drop rows too, so they are listed under that name"
 sources = ["wiki-warped-fly"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Water rune, Earth rune, Fire rune, Mind rune, Air rune, Leather cowl, Leather body, Leather gloves, Leather boots, Bronze med helm, Bronze sq shield, Bronze chainbody, Bronze arrow, Shortbow, Bronze mace, Staff, Sling, Tin ore, Bronze bar, Copper ore, Iron bar"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Water rune, Earth rune, Fire rune, Mind rune, Air rune, Leather cowl, Leather body, Leather gloves, Leather boots, Bronze med helm, Bronze sq shield, Bronze chainbody, Bronze arrow, Shortbow, Bronze mace, Staff, Sling, Tin ore, Bronze bar, Copper ore, Iron bar, Coins, Gold amulet, Gold ring, Feather, Fishing bait, Thread, Holy symbol, Mask part 1"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -193,9 +186,8 @@ status = "settled"
 id = "lumbcat_warped_insect-op2"
 element = "npc:lumbcat_warped_insect"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-warped-fly"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_warped_insect"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

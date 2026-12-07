@@ -1,0 +1,15 @@
+[[checks]]
+fact = "sir_tristram-void"
+claim_hash = "05e873ac06"
+result = "ok"
+detail = "Void ~/src/void/data/area/kandarin/camelot/castle/camelot_castle.npcs.toml: section [sir_tristram] (line 145) has max_hit_melee = 150 at line 152. Void is later code; judged on content only, not on date. The other max_hit_melee = 150 at line 139 belongs to a different npc block."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kr_knight3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:155047 under [kr_knight3] (name=Sir Tristram) reads op2=Attack. Wiki Game controls, revid 533770, dated 2011-04-29 (before build 2011-05-23), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' This is the primary-click default listed for attackable characters, so the claim's description of the wiki page is accurate."
+checked = "2026-12-07"
+by = "haiku-5.5"

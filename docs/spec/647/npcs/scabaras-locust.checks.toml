@@ -1,0 +1,64 @@
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7dd870ae13"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8e54d1334d"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f8db109b25"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 14: '|examine = A giant, mountable locust.' Cache all.npc:166537 desc=A giant, mountable locust. matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e316cc0aa7"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 8: '|slaylvl = NA'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7c778d3a97"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "80ffd12036"
+result = "ok"
+detail = "wiki Scabaras locust revid 552431 (2011-05-16), line 13: '|always drops = Bones'. The shown best-match lines did not include line 13; found by opening the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b65a99a906"
+result = "ok"
+detail = "Wiki Scabaras locust revid 552431, dated 2011-05-16 (before build 2011-05-23), Infobox Monster line 6: '|level = 106'. Corroborated by cache all.npc:166532 ([scab_locust]) vislevel=106. The toml's 'single' status asks for a second dated source; the cache line is a candidate for that, but this check judges only the wiki claim as stated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "scab_locust-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:scab_locust (content/647/scripts/_unpack/all.npc:166528-166537) has op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23), 'Mouse controls > Primary button' list, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

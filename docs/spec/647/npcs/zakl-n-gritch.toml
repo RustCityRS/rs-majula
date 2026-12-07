@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Zakl'n Gritch: 142"
+claim = "2011 wiki Infobox Monster 'level' for Zakl'n Gritch: 142"
 sources = ["wiki-zakl-n-gritch"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Zakl'n Gritch: Infernal ashes x1 Always; Godsword shard 1 x1 Uncommon; Godsword shard 2 x1 Uncommon; Godsword shard 2 x1 Uncommon; Coins x1,300-1,500 Common; Steel arrow x95-100 Uncommon; Steel dart x96-100 Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Tooth half of a key x1 Uncommon; Loop half of a key x1 Uncommon; Blood rune x5-10 Uncommon; Death rune x5-10 Uncommon; Tuna potato x2 Uncommon; Super strength (3) x1 Uncommon; Wine of zamorak x5-10 Uncommon; Shark x2 Uncommon; Uncut diamond x1 Rare; Shield left half x1 Rare; Dragon med helm x1 Rare; Steam battlestaff x1 Rare; Clue scroll (hard) x1 Rare; Clue scroll (elite) x1 Rare; Zamorakian spear x1 Very rare"
+claim = "The 2011 wiki Drops section for Zakl'n Gritch has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Infernal ashes x1 Always; Godsword shard 1 x1 Uncommon; Godsword shard 2 x1 Uncommon; Godsword shard 2 x1 Uncommon; Coins x1,300-1,500 Common; Steel arrow x95-100 Uncommon; Steel dart x96-100 Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Tooth half of a key x1 Uncommon; Loop half of a key x1 Uncommon; Blood rune x5-10 Uncommon; Death rune x5-10 Uncommon; Tuna potato x2 Uncommon; Super strength (3) x1 Uncommon; Wine of zamorak x5-10 Uncommon; Shark x2 Uncommon; Uncut diamond x1 Rare; Shield left half x1 Rare; Dragon med helm x1 Rare; Steam battlestaff x1 Rare; Clue scroll (hard) x1 Rare; Clue scroll (elite) x1 Rare; Zamorakian spear x1 Very rare"
 sources = ["wiki-zakl-n-gritch"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "zakl_n_gritch-op2"
 element = "npc:zakl_n_gritch"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-zakl-n-gritch"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-zakl_n_gritch"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-favour_guard_male_bearded"
 kind = "cache"
 ref = "npc:favour_guard_male_bearded"
@@ -63,7 +56,7 @@ ref = "npc:chosen_ham_guard_b"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for H.A.M. Guard: 12/18/22"
+claim = "2011 wiki Infobox Monster 'level' for H.A.M. Guard: 12/18/22"
 sources = ["wiki-h-a-m-guard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -191,7 +184,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for H.A.M. Guard: Bones x1 Always; Steel dagger x1 Uncommon; Leather body x1 Rare; Bronze dagger x1 Uncommon; Damaged armour x1 Uncommon; Rusty sword x1 Common; Bronze arrow x1-8 Uncommon; Steel arrow x4 Uncommon; Bronze hatchet x1 Uncommon; Iron hatchet x1 Uncommon; Steel hatchet x1 Uncommon; Bronze pickaxe x1 Uncommon; Iron pickaxe x1 Uncommon; Steel pickaxe x1 Uncommon; Knife x1 Uncommon; H.a.m. gloves x1 Common; H.a.m. boots x1 Uncommon; H.a.m. shirt x1 Uncommon; H.a.m. robe x1 Uncommon; H.a.m. hood x1 Rare; H.a.m. logo x1 Uncommon; H.a.m. cloak x1 Rare; Coins x5-19 Common; Uncut opal x1 Uncommon; Uncut jade x1 Uncommon; Raw anchovies x1,2 Uncommon; Raw chicken x1-3 Uncommon; Cowhide x1-3 Uncommon; Iron ore x1 Uncommon; Coal x1 Uncommon; Buttons x1 Uncommon; Needle x1 Uncommon; Tinderbox x1 Common; Logs x1-3 Common; Clue scrollClue scroll (Easy) x1 Uncommon; Bronze key (H.A.M.) x1 Rare; Iron key (H.A.M.) x1-2 Uncommon; Steel key (H.A.M.) x1-2 Common; Silver key (H.A.M.) x1 Common; Feather x1-7 Uncommon; Thread x1 Uncommon; Grimy marrentill x1 Rare; Grimy guam x1 Uncommon; Grimy tarromin x1 Rare; Watermelon seed x1-4 Rare; onion seed x1-4 Uncommon; cabbage seed x1 Uncommon"
+claim = "The 2011 wiki Drops section for H.A.M. Guard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Steel dagger x1 Uncommon [under 'Weapons/Armour']; Leather body x1 Rare [under 'Weapons/Armour']; Bronze dagger x1 Uncommon [under 'Weapons/Armour']; Damaged armour x1 Uncommon [under 'Weapons/Armour']; Rusty sword x1 Common [under 'Weapons/Armour']; Bronze arrow x1-8 Uncommon [under 'Ammo']; Steel arrow x4 Uncommon [under 'Ammo']; Bronze hatchet x1 Uncommon [under 'Tools']; Iron hatchet x1 Uncommon [under 'Tools']; Steel hatchet x1 Uncommon [under 'Tools']; Bronze pickaxe x1 Uncommon [under 'Tools']; Iron pickaxe x1 Uncommon [under 'Tools']; Steel pickaxe x1 Uncommon [under 'Tools']; Knife x1 Uncommon [under 'Tools']; H.a.m. gloves x1 Common [under 'Clothing']; H.a.m. boots x1 Uncommon [under 'Clothing']; H.a.m. shirt x1 Uncommon [under 'Clothing']; H.a.m. robe x1 Uncommon [under 'Clothing']; H.a.m. hood x1 Rare [under 'Clothing']; H.a.m. logo x1 Uncommon [under 'Clothing']; H.a.m. cloak x1 Rare [under 'Clothing']; Coins x5-19 Common [under 'Other']; Uncut opal x1 Uncommon [under 'Other']; Uncut jade x1 Uncommon [under 'Other']; Raw anchovies x1,2 Uncommon [under 'Other']; Raw chicken x1-3 Uncommon [under 'Other']; Cowhide x1-3 Uncommon [under 'Other']; Iron ore x1 Uncommon [under 'Other']; Coal x1 Uncommon [under 'Other']; Buttons x1 Uncommon [under 'Other']; Needle x1 Uncommon [under 'Other']; Tinderbox x1 Common [under 'Other']; Logs x1-3 Common [under 'Other']; Clue scrollClue scroll (Easy) x1 Uncommon [under 'Other']; Bronze key (H.A.M.) x1 Rare [under 'Other']; Iron key (H.A.M.) x1-2 Uncommon [under 'Other']; Steel key (H.A.M.) x1-2 Common [under 'Other']; Silver key (H.A.M.) x1 Common [under 'Other']; Feather x1-7 Uncommon [under 'Other']; Thread x1 Uncommon [under 'Other']; Grimy marrentill x1 Rare [under 'Other']; Grimy guam x1 Uncommon [under 'Other']; Grimy tarromin x1 Rare [under 'Other']; Watermelon seed x1-4 Rare [under 'Other']; onion seed x1-4 Uncommon [under 'Other']; cabbage seed x1 Uncommon [under 'Other']"
 sources = ["wiki-h-a-m-guard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -285,11 +278,10 @@ sources = []
 id = "favour_guard_male_no_beard-op2"
 element = "npc:favour_guard_male_no_beard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-h-a-m-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-favour_guard_male_no_beard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -308,11 +300,10 @@ sources = []
 id = "favour_guard_male_bearded-op2"
 element = "npc:favour_guard_male_bearded"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-h-a-m-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-favour_guard_male_bearded"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -331,11 +322,10 @@ sources = []
 id = "favour_guard_long_beard-op2"
 element = "npc:favour_guard_long_beard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-h-a-m-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-favour_guard_long_beard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

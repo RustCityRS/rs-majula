@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6d16a8451d"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 9: '|LP = 250'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0d596788a4"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 13: '|aggressive = No'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3c58149216"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 14: '|poisonous = No'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f2d8abee36"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 15: '|immune to poison = No'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "d9606a614d"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 16: '|attack style = Magic - [[Water strike]]' (wiki link markup around 'Water strike'). Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9d25fe35b9"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 17: '|max hit = 40 (approx)'. Source is dated before build 2011-05-23. The claim is checked against the wiki value only; the formula comparison in [proc,npc_melee_maxhit] was not done."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d9b9ae47f7"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 18: '|weakness = Ranged'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b351bc72de"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 20: '|examine = Hydro-power!'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ca0264c2cd"
+result = "ok"
+detail = "wiki Water wizard revid 560921 (2011-05-18), infobox line 11: '|slaylvl = no'. Source is dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4d14caaf20"
+result = "ok"
+detail = "wiki Water wizard, revid 560921, 2011-05-18 (https://wiki.runescape.tylertelis.com/index.php?oldid=560921), raw line 12: '|members = No'. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4a28392051"
+result = "ok"
+detail = "wiki Water wizard, revid 560921, 2011-05-18. Infobox raw line 19: 'always drops = [[Ashes]]'. Drops section line 30: '{{DropsLine|Name=Ashes|Quantity=1|Rarity=Always}}' under '100% drop'. Trivia line 40: ashes dropped as a 100% drop. Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "33662efd42"
+result = "ok"
+detail = "Wiki Water wizard, revid 560921, 2011-05-18 (before build 2011-05-23), infobox line 8: '|level = 13'. Cache vislevel=13 at content/647/scripts/_unpack/all.npc:77233 also agrees, but it is not cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wizard-void"
+claim_hash = "c7b2268f21"
+result = "ok"
+detail = "Void ~/src/void/data/area/asgarnia/falador/falador.npcs.toml: [water_wizard] block at line 596 (id = 2710), line 606 'drop_table = \"water_wizard\"'. Code only, not a 2011 source; judged only on whether the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "water_wizard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:water_wizard (content/647/scripts/_unpack/all.npc, line 77231, in the [water_wizard] section) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before the 2011-05-23 build) line 15 says: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are stated in these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "6573acf560"
+result = "ok"
+detail = "Wiki Water wizard revid 560921 (2011-05-18, before the 2011-05-23 build). Line 30 is under the '100% drop' heading: DropsLine Name=Ashes Quantity=1 Rarity=Always. Line 19 (infobox) is '|always drops = Ashes'. Line 35 is under the '===Other===' heading: DropsLine Name=Water rune Quantity=5-10 Rarity=Common. Line 36 is under the same heading: DropsLine Name=Water talisman Quantity=1 Rarity=Rare. The rows appear in the claimed page order (Ashes, Water rune, Water talisman)."
+checked = "2026-12-07"
+by = "haiku-5.5"

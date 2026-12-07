@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4da5656109"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 7: '|LP = 1210'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "379fa5b140"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 10: '|aggressive = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "637d19730c"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 12: '|poisonous = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "72342ae459"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 13: '|immune to poison = Yes'. Not in the shown lines; found in the full text. The IMPL GAP note is an implementation issue, not part of this source check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0b2cae1084"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 14: '|attack style = Magic'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8de7a6a572"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 15: '|max hit = 250 (approx)'. Only the wiki value is checked here, as the note says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "86a41c02d2"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 16: '|weakness = Magic attacks.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b0d6172748"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 11: '|attack speed = 5'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "38fcd8eb78"
+result = "ok"
+detail = "wiki Wingman Skree revid 561594 (2011-05-14), wikitext line 18: '|examine = Graceful, bird-like creature.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "268fc58544"
+result = "ok"
+detail = "wiki Wingman Skree, revid 561594 (2011-05-14), infobox line 8: '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7777f71894"
+result = "ok"
+detail = "wiki Wingman Skree, revid 561594 (2011-05-14), infobox line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "61490df656"
+result = "ok"
+detail = "wiki Wingman Skree, revid 561594 (2011-05-14), infobox line 17: '|always drops = Bones, feathers'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "de6e918f9b"
+result = "ok"
+detail = "Wiki Wingman Skree revid 561594 (2011-05-14), infobox line 6: |level = 143. Corroborated by cache all.npc line 155971: vislevel=143 (not a wiki source). Both dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wingman_skree-void"
+claim_hash = "cab298c8a9"
+result = "ok"
+detail = "Void ~/src/void/data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml, [wingman_skree] block (header line 33), line 47: drop_table = \"armadyl_bodyguard\". Code says the claim; not a 2011 source, so no date check applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wingman_skree-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki 'Game controls' revid 533770, dated 2011-04-29 (before build 2011-05-23), full text line 15 under 'Primary button': '*On a character that can be attacked, usually of a higher level: Attack.' This matches the claim's wording. Cache content/647/scripts/_unpack/all.npc line 155967-155970: [wingman_skree] has op2=Attack, so the cache gives the npc an Attack option."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-lumbcat_tomb_wraith_mage_02"
 kind = "cache"
 ref = "npc:lumbcat_tomb_wraith_mage_02"
@@ -83,7 +76,7 @@ ref = "npc:lumbcat_tomb_wraith_mage_floating_05"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Corpse mage: 15"
+claim = "2011 wiki Infobox Monster 'level' for Corpse mage: 15"
 sources = ["wiki-corpse-mage"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -204,7 +197,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Corpse mage: Bones x1 Always; Air rune x18 Common; Mind rune x40 Common; Water rune x8 Common; Earth rune x8 Common; Fire rune x8 Common; Air talisman x1 Common; Mind talisman x1 Common; Earth talisman x1 Uncommon; Fire talisman x1 Uncommon; Water talisman x1 Rare; Bronze mace x1 Common; Shortbow x1 Common; Magic staff x1 Common; Bronze arrow x40 Common; Staff x1 Common; Staff of air x1 Common; Sling x1 Common; Leather boots x1 Common; Leather body x1 Common; Leather gloves x1 Common; Leather cowl x1 Common; Bronze med helm x1 Common; Bronze chainbody x1 Common; Bronze sq shield x1 Common; Gold amulet x1 Common; Gold necklace x1 Common; Holy symbol x1 Common; Amulet of magic x1 Uncommon; Gold ring x1 Uncommon; Amulet of defence x1 Uncommon; Copper ore x1 Uncommon; Tin ore x2 Uncommon; Iron bar x1 Uncommon; Bronze bar x1 Uncommon; Coins x250 Common; Thread x65 Common; Fishing bait x80 Common; Feather x15 Common; Leather x1 Common; Mask part 4 x1 Uncommon"
+claim = "The 2011 wiki Drops section for Corpse mage has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Air rune x18 Common [under 'Runes']; Mind rune x40 Common [under 'Runes']; Water rune x8 Common [under 'Runes']; Earth rune x8 Common [under 'Runes']; Fire rune x8 Common [under 'Runes']; Air talisman x1 Common [under 'Talismans']; Mind talisman x1 Common [under 'Talismans']; Earth talisman x1 Uncommon [under 'Talismans']; Fire talisman x1 Uncommon [under 'Talismans']; Water talisman x1 Rare [under 'Talismans']; Bronze mace x1 Common [under 'Weapons']; Shortbow x1 Common [under 'Weapons']; Magic staff x1 Common [under 'Weapons']; Bronze arrow x40 Common [under 'Weapons']; Staff x1 Common [under 'Weapons']; Staff of air x1 Common [under 'Weapons']; Sling x1 Common [under 'Weapons']; Leather boots x1 Common [under 'Armour']; Leather body x1 Common [under 'Armour']; Leather gloves x1 Common [under 'Armour']; Leather cowl x1 Common [under 'Armour']; Bronze med helm x1 Common [under 'Armour']; Bronze chainbody x1 Common [under 'Armour']; Bronze sq shield x1 Common [under 'Armour']; Gold amulet x1 Common [under 'Jewellery']; Gold necklace x1 Common [under 'Jewellery']; Holy symbol x1 Common [under 'Jewellery']; Amulet of magic x1 Uncommon [under 'Jewellery']; Gold ring x1 Uncommon [under 'Jewellery']; Amulet of defence x1 Uncommon [under 'Jewellery']; Copper ore x1 Uncommon [under 'Ores/Bars']; Tin ore x2 Uncommon [under 'Ores/Bars']; Iron bar x1 Uncommon [under 'Ores/Bars']; Bronze bar x1 Uncommon [under 'Ores/Bars']; Coins x250 Common [under 'Other']; Thread x65 Common [under 'Other']; Fishing bait x80 Common [under 'Other']; Feather x15 Common [under 'Other']; Leather x1 Common [under 'Other']; Mask part 4 Only dropped if the player does not have a Mask part 4 or Mask of Dragith Nurn. x1 Uncommon [under 'Other']"
 sources = ["wiki-corpse-mage"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -436,108 +429,98 @@ status = "settled"
 id = "lumbcat_tomb_wraith_mage_01-op2"
 element = "npc:lumbcat_tomb_wraith_mage_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_02-op2"
 element = "npc:lumbcat_tomb_wraith_mage_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_03-op2"
 element = "npc:lumbcat_tomb_wraith_mage_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_04-op2"
 element = "npc:lumbcat_tomb_wraith_mage_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_05-op2"
 element = "npc:lumbcat_tomb_wraith_mage_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_floating_01-op2"
 element = "npc:lumbcat_tomb_wraith_mage_floating_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_floating_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_floating_02-op2"
 element = "npc:lumbcat_tomb_wraith_mage_floating_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_floating_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_floating_03-op2"
 element = "npc:lumbcat_tomb_wraith_mage_floating_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_floating_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_floating_04-op2"
 element = "npc:lumbcat_tomb_wraith_mage_floating_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_floating_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_floating_05-op2"
 element = "npc:lumbcat_tomb_wraith_mage_floating_05"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-corpse-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_mage_floating_05"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

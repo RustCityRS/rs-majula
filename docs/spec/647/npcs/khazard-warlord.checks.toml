@@ -1,0 +1,112 @@
+[[checks]]
+fact = "khazard_warlord-lp-conflict"
+claim_hash = "f6a11f00fe"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. Cache content/647/scripts/_unpack/all.npc:15761 'hitpoints=1700' (khazard_warlord block). Wiki revid 539669 (2011-03-15) infobox line 7 '|LP = 1690'. Both are cited as alternatives, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5ccbde5ccf"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 7 '|LP = 1690'. Cache hitpoints=1700 (all.npc:15761) disagrees; that conflict is recorded under khazard_warlord-lp-conflict, not here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "237fe5a5f0"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 12 '|aggressive = Yes, when talked to.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bdec8ee887"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "895642c02a"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 14 '|immune to poison = No' (line not in the shown lines; found in the full text)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "e3aab33a37"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 15 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9c4aa20bd1"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 10 '|max hit = 92'. The strength-derived max hit formula is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "47e9d5c2f6"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 16 '|weakness = Crush, Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8c3e120b5f"
+result = "ok"
+detail = "Wiki revid 539669 (2011-03-15) infobox line 18 '|examine = He looks real nasty, smells bad too.' Cache all.npc:15757 desc=He looks real nasty, smells bad too. matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3bf935e5f0"
+result = "ok"
+detail = "wiki Khazard warlord revid 539669 (2011-03-15, before build 2011-05-23), raw line 9: '|slaylvl = no'. Single wiki source; the spec's own 'needs' note asks for a second dated source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ee40095a91"
+result = "ok"
+detail = "wiki Khazard warlord revid 539669 (2011-03-15, before build 2011-05-23), raw line 11: '|members = Yes'. Single wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "11288f4acc"
+result = "ok"
+detail = "wiki Khazard warlord revid 539669 (2011-03-15, before build 2011-05-23), raw line 17: '|always drops = [[Orbs of protection]] (Only during [[Tree Gnome Village (quest)|Tree Gnome Village]])'. Single wiki source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6244219057"
+result = "ok"
+detail = "Wiki Khazard warlord revid 539669 (dated 2011-03-15, before build 2011-05-23) line 6 of the raw wikitext: '|level = 112' inside {{Infobox Monster | name = Khazard warlord. Matches the claim of level 112. Cache agrees (all.npc:15734 vislevel=112), but that cache line is not cited by this entry."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "khazard_warlord-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:15729-15733, block [khazard_warlord], has op2=Attack, so the npc has an Attack option. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-533770.txt line 15, under Primary button, reads 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches; the wiki's 'usually of a higher level' qualifier is dropped in the claim but does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"

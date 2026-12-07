@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-csi_rivertrollguardian"
 kind = "cache"
 ref = "npc:csi_rivertrollguardian"
@@ -43,7 +36,7 @@ ref = "npc:csi_rivertrollguardian"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for River troll: 14, 49, 79, 120, 159"
+claim = "2011 wiki Infobox Monster 'level' for River troll: 14, 49, 79, 120, 159"
 sources = ["wiki-river-troll"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,11 +157,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for River troll: Big bones x1 Always; Long bone x1 Rare"
+claim = "The 2011 wiki Drops section for River troll has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Always; Long bone x1 Rare; Bones x1 (no rarity given) [under 'Former drops > Miscellaneous']; Big bones x1 (no rarity given) [under 'Former drops > Miscellaneous']; Fishing potion (3) [[Members x1 (no rarity given) [under 'Former drops > Miscellaneous']; Fishing bait x1-50 (no rarity given) [under 'Former drops > Miscellaneous']; Feather x (no rarity given) [under 'Former drops > Miscellaneous']; Tooth half of a key (m) x1 (no rarity given) [under 'Former drops > Miscellaneous']; Loop half of a key (m) x1 (no rarity given) [under 'Former drops > Miscellaneous']; Oyster (m) x1 (no rarity given) [under 'Former drops > Miscellaneous']; Casket (m) x1 (no rarity given) [under 'Former drops > Miscellaneous']; Spinach roll x1 (no rarity given) [under 'Former drops > Miscellaneous']; Raw tuna x (no rarity given) [under 'Former drops > Fish']; Raw salmon x (no rarity given) [under 'Former drops > Fish']; Raw trout x (no rarity given) [under 'Former drops > Fish']; Raw herring (m) x (no rarity given) [under 'Former drops > Fish']; Raw pike x (no rarity given) [under 'Former drops > Fish']; Raw sardine x (no rarity given) [under 'Former drops > Fish']; Raw shrimps x (no rarity given) [under 'Former drops > Fish']; Raw anchovies x (no rarity given) [under 'Former drops > Fish']; Raw swordfish x (no rarity given) [under 'Former drops > Fish']; Raw shark (m) x (no rarity given) [under 'Former drops > Fish']. The page closes the Drops section early with the top-level heading(s) ==As a random event==, whose rows are drop rows too, so they are listed under that name"
 sources = ["wiki-river-troll"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Big bones, Long bone"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Big bones, Long bone, Bones, Big bones, Fishing potion (3) [[Members, Fishing bait, Feather, Tooth half of a key (m), Loop half of a key (m), Oyster (m), Casket (m), Spinach roll, Raw tuna, Raw salmon, Raw trout, Raw herring (m), Raw pike, Raw sardine, Raw shrimps, Raw anchovies, Raw swordfish, Raw shark (m)"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -212,11 +205,10 @@ status = "settled"
 id = "macro_rivertrollguardian-op2"
 element = "npc:macro_rivertrollguardian"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-river-troll"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-macro_rivertrollguardian"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

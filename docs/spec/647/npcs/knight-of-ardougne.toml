@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-knight_of_ardougne2"
 kind = "cache"
 ref = "npc:knight_of_ardougne2"
@@ -48,7 +41,7 @@ ref = "npc:knight_of_ardougne2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Knight of Ardougne: 46"
+claim = "2011 wiki Infobox Monster 'level' for Knight of Ardougne: 46"
 sources = ["wiki-knight-of-ardougne"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -177,7 +170,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Knight of Ardougne: Bones x1 Always; Clue scrollClue scroll (Level 1) x1 Very rare; Court summons x1 Common"
+claim = "The 2011 wiki Drops section for Knight of Ardougne has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Clue scrollClue scroll (Level 1) x1 Very rare [under 'Other drops']; Court summons x1 Common [under 'Other drops']"
 sources = ["wiki-knight-of-ardougne"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -224,7 +217,7 @@ sources = ["wiki-knight-of-ardougne"]
 [[facts]]
 id = "knight_of_ardougne-void"
 section = "combat"
-claim = "Void (634) npc 'knight_of_ardougne': max_hit_melee=60, drop_table=knight_of_ardougne"
+claim = "Void npc data for 'knight_of_ardougne' (not a 2011 source): max_hit_melee=60, drop_table=knight_of_ardougne"
 sources = ["void-knight_of_ardougne"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -297,20 +290,18 @@ status = "settled"
 id = "knight_of_ardougne-op2"
 element = "npc:knight_of_ardougne"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-knight-of-ardougne"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-knight_of_ardougne"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "knight_of_ardougne2-op2"
 element = "npc:knight_of_ardougne2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-knight-of-ardougne"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-knight_of_ardougne2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

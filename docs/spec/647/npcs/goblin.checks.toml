@@ -1,0 +1,819 @@
+[[checks]]
+fact = "goblin_helmet-lp-conflict"
+claim_hash = "bb69793053"
+result = "unresolved"
+detail = "cache docs/content all.npc [goblin_helmet] (lines 3767-3792) has hitpoints=160. wiki Goblin (monster) revid 534551 (2011-05-20, before build) line 5 has LP = 30, 50, 67, 120, 170: no 160, and the list is not mapped to level 13, so it cannot settle the value. void data/entity/npc/monster/goblin/goblin.combat.toml defines no hitpoints. No source beyond the two that disagree settles it. The cache comment citing OSRS was not used as a source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_helmet-lp-conflict"
+claim_hash = "87c450b918"
+result = "unresolved"
+detail = "cache all.npc [sos_war_goblin_helmet] (lines 114428-114459) has hitpoints=160. Its comment cites 289's [goblin_helmet], which is the same 160 value, so it is not independent evidence. wiki revid 534551 (2011-05-20) line 5 has LP = 30, 50, 67, 120, 170: no 160, not mapped to level 13. No source beyond the two that disagree settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin5-lp-conflict"
+claim_hash = "fa7e4d0b01"
+result = "unresolved"
+detail = "cache all.npc [godwars_goblin5] (lines 157005-157039) has hitpoints=160. Its comment cites 289's [goblin_helmet], which is the same 160 value, so it is not independent evidence. wiki revid 534551 (2011-05-20) line 5 has LP = 30, 50, 67, 120, 170: no 160, not mapped to level 13. No source beyond the two that disagree settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c7b7e42bc3"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 5: '|LP = 30, 50, 67, 120, 170' matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c3c8a12e72"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 11: '|aggressive = No' matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a7c51b037e"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 12: '|poisonous = No' matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8ac1fd9dd8"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 13: '|immune to poison = No' matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "debb9e0d27"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 14: 'attack style = [[Melee]]' matches the claim 'Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4c83654f87"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20 (before build 2011-05-23), line 15: 'max hit = 150 (approx)-30' and line 16: 'max hit = 16' match the claim '150 (approx)-30; 16' exactly. Our computed max hit was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6fa91ccb5d"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 18: |weakness = Anything"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "10cd91ec05"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 17: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "25cf5042a8"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, infobox examine lines 21-25: '*An ugly, green creature.' (21), '*These goblins have grown strong.' (22), '*An ugly goblin... bleurgh!' (23), '*A soldier to the death.' (24), '*For Lumbridge and Draynor task \"Intervention\": An ugly, green creature, being menacing.' (25; the label is bold in the wikitext, which is markup only)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "392abfb3c3"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e29794ec30"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 10: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "98ef67b388"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, wikitext line 19: |always drops = Bones; also the 100% drop table line 57: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "4cdc6bdd8e"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, 2011-05-20, lines 32-46: intro 'Goblins can be found in various places, including:' (32) and all 14 location bullets in claim order (33-46: Lumbridge ... Crossroads of Draynor)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ae18aba7b6"
+result = "ok"
+detail = "Wiki Goblin (monster) revid 534551 (2011-05-20), line 4: '|level = 1, 2, 5, 11, 13, 16, 25, 97', which matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "goblin-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; wikitext): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 3691 in [goblin]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 3731 in [goblin_armed]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_helmet-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 3770 in [goblin_helmet]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_444-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 14554 in [goblin_444]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_445-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 14608 in [goblin_445]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 55497 in [goblin_unarmed_melee_1]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 55540 in [goblin_unarmed_melee_2]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 55593 in [goblin_unarmed_melee_3]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 55640 in [goblin_unarmed_melee_4]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 55691 in [goblin_unarmed_melee_5]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:55733-55736: [goblin_unarmed_melee_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:55783-55786: [goblin_unarmed_melee_7] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:55833-55836: [goblin_unarmed_melee_8] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67106-67109: [goblin_unarmed_melee_in_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67147-67150: [goblin_unarmed_melee_in_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67202-67205: [goblin_unarmed_melee_in_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67249-67252: [goblin_unarmed_melee_in_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67298-67301: [goblin_unarmed_melee_in_5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67343-67346: [goblin_unarmed_melee_in_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:67397-67400: [goblin_unarmed_melee_in_7] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_melee_in_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 67443-67446: [goblin_unarmed_melee_in_8] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_2678-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 76148-76151: [goblin_2678] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_2679-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 76203-76206: [goblin_2679] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_2680-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 76251-76254: [goblin_2680] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_2681-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 76297-76300: [goblin_2681] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_barbarian_goblin_armed_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 90535-90538: [fai_barbarian_goblin_armed_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_barbarian_goblin_armed_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 90587-90590: [fai_barbarian_goblin_armed_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_barbarian_goblin_armed_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 90635-90638: [fai_barbarian_goblin_armed_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_barbarian_goblin_armed_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 90680-90683: [fai_barbarian_goblin_armed_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannon_goblin1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc lines 110549-110552: [mcannon_goblin1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mcannon_goblin_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [mcannon_goblin_guard] line 110590: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_1] line 110634: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_2] line 110677: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_3] line 110716: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_4] line 110765: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_5] line 110812: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_6] line 110857: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_7] line 110900: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_8] line 110943: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_unarmed_mcannon_9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [goblin_unarmed_mcannon_9] line 110990: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed_mcannon_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:111039 [goblin_armed_mcannon_1] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed_mcannon_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:111092 [goblin_armed_mcannon_2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed_mcannon_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:111135 [goblin_armed_mcannon_3] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed_mcannon_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:111182 [goblin_armed_mcannon_4] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_armed_mcannon_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:111228 [goblin_armed_mcannon_5] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_armed-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114389 [sos_war_goblin_armed] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_helmet-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114431 [sos_war_goblin_helmet] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_green_soldier_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114473 [sos_war_goblin_green_soldier_1] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_armed2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114514 [sos_war_goblin_armed2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_helmet2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:114555 [sos_war_goblin_helmet2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15 of the raw text: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_war_goblin_green_soldier_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:114590 [sos_war_goblin_green_soldier_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:115824 [goblin_red_soldier_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:115872 [goblin_red_soldier_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:115920 [goblin_red_soldier_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:115967 [goblin_red_soldier_5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:116018 [goblin_red_soldier_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:116066 [goblin_red_soldier_7] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:116114 [goblin_red_soldier_8] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:116160 [goblin_green_soldier_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:116210 [goblin_green_soldier_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_green_soldier_4] line 116258: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_green_soldier_5] line 116303: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_green_soldier_6] line 116356: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_green_soldier_7] line 116401: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_green_soldier_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_green_soldier_8] line 116451: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_red_soldier_underground-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [goblin_red_soldier_underground] line 116643: op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [godwars_goblin1] line 156863: op2=Attack (op2=Attack repeated at line 156865). Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [godwars_goblin2] line 156893: op2=Attack (op2=Attack repeated at line 156895). Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [godwars_goblin3] line 156935: op2=Attack (also op2=attack in lowercase at line 156934). Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc [godwars_goblin4] line 156967: op2=Attack (op2=Attack repeated at line 156969). Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_goblin5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:157005 [godwars_goblin5] has op2=Attack at lines 157007 and 157009 (both Attack)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayc_goblin_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:244485 [slayc_goblin_1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayc_goblin_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:244525 [slayc_goblin_2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayc_goblin_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:244565 [slayc_goblin_3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12353-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:261784 [goblin_12353] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12354-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:261826 [goblin_12354] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12355-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:261878 [goblin_12355] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12356-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:261924 [goblin_12356] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12357-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:261974 [goblin_12357] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12358-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): line 15 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:262018 [goblin_12358] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12359-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, block [goblin_12359] (line 262064): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12360-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, block [goblin_12360] (line 262113): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "goblin_12361-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, block [goblin_12361] (line 262153): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-goblin"
+claim_hash = "fa3b5da660"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, dated 2011-05-20 (before build 2011-05-23). Full text docs/spec/647/npcs/goblin.toml source at wiki-dump/wiki-534551.txt lines 55-135. All 57 claimed rows match the source rows in order: 100% drop Bones x1 Always (line 57); Weapons and armour 17 rows (lines 62-78), including Sling note 'They're dropped independently from the drop table' (ref, line 67) and Bronze spear/javelin members marks (not in claim, not a conflict); Runes 8 rows (lines 84-91); Herbs (members only) 11 rows (lines 96-106); Other items 20 rows (lines 115-134), including Bread dough, Cabbage, Goblin mail, Grapes with the 'From level 2 Goblins' ref (line 117/122/123), Goblin skull 'Only during the Rag and Bone Man quest' (line 126), Green/Red goblin mail notes (lines 127-128). Numbers checked: x1 on all single rows; Bronze arrow 4-20; Bronze bolts 8; Bronze javelin 5; Iron arrow 3-6; Air rune 2-6; Earth rune 4; Body rune 7; Water rune 6; Mind rune 2-18; Coins 1-24; Grapes 1-3; level 2 (ref lv2). Every number matches the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-goblin_red_soldier_2"
+claim_hash = "fa3b5da660"
+result = "ok"
+detail = "wiki Goblin (monster) revid 534551, dated 2011-05-20 (before build 2011-05-23). Full text docs/spec/647/npcs/goblin.toml source at wiki-dump/wiki-534551.txt lines 55-135. All 57 claimed rows match the source rows in order: 100% drop Bones x1 Always (line 57); Weapons and armour 17 rows (lines 62-78), including Sling note 'They're dropped independently from the drop table' (ref, line 67) and Bronze spear/javelin members marks (not in claim, not a conflict); Runes 8 rows (lines 84-91); Herbs (members only) 11 rows (lines 96-106); Other items 20 rows (lines 115-134), including Bread dough, Cabbage, Goblin mail, Grapes with the 'From level 2 Goblins' ref (line 117/122/123), Goblin skull 'Only during the Rag and Bone Man quest' (line 126), Green/Red goblin mail notes (lines 127-128). Numbers checked: x1 on all single rows; Bronze arrow 4-20; Bronze bolts 8; Bronze javelin 5; Iron arrow 3-6; Air rune 2-6; Earth rune 4; Body rune 7; Water rune 6; Mind rune 2-18; Coins 1-24; Grapes 1-3; level 2 (ref lv2). Every number matches the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "goblin:drops-goblin"

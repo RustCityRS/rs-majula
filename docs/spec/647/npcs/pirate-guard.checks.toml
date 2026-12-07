@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a538713a48"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 7 '|LP = 250'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7a8014c68c"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 12 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "080afd9849"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a8a8f2c0dc"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: the shown lines only had '|slaylvl = No' (line 9), so I opened the full text: line 14 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "95ddfaa3c8"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 15 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "73991afd9c"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 16 '|max hit = 20 (approx)'. Wiki value only; the comparison with our strength-based computed max hit is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "078fdb9790"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 17 '|weakness = Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "74de3e0938"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 20 '|examine = A morally ambiguous guard.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "63597b441e"
+result = "ok"
+detail = "wiki Pirate Guard revid 547267, 2011-04-20: line 9 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8246278213"
+result = "ok"
+detail = "wiki Pirate Guard, revid 547267, dated 2011-04-20 (before build 2011-05-23). Line 11 of the raw wikitext: |members = Yes. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "9c74da3e23"
+result = "ok"
+detail = "wiki Pirate Guard, revid 547267, dated 2011-04-20 (before build 2011-05-23). Line 18: |always drops = Bones. Line 26: 'Pirate guards do not drop anything when killed apart from bones.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5b7c301895"
+result = "ok"
+detail = "Wiki Pirate Guard revid 547267 (2011-04-20, before build 2011-05-23): '|level = 19'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pirate_guard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:26589-26592 [pirate_guard] has op1=Talk-to, op2=Attack, so the Attack option exists. wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15 says: 'On a character that can be attacked, usually of a higher level: Attack.' This matches the claim's 'click on a character that can be attacked'. The combat-style and combat-message parts of the note are not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

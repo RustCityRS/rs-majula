@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Experiment No.2: 109"
+claim = "2011 wiki Infobox Monster 'level' for Experiment No.2: 109"
 sources = ["wiki-experiment-no-2"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,11 +152,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Experiment No.2: Bones x1 Always; Shrunk ogleroot x1 Always; Grimy tarromin x1-3 Common; Grimy marrentill x Uncommon; Grimy ranarr x Uncommon; Grimy dwarf weed x Uncommon; Grimy cadantine x Uncommon; Grimy guam x Uncommon; Grimy irit x Uncommon; Chaos rune x Uncommon; Earth rune x Uncommon; Nature rune x Uncommon; Clue scroll (hard) x1 Uncommon; Coins x57 Uncommon; Staff of earth x1 Uncommon; Mystic earth staff x1 Uncommon; Mole claw x1 Uncommon"
+claim = "The 2011 wiki Drops section for Experiment No.2 has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drops']; Shrunk ogleroot x1 Always [under '100% drops']; Grimy tarromin x1-3 Common [under 'Herbs']; Grimy marrentill x Uncommon [under 'Herbs']; Grimy ranarr x Uncommon [under 'Herbs']; Grimy dwarf weed x Uncommon [under 'Herbs']; Grimy cadantine x Uncommon [under 'Herbs']; Grimy guam x Uncommon [under 'Herbs']; Grimy irit x Uncommon [under 'Herbs']; Chaos rune x Uncommon [under 'Runes']; Earth rune x Uncommon [under 'Runes']; Nature rune x Uncommon [under 'Runes']; Clue scroll (hard) x1 Uncommon [under 'Other drops']; Coins x57 Uncommon [under 'Other drops']; Staff of earth x1 Uncommon [under 'Other drops']; Mystic earth staff x1 Uncommon [under 'Other drops']; Mole claw x1 Uncommon [under 'Other drops']; Experiment bone x1 Rare (wiki note: Used only in the Rag and Bone Man quest.) [under 'Other drops']"
 sources = ["wiki-experiment-no-2"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Shrunk ogleroot, Grimy tarromin, Grimy marrentill, Grimy ranarr, Grimy dwarf weed, Grimy cadantine, Grimy guam, Grimy irit, Chaos rune, Earth rune, Nature rune, Clue scroll (hard), Coins, Staff of earth, Mystic earth staff, Mole claw"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Shrunk ogleroot, Grimy tarromin, Grimy marrentill, Grimy ranarr, Grimy dwarf weed, Grimy cadantine, Grimy guam, Grimy irit, Chaos rune, Earth rune, Nature rune, Clue scroll (hard), Coins, Staff of earth, Mystic earth staff, Mole claw, Experiment bone"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -193,9 +186,8 @@ status = "settled"
 id = "grim_experiment-op2"
 element = "npc:grim_experiment"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-experiment-no-2"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-grim_experiment"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

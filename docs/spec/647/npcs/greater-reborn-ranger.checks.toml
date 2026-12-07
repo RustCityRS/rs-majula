@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b98cccfc9b"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 7 '|LP = 1000'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8978283156"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3de402f57f"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d7ee3697d3"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 14 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9564edd91f"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 13 '|attack style = Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9c7d37edd1"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 15 '|max hit = 130 (approx)'. Our max hit formula is not compared here, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "162370f812"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 18 '|examine = A skilled Ranger that died and was reborn through the phoenix's power.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "73aba75375"
+result = "ok"
+detail = "wiki Greater reborn ranger, revid 535368, 2011-04-22: infobox line 8 '|slaylvl = not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d913c28963"
+result = "ok"
+detail = "wiki Greater reborn ranger revid 535368 (2011-04-22), line 10: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1a00becb92"
+result = "ok"
+detail = "wiki Greater reborn ranger revid 535368 (2011-04-22), line 17: always drops = [[Ashes]]; line 28: {{DropsLine|Name=Ashes|Quantity=1|Rarity=Always}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "20cc640f14"
+result = "ok"
+detail = "Wiki Greater reborn ranger revid 535368 (2011-04-22, before build 2011-05-23) infobox line 6: '|level = 107'. Single wiki source only; the fact's own status still asks for a second dated 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_greater_reborn_ranger-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' (primary button default action). Cache content/647/scripts/_unpack/all.npc:199208, in [phoenix_greater_reborn_ranger]: op2=Attack. Combat styles and combat messages are not claimed here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_greater_reborn_ranger_block-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' (primary button default action). Cache content/647/scripts/_unpack/all.npc:199233, in [phoenix_greater_reborn_ranger_block]: op2=Attack. Combat styles and combat messages are not claimed here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "1691c5360e"
+result = "ok"
+detail = "Opened the full text of wiki revid 535368 (dated 2011-04-22 in the claim header; the dump file itself has no timestamp, so that date is taken from the header). The Drops section matches the claim row for row, in page order. 100% drops (line 28): Ashes, qty 1, Always. Weapons and armour (lines 33-36): Rune arrow 7, Adamant arrow 10, Adamant bolts 7, Seercull 1 Rare; the first three have empty rarity. Herbs (lines 44-54): eleven Grimy herbs (guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed), each qty 1, empty rarity. Other (lines 59-69): Coins 1,000-1,500 (empty rarity), Mithril bar 1, Uncut sapphire 1, Uncut emerald 1, Uncut ruby 1, Uncut diamond 1, Lobster 1, Crossbow string 2-3 (noted), Limpwurt root 2, Adamantite limbs 1, Starved ancient effigy 1; all empty rarity. Charms line 40 is the unexpanded template, as the claim says. Numbers checked, all match: 1, 7, 10, 7, 1, 1,000-1,500, 1 (x11 herbs), 1 (x6 uncut/mithril/lobster), 2-3, 2, 1, 1. The shown lines 59-70 covered only the Other rows, so I opened the full file for the rest."
+checked = "2026-12-07"
+by = "haiku-5.5"

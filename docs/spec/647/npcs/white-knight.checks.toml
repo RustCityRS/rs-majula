@@ -1,0 +1,176 @@
+[[checks]]
+fact = "white_knight-lp-conflict"
+claim_hash = "0206f9cb82"
+result = "unresolved"
+detail = "cache npc:white_knight line 773 says hitpoints=520; wiki revid 561187 (2011-05-18, before build 2011-05-23) line 7 says |LP = 530. Only these two sources speak to the value; void data/area/asgarnia/falador/falador.combat.toml [white_knight] has no hitpoints line, so no third source settles it. The comment at all.npc line 770 is generator text, not a source, and was not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_white_knight-lp-conflict"
+claim_hash = "28f60d7934"
+result = "unresolved"
+detail = "cache npc:death_white_knight line 36390 says hitpoints=520; wiki revid 561187 (2011-05-18, before build 2011-05-23) line 7 says |LP = 530. No third source in the conflict settles it; the comment at all.npc line 770 is generator text and was not counted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9f40087dc9"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 7: |LP = 530. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c45afb8a45"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 10: |aggressive = No. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "10aa12b07c"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 11: |poisonous = No. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7abd2945f0"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 12: |immune to poison = No. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "96487a4a63"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 13: |attack style = Melee. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "59f0171411"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 15: |max hit = 60 (approx) (70 for level 42's). Matches the claim exactly. The max-hit formula itself is not checked here, per the fact's note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e965ede309"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 16: |weakness = Crush, Magic. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "6e523772d4"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18, before build 2011-05-23), line 14: '|attack speed = 4'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bc96c8b3eb"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 18: '|examine = Shiny armour! or A White Knight (rank) or The knight seems to be watching something.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7ead0b5253"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "0bc10b597a"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 9: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1ec069c2c9"
+result = "ok"
+detail = "wiki White Knight revid 561187 (2011-05-18), line 17: '|always drops = Bones'; line 89 DropsLine Bones Quantity=1 Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "da2c5d370b"
+result = "ok"
+detail = "Wiki White Knight revid 561187 (2011-05-18, before build) infobox line 6: '|level = 36, 38, 39, 42'. Line 186 also gives red-plume level 36 and yellow-plume level 38."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight-void"
+claim_hash = "8c67d1f42c"
+result = "ok"
+detail = "Void (code, not a 2011 source) ~/src/void/data/area/asgarnia/falador/falador.npcs.toml: [white_knight] header at line 726, and drop_table = \"white_knight\" at line 736 within that section. Lines 748 and 760 (white_knight_2, white_knight_3) also show drop_table = \"white_knight\". Judged on code content only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:746 [white_knight] op2=Attack (npc:white_knight). wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_white_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:36360 [death_white_knight] op2=Attack (op1=Talk-to at line 36359). wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight_3348-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:92441 [white_knight_3348] op2=Attack. wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight_3349-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:92470 [white_knight_3349] op2=Attack. wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_knight_3350-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:92499 [white_knight_3350] op2=Attack. wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-white_knight"
+claim_hash = "cef287ac36"
+result = "ok"
+detail = "Checked every row against wiki White Knight revid 561187 (2011-05-18, before the 2011-05-23 build), full wikitext lines 89-156: Bones x1 Always under ===100%===; Runes lines 94-100 (Water 20-47, Body 9-24, Mind 5/7/10/12, Chaos 2-5, Nature 4-7, Law 2-3, Blood (Members) 2-3, all rarities match); Weapons and armour lines 105-110 (Iron longsword 1, Steel sword 1, Mithril arrow 5/7/9, Adamant arrow 2-5/7, Steel med helm 1, Rune javelin (m) 5, rarities match); Gems lines 115-118 (sapphire 1 Rare, emerald/ruby/diamond 1 Very rare); Herbs (m) lines 123-133 (guam, marrentill, tarromin, harralander, ranarr 1 Uncommon; irit, avantoe, kwuarm, cadantine, lantadyme, dwarf weed 1 Rare); Seeds (m) lines 138-144 (potato 4, tomato 3, cabbage 4, onion 4 Common; sweetcorn 3, watermelon 2 Uncommon; strawberry 2 Rare); Other lines 149-156 (Coins 1-200 Common, pot of flour 1 Rare, half an apple pie 1 Uncommon, iron ore 1 Uncommon, iron bar 1-2 Common, nature talisman / loop half / tooth half (m) 1 Very rare). Page note line 86 does not limit any listed row. Numbers checked: all claim numbers (1, 2, 3, 4, 5, 7, 9, 10, 12, 20, 24, 36, 47, 200) appear in the source with the same values; no differences found."
+checked = "2026-12-07"
+by = "haiku-5.5"

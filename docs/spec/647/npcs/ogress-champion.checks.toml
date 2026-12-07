@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "770c2ecb06"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 7: |LP = 880"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9743ef3041"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 12: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c530f6e961"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3b6564efbb"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 14: |immune to poison = No (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "37a4bba1a5"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 16: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "cee702a44f"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 10: |max hit = 100 (approx). Our max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8f87376322"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 15: |weakness = Slash attacks"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3c011c6b17"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 19: |examine = A fearsome adversary with no sense of humour."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "04ecd074f2"
+result = "ok"
+detail = "revid 545870 (2011-05-20), line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6f1b198cfc"
+result = "ok"
+detail = "wiki Ogress champion revid 545870 (2011-05-20, before build 2011-05-23): line 11 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "cd1d94a620"
+result = "ok"
+detail = "wiki Ogress champion revid 545870 (2011-05-20, before build 2011-05-23): line 17 '|always drops = [[Big bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3a9f0e5121"
+result = "ok"
+detail = "Wiki Ogress champion revid 545870, dated 2011-05-20 (before build 2011-05-23). Infobox Monster line 6: '|level = 99' (line 1 is '{{Infobox Monster'; line 2 is '|name = Ogress champion')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "afr_ogress_champion_final_graphics-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:afr_ogress_champion_final_graphics (content/647/scripts/_unpack/all.npc:172463-172467) has op2=Attack. Wiki Game controls, revid 533770, 2011-04-29, primary-button list (raw line 15): 'On a character that can be attacked, usually of a higher level: Attack.' Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "ed599bf4fa"
+result = "ok"
+detail = "wiki-ogress-champion, revid 545870, dated 2011-05-20 (before build 2011-05-23). Full wikitext: ===100%=== has {{DropsLine|Name=Big bones|Quantity=1|Rarity=Always}}; ===Weapons=== has Ogre club Quantity=1 Rarity=Common and Iron spear Quantity=1 Rarity=Common; ===Other=== has Starved ancient effigy Quantity=1 Rarity=Rare (gemw=no is not in the claim); ===Charms=== is {{Charm:Ogress_Champion}}, not expanded. Row order matches the claim. No page note limits these rows. Numbers: quantity 1 on all four rows, 100% heading. All match. Single source: the gen flag still asks for a second dated 2011 source for the drop table, and the IMPL GAP note (no drop script) is not a source question."
+checked = "2026-12-07"
+by = "haiku-5.5"

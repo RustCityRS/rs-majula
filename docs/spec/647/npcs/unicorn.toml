@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-unicorn_upass"
 kind = "cache"
 ref = "npc:unicorn_upass"
@@ -48,7 +41,7 @@ ref = "npc:unicorn_upass"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Unicorn: 15, 22"
+claim = "2011 wiki Infobox Monster 'level' for Unicorn: 15, 22"
 sources = ["wiki-unicorn"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -177,11 +170,11 @@ sources = []
 [[facts]]
 id = "drops-unicorn"
 section = "drops"
-claim = "2011 wiki drop list for Unicorn: Unicorn hide x1 Common; Lockpick x1 Uncommon"
+claim = "The 2011 wiki Drops section for Unicorn has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Unicorn horn x1 Always [under '100%']; Unicorn bone x1 Common (wiki note: During Rag and Bone Man) [under '100%']; Unicorn hide x1 Common (wiki note: During Fur 'n' Seek) [under '100%']; Lockpick x1 Uncommon [under 'Other']"
 sources = ["wiki-unicorn"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/unicorn.rs2:1"
-note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Unicorn hide, Lockpick | our table for unicorn: Bones x1 (always); Unicorn horn x1 (always)"
+note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Unicorn bone, Unicorn hide, Lockpick | our table for unicorn: Bones x1 (always); Unicorn horn x1 (always)"
 needs = "a second dated 2011 source for the drop table"
 gapkind = "wiki drop item missing from our table"
 
@@ -202,7 +195,7 @@ status = "settled"
 [[facts]]
 id = "unicorn-void"
 section = "combat"
-claim = "Void (634) npc 'unicorn': drop_table=unicorn"
+claim = "Void npc data for 'unicorn' (not a 2011 source): drop_table=unicorn"
 sources = ["void-unicorn"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -253,9 +246,8 @@ status = "settled"
 id = "unicorn-op2"
 element = "npc:unicorn"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-unicorn"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-unicorn"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

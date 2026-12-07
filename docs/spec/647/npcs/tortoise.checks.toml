@@ -1,0 +1,121 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4fad1e3041"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 9: |LP = 1000, 1200."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4aa779f2bc"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 13: |aggressive = No (The Gnomes that spawn after tortoise's death are, however)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "f2ac0b52d6"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 14: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cb1f3fc267"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 15: |immune to poison = No. The best-matching lines shown did not include this line; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "83697b1df7"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text lines 16-17: *Melee (level 79); *Melee, Ranged, and Magic (level 92)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8e8d4ff436"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text lines 18-19: *104 (level 79); 114 with melee, 60 with ranged and magic (level 92). The wiki side matches the claim. Our computed max hit (npc_melee_maxhit) is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "7d592bc13f"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 20: |weakness = Stab, Crush."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ffc7aefbb6"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 22: |examine = A large tortoise. / Massive beast of War with extra Gnome.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f08f24f970"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18), full text line 10: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6adace4fe3"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18, before build 2011-05-23): line 12 '|members = Yes' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a1dd000be1"
+result = "ok"
+detail = "wiki Tortoise revid 558763 (2011-05-18): line 21 '|always drops = [[Big bones]] + 3 [[bones]] (from Gnomes)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9eb2fba075"
+result = "ok"
+detail = "Wiki Tortoise revid 558763 (2011-05-18), line 8: '|level = 79, 92 ( Level 5 Gnome archer, Gnome driver, and a Gnome mage after death)'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "battle_tortoise_war2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:battle_tortoise_war2 (content/647/scripts/_unpack/all.npc:101901) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. The claim's scope excludes combat styles and combat messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "battle_tortoise-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:battle_tortoise (content/647/scripts/_unpack/all.npc:102155) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. The claim's scope excludes combat styles and combat messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "dc9228066a"
+result = "ok"
+detail = "Wiki Tortoise revid 558763 (2011-05-18, before build 2011-05-23) Drops section, lines 40-128, matches every row in the claim: 100% drops lines 42-43 (Big bones x1 Always; Bones x3 Always with the level 92 riders note on line 43); Seeds lines 49-62 (14 rows, including Watermelon seed x1 and Hammerstone seed x3 with blank rarity, and Rosemary/Barley/Strawberry with Unknown quantity); Herbs lines 67-77; Food lines 82-88; Runes/Talismans lines 93-96; Arrows lines 101-102; Clothing lines 109-111; Barlak XP Items lines 116-119; Other lines 126-128 (Humerus bone with the Fur 'n' Seek note). The claim describes the wiki rows only. The drop-script gap in the claim's note is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"

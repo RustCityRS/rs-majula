@@ -1,0 +1,127 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "af1616a1d2"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 7: |LP = 150/200/300"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "18f44efc4c"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 10: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a371711b80"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4ff8747b93"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 12: |immune to poison = No (not in the shown lines; found in full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fa3ff0f6cc"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 13: |attack style = Melee (not in the shown lines; found in full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b5ed228769"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 14: |max hit = 26/32/34. Our computed max hit (npc_melee_maxhit) was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "95fc5e89c5"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 15: |weakness = Ranged"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d11f5cca55"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 17: |examine = A guard for the humans against monster group."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "7f4f9e5b09"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f294e183de"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18, before build 2011-05-23), infobox line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e3ee1209af"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252 (2011-05-18), infobox line 16: '|always drops = [[Bones]]'; drop table line 34: Bones, Quantity=1, Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f571668c0c"
+result = "ok"
+detail = "wiki H.A.M. Guard revid 536252, 2011-05-18 (before build 2011-05-23), line 6: '|level = 12/18/22'. Matches the claim. The spec's request for a second dated source is a status note, not a mismatch."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "favour_guard_male_no_beard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc (worktree) line 53900 in [favour_guard_male_no_beard]: op2=Attack. Main checkout's copy has the same block at a different line offset (54056). Claim is settled by these two sources; only the Attack option is confirmed, not combat styles or messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "favour_guard_male_bearded-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc (worktree) line 53940 in [favour_guard_male_bearded]: op2=Attack. Main checkout's copy has the same block at a different line offset (54096). Claim is settled by these two sources; only the Attack option is confirmed, not combat styles or messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "favour_guard_long_beard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc (worktree) line 53977 in [favour_guard_long_beard]: op2=Attack. Main checkout's copy has the same block at a different line offset (54133). Claim is settled by these two sources; only the Attack option is confirmed, not combat styles or messages."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "ac723cd495"
+result = "ok"
+detail = "wiki-h-a-m-guard (revid 536252, 2011-05-18, before build 2011-05-23) Drops section, lines 31-101, matches every row in page order: Bones x1 Always under '100%' (line 34); Weapons/Armour rows (lines 39-43); Ammo rows Bronze arrow 1-8 Uncommon and Steel arrow 4 Uncommon (lines 48-49); Tools rows (lines 54-60); Clothing rows (lines 65-71); Other rows (lines 76-100), including Raw anchovies '1,2', Feather 1-7, and Clue scroll (Easy) (the piped label of 'Clue scroll{{!}}Clue scroll (Easy)'). Quantities and rarities match the claim in every row. Only one source for the table (the wiki page); the gap note about the missing drop script is not a claim check."
+checked = "2026-12-07"
+by = "haiku-5.5"

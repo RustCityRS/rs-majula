@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-jungle_horror_4349"
 kind = "cache"
 ref = "npc:jungle_horror_4349"
@@ -58,7 +51,7 @@ ref = "npc:harmless_island_jungle_horror_guard"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Jungle horror: 70"
+claim = "2011 wiki Infobox Monster 'level' for Jungle horror: 70"
 sources = ["wiki-jungle-horror"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -187,7 +180,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Jungle horror: Bones x1 Always; Iron warhammer x1 Common; Iron javelin x5 Common; Iron spear x1 Uncommon; Iron kiteshield x1 Common; Rune javelin x5 Rare; Dragon spear x1 Very rare; Nature rune x2-6 Common; Death rune x1 Uncommon; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Rare; Grimy irit x1 Rare; Grimy kwuarm x1 Rare; Grimy avantoe x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Rare; Grimy dwarf weed x1 Rare; Potato seed x1-4 Common; Onion seed x1-3 Common; Cabbage seed x1-3 Rare; Tomato seed x1-2 Rare; Sweetcorn seed x1-2 Rare; Strawberry seed x1 Rare; Evil turnip seed x1-4 Rare; Watermelon seed x1 Rare; Iron ore x1 (noted) Common; Teak logs x1 or 3 (noted) Common; Mahogany logs x1 Common; Pineapple x1-3 (noted) Common; Nature talisman x1 Rare; Big bones x1-3 Uncommon; Bones x1-2 Common; Uncut sapphire x1 Rare; Uncut emerald x1 Rare; Uncut ruby x1 Rare; Oak plank x4 Rare; Uncut diamond x1 Rare; Tooth half of a key x1 Rare; Loop half of a key x1 Rare; Foot bone x1 Uncommon; Clue scroll (medium) x1 Rare; Starved ancient effigy x1 Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Jungle horror has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Iron warhammer x1 Common [under 'Weapons and armour']; Iron javelin x5 Common [under 'Weapons and armour']; Iron spear x1 Uncommon [under 'Weapons and armour']; Iron kiteshield x1 Common [under 'Weapons and armour']; Rune javelin x5 Rare [under 'Weapons and armour']; Dragon spear x1 Very rare [under 'Weapons and armour']; Nature rune x2-6 Common [under 'Runes']; Death rune x1 Uncommon [under 'Runes']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Grimy irit x1 Rare [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy avantoe x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Potato seed x1-4 Common [under 'Seeds']; Onion seed x1-3 Common [under 'Seeds']; Cabbage seed x1-3 Rare [under 'Seeds']; Tomato seed x1-2 Rare [under 'Seeds']; Sweetcorn seed x1-2 Rare [under 'Seeds']; Strawberry seed x1 Rare [under 'Seeds']; Evil turnip seed x1-4 Rare [under 'Seeds']; Watermelon seed x1 Rare [under 'Seeds']; Iron ore x1 (noted) Common [under 'Other drops']; Teak logs x1 or 3 (noted) Common [under 'Other drops']; Mahogany logs x1 Common [under 'Other drops']; Pineapple x1-3 (noted) Common [under 'Other drops']; Nature talisman x1 Rare [under 'Other drops']; Big bones x1-3 Uncommon (wiki note: Usually dropped with Bones.) [under 'Other drops']; Bones x1-2 Common (wiki note: Usually dropped with Big bones when not 100% drop.) [under 'Other drops']; Uncut sapphire x1 Rare [under 'Other drops']; Uncut emerald x1 Rare [under 'Other drops']; Uncut ruby x1 Rare [under 'Other drops']; Oak plank x4 Rare [under 'Other drops']; Uncut diamond x1 Rare [under 'Other drops']; Tooth half of a key x1 Rare [under 'Other drops']; Loop half of a key x1 Rare [under 'Other drops']; Foot bone x1 Uncommon (wiki note: Only dropped during [[Fur 'n' Seek/Wish list) [under 'Other drops']; Clue scroll (medium) x1 Rare [under 'Other drops']; Starved ancient effigy x1 Rare [under 'Other drops']; Rare drop table xVaries Rare [under 'Other drops']. The Charms rows are the template {{Charm:Jungle_horror}}, not expanded on the page, so not listed"
 sources = ["wiki-jungle-horror"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -309,53 +302,48 @@ status = "settled"
 id = "jungle_horror-op2"
 element = "npc:jungle_horror"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jungle-horror"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-jungle_horror"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jungle_horror_4349-op2"
 element = "npc:jungle_horror_4349"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jungle-horror"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-jungle_horror_4349"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jungle_horror_4350-op2"
 element = "npc:jungle_horror_4350"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jungle-horror"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-jungle_horror_4350"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "jungle_horror_4351-op2"
 element = "npc:jungle_horror_4351"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jungle-horror"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-jungle_horror_4351"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "harmless_island_jungle_horror_guard-op2"
 element = "npc:harmless_island_jungle_horror_guard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-jungle-horror"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-harmless_island_jungle_horror_guard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

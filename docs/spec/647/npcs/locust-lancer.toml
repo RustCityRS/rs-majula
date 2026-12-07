@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Locust lancer: 109"
+claim = "2011 wiki Infobox Monster 'level' for Locust lancer: 109"
 sources = ["wiki-locust-lancer"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Locust lancer: Bones x1 Always; Scabarite notes x1 Unknown; Blood rune x1-7 Unknown; Lava rune x20 Unknown; Cosmic rune x5 Unknown; Rune 2h sword x1 Uncommon; Adamant arrow x24 Unknown; Adamant kiteshield x1 Unknown; Rune arrow x9 Unknown; Rune javelin x5 Unknown; Rune sq shield x1 Unknown; Rune warhammer x1 Unknown; Rune battleaxe x1 Unknown; Battlestaff x5 Unknown; Dragon spear x1 Rare; Uncut sapphire x1-2 Uncommon; Uncut emerald x1-2 Uncommon; Uncut ruby x1-2 Uncommon; Uncut diamond x1-2 Rare; Cactus seed x1 Unknown; Meat pizza x1 Unknown; Raw swordfish x1 Unknown; Swordfish x1 Unknown; Coin x15, 29, 60 Common; Desert goat horn x3 Unknown; Clue scroll (hard) x1 Unknown; Loop half of a key x1 Unknown; Tooth half of a key x1 Unknown; Marrentill tar x1 Unknown; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Locust lancer has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drops']; Scabarite notes x1 Unknown [under 'Unique drops']; Blood rune x1-7 Unknown [under 'Runes']; Lava rune x20 Unknown [under 'Runes']; Cosmic rune x5 Unknown [under 'Runes']; Rune 2h sword x1 Uncommon [under 'Weapons and armour']; Adamant arrow x24 Unknown [under 'Weapons and armour']; Adamant kiteshield x1 Unknown [under 'Weapons and armour']; Rune arrow x9 Unknown [under 'Weapons and armour']; Rune javelin x5 Unknown [under 'Weapons and armour']; Rune sq shield x1 Unknown [under 'Weapons and armour']; Rune warhammer x1 Unknown [under 'Weapons and armour']; Rune battleaxe x1 Unknown [under 'Weapons and armour']; Battlestaff x5 Unknown [under 'Weapons and armour']; Dragon spear x1 Rare [under 'Weapons and armour']; Uncut sapphire x1-2 Uncommon [under 'Gems']; Uncut emerald x1-2 Uncommon [under 'Gems']; Uncut ruby x1-2 Uncommon [under 'Gems']; Uncut diamond x1-2 Rare [under 'Gems']; Cactus seed x1 Unknown [under 'Seeds']; Meat pizza x1 Unknown [under 'Food']; Raw swordfish x1 Unknown [under 'Food']; Swordfish x1 Unknown [under 'Food']; Coin x15, 29, 60 Common [under 'Other']; Desert goat horn x3 Unknown [under 'Other']; Clue scroll (hard) x1 Unknown [under 'Other']; Loop half of a key x1 Unknown [under 'Other']; Tooth half of a key x1 Unknown [under 'Other']; Marrentill tar x1 Unknown [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-locust-lancer"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "scab_locust_lance-op2"
 element = "npc:scab_locust_lance"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-lancer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-scab_locust_lance"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

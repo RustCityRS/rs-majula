@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Skeleton warlord: 132"
+claim = "2011 wiki Infobox Monster 'level' for Skeleton warlord: 132"
 sources = ["wiki-skeleton-warlord"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Skeleton warlord: Bones x1 Always; Coins x ; Yew logs x1 Common; Sapphire ring x1 ; Silver bar x3 (noted) ; Steel bar x3 (noted) ; Grimy marrentill x1 ; Strength mix (2) x1 ; Rune scimitar x1 ; Iron kiteshield x1 ; Ancient page x1 ; Adamant bar x1 ; Gold bar x1 ; Adamant arrow x5 ; Steel hasta x1 ; Clue scroll (medium) x1 "
+claim = "The 2011 wiki Drops section for Skeleton warlord has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under 'Always']; Coins x (no rarity given) [under 'Other']; Yew logs x1 Common [under 'Other']; Sapphire ring x1 (no rarity given) [under 'Other']; Silver bar x3 (noted) (no rarity given) [under 'Other']; Steel bar x3 (noted) (no rarity given) [under 'Other']; Grimy marrentill x1 (no rarity given) [under 'Other']; Strength mix (2) x1 (no rarity given) [under 'Other']; Rune scimitar x1 (no rarity given) [under 'Other']; Iron kiteshield x1 (no rarity given) [under 'Other']; Ancient page x1 (no rarity given) [under 'Other']; Adamant bar x1 (no rarity given) [under 'Other']; Gold bar x1 (no rarity given) [under 'Other']; Adamant arrow x5 (no rarity given) [under 'Other']; Steel hasta x1 (no rarity given) [under 'Other']; Clue scroll (medium) x1 (no rarity given) [under 'Other']"
 sources = ["wiki-skeleton-warlord"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -185,9 +178,8 @@ status = "settled"
 id = "brut_skeleton3-op2"
 element = "npc:brut_skeleton3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-warlord"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-brut_skeleton3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

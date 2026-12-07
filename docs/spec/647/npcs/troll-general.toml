@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-troll_general2"
 kind = "cache"
 ref = "npc:troll_general2"
@@ -48,7 +41,7 @@ ref = "npc:troll_general3"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Troll general: 113, 171"
+claim = "2011 wiki Infobox Monster 'level' for Troll general: 113, 171"
 sources = ["wiki-troll-general"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -177,11 +170,11 @@ sources = []
 [[facts]]
 id = "drops-troll_general"
 section = "drops"
-claim = "2011 wiki drop list for Troll general: Big bones x1 Always; Steel platebody x1 Uncommon; Steel warhammer x1 Uncommon; Black warhammer x1 Uncommon; Mithril platebody x1 Uncommon; Adamant hatchet x1 Uncommon; Adamant sq shield x1 Uncommon; Rune warhammer x1 Uncommon; Rune javelin x1 Rare; Granite shield x1 Rare; Nature rune x16 Common; Law rune x4 Common; Earth rune x25, 65, 80 Uncommon; Nature talisman x1 Uncommon; Raw tuna x4 noted Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Coal x6 noted Uncommon; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy kwuarm x1 Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Uncommon; Coins x20, 40, 135, 190 Uncommon; Long bone x1 Uncommon; Curved bone x1 Uncommon; Tooth half of a key x1 Uncommon; Starved Ancient Effigy x1 Rare"
+claim = "The 2011 wiki Drops section for Troll general has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Always [under '100% drop']; Steel platebody x1 Uncommon [under 'Weapons and armour']; Steel warhammer x1 Uncommon [under 'Weapons and armour']; Black warhammer x1 Uncommon [under 'Weapons and armour']; Mithril platebody x1 Uncommon [under 'Weapons and armour']; Adamant hatchet x1 Uncommon [under 'Weapons and armour']; Adamant sq shield x1 Uncommon [under 'Weapons and armour']; Rune warhammer x1 Uncommon [under 'Weapons and armour']; Rune javelin x1 Rare [under 'Weapons and armour']; Granite shield x1 Rare [under 'Weapons and armour']; Nature rune x16 Common [under 'Magic']; Law rune x4 Common [under 'Magic']; Earth rune x25, 65, 80 Uncommon [under 'Magic']; Nature talisman x1 Uncommon [under 'Magic']; Raw tuna x4 noted Uncommon [under 'Raw materials']; Uncut sapphire x1 Uncommon [under 'Raw materials']; Uncut emerald x1 Uncommon [under 'Raw materials']; Uncut ruby x1 Uncommon [under 'Raw materials']; Coal x6 noted Uncommon [under 'Raw materials']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Uncommon [under 'Herbs']; Coins x20, 40, 135, 190 Uncommon [under 'Other drops']; Long bone x1 Uncommon [under 'Other drops']; Curved bone x1 Uncommon [under 'Other drops']; Tooth half of a key x1 Uncommon [under 'Other drops']; Court summons x1 Uncommon [under 'Other drops']; Starved Ancient Effigy x1 Rare [under 'Other drops']. The Charms rows are the template {{Charm:Troll_general}}, not expanded on the page, so not listed"
 sources = ["wiki-troll-general"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/troll_commander.rs2:1"
-note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Steel platebody, Steel warhammer, Black warhammer, Mithril platebody, Adamant hatchet, Adamant sq shield, Rune warhammer, Rune javelin, Granite shield, Nature rune, Law rune, Earth rune, Nature talisman, Raw tuna, Uncut sapphire, Uncut emerald, Uncut ruby, Coal, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy harralander, Grimy ranarr, Grimy irit, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Coins, Long bone, Curved bone, Tooth half of a key, Starved Ancient Effigy | our table for troll_general, troll_general2, troll_general3: Prison key x1 (if npc_findhero = ^true; if npc_type = troll_general | npc_type = troll_general2 | npc_t; if %troll_quest < ^troll_entered_prison & ~obj_gettotal(troll_k); Big bones x1 (always) | other: else if ($random < 49) obj_add(npc_coord, ~randomherb, ^lootdrop_duration); else obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
+note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Steel platebody, Steel warhammer, Black warhammer, Mithril platebody, Adamant hatchet, Adamant sq shield, Rune warhammer, Rune javelin, Granite shield, Nature rune, Law rune, Earth rune, Nature talisman, Raw tuna, Uncut sapphire, Uncut emerald, Uncut ruby, Coal, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy harralander, Grimy ranarr, Grimy irit, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Coins, Long bone, Curved bone, Tooth half of a key, Court summons, Starved Ancient Effigy | our table for troll_general, troll_general2, troll_general3: Prison key x1 (if npc_findhero = ^true; if npc_type = troll_general | npc_type = troll_general2 | npc_t; if %troll_quest < ^troll_entered_prison & ~obj_gettotal(troll_k); Big bones x1 (always) | other: else if ($random < 49) obj_add(npc_coord, ~randomherb, ^lootdrop_duration); else obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
 needs = "a second dated 2011 source for the drop table"
 gapkind = "wiki drop item missing from our table"
 
@@ -339,31 +332,28 @@ status = "settled"
 id = "troll_general-op2"
 element = "npc:troll_general"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-troll-general"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-troll_general"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "troll_general2-op2"
 element = "npc:troll_general2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-troll-general"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-troll_general2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "troll_general3-op2"
 element = "npc:troll_general3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-troll-general"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-troll_general3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

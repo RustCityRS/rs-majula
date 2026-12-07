@@ -39,13 +39,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-death_white_knight"
 kind = "cache"
 ref = "npc:death_white_knight"
@@ -68,7 +61,7 @@ ref = "npc:white_knight_3350"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for White Knight: 36, 38, 39, 42"
+claim = "2011 wiki Infobox Monster 'level' for White Knight: 36, 38, 39, 42"
 sources = ["wiki-white-knight"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -204,11 +197,11 @@ sources = []
 [[facts]]
 id = "drops-white_knight"
 section = "drops"
-claim = "2011 wiki drop list for White Knight: Bones x1 Always; Water rune x20-47 Common; Body rune x9-24 Common; Mind rune x5, 7, 10, 12 Common; Chaos rune x2-5 Uncommon; Nature rune x4-7 Uncommon; Law rune x2-3 Rare; Blood rune x2-3 Rare; Iron longsword x1 Common; Steel sword x1 Common; Mithril arrow x5, 7, 9 Common; Adamant arrow x2-5, 7 Uncommon; Steel med helm x1 Common; Rune javelin x5 Rare; Uncut sapphire x1 Rare; Uncut emerald x1 Very rare; Uncut ruby x1 Very rare; Uncut diamond x1 Very rare; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Rare; Grimy avantoe x1 Rare; Grimy kwuarm x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Rare; Grimy dwarf weed x1 Rare; Potato seed x4 Common; Tomato seed x3 Common; Cabbage seed x4 Common; Onion seed x4 Common; Sweetcorn seed x3 Uncommon; Watermelon seed x2 Uncommon; Strawberry seed x2 Rare; Coins x1-200 Common; Pot of flour x1 Rare; Half an apple pie x1 Uncommon; Iron ore x1 Uncommon; Iron bar x1-2 Common; Nature talisman x1 Very rare; Loop half of a key x1 Very rare; Tooth half of a key x1 Very rare"
+claim = "The 2011 wiki Drops section for White Knight has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Water rune x20-47 Common [under 'Runes']; Body rune x9-24 Common [under 'Runes']; Mind rune x5, 7, 10, 12 Common [under 'Runes']; Chaos rune x2-5 Uncommon [under 'Runes']; Nature rune x4-7 Uncommon [under 'Runes']; Law rune x2-3 Rare [under 'Runes']; Blood rune [[Members x2-3 Rare [under 'Runes']; Iron longsword x1 Common [under 'Weapons and armour']; Steel sword x1 Common [under 'Weapons and armour']; Mithril arrow x5, 7, 9 Common [under 'Weapons and armour']; Adamant arrow x2-5, 7 Uncommon [under 'Weapons and armour']; Steel med helm x1 Common [under 'Weapons and armour']; Rune javelin (m) x5 Rare [under 'Weapons and armour']; Uncut sapphire x1 Rare [under 'Gems']; Uncut emerald x1 Very rare [under 'Gems']; Uncut ruby x1 Very rare [under 'Gems']; Uncut diamond x1 Very rare [under 'Gems']; Grimy guam x1 Uncommon [under 'Herbs (m)']; Grimy marrentill x1 Uncommon [under 'Herbs (m)']; Grimy tarromin x1 Uncommon [under 'Herbs (m)']; Grimy harralander x1 Uncommon [under 'Herbs (m)']; Grimy ranarr x1 Uncommon [under 'Herbs (m)']; Grimy irit x1 Rare [under 'Herbs (m)']; Grimy avantoe x1 Rare [under 'Herbs (m)']; Grimy kwuarm x1 Rare [under 'Herbs (m)']; Grimy cadantine x1 Rare [under 'Herbs (m)']; Grimy lantadyme x1 Rare [under 'Herbs (m)']; Grimy dwarf weed x1 Rare [under 'Herbs (m)']; Potato seed x4 Common [under 'Seeds (m)']; Tomato seed x3 Common [under 'Seeds (m)']; Cabbage seed x4 Common [under 'Seeds (m)']; Onion seed x4 Common [under 'Seeds (m)']; Sweetcorn seed x3 Uncommon [under 'Seeds (m)']; Watermelon seed x2 Uncommon [under 'Seeds (m)']; Strawberry seed x2 Rare [under 'Seeds (m)']; Coins x1-200 Common [under 'Other']; Pot of flour x1 Rare [under 'Other']; Half an apple pie x1 Uncommon [under 'Other']; Iron ore x1 Uncommon [under 'Other']; Iron bar x1-2 Common [under 'Other']; Nature talisman (m) x1 Very rare [under 'Other']; Loop half of a key (m) x1 Very rare [under 'Other']; Tooth half of a key (m) x1 Very rare [under 'Other']"
 sources = ["wiki-white-knight"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/white_knight.rs2:1"
-note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Rune javelin, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy harralander, Grimy ranarr, Grimy irit, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Grimy dwarf weed, Potato seed, Tomato seed, Cabbage seed, Onion seed, Sweetcorn seed, Watermelon seed, Strawberry seed, Nature talisman, Loop half of a key, Tooth half of a key | our table for white_knight: Bones x1 (always); Iron longsword x1 (2/128); Steel sword x1 (1/128); Steel med helm x1 (1/128); Mind rune x5 (11/128); Nature rune x4 (4/128); Body rune x~random_range(9 (3/128); Chaos rune x2 (3/128); Water rune x~random_range(25 (3/128); Mithril arrow x5 (2/128); Adamant arrow x2 (1/128); Blood rune x2 (1/128; members only); Law rune x2 (1/128); Coins x5 (15/128); Coins x48 (15/128); Coins x15 (15/128); Coins x~random_range(45 (10/128); Coins x1 (5/128); Coins x2 (5/128); Coins x120 (1/128); Coins x8 (10/128); Iron bar x2 (6/128); Iron bar x1 (2/128); Half an apple pie x1 (1/128); Iron ore x1 (1/128); Pot of flour x1 (1/128) | other: obj_add(npc_coord, ~randomherb, ^lootdrop_duration); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
+note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Blood rune [[Members, Rune javelin (m), Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy harralander, Grimy ranarr, Grimy irit, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Grimy dwarf weed, Potato seed, Tomato seed, Cabbage seed, Onion seed, Sweetcorn seed, Watermelon seed, Strawberry seed, Nature talisman (m), Loop half of a key (m), Tooth half of a key (m) | our table for white_knight: Bones x1 (always); Iron longsword x1 (2/128); Steel sword x1 (1/128); Steel med helm x1 (1/128); Mind rune x5 (11/128); Nature rune x4 (4/128); Body rune x~random_range(9 (3/128); Chaos rune x2 (3/128); Water rune x~random_range(25 (3/128); Mithril arrow x5 (2/128); Adamant arrow x2 (1/128); Blood rune x2 (1/128; members only); Law rune x2 (1/128); Coins x5 (15/128); Coins x48 (15/128); Coins x15 (15/128); Coins x~random_range(45 (10/128); Coins x1 (5/128); Coins x2 (5/128); Coins x120 (1/128); Coins x8 (10/128); Iron bar x2 (6/128); Iron bar x1 (2/128); Half an apple pie x1 (1/128); Iron ore x1 (1/128); Pot of flour x1 (1/128) | other: obj_add(npc_coord, ~randomherb, ^lootdrop_duration); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
 needs = "a second dated 2011 source for the drop table"
 gapkind = "wiki drop item missing from our table"
 
@@ -251,7 +244,7 @@ sources = ["wiki-white-knight"]
 [[facts]]
 id = "white_knight-void"
 section = "combat"
-claim = "Void (634) npc 'white_knight': drop_table=white_knight"
+claim = "Void npc data for 'white_knight' (not a 2011 source): drop_table=white_knight"
 sources = ["void-white_knight"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -366,11 +359,10 @@ status = "settled"
 id = "white_knight-op2"
 element = "npc:white_knight"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-white-knight"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-white_knight"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -388,42 +380,38 @@ sources = []
 id = "death_white_knight-op2"
 element = "npc:death_white_knight"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-white-knight"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-death_white_knight"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "white_knight_3348-op2"
 element = "npc:white_knight_3348"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-white-knight"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-white_knight_3348"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "white_knight_3349-op2"
 element = "npc:white_knight_3349"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-white-knight"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-white_knight_3349"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "white_knight_3350-op2"
 element = "npc:white_knight_3350"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-white-knight"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-white_knight_3350"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

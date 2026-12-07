@@ -1,0 +1,104 @@
+[[checks]]
+fact = "renegade_knight-lp-conflict"
+claim_hash = "a3b6858439"
+result = "unresolved"
+detail = "Disagreeing sources: c-renegade_knight content/647/scripts/_unpack/all.npc:8635 'hitpoints=470'; wiki-renegade-knight revid 549823 (2011-05-07) line 7 '|LP = 490'. No dated 2011 source beyond these two settles it. Void code (~/src/void/data/area/kandarin/catherby/catherby.npcs.toml:48) has 'hitpoints = 480', which matches neither side and is not a cited source for this fact. The cache comment at all.npc:8631-8634 says 'void-634 has 470', which the void code here does not show."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7be459be2c"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 7 '|LP = 490'. Dated before build 2011-05-23. Conflicts with cache hitpoints=470; see renegade_knight-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7a6989f77c"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 10 '|aggressive = Yes'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2dafae52e8"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 11 '|poisonous = No'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "9e1fbec9cc"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 12 '|immune to poison = No'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "71983e2448"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 13 '|attack style = Melee'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "efcf5d32bf"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 14 '|max hit = 75'. Dated before build 2011-05-23. The generator's note says our max hit is computed by proc npc_melee_maxhit; that is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7d4932de61"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 16 '|examine = He isn't very friendly.'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "163fa2673b"
+result = "ok"
+detail = "wiki-renegade-knight revid 549823 (2011-05-07), infobox line 8 '|slaylvl = Not assigned'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f8a4fe7b26"
+result = "ok"
+detail = "wiki-renegade-knight, revid 549823 (2011-05-07, before build 2011-05-23), infobox line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "29d843aba9"
+result = "ok"
+detail = "wiki-renegade-knight, revid 549823 (2011-05-07, before build 2011-05-23), infobox line 15: '|always drops = Bones'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "24f78be531"
+result = "ok"
+detail = "Wiki Renegade Knight, revid 549823, 2011-05-07 (date from the source record, not in the dump file), raw wikitext line 6: '|level = 37' inside {{Infobox Monster}} (line 1, name = Renegade knight, line 2). Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "renegade_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): 'Primary button' section lists 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc, [renegade_knight] block (line 8620): op2=Attack (line 8623)."
+checked = "2026-12-07"
+by = "haiku-5.5"

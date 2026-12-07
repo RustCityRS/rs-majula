@@ -24,7 +24,7 @@ ref = "npc:trail_hard2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Saradomin wizard: 108, 128"
+claim = "2011 wiki Infobox Monster 'level' for Saradomin wizard: 108, 128"
 sources = ["wiki-saradomin-wizard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -153,7 +153,7 @@ sources = []
 [[facts]]
 id = "drops-trail_hard2"
 section = "drops"
-claim = "2011 wiki drop list for Saradomin wizard: Bones x1 Always; Water battlestaff x1 Uncommon; Earth battlestaff x1 Uncommon; Fire battlestaff x1 Uncommon; Earth rune x79, 86, 107 Uncommon; Fire rune x51, 180, 188 Uncommon; Nature rune x28, 30 Uncommon; Death rune x45 Uncommon; Blood rune x8, 40 Uncommon; Law rune x9, 10 Uncommon; Water rune x42, 126, 145 Uncommon; Air rune x189, 196 Uncommon; Cosmic rune x25 Uncommon; Coins x89 Uncommon"
+claim = "The 2011 wiki Drops section for Saradomin wizard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Water battlestaff x1 Uncommon [under 'Weapons and armour']; Earth battlestaff x1 Uncommon [under 'Weapons and armour']; Fire battlestaff x1 Uncommon [under 'Weapons and armour']; Earth rune x79, 86, 107 Uncommon [under 'Runes']; Fire rune x51, 180, 188 Uncommon [under 'Runes']; Nature rune x28, 30 Uncommon [under 'Runes']; Death rune x45 Uncommon [under 'Runes']; Blood rune x8, 40 Uncommon [under 'Runes']; Law rune x9, 10 Uncommon [under 'Runes']; Water rune x42, 126, 145 Uncommon [under 'Runes']; Air rune x189, 196 Uncommon [under 'Runes']; Cosmic rune x25 Uncommon [under 'Runes']; Coins x89 Uncommon [under 'Other']"
 sources = ["wiki-saradomin-wizard"]
 status = "single"
 impl = "content/647/scripts/minigames/game_trail/scripts/hard/saradomin_wizard.rs2:59"
@@ -192,12 +192,12 @@ status = "settled"
 id = "trail_hard2-op2"
 element = "npc:trail_hard2"
 action = "op2 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-saradomin-wizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,trail_hard2]; approach [apnpc2,trail_hard2] at content/647/scripts/minigames/game_trail/scripts/hard/saradomin_wizard.rs2:9"
+outcome = "unknown"
+status = "unknown"
+note = "cache op2=Attack; our handler [opnpc2,trail_hard2]; approach [apnpc2,trail_hard2] at content/647/scripts/minigames/game_trail/scripts/hard/saradomin_wizard.rs2:9; own handler; the 2011 wiki has a monster page (wiki-saradomin-wizard) but no text on this click"
 needs = "a dated 2011 recording of the attack click"
 impl = "content/647/scripts/minigames/game_trail/scripts/hard/saradomin_wizard.rs2:1"
+sources = []
 
 [[interactions]]
 id = "trail_hard2-op2-b1"

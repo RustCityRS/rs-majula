@@ -1,0 +1,138 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "80d9bb7796"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 7: |LP = 1050"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "63750b0706"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 14: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0be8608c1c"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 15: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8ba95fc8b0"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 16: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "1a611bd82a"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 17: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1f3f673db2"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 19: |max hit = 119. Strategy text line 30 also says a headbutt hits up to 119. Our max hit is not compared here (formula output not derived by this generator)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5a50b7bca7"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 20: |weakness = [[Slash]], [[Silverlight]], [[Darklight]], [[Holy water]], [[Magic]] (link markup around the names only)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "4bf27cf003"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 18: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "005b03a91a"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 22: |examine = An evil death demon.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5df931c93d"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 8: |slaylvl = 80. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8c58370c45"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 13: |members = Yes. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "de7680fa93"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), line 21: |always drops = [[Infernal ashes]]; line 50 lists Infernal ashes, Quantity 1, Rarity Always. Revid date is before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9b857816bd"
+result = "ok"
+detail = "wiki Nechryael revid 544977 (2011-05-21), lines 43-45 under ==Locations==: *[[Slayer Tower]] (top floor), *[[Chaos Tunnels]], *[[Daemonheim]]. Revid date is before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "34f3accb0a"
+result = "ok"
+detail = "Wiki Nechryael revid 544977 (2011-05-21, before build 2011-05-23): raw line 6 '|level = 115'; line 25 'Nechryael are level 115 demons'. Cache cross-check: slayer_nechryael vislevel=115 (all.npc:52196)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "slayer_nechryael-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:52189-52193 [slayer_nechryael] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are supported. The claim does not assert combat styles or messages, which it leaves unclaimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nechryael_10702-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:235755-235757 [nechryael_10702] has op2=Attack (and op3=Mark). Wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "92fc05d0dc"
+result = "ok"
+detail = "wiki-nechryael revid 544977 (2011-05-21), full text opened. Every claimed row matches name, quantity and rarity: Infernal ashes Always (line 50); Armour lines 58-64; Weapons lines 69-81 (Doomcore staff Rare with the 'Only in Daemonheim' ref, line 81); Runes lines 87-90; Seeds lines 95-106; Other lines 111-129 (Clue scroll (hard) Rare on line 124, with stray 'Coal amount (5053)' text that is not a drop row). No claimed row is missing from the source and no source row is missing from the claim. Numbers checked against source: 1, 5, 10, 45, 3, 37, 67, 150, 42,150, 5, 20, 44, 132, 460, 3000, 8992, 10, 100 (noted), Varies: all present with the claimed values. Source is before the 2011-05-23 build date. Charm template not expanded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"

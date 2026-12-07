@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-luc2_movario_khazard_guard_2"
 kind = "cache"
 ref = "npc:luc2_movario_khazard_guard_2"
@@ -53,7 +46,7 @@ ref = "npc:luc2_movario_khazard_guard_4"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Elite Khazard guard: 95"
+claim = "2011 wiki Infobox Monster 'level' for Elite Khazard guard: 95"
 sources = ["wiki-elite-khazard-guard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Elite Khazard guard: Steel full helm x1 ; Steel sword x1 ; Steel longsword x1 ; Blood rune x1 ; Fire rune x4-10 ; Earth rune x4-10 ; Air rune x4-10 ; Water rune x4-10 ; Mithril bar x1 ; Iron bar x1, 3 ; Steel bar x1 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Grimy ranarr x1 Rare; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Coins x31-224 ; Law talisman x1 ; Nature talisman x1 ; Waterskin (4) x1 ; Clue scroll (medium) x1 ; Half a meat pie x1 Rare; Starved ancient effigy x1 Very rare; Dwarf weed seed x1 Very rare"
+claim = "The 2011 wiki Drops section for Elite Khazard guard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Steel full helm x1 (no rarity given) [under 'Armour/Weapons']; Steel sword x1 (no rarity given) [under 'Armour/Weapons']; Steel longsword x1 (no rarity given) [under 'Armour/Weapons']; Blood rune x1 (no rarity given) [under 'Runes']; Fire rune x4-10 (no rarity given) [under 'Runes']; Earth rune x4-10 (no rarity given) [under 'Runes']; Air rune x4-10 (no rarity given) [under 'Runes']; Water rune x4-10 (no rarity given) [under 'Runes']; Mithril bar x1 (no rarity given) [under 'Bars/Ores']; Iron bar x1, 3 (no rarity given) [under 'Bars/Ores']; Steel bar x1 (no rarity given) [under 'Bars/Ores']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy tarromin x1 (no rarity given) [under 'Herbs']; Grimy harralander x1 (no rarity given) [under 'Herbs']; Grimy irit x1 (no rarity given) [under 'Herbs']; Grimy avantoe x1 (no rarity given) [under 'Herbs']; Grimy kwuarm x1 (no rarity given) [under 'Herbs']; Grimy cadantine x1 (no rarity given) [under 'Herbs']; Grimy lantadyme x1 (no rarity given) [under 'Herbs']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Uncut sapphire x1 (no rarity given) [under 'Gems']; Uncut emerald x1 (no rarity given) [under 'Gems']; Uncut ruby x1 (no rarity given) [under 'Gems']; Uncut diamond x1 (no rarity given) [under 'Gems']; Coins x31-224 (no rarity given) [under 'Other drops']; Law talisman x1 (no rarity given) [under 'Other drops']; Nature talisman x1 (no rarity given) [under 'Other drops']; Waterskin (4) x1 (no rarity given) [under 'Other drops']; Clue scroll (medium) x1 (no rarity given) [under 'Other drops']; Half a meat pie x1 Rare [under 'Other drops']; Starved ancient effigy x1 Very rare [under 'Other drops']; Dwarf weed seed x1 Very rare [under 'Other drops']. The Charms rows are the template {{Charm:Elite_Khazard_guard}}, not expanded on the page, so not listed"
 sources = ["wiki-elite-khazard-guard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -242,42 +235,38 @@ status = "settled"
 id = "luc2_movario_khazard_guard_1-op2"
 element = "npc:luc2_movario_khazard_guard_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-khazard-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_movario_khazard_guard_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_movario_khazard_guard_2-op2"
 element = "npc:luc2_movario_khazard_guard_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-khazard-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_movario_khazard_guard_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_movario_khazard_guard_3-op2"
 element = "npc:luc2_movario_khazard_guard_3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-khazard-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_movario_khazard_guard_3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "luc2_movario_khazard_guard_4-op2"
 element = "npc:luc2_movario_khazard_guard_4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-elite-khazard-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-luc2_movario_khazard_guard_4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

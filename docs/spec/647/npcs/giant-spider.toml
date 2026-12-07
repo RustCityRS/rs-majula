@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-giantspider2"
 kind = "cache"
 ref = "npc:giantspider2"
@@ -53,7 +46,7 @@ ref = "npc:1st4h_giantspider1"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Giant spider: 2, 24, 27, 50"
+claim = "2011 wiki Infobox Monster 'level' for Giant spider: 2, 24, 27, 50"
 sources = ["wiki-giant-spider"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -190,7 +183,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Giant spider: Air rune x4-6 Uncommon; Earth rune x4 Uncommon; Fire rune x6 Uncommon; Body rune x7 Rare; Bronze med helm x1 Common; Bronze bolts x8 Uncommon; Bronze arrow x4-11 Uncommon; Longbow x1 Rare; Bronze kiteshield x1 Very rare; Staff of air x1 Rare; Sling x1 Rare; Coins x1-20 Common; Cabbage x1 Common; Bread dough x1 Common; Earth talisman x1 Uncommon; Air talisman x1 Rare; Cooking apple x2 (not noted) Rare; Brass necklace x1 Rare; Vial x1 Rare"
+claim = "The 2011 wiki Drops section for Giant spider has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Air rune x4-6 Uncommon [under 'Charms > Runes']; Earth rune x4 Uncommon [under 'Charms > Runes']; Fire rune x6 Uncommon [under 'Charms > Runes']; Body rune x7 Rare [under 'Charms > Runes']; Bronze med helm x1 Common [under 'Charms > Weapons/Armour/Ammunition']; Bronze bolts x8 Uncommon [under 'Charms > Weapons/Armour/Ammunition']; Bronze arrow x4-11 Uncommon [under 'Charms > Weapons/Armour/Ammunition']; Longbow x1 Rare [under 'Charms > Weapons/Armour/Ammunition']; Bronze kiteshield x1 Very rare [under 'Charms > Weapons/Armour/Ammunition']; Staff of air x1 Rare [under 'Charms > Special Second Drops']; Sling x1 Rare [under 'Charms > Special Second Drops']; Coins x1-20 Common [under 'Charms > Other']; Cabbage x1 Common [under 'Charms > Other']; Bread dough x1 Common [under 'Charms > Other']; Earth talisman x1 Uncommon [under 'Charms > Other']; Air talisman x1 Rare [under 'Charms > Other']; Cooking apple x2 (not noted) Rare [under 'Charms > Other']; Brass necklace x1 Rare [under 'Charms > Other']; Vial x1 Rare [under 'Charms > Other']. The Charms rows are the template {{Charm:Giant_spider}}, not expanded on the page, so not listed"
 sources = ["wiki-giant-spider"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -353,42 +346,38 @@ status = "settled"
 id = "giantspider1-op2"
 element = "npc:giantspider1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-spider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giantspider1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "giantspider2-op2"
 element = "npc:giantspider2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-spider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-giantspider2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "sos_pest_giantspider1-op2"
 element = "npc:sos_pest_giantspider1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-spider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_pest_giantspider1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "1st4h_giantspider1-op2"
 element = "npc:1st4h_giantspider1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-spider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-1st4h_giantspider1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

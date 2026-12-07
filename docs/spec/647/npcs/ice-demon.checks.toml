@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9f5fd592d1"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 7: '|LP = 1500'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "290a1efa03"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0a4ea4cf67"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a5d6aa61c7"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 12: '|immune to poison = Yes'. This checks the wiki claim only; the IMPL GAP note is not part of this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "53cfa45737"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 13: '|attack style = Ranged and Magic'. Line 22 also says the demon attacks using both Magic and Ranged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "493eea0f1c"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 14: '|max hit = 230 (approx)'. The computed max hit from the npc stats is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9c9a30c1a6"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 15: '|weakness = [[Silverlight]], [[Darklight]], [[Ranged]], Crush Weapons'. Wiki link markup only; the listed weaknesses match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a169511537"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 17: '|examine = A demon made of ice.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "68a488873f"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, per source label), line 8: '|slaylvl = no'. Line 19 also says it is not one of the types assigned for Slayer tasks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b82a9be636"
+result = "ok"
+detail = "wiki Ice demon revid 537634, dated 2011-05-16 (before build 2011-05-23), line 9: '|members = Yes'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8e8df30857"
+result = "ok"
+detail = "wiki Ice demon revid 537634, dated 2011-05-16 (before build 2011-05-23), line 16: '|always drops = [[Infernal ashes]], [[Frostenhorn]]'. Line 19 of the same revid also names the Frostenhorn and infernal ashes as drops. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "84679c266f"
+result = "ok"
+detail = "wiki Ice demon revid 537634 (2011-05-16, before build 2011-05-23) line 6: '|level = 177' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mah4_ice_demon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 207848 (npc:mah4_ice_demon) reads op2=Attack, so the npc has an Attack option. Wiki Game controls revid 533770 (dated 2011-04-29 in the source listing; the raw dump has no timestamp header) reads: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "554d361595"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 7: |LP = 660."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0c5364998b"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "93e822e033"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "6f4930e35d"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "75cfc470cf"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 15: |attack style = [[Melee]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "38aab79353"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 16: |max hit = 70. Wiki side only; the comparison against [proc,npc_melee_maxhit] was not made here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "32ab7c4347"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 17: |weakness = [[Magic]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e2fa5bf8bf"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 19: |examine = Looks pretty otherworldly to me!(previously \"Is he invisible or just a set of floating clothing?\"). Line 126 gives the old examine text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a47f9b7879"
+result = "ok"
+detail = "wiki revid 546232 (2011-05-18), line 8: |slaylvl = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6a40300053"
+result = "ok"
+detail = "wiki Otherworldly being, revid 546232, 2011-05-18 (before build 2011-05-23), infobox line 11: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4717357111"
+result = "ok"
+detail = "wiki Otherworldly being, revid 546232, 2011-05-18, infobox line 18: |always drops = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "93c595836c"
+result = "ok"
+detail = "Wiki Otherworldly being revid 546232 (2011-05-18, before build date 2011-05-23): infobox line 6 '|level = 64'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "otherworldly_being-void"
+claim_hash = "44094ae486"
+result = "ok"
+detail = "Void ~/src/void/data/area/misthalin/zanaris/zanaris.npcs.toml line 174 is inside the [otherworldly_being] block (line 164): drop_table = \"otherworldly_being\". Void source, not a 2011 source; judged on code only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "otherworldly_being-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:otherworldly_being (content/647/scripts/_unpack/all.npc:4671) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), 'Primary button' list (line 15): 'On a character that can be attacked, usually of a higher level: Attack.' Both dates are before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-otherworldly_being"
+claim_hash = "c39c3f1cf8"
+result = "ok"
+detail = "Wiki Otherworldly being revid 546232 (2011-05-18), Drops section (raw lines 62-121). Every row in the claim matches its {{DropsLine}} name, quantity, rarity and section heading. Coins is Quantity=15, 30, 315 Common (line 115). Gold bar has blank Quantity and Rarity (line 120). Rare drop table is Quantity=Varies, Rarity=Rare (line 121). The revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

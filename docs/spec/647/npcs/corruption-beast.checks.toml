@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c05da72490"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 7: |LP = 1800"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cf79a04a95"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "03a635f1a7"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1ad346c81d"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 12: |immune to poison = No (the lines shown listed slaylvl at line 8; the full text was checked)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "12137a5757"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "de3deb1cc3"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 14: |max hit = 160 (approx). The generator does not compare our computed max hit; this checks only the wiki value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "dee88ee03d"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 15: |weakness = Stab"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7db8dc174f"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 17: |examine = A tainted creature of the corruption"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "983bf84c13"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d0b82c32fb"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), infobox line 9: '|members = Yes'. Single source, dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0d75d6f876"
+result = "ok"
+detail = "wiki Corruption beast revid 526710 (2011-05-14), infobox line 16: '|always drops = Bones'. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "93c98ea5b1"
+result = "ok"
+detail = "Wiki Corruption beast revid 526710 (2011-05-14, before build 2011-05-23), Infobox Monster: '|level = 180'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nom_destruction_beast-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:215253-215256, [nom_destruction_beast] (name=Corruption beast) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki also adds 'usually of a higher level'; the claim does not state this, and it does not contradict it. The claim's note about combat styles and combat messages is not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "b40bb730db"
+result = "ok"
+detail = "Wiki Corruption beast revid 526710 (2011-05-14, before build 2011-05-23). Drops section line 28: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} is the only row, matching 'Bones x1 Always'. Infobox line 16: '|always drops = Bones' agrees. Full text read at wiki-526710.txt."
+checked = "2026-12-07"
+by = "haiku-5.5"

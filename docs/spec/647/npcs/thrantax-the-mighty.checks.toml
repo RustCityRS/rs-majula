@@ -1,0 +1,96 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "633fe62b91"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 7 '|LP = 800'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bb4f47bac0"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 10 '|aggressive = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d7c3b6b2d5"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 11 '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bcc78d705c"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 12 '|immune to poison = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fdf4c0e85c"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 13 '|attack style = [[Melee]]'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3b6fddc1f4"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 17 '|max hit = 100 (approx)'. Formula output not compared, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "360c3fe724"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 16 '|examine = A terrifying spirit.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "f4e6e0af3e"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839, 2011-05-21: line 8 '|slaylvl = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ef33894fb8"
+result = "ok"
+detail = "wiki Thrantax the Mighty, revid 557839, 2011-05-21 (before build 2011-05-23), line 9: '|members = Yes'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a567200519"
+result = "ok"
+detail = "wiki Thrantax the Mighty, revid 557839, 2011-05-21 (before build 2011-05-23), line 15: '|always drops = Nothing'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5f48f9ea85"
+result = "ok"
+detail = "wiki Thrantax the Mighty revid 557839 (2011-05-21, before build 2011-05-23): line 6 \"|level = 92\"; line 21 \"Despite being level 92, Thrantax is very easy to kill.\""
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "thrantax-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770: revid 533770, source date 2011-04-29 (before build 2011-05-23). Primary-button default-action list reads '*On a character that can be attacked, usually of a higher level: Attack.' This matches the claim's 'Attack' on 'a character that can be attacked'. c-thrantax: content/647/scripts/_unpack/all.npc:8659 reads 'op2=Attack' in block [thrantax] (lines 8654-8679), so the cache gives the npc an Attack option. Only the op2 Attack option and the Game controls wording are checked here, not the combat styles or combat messages, which the spec note already excludes."
+checked = "2026-12-07"
+by = "haiku-5.5"

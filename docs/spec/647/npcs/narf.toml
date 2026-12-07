@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Narf: 2"
+claim = "2011 wiki Infobox Monster 'level' for Narf: 2"
 sources = ["wiki-narf"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -151,7 +144,7 @@ sources = []
 [[facts]]
 id = "drops-falador_doric_area_man2"
 section = "drops"
-claim = "2011 wiki drop list for Narf: Bones x1 Always; Chaos rune x2, 4 ; Earth rune x4 ; Earth talisman x1 ; Fire rune x6 ; Mind rune x9 ; Bronze med helm x1 ; Iron dagger x1 ; Staff of air x1 ; Bronze arrow x7 ; Bronze bolts x2-12 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy ranarr x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Coins x3, 5, 15 ; Fishing bait x ; Copper ore x1 ; Cabbage x1 ; Clue scroll (easy) x1 Rare"
+claim = "The 2011 wiki Drops section for Narf has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Chaos rune x2, 4 (no rarity given) [under 'Runes and Talismans']; Earth rune x4 (no rarity given) [under 'Runes and Talismans']; Earth talisman x1 (no rarity given) [under 'Runes and Talismans']; Fire rune x6 (no rarity given) [under 'Runes and Talismans']; Mind rune x9 (no rarity given) [under 'Runes and Talismans']; Bronze med helm x1 (no rarity given) [under 'Weapons, Ammunition and Armour']; Iron dagger x1 (no rarity given) [under 'Weapons, Ammunition and Armour']; Staff of air x1 (no rarity given) [under 'Weapons, Ammunition and Armour']; Bronze arrow x7 (no rarity given) [under 'Weapons, Ammunition and Armour']; Bronze bolts x2-12 (no rarity given) [under 'Weapons, Ammunition and Armour']; Grimy guam x1 (no rarity given) [under 'Herbs(m)']; Grimy marrentill x1 (no rarity given) [under 'Herbs(m)']; Grimy tarromin x1 (no rarity given) [under 'Herbs(m)']; Grimy harralander x1 (no rarity given) [under 'Herbs(m)']; Grimy ranarr x1 (no rarity given) [under 'Herbs(m)']; Grimy irit x1 (no rarity given) [under 'Herbs(m)']; Grimy avantoe x1 (no rarity given) [under 'Herbs(m)']; Grimy kwuarm x1 (no rarity given) [under 'Herbs(m)']; Grimy cadantine x1 (no rarity given) [under 'Herbs(m)']; Grimy lantadyme x1 (no rarity given) [under 'Herbs(m)']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs(m)']; Nothing x0 (no rarity given) [under 'Other']; Coins x3, 5, 15 (no rarity given) [under 'Other']; Fishing bait x (no rarity given) [under 'Other']; Copper ore x1 (no rarity given) [under 'Other']; Cabbage x1 (no rarity given) [under 'Other']; Clue scroll (easy) x1 Rare (wiki note: [[Members) [under 'Other']"
 sources = ["wiki-narf"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/man.rs2:2"
@@ -202,9 +195,8 @@ sources = []
 id = "falador_doric_area_man2-op2"
 element = "npc:falador_doric_area_man2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-narf"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-falador_doric_area_man2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "contact_banker_female_multi-op1"
+claim_hash = "9d04cdd569"
+result = "ok"
+detail = "wiki Banker revid 520697 (2011-05-22, before build 2011-05-23): 'Players can speak to a banker either by clicking the banker or by clicking on the bank booth.' This supports the speak-on-click part of the claim. The wiki does not name an op number. Code side: all.npc line 133717 op1=Talk-to; banker.rs2:7-12 [apnpc1,_bank_teller] runs @talk_to_banker. The dialogue text is not claimed as sourced."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "contact_banker_female_multi-op3"
+claim_hash = "4d9abf2829"
+result = "ok"
+detail = "wiki Banker revid 520697 (2011-05-22), line 22: 'Players can right-click the banker and select \"Bank Banker\" to access the bank interface directly.' Wiki Game controls revid 533770 (2011-04-29), line 32: 'avoid the usual dialogue with the banker by using the secondary click option ... (usually) \"Bank banker\".' Both revids predate 2011-05-23. Cache content/647/scripts/_unpack/all.npc:16332-16337 [banker1] has op3=Bank. Cache content/647/scripts/interface_bank/scripts/banker.rs2:14 [apnpc3,_bank_teller] leads to @openbank at line 19. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "banker:banker1-op3"

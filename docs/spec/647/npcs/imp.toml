@@ -39,13 +39,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-summonedimp"
 kind = "cache"
 ref = "npc:summonedimp"
@@ -63,7 +56,7 @@ ref = "npc:champions_imp_follower"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Imp: 2, 7"
+claim = "2011 wiki Infobox Monster 'level' for Imp: 2, 7"
 sources = ["wiki-imp"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -207,7 +200,7 @@ sources = []
 [[facts]]
 id = "drops-imp"
 section = "drops"
-claim = "2011 wiki drop list for Imp: Impious ashes x1 Always; Hammer x1 Common; Ball of wool x1 Common; Shears x1 Uncommon; Tinderbox x1 Uncommon; Bucket x1 Uncommon; Grain x1 Uncommon; Empty pot x1 Rare; Jug x1 Rare; Jug of water x1 Rare; Bucket of water x1 Rare; Raw chicken x1 Uncommon; Egg x1 Uncommon; Burnt meat x1 Uncommon; Cooked meat x1 Rare; Burnt bread x1 Rare; Bread x1 Rare; Bread dough x1 Rare; Pot of flour x1 Rare; Cabbage x1 Rare; Wizard hat (blue) x1 Common; Chef's hat x1 Uncommon; Bronze bolts x1 Common; Mind talisman x1 Uncommon; White bead x1 Uncommon; Yellow bead x1 Uncommon; Black bead x1 Uncommon; Red bead x1 Uncommon; Ashes x1 Uncommon; Cadava berries x1 Uncommon; Potion x1 Rare; Flier x1 Rare; Champion scroll (imp) x1 Very rare; Bucket of milk x1 Very rare; Oak stock x1 Very rare; Wizard hat (black) x1 Very rare; Bronze bar x1 Very rare; Gold bar x1 Very rare; Air talisman x1 Very rare"
+claim = "The 2011 wiki Drops section for Imp has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Impious ashes x1 Always [under '100% drop']; Hammer x1 Common [under 'Tools and supplies']; Ball of wool x1 Common [under 'Tools and supplies']; Shears x1 Uncommon [under 'Tools and supplies']; Tinderbox x1 Uncommon [under 'Tools and supplies']; Bucket x1 Uncommon [under 'Tools and supplies']; Grain x1 Uncommon [under 'Tools and supplies']; Empty pot x1 Rare [under 'Tools and supplies']; Jug x1 Rare [under 'Tools and supplies']; Jug of water x1 Rare [under 'Tools and supplies']; Bucket of water x1 Rare [under 'Tools and supplies']; Raw chicken x1 Uncommon [under 'Food and Cooking']; Egg x1 Uncommon [under 'Food and Cooking']; Burnt meat x1 Uncommon [under 'Food and Cooking']; Cooked meat x1 Rare [under 'Food and Cooking']; Burnt bread x1 Rare [under 'Food and Cooking']; Bread x1 Rare [under 'Food and Cooking']; Bread dough x1 Rare [under 'Food and Cooking']; Pot of flour x1 Rare [under 'Food and Cooking']; Cabbage x1 Rare [under 'Food and Cooking']; Wizard hat (blue) x1 Common [under 'Clothing']; Chef's hat x1 Uncommon [under 'Clothing']; Bronze bolts x1 Common [under 'Magic and Ammo']; Mind talisman x1 Uncommon [under 'Magic and Ammo']; White bead x1 Uncommon [under 'Other']; Yellow bead x1 Uncommon [under 'Other']; Black bead x1 Uncommon [under 'Other']; Red bead x1 Uncommon [under 'Other']; Ashes x1 Uncommon [under 'Other']; Cadava berries x1 Uncommon [under 'Other']; Potion x1 Rare [under 'Other']; Flier x1 Rare [under 'Other']; Champion scroll (imp) x1 Very rare [under 'Other']; Bucket of milk x1 Very rare [under 'Level-7 imp specific drops']; Oak stock x1 Very rare [under 'Level-7 imp specific drops']; Wizard hat (black) x1 Very rare [under 'Level-7 imp specific drops']; Bronze bar x1 Very rare [under 'Level-7 imp specific drops']; Gold bar x1 Very rare [under 'Level-7 imp specific drops']; Air talisman x1 Very rare [under 'Level-7 imp specific drops']"
 sources = ["wiki-imp"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/imp.rs2:7"
@@ -232,7 +225,7 @@ status = "settled"
 [[facts]]
 id = "imp-void"
 section = "combat"
-claim = "Void (634) npc 'imp': drop_table=imp"
+claim = "Void npc data for 'imp' (not a 2011 source): drop_table=imp"
 sources = ["void-imp"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -369,33 +362,30 @@ status = "settled"
 id = "imp-op2"
 element = "npc:imp"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-imp"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-imp"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "summonedimp-op2"
 element = "npc:summonedimp"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-imp"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-summonedimp"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "godwars_ancient_imp-op2"
 element = "npc:godwars_ancient_imp"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-imp"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_ancient_imp"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

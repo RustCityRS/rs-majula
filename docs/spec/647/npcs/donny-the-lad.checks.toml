@@ -1,0 +1,127 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "65ea0d1d8b"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 7 '|LP = 370'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d60f6d09b2"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 11 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "76fca487b4"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f4de83b813"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 13 '|immune to poison = no'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "db6bfb09a6"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 14 '|attack style = melee'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "359d2ff908"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 16 '|max hit = 40 (approx)'. The max-hit formula comparison against [proc,npc_melee_maxhit] was not made."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "238e64e9bd"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 17 '|weakness = slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "0123e400e8"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 15 '|attack speed = 6'. Not in the shown lines; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "43ba25c7bb"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18): line 19 '|examine = Has a fearsome posture.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "03f704b99b"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18), line 8: '|slaylvl = Not assigned'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5a788ca288"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18), line 10: '|members = No'. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "521f46063b"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18), line 18: '|always drops = [[Bones]]'; line 30: DropsLine Bones, Quantity=1, Rarity=Always. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "17878aa8f9"
+result = "ok"
+detail = "wiki-donny-the-lad, revid 528756, dated 2011-05-18 (before build 2011-05-23): raw wikitext line 6 reads '|level = 34' inside {{Infobox Monster}} with name 'Donny the Lad'. Only one source is cited; it is the only 2011 wiki revision with this value, and nothing in the cited sources disagrees. Cache npc:donny_the_lad (content/647/scripts/_unpack/all.npc, line 7552 'vislevel=34') agrees, but it is not cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "donny_the_lad-void"
+claim_hash = "2e9acdac0f"
+result = "ok"
+detail = "Void code, data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml: [donny_the_lad] block at line 77 (id = 203). Line 84 'max_hit_melee = 40' and line 89 'drop_table = 'wilderness_bandit''. Both match the claim. Void is later code, so it was judged on content only, not dated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "donny_the_lad-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29 per the spec's source entry; the dump has no timestamp): line 15 reads 'On a character that can be attacked, usually of a higher level: Attack.' This matches the claim. cache all.npc:7551 [donny_the_lad] reads op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-donny_the_lad"
+claim_hash = "aad4437531"
+result = "ok"
+detail = "wiki Donny the Lad revid 528756 (2011-05-18 per the spec's source entry; the dump has no timestamp). Section 100% (lines 28-31): Bones, Quantity 1, Always. Section Runes (lines 33-38): Water rune 30 Uncommon, Chaos rune 3 Rare, Law rune 2 Rare. Section Other (lines 40-54): Coins 10-69 Common, Silver ore 1 rare, Swordfish 5 (noted) rare, Clue scroll (easy) 1 Rare. Page order matches the claim. The page has no notes that limit any row by place, level or quest."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,456 @@
+[[checks]]
+fact = "newbiegiantrat-lp-conflict"
+claim_hash = "ae1746307d"
+result = "unresolved"
+detail = "cache all.npc:31783 [newbiegiantrat] (vislevel=3) says hitpoints=30. wiki Giant rat revid 534166 (2011-04-17, before build) gives |LP = 40 / 50 / 100 / 260 / 811 (line 7) for the Giant rat page as a whole, paired with 6 levels (2 / 3 / 6 / 26 / 71 / 96) and no mapping to newbiegiantrat. The wiki does not state a life-points value for newbiegiantrat, so it does not settle the conflict. No third source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ff7109c4b6"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 7: '|LP = 40 / 50 / 100 / 260 / 811'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e10f69f86f"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 10: '|aggressive = Yes except level 2 or 3, always aggressive in [[Wilderness]]'. Matches the claim (wiki link markup only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "850b730f75"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 11: '|poisonous = No'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "76993c0e99"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 12: '|immune to poison = No'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8905cdfa13"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 13: '|attack style = Melee'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2b0864ad45"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 14: '|max hit = 17/20/40/119'. Exact match. Our computed max hit is not compared (per the generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2c35b6805f"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 15: '|weakness = None'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "8039dcdc5c"
+result = "ok"
+detail = "wiki Giant rat revid 534166, 2011-04-17 (before build 2011-05-23), infobox line 17: '|examine = Overgrown vermin.'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "01f9794524"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b9dd57630d"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 9: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dd8a1d0789"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), infobox line 16: |always drops = [[Bones]], [[Raw rat meat]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "40182164ca"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), Locations section lines 24-36 list all 13 places in the claim: Melzar's Maze (Dragon Slayer), Tutorial Island dungeon, Stronghold of Security, Varrock sewers, south-west of Port Sarim, Grand tree mine, behind Lumbridge Castle, Lumbridge Swamp, path to East Varrock Mine, Wilderness levels 1-5 north of Varrock castle (line 33: 6 rats), pen south of Varrock, Edgevile dungeon, Daemonheim (Dungeoneering only). Nothing extra or missing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ff0c615b63"
+result = "ok"
+detail = "Wiki Giant rat revid 534166 (2011-04-17, before build), Infobox Monster line 4: '|level = 2 / 3 / 6 / 26 / 71 / 96', exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_1-void"
+claim_hash = "d326618843"
+result = "ok"
+detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_1] at line 3688, drop_table = \"dungeoneering_bones\" at line 3699. Code says the claim; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_2-void"
+claim_hash = "82e9ec73bd"
+result = "ok"
+detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_2] at line 3701, drop_table = \"dungeoneering_bones\" at line 3713. Code says the claim; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_3-void"
+claim_hash = "c1110daa24"
+result = "ok"
+detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_3] at line 3715, drop_table = \"dungeoneering_bones\" at line 3726. Code says the claim; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_4-void"
+claim_hash = "4d2d40034c"
+result = "ok"
+detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_4] at line 3728, drop_table = \"dungeoneering_bones\" at line 3739. Code says the claim; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_5-void"
+claim_hash = "ffaf41f381"
+result = "ok"
+detail = "Void data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: [rand_giant_rat_5] at line 3741, drop_table = \"dungeoneering_bones\" at line 3752. Code says the claim; not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_6-void"
+claim_hash = "84da834d23"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: the [rand_giant_rat_6] block (line 3754, id 10485, clone giant_rat_lumbridge_swamp) sets drop_table = \"dungeoneering_bones\" at line 3765. The cited lines 3699, 3713 and 3726 are in the blocks above it (rand_giant_rat_1 to rand_giant_rat_3), so the citation's line numbers are wrong, but the claim itself is in the source. Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_7-void"
+claim_hash = "5664907991"
+result = "ok"
+detail = "void ~/src/void/data/skill/dungeoneering/monster/dungeon_monster.npcs.toml: the [rand_giant_rat_7] block (line 3767, id 10486, clone giant_rat_lumbridge_swamp) sets drop_table = \"dungeoneering_bones\" at line 3778. The cited lines 3699, 3713 and 3726 are in the blocks above it (rand_giant_rat_1 to rand_giant_rat_3), so the citation's line numbers are wrong, but the claim itself is in the source. Void is later code, so the date rule does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giantrat-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:3233 in [giantrat]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giantrat1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:3265 in [giantrat1]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_446-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:14661 in [giant_rat_446]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_2091-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:62568 in [giant_rat_2091]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_giantrat-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:114066 in [sos_fam_giantrat]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_4922-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:126777 in [giant_rat_4922]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_4923-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:126815 in [giant_rat_4923]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_4924-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:126853 in [giant_rat_4924]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_4926-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:126875 in [giant_rat_4926]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_4927-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; before build 2011-05-23): '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:126905 in [giant_rat_4927]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "newbiegiantrat2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [newbiegiantrat2] (line 127323): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "newbiegiantrat3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [newbiegiantrat3] (line 127355): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_giantrat2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [sos_fam_giantrat2] (line 127386): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_fam_giantrat3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [sos_fam_giantrat3] (line 127409): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_8828-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [giant_rat_8828] (line 203999): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_8829-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [giant_rat_8829] (line 204030): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [rand_giant_rat_1] (line 231625): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [rand_giant_rat_2] (line 231658): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [rand_giant_rat_3] (line 231691): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [rand_giant_rat_4] (line 231724): op2=Attack. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:231755-231757 [rand_giant_rat_5] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:231788-231790 [rand_giant_rat_6] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_giant_rat_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:231821-231823 [rand_giant_rat_7] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_12348-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:261646-261650 [giant_rat_12348] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_12349-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:261669-261672 [giant_rat_12349] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_12350-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:261691-261694 [giant_rat_12350] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "giant_rat_12351-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:261713-261716 [giant_rat_12351] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:270012-270014 [rand_warped_giant_rat_1] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:270029-270031 [rand_warped_giant_rat_2] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache all.npc:270046-270048 [rand_warped_giant_rat_3] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc (worktree) lines 270063-270065: [rand_warped_giant_rat_4] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc (worktree) lines 270080-270082: [rand_warped_giant_rat_5] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc (worktree) lines 270097-270099: [rand_warped_giant_rat_6] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_giant_rat_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc (worktree) lines 270114-270116: [rand_warped_giant_rat_7] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-giantrat"
+claim_hash = "fc389f766b"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), Drops section lines 40-42: 'Bones, Quantity=1, Rarity=Always'; 'Raw rat meat, Quantity=1, Rarity=Always'; 'Giant rat bone, Quantity=1, Rarity=Common'. Notes at lines 46-48 (raw rat meat missing at some places, and in Stronghold of Security not always dropped) are the limiting notes the claim allows for."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-newbiegiantrat"
+claim_hash = "fc389f766b"
+result = "ok"
+detail = "wiki Giant rat revid 534166 (2011-04-17), Drops section lines 40-42: 'Bones, Quantity=1, Rarity=Always'; 'Raw rat meat, Quantity=1, Rarity=Always'; 'Giant rat bone, Quantity=1, Rarity=Common'. Notes at lines 46-48 (raw rat meat missing at some places, and in Stronghold of Security not always dropped) are the limiting notes the claim allows for."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "giant-rat:drops-giantrat"

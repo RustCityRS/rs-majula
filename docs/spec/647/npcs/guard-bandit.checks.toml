@@ -1,0 +1,103 @@
+[[checks]]
+fact = "guard_bandit-lp-conflict"
+claim_hash = "d0b3b07754"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. Cache: content/647/scripts/_unpack/all.npc line 7262 'hitpoints=270' in block [guard_bandit] (line 7234). Wiki: revid 535874, 2011-05-18, line 7 '|LP = 280'. The void source is not cited for this conflict and is 634 code, which the spec itself says is not a May 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "655d876d2a"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 7: '|LP = 280'. The cache value differs (hitpoints=270, all.npc line 7262); that conflict is recorded under guard_bandit-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e9601a5d8d"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 9: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "14d5a620d4"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bbd4dc0391"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 11: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "6e3743a991"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 12: '|attack style = [[Slash]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "407dcc6bbb"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 15: '|examine = Bandit Camp guard.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f1aee8e289"
+result = "ok"
+detail = "Wiki revid 535874, 2011-05-18 (before build 2011-05-23), full text line 8: '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6f96dd1548"
+result = "ok"
+detail = "wiki Guard Bandit revid 535874, 2011-05-18 (before build 2011-05-23): Infobox Monster line 14 '|always drops = [[Bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d946fe8999"
+result = "ok"
+detail = "wiki-guard-bandit (revid 535874, 2011-05-18, before build 2011-05-23): line 6 '|level = 22' in {{Infobox Monster}} for Guard Bandit. The date is taken from the source record; the dump file itself carries no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_bandit-void"
+claim_hash = "f32298502b"
+result = "ok"
+detail = "void data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (not a 2011 source, judged on content only): line 43 [guard_bandit], line 50 'max_hit_melee = 30', line 58 'drop_table = \"guard_bandit\"'. Both values match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "guard_bandit-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 7237 (npc [guard_bandit]): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The cited claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "fcfe6d1d9d"
+result = "ok"
+detail = "Wiki Guard Bandit revid 535874 (2011-05-18), Drops table, full text rows in page order: Bones Quantity=1 Rarity=Always; Coins Quantity=88 Rarity=blank; Coal blank; Water rune blank; Uncut diamond Quantity=1; Grimy avantoe Quantity=1; Steel sq shield Quantity=1 (line 27); Law rune Quantity=2-5 (line 28); Death rune Quantity=2-5 (line 29). Every row, quantity, rarity and order in the claim matches. The page's Drops note text is not a row limit and was not used to change the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,112 @@
+[[checks]]
+fact = "arena_ogre-lp-conflict"
+claim_hash = "c2bcb6705d"
+result = "unresolved"
+detail = "Sources disagree and no third cited source settles it. c-arena_ogre: cache npc block [arena_ogre] at content/647/scripts/_unpack/all.npc:9513 has hitpoints=600 (line 9526). wiki-khazard-ogre: revid 539662, 2011-05-13, infobox line 7 has LP = 740. Both are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ad495289c1"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 7: '|LP = 740'. Second source (cache) says 600, which is recorded under arena_ogre-lp-conflict, not here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3937c26d9d"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3aac6809f8"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "85b095f72f"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4b4081c9cd"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 14: '|attack style = Crush'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ae34ff9ad6"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 15: '|max hit = 600 (approx)'. The formula comparison is out of scope per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e4ad28dc3c"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 16: '|weakness = Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f5ee70f936"
+result = "ok"
+detail = "wiki-khazard-ogre revid 539662, 2011-05-13, infobox line 18: '|examine = Khazard's strongest ogre warrior.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9fdfed449d"
+result = "ok"
+detail = "wiki Khazard ogre revid 539662 (2011-05-13, before build 2011-05-23), wikitext line 8: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a84c3ae1ab"
+result = "ok"
+detail = "wiki Khazard ogre revid 539662 (2011-05-13, before build 2011-05-23), wikitext line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2c193b22d4"
+result = "ok"
+detail = "wiki Khazard ogre revid 539662 (2011-05-13, before build 2011-05-23), wikitext line 17: '|always drops = [[Big bones]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "316ea29ce8"
+result = "ok"
+detail = "Wiki Khazard ogre revid 539662 (2011-05-13, before build date 2011-05-23), line 6: '|level = 63'. Infobox level 63 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "arena_ogre-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:9513-9515: [arena_ogre] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15 lists 'On a character that can be attacked, usually of a higher level: Attack.' The wiki line carries a 'usually of a higher level' qualifier that the claim omits; the Attack-on-attackable-character mapping itself matches."
+checked = "2026-12-07"
+by = "haiku-5.5"

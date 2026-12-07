@@ -1,0 +1,137 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "067ecda41a"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 7 '|LP = 230'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "23862f7de2"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 11 '|aggressive = No'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "beab9f4eda"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 12 '|poisonous = 32'; Strengths and weaknesses section (line 34) says the poison starts at 32 LP. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "98794fadc4"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 13 '|immune to poison = no'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5946b0232d"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 14 '|attack style = Melee'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c746487768"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 15 '|max hit = 27'; Strengths and weaknesses (line 34) says maximum melee hit of 27 LP. Before build date 2011-05-23. The formula-derived value in [proc,npc_melee_maxhit] is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "34d8ef0b2d"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 16 '|weakness = Magic'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "8a346e46b4"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 20 '|attack speed = 6'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a07d491c4a"
+result = "ok"
+detail = "wiki Cave slime, revid 524847, 2011-05-18: infobox line 19 '|examine = A foul-smelling blob of [[wikipedia:protoplasm|protoplasm]].', which renders as 'A foul-smelling blob of protoplasm.'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "dce6d6d625"
+result = "ok"
+detail = "wiki Cave slime revid 524847 (2011-05-18), infobox line 8: '|slaylvl = 17'. Prose line 25 also says 'They require level 17 slayer to kill'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3f134206e7"
+result = "ok"
+detail = "wiki Cave slime revid 524847 (2011-05-18), infobox line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8d8753fdbd"
+result = "ok"
+detail = "wiki Cave slime revid 524847 (2011-05-18), infobox line 17: '|always drops = 1-6 [[Swamp tar]]'. Drops section line 49: 'DropsLine|Name=Swamp tar|Quantity=1-6|Rarity=Always'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "a957a9d4b8"
+result = "ok"
+detail = "wiki Cave slime revid 524847 (2011-05-18), Locations section lines 27-31: '*Lumbridge Swamp Caves', '*Dorgesh-Kaan South Dungeon', '*Daemonheim', then '(Floors 12 - 19) of Daemonheim'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "13122db36f"
+result = "ok"
+detail = "Wiki Cave slime revid 524847 (2011-05-18), wikitext line 6: '|level = 23'. Date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "swamp_cave_slime-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc-56983 [swamp_cave_slime] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15 says: On a character that can be attacked, usually of a higher level: Attack. This matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_cave_slime-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc-235671 [rand_cave_slime] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15 says: On a character that can be attacked, usually of a higher level: Attack. This matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "ac47c7176a"
+result = "ok"
+detail = "Wiki Cave slime revid 524847 (2011-05-18, before build 2011-05-23). The Drops section rows match the claim in page order and section: 100% Drops Swamp tar 1-6 Always; Weapons and Armour (Bronze hatchet, Iron sword, Bronze full helm, Iron kiteshield, Incantor's boots Uncommon with Only in Daemonheim note, Iron boots Rare, Rune javelin blank quantity Very rare, Dragon spear, Rune spear, Shield left half all Very rare); Runes and talismans (Earth rune 5, Water rune 15, Body rune 7 Uncommon; Chaos and Nature talisman Rare); Herbs (Grimy guam, marrentill, tarromin Common; harralander, irit, avantoe Uncommon; ranarr, kwuarm, cadantine Rare; lantadyme, dwarf weed Very rare); Gems (uncut sapphire, emerald, ruby Rare); Other (Coins 1, 2, 4, 10, 22, 44 Common; Unlit torch Common; Oil lantern frame and Oil lantern Uncommon; Gold bar Rare; Clue scroll (easy) Rare; Loop and Tooth half of a key Very rare; Rare drop table Varies Rare). No rows are missing or extra."
+checked = "2026-12-07"
+by = "haiku-5.5"

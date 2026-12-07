@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Dust devil: 93"
+claim = "2011 wiki Infobox Monster 'level' for Dust devil: 93"
 sources = ["wiki-dust-devil"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -175,7 +168,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Dust devil: Bones x1 Always; Red d'hide vambraces x1 Common; Steel hatchet x1 Common; Rune dagger x1 Common; Rune arrow x12-19 Common; Earth battlestaff x1 Uncommon; Rune javelin x5 Rare; Rune spear x1 Rare; Shield left half x1 Very rare; Dragon spear x1 Very rare; Dragon chainbody x1 Very rare; Fire rune x37, 150, 300 Common; Soul rune x2, 5, 20 Common; Chaos rune x5 Common; Nature talisman x1 Rare; Pure essence x60 (noted) Very rare; Law rune x1 Very rare; Death rune x1,50 Very rare; Grimy guam x1 Common; Grimy marrentill x1 Common; Grimy tarromin x1 Common; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Rare; Grimy kwuarm x1 Rare; Grimy dwarf weed x1 Rare; Coins x15, 25, 50, 60, 150, 300 Common; Mithril bar x1 Common; Uncut sapphire x1 Common; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Ugthanki kebab x1-2 Uncommon; Uncut diamond x1 Rare; Uncut dragonstone x1 Rare; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Starved ancient effigy x1 Rare; Court summons x1 Very rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Dust devil has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Red d'hide vambraces x1 Common [under 'Weapons and armour']; Steel hatchet x1 Common [under 'Weapons and armour']; Rune dagger x1 Common [under 'Weapons and armour']; Rune arrow x12-19 Common [under 'Weapons and armour']; Earth battlestaff x1 Uncommon [under 'Weapons and armour']; Rune javelin x5 Rare [under 'Weapons and armour']; Rune spear x1 Rare [under 'Weapons and armour']; Shield left half x1 Very rare [under 'Weapons and armour']; Dragon spear x1 Very rare [under 'Weapons and armour']; Dragon chainbody x1 Very rare [under 'Weapons and armour']; Fire rune x37, 150, 300 Common [under 'Runes']; Soul rune x2, 5, 20 Common [under 'Runes']; Chaos rune x5 Common [under 'Runes']; Nature talisman x1 Rare [under 'Runes']; Pure essence x60 (noted) Very rare [under 'Runes']; Law rune x1 Very rare [under 'Runes']; Death rune x1,50 Very rare [under 'Runes']; Grimy guam x1 Common [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Coins x15, 25, 50, 60, 150, 300 Common [under 'Other']; Mithril bar x1 Common [under 'Other']; Uncut sapphire x1 Common [under 'Other']; Uncut emerald x1 Uncommon [under 'Other']; Uncut ruby x1 Uncommon [under 'Other']; Ugthanki kebab x1-2 Uncommon [under 'Other']; Uncut diamond x1 Rare [under 'Other']; Uncut dragonstone x1 Rare [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Court summons x1 Very rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']. The Charms rows are the template {{Charm:Dust_devil}}, not expanded on the page, so not listed"
 sources = ["wiki-dust-devil"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -209,9 +202,8 @@ status = "settled"
 id = "dust_devil-op2"
 element = "npc:dust_devil"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dust-devil"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dust_devil"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-regicide_tyras_camp_guard"
 kind = "cache"
 ref = "npc:regicide_tyras_camp_guard"
@@ -63,7 +56,7 @@ ref = "npc:regicide_tyras_lazy_guard"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Tyras guard: 110"
+claim = "2011 wiki Infobox Monster 'level' for Tyras guard: 110"
 sources = ["wiki-tyras-guard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -200,7 +193,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Tyras guard: Bones x1 Always; Steel 2h sword x1 ; Steel battleaxe x1 ; Steel hatchet x1 ; Mithril kiteshield x1 ; Rune full helm x1 ; Adamant platelegs x1 ; Green d'hide body x1 ; Green d'hide vambraces x1 ; Green d'hide chaps x1 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy ranarr x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Coins x1-220 Common; Fire rune x75 ; Gold bar x1 ; Tuna x1 ; Chaos rune x15 ; Thread x10 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Loop half of a key x1 ; Tooth half of a key x1 ; Shield left half x1 ; Clue scroll (hard) x1 "
+claim = "The 2011 wiki Drops section for Tyras guard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Steel 2h sword x1 (no rarity given) [under 'Weapons']; Steel battleaxe x1 (no rarity given) [under 'Weapons']; Steel hatchet x1 (no rarity given) [under 'Weapons']; Mithril kiteshield x1 (no rarity given) [under 'Armour']; Rune full helm x1 (no rarity given) [under 'Armour']; Adamant platelegs x1 (no rarity given) [under 'Armour']; Green d'hide body x1 (no rarity given) [under 'Armour']; Green d'hide vambraces x1 (no rarity given) [under 'Armour']; Green d'hide chaps x1 (no rarity given) [under 'Armour']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy tarromin x1 (no rarity given) [under 'Herbs']; Grimy harralander x1 (no rarity given) [under 'Herbs']; Grimy ranarr x1 (no rarity given) [under 'Herbs']; Grimy irit x1 (no rarity given) [under 'Herbs']; Grimy avantoe x1 (no rarity given) [under 'Herbs']; Grimy kwuarm x1 (no rarity given) [under 'Herbs']; Grimy cadantine x1 (no rarity given) [under 'Herbs']; Grimy lantadyme x1 (no rarity given) [under 'Herbs']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs']; Coins x1-220 Common [under 'Other']; Fire rune x75 (no rarity given) [under 'Other']; Gold bar x1 (no rarity given) [under 'Other']; Tuna x1 (no rarity given) [under 'Other']; Chaos rune x15 (no rarity given) [under 'Other']; Thread x10 (no rarity given) [under 'Other']; Uncut sapphire x1 (no rarity given) [under 'Other']; Uncut emerald x1 (no rarity given) [under 'Other']; Uncut ruby x1 (no rarity given) [under 'Other']; Uncut diamond x1 (no rarity given) [under 'Other']; Loop half of a key x1 (no rarity given) [under 'Other']; Tooth half of a key x1 (no rarity given) [under 'Other']; Shield left half x1 (no rarity given) [under 'Other']; Clue scroll (hard) x1 (no rarity given) [under 'Other']"
 sources = ["wiki-tyras-guard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -440,11 +433,10 @@ status = "settled"
 id = "regicide_old_camp_guard-op2"
 element = "npc:regicide_old_camp_guard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-regicide_old_camp_guard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -463,11 +455,10 @@ sources = []
 id = "regicide_tyras_camp_guard-op2"
 element = "npc:regicide_tyras_camp_guard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-regicide_tyras_camp_guard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -486,11 +477,10 @@ sources = []
 id = "regicide_tyras_guard-op2"
 element = "npc:regicide_tyras_guard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tyras-guard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-regicide_tyras_guard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

@@ -1,0 +1,137 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ce5bba3dee"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 9: |LP = 60"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "59f1c63d8a"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 12: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ea0075d59f"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "66160d01f7"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 14: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3054382d31"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 15: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b73d467dab"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 16: |weakness = Slash and Ranged"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1a9ccc60fb"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 18: |examine = A slithering serpent."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e4156cea9f"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 10: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "01a8d65e44"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 11: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bb63a31bc5"
+result = "ok"
+detail = "wiki Snake revid 554203 (2011-05-18), line 17 Infobox Monster: '|always drops = [[Bones]]'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "c3f657c00f"
+result = "unresolved"
+detail = "wiki Snake revid 554203 (2011-05-18). Lines 29-33 list Karamja, Brimhaven, Desert, Ardougne Zoo, Mos Le'Harmless; line 21 supports Karamja and Brimhaven. Conflict within this one source: line 1 says the venomous monster 'snake' on Mos Le'Harmless is a different article (snake (poisonous)), which disagrees with the Mos Le'Harmless entry on line 33. No other source in the dump settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7247a014d5"
+result = "ok"
+detail = "Wiki Snake revid 554203 (2011-05-18, before build 2011-05-23), line 8: '|level = 5'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snake-void"
+claim_hash = "973705cd0c"
+result = "ok"
+detail = "Void data/entity/npc/monster/reptile/snake/snake.npcs.toml line 9 ([snake] at line 1): drop_table = 'bones'. Not a 2011 source; judged only on whether the code says the claim, and it does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snake-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:4741-4744 [snake] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Under the primary button section, so it is the click default. Both sources are dated before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_jungle_snake-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:49436-49439 [mm_jungle_snake] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "harmless_island_snake-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:113054-113057 [harmless_island_snake] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), raw line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "7ac8d0b2ec"
+result = "ok"
+detail = "wiki-snake revid 554203 (date 2011-05-18 per snake.toml, before build 2011-05-23): line 36 '===100%===' then line 38 DropsLine Name=Bones Quantity=1 Rarity=Always; line 41 '===Other===' then line 43 DropsLine Name=Snake spine, Namenotes (m) (Members), Quantity=1, Rarity=Uncommon, Raritynotes ref 'Dropped during [[Rag and Bone Man wish list]]'. Numbers in claim: 100% heading, x1 for Bones and x1 for Snake spine, all match the source. The wiki text file carries no timestamp itself, so the date is the one recorded in snake.toml."
+checked = "2026-12-07"
+by = "haiku-5.5"

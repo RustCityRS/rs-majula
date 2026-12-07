@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Commander Zilyana: 596"
+claim = "2011 wiki Infobox Monster 'level' for Commander Zilyana: 596"
 sources = ["wiki-commander-zilyana"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Commander Zilyana: Rune 2h sword x1 Uncommon; Rune battleaxe x1 Rare; Rune spear x1 Rare; Rune sword x1 Rare; Saradomin sword x1 Rare; Rune dart x36-40 Common; Law rune x45-105 Uncommon; Nature rune x62-66 Uncommon; Rune arrow x40-43 Uncommon; Steel arrow x150 Rare; Adamant javelin x18-20 Rare; Death rune x41-50 Rare; Rune kiteshield x1 Common; Rune plateskirt x1 Common; Adamant platebody x1 Uncommon; Rune sq shield x1 Uncommon; Magic potion (3) x3 Uncommon; Prayer potion (4) x3 Uncommon; Saradomin brew (3) x3 Uncommon; Super defence (4) x3 Uncommon; Super restore (4) x3 Uncommon; Grimy ranarr x5 Uncommon; Ranarr seed x2 Uncommon; Magic seed x1 Rare; Emerald x1 Uncommon; Sapphire x1 Uncommon; Diamond x1, 6 (noted) Uncommon; Ruby x1 Rare; Silver ore x100 Very rare; Dragonstone x1 Very rare; Coins x19,000-20,300 Common; Saradomin hilt x1 Rare; Godsword shard 1 x1 Rare; Godsword shard 2 x1 Rare; Godsword shard 3 x1 Rare; Chaos talisman x1 Rare; Clue scroll (hard) x1 Rare; Clue scroll (elite) x1 Rare; Starved ancient effigy x1 Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Commander Zilyana has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Rune 2h sword x1 Uncommon [under 'Weapons']; Rune battleaxe x1 Rare [under 'Weapons']; Rune spear x1 Rare [under 'Weapons']; Rune sword x1 Rare [under 'Weapons']; Saradomin sword x1 Rare [under 'Weapons']; Rune dart x36-40 Common [under 'Runes and Ammunition']; Law rune x45-105 Uncommon [under 'Runes and Ammunition']; Nature rune x62-66 Uncommon [under 'Runes and Ammunition']; Rune arrow x40-43 Uncommon [under 'Runes and Ammunition']; Steel arrow x150 Rare [under 'Runes and Ammunition']; Adamant javelin x18-20 Rare [under 'Runes and Ammunition']; Death rune x41-50 Rare [under 'Runes and Ammunition']; Rune kiteshield x1 Common [under 'Armour']; Rune plateskirt x1 Common [under 'Armour']; Adamant platebody x1 Uncommon [under 'Armour']; Rune sq shield x1 Uncommon [under 'Armour']; Magic potion (3) x3 Uncommon [under 'Herbs, Potions and Seeds']; Prayer potion (4) x3 Uncommon [under 'Herbs, Potions and Seeds']; Saradomin brew (3) x3 Uncommon [under 'Herbs, Potions and Seeds']; Super defence (4) x3 Uncommon [under 'Herbs, Potions and Seeds']; Super restore (4) x3 Uncommon [under 'Herbs, Potions and Seeds']; Grimy ranarr x5 Uncommon [under 'Herbs, Potions and Seeds']; Ranarr seed x2 Uncommon [under 'Herbs, Potions and Seeds']; Magic seed x1 Rare [under 'Herbs, Potions and Seeds']; Emerald x1 Uncommon [under 'Gems and Ores']; Sapphire x1 Uncommon [under 'Gems and Ores']; Diamond x1, 6 (noted) Uncommon [under 'Gems and Ores']; Ruby x1 Rare [under 'Gems and Ores']; Silver ore x100 Very rare [under 'Gems and Ores']; Dragonstone x1 Very rare [under 'Gems and Ores']; Coins x19,000-20,300 Common [under 'Other']; Saradomin hilt x1 Rare [under 'Other']; Godsword shard 1 x1 Rare [under 'Other']; Godsword shard 2 x1 Rare [under 'Other']; Godsword shard 3 x1 Rare [under 'Other']; Chaos talisman x1 Rare [under 'Other']; Clue scroll (hard) x1 Rare [under 'Other']; Clue scroll (elite) x1 Rare [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-commander-zilyana"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -192,7 +185,7 @@ status = "settled"
 [[facts]]
 id = "commander_zilyana-void"
 section = "combat"
-claim = "Void (634) npc 'commander_zilyana': immune_poison=True"
+claim = "Void npc data for 'commander_zilyana' (not a 2011 source): immune_poison=True"
 sources = ["void-commander_zilyana"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -216,9 +209,8 @@ status = "settled"
 id = "commander_zilyana-op2"
 element = "npc:commander_zilyana"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-commander-zilyana"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-commander_zilyana"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7529bd4a44"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 8 '|LP = 1200'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c66315563e"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 14 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "52947d3ef4"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 15 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f5c2df11f2"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 16 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8d430102b4"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 11 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5d28878736"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 17 '|max hit = 280 (approx)'. Only the wiki text was compared; the computed value from [proc,npc_melee_maxhit] was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4b8572475d"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 12 '|weakness = Poison, Stab attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "cece1b6191"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 20 '|examine = An unusually large troll.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "57e7e41e27"
+result = "ok"
+detail = "wiki Dad revid 527502 (2011-05-20): infobox line 10 '|slaylvl = no'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "209b7da480"
+result = "ok"
+detail = "wiki Dad, revid 527502 (2011-05-20), Infobox line 13: '|members = Yes'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "03be8f53cc"
+result = "ok"
+detail = "wiki Dad, revid 527502 (2011-05-20), Infobox line 18: '|always drops = [[Big bones]] (see guide)'. Matches the claim; the brackets are wiki link markup."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "014fcf300b"
+result = "ok"
+detail = "Wiki Dad revid 527502 (2011-05-20, before build): infobox line 7 '|level = 101'; body line 27 'Dad is a level 101 troll'. Cache all.npc:37988 also has vislevel=101."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "troll_champion-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki 'Game controls' revid 533770 (2011-04-29, before build 2011-05-23), primary-button examples: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:37987 in [troll_champion] (line 37983): op2=Attack (op1=Talk-to at 37986). The wiki line also says 'usually of a higher level'; the claim does not assert that qualifier."
+checked = "2026-12-07"
+by = "haiku-5.5"

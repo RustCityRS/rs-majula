@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fe1b4509ad"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 9: |LP = 1800. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bf4984db5c"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 15: |aggressive = Yes. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6fc3291c34"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 17: |poisonous = No. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "15acdcaccf"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 16 of full text: |immune to poison = Yes. Revid predates build 2011-05-23. Source is in the full text, not the shown lines. The IMPL GAP note is an implementation issue and does not affect this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2a2bdb289d"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 11: |attack style = Melee, ranged from distance. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "858a265563"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 12: |max hit = 200 (approx)+. Revid predates build 2011-05-23. The note about the [proc,npc_melee_maxhit] formula was not compared, as the note states."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d7171460e1"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 13: |weakness = Slash attacks. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "55163ae5d1"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 20: |examine = Are you good enough to fight?. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4cdebbadfa"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327 (2011-05-18), line 10: |slaylvl = No. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "52cbd182c1"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327, 2011-05-18 (before build 2011-05-23), infobox line 14: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "46ca035e77"
+result = "ok"
+detail = "wiki The Inadequacy, revid 557327, 2011-05-18 (before build 2011-05-23), infobox line 18: |always drops = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8edecb989a"
+result = "ok"
+detail = "wiki The Inadequacy revid 557327, 2011-05-18 (before build 2011-05-23): '|level = 343'. Corroborating only, not a cited source: cache npc:dream_inadequacy (all.npc, line 148866) vislevel=343."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dream_inadequacy-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 148865, under [dream_inadequacy] (line 148862): op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki line also says 'usually of a higher level', which the claim does not repeat; this does not change the result."
+checked = "2026-12-07"
+by = "haiku-5.5"

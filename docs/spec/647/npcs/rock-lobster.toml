@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Rock lobster: 127"
+claim = "2011 wiki Infobox Monster 'level' for Rock lobster: 127"
 sources = ["wiki-rock-lobster"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -169,7 +162,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Rock lobster: Earth rune x Common; Water rune x Common; Pure essence x4, 8 Common; Fire talisman x1 ; Air talisman x1 ; Cosmic talisman x1 ; Nature talisman x1 ; Body talisman x1 ; Water talisman x1 ; Chaos talisman x1 ; Uncut sapphire x1 Rare; Uncut emerald x1 Rare; Uncut ruby x1 Rare; Uncut diamond x1 Very rare; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy kwuarm x1 Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Uncommon; Grimy dwarf weed x1 Uncommon; Steel arrow x4-7 Rare; Iron arrow x2-17 Rare; Rune javelin x5 Very rare; Rune spear x1 Very rare; Dragon spear x1 Very rare; Fremennik shirt x1 Rare; Onion seed x1 Uncommon; Potato seed x1 Uncommon; Cabbage seed x1 Uncommon; Tomato seed x1 Uncommon; Watermelon seed x1-3 Very rare; Evil turnip seed x1 Very rare; Seaweed x4 Common; Edible seaweed x4 Common; Raw lobster x1 Common; Tinderbox x1 Common; Soda ash x1 Uncommon; Coins x355 Uncommon; Snape grass x1 Uncommon; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Clue scroll (medium) x1 Rare; Shield left half x1 Very rare; Court summons x1 Very rare; Rare drop table xVaries Very rare"
+claim = "The 2011 wiki Drops section for Rock lobster has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Earth rune x Common [under 'Runes']; Water rune x Common [under 'Runes']; Pure essence x4, 8 Common [under 'Runes']; Fire talisman x1 (no rarity given) [under 'Talismans']; Air talisman x1 (no rarity given) [under 'Talismans']; Cosmic talisman x1 (no rarity given) [under 'Talismans']; Nature talisman x1 (no rarity given) [under 'Talismans']; Body talisman x1 (no rarity given) [under 'Talismans']; Water talisman x1 (no rarity given) [under 'Talismans']; Chaos talisman x1 (no rarity given) [under 'Talismans']; Uncut sapphire x1 Rare [under 'Gems']; Uncut emerald x1 Rare [under 'Gems']; Uncut ruby x1 Rare [under 'Gems']; Uncut diamond x1 Very rare [under 'Gems']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Uncommon [under 'Herbs']; Grimy dwarf weed x1 Uncommon [under 'Herbs']; Steel arrow x4-7 Rare [under 'Equipment']; Iron arrow x2-17 Rare [under 'Equipment']; Rune javelin x5 Very rare [under 'Equipment']; Rune spear x1 Very rare [under 'Equipment']; Dragon spear x1 Very rare [under 'Equipment']; Fremennik shirt x1 Rare [under 'Equipment']; Onion seed x1 Uncommon [under 'Seeds']; Potato seed x1 Uncommon [under 'Seeds']; Cabbage seed x1 Uncommon [under 'Seeds']; Tomato seed x1 Uncommon [under 'Seeds']; Watermelon seed x1-3 Very rare [under 'Seeds']; Evil turnip seed x1 Very rare [under 'Seeds']; Seaweed x4 Common [under 'Other']; Edible seaweed x4 Common [under 'Other']; Raw lobster x1 Common [under 'Other']; Lobster pot x1 Common [under 'Other']; Tinderbox x1 Common [under 'Other']; Soda ash x1 Uncommon [under 'Other']; Coins x355 Uncommon [under 'Other']; Snape grass x1 Uncommon [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']; Clue scroll (medium) x1 Rare [under 'Other']; Shield left half x1 Very rare [under 'Other']; Court summons x1 Very rare [under 'Other']; Rare drop table xVaries Very rare [under 'Other']. The Charms rows are the template {{Charm:Rock_lobster}}, not expanded on the page, so not listed"
 sources = ["wiki-rock-lobster"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -203,9 +196,8 @@ status = "settled"
 id = "dagannoth_rock_lobster_2x2-op2"
 element = "npc:dagannoth_rock_lobster_2x2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-rock-lobster"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dagannoth_rock_lobster_2x2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ff248cc8c8"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 7: '|LP = 50, 70'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4e46f5eee7"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 11: '|aggressive = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ab11313257"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 12: '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c3db9d715d"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 14: '|immune to poison = No' (not in the best-match lines; confirmed in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8219f37ca9"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 13: '|attack style = [[Melee]]' (not in the best-match lines; confirmed in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b8b3455cbf"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 15: '|max hit = 15'. Wiki value only; the computed max hit from the npc stats is not checked here"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f1339f6de8"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 17: '|examine = He rules the, er, roost.}}'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a506105c4d"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 8: '|slaylvl = 1'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "da6ef2516c"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), wikitext line 10: '|members = Yes (the unattackable one is not)'; line 23 says the attackable roosters are members only and the farm rooster near Falador is not attackable"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d368d07879"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18, before build 2011-05-23), infobox line 16: '|always drops = [[Bones]], [[raw chicken]]'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "cdb92dcc9a"
+result = "ok"
+detail = "wiki-rooster (revid 550555, dated 2011-05-18, before the build date): infobox line '|level = 2, 3'. Single source; the needs-a-second-source condition is not settled by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rooster-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:33975 [rooster] has op2=Attack. Wiki qualifier 'usually of a higher level' is not in the claim; the claim's wording is otherwise supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_rooster-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:47893 [misc_rooster] has op2=Attack. Wiki qualifier 'usually of a higher level' is not in the claim; the claim's wording is otherwise supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-farm_rooster"
+claim_hash = "dd9df37c4a"
+result = "ok"
+detail = "wiki Rooster revid 550555 (2011-05-18), Drops section in page order: line 27 {{DropsLine|Name=Bones|Rarity=Always|Quantity=1}}; line 28 {{DropsLine|Name=Raw chicken|Rarity=Always|Quantity=1}}; line 29 {{DropsLine|Name=Feather|Rarity=Common|Quantity=5,10,15}}. Infobox line 16 'always drops = Bones, raw chicken' agrees. The 32/128 weights in our table are not part of the claim and the wiki gives none; the 10-feather quantity is on the wiki but not in our table."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,128 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ac13965baa"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 5: '|LP = 200'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c71cc4fbce"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 9: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d3e906964c"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 10: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "3f1d139cc1"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 11: '|immune to poison = No'. The lines shown by the harness did not include it; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "59ed514641"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 12: '|attack style = Melee'. The lines shown by the harness did not include it; found in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ad59e32583"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 13: '|max hit = 39'. Wiki value only; the computed max hit from proc,npc_melee_maxhit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "02285eb048"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 14: '|weakness = Crush/Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b85d489990"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 16: '|examine = Not very fashion conscious./She's not so brave now!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0e8235d96b"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18), line 6: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "082f71db9e"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18) line 8: |members = No. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e9a8b23ca3"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18) line 15: |always drops = [[Bones]]. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "fa4ae47072"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18) lines 34-36 Locations: Varrock Palace; East Ardougne, spread throughout the city and marketplace area; Southwest of Fishing Guild. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f0b4b6c950"
+result = "ok"
+detail = "wiki Warrior woman revid 560802 (2011-05-18, before build date 2011-05-23), infobox line 4: '|level = 24'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "warrior_woman-void"
+claim_hash = "7e774cd342"
+result = "ok"
+detail = "void data/area/kandarin/ardougne/east_ardougne.npcs.toml, [warrior_woman] block (line 57), line 60: drop_table = \"warrior_woman\". Void code, not a 2011 source; checked only for what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "warrior_woman-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc [warrior_woman] (npc-592-596) has op2=Attack. Wiki 'Game controls' revid 533770, 2011-04-29 (before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The page lists Attack as the primary-click action on a character that can be attacked, as the claim says. Handler coverage and combat messages are not claimed here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "a631e8bfff"
+result = "ok"
+detail = "wiki-warrior-woman, revid 560802, 2011-05-18 (before build 2011-05-23). Line 27 under ===Always===: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}, so Bones x1 Always. Line 15 infobox also has 'always drops = [[Bones]]'. The Charms section (line 31) is {{Charm:Warrior_woman}}, not expanded, so no rows are added from it. Quantity 1 matches the claim's x1."
+checked = "2026-12-07"
+by = "haiku-5.5"

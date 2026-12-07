@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a8efcb4e1f"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 7: |LP = 1350."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d8bf80ecdf"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 11: |aggressive = Yes. Article line 21 also says it is aggressive towards players after the quest."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "abd1092552"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1b2c1e68a6"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "76068a4de0"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a742c1495c"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 15: |max hit = 120 (approx). Matches the claim. Our max hit is not compared here, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "fe401d2fd1"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 16: |weakness = Unknown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "451fbf2d76"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 18: |examine = A skilled warrior that died and was reborn through the phoenix's power. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a106edc4df"
+result = "ok"
+detail = "revid 535370, 2011-04-14 (date from source header). Infobox line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4348a067a3"
+result = "ok"
+detail = "wiki Greater reborn warrior, revid 535370 (2011-04-14): infobox line 10 '|members = Yes'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "62657f7686"
+result = "ok"
+detail = "wiki Greater reborn warrior, revid 535370 (2011-04-14): infobox line 17 '|always drops = Ashes'; drops section line 29 '{{DropsLine|Name=Ashes|Quantity=1|Rarity=Always}}' under ===100%===. Source date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0a636605db"
+result = "ok"
+detail = "Wiki Greater reborn warrior revid 535370 (2011-04-14), Infobox Monster, line 6: '|level = 128'. Source date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_greater_reborn_warrior-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:phoenix_greater_reborn_warrior, all.npc:199124 'op2=Attack'. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier, which does not change the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_greater_reborn_warrior_block-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:phoenix_greater_reborn_warrior_block, all.npc:199149 'op2=Attack'. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier, which does not change the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "7624e7b221"
+result = "ok"
+detail = "wiki revid 535370, 2011-04-14 (before build 2011-05-23). Full text lines 26-74 show all 26 rows, in the claimed order, under the claimed headings: '100%' Ashes (line 29, Rarity=Always); 'Weapons and armour' Adamant sq shield, Adamant mace, Dragon longsword (lines 34-36); 'Food and Potions' Lobster, Super attack (2), Super defence (2), Curry (lines 44-47); 'Herbs' 11 grimy herbs, guam through dwarf weed (lines 52-62); 'Other' Coins 1,000-1,500 (line 67), Cabbage seed 3 (line 68), Uncut ruby (69), Gold ore 4 (70), Adamant bar (71), White berries (72), Starved ancient effigy (73). Every other row has Quantity=1 and a blank Rarity, matching '(no rarity given)'. Charms is the unexpanded {{Charm:Greater_reborn_warrior}} template (line 40), as claimed. Line 21 (Daemonheim, quest notes) does not limit any drop row. Numbers checked: 1, 1,000-1,500, 3, 4, 100%, and the (2) dose suffixes on Super attack and Super defence, all found in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"

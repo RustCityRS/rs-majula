@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-contact_locust_bow"
 kind = "cache"
 ref = "npc:contact_locust_bow"
@@ -53,7 +46,7 @@ ref = "npc:contact_locust_bow_b"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Locust rider: 68,98,106"
+claim = "2011 wiki Infobox Monster 'level' for Locust rider: 68,98,106"
 sources = ["wiki-locust-rider"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -182,7 +175,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Locust rider: Bones x1 Always; Rune mace x1 ; Rune 2h sword x1 ; Battlestaff x1 ; Mithril kiteshield x1 ; Adamant arrow x16 ; Rune arrow x7 ; Rune scimitar x1 ; Lava rune x20 ; Fire rune x37 ; Blood rune x5 ; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy ranarr x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 ; Coins x60± Common; Desert goat horn x3 ; Marrentill tar x6 ; Raw bass x1 ; Bass x1 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Shield left half x1 Very rare; Starved ancient effigy x1 Rare"
+claim = "The 2011 wiki Drops section for Locust rider has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Rune mace x1 (no rarity given) [under 'Weapons and armour']; Rune 2h sword x1 (no rarity given) [under 'Weapons and armour']; Battlestaff x1 (no rarity given) [under 'Weapons and armour']; Mithril kiteshield x1 (no rarity given) [under 'Weapons and armour']; Adamant arrow x16 (no rarity given) [under 'Weapons and armour']; Rune arrow x7 (no rarity given) [under 'Weapons and armour']; Rune scimitar x1 (no rarity given) [under 'Weapons and armour']; Lava rune x20 (no rarity given) [under 'Runes']; Fire rune x37 (no rarity given) [under 'Runes']; Blood rune x5 (no rarity given) [under 'Runes']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy tarromin x1 (no rarity given) [under 'Herbs']; Grimy harralander x1 (no rarity given) [under 'Herbs']; Grimy ranarr x1 (no rarity given) [under 'Herbs']; Grimy irit x1 (no rarity given) [under 'Herbs']; Grimy avantoe x1 (no rarity given) [under 'Herbs']; Grimy kwuarm x1 (no rarity given) [under 'Herbs']; Grimy cadantine x1 (no rarity given) [under 'Herbs']; Grimy lantadyme x1 (no rarity given) [under 'Herbs']; Grimy dwarf weed x1 (no rarity given) [under 'Herbs']; Coins x60± Common [under 'Other']; Desert goat horn x3 (no rarity given) [under 'Other']; Marrentill tar x6 (no rarity given) [under 'Other']; Raw bass x1 (no rarity given) [under 'Other']; Bass x1 (no rarity given) [under 'Other']; Uncut sapphire x1 (no rarity given) [under 'Other']; Uncut emerald x1 (no rarity given) [under 'Other']; Uncut ruby x1 (no rarity given) [under 'Other']; Uncut diamond x1 (no rarity given) [under 'Other']; Shield left half x1 Very rare [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']. The Charms rows are the template {{Charm:Locust_rider}}, not expanded on the page, so not listed"
 sources = ["wiki-locust-rider"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -282,42 +275,38 @@ status = "settled"
 id = "contact_locust_lance-op2"
 element = "npc:contact_locust_lance"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-rider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-contact_locust_lance"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "contact_locust_bow-op2"
 element = "npc:contact_locust_bow"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-rider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-contact_locust_bow"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "contact_locust_lance_b-op2"
 element = "npc:contact_locust_lance_b"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-rider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-contact_locust_lance_b"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "contact_locust_bow_b-op2"
 element = "npc:contact_locust_bow_b"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-locust-rider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-contact_locust_bow_b"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

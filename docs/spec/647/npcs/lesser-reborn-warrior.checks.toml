@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "070850d2c7"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 7: '|LP = 960'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "753af2e4e4"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ed787ceace"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d361aef878"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "886aa0b981"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 12: '|attackstyle = Melee' and line 14: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "bb6d39eb04"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 15: '|max hit = Unknown'. The claim matches the source's 'Unknown'; the formula-based max hit in [proc,npc_melee_maxhit] was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9bf3a7de5c"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 16: '|weakness = [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "aa973a1fa6"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 18: '|examine = A warrior that died and was reborn through the phoenix's power.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1df3a821c1"
+result = "ok"
+detail = "wiki revid 540602 (2011-04-17), full text line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c4b31f0966"
+result = "ok"
+detail = "wiki Lesser reborn warrior revid 540602 (2011-04-17), infobox line 9: '|members = Yes'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "76d21e8c2c"
+result = "ok"
+detail = "wiki Lesser reborn warrior revid 540602 (2011-04-17), infobox line 17: '|always drops = [[Ashes]]'; drops section line 28: '{{DropsLine|Name=Ashes|Quantity=1|Rarity=Always}}'. Revid is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2f1b515a3e"
+result = "ok"
+detail = "Wiki Lesser reborn warrior revid 540602 (2011-04-17, before build date 2011-05-23) line 6: '|level = 100', with '|name = Lesser reborn warrior' on line 2 of the same page."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_lesser_reborn_warrior-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 199092, [phoenix_lesser_reborn_warrior]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_lesser_reborn_warrior_block-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 199109, [phoenix_lesser_reborn_warrior_block]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "592dbd2af8"
+result = "ok"
+detail = "Wiki Lesser reborn warrior revid 540602 (2011-04-17, date as given in the source list; the dump itself has no timestamp). Full text wiki-540602.txt shows the same rows in the same order under the same headings: 100%: Ashes x1 Always (line 28); Weapons and armour: Mithril sq shield x1 Unknown (line 33), Mithril mace x1 Unknown (line 34); Herbs: Grimy guam x1 Unknown (line 43), Grimy marrentill x1 Unknown (line 44); Gems, Ores and Bars: Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Mithril bar, Mithril ore x1 Unknown (lines 49-54), Silver ore 4 (noted) Unknown (line 55); Food and Potions: Super defence (1), Super attack (1), Super strength (1), Lobster, Curry, Tuna potato x1 Unknown (lines 60-65); Other: Coins 861-1,073 Unknown (line 70), Potato seed x1 Unknown (line 71), Starved ancient effigy x1 Unknown (line 72). Charms is the template {{Charm:Lesser_reborn_warrior}} (line 39), excluded as the claim says. Numbers checked: 1 (all single rows), 4 (noted, Silver ore), 861, 1,073, (1) on the three super potions. All match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"

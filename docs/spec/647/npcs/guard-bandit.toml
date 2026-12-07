@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Guard Bandit: 22"
+claim = "2011 wiki Infobox Monster 'level' for Guard Bandit: 22"
 sources = ["wiki-guard-bandit"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -84,14 +77,6 @@ needs = "a second dated 2011 source (recording or cache) for this value"
 id = "wiki-attack-style"
 section = "combat"
 claim = "2011 wiki Infobox Monster 'attack style' for Guard Bandit: Slash"
-sources = ["wiki-guard-bandit"]
-status = "single"
-needs = "a second dated 2011 source (recording or cache) for this value"
-
-[[facts]]
-id = "wiki-attack-speed"
-section = "combat"
-claim = "2011 wiki Infobox Monster 'attack speed' for Guard Bandit: "
 sources = ["wiki-guard-bandit"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -147,7 +132,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Guard Bandit: Bones x1 Always; Coins x88 ; Coal x ; Water rune x ; Uncut diamond x1 ; Grimy avantoe x1 ; Steel sq shield x1 ; Law rune x2-5 ; Death rune x2-5 "
+claim = "The 2011 wiki Drops section for Guard Bandit has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always; Coins x88 (no rarity given); Coal x (no rarity given); Water rune x (no rarity given); Uncut diamond x1 (no rarity given); Grimy avantoe x1 (no rarity given); Steel sq shield x1 (no rarity given); Law rune x2-5 (no rarity given); Death rune x2-5 (no rarity given)"
 sources = ["wiki-guard-bandit"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -194,7 +179,7 @@ sources = ["wiki-guard-bandit"]
 [[facts]]
 id = "guard_bandit-void"
 section = "combat"
-claim = "Void (634) npc 'guard_bandit': max_hit_melee=30, drop_table=guard_bandit"
+claim = "Void npc data for 'guard_bandit' (not a 2011 source): max_hit_melee=30, drop_table=guard_bandit"
 sources = ["void-guard_bandit"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -217,9 +202,8 @@ status = "settled"
 id = "guard_bandit-op2"
 element = "npc:guard_bandit"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-guard-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-guard_bandit"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

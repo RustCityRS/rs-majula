@@ -1,0 +1,127 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "eb7905dfcd"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: full text line 7 '|LP = 990'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "fe8ec8a534"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: line 10 '|aggressive = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "06d485f79b"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: line 11 '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8c68d9c4dc"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: full text line 12 '|immune to poison = Yes'. The poison-immunity implementation gap in the npc cache is not a source claim and was not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "28de4c41ec"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: full text line 14 '|attack style = Melee'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4196d20caa"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: line 13 '|max hit = 120 (approx)'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "dda3f0d67b"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: line 16 '|weakness = Crush and Magic attacks'; line 25 says the armour is weak to Crush"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "806d22c665"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: full text line 15 '|attack speed = 6'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b6b42a1ac0"
+result = "ok"
+detail = "wiki revid 518972, 2011-05-18: line 19 '|examine = ''Animated Adamant armour.''' (the quotes are wiki italics markup)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6312be56a0"
+result = "ok"
+detail = "wiki Animated Adamant Armour, revid 518972 (2011-05-18), line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b164cfc4ad"
+result = "ok"
+detail = "wiki Animated Adamant Armour, revid 518972 (2011-05-18), line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "9e1b01de36"
+result = "ok"
+detail = "wiki Animated Adamant Armour, revid 518972 (2011-05-18), line 17: '|always drops = 60 Warrior Guild tokens'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3aa0509cce"
+result = "ok"
+detail = "Wiki Animated Adamant Armour, revid 518972, 2011-05-18 (before build 2011-05-23), raw line 6: \"|level = 113\". The cache block all.npc:111424 also has vislevel=113, which is consistent but was not cited by this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "animated_adamant_armour-void"
+claim_hash = "70156eaaa8"
+result = "ok"
+detail = "Void (not a 2011 source; not judged source-late) ~/src/void/data/minigame/warriors_guild/warriors_guild.npcs.toml, [animated_adamant_armour] block lines 203-213: line 210 max_hit_melee = 120; line 212 immune_poison = true; line 213 drop_table = \"animated_adamant_armour\"."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "animated_adamant_armour-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:animated_adamant_armour (content/647/scripts/_unpack/all.npc:111419-111422) has op2=Attack. Wiki Game controls, revid 533770, dated 2011-04-29, line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are stated in these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "f1bff546ff"
+result = "ok"
+detail = "Wiki Animated Adamant Armour, revid 518972, dated 2011-05-18. Under the ===Always=== heading (line 30), the DropsTableHead rows are, in order: line 32 {{DropsLine|Name=Adamant platebody|Quantity=1|Rarity=Common}}, line 33 Adamant platelegs x1 Common, line 34 Adamant full helm x1 Common. The page's note at line 36 ('You will almost always get all three armour pieces back') is the only other drop text and does not limit these rows."
+checked = "2026-12-07"
+by = "haiku-5.5"

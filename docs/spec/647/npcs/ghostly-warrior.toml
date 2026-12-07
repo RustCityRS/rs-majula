@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ghostly warrior: 42"
+claim = "2011 wiki Infobox Monster 'level' for Ghostly warrior: 42"
 sources = ["wiki-ghostly-warrior"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Ghostly warrior: Mind rune x10-40 Common; Chaos rune x10-20 Common; Cosmic rune x10-20 Common; Soul rune x1-5 Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Rare; Uncut diamond x1 Very rare; Steel full helm x1 Common; Steel platebody x1 Common; Steel platelegs x1 Common; Rune javelin x5 Rare; Rune spear x1 Rare; Dragon spear x1 Very rare; Spirit shield x1 Very rare; Coins x20-87 Common; Nature talisman x1 Rare; Loop half of a key x1 Very rare; Tooth half of a key x1 Very rare; Shield left half x1 Very rare; Court summons x1 Very Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Ghostly warrior has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Mind rune x10-40 Common [under 'Runes']; Chaos rune x10-20 Common [under 'Runes']; Cosmic rune x10-20 Common [under 'Runes']; Soul rune x1-5 Uncommon [under 'Runes']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut emerald x1 Uncommon [under 'Gems']; Uncut ruby x1 Rare [under 'Gems']; Uncut diamond x1 Very rare [under 'Gems']; Steel full helm x1 Common [under 'Weapons and armour']; Steel platebody x1 Common [under 'Weapons and armour']; Steel platelegs x1 Common [under 'Weapons and armour']; Rune javelin x5 Rare [under 'Weapons and armour']; Rune spear x1 Rare [under 'Weapons and armour']; Dragon spear x1 Very rare [under 'Weapons and armour']; Spirit shield x1 Very rare [under 'Weapons and armour']; Coins x20-87 Common [under 'Other']; Nature talisman x1 Rare [under 'Other']; Loop half of a key x1 Very rare [under 'Other']; Tooth half of a key x1 Very rare [under 'Other']; Shield left half x1 Very rare [under 'Other']; Court summons x1 Very Rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-ghostly-warrior"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -185,9 +178,8 @@ status = "settled"
 id = "sum1_ghost_axe_warrior-op2"
 element = "npc:sum1_ghost_axe_warrior"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ghostly-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sum1_ghost_axe_warrior"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-spiritual_ranger_6230"
 kind = "cache"
 ref = "npc:spiritual_ranger_6230"
@@ -53,7 +46,7 @@ ref = "npc:spiritual_ranger_6276"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Spiritual ranger: Varies"
+claim = "2011 wiki Infobox Monster 'level' for Spiritual ranger: Varies"
 sources = ["wiki-spiritual-ranger"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Spiritual ranger: Bones x1 Always; Mithril arrow (p+) x1 Common; Steel arrow x1-12 Common; Iron arrow x1-24 Common; Bronze arrow x1-58 Common; Body rune x1-12 Uncommon; Rune arrow x1-5 Uncommon; Adamant arrow x3 Uncommon; Adamant arrow (p++) x1-12 Rare; Adamant fire arrows x4 Rare; Iron arrowtips x5 Common; Headless arrow x12 Common; Broken arrow x1 Common; Bow string x7 (noted) Common; Oak longbow (u) x11 (noted) Common; Oak shortbow x1 Common; Steel crossbow x1 Uncommon; Maple longbow x1 Uncommon; Adamant arrowtips x1-13 Rare; Magic shortbow x1 Rare; Clue scroll (hard) x1 Very rare"
+claim = "The 2011 wiki Drops section for Spiritual ranger has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% Drops']; Mithril arrow (p+) x1 Common [under 'Runes and Ammunition']; Steel arrow x1-12 Common [under 'Runes and Ammunition']; Iron arrow x1-24 Common [under 'Runes and Ammunition']; Bronze arrow x1-58 Common [under 'Runes and Ammunition']; Body rune x1-12 Uncommon [under 'Runes and Ammunition']; Rune arrow x1-5 Uncommon [under 'Runes and Ammunition']; Adamant arrow x3 Uncommon [under 'Runes and Ammunition']; Adamant arrow (p++) x1-12 Rare [under 'Runes and Ammunition']; Adamant fire arrows x4 Rare [under 'Runes and Ammunition']; Iron arrowtips x5 Common [under 'Other']; Headless arrow x12 Common [under 'Other']; Broken arrow x1 Common [under 'Other']; Bow string x7 (noted) Common [under 'Other']; Oak longbow (u) x11 (noted) Common [under 'Other']; Oak shortbow x1 Common [under 'Other']; Steel crossbow x1 Uncommon [under 'Other']; Maple longbow x1 Uncommon [under 'Other']; Adamant arrowtips x1-13 Rare [under 'Other']; Magic shortbow x1 Rare [under 'Other']; Clue scroll (hard) x1 Very rare [under 'Other']"
 sources = ["wiki-spiritual-ranger"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -258,42 +251,38 @@ status = "settled"
 id = "godwars_spiritual_zamorak_ranger-op2"
 element = "npc:godwars_spiritual_zamorak_ranger"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_zamorak_ranger"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_ranger_6230-op2"
 element = "npc:spiritual_ranger_6230"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_ranger_6230"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "godwars_spiritual_saradomin_ranger-op2"
 element = "npc:godwars_spiritual_saradomin_ranger"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_saradomin_ranger"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_ranger_6276-op2"
 element = "npc:spiritual_ranger_6276"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_ranger_6276"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

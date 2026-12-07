@@ -1,0 +1,217 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1f80b93c18"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 7: '|LP = 1150, 1160'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "70a6146338"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 14: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9e0cf83786"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 15: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "525cb9a0fd"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 16: '|immune to poison = No'. Not in the best-match lines shown; found by opening the full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2494336ad9"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 17: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1feeda8cbe"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 19: '|max hit = 120, 130'; line 47 text: level 122 and 127 hellhounds have maximum hits of 120 and 130. Our max hit is computed from npc strength/strengthbonus in [proc,npc_melee_maxhit], which this check does not compare."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ceb2609f91"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 20: '|weakness = Slash, Stab and Ranged attacks'; line 45 text: vulnerable to stab, more so than slash."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "a2db336892"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text line 18: '|attack speed = 6'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "751d58d794"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18), full text lines 22-25: '|examine = (Level 122)' / ':Hello, nice doggy...' / '(Level 127)' / ':From the maws of hell.' (italic markup omitted in the claim)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b69834cb8f"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18, before build): line 8 '|slaylvl = 1' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "216e926869"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18, before build): line 13 '|members = No' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "21905d1a1c"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18, before build): line 21 '|always drops = [[Bones]]' in Infobox Monster; line 83 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' in the 100% drop table."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "f0434f23b4"
+result = "ok"
+detail = "wiki Hellhound revid 536840 (2011-05-18, before build), Locations section lines 34-42: Taverley Dungeon (34); Taverley Resource Dungeon (Multi-combat) (35); Witchaven Dungeon, safe spots, requires Family Crest (36); God Wars Dungeon (level 127) (37); Fight Arena (Bouncer) (level 137), Can only be killed once (38); Kuradal's Dungeon (39); Forinthry Dungeon (40); Level 50-56 Wilderness (41); Wilderness Volcano (42). All nine items match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d50a234707"
+result = "ok"
+detail = "Wiki Hellhound revid 536840 (2011-05-18, before build 2011-05-23), infobox line 6: '|level = 122, 127'. Line 72 (level = 94) is the Construction infobox, not the monster level."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound-void"
+claim_hash = "5925a67b4c"
+result = "ok"
+detail = "Void ~/src/void/data/entity/npc/monster/demon/hellhound/hellhound.npcs.toml: line 11, in [hellhound] (line 1), 'drop_table = \"hellhound\"'. Line 26, in [hellhound_god_wars], also has drop_table = \"hellhound\". Void is later code, so no date check applies; the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15 under 'Primary button': 'On a character that can be attacked, usually of a higher level: Attack.' The claim omits the 'usually of a higher level' qualifier but does not contradict it. c-hellhound: all.npc:1860 [hellhound] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "poh_hellhound-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-poh_hellhound: all.npc:97513 [poh_hellhound] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_ancient_hellhound-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-godwars_ancient_hellhound: all.npc:155680 [godwars_ancient_hellhound] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10188-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10188: all.npc:226238 [hellhound_10188] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10189-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10189: all.npc:226258 [hellhound_10189] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10190-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10190: all.npc:226278 [hellhound_10190] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10191-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10191: all.npc:226298 [hellhound_10191] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10192-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10192: all.npc:226318 [hellhound_10192] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10193-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10193: all.npc:226338 [hellhound_10193] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10194-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' c-hellhound_10194: all.npc:226358 [hellhound_10194] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hellhound_10195-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache npc:hellhound_10195 = [hellhound_10195] in content/647/scripts/_unpack/all.npc:226376-226378, op2=Attack. wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources say the claim. Date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-hellhound"
+claim_hash = "6a4845dc4a"
+result = "ok"
+detail = "Wiki Hellhound revid 536840 (2011-05-18, before build 2011-05-23), full text wiki-536840.txt. Line 81-83 under '===100% drop===': {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}. Line 89-92 under '===Other (Members only)===': {{DropsLine|Name=Clue scroll (hard)|...|Quantity=1|Rarity=Rare}}. Line 93: {{DropsLine|Name=Ferocious ring|Quantity=1|Rarity=Uncommon|...|Raritynotes=<ref>Only in [[Kuradal's dungeon]]</ref>}}. Line 94: {{DropsLine|Name=Starved ancient effigy|Quantity=1|Rarity=Rare|...}}. Charms (line 86-87) are the template {{Charm:Hellhound}}, not expanded, and the claim excludes them. Numbers: quantity 1 on all four rows matches; revid 536840 matches; build date 2011-05-23 is after the revid date 2011-05-18. Claim-listed rows, order, sections, rarities and the Kuradal's dungeon note all match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"

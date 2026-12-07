@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-slayer_lizard_small2_sandy"
 kind = "cache"
 ref = "npc:slayer_lizard_small2_sandy"
@@ -43,7 +36,7 @@ ref = "npc:slayer_lizard_small2_sandy"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Small Lizard: 12"
+claim = "2011 wiki Infobox Monster 'level' for Small Lizard: 12"
 sources = ["wiki-small-lizard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,11 +157,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Small Lizard: Bones x1 Always; Mithril ore x1 Rare; Desert lizard bone x1 Common; Fire rune x5-32 ; Loop half of a key x1 ; Tooth half of a key x1 ; Kebab x1 ; Knife x1 ; Mystic gloves (light) x1 ; Nature rune x5 ; Nature talisman x1 ; Rune javelin x5 ; Waterskin (0) x2 ; Waterskin (1) x1 ; Waterskin (2) x1 ; Waterskin (3) x1 ; Waterskin (4) x2 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Long bone x1 ; Shield left half x1 Very rare"
+claim = "The 2011 wiki Drops section for Small Lizard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Coal x1 (noted) Uncommon [under 'Bars and ores']; Copper ore x1 Common [under 'Bars and ores']; Iron ore x1 (noted) Common [under 'Bars and ores']; Silver bar x1 Common [under 'Bars and ores']; Silver ore x1 Uncommon [under 'Bars and ores']; Tin ore x1 Common [under 'Bars and ores']; Mithril ore x1 Rare [under 'Bars and ores']; Tomato seed x3 Common [under 'Seeds']; Cabbage seed x3 Common [under 'Seeds']; Onion seed x4 Common [under 'Seeds']; Potato seed x4 Uncommon [under 'Seeds']; Strawberry seed x3 Uncommon [under 'Seeds']; Watermelon seed x1 Rare [under 'Seeds']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy harralander x1 Common [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Desert lizard bone x1 Common (wiki note: Only obtainable during the quest, Rag and Bone Man, while killing the level 42 Lizards.) [under 'Other drops']; Fire rune x5-32 (no rarity given) [under 'Other drops']; Loop half of a key x1 (no rarity given) [under 'Other drops']; Tooth half of a key x1 (no rarity given) [under 'Other drops']; Kebab x1 (no rarity given) [under 'Other drops']; Knife x1 (no rarity given) [under 'Other drops']; Mystic gloves (light) x1 (no rarity given) [under 'Other drops']; Nature rune x5 (no rarity given) [under 'Other drops']; Nature talisman x1 (no rarity given) [under 'Other drops']; Rune javelin x5 (no rarity given) [under 'Other drops']; Waterskin (0) x2 (no rarity given) [under 'Other drops']; Waterskin (1) x1 (no rarity given) [under 'Other drops']; Waterskin (2) x1 (no rarity given) [under 'Other drops']; Waterskin (3) x1 (no rarity given) [under 'Other drops']; Waterskin (4) x2 (no rarity given) [under 'Other drops']; Uncut sapphire x1 (no rarity given) [under 'Other drops']; Uncut emerald x1 (no rarity given) [under 'Other drops']; Uncut ruby x1 (no rarity given) [under 'Other drops']; Uncut diamond x1 (no rarity given) [under 'Other drops']; Long bone x1 (no rarity given) [under 'Other drops']; Shield left half x1 Very rare [under 'Other drops']"
 sources = ["wiki-small-lizard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Mithril ore, Desert lizard bone, Fire rune, Loop half of a key, Tooth half of a key, Kebab, Knife, Mystic gloves (light), Nature rune, Nature talisman, Rune javelin, Waterskin (0), Waterskin (1), Waterskin (2), Waterskin (3), Waterskin (4), Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Long bone, Shield left half"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Coal, Copper ore, Iron ore, Silver bar, Silver ore, Tin ore, Mithril ore, Tomato seed, Cabbage seed, Onion seed, Potato seed, Strawberry seed, Watermelon seed, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy harralander, Grimy ranarr, Grimy irit, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Grimy dwarf weed, Desert lizard bone, Fire rune, Loop half of a key, Tooth half of a key, Kebab, Knife, Mystic gloves (light), Nature rune, Nature talisman, Rune javelin, Waterskin (0), Waterskin (1), Waterskin (2), Waterskin (3), Waterskin (4)"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -220,20 +213,18 @@ status = "settled"
 id = "slayer_lizard_small1_green-op2"
 element = "npc:slayer_lizard_small1_green"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-small-lizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-slayer_lizard_small1_green"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "slayer_lizard_small2_sandy-op2"
 element = "npc:slayer_lizard_small2_sandy"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-small-lizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-slayer_lizard_small2_sandy"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

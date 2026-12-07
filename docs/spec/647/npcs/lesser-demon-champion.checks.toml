@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a49c86f14e"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 7: |LP = 1480"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bd84942a2b"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 11: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "92b9733373"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "14770e5aa5"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 13: |immune to poison = Yes. The npc cache/poison-script gap in the spec note is an implementation issue and is not a source verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "cdb28f995f"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 14: |attack style = [[Melee]], [[magic]]; strategy text line 30 says it attacks with both magic and melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4d6be10f2d"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 15: |max hit = 150 (approx) (Melee), 200+ (Magic). Matches the claim text exactly. Our computed max hit was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1a7256f2e2"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 16: |weakness = Slash"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "00c580ae5d"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 18: |examine = Champion of the lesser demons."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8896c1f86a"
+result = "ok"
+detail = "wiki revid 540586 (2011-05-06), infobox line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7484eefc4d"
+result = "ok"
+detail = "wiki Lesser Demon Champion, revid 540586 (2011-05-06), line 10: |members = Yes. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b7260b5c3a"
+result = "ok"
+detail = "wiki Lesser Demon Champion, revid 540586 (2011-05-06), line 17: |always drops = [[Ashes]]. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6f94d65d23"
+result = "ok"
+detail = "wiki Lesser Demon Champion, revid 540586, dated 2011-05-06 (before build 2011-05-23), line 6: |level = 162. Cache npc:lesser_demon_champion also has vislevel=162 (all.npc:85103), but that cache line is not among this entry's cited sources, so it was not used for the result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lesser_demon_champion-void"
+claim_hash = "9bc4df1fb0"
+result = "ok"
+detail = "Void ~/src/void/data/minigame/champions_challenge/champions_challenge.npcs.toml: [lesser_demon_champion] (id = 3064, line 119) has max_hit_melee = 150 at line 127. Void is code, not a 2011 source, so no date check applied."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lesser_demon_champion-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc, [lesser_demon_champion] block, line 85102 reads op2=Attack. Wiki Game controls, revid 533770, dated 2011-04-29 (before build 2011-05-23), raw wikitext line 15 under 'Primary button': 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. The wiki's 'usually of a higher level' qualifier is not part of the claim and does not conflict with it."
+checked = "2026-12-07"
+by = "haiku-5.5"

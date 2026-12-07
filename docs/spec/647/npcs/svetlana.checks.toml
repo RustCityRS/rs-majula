@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6d751ff5ec"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 7: '|LP = 600'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6570c91a94"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 10: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c0d685a75c"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "bde953c29a"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 12: '|immune to poison = Unable to poison'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "64ac998e87"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c8de854729"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 14: '|max hit = 20 (approx)'. This checks only the wiki value; comparison with the max hit computed in [proc,npc_melee_maxhit] is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4bb1a7eacf"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 15: '|weakness = [[Wolfbane dagger]]'. Line 20 of the same revision says a wolfbane dagger is needed to avoid the werewolf transformation."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a38f3a0444"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 17: '|examine = Seems a bit of a drama queen.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "cab49bce41"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18), wikitext line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d4a771b497"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18, before build 2011-05-23): infobox line 9 '|members = Yes'. Single source; the spec still needs a second dated 2011 source (recording or cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "42133b2687"
+result = "ok"
+detail = "wiki Svetlana revid 556449 (2011-05-18, before build 2011-05-23): infobox line 16 '|always drops = [[Wolf bones]]'. Single source; the spec still needs a second dated 2011 source (recording or cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6db4905c56"
+result = "ok"
+detail = "Wiki Svetlana revid 556449 (2011-05-18, before build date 2011-05-23), full text line 2 '{{Infobox Monster' with '|name = Svetlana' and line 6 '|level = 24'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "canafis_woman1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29; the dump file has no revid header, so the revid and date come from the source ref): 'Pressing the primary mouse button results in the default action for the situation.' and 'On a character that can be attacked, usually of a higher level: Attack.' The wiki lists Attack for that click, which matches the claim; the claim omits the 'usually of a higher level' qualifier, which does not change the verdict. c-canafis_woman1: content/647/scripts/_unpack/all.npc:151733-151736, '[canafis_woman1]' with 'op1=Talk-to' and 'op2=Attack', so the cache gives this npc an Attack option at op2."
+checked = "2026-12-07"
+by = "haiku-5.5"

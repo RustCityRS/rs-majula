@@ -1,0 +1,7 @@
+[[checks]]
+fact = "generalassistant8-op3"
+claim_hash = "2f43858a03"
+result = "ok"
+detail = "KB Controls - Shops, Wayback snapshot 2011-01-04 (line 39): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.\" Wiki Shop, revid 553252 (2011-04-18): \"can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu.\" Both are dated before the 2011-05-23 build. The wiki says 'usually', and both describe shopkeepers in general, not this npc specifically. Cache npc:generalassistant8 (all.npc:17747-17752) has op1=Talk-to and op3=Trade, which matches the claim's op3 Trade."
+checked = "2026-12-07"
+by = "haiku-5.5"

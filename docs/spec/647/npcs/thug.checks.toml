@@ -1,0 +1,192 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "cb0aff64c4"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 7: '|LP = 180'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "225ad375c0"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 10: '|aggressive = Yes'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9bad872f1d"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 11: '|poisonous = No'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ed584c88de"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 12: '|immune to poison = No'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "94de9831db"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 14: '|attack style = [[Stab]]'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ca003d1430"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 13: '|max hit = 25 (approx)'. Revid date is before the 2011-05-23 build. Formula output is not compared here, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0dfde0640d"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 16: '|examine = Low on brains, high on aggression.' Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "26844b64ef"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 8: '|slaylvl = No'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2da2edcca8"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21), full text line 9: '|members = Yes'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1c76f77054"
+result = "ok"
+detail = "wiki Thug revid 557875, 2011-05-21 (before build 2011-05-23): line 15 '|always drops = [[Bones]]' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "117da417b5"
+result = "ok"
+detail = "wiki Thug revid 557875, 2011-05-21 (before build 2011-05-23): line 22 '* Level 1-11 [[Wilderness]] (In [[Edgeville Dungeon]])' and line 23 '* Level 6-8 [[Wilderness]] (North of the Grand Exchange)' under ==Locations==."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "e11cffdd7a"
+result = "ok"
+detail = "wiki Thug revid 557875 (2011-05-21, before the 2011-05-23 build): line 6 '|level = 10' in the Infobox Monster. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "thug-void"
+claim_hash = "b06e3ef438"
+result = "ok"
+detail = "void data/entity/npc/humanoid/thug/thug.npcs.toml, [thug] block (line 1): line 10 'drop_table = \"thug\"'. Void is later code, judged only on whether it says the claim; it does."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "thug-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:6776, block [thug] (line 6773): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:172825, block [di1_thug1] (line 172822): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:172868, block [di1_thug2] (line 172865): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:172909, block [di1_thug3] (line 172906): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:172949, block [di1_thug4] (line 172946): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:172987, block [di1_thug5] (line 172984): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:173026, block [di1_thug6] (line 173023): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:173066, block [di1_thug7] (line 173063): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:173105, block [di1_thug8] (line 173102): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "di1_thug9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:173145, block [di1_thug9] (line 173142): op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), mouse controls section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-thug"
+claim_hash = "92415cba30"
+result = "ok"
+detail = "wiki-thug revid 557875 (2011-05-21, before build 2011-05-23). Every row matches wikitext lines 28-84: Bones x1 Always (l.28); Steel hatchet x1 Common, Iron med helm x1 Common, Iron battleaxe x1 Uncommon, Bronze med helm x1 Uncommon, Iron 2h sword x1 Very rare, Iron dagger x1 Very rare (l.33-38); Nature rune x2 Common, Chaos/Cosmic/Death rune x2 Uncommon, Law rune x1 Uncommon (l.43-47); Grimy guam/marrentill/tarromin x1 Common, harralander/ranarr/irit/avantoe/lantadyme x1 Uncommon, dwarf weed/kwuarm x1 Rare, cadantine x1 Very rare (l.52-62); Coins Common with blank quantity, Iron bar x1 Common, Iron ore and Coal x1 with blank rarity, Clue scroll (easy) x1 Rare, four Uncut gems x1 Very rare, Loop/Tooth half of a key x1 Very rare, Shield left half x1 Very rare, Super defence (1) and Super strength (1) x1 Very rare, Starved ancient effigy x1 Very rare (l.70-84). Numbers checked: 1, 2 (quantities), (1) (super potions), (easy) (clue tier): all present with the same values. Charms row is the unexpanded {{Charm:Thug}} template, correctly not listed. The IMPL GAP note is about our table, not the wiki, so it does not affect this result."
+checked = "2026-12-07"
+by = "haiku-5.5"

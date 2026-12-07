@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f353799aae"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 7: |LP = 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ee421f08cc"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 10: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7a9e3631fe"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 11: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "24437dc741"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 12: |immune to poison = No. (Not in the lines shown; found in the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7248ecee32"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 13: |attack style = Ranged; line 22 describes a shortbow firing bronze arrows 'using ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "71e75ffbad"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 14: |max hit = 20 (approx). Comparison with our computed max hit is out of scope for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "041dac6160"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 15: |weakness = Anything."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "04b89c4a8b"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 17: |examine = A Gnome Arrow-chucker."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ec37ac8759"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20), line 8: |slaylvl = Not assigned."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6a0977a185"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20, before build 2011-05-23): line 9 '|members = Yes' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e830d4c203"
+result = "ok"
+detail = "wiki Gnome Archer revid 534426 (2011-05-20, before build 2011-05-23): line 16 '|always drops = [[Bones]]' in Infobox Monster. Line 22 is description text only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9a9a9e44e4"
+result = "ok"
+detail = "Wiki Gnome Archer revid 534426 (2011-05-20, before build 2011-05-23), infobox line 6: '|level = 5'. Also line 20: 'They are combat level 5.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_archer-void"
+claim_hash = "f3bf714d28"
+result = "ok"
+detail = "Void battlefield.npcs.toml [gnome_archer] block (lines 71-83, id 3814): line 82 'drop_table = \"bones\"'. Void is later code, so only the code's statement was judged; it matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_archer-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache c-gnome_archer (content/647/scripts/_unpack/all.npc:102041-102043, [gnome_archer]) has op2=Attack, so the npc has an Attack option. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, lists 'On a character that can be attacked, usually of a higher level: Attack.' as a primary-button default action. Source is dated before the 2011-05-23 build. The wiki's 'usually of a higher level' qualifier is not in the claim and does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"

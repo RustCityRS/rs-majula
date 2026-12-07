@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f3cf4f8c20"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 7: '|LP = 220'. Matches claim 220."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "05ba9f8c43"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 11: '|aggressive = No'. Matches claim No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "37468ca5a9"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 12: '|poisonous = No'. Matches claim No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "f731ba7a23"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 13: '|immune to poison = No'. Matches claim No. The shown line 8 is '|slaylvl = No', which is a different field; the full text was opened to find line 13."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "855f28bf8d"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 14: '|attack style = Melee'. Matches claim Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4d091dfe16"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 15: '|max hit = 34'. Matches claim 34. Only the wiki value is checked here; the formula output in [proc,npc_melee_maxhit] is not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5e95ad6290"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 16: '|weakness = Magic or Slash'. Matches claim 'Magic or Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a812750d3a"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 18: '|examine = The mayor's guard.'. Matches claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "dd1eac1e32"
+result = "ok"
+detail = "wiki Poltenip revid 547752 (2011-01-29), line 8: '|slaylvl = No'. Matches claim No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "83464d55ae"
+result = "ok"
+detail = "wiki-poltenip revid 547752 (2011-01-29), line 10: '|members = Yes' inside {{Infobox Monster |name = Poltenip}} (lines 1-19)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5c04a77aee"
+result = "ok"
+detail = "wiki-poltenip revid 547752 (2011-01-29), line 17: '|always drops = [[Bones]]' inside {{Infobox Monster |name = Poltenip}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "88c480ae70"
+result = "ok"
+detail = "Wiki Poltenip revid 547752 (2011-01-29), Infobox Monster line 6: '|level = 21'. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "elid_mayor_guard_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, [elid_mayor_guard_2] (line 84641): op2=Attack. Wiki Game controls, revid 533770, 2011-04-29 (before build 2011-05-23), raw wikitext line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button default-action list. Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

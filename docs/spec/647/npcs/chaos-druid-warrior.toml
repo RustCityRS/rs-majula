@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Chaos druid warrior: 37"
+claim = "2011 wiki Infobox Monster 'level' for Chaos druid warrior: 37"
 sources = ["wiki-chaos-druid-warrior"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -172,7 +165,7 @@ sources = []
 [[facts]]
 id = "drops-chaos_druid_warrior"
 section = "drops"
-claim = "2011 wiki drop list for Chaos druid warrior: Grimy guam x1-2 Common; Grimy marrentill x1-2 Common; Grimy tarromin x1-2 Common; Grimy harralander x1-2 Common; Grimy ranarr x1-2 Uncommon; Grimy irit x1-2 Uncommon; Grimy avantoe x1-2 Uncommon; Grimy kwuarm x1-2 Uncommon; Grimy cadantine x1-2 Rare; Grimy lantadyme x1-2 Rare; Grimy dwarf weed x1-2 Rare; Air rune x12, 36 Common; Earth rune x9 Common; Fire rune x12 Common; Nature rune x3 Uncommon; Law rune x2 Uncommon; Black dagger x1 Uncommon; Black 2h sword x1 Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Uncut diamond x1 Uncommon; Coins x3, 13, 29 Common; Chaos talisman x1 Rare; Unicorn horn dust x1 Common; White berries x1 Uncommon; Snape grass x1 Uncommon; Limpwurt root x1-3 Uncommon; Vial of water x1 Common; Loop half of a key x1 Rare; Tooth half of a key x1 Rare"
+claim = "The 2011 wiki Drops section for Chaos druid warrior has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Grimy guam x1-2 Common [under 'Herbs']; Grimy marrentill x1-2 Common [under 'Herbs']; Grimy tarromin x1-2 Common [under 'Herbs']; Grimy harralander x1-2 Common [under 'Herbs']; Grimy ranarr x1-2 Uncommon [under 'Herbs']; Grimy irit x1-2 Uncommon [under 'Herbs']; Grimy avantoe x1-2 Uncommon [under 'Herbs']; Grimy kwuarm x1-2 Uncommon [under 'Herbs']; Grimy cadantine x1-2 Rare [under 'Herbs']; Grimy lantadyme x1-2 Rare [under 'Herbs']; Grimy dwarf weed x1-2 Rare [under 'Herbs']; Air rune x12, 36 Common [under 'Runes']; Earth rune x9 Common [under 'Runes']; Fire rune x12 Common [under 'Runes']; Nature rune x3 Uncommon [under 'Runes']; Law rune x2 Uncommon [under 'Runes']; Black dagger x1 Uncommon [under 'Weapons']; Black 2h sword x1 Uncommon [under 'Weapons']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut emerald x1 Uncommon [under 'Gems']; Uncut ruby x1 Uncommon [under 'Gems']; Uncut diamond x1 Uncommon [under 'Gems']; Coins x3, 13, 29 Common [under 'Other']; Chaos talisman x1 Rare [under 'Other']; Unicorn horn dust x1 Common [under 'Other']; White berries x1 Uncommon [under 'Other']; Snape grass x1 Uncommon [under 'Other']; Limpwurt root x1-3 Uncommon [under 'Other']; Vial of water x1 Common [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']"
 sources = ["wiki-chaos-druid-warrior"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/chaos_druid_warrior.rs2:1"
@@ -197,7 +190,7 @@ status = "settled"
 [[facts]]
 id = "chaos_druid_warrior-void"
 section = "combat"
-claim = "Void (634) npc 'chaos_druid_warrior': max_hit_melee=50"
+claim = "Void npc data for 'chaos_druid_warrior' (not a 2011 source): max_hit_melee=50"
 sources = ["void-chaos_druid_warrior"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -220,9 +213,8 @@ status = "settled"
 id = "chaos_druid_warrior-op2"
 element = "npc:chaos_druid_warrior"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-chaos-druid-warrior"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-chaos_druid_warrior"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

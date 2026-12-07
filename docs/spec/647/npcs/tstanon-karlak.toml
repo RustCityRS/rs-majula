@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Tstanon Karlak: 145"
+claim = "2011 wiki Infobox Monster 'level' for Tstanon Karlak: 145"
 sources = ["wiki-tstanon-karlak"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,7 +157,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Tstanon Karlak: Infernal ashes x1 Always; Rune 2h sword x1 Rare; Steam battlestaff x1 Rare; Steel dart x98 Uncommon; Zamorakian spear x1 Very rare; Godsword shard 1 x1 Rare; Godsword shard 2 x1 Rare; Godsword shard 3 x1 Rare; Coins x? Common; Wine of zamorak x7 Uncommon; Steel arrow x98 Uncommon; Shark x3 Uncommon; Tuna potato x2 Uncommon; Super strength (3) x1 Uncommon; Super attack (3) x1 Uncommon; Zamorak brew (3) x1 Uncommon; Clue scroll (hard) x1 Rare; Clue scroll (elite) x1 Rare"
+claim = "The 2011 wiki Drops section for Tstanon Karlak has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Infernal ashes x1 Always [under '100% drop']; Rune 2h sword x1 Rare [under 'Weapons']; Steam battlestaff x1 Rare [under 'Weapons']; Steel dart x98 Uncommon [under 'Weapons']; Zamorakian spear x1 Very rare [under 'Weapons']; Godsword shard 1 x1 Rare [under 'Godsword shards']; Godsword shard 2 x1 Rare [under 'Godsword shards']; Godsword shard 3 x1 Rare [under 'Godsword shards']; Coins x? Common [under 'Other']; Wine of zamorak x7 Uncommon [under 'Other']; Steel arrow x98 Uncommon [under 'Other']; Shark x3 Uncommon [under 'Other']; Tuna potato x2 Uncommon [under 'Other']; Super strength (3) x1 Uncommon [under 'Other']; Super attack (3) x1 Uncommon [under 'Other']; Zamorak brew (3) x1 Uncommon [under 'Other']; Clue scroll (hard) x1 Rare [under 'Other']; Clue scroll (elite) x1 Rare [under 'Other']"
 sources = ["wiki-tstanon-karlak"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -182,7 +175,7 @@ status = "settled"
 [[facts]]
 id = "tstanon_karlak-void"
 section = "combat"
-claim = "Void (634) npc 'tstanon_karlak': drop_table=zamorak_bodyguard"
+claim = "Void npc data for 'tstanon_karlak' (not a 2011 source): drop_table=zamorak_bodyguard"
 sources = ["void-tstanon_karlak"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -206,9 +199,8 @@ status = "settled"
 id = "tstanon_karlak-op2"
 element = "npc:tstanon_karlak"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tstanon-karlak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tstanon_karlak"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

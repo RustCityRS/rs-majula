@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "01069f9a85"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 7: |LP = 1900"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "fe579dd254"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c072b21137"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5f4b6b73b9"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8e68991b24"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "65c0fa1cdb"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 14: |max hit = 188 (comment: Confirmed with Monster Examine). Formula check against [proc,npc_melee_maxhit] not performed, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "d12a2a32ae"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 15: |weakness = Unknown"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "602af999e0"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 17: |examine = He looks a tad upset.}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "008201fe7f"
+result = "ok"
+detail = "wiki revid 518944 (2011-05-21), full text line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4b0bbcdf9f"
+result = "ok"
+detail = "wiki Angry barbarian spirit, revid 518944, 2011-05-21 (before build 2011-05-23): line 9 '|members = Yes' in the Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2b54e19f94"
+result = "ok"
+detail = "wiki Angry barbarian spirit, revid 518944, 2011-05-21 (before build 2011-05-23): line 16 '|always drops = Nothing' in the Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ea14b38923"
+result = "ok"
+detail = "Wiki Angry barbarian spirit revid 518944 (2011-05-21, before build date 2011-05-23), line 6: '|level = 166'. The wiki dump file has no timestamp header, so the date is the one given in the source listing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brut_angry_spirit1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:brut_angry_spirit1 (content/647/scripts/_unpack/all.npc, [brut_angry_spirit1] block, ~line 24989) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists 'On a character that can be attacked, usually of a higher level: Attack.' The claim's 'Attack' click matches; the page's 'usually of a higher level' qualifier is not stated in the claim but does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "ea9867cdc4"
+result = "ok"
+detail = "Wiki Angry barbarian spirit revid 518944 (2011-05-21, before build 2011-05-23), full raw wikitext. All 27 DropsLine rows match the claim in name, quantity, rarity and section, in page order: Weapons 12 (lines 24-35), Armour 5 (40-44), Arrows and Bolts 4 (49-52), Runes 2 (57-58), Other 4 (63-66). Quantities: Steel knife 10, Steel dart 10, Adamant dart (p) 20, Adamant arrow 5, Steel arrow 20, Silver bolts 5, Runite bolts 10, Blood rune 3/5/10, Steel bar 3 noted, Death rune 5. Page notes do not restrict any row."
+checked = "2026-12-07"
+by = "haiku-5.5"

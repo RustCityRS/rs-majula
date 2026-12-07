@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-abyssal_demon_9086"
 kind = "cache"
 ref = "npc:abyssal_demon_9086"
@@ -48,7 +41,7 @@ ref = "npc:abyssal_demon_9086"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Abyssal demon: 124"
+claim = "2011 wiki Infobox Monster 'level' for Abyssal demon: 124"
 sources = ["wiki-abyssal-demon"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -192,7 +185,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Abyssal demon: Infernal ashes x1 Always; Black sword x1 Common; Black hatchet x1 Common; Steel battleaxe x1 Common; Dragon dagger x1 Rare; Rune battleaxe x1 Rare; Rune 2h sword x1 Rare; Abyssal whip x1 Rare; Mithril kiteshield x1 Uncommon; Rune chainbody x1 Uncommon; Rune med helm x1 Uncommon; Rune sq shield x1 Rare; Rune kiteshield x1 Very rare; Dragon med helm x1 Very rare; Grimy guam x1 Common; Grimy marrentill x1 Common; Grimy tarromin x1 Common; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Uncommon; Grimy kwuarm x1 Uncommon; Grimy dwarf weed x1 Uncommon; Air rune x50 Common; Blood rune x7, 50 Common; Chaos rune x10 Common; Law rune x3,45 Common; Death rune x45 Rare; Nature rune x66 Rare; Coins x9-10486 Common; Lobster x1 Common; Pure essence x60 (noted) Common; Adamant bar x1 Uncommon; Ferocious ring x1 Uncommon; Defence potion (3) x1 Uncommon; Rune bar x1 Very rare; Court summons x1 Rare; Clue scroll (hard) x1 Rare; Starved ancient effigy x1 Rare; Abyssal demon head x1 Very rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Abyssal demon has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Infernal ashes x1 Always [under '100% drop']; Black sword x1 Common [under 'Weapons']; Black hatchet x1 Common [under 'Weapons']; Steel battleaxe x1 Common [under 'Weapons']; Dragon dagger x1 Rare [under 'Weapons']; Rune battleaxe x1 Rare [under 'Weapons']; Rune 2h sword x1 Rare [under 'Weapons']; Abyssal whip x1 Rare [under 'Weapons']; Mithril kiteshield x1 Uncommon [under 'Armour']; Rune chainbody x1 Uncommon [under 'Armour']; Rune med helm x1 Uncommon [under 'Armour']; Rune sq shield x1 Rare [under 'Armour']; Rune kiteshield x1 Very rare [under 'Armour']; Dragon med helm x1 Very rare [under 'Armour']; Grimy guam x1 Common [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Uncommon [under 'Herbs']; Grimy dwarf weed x1 Uncommon [under 'Herbs']; Air rune x50 Common [under 'Runes']; Blood rune x7, 50 Common (wiki note: [1]) [under 'Runes']; Chaos rune x10 Common [under 'Runes']; Law rune x3,45 Common (wiki note: 45 is rare) [under 'Runes']; Death rune x45 Rare [under 'Runes']; Nature rune x66 Rare [under 'Runes']; Coins x9-10486 Common [under 'Other']; Lobster x1 Common [under 'Other']; Pure essence x60 (noted) Common [under 'Other']; Adamant bar x1 Uncommon [under 'Other']; Ferocious ring x1 Uncommon (wiki note: Only in Kuradal's Dungeon) [under 'Other']; Defence potion (3) x1 Uncommon [under 'Other']; Rune bar x1 Very rare [under 'Other']; Court summons x1 Rare [under 'Other']; Clue scroll (hard) x1 Rare [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Abyssal demon head x1 Very rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']. The Charms rows are the template {{Charm:Abyssal_demon}}, not expanded on the page, so not listed"
 sources = ["wiki-abyssal-demon"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -240,9 +233,8 @@ status = "settled"
 id = "slayer_abyssal-op2"
 element = "npc:slayer_abyssal"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-abyssal-demon"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-slayer_abyssal"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,130 @@
+[[checks]]
+fact = "king_dragon-lp-conflict"
+claim_hash = "a50b4130ad"
+result = "unresolved"
+detail = "Both sources give the same value, 2400, so no source disagrees. Cache: content/647/scripts/_unpack/all.npc:1910 'hitpoints=2400' ([king_dragon]). Wiki: revid 539705 (2011-05-18), line 7 '|LP = 2,400'. The claim text 'life points of king_dragon' has no value to compare, and the spec's needs line asks for a dated 2011 recording or second source. No alt-N can be chosen because nothing disagrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "08e0030c73"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 7: '|LP = 2,400'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "266c60f9ab"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 13: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c52a989a00"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 14: '|poisonous = Yes (80)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "34659918a7"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 15: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "99293d37c2"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 16: '|attack style = Magic (dragonfire) and Melee' (wikilinks stripped)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5de4a0f376"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 17: '|max hit = 254 melee and Magic (650+ without an anti-dragon/dragonfire shield)'. The claim matches the line exactly. Our computed max hit was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "90878aa2f6"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 18: '|weakness = Stab, Ranged (especially Ruby bolts (e))' (wikilinks stripped)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "908f3d3410"
+result = "ok"
+detail = "Wiki revid 539705 (2011-05-18), line 21: '|attack speed = 8'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9bf1979671"
+result = "ok"
+detail = "wiki King Black Dragon revid 539705 (2011-05-18), infobox line 20: '|examine = The biggest, meanest dragon around.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "014df9e628"
+result = "ok"
+detail = "wiki King Black Dragon revid 539705 (2011-05-18), infobox line 8: '|slaylvl = 1'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5dec678a1c"
+result = "ok"
+detail = "wiki King Black Dragon revid 539705 (2011-05-18), infobox line 12: '|members = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a5d87e05ce"
+result = "ok"
+detail = "wiki King Black Dragon revid 539705 (2011-05-18), infobox line 19: '|always drops = [[Dragon bones]] and [[black dragonhide]]'; the 100% drop table (lines 56-57) also lists Dragon bones and Black dragonhide, Always"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "15f37b7d10"
+result = "ok"
+detail = "Wiki King Black Dragon revid 539705 (2011-05-18), line 6: '|level = 276'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "king_dragon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "cache all.npc:1890 [king_dragon] has op2=Attack (npc:king_dragon, cache, undated). wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) says: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's quoted wording matches that line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "4165e15e6f"
+result = "ok"
+detail = "Source: wiki King Black Dragon, revid 539705, dated 2011-05-18 (before build 2011-05-23). Full text read at wiki-539705.txt. All 67 rows match the source's DropsLine lines in order and under the same subsection headers. Rows: 100% drop (lines 56-57); Weapons (62-71, 10 rows); Arrows and Runes (75-87, 13 rows); Armour (92-98); Ores and Bars (103-107); Gems (113-117); Other (125-141, 17 rows). Quantities and rarities match, including Coins 'Quantity=1, 3000', Law rune '15,45', Death rune '7-45', Runite bolts '1-12', Nature rune '20-67', and the Black dragon tail-bone row with its Fur 'n' Seek wish-list note (line 130). Charms are excluded, as the claim says. Numbers checked: 1, 3000, 4, 5, 7, 12, 15, 20, 45, 67, 100 (noted), 105, 150, 690 are all present in the source with the same values. No numbers differ."
+checked = "2026-12-07"
+by = "haiku-5.5"

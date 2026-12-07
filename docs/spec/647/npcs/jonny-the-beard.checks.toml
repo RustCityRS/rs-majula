@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f0b4dc5667"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 7 '|LP = 80'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a3ea171812"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 11 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c473a41b93"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c3a05bcc1b"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 13 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "79b801ceae"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 14 '|attack style = Punch'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "db36e14b42"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 15 '|max hit = 10 (approx)'. The generator's note (formula output from [proc,npc_melee_maxhit]) is not part of this wiki claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "95626d03f7"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 17 '|examine = Looks kind of shifty...'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "fd51a9c6a8"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 8 '|slaylvl = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2cb4d37ff9"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, 2011-05-18: line 10 '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4d012bce61"
+result = "ok"
+detail = "wiki Jonny the beard, revid 538788, dated 2011-05-18 (before build 2011-05-23), line 16: '|always drops = [[Bones]]'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "30fae1364f"
+result = "ok"
+detail = "wiki Jonny the beard revid 538788 (2011-05-18, before build 2011-05-23), infobox line 6: '|level = 2'. Corroborated by cache all.npc line 21696 vislevel=2 (different field). Only the wiki and cache are cited; the fact's own single-source status is unchanged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jonny_the_beard-void"
+claim_hash = "cd1a769785"
+result = "ok"
+detail = "void data/area/misthalin/varrock/varrock.npcs.toml line 625, inside [jonny_the_beard] (id = 645): drop_table = 'jonny_the_beard'. Void is later code, so judged only on whether the code says the claim; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jonny_the_beard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 21694, [jonny_the_beard] block (line 21688): op2=Attack (op1=Talk-to at line 21693). Wiki Game controls revid 533770, 2011-04-29, which is before the build date 2011-05-23. Its 'Primary button' list, line 15, reads: 'On a character that can be attacked, usually of a higher level: Attack.' That supports the claim that Attack is the click on a character that can be attacked. The wiki line adds 'usually of a higher level', which the claim leaves out; that omission does not contradict it. The source does not name Jonny the beard, and the claim does not say it does."
+checked = "2026-12-07"
+by = "haiku-5.5"

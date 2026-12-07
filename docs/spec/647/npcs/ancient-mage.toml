@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ancient mage: 165"
+claim = "2011 wiki Infobox Monster 'level' for Ancient mage: 165"
 sources = ["wiki-ancient-mage"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Ancient mage: Ancient ceremonial mask x1 Rare; Ancient ceremonial top x1 Rare; Ancient ceremonial legs x1 Rare; Ancient ceremonial gloves x1 Rare; Ancient ceremonial boots x1 Rare; Grimy guam x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy tarromin x1 Uncommon; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy torstol x1 (noted) Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Uncommon; Pure essence x46(noted) Uncommon; Chaos rune x30 Uncommon; Death rune x25 Uncommon; Blood rune x25 Uncommon; Soul rune x25 Uncommon; Astral rune x25 Common; Air rune x150,250 Common; Mud rune x15 Common; Magic potion (3) x1 Common; Super restore (3) x1 Uncommon; Super defence (3) x1 Uncommon; Uncut sapphire x1 Rare; Uncut emerald x1 Rare; Uncut ruby x1 Rare; Uncut diamond x1 Rare; Coal x1-10(noted) Common; Adamant bar x1-4(noted) Uncommon; Coins x500,1334,1337,4958 Common; Shark x1 Uncommon; Nature talisman x Rare; Clue scroll (hard) x1 Uncommon"
+claim = "The 2011 wiki Drops section for Ancient mage has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Ancient ceremonial mask x1 Rare [under 'Armour']; Ancient ceremonial top x1 Rare [under 'Armour']; Ancient ceremonial legs x1 Rare [under 'Armour']; Ancient ceremonial gloves x1 Rare [under 'Armour']; Ancient ceremonial boots x1 Rare [under 'Armour']; Grimy guam x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy torstol x1 (noted) Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Uncommon [under 'Herbs']; Pure essence x46(noted) Uncommon [under 'Runes and essence']; Chaos rune x30 Uncommon [under 'Runes and essence']; Death rune x25 Uncommon [under 'Runes and essence']; Blood rune x25 Uncommon [under 'Runes and essence']; Soul rune x25 Uncommon [under 'Runes and essence']; Astral rune x25 Common [under 'Runes and essence']; Air rune x150,250 Common [under 'Runes and essence']; Mud rune x15 Common [under 'Runes and essence']; Magic potion (3) x1 Common [under 'Potions']; Super restore (3) x1 Uncommon [under 'Potions']; Super defence (3) x1 Uncommon [under 'Potions']; Uncut sapphire x1 Rare [under 'Gems, ore, and bars']; Uncut emerald x1 Rare [under 'Gems, ore, and bars']; Uncut ruby x1 Rare [under 'Gems, ore, and bars']; Uncut diamond x1 Rare [under 'Gems, ore, and bars']; Coal x1-10(noted) Common [under 'Gems, ore, and bars']; Adamant bar x1-4(noted) Uncommon [under 'Gems, ore, and bars']; Coins x500,1334,1337,4958 Common [under 'Other']; Shark x1 Uncommon [under 'Other']; Nature talisman x Rare [under 'Other']; Clue scroll (hard) x1 Uncommon [under 'Other']"
 sources = ["wiki-ancient-mage"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -185,9 +178,8 @@ status = "settled"
 id = "godwars2_ancient_zaros_mage-op2"
 element = "npc:godwars2_ancient_zaros_mage"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ancient-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars2_ancient_zaros_mage"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

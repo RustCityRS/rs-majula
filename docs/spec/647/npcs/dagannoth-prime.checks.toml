@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "834e6c5b28"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 7 '|LP = 2550'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0c8eeeb3c2"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "93118ddacb"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e6df0360c2"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 13 '|immune to poison = No'. This line was not among the lines shown in the check; it was found in the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "45913d35b0"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 14 '|attack style = Magic'; prose line 20 'Dagannoth Prime is the Dagannoth King that uses Magic.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "02fdd144de"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 15 '|max hit = 610'; strategy line 25 'Its Magic attacks can hit up to 610.' Only the wiki value is compared here. The code-side value from [proc,npc_melee_maxhit] is not checked by this source set."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0cb525d01f"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 16 '|weakness = Ranged, Balmung, Fremennik sea boots 4'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7faf03807a"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 18 '|examine = A legendary Dagannoth King, rumoured to fly on the North winds.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "48b57c8e58"
+result = "ok"
+detail = "wiki revid 527551 (2011-05-18): infobox line 8 '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6160f2ef4b"
+result = "ok"
+detail = "wiki Dagannoth Prime, revid 527551, 2011-05-18 (before build 2011-05-23). Raw wikitext line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "9a319d03c2"
+result = "ok"
+detail = "wiki Dagannoth Prime, revid 527551, 2011-05-18 (before build 2011-05-23). Raw wikitext line 17: '|always drops = [[Dagannoth bones]], [[Dagannoth hide]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "acd51c3284"
+result = "ok"
+detail = "Wiki Dagannoth Prime revid 527551 (2011-05-18, before build 2011-05-23) infobox line 6: '|level = 303'. Cache dagcave_magic_boss vislevel=303 (all.npc line 80922) agrees but is not the cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dagcave_magic_boss-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc, [dagcave_magic_boss] at line 80920, op2=Attack at line 80928. Wiki Game controls, revid 533770, 2011-04-29 (wiki-533770.txt line 15): 'On a character that can be attacked, usually of a higher level: Attack.' Source dates are before the 2011-05-23 build. The claim's scope (combat styles, combat messages) is not made here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "83417fc6f8"
+result = "ok"
+detail = "Wiki Dagannoth Prime, revid 527551, 2011-05-18 (wiki-527551.txt lines 42-101). All 38 DropsLine rows match the claim in page order, with the same quantity, rarity and section: 100% drops lines 44-45; Weapons 50-60 (including 'Battlestaff' quantity '1-3 (noted)' at line 57); Runes and Talismans 65-73; Armour 78-84; Others 89-101. Source date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

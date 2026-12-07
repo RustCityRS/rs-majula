@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c11c1a2b5c"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 8 '|LP = 550'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8b7f2754ac"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 12 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "36a2f9c9ff"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 13 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1969212d8a"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 14 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fff46ca517"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 15 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a442038fa9"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 16 '|max hit = 56'. Only the wiki value is checked here; the comparison to our strength-based formula is not made by this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "43e3a05f05"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 17 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fcfe46a2a8"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 20 '|examine = Is it a shadow or is it a spider?'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ad2d117bbc"
+result = "ok"
+detail = "wiki Shadow spider revid 553068, dated 2011-05-18: line 7 '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d5e4ac0a2b"
+result = "ok"
+detail = "wiki Shadow spider, revid 553068, dated 2011-05-18 (before build 2011-05-23), infobox line 11: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0bae6af726"
+result = "ok"
+detail = "wiki Shadow spider, revid 553068, dated 2011-05-18 (before build 2011-05-23), infobox line 18: |always drops = None"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "1f795ea950"
+result = "ok"
+detail = "wiki Shadow spider, revid 553068, dated 2011-05-18 (before build 2011-05-23), ==Locations== lines 28-30: *Waterfall Dungeon, *Deep Wilderness Dungeon, *Chaos Tunnels"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "646aaaee90"
+result = "ok"
+detail = "Wiki Shadow spider revid 553068 (2011-05-18, before build 2011-05-23): infobox line 6 '|level = 52'; line 25 'The Shadow spider is a level 52 monster.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shadow_spider-void"
+claim_hash = "7be2a1a916"
+result = "ok"
+detail = "Void (later code, gap source) data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npcs.toml, [shadow_spider] block, line 13: drop_table = 'empty'. Line 28 (drop_table = 'skeleton_mage') belongs to the separate [skeleton_mage_waterfall_dungeon] block, not this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shadow_spider-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc lines 2149-2153: [shadow_spider] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), 'Mouse controls' > 'Primary button' (wiki-dump/wiki-533770.txt line 15): 'On a character that can be attacked, usually of a higher level: Attack.' Attack is listed as the primary-button default for an attackable character, which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

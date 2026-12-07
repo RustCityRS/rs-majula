@@ -1,0 +1,119 @@
+[[checks]]
+fact = "viking_fox-lp-conflict"
+claim_hash = "eba087a80a"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. c-viking_fox: content/647/scripts/_unpack/all.npc line 44913 in [viking_fox] reads hitpoints=300. wiki-fox: revid 532841 (2011-05-18, before build 2011-05-23) Infobox Monster line 8 reads |LP = 600. The cache's vislevel=57 matches the wiki level but does not bear on LP."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a169b6ac9d"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 8 '|LP = 600'. The cache conflict is recorded in viking_fox-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "319a1daf08"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 11 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "01c003c636"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "78337c7b87"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 13 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a6e73d5ac0"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 14 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c6a838af94"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 15 '|max hit = 63'. The value is compared against the wiki only; the formula output in npc_melee_maxhit is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3b042d9fda"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 16 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "cb0cd0e401"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18): Infobox line 18 '|examine = A cunning animal.'. The cache desc at all.npc line 44909 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2ccbff496d"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18), infobox line 9: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2cb60e4057"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18), infobox line 10: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4da08a8909"
+result = "ok"
+detail = "wiki Fox revid 532841 (2011-05-18), infobox line 17: |always drops = Bones."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bbb56271ab"
+result = "ok"
+detail = "Wiki Fox revid 532841, 2011-05-18 (before build 2011-05-23), line 7: '|level = 57'. Trivia line 32 says foxes were given a combat level of 57 after Fur 'n' Seek. Date taken from the source metadata in fox.toml; the dump file itself has no date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_fox-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:44900-44903 [viking_fox] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both match the claim. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "0a95bb25eb"
+result = "ok"
+detail = "Wiki Fox revid 532841 (2011-05-18), line 27: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} is the only row in the Drops table. Line 17 infobox: 'always drops = Bones'. The page has no notes limiting this row. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

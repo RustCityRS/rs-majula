@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-olaf2_undead_viking_lvl40_b"
 kind = "cache"
 ref = "npc:olaf2_undead_viking_lvl40_b"
@@ -73,7 +66,7 @@ ref = "npc:olaf2_undead_viking_lvl60_b"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Skeleton fremennik: 40, 50, 60"
+claim = "2011 wiki Infobox Monster 'level' for Skeleton fremennik: 40, 50, 60"
 sources = ["wiki-skeleton-fremennik"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -194,7 +187,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Skeleton fremennik: Bones x1 Always; Key (Olaf's Quest) x1 Always; Guam seed x1 ; Marrentill seed x1 ; Tarromin seed x1 ; Harralander seed x1 ; Toadflax seed x1 ; Spirit weed seed x1 ; Ranarr seed x1 ; Irit seed x1 ; Avantoe seed x1 ; Kwuarm seed x1 ; Snapdragon seed x1 ; Cadantine seed x1 ; Lantadyme seed x1 ; Dwarf weed seed x1 ; Torstol seed x1 ; Jangerberry seed x1 ; Poison ivy seed x1 ; Mushroom spore x1 ; Cactus seed x1 ; Watermelon seed x1 ; Whiteberry seed x1 ; Limpwurt seed x1 ; Strawberry seed x1 ; Wildblood seed x1 ; Air rune x60 ; Chaos rune x9 ; Cosmic rune x4 ; Water rune x20 ; Law rune x2 ; Chaos talisman x1 ; Black hatchet x1 Common; Steel med helm x1 ; Steel sword x1 ; Mithril arrow x8 ; Mithril scimitar x1 ; Bronze pickaxe x1 ; Coins x20, 50, 80, 185 Common; Mithril bar x1 ; Loop half of a key x1 ; Tooth half of a key x1 ; Uncut emerald x1 Rare; Uncut diamond x1 ; Champion scroll (skeleton) x1 Very rare"
+claim = "The 2011 wiki Drops section for Skeleton fremennik has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Key (Olaf's Quest) x1 Always (wiki note: Only dropped during Olaf's Quest and if not already possessed.) [under '100% drop']; Guam seed x1 (no rarity given) [under 'Seeds']; Marrentill seed x1 (no rarity given) [under 'Seeds']; Tarromin seed x1 (no rarity given) [under 'Seeds']; Harralander seed x1 (no rarity given) [under 'Seeds']; Toadflax seed x1 (no rarity given) [under 'Seeds']; Spirit weed seed x1 (no rarity given) [under 'Seeds']; Ranarr seed x1 (no rarity given) [under 'Seeds']; Irit seed x1 (no rarity given) [under 'Seeds']; Avantoe seed x1 (no rarity given) [under 'Seeds']; Kwuarm seed x1 (no rarity given) [under 'Seeds']; Snapdragon seed x1 (no rarity given) [under 'Seeds']; Cadantine seed x1 (no rarity given) [under 'Seeds']; Lantadyme seed x1 (no rarity given) [under 'Seeds']; Dwarf weed seed x1 (no rarity given) [under 'Seeds']; Torstol seed x1 (no rarity given) [under 'Seeds']; Jangerberry seed x1 (no rarity given) [under 'Seeds']; Poison ivy seed x1 (no rarity given) [under 'Seeds']; Mushroom spore x1 (no rarity given) [under 'Seeds']; Cactus seed x1 (no rarity given) [under 'Seeds']; Watermelon seed x1 (no rarity given) [under 'Seeds']; Whiteberry seed x1 (no rarity given) [under 'Seeds']; Limpwurt seed x1 (no rarity given) [under 'Seeds']; Strawberry seed x1 (no rarity given) [under 'Seeds']; Wildblood seed x1 (no rarity given) [under 'Seeds']; Air rune x60 (no rarity given) [under 'Runes/Talismans']; Chaos rune x9 (no rarity given) [under 'Runes/Talismans']; Cosmic rune x4 (no rarity given) [under 'Runes/Talismans']; Water rune x20 (no rarity given) [under 'Runes/Talismans']; Law rune x2 (no rarity given) [under 'Runes/Talismans']; Chaos talisman x1 (no rarity given) [under 'Runes/Talismans']; Black hatchet x1 Common [under 'Weapons, Armour and Ammunition']; Steel med helm x1 (no rarity given) [under 'Weapons, Armour and Ammunition']; Steel sword x1 (no rarity given) [under 'Weapons, Armour and Ammunition']; Mithril arrow x8 (no rarity given) [under 'Weapons, Armour and Ammunition']; Mithril scimitar x1 (no rarity given) [under 'Weapons, Armour and Ammunition']; Bronze pickaxe x1 (no rarity given) [under 'Weapons, Armour and Ammunition']; Coins x20, 50, 80, 185 Common [under 'Other']; Mithril bar x1 (no rarity given) [under 'Other']; Loop half of a key x1 (no rarity given) [under 'Other']; Tooth half of a key x1 (no rarity given) [under 'Other']; Uncut emerald x1 Rare [under 'Other']; Uncut diamond x1 (no rarity given) [under 'Other']; Champion scroll (skeleton) x1 Very rare (wiki note: Only obtainable if player has access to the Champions' Guild and hasn't already killed the Skeleton Champion in the Champion's Challenge.) [under 'Other']"
 sources = ["wiki-skeleton-fremennik"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -318,86 +311,78 @@ status = "settled"
 id = "olaf2_undead_viking_lvl40-op2"
 element = "npc:olaf2_undead_viking_lvl40"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl40"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl40_b-op2"
 element = "npc:olaf2_undead_viking_lvl40_b"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl40_b"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl40_c-op2"
 element = "npc:olaf2_undead_viking_lvl40_c"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl40_c"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl50-op2"
 element = "npc:olaf2_undead_viking_lvl50"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl50"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl50_b-op2"
 element = "npc:olaf2_undead_viking_lvl50_b"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl50_b"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl50_c-op2"
 element = "npc:olaf2_undead_viking_lvl50_c"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl50_c"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl60-op2"
 element = "npc:olaf2_undead_viking_lvl60"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl60"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "olaf2_undead_viking_lvl60_b-op2"
 element = "npc:olaf2_undead_viking_lvl60_b"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-fremennik"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_undead_viking_lvl60_b"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

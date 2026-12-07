@@ -1,0 +1,96 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "ae20fa8d15"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 7: |LP = 1120. The wiki says what the claim says. The cache says hitpoints=1200 (all.npc line 31258), which conflicts; see san_tojalon-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "b034fcdb93"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 9: |aggressive = Yes (only once)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "323e26865e"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 10: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "46c007030b"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 11 (not in the shown lines; read from the full text): |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b1bb839062"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 12: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "77e4312793"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 13: |weakness = [[Crush]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f1338beaa0"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 15: |examine = The spirit of a long-dead warrior."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "156f99882d"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036 (2011-03-26), line 8: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "san_tojalon-lp-conflict"
+claim_hash = "1c2e9ada83"
+result = "unresolved"
+detail = "Two listed sources disagree. Cache npc:san_tojalon (content/647/scripts/_unpack/all.npc line 31258): hitpoints=1200. Wiki San Tojalon, revid 552036 (2011-03-26), line 7: |LP = 1120. No third listed source settles it, so no alt-N. Wiki game-controls revid 533770 does not cover life points."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "cbcec7ed85"
+result = "ok"
+detail = "wiki San Tojalon, revid 552036, 2011-03-26, line 14: |always drops = [[Hunk of crystal]], [[Chunk of crystal]], or [[Lump of crystal]] (only once). This matches the claim exactly. The revid date is before the 2011-05-23 build. Only this one wiki source was checked, so the spec's needs-a-second-source note still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3b5520550e"
+result = "ok"
+detail = "wiki-san-tojalon, revid 552036, dated 2011-03-26 (before build 2011-05-23), full text line 6: '|level = 106' inside {{Infobox Monster ... |name = San Tojalon (line 2). Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "san_tojalon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls, revid 533770, dated 2011-04-29 (before build 2011-05-23). Its primary-button list says 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:31240-31244 under [san_tojalon] has op2=Attack. Both sources support the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

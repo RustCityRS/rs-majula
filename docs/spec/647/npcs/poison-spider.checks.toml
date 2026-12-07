@@ -1,0 +1,136 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a6bd2beb18"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 7 '|LP = 640'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "114acdef28"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "226cbb0695"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 12 '|poisonous = Yes (68)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "cb27f10d06"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 13 '|immune to poison = Yes'. The missing poison-immunity model in the cache is a separate implementation gap, not a source conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2e111e3ef3"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 14 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b2a3b77de4"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 16 '|max hit = 72'. This checks the infobox value only; the generator's max-hit formula is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "de2e260f44"
+result = "ok"
+detail = "wiki Poison spider, revid 547618, 2011-05-18: line 15 '|attack speed = 6'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dungeonspider-level-conflict"
+claim_hash = "496ea2561b"
+result = "unresolved"
+detail = "The two disagreeing sources are wiki Poison spider, revid 547618, 2011-05-18, line 6 '|level = 64', and cache content/647/scripts/_unpack/all.npc line 33761 in block [dungeonspider] (starts line 33757) 'vislevel=31'. No other source cited for this fact settles it; the fact needs a dated 2011 recording showing this npc's level."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dungeonspider-lp-conflict"
+claim_hash = "b5c3e9ddb1"
+result = "unresolved"
+detail = "The two disagreeing sources are wiki Poison spider, revid 547618, 2011-05-18, line 7 '|LP = 640', and cache content/647/scripts/_unpack/all.npc line 33783 in block [dungeonspider] 'hitpoints=250'. No other source cited for this fact settles it; the fact needs a dated 2011 recording or a second source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "901ec01173"
+result = "ok"
+detail = "wiki Poison spider revid 547618 (2011-05-18, before build 2011-05-23) line 18: |examine = I think this spider has been genetically modified. Matches the claim exactly. Not a cited source for this fact: the 640-LP cache block content/647/scripts/_unpack/all.npc:4913 has desc=I think this spider has been magically modified. That differs from the wiki text, but it does not change this wiki-infobox verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6175941bf7"
+result = "ok"
+detail = "wiki Poison spider revid 547618 (2011-05-18, before build 2011-05-23) line 8: |slaylvl= 1. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "74f2b751a5"
+result = "ok"
+detail = "wiki Poison spider revid 547618 (2011-05-18, before build 2011-05-23) line 10: |members = Yes. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d921841cee"
+result = "ok"
+detail = "wiki Poison spider revid 547618 (2011-05-18, before build 2011-05-23) line 17: |always drops = Nothing. Matches. Line 37 {{Charm:Poison spider}} and line 20 (very rarely drop charms) describe only rare charm drops, not an always drop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "a137fd9302"
+result = "ok"
+detail = "wiki Poison spider revid 547618 (2011-05-18, before build 2011-05-23) lines 27-34 list the same eight entries in the same order: Edgeville Dungeon, Observatory Dungeon, Taverley Dungeon, Level 35-42 Wilderness (obsolete), Caves around the Myreque Hideout, Chaos Tunnels, Yanille Agility dungeon, Lava Maze Dungeon."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "238041be45"
+result = "ok"
+detail = "Wiki Poison spider revid 547618 (2011-05-18), Infobox Monster: '|level = 64' (line 6 of the raw text). Single-source fact: the spec's 'needs' note still asks for a second dated 2011 source, which this check does not supply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "poisonspider-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc.pack source all.npc, block [poisonspider] (// 134), line 4899: op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' (primary-button default action). The wiki line supports the claim; no source-late issue."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dungeonspider-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc.pack source all.npc, block [dungeonspider] (// 1009), line 33760: op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' (primary-button default action). The wiki line supports the claim; no source-late issue."
+checked = "2026-12-07"
+by = "haiku-5.5"

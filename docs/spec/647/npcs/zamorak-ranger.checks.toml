@@ -1,0 +1,98 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c4b1a7c170"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 8 '|LP = 472'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "718f543991"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a4a68e91fd"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2b2b85a0be"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 12 '|attack style = Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "351a9f769c"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 13 '|max hit = 94'. The claim is the wiki value only; the formula comparison against [proc,npc_melee_maxhit] was not done here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "07afc27dad"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 15 '|examine = A ranger of Zamorak.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b4a272dd8a"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 9 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "84ac74ee0f"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689, 2011-03-16: line 14 '|always drops = Bones'; line 28 DropsLine Bones, Quantity=1, Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "509d44eb85"
+result = "ok"
+detail = "wiki Zamorak ranger, revid 562689, 2011-03-16 (date from the spec's source list; the dump has no timestamp): line 7 reads '|level = 81'. Single source, so the value is not yet cross-checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "rc_zmi_ranger-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 158678 ([rc_zmi_ranger]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) says: 'On a character that can be attacked, usually of a higher level: Attack.' Revid date 2011-04-29 is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rc_zmi_ranger2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 158716 ([rc_zmi_ranger2]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) says: 'On a character that can be attacked, usually of a higher level: Attack.' Revid date 2011-04-29 is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "b9e587e1f4"
+result = "ok"
+detail = "wiki Zamorak ranger revid 562689 (2011-03-16, before build 2011-05-23). Full text: line 26 '===100% drops===' contains {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} (Bones x1 Always). Line 34 '===Other drops===' contains: Coins Quantity=100 Common (line 36); Bow string Namenotes=(noted) Quantity=10 Uncommon (line 37); Willow shortbow Quantity=1 Uncommon (line 38); Willow longbow Quantity=1 Rare (line 39); Steel arrow Quantity= Uncommon (line 40); Mithril arrow Quantity= Rare (line 41); Iron arrow Quantity= Common (line 42); Magic shortbow Quantity=1 Very rare (line 43). Page order matches the claim. Charms are {{Charm:Zamorak_ranger}} at line 32, not expanded. Numbers checked: 1 (Bones), 100 (Coins), 10 (Bow string), 1 (Willow shortbow), 1 (Willow longbow), 1 (Magic shortbow); all match. The arrow rows have no quantity in the source, matching the claim's bare 'x'."
+checked = "2026-12-07"
+by = "haiku-5.5"

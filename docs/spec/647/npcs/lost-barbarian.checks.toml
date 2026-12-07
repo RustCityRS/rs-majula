@@ -1,0 +1,88 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "16252a63cc"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 7: |LP = 1240 in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6db53ee369"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 11: |aggressive = No in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0404a8e995"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 12: |poisonous = No in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "13b2b999cd"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 14: |attack style = Melee in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "44f4fcfc4b"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 15: |max hit = 128 in Infobox Monster. Claim matches the wiki value (the note on the [proc,npc_melee_maxhit] formula is not compared here)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "19387cc5a4"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 18: |examine = His face is expressionless.}} in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "6fb0af14f3"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148 (2011-05-21), raw wikitext line 8: |slaylvl = 1 in Infobox Monster. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3bad59cdfa"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148, 2011-05-21 (before build 2011-05-23): line 10 '|members = Yes'. Full text lines 1-2 are the Infobox Monster open and name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "730c11e02e"
+result = "ok"
+detail = "wiki Lost barbarian revid 541148, 2011-05-21 (before build 2011-05-23): line 17 '|always drops = [[Mangled bones]]'. Drops table line 22 also has 'Mangled bones|Quantity=1|Rarity=Always'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "95f2ec673e"
+result = "ok"
+detail = "Wiki Lost barbarian revid 541148 (2011-05-21, before the 2011-05-23 build), Infobox Monster line 6: '|level = 132'. Cache line 153494 also has vislevel=132 for brut_barbarian7, which is consistent but not required for this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brut_barbarian7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki 'Game controls' revid 533770 (2011-04-29, before build 2011-05-23), 'Mouse controls > Primary button' list, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:brut_barbarian7 in content/647/scripts/_unpack/all.npc, line 153493: op2=Attack. Both sources support the claim that the cache gives this npc an Attack option and that the wiki lists Attack as the click on a character that can be attacked. The wiki's 'usually of a higher level' qualifier is not part of the claim and was not tested."
+checked = "2026-12-07"
+by = "haiku-5.5"

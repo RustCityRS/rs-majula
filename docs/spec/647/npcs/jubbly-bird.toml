@@ -29,7 +29,7 @@ ref = "npc:100_jubbly_bird_dead"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Jubbly bird: 9"
+claim = "2011 wiki Infobox Monster 'level' for Jubbly bird: 9"
 sources = ["wiki-jubbly-bird"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -195,13 +195,13 @@ status = "settled"
 id = "100_jubbly_bird-op5"
 element = "npc:100_jubbly_bird"
 action = "op5 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-jubbly-bird"]
-status = "single"
-note = "cache op5=Attack"
+outcome = "unknown"
+status = "unknown"
+note = "cache op5=Attack; own handler; the 2011 wiki has a monster page (wiki-jubbly-bird) but no text on this click"
 needs = "a dated 2011 recording of the attack click"
 impl_gap = "no [opnpc5,100_jubbly_bird], [opnpc5,_] or [opnpc5,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc5] handler"
+sources = []
 
 [[interactions]]
 id = "100_jubbly_bird_dead-op4"

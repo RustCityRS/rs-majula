@@ -1,0 +1,144 @@
+[[checks]]
+fact = "zq_mainzombie1-lp-conflict"
+claim_hash = "99daddced4"
+result = "unresolved"
+detail = "cache all.npc:16817-16827 [zq_mainzombie1] hitpoints=700 (the cache agrees with the claim's zombie form value); wiki revid 544959 (2011-05-18) line 7 LP = 1000, 750, 1100, which gives 1000 for the zombie form and so disagrees with the cache. No third source in the set settles which value is right, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zq_mainzombie2-lp-conflict"
+claim_hash = "da3fa78f84"
+result = "unresolved"
+detail = "cache all.npc:16846-16856 [zq_mainzombie2] hitpoints=700; wiki revid 544959 (2011-05-18) line 7 LP = 1000, 750, 1100, which gives 750 for the skeleton form and so disagrees with the cache. No third source in the set settles which value is right, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zq_mainzombie3-lp-conflict"
+claim_hash = "2624fe443c"
+result = "unresolved"
+detail = "cache all.npc:16882-16892 [zq_mainzombie3] hitpoints=800; wiki revid 544959 (2011-05-18) line 7 LP = 1000, 750, 1100, which gives 1100 for the ghost form and so disagrees with the cache. No third source in the set settles which value is right, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8144981cfb"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 7 |LP = 1000, 750, 1100 (wiki fact only; the cache conflict is covered by the zq_mainzombie checks)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5ed4677f12"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 11 |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "138b3eff4d"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 12 |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7bd7fcd3f0"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 13 |immune to poison = No. This line was not among the shown best-matching lines; it was found by opening the full text file."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "10d684375d"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 14 |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2d67231736"
+result = "ok"
+detail = "wiki revid 544959 (2011-05-18) line 15 |max hit = 90 (approx). This checks only the wiki fact; the comparison with the computed max hit is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "60e39cad8b"
+result = "ok"
+detail = "wiki Nazastarool revid 544959 (2011-05-18), line 16: '|weakness = Stab'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "434d44a4b0"
+result = "ok"
+detail = "wiki Nazastarool revid 544959 (2011-05-18), line 18: '|examine = Zombie form: A giant zombie of huge strength and devastating power.'; line 19: 'Skeleton form: A giant skeleton of huge strength and devastating power.'; line 20: 'Ghost form: A giant ghost of huge strength and devastating power.' All three match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ec7ef5fdf6"
+result = "ok"
+detail = "wiki Nazastarool revid 544959 (2011-05-18), line 8: '|slaylvl = None'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c1108f4fc5"
+result = "ok"
+detail = "wiki Nazastarool revid 544959 (2011-05-18), line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2f6f4e63aa"
+result = "ok"
+detail = "wiki Nazastarool revid 544959 (2011-05-18), line 17: '|always drops = [[Rashiliyia corpse]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7cc1fc144b"
+result = "ok"
+detail = "Wiki Nazastarool revid 544959 (2011-05-18) line 6: '|level = 91, 68, 93'. Line 22: 'a level 91 Zombie, second a 68 Skeleton and finally a 93 Ghost'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zq_mainzombie1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), best-matching line: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:zq_mainzombie1 (content/647/scripts/_unpack/all.npc:16820): op2=Attack. Both sources match the claim. Build date 2011-05-23 is after the source dates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zq_mainzombie2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), best-matching line: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:zq_mainzombie2 (content/647/scripts/_unpack/all.npc:16849): op2=Attack. Both sources match the claim. Build date 2011-05-23 is after the source dates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zq_mainzombie3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), best-matching line: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:zq_mainzombie3 (content/647/scripts/_unpack/all.npc:16885): op2=Attack. Both sources match the claim. Build date 2011-05-23 is after the source dates."
+checked = "2026-12-07"
+by = "haiku-5.5"

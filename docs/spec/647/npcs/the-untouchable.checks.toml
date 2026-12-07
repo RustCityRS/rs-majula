@@ -1,0 +1,105 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "634c73efbf"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 9: '|LP = 900'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "db33878b3f"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 14: '|aggressive = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0c7de08eb5"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 15: '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ecbbafeff3"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 16: '|immune to poison = Yes'. The IMPL GAP note (npc cache has no poison-immunity param) is a code finding, not a source conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "98a11c4ac6"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 12: '|attack style = Melee'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a5095323d1"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 17: '|max hit = 280 (approx)'. Formula comparison not made here, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "6c551e5d86"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 18: '|weakness = Iban blast, Claws of Guthix'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0311f8971a"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 21: '|examine = Can you bring yourself to hurt another?'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "696cd445c4"
+result = "ok"
+detail = "wiki The Untouchable revid 557478 (2011-05-20) infobox line 11: '|slaylvl = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "6fc830b170"
+result = "ok"
+detail = "wiki-the-untouchable: wiki The Untouchable, revid 557478, dated 2011-05-20 (before build 2011-05-23). Full text line 13: '|members = Yes'. Matches the claim. Single source, so the spec's needs-second-source note still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e2179ba7ee"
+result = "ok"
+detail = "wiki-the-untouchable: wiki The Untouchable, revid 557478, dated 2011-05-20 (before build 2011-05-23). Full text line 19: '|always drops = Nothing'. Matches the claim. Single source, so the spec's needs-second-source note still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "8631813cab"
+result = "ok"
+detail = "wiki The Untouchable, revid 557478, 2011-05-20 (before build 2011-05-23): raw wikitext '|level = 274' (line 8). Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "dream_untouchable-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc lines 148895-148898: [dream_untouchable] has op2=Attack, so the npc gets an Attack option. Wiki 'Game controls' revid 533770 (2011-04-29 per the spec; the dump file itself carries no timestamp), full text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are stated by the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

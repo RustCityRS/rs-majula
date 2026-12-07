@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-spiritual_mage_6231"
 kind = "cache"
 ref = "npc:spiritual_mage_6231"
@@ -53,7 +46,7 @@ ref = "npc:spiritual_mage_6278"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Spiritual mage: 120-123"
+claim = "2011 wiki Infobox Monster 'level' for Spiritual mage: 120-123"
 sources = ["wiki-spiritual-mage"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -182,11 +175,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Spiritual mage: Air rune x11, 13 Common; Water rune x5, 9 Common; Nature rune x4, 9 Common; Chaos rune x1-3 Uncommon; Death rune x2 Uncommon; Astral rune x3 Uncommon; Law rune x2 Uncommon; Mist rune x3 Uncommon; Dust rune x1 Uncommon; Mud rune x2 Uncommon; Body rune x5, 12 Uncommon; Mind rune x5 Uncommon; Fire rune x7 Uncommon; Blood rune x2 Uncommon; Dragon boots x1 Rare; Shield left half x1 Very rare; Dragon spear x1 Very rare; Rune javelin x5 Very rare; Rune spear x1 Very rare; Uncut sapphire x1 Uncommon; Uncut diamond x1 Rare; Uncut ruby x1 Rare; Uncut emerald x1 Rare; Frozen key piece x1 Common; Pure essence x23 (noted) Uncommon; Antipoison (3) x5 Uncommon; Nature talisman x1 Rare; Tooth half of a key x1 Rare; Loop half of a key x1 Rare; Clue scroll (hard) x1 Rare; Rare drop table xVaries Ring of wealth"
+claim = "The 2011 wiki Drops section for Spiritual mage has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Air rune x11, 13 Common [under 'Runes']; Water rune x5, 9 Common [under 'Runes']; Nature rune x4, 9 Common [under 'Runes']; Chaos rune x1-3 Uncommon [under 'Runes']; Death rune x2 Uncommon [under 'Runes']; Astral rune x3 Uncommon [under 'Runes']; Law rune x2 Uncommon [under 'Runes']; Mist rune x3 Uncommon [under 'Runes']; Dust rune x1 Uncommon [under 'Runes']; Mud rune x2 Uncommon [under 'Runes']; Body rune x5, 12 Uncommon [under 'Runes']; Mind rune x5 Uncommon [under 'Runes']; Fire rune x7 Uncommon [under 'Runes']; Blood rune x2 Uncommon [under 'Runes']; Dragon boots x1 Rare [under 'Weapons and armour']; Shield left half x1 Very rare [under 'Weapons and armour']; Dragon spear x1 Very rare [under 'Weapons and armour']; Rune javelin x5 Very rare [under 'Weapons and armour']; Rune spear x1 Very rare [under 'Weapons and armour']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut diamond x1 Rare [under 'Gems']; Uncut ruby x1 Rare [under 'Gems']; Uncut emerald x1 Rare [under 'Gems']; Frozen key piece The piece dropped depends on which god the mage was aligned with. x1 Common [under 'Others']; Pure essence x23 (noted) Uncommon [under 'Others']; Antipoison (3) x5 Uncommon [under 'Others']; Nature talisman x1 Rare [under 'Others']; Tooth half of a key x1 Rare [under 'Others']; Loop half of a key x1 Rare [under 'Others']; Clue scroll (hard) x1 Rare [under 'Others']; Rare drop table xVaries Ring of wealth [under 'Others']"
 sources = ["wiki-spiritual-mage"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Air rune, Water rune, Nature rune, Chaos rune, Death rune, Astral rune, Law rune, Mist rune, Dust rune, Mud rune, Body rune, Mind rune, Fire rune, Blood rune, Dragon boots, Shield left half, Dragon spear, Rune javelin, Rune spear, Uncut sapphire, Uncut diamond, Uncut ruby, Uncut emerald, Frozen key piece, Pure essence, Antipoison (3), Nature talisman, Tooth half of a key, Loop half of a key, Clue scroll (hard), Rare drop table"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Air rune, Water rune, Nature rune, Chaos rune, Death rune, Astral rune, Law rune, Mist rune, Dust rune, Mud rune, Body rune, Mind rune, Fire rune, Blood rune, Dragon boots, Shield left half, Dragon spear, Rune javelin, Rune spear, Uncut sapphire, Uncut diamond, Uncut ruby, Uncut emerald, Frozen key piece The piece dropped depends on which god the mage was aligned with., Pure essence, Antipoison (3), Nature talisman, Tooth half of a key, Loop half of a key, Clue scroll (hard), Rare drop table"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -266,42 +259,38 @@ status = "settled"
 id = "godwars_spiritual_zamorak_mage-op2"
 element = "npc:godwars_spiritual_zamorak_mage"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_zamorak_mage"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_mage_6231-op2"
 element = "npc:spiritual_mage_6231"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_mage_6231"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "godwars_spiritual_saradomin_mage-op2"
 element = "npc:godwars_spiritual_saradomin_mage"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-godwars_spiritual_saradomin_mage"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "spiritual_mage_6278-op2"
 element = "npc:spiritual_mage_6278"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-spiritual-mage"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-spiritual_mage_6278"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

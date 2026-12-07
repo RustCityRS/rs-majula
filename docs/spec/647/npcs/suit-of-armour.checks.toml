@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "366de76c7b"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 7: |LP = 290. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cb24543d6a"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 10: |aggressive = Only if opened the nearby gates. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ed6a3b0d2d"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 11: |poisonous = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "711560a778"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 12: |immune to poison = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "118c9503d4"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 13: |attack style = [[Melee]] - Slash. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "99e75d8a50"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 14: |weakness = [[Magic]] and Crush. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e8100bacff"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 16: |examine = When unanimated: A dusty old suit of armour. When animated: Aaargh, it's alive! Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a85d0fc570"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 8: |slaylvl = No. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d547951488"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25), line 9: |members = Yes. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "56abbb46b8"
+result = "ok"
+detail = "wiki Suit of armour, revid 556057 (2011-04-25, before build 2011-05-23), infobox line 15: '|always drops = Nothing'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1dca456ece"
+result = "ok"
+detail = "Wiki Suit of armour revid 556057 (2011-04-25, before build date): line 6 '|level = 19' inside {{Infobox Monster}} with '|name = Suit of armour' (line 2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "suit_of_armour-void"
+claim_hash = "3b75ad09d0"
+result = "ok"
+detail = "Void code, not a 2011 source, judged only on what it says: ~/src/void/data/area/asgarnia/taverley/dungeon/taverley_dungeon.npcs.toml line 9 'drop_table = \"human\"' in [suit_of_armour] (line 1), with line 10 'categories = [\"human\"]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "suit_of_armour-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:14941 under [suit_of_armour] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15 reads 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button default action (line 12). Both parts of the claim are in the sources. Handler lines (player_combat.rs2:1-2) were not part of the check."
+checked = "2026-12-07"
+by = "haiku-5.5"

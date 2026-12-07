@@ -1,0 +1,128 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8ced4aeca0"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 7: '|LP = 500'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c982572f0d"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 13: '|aggressive = Yes'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1a80303609"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 14: '|poisonous = No'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "54bc3bf32a"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 15: '|immune to poison = No'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a142d5b03d"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 16: '|attack style = Melee'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "e7817801a6"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 18: '|max hit = 70 (approx)'. Source date is before build date 2011-05-23. Our-side max hit formula not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "edeab7e1ec"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 19: '|weakness = Melee'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "c30726504e"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 17: '|attack speed = 6'. Source date is before build date 2011-05-23. The shown line 28 was prose and did not settle it; the full text was opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6bec763d3c"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), Infobox line 21: '|examine = It's totally savage.'. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "12091c927f"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8ac18ab630"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), line 12: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b31350a7fd"
+result = "ok"
+detail = "wiki Ghoul revid 534069 (2011-05-18), line 20: |always drops = [[Bones]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0e9c9e42c8"
+result = "ok"
+detail = "Wiki Ghoul revid 534069 (2011-05-18), Infobox Monster line 6: '|level = 42'. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ghoul-void"
+claim_hash = "e289bf98b2"
+result = "ok"
+detail = "Void data/area/morytania/canifis/canifis.npcs.toml: block [ghoul] at line 166 has drop_table = \"ghoul\" at line 177. Void is later code, so this is checked only against the claim, not against dates."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ghoul-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc lines 40929-40932, [ghoul] block: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "8c164e9f9d"
+result = "ok"
+detail = "wiki-ghoul, revid 534069, 2011-05-18 (before build 2011-05-23). Wiki text lines 50-52 under '100% drop': Bones, Quantity=1, Rarity=Always. Lines 58-63 under '=== Other drops ===': Law talisman Quantity=1 Rarity=Uncommon (line 60); Ghoul bone Quantity=1 Rarity=Common (line 61); Champion scroll (ghoul) Quantity=1 Rarity=Very rare (line 62); Starved ancient effigy Quantity=1 Rarity=Very rare (line 63). Line 56 is {{Charm:Ghoul}}, not expanded, so not listed. Numbers in claim: 1 for each row (5 quantities), all match. No row-limiting notes on the page in the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"

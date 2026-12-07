@@ -1,0 +1,130 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "1b19bc0647"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 7: '|LP = 1220'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "180862ae35"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 11: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7d75e26d86"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "04e9ce6e3a"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 13: '|immune to poison = No'. (The lines shown for this fact did not include line 13; it was found in the full text file.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "52ce0c8707"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 15: '|attack style = Melee, [[Dragonfire]] (long-ranged & melee-ranged)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b54afcd873"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 17: '|max hit = [[Melee]] - 120 (approx)<br> [[Dragonfire]] - 500+ (approx)'. Values match; the source separates the two with a <br> line break. The max hit is not compared against our proc (per the generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2f48d3458a"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 18: '|weakness = [[Magic]], [[stab]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "5b6065264b"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 16: '|attack speed = 6'. (The lines shown for this fact did not include line 16; it was found in the full text file.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "7339976c02"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18), infobox line 20: '|examine = Its scales seem to be made of bronze.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a633f0d4eb"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18, before build 2011-05-23), infobox line 8: |slaylvl = 1. Matches the claimed value 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2eabe3abbe"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18, before build 2011-05-23), infobox line 10: |members = Yes. Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "7dbaa34056"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18, before build 2011-05-23), infobox line 19: |always drops = [[Dragon bones]], 5 [[Bronze bar]]s. With link markup removed this is 'Dragon bones, 5 Bronze bars', which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "b407015c50"
+result = "ok"
+detail = "wiki Bronze dragon revid 523519 (2011-05-18, before build 2011-05-23), lines 26-27: '* [[Brimhaven Dungeon]] (3)' and '* [[Chaos Tunnels]] (3, There are 2 near the Earth Warriors, and 1 near the Fire Elementals)'. Matches once link markup is removed. Line 66 agrees: three spawns, two with earth warriors, one with fire elementals."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1b10b28335"
+result = "ok"
+detail = "Wiki Bronze dragon revid 523519 (2011-05-18), line 1 '{{Infobox Monster', line 2 'name = Bronze dragon', line 6 '|level = 131'. Source is dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "bronze_dragon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc block [bronze_dragon] (line 51655) has op2=Attack (line 51660; name=Bronze dragon at line 51666). Wiki Game controls revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated on or before the 2011-05-23 build. The claim's exclusions (combat styles, combat messages) are not asserted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-bronze_dragon"
+claim_hash = "27b3aefcc7"
+result = "ok"
+detail = "Source wiki-bronze-dragon, revid 523519, 2011-05-18 (before build date 2011-05-23, so not source-late). Every row in the claim matches the Drops section of the wikitext, in page order, with the same section placement, quantities, and rarities: 100% drop (lines 80-81), Weapons (85-97), Armour (102-108), Runes/Talismans (113-119), Gems/Ores/Bars (124-131), Other (139-149). The Fur 'n' Seek note on the tail-bone row (line 143) matches. Charms are not listed, as the claim says. Numbers checked against the source, all match: 1, 5, 20, 30, 60, 16, 2-6, 8, 10, 11, 13, 16, 2, 5, 1, 10, 45, 15, 25, 45, 50-150, 67, 100 (noted), 168-3000, 1-2, 150. Also '[GE price]' does not occur in this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

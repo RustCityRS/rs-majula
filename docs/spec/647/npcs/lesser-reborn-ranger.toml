@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-phoenix_lesser_reborn_ranger_block"
 kind = "cache"
 ref = "npc:phoenix_lesser_reborn_ranger_block"
@@ -48,7 +41,7 @@ ref = "npc:phoenix_lesser_reborn_ranger_block"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Lesser reborn ranger: 87"
+claim = "2011 wiki Infobox Monster 'level' for Lesser reborn ranger: 87"
 sources = ["wiki-lesser-reborn-ranger"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -176,7 +169,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Lesser reborn ranger: Ashes x1 Always; Adamant bolts x7 Uncommon; Adamant arrow x10 Uncommon; Tomato seed x1 Uncommon; Potato seed x1, 3 Uncommon; Onion seed x2 Uncommon; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x2 Uncommon; Uncut diamond x1 Rare; Coins x756-1192 Uncommon; Crossbow string x2-3 noted Uncommon; Bow string x2 noted Uncommon; Limpwurt root x1 Uncommon; Maple longbow (u) x1 Uncommon; Maple shortbow (u) x1 Uncommon; Yew shortbow (u) x1 Uncommon; Grimy kwuarm x1 Uncommon; Lobster x1 Uncommon; Curry x1 Uncommon; Ranging potion (1) x1 Uncommon; Grimy harralander x1 Uncommon; Starved ancient effigy x1 Rare"
+claim = "The 2011 wiki Drops section for Lesser reborn ranger has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Ashes x1 Always [under '100% drop']; Adamant bolts x7 Uncommon [under 'Weapons and armour']; Adamant arrow x10 Uncommon [under 'Weapons and armour']; Tomato seed x1 Uncommon [under 'Seeds']; Potato seed x1, 3 Uncommon [under 'Seeds']; Onion seed x2 Uncommon [under 'Seeds']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut emerald x1 Uncommon [under 'Gems']; Uncut ruby x2 Uncommon [under 'Gems']; Uncut diamond x1 Rare [under 'Gems']; Coins x756-1192 Uncommon [under 'Other']; Crossbow string x2-3 noted Uncommon [under 'Other']; Bow string x2 noted Uncommon [under 'Other']; Limpwurt root x1 Uncommon [under 'Other']; Maple longbow (u) x1 Uncommon [under 'Other']; Maple shortbow (u) x1 Uncommon [under 'Other']; Yew shortbow (u) x1 Uncommon [under 'Other']; Grimy kwuarm x1 Uncommon [under 'Other']; Lobster x1 Uncommon [under 'Other']; Curry x1 Uncommon [under 'Other']; Ranging potion (1) x1 Uncommon [under 'Other']; Grimy harralander x1 Uncommon [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']. The Charms rows are the template {{Charm:Lesser_reborn_ranger}}, not expanded on the page, so not listed"
 sources = ["wiki-lesser-reborn-ranger"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -232,20 +225,18 @@ status = "settled"
 id = "phoenix_lesser_reborn_ranger-op2"
 element = "npc:phoenix_lesser_reborn_ranger"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-lesser-reborn-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-phoenix_lesser_reborn_ranger"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "phoenix_lesser_reborn_ranger_block-op2"
 element = "npc:phoenix_lesser_reborn_ranger_block"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-lesser-reborn-ranger"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-phoenix_lesser_reborn_ranger_block"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

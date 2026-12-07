@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Lanzig: 48"
+claim = "2011 wiki Infobox Monster 'level' for Lanzig: 48"
 sources = ["wiki-lanzig"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Lanzig: Bronze warhammer x1 Common; Iron warhammer x1 Common; Rune javelin x5 ; Fremennik blade x1 Rare; Fremennik shield x1 Rare; Fremennik helm x1 Rare; Copper ore x5 Common; Tin ore x5 Common; Iron ore x5 Uncommon; Coal x1 Uncommon; Steel bar x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy guam x1 ; Grimy marrentill x1 ; Grimy tarromin x1 ; Grimy harralander x1 ; Grimy irit x1 ; Grimy avantoe x1 ; Grimy kwuarm x1 ; Grimy cadantine x1 ; Grimy lantadyme x1 ; Grimy dwarf weed x1 Rare; Tinderbox x1 Common; Beer x1 Uncommon; Coins x15-16 ; Vial x1 Common; Vial of water x1 Common; Snape grass x1 ; Eye of newt x1 ; Enchanted lyre x1 Very rare; Bucket x1 Common; Uncut sapphire x1 Very rare; Clue scroll (easy) x1 ; Jangerberries x1 Rare"
+claim = "The 2011 wiki Drops section for Lanzig has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bronze warhammer x1 Common [under 'Weapons and armour']; Iron warhammer x1 Common [under 'Weapons and armour']; Rune javelin x5 (no rarity given) [under 'Weapons and armour']; Fremennik blade x1 Rare [under 'Weapons and armour']; Fremennik shield x1 Rare [under 'Weapons and armour']; Fremennik helm x1 Rare [under 'Weapons and armour']; Copper ore x5 Common [under 'Ore and bars']; Tin ore x5 Common [under 'Ore and bars']; Iron ore x5 Uncommon [under 'Ore and bars']; Coal x1 Uncommon [under 'Ore and bars']; Steel bar x1 Uncommon [under 'Ore and bars']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy guam x1 (no rarity given) [under 'Herbs']; Grimy marrentill x1 (no rarity given) [under 'Herbs']; Grimy tarromin x1 (no rarity given) [under 'Herbs']; Grimy harralander x1 (no rarity given) [under 'Herbs']; Grimy irit x1 (no rarity given) [under 'Herbs']; Grimy avantoe x1 (no rarity given) [under 'Herbs']; Grimy kwuarm x1 (no rarity given) [under 'Herbs']; Grimy cadantine x1 (no rarity given) [under 'Herbs']; Grimy lantadyme x1 (no rarity given) [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Tinderbox x1 Common [under 'Other']; Beer x1 Uncommon [under 'Other']; Coins x15-16 (no rarity given) [under 'Other']; Vial x1 Common [under 'Other']; Vial of water x1 Common [under 'Other']; Snape grass x1 (no rarity given) [under 'Other']; Eye of newt x1 (no rarity given) (wiki note: Rare) [under 'Other']; Enchanted lyre x1 Very rare [under 'Other']; Bucket x1 Common [under 'Other']; Uncut sapphire x1 Very rare [under 'Other']; Clue scroll (easy) x1 (no rarity given) [under 'Other']; Jangerberries x1 Rare [under 'Other']"
 sources = ["wiki-lanzig"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -233,11 +226,10 @@ sources = []
 id = "viking_man4-op2"
 element = "npc:viking_man4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-lanzig"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-viking_man4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

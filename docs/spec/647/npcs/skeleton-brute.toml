@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Skeleton brute: 132"
+claim = "2011 wiki Infobox Monster 'level' for Skeleton brute: 132"
 sources = ["wiki-skeleton-brute"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -63,14 +56,6 @@ needs = "a second dated 2011 source (recording or cache) for this value"
 id = "wiki-poisonous"
 section = "combat"
 claim = "2011 wiki Infobox Monster 'poisonous' for Skeleton brute: No"
-sources = ["wiki-skeleton-brute"]
-status = "single"
-needs = "a second dated 2011 source (recording or cache) for this value"
-
-[[facts]]
-id = "wiki-immune-to-poison"
-section = "combat"
-claim = "2011 wiki Infobox Monster 'immune to poison' for Skeleton brute: "
 sources = ["wiki-skeleton-brute"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +144,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Skeleton brute: Bones x1 Always; Steel arrow x20 Uncommon; Steel hasta x1 Uncommon; Steel dart x10 Uncommon; Iron plateskirt x1 Uncommon; Iron kiteshield x1 Uncommon; Mithril med helm x1 Common; Rune scimitar x1 Uncommon; Ancient page x1 Rare; Blood rune x1 Uncommon; Strength mix (2) x1 Common; Grimy marrentill x1 Common; Clue scroll (medium) x1 Uncommon; Yew logs x1 Common; Mangled bones x1 Rare; Champion scroll (skeleton) x1 Very rare"
+claim = "The 2011 wiki Drops section for Skeleton brute has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Steel arrow x20 Uncommon [under 'Armour and weapons']; Steel hasta x1 Uncommon [under 'Armour and weapons']; Steel dart x10 Uncommon [under 'Armour and weapons']; Iron plateskirt x1 Uncommon [under 'Armour and weapons']; Iron kiteshield x1 Uncommon [under 'Armour and weapons']; Mithril med helm x1 Common [under 'Armour and weapons']; Rune scimitar x1 Uncommon [under 'Armour and weapons']; Ancient page x1 Rare [under 'Other']; Blood rune x1 Uncommon [under 'Other']; Strength mix (2) x1 Common [under 'Other']; Grimy marrentill x1 Common [under 'Other']; Clue scroll (medium) x1 Uncommon [under 'Other']; Yew logs x1 Common [under 'Other']; Mangled bones x1 Rare [under 'Other']; Champion scroll (skeleton) x1 Very rare [under 'Other']"
 sources = ["wiki-skeleton-brute"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -185,9 +170,8 @@ status = "settled"
 id = "brut_skeleton2-op2"
 element = "npc:brut_skeleton2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skeleton-brute"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-brut_skeleton2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -47,8 +47,8 @@ _W = "http://138.197.104.72:8090/index.php?oldid={}&action=raw"
 GC = ("wiki-game-controls-533770", "wiki", dict(ref="Game controls, revid 533770", date="2011-04-29", url=_W.format(533770)))
 BANKER = ("wiki-banker-520697", "wiki", dict(ref="Banker, revid 520697", date="2011-05-22", url=_W.format(520697)))
 GEN_SRC = {
-    # "*On a character that can be attacked, usually of a higher level: Attack." / "*Melee monsters will chase you if attacked far away"
-    "attack": [GC, ("wiki-monster-544061", "wiki", dict(ref="Monster, revid 544061", date="2011-05-21", url=_W.format(544061)))],
+    # "*On a character that can be attacked, usually of a higher level: Attack."
+    "attack": [GC],
     # KB: "right-click and choose the 'Trade' option to go straight to the shop screen." / Shop: "can also usually trade
     # with the merchant directly by right-clicking and selecting the appropriate option from the context menu"
     "trade": [("kb-controls-shops", "wayback", dict(
@@ -62,12 +62,12 @@ GEN_SRC = {
     "talk-banker": [BANKER],
 }
 GEN_OUT = {
-    "attack": ("The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack "
-               "option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."),
+    "attack": ("The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on "
+               "\"a character that can be attacked\"."),
     "trade": ("Opens the shop screen directly, without the shopkeeper's dialogue (KB Controls - Shops: \"right-click and choose "
               "the 'Trade' option to go straight to the shop screen\"; wiki \"Shop\")."),
     "bank": ("Opens the bank directly, without the banker's dialogue (wiki \"Banker\": \"select 'Bank Banker' to access the bank "
-             "interface directly\"; wiki \"Game controls\"). Bankers can be used from two squares away (wiki \"Banker\")."),
+             "interface directly\"; wiki \"Game controls\")."),
     "talk-banker": ("Starts a conversation with the banker (wiki \"Banker\": \"Players can speak to a banker either by clicking the "
                     "banker or by clicking on the bank booth\"). Dialogue text: no 2011 source yet."),
 }
@@ -331,18 +331,92 @@ def section(text, name):
     return rest[:n.start()] if n else rest
 
 
-def wiki_drops(text):
-    sec = section(text, "Drops")
+def templates(text, name):
+    """Each {{name|...}} in text with its start offset, across lines and with nested {{...}} kept whole."""
     out = []
-    for m in re.finditer(r"\{\{\s*DropsLine\s*\|([^\n]*)\}\}", sec):
+    for m in re.finditer(r"\{\{\s*(?:Template:)?" + name + r"\s*\|", text, re.I):
+        depth, i = 0, m.start()
+        while i < len(text) - 1:
+            if text.startswith("{{", i):
+                depth += 1; i += 2; continue
+            if text.startswith("}}", i):
+                depth -= 1; i += 2
+                if depth == 0:
+                    break
+                continue
+            i += 1
+        out.append((m.start(), text[m.end():i - 2]))
+    return out
+
+
+def drops_text(text):
+    """The Drops section, plus any level-2 sections right after it that hold DropsLine rows (some
+    2011 pages, e.g. Black Guard, write ==Gems== where ===Gems=== was meant). Returns the text with
+    those headings turned into ===...=== and the list of their names."""
+    m = re.search(r"^==\s*Drops\s*==\s*$", text, re.M | re.I)
+    if not m:
+        return "", []
+    rest, sec, extra = text[m.end():], "", []
+    n = re.search(r"^==[^=]", rest, re.M)
+    sec, rest = (rest[:n.start()], rest[n.start():]) if n else (rest, "")
+    while rest:
+        h = re.match(r"==\s*(.*?)\s*==\s*$", rest, re.M)
+        if not h:
+            break
+        body = rest[h.end():]
+        n = re.search(r"^==[^=]", body, re.M)
+        body, nxt = (body[:n.start()], body[n.start():]) if n else (body, "")
+        if not re.search(r"\{\{\s*DropsLine", body, re.I):
+            break
+        extra.append(G.strip_wiki(h[1]).strip())
+        sec += f"==={h[1]}===" + body
+        rest = nxt
+    return sec, extra
+
+
+def drops_extra_note(text):
+    extra = drops_text(text)[1]
+    if not extra:
+        return ""
+    return (". The page closes the Drops section early with the top-level heading(s) "
+            + ", ".join(f"=={e}==" for e in extra)
+            + ", whose rows are drop rows too, so they are listed under that name")
+
+
+def wiki_drops(text):
+    """Every DropsLine row of the Drops section, with the sub-heading it sits under (rows can span
+    lines, and two rows can share a line)."""
+    sec = drops_text(text)[0]
+    heads, chain = [], {}
+    for h in re.finditer(r"^(===+)\s*(.*?)\s*===+\s*$", sec, re.M):
+        lv = len(h[1])
+        chain = {k: v for k, v in chain.items() if k < lv}
+        chain[lv] = G.strip_wiki(h[2]).strip()
+        heads.append((h.start(), " > ".join(chain[k] for k in sorted(chain))))
+    out = []
+    for at, body in templates(sec, "DropsLine"):
         d = {}
-        for part in m[1].split("|"):
+        # keep the text of <ref> notes (e.g. "Only during Fur n' Seek"): they are conditions on the drop
+        raw = re.sub(r"<ref[^>/]*>(.*?)</ref>", r"\1", body, flags=re.S)
+        raw = re.sub(r"\{\{[^{}]*\}\}", lambda t: t[0].replace("|", " "), raw)
+        for part in raw.split("|"):
             if "=" in part:
                 a, b = part.split("=", 1)
-                d[a.strip().lower()] = G.strip_wiki(b)
-        if d.get("name") and d["name"].lower() not in ("nothing",):
-            out.append((d["name"], d.get("quantity", ""), d.get("rarity", "")))
-    return out
+                d[a.strip().lower()] = " ".join(G.strip_wiki(b).split())
+        if d.get("name"):
+            r = d.get("rarity", "") or "(no rarity given)"
+            if d.get("raritynotes"):
+                r += f" (wiki note: {d['raritynotes']})"
+            head = [h for a, h in heads if a < at]
+            nm = d["name"] + (f" {d['namenotes']}" if d.get("namenotes") else "")
+            out.append((at, nm, d.get("quantity", ""), r + (f" [under '{head[-1]}']" if head else "")))
+    # rows pasted as an expanded table ({{!}}align=left{{!}}[[Item|Name]] / {{!}}qty / ... </span> Rarity),
+    # e.g. Zombie rat's Red key
+    for m in re.finditer(r"^\{\{!\}\}align=left\{\{!\}\}(.+)\n\{\{!\}\}(.*)\n\{\{!\}\}style=.*?</span>\s*(.+)$", sec, re.M):
+        head = [h for a, h in heads if a < m.start()]
+        out.append((m.start(), " ".join(G.strip_wiki(m[1]).split()), m[2].strip(),
+                     (m[3].strip() or "(no rarity given)") + (f" [under '{head[-1]}']" if head else "")))
+    return [r[1:] for r in sorted(out)]
 
 
 def norm_item(s):
@@ -486,7 +560,7 @@ def main():
         if wpage:
             wsrc = w.source(f"wiki-{fs}", "wiki", ref=f"{wpage[0]}, revid {wpage[1]}", date=wpage[2],
                             url=f"{G.WIKI_URL}{wpage[1]}")
-            for fld, label in (("level", "combat levels"), ("lp", "life points"), ("aggressive", "aggressive"),
+            for fld, label in (("level", "level"), ("lp", "life points"), ("aggressive", "aggressive"),
                                ("poisonous", "poisonous"), ("immune to poison", "immune to poison"),
                                ("attack style", "attack style"), ("max hit", "max hit"), ("weakness", "weakness"),
                                ("attack speed", "attack speed"), ("examine", "examine"), ("slaylvl", "Slayer level"),
@@ -494,7 +568,11 @@ def main():
                 vals = winfo.get(fld)
                 if not vals:
                     continue
-                txt = "; ".join(G.strip_wiki(v) for v in vals)[:400]
+                # drop template placeholders like "<!-- The monster's lifepoints. -->" and empty fields
+                vals = [t for t in (G.strip_wiki(re.sub(r"<!--.*?-->", "", v, flags=re.S)).strip() for v in vals) if t]
+                if not vals:
+                    continue
+                txt = "; ".join(vals)[:400]
                 kw = {}
                 note = None
                 if fld == "immune to poison" and re.search(r"\byes\b", txt, re.I):
@@ -544,6 +622,12 @@ def main():
             parsed[sig] = (loc, drops, calls)
             drop_groups[sig].append(k)
         w_items = wiki_drops(wpage[3]) if wpage else []
+        # a Charms heading filled by a {{Charm:...}} template has no rows on the page itself: say so,
+        # so the row list is not read as the whole section
+        ctm = re.search(r"\{\{\s*Charm:([^}|]+)", section(wpage[3], "Drops")) if wpage else None
+        charm_tail = (f". The Charms rows are the template {{{{Charm:{ctm[1].strip()}}}}}, not expanded on the page, so not listed"
+                      if ctm else "")
+        charm_tail += drops_extra_note(wpage[3]) if wpage else ""
         w_names = {norm_item(n): n for n, _, _ in w_items}
         for sig, keys in drop_groups.items():
             loc, drops, calls = parsed[sig]
@@ -555,7 +639,7 @@ def main():
                 txt += " | other: " + "; ".join(calls[:6])
             ks = ", ".join(keys[:8]) + (f" (+{len(keys) - 8})" if len(keys) > 8 else "")
             if wpage and w_items:
-                missing = list(dict.fromkeys(n for n, _, _ in w_items if norm_item(n) not in ours))
+                missing = list(dict.fromkeys(n for n, _, _ in w_items if norm_item(n) not in ours and n.lower() != "nothing"))
                 note = None
                 extra = {}
                 if missing:
@@ -565,7 +649,7 @@ def main():
                 if only_ours:
                     review.append(f"- {famname} ({keys[0]}) | drops {', '.join(sorted(set(only_ours))[:15])} | our script {loc} | in our table, not in the 2011 wiki drop list; keep, remove or source")
                 w.fact(f"drops-{keys[0]}", "drops",
-                       f"2011 wiki drop list for {famname}: " + "; ".join(f"{n} x{q} {r}" for n, q, r in w_items[:60]),
+                       f"The 2011 wiki Drops section for {famname} has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): " + "; ".join(f"{n} x{q} {r}" for n, q, r in w_items) + charm_tail,
                        [wsrc], "single", impl=loc, note=((note + " | ") if note else "") + f"our table for {ks}: {txt}",
                        needs="a second dated 2011 source for the drop table", **extra)
             else:
@@ -576,8 +660,8 @@ def main():
             add(600 + len(txt))
         # npcs with a wiki table but only the default drop (death_drop)
         if w_items and not drop_groups:
-            missing = [n for n, _, _ in w_items]
-            w.fact("drops-default", "drops", f"2011 wiki drop list for {famname}: " + "; ".join(f"{n} x{q} {r}" for n, q, r in w_items[:60]),
+            missing = [n for n, _, _ in w_items if n.lower() != "nothing"]
+            w.fact("drops-default", "drops", f"The 2011 wiki Drops section for {famname} has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): " + "; ".join(f"{n} x{q} {r}" for n, q, r in w_items) + charm_tail,
                    [wsrc], "single", impl="content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3",
                    note="IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: " + ", ".join(missing[:40]),
                    gapkind="no drop script (default death drop only)", needs="a second dated 2011 source for the drop table")
@@ -650,7 +734,7 @@ def main():
             if v:
                 vs = w.source(f"void-{k}", "void", ref="~/src/void/" + v[0])
                 vv = ", ".join(f"{a}={v[1][a]}" for a in ("immune_poison", "max_hit_melee", "drop_table") if a in v[1])
-                w.fact(f"{k}-void", "combat", f"Void (634) npc '{k}': {vv}", [vs], "gap",
+                w.fact(f"{k}-void", "combat", f"Void npc data for '{k}' (not a 2011 source): {vv}", [vs], "gap",
                        needs="a May 2011 source; Void is 634")
                 review.append(f"- {famname} ({k}) | {vv} | {v[0]} (Void 634) | not May 2011; decide whether to use")
                 add(300)
@@ -710,15 +794,15 @@ def main():
                     kw = {"impl": aploc}
                 if kind:
                     ids = [w.source(sid, sk, **skw) for sid, sk, skw in GEN_SRC[kind]]
-                    if kind == "attack" and is_monster:
-                        ids.append(f"wiki-{fs}")
+                    if kind == "attack":
+                        ids.append(cs)  # the cache op label is what the claim's first sentence states
                     # settled needs two independent kinds of dated source (spec_check); wiki pages alone are single
-                    st = "settled" if len({sk for _, sk, _ in GEN_SRC[kind]}) > 1 else "single"
-                    w.interaction(f"{k}-op{n}", f"npc:{k}", act, GEN_OUT[kind], ids, st, note=note + "; generic handler",
+                    st = "settled" if len({sk for _, sk, _ in GEN_SRC[kind]} | ({"cache"} if kind == "attack" else set())) > 1 else "single"
+                    w.interaction(f"{k}-op{n}", f"npc:{k}", act, GEN_OUT[kind], ids, st, note=note + "; generic handler" + ("; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages" if kind == "attack" else ""),
                                   needs=None if st == "settled" else "a dated 2011 Knowledge Base page or recording of this click", **kw)
                 elif label.lower() == "attack" and is_monster:
-                    w.interaction(f"{k}-op{n}", f"npc:{k}", act, "Starts melee combat with the npc (an attackable monster on the 2011 wiki)",
-                                  [f"wiki-{fs}"], "single", note=note, needs="a dated 2011 recording of the attack click", **kw)
+                    w.interaction(f"{k}-op{n}", f"npc:{k}", act, "unknown", [], "unknown",
+                                  note=note + f"; own handler; the 2011 wiki has a monster page (wiki-{fs}) but no text on this click", needs="a dated 2011 recording of the attack click", **kw)
                 else:
                     w.interaction(f"{k}-op{n}", f"npc:{k}", act, "unknown", [], "unknown", note=note,
                                   needs=f"a 2011 source showing what '{label}' on this npc did", **kw)

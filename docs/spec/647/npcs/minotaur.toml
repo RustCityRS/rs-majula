@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-sos_war_minotaur3"
 kind = "cache"
 ref = "npc:sos_war_minotaur3"
@@ -48,7 +41,7 @@ ref = "npc:minotaur_11258"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Minotaur: 12, 27"
+claim = "2011 wiki Infobox Monster 'level' for Minotaur: 12, 27"
 sources = ["wiki-minotaur"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -169,11 +162,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Minotaur: Bones x1 Always; Bronze spear x1 Common; Bronze full helm x1 Common; Iron arrow x5-20 Common; Bronze dagger x1 Common; Bronze arrow x3 Common; Sling x1 Uncommon; Staff of air x1 Uncommon; Rune javelin x5 Rare; Tin ore x1 (noted) Common; Copper ore x1 (noted) Common; Pure essence x15 (noted) Common; Rune essence x5-30 (noted) Uncommon; Uncut sapphire x1 Rare; Uncut emerald x1 Rare; Uncut ruby x1 Rare; Uncut diamond x1 Very rare; Gold bar x1 Rare; Coins x1-229 Common; Water rune x5 Uncommon; Earth rune x5 Uncommon; Cooked meat x1 Rare; Mind rune x1 Rare; Fire talisman x1 Rare; Nature talisman x1 Rare; Right skull half x1 Uncommon; Loop half of a key x1 Very rare; Tooth half of a key x1 Very rare; Shield left half x1 Very rare; Clue scroll (easy) x1 Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Minotaur has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Bronze spear ([[Members x1 Common [under 'Weapons, Armour and Ammunition']; Bronze full helm x1 Common [under 'Weapons, Armour and Ammunition']; Iron arrow x5-20 Common [under 'Weapons, Armour and Ammunition']; Bronze dagger x1 Common [under 'Weapons, Armour and Ammunition']; Bronze arrow x3 Common [under 'Weapons, Armour and Ammunition']; Sling x1 Uncommon [under 'Weapons, Armour and Ammunition']; Staff of air x1 Uncommon [under 'Weapons, Armour and Ammunition']; Rune javelin (m) x5 Rare [under 'Weapons, Armour and Ammunition']; Tin ore x1 (noted) Common [under 'Gems, Ores and Bars']; Copper ore x1 (noted) Common [under 'Gems, Ores and Bars']; Pure essence (m) x15 (noted) Common [under 'Gems, Ores and Bars']; Rune essence x5-30 (noted) Uncommon [under 'Gems, Ores and Bars']; Uncut sapphire x1 Rare [under 'Gems, Ores and Bars']; Uncut emerald x1 Rare [under 'Gems, Ores and Bars']; Uncut ruby x1 Rare [under 'Gems, Ores and Bars']; Uncut diamond x1 Very rare [under 'Gems, Ores and Bars']; Gold bar x1 Rare (wiki note: /uncommon in the tunnel under the barbarian camp to the east of Varock) [under 'Gems, Ores and Bars']; Coins x1-229 Common [under 'Other']; Water rune x5 Uncommon [under 'Other']; Earth rune x5 Uncommon [under 'Other']; Cooked meat x1 Rare [under 'Other']; Mind rune x1 Rare [under 'Other']; Fire talisman x1 Rare [under 'Other']; Nature talisman (m) x1 Rare [under 'Other']; Right skull half x1 Uncommon [under 'Other']; Loop half of a key (m) x1 Very rare [under 'Other']; Tooth half of a key (m) x1 Very rare [under 'Other']; Shield left half (m) x1 Very rare [under 'Other']; Clue scroll (easy) x1 Rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-minotaur"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Bronze spear, Bronze full helm, Iron arrow, Bronze dagger, Bronze arrow, Sling, Staff of air, Rune javelin, Tin ore, Copper ore, Pure essence, Rune essence, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Gold bar, Coins, Water rune, Earth rune, Cooked meat, Mind rune, Fire talisman, Nature talisman, Right skull half, Loop half of a key, Tooth half of a key, Shield left half, Clue scroll (easy), Rare drop table"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Bronze spear ([[Members, Bronze full helm, Iron arrow, Bronze dagger, Bronze arrow, Sling, Staff of air, Rune javelin (m), Tin ore, Copper ore, Pure essence (m), Rune essence, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Gold bar, Coins, Water rune, Earth rune, Cooked meat, Mind rune, Fire talisman, Nature talisman (m), Right skull half, Loop half of a key (m), Tooth half of a key (m), Shield left half (m), Clue scroll (easy), Rare drop table"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -247,31 +240,28 @@ status = "settled"
 id = "sos_war_minotaur-op2"
 element = "npc:sos_war_minotaur"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-minotaur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_war_minotaur"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "sos_war_minotaur3-op2"
 element = "npc:sos_war_minotaur3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-minotaur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sos_war_minotaur3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "minotaur_11258-op2"
 element = "npc:minotaur_11258"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-minotaur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-minotaur_11258"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

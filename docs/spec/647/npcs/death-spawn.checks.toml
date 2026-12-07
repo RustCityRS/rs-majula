@@ -1,0 +1,128 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fa18596ef1"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 7: '|LP = 600'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "0663372cd3"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 10: '|aggressive = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "122935dbf9"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 11: '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e9819fa625"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 18: '|immune to poison = Yes'. The claim is a source fact only; the npc cache/poison-script gap noted in the spec is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "506967c97b"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 12: '|attack style = [[Magical melee]]'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "89fa5af9c0"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 14: '|max hit = 50 (approx)'. Our computed max hit is not compared here, per the spec note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "20c390b670"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 15: '|weakness = [[Silverlight]] or [[Darklight]]'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "dc1359eb24"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 13: '|attack speed = 6'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b06b11d05b"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), line 17: '|examine = An evil death spawn.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8a9dcd8a71"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), infobox line 19: '|slaylvl = 80, as you can only fight them when killing Nechryaels}}'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "932a592c87"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), infobox line 9: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "08352806c2"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), infobox line 16: '|always drops = [[Accursed ashes]]'. Line 33 also refers to Death spawns dropping accursed ashes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "95da610047"
+result = "ok"
+detail = "wiki Death spawn revid 527909 (2011-05-18), Locations section lines 37-39: '*2nd floor of the Slayer Tower' and '*Chaos tunnels'. Category lines 42-43: 'Category:Slayer Monsters' and 'Category:Demons'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7f6e678922"
+result = "ok"
+detail = "Wiki Death spawn revid 527909 (2011-05-18, before build 2011-05-23) raw text line 6: '|level = 46' inside {{Infobox Monster}}. Matches the claimed 2011 level 46."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_nechryael_spawn-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:52208 under [slayer_nechryael_spawn]: op2=Attack. Settles the claim that the cache gives this npc an Attack option. Combat styles and combat messages are not claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_death_spawn-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:235772 under [rand_death_spawn]: op2=Attack. Settles the claim that the cache gives this npc an Attack option. Combat styles and combat messages are not claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"

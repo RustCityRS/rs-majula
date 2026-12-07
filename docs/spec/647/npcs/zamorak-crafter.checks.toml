@@ -1,0 +1,112 @@
+[[checks]]
+fact = "rc_zmi_runerunner2-lp-conflict"
+claim_hash = "0b0933d608"
+result = "unresolved"
+detail = "Neither side is settled. c-rc_zmi_runerunner2 (content/647/scripts/_unpack/all.npc:158911-158939, block [rc_zmi_runerunner2]) has no hitpoints= key, so the cache does not show 70. The same block for rc_zmi_runerunner (all.npc:158867) also has no hitpoints= key. wiki-zamorak-crafter (revid 562649, 2011-05-19) infobox line 7 shows |LP = 250, but that is the generic Zamorak crafter page, not a source naming rc_zmi_runerunner2 specifically. No source states this npc's life points, so the conflict cannot be settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "240acc1525"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 7 '|LP = 250'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2e9b1d59e4"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "b851f3c875"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "e81faa1a05"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 12 '|immune to poison = No' (found in the full text, not in the best-match lines)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a0c87f1d4f"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "dddcfa57e0"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 14 '|max hit = 34'. Our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "48bad6fc8a"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 16 '|examine = A Z.M.I. runecrafter.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "70a7e65e4b"
+result = "ok"
+detail = "wiki-zamorak-crafter, revid 562649, 2011-05-19: infobox line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f1d4b34763"
+result = "ok"
+detail = "wiki Zamorak crafter, revid 562649 (2011-05-19), Infobox Monster line 9: |members = Yes. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c17ade9bca"
+result = "ok"
+detail = "wiki Zamorak crafter, revid 562649 (2011-05-19), Infobox Monster line 15: |always drops = [[Bones]]. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "64bcfc1243"
+result = "ok"
+detail = "Wiki Zamorak crafter revid 562649 (2011-05-19, before build date 2011-05-23), infobox line 6: '|level = 19'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rc_zmi_runerunner-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 158870, [rc_zmi_runerunner]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29, pre-build), full text wiki-533770.txt line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The cache and the wiki together support the claim that the npc has an Attack option and that Attack is the click on an attackable character. The claim does not cover combat styles or combat messages, and the check does not cover them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rc_zmi_runerunner2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 158914, [rc_zmi_runerunner2]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29, pre-build), full text wiki-533770.txt line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The cache and the wiki together support the claim that the npc has an Attack option and that Attack is the click on an attackable character. The claim does not cover combat styles or combat messages, and the check does not cover them."
+checked = "2026-12-07"
+by = "haiku-5.5"

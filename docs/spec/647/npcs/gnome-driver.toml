@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Gnome Driver: 5"
+claim = "2011 wiki Infobox Monster 'level' for Gnome Driver: 5"
 sources = ["wiki-gnome-driver"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -156,7 +149,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Gnome Driver: Bones x1 Always"
+claim = "The 2011 wiki Drops section for Gnome Driver has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% Drops']"
 sources = ["wiki-gnome-driver"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -174,7 +167,7 @@ status = "settled"
 [[facts]]
 id = "gnome_driver-void"
 section = "combat"
-claim = "Void (634) npc 'gnome_driver': max_hit_melee=10"
+claim = "Void npc data for 'gnome_driver' (not a 2011 source): max_hit_melee=10"
 sources = ["void-gnome_driver"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -198,9 +191,8 @@ status = "settled"
 id = "gnome_driver-op2"
 element = "npc:gnome_driver"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gnome-driver"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gnome_driver"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

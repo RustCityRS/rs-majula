@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6750c93f1d"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 7 '|LP = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1f054c3262"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 11 '|aggressive = No'; prose line 21 also says 'The tenders are not aggressive.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "ba3bf99f6a"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ba995963b4"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 13 '|immune to poison = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "93bf811916"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 14 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f982f9c1d8"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 15 '|max hit = N/A'. Only the wiki-side N/A is checked here; the computed max hit from [proc,npc_melee_maxhit] is not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1032cc840f"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 16 '|weakness = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dacb089fad"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 18 '|examine = A lingering soul.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e5efcf8963"
+result = "ok"
+detail = "wiki Spectral tender revid 554610 (2010-12-12): Infobox line 8 '|slaylvl = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a1a84f4170"
+result = "ok"
+detail = "wiki Spectral tender, revid 554610 (2010-12-12), line 10: '|members = Yes'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "805936ce46"
+result = "ok"
+detail = "wiki Spectral tender, revid 554610 (2010-12-12), line 17: '|always drops = [[Ashes]]'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ad7dfbebb0"
+result = "ok"
+detail = "Wiki Spectral tender revid 554610 (2010-12-12, before build date), raw wikitext line 6: '|level = 155' inside {{Infobox Monster}} (line 1, name at line 2 'Spectral tender')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nom_spectral_tender-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:nom_spectral_tender (content/647/scripts/_unpack/all.npc, line 215171, [nom_spectral_tender]) has op2=Attack, so the cache part matches. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: 'On a character that can be attacked, usually of a higher level: Attack.' That matches the claim's wording. Date taken from the source entry in spectral-tender.toml; the wiki dump file itself carries no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"

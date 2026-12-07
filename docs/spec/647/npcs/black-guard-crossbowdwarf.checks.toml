@@ -1,0 +1,111 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "509c2e5c7f"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 7: '|LP = 800'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8306b2821b"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 11: '|aggressive = No'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "9b3bae1f74"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 12: '|poisonous = No'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "126545864e"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 13: '|immune to poison = No'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5104b92fa2"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 14: '|attack style = Ranged'; line 20 prose also says 'They attack using a ranged attack'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "832bd52c1f"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 15: '|max hit = 100'. Revid predates build date 2011-05-23. Our computed max hit (proc npc_melee_maxhit) was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dc57e05376"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 17: '|examine = A member of the Black Guard with a crossbow.' Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "760fd9924d"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 8: '|slaylvl = 1'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2876538af2"
+result = "ok"
+detail = "wiki revid 521713 (2011-05-18), line 10: '|members = Yes'. Revid predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4fa4070704"
+result = "ok"
+detail = "wiki Black Guard crossbowdwarf, revid 521713 (2011-05-18, before build 2011-05-23): line 16 '|always drops = Bones' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "38f94101e3"
+result = "ok"
+detail = "Wiki Black Guard crossbowdwarf revid 521713 (2011-05-18), line 2: '|name = Black Guard crossbowdwarf'; line 6: '|level = 83' inside {{Infobox Monster (line 1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_guard_crossbowdwarf-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: all.npc line 203057, block [black_guard_crossbowdwarf] at line 203052, has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are stated by the sources. The claim's note (combat styles and combat messages) is not part of the checked claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_guard_crossbowdwarf_8782-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: all.npc line 203087, block [black_guard_crossbowdwarf_8782] at line 203082, has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are stated by the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "c736cf21a1"
+result = "ok"
+detail = "Wiki Black Guard crossbowdwarf revid 521713 (2011-05-18, before build 2011-05-23). Rows match in page order: '100% drop' Bones x1 Always (line 25); 'Weapons' Bronze, Iron, Steel, Mith crossbow x1 Uncommon (lines 30-33); 'Herbs' Grimy guam, Grimy tarromin, Grimy ranarr x1 Uncommon (lines 38-40); 'Other' Coins 25-37 Common (line 45), Cake x1 Uncommon (46), Keg of beer x1 Uncommon (47), Ring mould x1 Uncommon (48), Copper ore x5 Uncommon (49), Tin ore x1 Uncommon (50), Clue scroll (level 2) x1 Rare (51). No row is missing, extra or misplaced."
+checked = "2026-12-07"
+by = "haiku-5.5"

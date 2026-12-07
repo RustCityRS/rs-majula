@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Warped bat: 12"
+claim = "2011 wiki Infobox Monster 'level' for Warped bat: 12"
 sources = ["wiki-warped-bat"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -172,7 +165,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Warped bat: Bones x1 Always; Bronze arrow x25 Uncommon; Shortbow x1 Uncommon; Magic staff x1 Uncommon; Staff x1 Uncommon; Bronze med helm x1 Uncommon; Leather body x1 Uncommon; Bronze sq shield x1 Rare; Leather cowl x1 Very rare; Bronze chainbody x1 Very rare}; Fire rune x6 Uncommon; Air rune x12 Uncommon; Earth rune x6 Uncommon; Water rune x6 Uncommon; Mind rune x33 Uncommon; Mask part 3 x1 Common; Gold necklace x1 Common; Feather x10 Common; Thread x42 Common; Coins x175 Uncommon; Leather x1 Uncommon; Copper ore x1 Uncommon; Fishing bait x50 Rare; Tin ore x2 Rare; Iron bar x1 Rare; Holy symbol x1 Rare; Gold amulet x1 Rare; Gold ring x1 Very rare"
+claim = "The 2011 wiki Drops section for Warped bat has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Bronze arrow x25 Uncommon [under 'Weapons']; Shortbow x1 Uncommon [under 'Weapons']; Magic staff x1 Uncommon [under 'Weapons']; Staff x1 Uncommon [under 'Weapons']; Bronze med helm x1 Uncommon [under 'Armour']; Leather body x1 Uncommon [under 'Armour']; Bronze sq shield x1 Rare [under 'Armour']; Leather cowl x1 Very rare [under 'Armour']; Bronze chainbody x1 Very rare [under 'Armour']; Fire rune x6 Uncommon [under 'Runes']; Air rune x12 Uncommon [under 'Runes']; Earth rune x6 Uncommon [under 'Runes']; Water rune x6 Uncommon [under 'Runes']; Mind rune x33 Uncommon [under 'Runes']; Mask part 3 x1 Common [under 'Other']; Gold necklace x1 Common [under 'Other']; Feather x10 Common [under 'Other']; Thread x42 Common [under 'Other']; Coins x175 Uncommon [under 'Other']; Leather x1 Uncommon [under 'Other']; Copper ore x1 Uncommon [under 'Other']; Fishing bait x50 Rare [under 'Other']; Tin ore x2 Rare [under 'Other']; Iron bar x1 Rare [under 'Other']; Holy symbol x1 Rare [under 'Other']; Gold amulet x1 Rare [under 'Other']; Gold ring x1 Very rare [under 'Other']"
 sources = ["wiki-warped-bat"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -197,7 +190,7 @@ status = "settled"
 [[facts]]
 id = "warped_bat-void"
 section = "combat"
-claim = "Void (634) npc 'warped_bat': drop_table=warped_bat"
+claim = "Void npc data for 'warped_bat' (not a 2011 source): drop_table=warped_bat"
 sources = ["void-warped_bat"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -220,9 +213,8 @@ status = "settled"
 id = "warped_bat-op2"
 element = "npc:warped_bat"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-warped-bat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-warped_bat"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

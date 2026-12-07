@@ -44,13 +44,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-burgh_vampire_juve_2_attackable"
 kind = "cache"
 ref = "npc:burgh_vampire_juve_2_attackable"
@@ -103,7 +96,7 @@ ref = "npc:sang_myq3_female_juvinate"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Vampyre Juvinate: 54/59/64/90/119"
+claim = "2011 wiki Infobox Monster 'level' for Vampyre Juvinate: 54/59/64/90/119"
 sources = ["wiki-vampyre-juvinate"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -231,7 +224,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Vampyre Juvinate: Vampire dust x1 Always; Staff of air x1 ; Staff of fire x1 ; Black spear x1 ; Black battleaxe x1 ; Black 2h sword x1 ; Mithril battleaxe x1 ; Mithril 2h sword x1 ; Mithril scimitar x1 ; Mithril longsword x1 ; Mithril warhammer x1 ; Adamant hatchet x1 ; Adamant sword x1 ; Adamant mace x1 ; Adamant scimitar x1 ; Steel plateskirt x1 ; Black full helm x1 ; Black chainbody x1 ; Black platelegs x1 ; Black kiteshield x1 ; Black sq shield x1 ; Mithril full helm x1 ; Mithril chainbody x1 ; Mithril platelegs x1 ; Mithril sq shield x1 ; Adamant med helm x1 ; Nature rune x10 ; Death rune x10 ; Willow logs x5 ; Yew logs x5 ; Ruby ring x1 ; Clue scroll (medium) x1 "
+claim = "The 2011 wiki Drops section for Vampyre Juvinate has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Vampire dust x1 Always [under 'Killing a Juvinate (with potion)']; Staff of air x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Staff of fire x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Black spear x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Black battleaxe x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Black 2h sword x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Mithril battleaxe x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Mithril 2h sword x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Mithril scimitar x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Mithril longsword x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Mithril warhammer x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Adamant hatchet x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Adamant sword x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Adamant mace x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Adamant scimitar x1 (no rarity given) [under 'Returning a Juvinate to Human > Weapon rewards']; Steel plateskirt x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Black full helm x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Black chainbody x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Black platelegs x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Black kiteshield x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Black sq shield x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Mithril full helm x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Mithril chainbody x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Mithril platelegs x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Mithril sq shield x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Adamant med helm x1 (no rarity given) [under 'Returning a Juvinate to Human > Armour rewards']; Nature rune x10 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']; Death rune x10 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']; Willow logs x5 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']; Yew logs x5 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']; Ruby ring x1 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']; Clue scroll (medium) x1 (no rarity given) [under 'Returning a Juvinate to Human > Other drops']"
 sources = ["wiki-vampyre-juvinate"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -465,99 +458,90 @@ sources = []
 id = "burgh_vampire_juve_1_attackable-op2"
 element = "npc:burgh_vampire_juve_1_attackable"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_1_attackable"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_vampire_juve_2_attackable-op2"
 element = "npc:burgh_vampire_juve_2_attackable"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_2_attackable"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_vampire_juve_1-op2"
 element = "npc:burgh_vampire_juve_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_vampire_juve_2-op2"
 element = "npc:burgh_vampire_juve_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_vampire_juve_3-op2"
 element = "npc:burgh_vampire_juve_3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_vampire_juve_4-op2"
 element = "npc:burgh_vampire_juve_4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_vampire_juve_4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "vampyre_juvinate_3526-op2"
 element = "npc:vampyre_juvinate_3526"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-vampyre_juvinate_3526"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_ivan_temple_vampire_juve_1-op2"
 element = "npc:burgh_ivan_temple_vampire_juve_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_ivan_temple_vampire_juve_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "burgh_ivan_temple_vampire_juve_2-op2"
 element = "npc:burgh_ivan_temple_vampire_juve_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-burgh_ivan_temple_vampire_juve_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -576,11 +560,10 @@ sources = []
 id = "sang_myq3_male_juvinate-op2"
 element = "npc:sang_myq3_male_juvinate"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sang_myq3_male_juvinate"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -599,9 +582,8 @@ sources = []
 id = "sang_myq3_female_juvinate-op2"
 element = "npc:sang_myq3_female_juvinate"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-vampyre-juvinate"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-sang_myq3_female_juvinate"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

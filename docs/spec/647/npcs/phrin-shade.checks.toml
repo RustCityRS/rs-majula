@@ -1,0 +1,96 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "657aac4b0c"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 7 '|LP = 560'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "11efbaf52a"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 15 '|aggressive = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "20a947388c"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 16 '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "89289d5b25"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 13 '|attack style = Melee'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ae271de5d3"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 12 '|max hit = 70 (approx)'. Only the wiki value is compared; our computed max hit (npc_melee_maxhit) is not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ffbfc0c1e2"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 17 '|weakness = [[Gadderhammer]], [[Crumble undead]], [[Salve amulet (unenchanted)|Salve amulet]].'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0938949e3a"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 20 '|examine = The shadowy remains of a long departed soul.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ce70c0682a"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 9 '|slaylvl = 1'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "c02ce02774"
+result = "ok"
+detail = "wiki Phrin Shade, revid 547105, 2011-05-03: line 14 '|members = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d212397e99"
+result = "ok"
+detail = "wiki Phrin Shade revid 547105, dated 2011-05-03 (before build 2011-05-23). Infobox line 18: '|always drops = [[Phrin remains]]' on the page whose infobox name is Phrin Shade (line 2). Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c58b035113"
+result = "ok"
+detail = "Wiki Phrin Shade revid 547105 (2011-05-03 per the spec's source record; the dump file has no date header), infobox line 6: '|level = 60'. Single source, so the fact's 'needs' item (a second dated 2011 source) is still open."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shade_level2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:41952 under [shade_level2]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

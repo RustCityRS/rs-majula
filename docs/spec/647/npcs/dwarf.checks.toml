@@ -1,0 +1,240 @@
+[[checks]]
+fact = "dwarf_tunnel-level-conflict"
+claim_hash = "a921ecb74a"
+result = "unresolved"
+detail = "c-dwarf_tunnel: cache npc [dwarf_tunnel] line 4456 has vislevel=9. wiki-dwarf (revid 529920, 2011-05-22) infobox line 7 has level = 7, 10, 11, 20. The two sources disagree: 9 is not in the wiki list, and the wiki list does not say which variant is which. No third source was given, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarven_shopkeeper-op3"
+claim_hash = "2f43858a03"
+result = "ok"
+detail = "kb-controls-shops (wayback 2011-01-04): right-clicking and choosing the 'Trade' option goes 'straight to the shop screen'; talking to the shopkeeper is the alternative route. wiki-shop-553252 (revid 2011-04-18): 'can usually trade with the merchant directly by right-clicking'. Cache [dwarven_shopkeeper] line 19537 has op3=Trade, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9f82b4aa4d"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 8: '|LP = 100, 160, 180, 260, 1000'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "401a4987ba"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 13: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6f6077b02a"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a0c9c3698d"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 15, found in the full text and not in the shown lines: '|immune to poison = Yes'. The npc cache has no poison-immunity param, so this is an implementation gap only, not a source conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "56f49eb3a2"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 16: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "01fae53019"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 17: '|max hit = 20 (level 7, 10, 11); 30 (level 20)'. The max-hit formula in [proc,npc_melee_maxhit] was not compared here, as noted in the fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c9f3f75b9f"
+result = "ok"
+detail = "wiki-dwarf (revid 529920, 2011-05-22) infobox line 19: '|examine = A short angry guy.' Cache [dwarf_tunnel] line 4466 has desc=A short angry guy., which also matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "4ff0296f69"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 9: |slaylvl = 1 in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9c4b464f22"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 12: |members = No in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "14e4fdfc04"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), line 18: |always drops = [[Bones]] in Infobox Monster; Drops section line 42: Bones x1 Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "5537a06080"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), Locations lines 30-37: Ice Mountain, Mining Guild, Road between Falador and Barbarian Village, Keldagrim, South of Yanille, Dwarven Mines, shortcut beneath White Wolf Mountain (needs Fishing Contest completed), jail cell opposite Velrak the explorer in Taverley Dungeon. All eight match the claim in order."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "604fea4e88"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22, before build 2011-05-23): line 7 '|level = 7, 10, 11, 20'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf-void"
+claim_hash = "eb5b5753df"
+result = "ok"
+detail = "void (not a 2011 source, judged on code only): ~/src/void/data/entity/npc/humanoid/dwarf/dwarf.npcs.toml line 34 in [dwarf] 'drop_table = \"dwarf\"'; also lines 48 ([dwarf_hammer]) and 62 ([dwarf_mining_guild]) set drop_table = \"dwarf\"."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf_normal-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:4331 [dwarf_normal] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf_mountain-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:4418 [dwarf_mountain] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf_tunnel-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:4455 [dwarf_tunnel] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_falador_dwarf_normal1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:88606 [fai_falador_dwarf_normal1] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_falador_dwarf_normal2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:88631 [fai_falador_dwarf_normal2] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_falador_dwarf_normal3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:88661 [fai_falador_dwarf_normal3] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_01-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:90729 [fai_dwarf_worker_01] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_02-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:90768 [fai_dwarf_worker_02] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_03-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:90810 [fai_dwarf_worker_03] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_04-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache all.npc:90836 [fai_dwarf_worker_04] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_05-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), primary-button list: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:90872 in [fai_dwarf_worker_05] (line 90870): op2=Attack. Claim omits the 'usually of a higher level' qualifier but does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_06-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:90909 in [fai_dwarf_worker_06] (line 90907): op2=Attack. Qualifier omitted in claim, not contradicted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_07-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:90939 in [fai_dwarf_worker_07] (line 90937): op2=Attack. Qualifier omitted in claim, not contradicted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fai_dwarf_worker_08-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:90982 in [fai_dwarf_worker_08] (line 90980): op2=Attack. Qualifier omitted in claim, not contradicted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-dwarf_normal"
+claim_hash = "8428118961"
+result = "ok"
+detail = "wiki Dwarf revid 529920 (2011-05-22), full wikitext checked. Every row matches its DropsLine: Bones x1 Always (l.42); Mining and Smithing: Bronze pickaxe x1 Common, Iron pickaxe x1 Uncommon, Tin ore, Copper ore, Iron ore, Coal, Iron bar, Bronze bar x1 Uncommon (l.50-57); Runes: Nature rune x2 Rare, Chaos rune x2 Rare (l.62-63); Weapons: Bronze med helm, Bronze battleaxe, Iron battleaxe x1 Uncommon, Bronze bolts with blank quantity Uncommon (l.68-71); Gems: Uncut sapphire, Uncut emerald x1 Uncommon, Uncut ruby x1 Rare, Uncut diamond x1 Very rare (l.76-79); Other: Coins 4, 10 Common, Hammer x1 Uncommon, Dwarven stout x1 Uncommon, Bronze bolts 3-9 Uncommon, Coins 30 Rare, Loop half of a key x1 Very rare (Namenotes (m), l.89), Tooth half of a key x1 Very rare (Namenotes (m), l.90), Starved ancient effigy x1 Very rare, Rare drop table Varies Rare (l.84-92). Numbers checked: 1, 2, 4, 10, 30, 3-9, 1 (per row), Varies. All match the source. Charms template not expanded, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Giant ant worker: 40"
+claim = "2011 wiki Infobox Monster 'level' for Giant ant worker: 40"
 sources = ["wiki-giant-ant-worker"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Giant ant worker: Potato seed x ; Onion seed x ; Tomato seed x ; Sweetcorn seed x2 ; Strawberry seed x2 ; Watermelon seed x1 ; Papaya tree seed x1 Very rare; Air rune x3-48 ; Water rune x28 ; Earth rune x1-9 ; Nature rune x1-15 ; Death rune x3-10 ; Blood rune x1-4 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Grimy guam x1 Common; Grimy marrentill x1 Common; Grimy tarromin x1 Common; Grimy harralander x1 Uncommon; Grimy ranarr x1 Uncommon; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy kwuarm x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Rare; Grimy dwarf weed x1 Rare; Strawberry x2 Common; Unicorn horn dust x1 ; Coal x2-10 (noted) ; Trading sticks x ; Clue scroll (medium) x1 ; Left arm x1 Uncommon; Right arm x1 Uncommon; Left leg x1 Uncommon; Right leg x1 Uncommon; Foot x1 Uncommon; Torso (Back to my Roots) x1 Uncommon"
+claim = "The 2011 wiki Drops section for Giant ant worker has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Potato seed x (no rarity given) [under 'Seeds']; Onion seed x (no rarity given) [under 'Seeds']; Tomato seed x (no rarity given) [under 'Seeds']; Sweetcorn seed x2 (no rarity given) [under 'Seeds']; Strawberry seed x2 (no rarity given) [under 'Seeds']; Watermelon seed x1 (no rarity given) [under 'Seeds']; Papaya tree seed x1 Very rare [under 'Seeds']; Air rune x3-48 (no rarity given) [under 'Runes']; Water rune x28 (no rarity given) [under 'Runes']; Earth rune x1-9 (no rarity given) [under 'Runes']; Nature rune x1-15 (no rarity given) [under 'Runes']; Death rune x3-10 (no rarity given) [under 'Runes']; Blood rune x1-4 (no rarity given) [under 'Runes']; Uncut sapphire x1 (no rarity given) [under 'Gems']; Uncut emerald x1 (no rarity given) [under 'Gems']; Uncut ruby x1 (no rarity given) [under 'Gems']; Uncut diamond x1 (no rarity given) [under 'Gems']; Grimy guam x1 Common [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Rare [under 'Herbs']; Strawberry x2 Common [under 'Other']; Unicorn horn dust x1 (no rarity given) [under 'Other']; Coal x2-10 (noted) (no rarity given) [under 'Other']; Trading sticks x (no rarity given) [under 'Other']; Clue scroll (medium) x1 (no rarity given) [under 'Other']; Left arm x1 Uncommon [under 'Returning Clarence']; Right arm x1 Uncommon [under 'Returning Clarence']; Left leg x1 Uncommon [under 'Returning Clarence']; Right leg x1 Uncommon [under 'Returning Clarence']; Foot x1 Uncommon [under 'Returning Clarence']; Torso (Back to my Roots) x1 Uncommon [under 'Returning Clarence']"
 sources = ["wiki-giant-ant-worker"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "roots_giant_ant_worker-op2"
 element = "npc:roots_giant_ant_worker"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-giant-ant-worker"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-roots_giant_ant_worker"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

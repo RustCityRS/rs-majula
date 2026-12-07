@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "57ab2536a2"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 7: |LP = 1500."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "73b0211199"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "8b337dfe54"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "563ddf1e30"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 19: |immune to poison = No. The shown lines only included the slaylvl line, so I opened the full source to settle this."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "fe8ea4d766"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 13: |attack style = [[Melee]], [[Magic]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1d363ccd7e"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 14: |max hit = 180 (approx). This checks only the wiki value. Our computed max hit (npc_melee_maxhit) was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "963c0e0b5a"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 15: |weakness = Melee, Silverlight, Darklight, Holy Water."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b837aac9f2"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 18: |examine = An ancient, powerful demon of the underworld."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "aee6d8bc51"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), wikitext line 8: |slaylvl = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f6ffee9dfc"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), Infobox Monster line 10: '|members = Yes'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dea1596b68"
+result = "ok"
+detail = "wiki Nezikchened revid 545085 (2011-05-18), Infobox Monster line 16: '|always drops = Nothing'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2cc52314d2"
+result = "ok"
+detail = "Wiki Nezikchened revid 545085, dated 2011-05-18 (before build 2011-05-23). Raw wikitext line 6: '|level = 187' in Infobox Monster. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nezikchened-void"
+claim_hash = "200c68303c"
+result = "ok"
+detail = "Void ~/src/void/data/quest/members/legends_quest/legends_quest.npcs.toml line 10, under [nezikchened]: max_hit_melee = 180. The code says the claim. It is not a 2011 source, so it confirms only the current Void value, not the May 2011 value (line 23 belongs to the [viyeldi] block and is not relevant)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nezikchened-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki 'Game controls' revid 533770 (2011-04-29), Mouse controls > Primary button, example list: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:nezikchened (all.npc line 31150): op2=Attack. Code: content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1 [opnpc2,_] @player_combat_start; line 2 [apnpc2,_] approach. The claim's 'click on a character that can be attacked' matches the wiki line; the wiki's 'usually of a higher level' qualifier is not repeated in the claim, which does not change the match."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6c5571a968"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 7: |LP = 1260. The cache disagrees (all.npc:36602 hitpoints=1200); that is handled in death_troll_guard1-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "7012c2cad0"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3deb9e21de"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "010a965f98"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "98a975a1d1"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 15: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "2ef5480a65"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 17: |max hit = 250 (approx). Our computed max hit is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b52b488e7e"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 16: |weakness = Poison."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b2f765da9f"
+result = "ok"
+detail = "wiki revid 546786 (2011-05-18) line 20: |examine = A nasty looking troll."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_troll_guard1-lp-conflict"
+claim_hash = "7032cc5dda"
+result = "unresolved"
+detail = "Sources disagree. Cache content/647/scripts/_unpack/all.npc:36602 (block [death_troll_guard1] at line 36571): hitpoints=1200. Wiki revid 546786 (2011-05-18) line 7: |LP = 1260. The two cited sources are the only ones cited for this fact, and neither settles it beyond the other. void data/area/troll_country/death_plateau/death_plateau.npcs.toml:34 has hitpoints = 1200, but that is later code and not a cited source for this fact, so it does not settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ae6572ad28"
+result = "ok"
+detail = "wiki Pee Hat revid 546786 (2011-05-18), line 10: |slaylvl = 1. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "770076e4bb"
+result = "ok"
+detail = "wiki Pee Hat revid 546786 (2011-05-18), line 11: |members = Yes. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "3b3ffa2dc3"
+result = "ok"
+detail = "wiki Pee Hat revid 546786 (2011-05-18), line 18: |always drops = [[Big bones]]. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ca8000ad66"
+result = "ok"
+detail = "Wiki Pee Hat revid 546786 (2011-05-18, before build 2011-05-23). Line 6: '|level = 91'. Line 23: 'Pee Hat is a level 91 troll guarding Death Plateau.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_troll_guard1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' cache content/647/scripts/_unpack/all.npc line 36576 under [death_troll_guard1]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-death_troll_guard1"
+claim_hash = "68b33296bd"
+result = "ok"
+detail = "wiki Pee Hat revid 546786 (2011-05-18, before build 2011-05-23), full text wiki-546786.txt. Drops sections in page order: '100% drop' (line 28) Big bones Quantity=1 Rarity=Always; 'Armour/Weapons' (lines 37-45) Adamant sq shield, Black warhammer, Dragon spear (Very rare), Granite shield, Mithril platebody, Rune warhammer, Shield left half (Very rare), Steel platebody, Steel warhammer, all Quantity=1, Uncommon unless noted; 'Gems' (lines 50-53) Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, all Quantity=1 Uncommon; 'Other' (lines 58-62) Coins (Quantity blank, Common), Law rune (blank, Uncommon), Earth rune (blank, Uncommon), Long bone (Quantity=1, Uncommon), Rare drop table (Quantity=Varies, Rare). Row order and section headers match the claim. Charms are the {{Charm:Pee_Hat}} template (line 33), which the claim excludes. Numbers in claim: 1 (x1 on each fixed-quantity row) found as Quantity=1 at lines 28, 37-45, 50-53, 61; the 'x' with no number matches the blank quantity at lines 58-60; 'Varies' matches line 62. None differ."
+checked = "2026-12-07"
+by = "haiku-5.5"

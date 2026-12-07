@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Brine rat: 70"
+claim = "2011 wiki Infobox Monster 'level' for Brine rat: 70"
 sources = ["wiki-brine-rat"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Brine rat: Bones x1 Always; Raw rat meat x1 Always; Raw lobster x10 (noted) Uncommon; Raw shark x1 Uncommon; Raw shark x3, 8 (noted) Uncommon; Raw pike x18 (noted) Uncommon; Raw swordfish x9 Uncommon; Raw rat meat x18 (noted) Rare; Earth rune x10, 18, 36 Common; Death rune x7 Common; Water rune x10, 18 Uncommon; Air rune x18 Uncommon; Blood rune x4 Uncommon; Coins x1, 2, 4, 29, 30 Common; Water talisman x1 Uncommon; Brine sabre x1 Rare; Starved ancient effigy x1 Rare"
+claim = "The 2011 wiki Drops section for Brine rat has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drops']; Raw rat meat x1 Always [under '100% drops']; Raw lobster x10 (noted) Uncommon [under 'Food']; Raw shark x1 Uncommon [under 'Food']; Raw shark x3, 8 (noted) Uncommon [under 'Food']; Raw pike x18 (noted) Uncommon [under 'Food']; Raw swordfish x9 Uncommon [under 'Food']; Raw rat meat x18 (noted) Rare [under 'Food']; Earth rune x10, 18, 36 Common [under 'Runes']; Death rune x7 Common [under 'Runes']; Water rune x10, 18 Uncommon [under 'Runes']; Air rune x18 Uncommon [under 'Runes']; Blood rune x4 Uncommon [under 'Runes']; Coins x1, 2, 4, 29, 30 Common [under 'Other drops']; Water talisman x1 Uncommon [under 'Other drops']; Brine sabre x1 Rare [under 'Other drops']; Starved ancient effigy x1 Rare [under 'Other drops']. The Charms rows are the template {{Charm:Brine rat}}, not expanded on the page, so not listed"
 sources = ["wiki-brine-rat"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "olaf2_brine_rats-op2"
 element = "npc:olaf2_brine_rats"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-brine-rat"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-olaf2_brine_rats"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

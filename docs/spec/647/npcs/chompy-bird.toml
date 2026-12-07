@@ -29,7 +29,7 @@ ref = "npc:chompybird"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Chompy bird: 6"
+claim = "2011 wiki Infobox Monster 'level' for Chompy bird: 6"
 sources = ["wiki-chompy-bird"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -158,7 +158,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Chompy bird: Bones x1 Always; Raw chompy x1 Always; Feather x11-30 Always; Cornucopia x1 Very rare"
+claim = "The 2011 wiki Drops section for Chompy bird has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% Drops']; Raw chompy x1 Always [under '100% Drops']; Feather x11-30 Always [under '100% Drops']; Cornucopia x1 Very rare [under 'Other drops']"
 sources = ["wiki-chompy-bird"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -218,10 +218,10 @@ sources = []
 id = "chompybird-op5"
 element = "npc:chompybird"
 action = "op5 Attack"
-outcome = "Starts melee combat with the npc (an attackable monster on the 2011 wiki)"
-sources = ["wiki-chompy-bird"]
-status = "single"
-note = "cache op5=Attack"
+outcome = "unknown"
+status = "unknown"
+note = "cache op5=Attack; own handler; the 2011 wiki has a monster page (wiki-chompy-bird) but no text on this click"
 needs = "a dated 2011 recording of the attack click"
 impl_gap = "no [opnpc5,chompybird], [opnpc5,_] or [opnpc5,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc5] handler"
+sources = []

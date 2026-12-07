@@ -1,0 +1,256 @@
+[[checks]]
+fact = "horror_dagganoth_air-lp-conflict"
+claim_hash = "c4a41b1908"
+result = "unresolved"
+detail = "Cache content/647/scripts/_unpack/all.npc:46061 [horror_dagganoth_air] hitpoints=1200. Wiki Dagannoth mother revid 527567 (2011-05-18) Infobox line 8 LP = 1000. Only these two sources speak to LP and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_water-lp-conflict"
+claim_hash = "3f5185ddec"
+result = "unresolved"
+detail = "Cache all.npc:46105 [horror_dagganoth_water] hitpoints=1200. Wiki revid 527567 (2011-05-18) line 8 LP = 1000. Two sources disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_fire-lp-conflict"
+claim_hash = "6eab831818"
+result = "unresolved"
+detail = "Cache all.npc:46149 [horror_dagganoth_fire] hitpoints=1200. Wiki revid 527567 (2011-05-18) line 8 LP = 1000. Two sources disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_earth-lp-conflict"
+claim_hash = "220389326b"
+result = "unresolved"
+detail = "Cache all.npc:46193 [horror_dagganoth_earth] hitpoints=1200. Wiki revid 527567 (2011-05-18) line 8 LP = 1000. Two sources disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_ranged-lp-conflict"
+claim_hash = "6a9f9fdf4c"
+result = "unresolved"
+detail = "Cache all.npc:46237 [horror_dagganoth_ranged] hitpoints=1200. Wiki revid 527567 (2011-05-18) line 8 LP = 1000; lines 15-16 cover attack style and max hit only, not LP. Two sources disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_melee-lp-conflict"
+claim_hash = "71cf7fd3f2"
+result = "unresolved"
+detail = "Cache all.npc:46281 [horror_dagganoth_melee] hitpoints=1200. Wiki revid 527567 (2011-05-18) line 8 LP = 1000; lines 15-16 cover attack style and max hit only, not LP. Two sources disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3e6531a8fd"
+result = "ok"
+detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 8: LP = 1000. The cache gives hitpoints=1200 for all six horror_dagganoth blocks, which is the conflict recorded in the six LP-conflict checks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "63a64124b3"
+result = "ok"
+detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 12: aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4f8491c97f"
+result = "ok"
+detail = "Wiki Dagannoth mother revid 527567, dated 2011-05-18 (before build 2011-05-23). Infobox line 13: poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "368e2b96d8"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 14: '|immune to poison = No'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "ca4fd41406"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 15: '|attack style = Melee, Ranged'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a95a1e23db"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 16: '|max hit = 160 (approx) (Melee), 120×2 (Ranged)'. Also line 24 says she can hit up to 160 with Melee and double 120s with Ranged. Before build date 2011-05-23. Only the wiki string was compared, not the formula in [proc,npc_melee_maxhit]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2149300b0a"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 17: '|weakness = Depends on her colour'. The Colours table (lines 31-53) lists the per-colour weaknesses. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "17e5f4d04e"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 19: '|examine = A horror from the ocean depths.' Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "73140c56cb"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 9: '|slaylvl = 1'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "8b2eac0e31"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 11: '|members = Yes'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d82245a137"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18), infobox line 18: '|always drops = Bones, rusty casket'. Before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "79a4b8be94"
+result = "ok"
+detail = "wiki Dagannoth mother revid 527567 (2011-05-18, before build 2011-05-23) Infobox Monster line 7: '|level = 100'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_air-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46038-46041 [horror_dagganoth_air] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_water-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46082-46085 [horror_dagganoth_water] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_fire-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46126-46129 [horror_dagganoth_fire] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_earth-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46170-46173 [horror_dagganoth_earth] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_ranged-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46214-46217 [horror_dagganoth_ranged] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_dagganoth_melee-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:46258-46261 [horror_dagganoth_melee] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_grey-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:208660-208666 [evq_mother_grey] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_grey_changing-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:208675-208681 [evq_mother_grey_changing] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_white-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:208690-208696 [evq_mother_white] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_blue-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'; cache content/647/scripts/_unpack/all.npc:208736-208742 [evq_mother_blue] op2=Attack"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_brown-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:208755-208761 [evq_mother_brown]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_red-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:208774-208780 [evq_mother_red]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_orange-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:208793-208799 [evq_mother_orange]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "evq_mother_green-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc:208812-208818 [evq_mother_green]: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

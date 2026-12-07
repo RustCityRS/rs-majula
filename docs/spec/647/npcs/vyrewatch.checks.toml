@@ -1,0 +1,791 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "95036a645a"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 7: |LP = 750 / 950 / 1050 / 1150 / 1250"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c815eee1b4"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 12: |aggressive = Yes (outside of [[Meiyerditch]]) Sometimes in [[Meiyerditch]] (link markup only)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2d655fca35"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 10: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dfb519084b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 11: |immune to poison = Yes. Trivia line 61 says poison-killing was fixed and vyrewatch were given poison immunity. Implementation gap noted by generator, not a source conflict: npc cache has no poison-immunity param and poison scripts do not check one."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "dc8948ab0b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 13: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "eb49eceee7"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 15: |max hit = 110 (approx) / 150 /160 / 170 / 170. The claim matches the wiki text only; the generator's note says our computed max hit (proc npc_melee_maxhit) was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c7b863c045"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 16: |weakness = [[Ivandis flail]] (Crush) (link markup only)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "b28ef325e8"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 14: |attack speed = 5"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a649e23695"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), infobox line 19: |examine = \"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\""
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "317e40a73b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 8 of the raw wikitext: '|slaylvl = No' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "82bbd39171"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 9 of the raw wikitext: '|members = Yes' in Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e4c8c05cfd"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), line 17 of the raw wikitext: '|always drops = [[Vyre corpse]]' in Infobox Monster. Line 57 (Trivia) also says their only drop is the Vyre corpse."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "b48f227b2a"
+result = "ok"
+detail = "Wiki Vyrewatch revid 560601 (2011-05-18, before build date 2011-05-23), line 6: '|level = 85 / 110 / 120 / 130 / 140'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch-void"
+claim_hash = "456d9174f0"
+result = "ok"
+detail = "Void (not a 2011 source, judged on code only) ~/src/void/data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml: [vyrewatch] (line 179, id 7691) has drop_table = \"vyrewatch\" (line 181). The same drop_table line also appears at lines 193, 206 and in later vyrewatch variants. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124398-124401 [vyrewatch]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4806-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124416-124419 [vyrewatch_4806]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4807-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124433-124436 [vyrewatch_4807]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4808-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124450-124453 [vyrewatch_4808]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4813-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124535-124538 [vyrewatch_4813]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4814-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124551-124554 [vyrewatch_4814]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4815-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124567-124570 [vyrewatch_4815]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4816-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124582-124585 [vyrewatch_4816]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4817-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124597-124600 [vyrewatch_4817]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4818-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc lines 124614-124617 [vyrewatch_4818]: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The claim matches; the wiki's 'usually of a higher level' qualifier is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4819-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4819] line 124634: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4820-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4820] line 124651: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4821-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4821] line 124669: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4822-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4822] line 124686: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4823-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4823] line 124703: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4824-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4824] line 124720: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4825-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4825] line 124736: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4826-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4826] line 124751: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4827-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4827] line 124766: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4828-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), raw text line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [vyrewatch_4828] line 124781: op2=Attack. Claim matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_flying_ns_vyrewatch_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_flying_ns_vyrewatch_1 (content/647/scripts/_unpack/all.npc:124793-124795): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_flying_ns_vyrewatch_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_flying_ns_vyrewatch_2 (all.npc:124808-124810): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_flying_ns_vyrewatch_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_flying_ns_vyrewatch_3 (all.npc:124823-124825): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_flying_ns_vyrewatch_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_flying_ns_vyrewatch_4 (all.npc:124838-124840): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_flying_ns_vyrewatch_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_male_flying_ns_vyrewatch_1 (all.npc:124853-124855): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_flying_ns_vyrewatch_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_male_flying_ns_vyrewatch_2 (all.npc:124868-124870): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_flying_ns_vyrewatch_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_male_flying_ns_vyrewatch_3 (all.npc:124884-124886): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_flying_ns_vyrewatch_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_male_flying_ns_vyrewatch_4 (all.npc:124899-124902): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_walk_ns_vyrewatch_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_walk_ns_vyrewatch_1 (all.npc:124914-124917): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_walk_ns_vyrewatch_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:sang_myq3_female_walk_ns_vyrewatch_2 (all.npc:124931-124934): op2=Attack. Wiki Game controls revid 533770, 2011-04-29 (before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_walk_ns_vyrewatch_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:124948 [sang_myq3_female_walk_ns_vyrewatch_3] has op2=Attack at line 124951."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_female_walk_ns_vyrewatch_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:124965 [sang_myq3_female_walk_ns_vyrewatch_4] has op2=Attack at line 124968."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_walk_ns_vyrewatch_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:124982 [sang_myq3_male_walk_ns_vyrewatch_1] has op2=Attack at line 124985."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_walk_ns_vyrewatch_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:124999 [sang_myq3_male_walk_ns_vyrewatch_2] has op2=Attack at line 125002."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_walk_ns_vyrewatch_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125016 [sang_myq3_male_walk_ns_vyrewatch_3] has op2=Attack at line 125019."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sang_myq3_male_walk_ns_vyrewatch_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125033 [sang_myq3_male_walk_ns_vyrewatch_4] has op2=Attack at line 125036."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4849-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125118 [vyrewatch_4849] has op2=Attack at line 125122."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4850-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125135 [vyrewatch_4850] has op2=Attack at line 125139."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4851-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125152 [vyrewatch_4851] has op2=Attack at line 125156."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_4852-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:125169 [vyrewatch_4852] has op2=Attack at line 125173."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7606-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7606] line 182792: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7607-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7607] line 182809: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7608-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7608] line 182826: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7609-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7609] line 182843: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7614-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7614] line 182930: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7615-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7615] line 182945: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7616-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7616] line 182960: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7617-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7617] line 182975: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7618-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7618] line 182990: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7619-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [vyrewatch_7619] line 183007: op2=Attack. Page does not cover combat styles or combat messages, which the claim does not make."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7620-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7620 (all.npc:183024): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7621-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7621 (all.npc:183041): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7622-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7622 (all.npc:183059): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7623-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7623 (all.npc:183078): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7624-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7624 (all.npc:183095): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7625-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7625 (all.npc:183112): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7626-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7626 (all.npc:183128): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7627-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7627 (all.npc:183143): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7628-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7628 (all.npc:183158): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7629-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): Primary button list, 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7629 (all.npc:183173): 'op2=Attack'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7630-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7630 (content/647/scripts/_unpack/all.npc:183185-183194) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7631-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7631 (all.npc:183197-183206) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7632-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7632 (all.npc:183209-183218) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7633-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7633 (all.npc:183221-183233) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7634-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7634 (all.npc:183236-183248) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7635-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7635 (all.npc:183251-183263) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7682-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7682 (all.npc:184047-184057) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7683-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7683 (all.npc:184060-184070) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7691-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7691 (all.npc:184186-184195) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7692-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:vyrewatch_7692 (all.npc:184198-184207) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7693-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7693 (all.npc:184212): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7694-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7694 (all.npc:184224): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7695-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7695 (all.npc:184237): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7696-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7696 (all.npc:184252): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7697-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7697 (all.npc:184267): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7698-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7698 (all.npc:184282): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7699-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7699 (all.npc:184296): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7700-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7700 (all.npc:184311): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7701-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7701 (all.npc:184326): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7702-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:vyrewatch_7702 (all.npc:184342): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7703-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 184357 ([vyrewatch_7703]): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7704-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 184372 ([vyrewatch_7704]): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7705-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 184387 ([vyrewatch_7705]): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vyrewatch_7706-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 184402 ([vyrewatch_7706]): op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "e37fd0c96b"
+result = "ok"
+detail = "wiki Vyrewatch revid 560601 (2011-05-18), Drops section, line 37: {{DropsLine|Name=Vyre corpse|Quantity=1|Rarity=Always}} is the only row in the table, so the rows are Vyre corpse x1 Always."
+checked = "2026-12-07"
+by = "haiku-5.5"

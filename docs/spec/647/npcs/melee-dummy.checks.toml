@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f62f8cbd44"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 7: |LP = 150; line 22 text: 'Attack dummies has seemingly 150 life points'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "02c02b973b"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c62f9f3895"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 14: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "82c70d44d7"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 15: |immune to poison = N/A"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "70aadf8a3a"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 12: |attack style = N/A"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "714040a8b9"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 9: |max hit = N/A. The max-hit formula comparison was not made (per the note on this check)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "453857f792"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 13: |weakness = Melee (Only style allowed); line 20 text: 'A player can only use melee attacks on them'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1b7e74e956"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 18: |examine = Ready for all you can swing at it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ee50d240ed"
+result = "ok"
+detail = "wiki Melee dummy revid 542722 (2011-05-11), infobox line 8: |slaylvl = Not assigned"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1051d6793a"
+result = "ok"
+detail = "wiki Melee dummy, revid 542722 (2011-05-11, before build date 2011-05-23): line 10 of the infobox reads '|members = No'. Trivia (line 25) mentions only 2009 killability, not membership."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "027011775b"
+result = "ok"
+detail = "wiki Melee dummy, revid 542722 (2011-05-11, before build date 2011-05-23): infobox line 16 reads '|always drops = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6dc06357d3"
+result = "ok"
+detail = "Wiki Melee dummy revid 542722 (2011-05-11) Infobox Monster has '|level = N/A'. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "melee_dummy-void"
+claim_hash = "e822427faf"
+result = "ok"
+detail = "Void data/area/misthalin/lumbridge/combat_hall/combat_hall.npcs.toml: [melee_dummy] (line 16) has immune_poison = true (line 20) and drop_table = \"empty\" (line 26). The cited line 11 (drop_table = \"empty\") belongs to [magic_dummy], not melee_dummy; the melee_dummy value is at line 26."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "melee_dummy-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:188100 [melee_dummy] reads 'op2=Attack'. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"

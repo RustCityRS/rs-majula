@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "76993cf5ae"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 7: '|LP = 580'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "80c7a02908"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 11: '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e446490012"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 12: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "dbc69b2c8b"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 13: '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "567fd68b55"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 14: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "01d3b905e0"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 15: '|max hit = 70 (approx)'. Only the wiki value is checked here; the note that our max hit comes from [proc,npc_melee_maxhit] was not evaluated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "54467c4d58"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 16: '|weakness = Magic'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dfcb31f013"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 18: '|examine = Looks Hungry'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "69ba2c3ac7"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044 (2011-05-20), wikitext line 8: '|slaylvl = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "879f0ebabb"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044, 2011-05-20 (before build 2011-05-23): line 10 '|members = Yes'. The source says exactly the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "752a82f086"
+result = "ok"
+detail = "wiki Shadow Hound revid 553044, 2011-05-20 (before build 2011-05-23): line 17 '|always drops = [[Bones]]'. The '==100% drops==' section (lines 24-25) also lists '*[[Bones]]'. The source says exactly the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f9879d6fa0"
+result = "ok"
+detail = "Wiki Shadow Hound revid 553044 (2011-05-20, before build 2011-05-23) infobox line 6: '|level = 63'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shadow_dog_wild-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, [shadow_dog_wild] (line 60252), has op2=Attack (line 60255), so the npc gets an Attack option. Wiki 'Game controls' revid 533770 (2011-04-29, before build date 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's 'the click on a character that can be attacked' matches that line; the source's 'usually of a higher level' qualifier is not contradicted by the claim. Code check: content/647/scripts/skill_combat/scripts/player/player_combat.rs2 line 1 is [opnpc2,_] and line 2 is [apnpc2,_]. Only the Attack-option and default-click parts are judged; the claim's 'not claimed here' items are outside this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"

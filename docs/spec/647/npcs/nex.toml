@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-nex_13448"
 kind = "cache"
 ref = "npc:nex_13448"
@@ -53,7 +46,7 @@ ref = "npc:nex_13450"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Nex: 1001"
+claim = "2011 wiki Infobox Monster 'level' for Nex: 1001"
 sources = ["wiki-nex"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -184,7 +177,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Nex: Big bones x1 Always; Green d'hide body x400 (noted) Uncommon; Rune kiteshield x1-2 Uncommon; Dragon med helm x1 Rare; Torva full helm x1 Rare; Torva platebody x1 Rare; Torva platelegs x1 Rare; Pernix cowl x1 Rare; Pernix body x1 Rare; Pernix chaps x1 Rare; Virtus mask x1 Rare; Virtus robe top x1 Rare; Virtus robe legs x1 Rare; Ancient ceremonial mask x1 Rare; Ancient ceremonial legs x1 Rare; Ancient ceremonial top x1 Rare; Ancient ceremonial boots x1 Rare; Ancient ceremonial gloves x1 Rare; Onyx bolts (e) x375 Common; Rune javelin x50 Uncommon; Rune sword x1 Rare; Rune 2h sword x1 Rare; Rune battleaxe x1 Rare; Zaryte bow x1 Rare; Grimy avantoe x75 (noted, dropped with dwarf weed) Uncommon; Grimy dwarf weed x75 (noted, dropped with avantoe) Uncommon; Grimy torstol x40 Uncommon; Magic seed x5 Uncommon; Torstol seed x12 Uncommon; Uncut sapphire x1 Rare; Uncut emerald x1 Rare; Uncut ruby x1 Rare; Uncut diamond x1 Rare; Dragonstone x1 Rare; Onyx x1 Very rare; Coins x19,940-20,000 Common; Saradomin brew (4) x30 (dropped with super restores) Common; Super restore (4) x10 (dropped with saradomin brews) Common; Pure essence x4800 (noted) Common; Magic logs x375 (noted) Common; Coal x2400 (noted) Common; Runite ore x80 (noted) Common; Green dragonhide x400 (noted) Common; Blood rune x500 Uncommon; Raw shark x500 (noted) Uncommon; Starved ancient effigy x1 Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Nex has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Always [under '100% drop']; Green d'hide body x400 (noted) Uncommon [under 'Armour']; Rune kiteshield x1-2 Uncommon [under 'Armour']; Dragon med helm x1 Rare [under 'Armour']; Torva full helm x1 Rare [under 'Armour']; Torva platebody x1 Rare [under 'Armour']; Torva platelegs x1 Rare [under 'Armour']; Pernix cowl x1 Rare [under 'Armour']; Pernix body x1 Rare [under 'Armour']; Pernix chaps x1 Rare [under 'Armour']; Virtus mask x1 Rare [under 'Armour']; Virtus robe top x1 Rare [under 'Armour']; Virtus robe legs x1 Rare [under 'Armour']; Ancient ceremonial mask x1 Rare [under 'Armour']; Ancient ceremonial legs x1 Rare [under 'Armour']; Ancient ceremonial top x1 Rare [under 'Armour']; Ancient ceremonial boots x1 Rare [under 'Armour']; Ancient ceremonial gloves x1 Rare [under 'Armour']; Onyx bolts (e) x375 Common [under 'Weapons']; Rune javelin x50 Uncommon [under 'Weapons']; Rune sword x1 Rare [under 'Weapons']; Rune 2h sword x1 Rare [under 'Weapons']; Rune battleaxe x1 Rare [under 'Weapons']; Zaryte bow x1 Rare [under 'Weapons']; Grimy avantoe x75 (noted, dropped with dwarf weed) Uncommon [under 'Herbs and seeds']; Grimy dwarf weed x75 (noted, dropped with avantoe) Uncommon [under 'Herbs and seeds']; Grimy torstol x40 Uncommon [under 'Herbs and seeds']; Magic seed x5 Uncommon [under 'Herbs and seeds']; Torstol seed x12 Uncommon [under 'Herbs and seeds']; Uncut sapphire x1 Rare [under 'Gems']; Uncut emerald x1 Rare [under 'Gems']; Uncut ruby x1 Rare [under 'Gems']; Uncut diamond x1 Rare [under 'Gems']; Dragonstone x1 Rare [under 'Gems']; Onyx x1 Very rare [under 'Gems']; Coins x19,940-20,000 Common [under 'Other']; Saradomin brew (4) x30 (dropped with super restores) Common [under 'Other']; Super restore (4) x10 (dropped with saradomin brews) Common [under 'Other']; Pure essence x4800 (noted) Common [under 'Other']; Magic logs x375 (noted) Common [under 'Other']; Coal x2400 (noted) Common [under 'Other']; Runite ore x80 (noted) Common [under 'Other']; Green dragonhide x400 (noted) Common [under 'Other']; Blood rune x500 Uncommon [under 'Other']; Raw shark x500 (noted) Uncommon [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']. The Charms rows are the template {{Charm:Nex}}, not expanded on the page, so not listed"
 sources = ["wiki-nex"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -284,42 +277,38 @@ status = "settled"
 id = "nex-op2"
 element = "npc:nex"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-nex"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-nex"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "nex_13448-op2"
 element = "npc:nex_13448"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-nex"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-nex_13448"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "nex_13449-op2"
 element = "npc:nex_13449"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-nex"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-nex_13449"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "nex_13450-op2"
 element = "npc:nex_13450"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-nex"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-nex_13450"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,127 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "b90c81a25d"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 7: |LP = 390."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9ece1d00f4"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2a66d38f01"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "445601e76e"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 13: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "bc79364de1"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9d97c2ffae"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 15: |max hit = 40 (approx). The claim is the infobox value, which matches. The formula-output comparison noted in the generator is not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "67d344a4da"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 16: |weakness = range."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d12fd32f6e"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 18: |examine = I don't think the pickaxe is for hitting rocks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "5c3327cad7"
+result = "ok"
+detail = "wiki Skeletal miner revid 553629 (2011-05-18), line 8: |slaylvl = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4dbbfeb696"
+result = "ok"
+detail = "wiki Skeletal miner, revid 553629 (2011-05-18), raw wikitext line 10: '|members = Yes'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "77e1e70a52"
+result = "ok"
+detail = "wiki Skeletal miner, revid 553629 (2011-05-18), raw wikitext line 17: '|always drops = [[Bones]]'. Line 29: '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "890fa9d36f"
+result = "ok"
+detail = "wiki Skeletal miner, revid 553629 (2011-05-18), raw wikitext line 24 under '==Locations==': '*[[Haunted Mine]]'. Line 5: '|update = The Haunted Mine'. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "cd0d889a83"
+result = "ok"
+detail = "Wiki Skeletal miner revid 553629 (2011-05-18), line 6: '|level = 42'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeletal_miner-void"
+claim_hash = "2dc31ac28e"
+result = "ok"
+detail = "Void ~/src/void/data/quest/members/haunted_mine/abandoned_mine.npcs.toml: [skeletal_miner] (line 35) has max_hit_melee = 60 (line 42) and drop_table = 'skeletal_miner' (line 47). Void is later code, cited for code content only; not marked source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skeletal_miner-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:50383-50386, [skeletal_miner], has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, lists 'On a character that can be attacked, usually of a higher level: Attack.' (wiki-dump/wiki-533770.txt line 15). Both sources say the claimed Attack option. Source dates are before the 2011-05-23 build. Only the Attack option is judged; combat styles and messages are outside this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "885ccff220"
+result = "ok"
+detail = "Wiki Skeletal miner revid 553629 (2011-05-18, before the 2011-05-23 build), wiki-dump/wiki-553629.txt. Line 27 '===100% drops===' holds line 29 'Bones, Quantity=1, Rarity=Always'. Line 35 '===Other drops===' holds lines 37-45 in this order: Coins 5, 10, 25, 45, 200 Uncommon; Clue scroll 1 Rare; Iron hatchet 1 Common; Iron sword 1 Uncommon; Iron med helm 1 Common; Air rune 15 Uncommon; Water rune 9 Uncommon; Chaos rune 5 Uncommon; Bronze bar 1 Uncommon. Every row, heading, rarity and quantity matches the claim, and the page order matches. The infobox line 17 'always drops = Bones' agrees. The wiki's own drops section does not limit any row by place, level or quest."
+checked = "2026-12-07"
+by = "haiku-5.5"

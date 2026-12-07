@@ -1,0 +1,103 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "6f94b85edd"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 7: '|LP = 1300'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "cf23565dea"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 10: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "de162b1367"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 11: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "86c8454dea"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 12: '|immune to poison = Yes'. This checks only the wiki claim; the IMPL GAP note (no poison-immunity param in the npc cache) is not a source finding and was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "2b9600ee2b"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 13: '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1e7be7f878"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 14: '|max hit = 140 (approx)'. The numeric comparison against our computed max hit is outside this check, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0433d957fa"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 15: '|weakness = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "36e955444c"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 17: '|examine = A large monkey wielding two scimitars.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "30f0ceb274"
+result = "ok"
+detail = "wiki Uyoro revid 559876 (2010-12-12), wikitext line 8: '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1652154e96"
+result = "ok"
+detail = 'wiki-uyoro, revid 559876, dated 2010-12-12 (before build 2011-05-23). Line 9 of the raw wikitext: |members = Yes. Matches the claim.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "6aa9df7850"
+result = "ok"
+detail = 'wiki-uyoro, revid 559876, dated 2010-12-12 (before build 2011-05-23). Line 16 of the raw wikitext: |always drops = N/A. Matches the claim.'
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "3bc159ecf7"
+result = "ok"
+detail = "Wiki Uyoro revid 559876 (2010-12-12, before build) infobox line 6: '|level = 149'. Text line 18 also says 'several level 149 Monkey Guard', which is about the guards, not Uyoro."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_uyoro-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki 'Game controls' revid 533770 (2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:48791 in [mm_uyoro] (lines 48787-48799) has op2=Attack. Claim matches both sources. Wiki's 'On an NPC: Talk to' example is a general default, not about this npc, and does not contradict op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

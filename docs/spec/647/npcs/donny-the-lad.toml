@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Donny the Lad: 34"
+claim = "2011 wiki Infobox Monster 'level' for Donny the Lad: 34"
 sources = ["wiki-donny-the-lad"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -172,11 +165,11 @@ sources = []
 [[facts]]
 id = "drops-donny_the_lad"
 section = "drops"
-claim = "2011 wiki drop list for Donny the Lad: Bones x1 Always; Water rune x30 Uncommon; Chaos rune x3 Rare; Law rune x2 Rare; Coins x10-69 Common; Clue scroll (easy) x1 Rare"
+claim = "The 2011 wiki Drops section for Donny the Lad has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Water rune x30 Uncommon [under 'Runes']; Chaos rune x3 Rare [under 'Runes']; Law rune x2 Rare [under 'Runes']; Coins x10-69 Common [under 'Other']; Silver ore x1 rare [under 'Other']; Swordfish x5 (noted) rare [under 'Other']; Clue scroll (easy) x1 Rare [under 'Other']"
 sources = ["wiki-donny-the-lad"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1"
-note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Clue scroll (easy) | our table for donny_the_lad: Bones x1 (always); Steel longsword x1 (1/128); Steel full helm x1 (1/128); Law rune x2 (4/128); Nature rune x4 (4/128); Body rune x12 (3/128); Chaos rune x3 (3/128); Water rune x30 (3/128); Mind rune x5 (1/128); Coins x48 (30/128); Coins x15 (18/128); Coins x8 (11/128); Coins x70 (10/128); Coins x5 (5/128); Coins x150 (2/128); Silver ore x1 (11/128); cert swordfish x5 (2/128) | other: ~trail_mediumcluedrop(128, npc_coord); ~trail_checkmediumdrop; obj_add(npc_coord, ~randomherb, ^lootdrop_duration); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
+note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Swordfish, Clue scroll (easy) | our table for donny_the_lad: Bones x1 (always); Steel longsword x1 (1/128); Steel full helm x1 (1/128); Law rune x2 (4/128); Nature rune x4 (4/128); Body rune x12 (3/128); Chaos rune x3 (3/128); Water rune x30 (3/128); Mind rune x5 (1/128); Coins x48 (30/128); Coins x15 (18/128); Coins x8 (11/128); Coins x70 (10/128); Coins x5 (5/128); Coins x150 (2/128); Silver ore x1 (11/128); cert swordfish x5 (2/128) | other: ~trail_mediumcluedrop(128, npc_coord); ~trail_checkmediumdrop; obj_add(npc_coord, ~randomherb, ^lootdrop_duration); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
 needs = "a second dated 2011 source for the drop table"
 gapkind = "wiki drop item missing from our table"
 
@@ -197,7 +190,7 @@ status = "settled"
 [[facts]]
 id = "donny_the_lad-void"
 section = "combat"
-claim = "Void (634) npc 'donny_the_lad': max_hit_melee=40, drop_table=wilderness_bandit"
+claim = "Void npc data for 'donny_the_lad' (not a 2011 source): max_hit_melee=40, drop_table=wilderness_bandit"
 sources = ["void-donny_the_lad"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -232,9 +225,8 @@ sources = []
 id = "donny_the_lad-op2"
 element = "npc:donny_the_lad"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-donny-the-lad"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-donny_the_lad"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

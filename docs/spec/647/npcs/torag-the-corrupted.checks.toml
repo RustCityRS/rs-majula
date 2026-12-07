@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "fc87ddf17c"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 8: '|LP = 1000'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "6ae13e6407"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 11: '|aggressive = Yes'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bbc157a40f"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 12: '|poisonous = No'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1046b25fdd"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 13: '|immune to poison = No'. Not source-late. (The lines shown in the lookup did not include this line; found by opening the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5599a1da46"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 14: '|attack style = Melee'; line 22 also says Torag 'uses Melee attacks'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "27a2681c09"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 15: '|max hit = 230 (approx)'. Not source-late. Formula comparison against [proc,npc_melee_maxhit] not performed (per generator note)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "fb6c66c286"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 16: '|weakness = Magic'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fa87125fab"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 18: '|examine = A vengeful spirit corrupted by dark magic.' Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "ff7d2d1e2a"
+result = "ok"
+detail = "wiki revid 558661 (2011-05-18), infobox line 9: '|slaylvl = No'. Not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f8243ef04c"
+result = "ok"
+detail = "wiki Torag the Corrupted revid 558661, dated 2011-05-18 (before build 2011-05-23): Infobox Monster line 10 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2e112b19bd"
+result = "ok"
+detail = "wiki Torag the Corrupted revid 558661, dated 2011-05-18: Infobox Monster line 17 '|always drops = Nothing'. The shown line 22 is only the intro, so the full text was needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6e413cfbbf"
+result = "ok"
+detail = "wiki Torag the Corrupted revid 558661 (2011-05-18, before build 2011-05-23) raw wikitext line 7: '|level = 115'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_torag-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc line 61342, in [barrows_torag], reads op2=Attack. Wiki Game controls revid 533770, dated 2011-04-29 (before build date 2011-05-23), line 15 under 'Primary button': 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are supported."
+checked = "2026-12-07"
+by = "haiku-5.5"

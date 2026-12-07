@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2240a2311a"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 25: '|LP = 1180'. The shown lines did not include line 25; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f6d9716692"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 29: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "cc2c6081d8"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 30: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7913dc7671"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 31: '|immune to poison = No'. The shown lines did not include line 31; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "07d649035f"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 32: '|attack style = Melee'. The shown lines did not include line 32; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "48c1f1618e"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 33: '|max hit = 290 (approx)'. Line 43 also says a maximum of 290 life points."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "503735b324"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 34: '|weakness = Slash Attacks'. Line 43 also says he is vulnerable to slash attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "e64d8b0eee"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15, Infobox Monster line 37: '|attack speed = 6}}'. The shown lines did not include line 37; the full text settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e501ae7565"
+result = "wrong"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15. The Infobox Monster 'examine' field (line 36) reads 'One of the knights of the Round Table.' with a lowercase 'knights'. The claim's capitalised 'Knights' matches only the Infobox non-player character 'examine' field (line 14), which is a different infobox. The wording is otherwise identical; only the capitalisation differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3149bbc90c"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15 (before build 2011-05-23), line 26: |slaylvl = Not assigned."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "de2fd2fc53"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15 (before build 2011-05-23), line 28: |members = Yes (also line 6 in the NPC infobox)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "a9dda8870b"
+result = "ok"
+detail = "wiki Sir Lancelot revid 553547, 2011-05-15 (before build 2011-05-23), line 35: |always drops = Nothing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "93bb637598"
+result = "ok"
+detail = "Wiki Sir Lancelot revid 553547 (2011-05-15, before build 2011-05-23), raw line 24 inside {{Infobox Monster: '|level = 127'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sir_lancelot-void"
+claim_hash = "18201778c1"
+result = "ok"
+detail = "Void ~/src/void/data/area/kandarin/camelot/castle/camelot_castle.npcs.toml line 89 is inside the [sir_lancelot] block (line 82, id = 6170): 'max_hit_melee = 230'. Void is later code, judged on what the code says only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kr_knight8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:154937-154940 ([kr_knight8], name=Sir Lancelot) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"

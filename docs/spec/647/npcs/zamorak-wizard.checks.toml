@@ -1,0 +1,120 @@
+[[checks]]
+fact = "trail_hard-lp-conflict"
+claim_hash = "ba21f08d4b"
+result = "unresolved"
+detail = "cache npc:trail_hard hitpoints=760 (content/647/scripts/_unpack/all.npc:33709; a comment at :33708 cites void-634 as 760). Wiki revid 562712 (2011-05-18) line 7: |LP = 730. Two sources disagree; void's data/activity/treasure_trails/treasure_trails.npcs.toml:29 says hitpoints = 800, which is later code and settles neither side."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "2641fa2d9e"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 6: |level = 65"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "45e0d2b16b"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 7: |LP = 730. Conflicts with cache hitpoints=760; see trail_hard-lp-conflict"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "5e1ede0df5"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 10: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a20885f318"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5a63192bde"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 12: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "56879c9966"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 13: |attack style = [[Magic]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "764541113d"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 14: |max hit = 200 (approx). Compares the wiki value only; our computed max hit is not checked here"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9fb3ea15ab"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 15: |weakness = [[Ranged]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "93115ff844"
+result = "ok"
+detail = "wiki revid 562712 (2011-05-18) line 18: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "5e18967f51"
+result = "ok"
+detail = "wiki Zamorak wizard revid 562712 (2011-05-18), wikitext line 17: |examine = A servant of Zamorak."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "2ee8f52cb2"
+result = "ok"
+detail = "wiki Zamorak wizard revid 562712 (2011-05-18), wikitext line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "2711793ca3"
+result = "ok"
+detail = "wiki Zamorak wizard revid 562712 (2011-05-18), wikitext line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "912b8872a7"
+result = "ok"
+detail = "wiki Zamorak wizard revid 562712 (2011-05-18), wikitext line 16: |always drops = [[Bones]]; line 32: DropsLine Bones, Quantity=1, Rarity=Always"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-trail_hard"
+claim_hash = "2479ee5557"
+result = "ok"
+detail = "wiki Zamorak wizard revid 562712, dated 2011-05-18 (before the 2011-05-23 build). Full wikitext, file lines 29-61, matches every claimed row: Bones x1 Always under '100% drop' (line 32); battlestaffs (air, earth, fire, water) x1 Uncommon and Zamorak robe (bottom/top) x1 Uncommon under 'Weapons/Armour' (lines 37-42); Air rune 60,189,192 Common (line 47); Blood rune x8 Uncommon (line 48); Cosmic rune x25 Uncommon (line 49); Death rune x45 Uncommon (line 50); Earth rune 79,86,107 Common (line 51); Fire rune 51,180,189 Common (line 52); Law rune x9 Uncommon (line 53); Nature rune 12,28 Uncommon (line 54); Water rune 86,107,146 Common (line 55); Coins 77,89,240 Common under 'Other' (line 60). The note's own table disagrees with this revision on several rows (for example Blood rune x12 vs x8, Nature x7 vs 12/28, Water rune x42 and x126 vs 86/107/146); that is a spec-table issue outside this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

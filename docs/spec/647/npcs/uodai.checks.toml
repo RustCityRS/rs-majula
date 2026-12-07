@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "0c655ee6b6"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 7 '|LP = 1300'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "672066993c"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "606c5098d8"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2aa9ddce24"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 12 '|immune to poison = Yes'. Implementation gap noted by the generator (npc cache has no poison-immunity param) is not a source question and is not scored here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "cac1bab040"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ba14f8cb24"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 14 '|max hit = 140 (approx)'. Formula comparison is out of scope per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "179702304b"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 15 '|weakness = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d5b3f30bb7"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 17 '|examine = A large monkey wielding two scimitars.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "add9a2eac5"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12): infobox line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "b102e3dc17"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12), infobox line 9: '|members = Yes'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8c962bf667"
+result = "ok"
+detail = "wiki Uodai revid 559789 (2010-12-12), infobox line 16: '|always drops = N/A'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9b6a2101e0"
+result = "ok"
+detail = "Wiki Uodai revid 559789 (2010-12-12), infobox line 6: '|level = 149', inside the {{Infobox Monster block whose line 2 is 'name = Uodai'. Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_uodai-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, block [mm_uodai] (line 48823): op2=Attack. Wiki 'Game controls' revid 533770, 2011-04-29 (before build 2011-05-23), primary-button list line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

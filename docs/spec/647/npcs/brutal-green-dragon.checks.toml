@@ -1,0 +1,114 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f68380adae"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 7: |LP = 1750"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "4ebe970d79"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 11: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1b5ebd41b5"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "b3043d01a8"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 13: |immune to poison = Yes; body line 20 also says these creatures are immune to poison. The spec's IMPL GAP note (no poison-immunity param in npc cache) is not a source question and was not evaluated here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a0fc6e3912"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 14: |attack style = Melee, Magic, Dragonfire; Strategies line 26 says the same"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "17503ad347"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 15: |max hit = Melee - 182 Magic - 182 Dragonfire - 500+. The spec's note that the computed max hit is not compared here was not evaluated."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "ac5f4fa690"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 16: |weakness = [[Stab]], [[Ranged]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2b7ab33f76"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 18: |examine = It appears to be intelligent and savage."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0d2bd88ebe"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794 (2011-05-01), infobox line 8: |slaylvl = 1"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "94150484bd"
+result = "ok"
+detail = "wiki Brutal green dragon, revid 523794, dated 2011-05-01 (before build 2011-05-23). Raw line 10: '|members = Yes'. Only source cited, so the claim has no second source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ea406ad0b4"
+result = "ok"
+detail = "wiki Brutal green dragon, revid 523794, dated 2011-05-01 (before build 2011-05-23). Raw line 17: '|always drops = [[Dragon bones]] and 2 [[Green dragonhide]]s', which is 'Dragon bones and 2 Green dragonhides' with link markup removed. Only source cited."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6f7d255327"
+result = "ok"
+detail = "Wiki Brutal green dragon revid 523794 (2011-05-01), Infobox Monster line 6: '|level = 227'. Cache npc:brut_green_dragon vislevel=227 (all.npc line 137399) agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "brut_green_dragon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:137398 in [brut_green_dragon] reads op2=Attack. Wiki Game controls revid 533770 (2011-04-29) line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "ec3cd896f1"
+result = "ok"
+detail = "wiki Brutal green dragon revid 523794, 2011-05-01 (before build 2011-05-23), full text lines 110-186: all 50 rows match the claim's name, quantity and rarity (2 under 100% Drop, 7 Weapons, 5 Armour, 11 Projectiles and Runes, 4 Gems, 11 Herbs with empty rarity, 10 Other). Numbers in the claim, all found in the source: 1, 2, 90, 15-20, 37, 35, 17, 34, 15, 45, 8, 25, 1-1813, 5 (noted), 1-2. Line 178 limits the Perfect green dragon scale to Vannaka's Slayer challenge, as the claim notes."
+checked = "2026-12-07"
+by = "haiku-5.5"

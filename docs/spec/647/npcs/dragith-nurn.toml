@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-lumbcat_dragith_nurn_specific"
 kind = "cache"
 ref = "npc:lumbcat_dragith_nurn_specific"
@@ -43,7 +36,7 @@ ref = "npc:lumbcat_dragith_nurn_specific"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Dragith Nurn: 20"
+claim = "2011 wiki Infobox Monster 'level' for Dragith Nurn: 20"
 sources = ["wiki-dragith-nurn"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,11 +157,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Dragith Nurn: Bones x1 Always; Mask part 5 x1 Common; Bronze mace x1 Common; Bronze sq shield x1 Uncommon; Staff x1 Uncommon; Magic staff x1 Uncommon; Bronze med helm x1 Common; Leather body x1 Rare; Staff of fire x1 Very rare; Sling x1 Uncommon; Amulet of defence x1 Very rare; Holy symbol x1 Common; Amulet of magic x1 Rare; Gold amulet x1 Common; Gold ring x1 Uncommon; Fire rune x8 Uncommon; Mind rune x40 Rare; Water rune x8 Common; Air rune x18 Uncommon; Earth rune x8 Common; Coins x250 Common; Fire talisman x1 Rare; Water talisman x1 Uncommon; Copper ore x1 Common; Tin ore x2 Common; Bronze bar x1 Common; Leather x1 Uncommon; Mind talisman x1 Uncommon; Air talisman x1 Rare; Feather x15 Common; Fishing bait x80 Common; Thread x65 Common; Iron bar x1 Uncommon; Earth talisman x1 Rare; Clue scroll (medium) x1 Very rare"
+claim = "The 2011 wiki Drops section for Dragith Nurn has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Mask part 5 x1 Common (wiki note: Only dropped if the player does not have mask part 5 or a Mask of dragith nurn in their possession. If one of these items is owned then Dragith's other drops will be accessible.) [under '100%']; Bronze mace x1 Common [under 'Armour and Weapons']; Bronze chainbody x1 Common [under 'Armour and Weapons']; Bronze sq shield x1 Uncommon [under 'Armour and Weapons']; Leather cowl x1 Rare [under 'Armour and Weapons']; Staff x1 Uncommon [under 'Armour and Weapons']; Magic staff x1 Uncommon [under 'Armour and Weapons']; Staff of air x1 Uncommon [under 'Armour and Weapons']; Shortbow x1 Common [under 'Armour and Weapons']; Bronze med helm x1 Common [under 'Armour and Weapons']; Leather boots x1 Common [under 'Armour and Weapons']; Leather body x1 Rare [under 'Armour and Weapons']; Staff of fire x1 Very rare [under 'Armour and Weapons']; Sling x1 Uncommon [under 'Armour and Weapons']; Bronze arrow x40 Uncommon [under 'Armour and Weapons']; Amulet of defence x1 Very rare [under 'Jewellery']; Unholy symbol [[Members x1 Very rare [under 'Jewellery']; Holy symbol x1 Common [under 'Jewellery']; Amulet of magic x1 Rare [under 'Jewellery']; Gold necklace x1 Common [under 'Jewellery']; Gold amulet x1 Common [under 'Jewellery']; Gold ring x1 Uncommon [under 'Jewellery']; Fire rune x8 Uncommon [under 'Runes']; Mind rune x40 Rare [under 'Runes']; Water rune x8 Common [under 'Runes']; Air rune x18 Uncommon [under 'Runes']; Earth rune x8 Common [under 'Runes']; Coins x250 Common [under 'Other']; Fire talisman x1 Rare [under 'Other']; Water talisman x1 Uncommon [under 'Other']; Copper ore x1 Common [under 'Other']; Tin ore x2 Common [under 'Other']; Bronze bar x1 Common [under 'Other']; Leather x1 Uncommon [under 'Other']; Mind talisman x1 Uncommon [under 'Other']; Air talisman x1 Rare [under 'Other']; Feather x15 Common [under 'Other']; Fishing bait x80 Common [under 'Other']; Thread x65 Common [under 'Other']; Iron bar x1 Uncommon [under 'Other']; Earth talisman x1 Rare [under 'Other']; Clue scroll (medium) (m) x1 Very rare [under 'Other']"
 sources = ["wiki-dragith-nurn"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Mask part 5, Bronze mace, Bronze sq shield, Staff, Magic staff, Bronze med helm, Leather body, Staff of fire, Sling, Amulet of defence, Holy symbol, Amulet of magic, Gold amulet, Gold ring, Fire rune, Mind rune, Water rune, Air rune, Earth rune, Coins, Fire talisman, Water talisman, Copper ore, Tin ore, Bronze bar, Leather, Mind talisman, Air talisman, Feather, Fishing bait, Thread, Iron bar, Earth talisman, Clue scroll (medium)"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Mask part 5, Bronze mace, Bronze chainbody, Bronze sq shield, Leather cowl, Staff, Magic staff, Staff of air, Shortbow, Bronze med helm, Leather boots, Leather body, Staff of fire, Sling, Bronze arrow, Amulet of defence, Unholy symbol [[Members, Holy symbol, Amulet of magic, Gold necklace, Gold amulet, Gold ring, Fire rune, Mind rune, Water rune, Air rune, Earth rune, Coins, Fire talisman, Water talisman, Copper ore, Tin ore, Bronze bar, Leather, Mind talisman, Air talisman, Feather, Fishing bait, Thread"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -220,20 +213,18 @@ status = "settled"
 id = "lumbcat_dragith_nurn-op2"
 element = "npc:lumbcat_dragith_nurn"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dragith-nurn"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_dragith_nurn"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_dragith_nurn_specific-op2"
 element = "npc:lumbcat_dragith_nurn_specific"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-dragith-nurn"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_dragith_nurn_specific"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

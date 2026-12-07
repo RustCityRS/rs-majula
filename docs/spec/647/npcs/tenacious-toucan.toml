@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Tenacious toucan: 70"
+claim = "2011 wiki Infobox Monster 'level' for Tenacious toucan: 70"
 sources = ["wiki-tenacious-toucan"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -135,7 +128,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Tenacious toucan: Potato seed x1-4 ; Onion seed x1-3 ; Sweetcorn seed x1 ; Strawberry seed x1 ; Orange x1 ; Raw karambwan x1 ; Papaya fruit x1 ; Watermelon slice x1 ; Feather x10 ; Yew logs x1 ; Vial of water x1 ; Trading sticks x12-18 ; Clue scroll (hard) x1 ; Left arm x1 Uncommon; Right arm x1 Uncommon; Left leg x1 Uncommon; Right leg x1 Uncommon; Foot x1 Uncommon; Torso (Back to my Roots) x1 Uncommon"
+claim = "The 2011 wiki Drops section for Tenacious toucan has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Potato seed x1-4 (no rarity given) [under 'Seeds']; Onion seed x1-3 (no rarity given) [under 'Seeds']; Sweetcorn seed x1 (no rarity given) [under 'Seeds']; Strawberry seed x1 (no rarity given) [under 'Seeds']; Orange x1 (no rarity given) [under 'Food']; Raw karambwan x1 (no rarity given) [under 'Food']; Papaya fruit x1 (no rarity given) [under 'Food']; Watermelon slice x1 (no rarity given) [under 'Food']; Feather x10 (no rarity given) [under 'Other']; Yew logs x1 (no rarity given) [under 'Other']; Vial of water x1 (no rarity given) [under 'Other']; Trading sticks x12-18 (no rarity given) [under 'Other']; Clue scroll (hard) x1 (no rarity given) [under 'Other']; Left arm x1 Uncommon [under 'Returning Clarence']; Right arm x1 Uncommon [under 'Returning Clarence']; Left leg x1 Uncommon [under 'Returning Clarence']; Right leg x1 Uncommon [under 'Returning Clarence']; Foot x1 Uncommon [under 'Returning Clarence']; Torso (Back to my Roots) x1 Uncommon [under 'Returning Clarence']"
 sources = ["wiki-tenacious-toucan"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -169,9 +162,8 @@ status = "settled"
 id = "roots_bird_toucan-op2"
 element = "npc:roots_bird_toucan"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tenacious-toucan"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-roots_bird_toucan"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,96 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "f4fd6388c6"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 7 '|LP = 10'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "beb9b3b9fd"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "6d204c46d6"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "0f76561e72"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7d5104d07d"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "9c14f6a80a"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 14 '|max hit = 0'. The max hit formula in [proc,npc_melee_maxhit] was not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "9949ab24c0"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 16 '|examine = A subject of Miscellania.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "0072955d69"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 8 '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4d36674e97"
+result = "ok"
+detail = "wiki Einar revid 530450 (2011-05-18, before build 2011-05-23): infobox line 9 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "c7c03a7a2e"
+result = "ok"
+detail = "wiki Einar revid 530450, dated 2011-05-18 (before build 2011-05-23). Infobox line 15: '|always drops = [[Bones]]'. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "368bb2d19c"
+result = "ok"
+detail = "Wiki Einar revid 530450 (2011-05-18, before build 2011-05-23), infobox line 6: '|level = None'. The same page's prose (line 18 'He has a combat level of two'; line 25 'now has a combat level of two') describes combat level, not the infobox 'level' field, so it does not change this check. Status stays single-source per the spec."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_man_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc:47060-47064, block [misc_man_2] has op2=Attack (op1=Talk-to). Wiki 'Game controls' revid 533770, 2011-04-29 (before build 2011-05-23), Mouse controls > Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki line is the default primary-click action, not an op-slot list, and it adds 'usually of a higher level', which the claim does not mention."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "144d806cd4"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 7: |LP = 520"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "53f359fccc"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 12: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "aa9e897282"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 13: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "1f5dcaf556"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 14: |immune to poison = Yes. The line shown in the lines list (line 10, |vannaka = Yes) is a different field and does not settle the claim; the full text does. Implementation gap noted by the generator is not part of this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "742df0aa16"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 15: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "83cc2f1beb"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 16: |max hit = 53 (approx). Only the wiki value is checked here; the formula comparison is out of scope for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "2c73737f26"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 17: |weakness = Stab"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2e108e1617"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 19: |examine = On wall: That white dot looks like an eye! <br>Off wall: A strange mole-like being. The only difference from the claim is the <br> markup between the two sentences."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b055aacaf6"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 8: |slaylvl = 39"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "60d47a373b"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 11: '|members = Yes'. Date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "69de34ccff"
+result = "ok"
+detail = "wiki Molanisk revid 543800 (2011-05-18), wikitext line 18: '|always drops = [[Bones]]'. Date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "7a7a012e91"
+result = "ok"
+detail = "Wiki Molanisk revid 543800 (dated 2011-05-18 in the spec source record, before build 2011-05-23) Infobox Monster has '|level = 51'. The raw dump carries no timestamp, so the date comes from the spec record."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "molanisk-void"
+claim_hash = "04e0195457"
+result = "ok"
+detail = "Void data/area/misthalin/dorgesh_kaan/dorgesh_kaan.npcs.toml, block [molanisk] at line 401: line 409 'max_hit_melee = 50'; line 413 'drop_table = \"molanisk\"'. Later code source, not a 2011 fact; the code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "molanisk-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29), Mouse controls > Primary button, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:145753-145755 [molanisk]: op2=Attack. Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "b6dc8fec46"
+result = "ok"
+detail = "wiki-molanisk (revid 543800, 2011-05-18), full text, Drops section in page order: ===100%=== Bones 1 Always; ===Runes=== Earth 1-20 Common, Water 1-13 Common, Mud 1-14 Uncommon, Cosmic 1-7 (Rarity blank), Nature 1-5 (blank), Death 50 (blank); ===Weapons=== Rune javelin 5 Rare, Dragon spear 1 Rare; ===Herbs=== Grimy guam Common, marrentill Common, ranarr Uncommon, tarromin blank, harralander blank, irit blank, wergali Uncommon, kwuarm blank, lantadyme blank, dwarf weed blank, cadantine Rare, avantoe Rare; ===Other=== Swamp weed 1-8 Common, Wergali seed 1 Uncommon, Coins 1-300 blank, Uncut sapphire Uncommon, Uncut emerald blank, Uncut ruby blank, Uncut diamond Rare, Nature talisman Rare, Loop half of a key Rare, Tooth half of a key Rare, Mole claw Rare, Clue scroll (easy) Rare, Shield left half Very rare, Rare drop table Varies Rare. Every row, quantity, rarity and section matches the claim. The claim's notes about place/level limits were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"

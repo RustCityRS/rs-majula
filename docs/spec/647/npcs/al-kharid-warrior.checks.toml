@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7e21e3e88d"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 7: '|LP = 190'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "9f7073dd4e"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 10: '|aggressive = No (if you attack one, the others will attack as well)'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "150b4e8cd2"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 11: '|poisonous = No'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "4095f8e72c"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 12: '|immune to poison = No'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "11a60cfcc5"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 13: '|attack style = [[Melee]]'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "5a4a8aa1bc"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 14: '|max hit = 30 (approx)'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "0a5f86dc93"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 15: '|weakness = Crush'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d076eed6ee"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 17: '|examine = Part of Al Kharid's elite fighting force.'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "69bc54a6a3"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), infobox line 8: '|slaylvl = No'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "5d32dce8aa"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), line 9: '|members = No'. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "b9ab69f1ef"
+result = "ok"
+detail = "wiki Al-Kharid warrior revid 518466 (2011-05-18), line 16: '|always drops = [[Bones]]'. Also line 37: 'DropsLine|Name=Bones|Quantity=1|Rarity=Always'. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "52034615ba"
+result = "ok"
+detail = "Wiki Al-Kharid warrior revid 518466 (2011-05-18, before build 2011-05-23) line 6: '|level = 9'. Single source; the spec's request for a second dated source is not needed for this result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "al_kharid_warrior-void"
+claim_hash = "c646d3658a"
+result = "ok"
+detail = "Void ~/src/void/data/area/kharidian_desert/al_kharid/al_kharid.npcs.toml [al_kharid_warrior] (lines 107-119): max_hit_melee = 20 (line 114); drop_table = 'citizen' (line 117). Void is later code (634), judged on what the code says only. The 'human' drop_table at line 126 belongs to [man_al_kharid], not this npc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "al_kharid_warrior-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, [al_kharid_warrior] block: op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Primary button section: 'On a character that can be attacked, usually of a higher level: Attack.' Both sources are dated before the 2011-05-23 build. Handler and approach references were not checked; the claim does not depend on them."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-al_kharid_warrior"
+claim_hash = "1e04253ffa"
+result = "ok"
+detail = "Wiki Al-Kharid warrior revid 518466 (2011-05-18), full wikitext lines 34-84. All 31 rows match name, quantity, rarity and section: 100% drops (Bones 1 Always, line 37); Runes (Mind 9, Fire 6, Earth 4 Common; Chaos 2 Rare; Law 1 Very rare, lines 42-46); Weapons and armour (Iron med helm 1 Uncommon, Bronze med helm 1 Common, Iron dagger 1 Uncommon, Bronze arrow 7 Common, Bronze bolts 1-10 Uncommon, Staff of air 1 Uncommon, Sling 1 Uncommon, lines 51-57); Herbs (11 Grimy herbs 1 Uncommon, lines 62-72, with the page note at line 74 that herb drops are members only); Other drops (Coins 3-25 Common, Copper ore 1 Uncommon, Cabbage 1 Uncommon, Fishing bait 1 Common, Clue scroll (easy) 1 Rare with note (m), Earth talisman with empty rarity, lines 78-83). The claim's parenthetical about page notes covers the members-only note."
+checked = "2026-12-07"
+by = "haiku-5.5"

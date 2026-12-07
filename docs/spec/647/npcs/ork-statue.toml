@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ork statue: 63"
+claim = "2011 wiki Infobox Monster 'level' for Ork statue: 63"
 sources = ["wiki-ork-statue"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -167,7 +160,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Ork statue: Iron mace x1 Common; Granite mace x1 Uncommon; Mithril mace x1 Common; Adamant mace x1 Common; Rune battleaxe x1 Rare; Rune spear x1 Rare; Adamant javelin x20 Rare; Rune javelin x5 Rare; Staff of earth x1 Uncommon; Earth battlestaff x1 Uncommon; Mystic earth staff x1 Rare; Rune 2h sword x1 Rare; Rune sq shield x1 Rare; Rune kiteshield x1 Very rare; Dragon med helm x1 Very rare; Adamantite ore x1-5 Varies; Iron ore x3 Common; Bronze bar x1 Common; Silver ore x2-5 Common; Mithril ore x2 Common; Coal x5 Common; Rune bar x1 (unnoted),2 (noted) Very rare; Earth talisman x1 Common; Nature talisman x1 Rare; Dust rune x10-50 Common; Earth rune x10-50 Common; Law rune x45 Rare; Law talisman x1 Rare; Nature rune x67 Rare; Uncut sapphire x1 Common; Uncut emerald x1 Common; Uncut ruby x1 Common; Uncut diamond x1 Common; Sapphire x1 Common; Emerald x1 Common; Ruby x1 Common; Diamond x1 Common; Dragonstone x1 Very rare; Coins x100, 1,000 Common; Rune arrow x42 ; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Coins x3,000 Rare; shield left half x1 very rare"
+claim = "The 2011 wiki Drops section for Ork statue has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Iron mace x1 Common [under 'Weapons and armour']; Granite mace x1 Uncommon [under 'Weapons and armour']; Mithril mace x1 Common [under 'Weapons and armour']; Adamant mace x1 Common [under 'Weapons and armour']; Rune battleaxe x1 Rare [under 'Weapons and armour']; Rune spear x1 Rare [under 'Weapons and armour']; Adamant javelin x20 Rare [under 'Weapons and armour']; Rune javelin x5 Rare [under 'Weapons and armour']; Staff of earth x1 Uncommon [under 'Weapons and armour']; Earth battlestaff x1 Uncommon [under 'Weapons and armour']; Mystic earth staff x1 Rare [under 'Weapons and armour']; Rune 2h sword x1 Rare [under 'Weapons and armour']; Rune sq shield x1 Rare [under 'Weapons and armour']; Rune kiteshield x1 Very rare [under 'Weapons and armour']; Dragon med helm x1 Very rare [under 'Weapons and armour']; Adamantite ore x1-5 Varies [under 'Ore and bars']; Iron ore x3 Common [under 'Ore and bars']; Bronze bar x1 Common [under 'Ore and bars']; Silver ore x2-5 Common [under 'Ore and bars']; Mithril ore x2 Common [under 'Ore and bars']; Coal x5 Common [under 'Ore and bars']; Rune bar x1 (unnoted),2 (noted) Very rare [under 'Ore and bars']; Earth talisman x1 Common [under 'Runes and Talismans']; Nature talisman x1 Rare [under 'Runes and Talismans']; Dust rune x10-50 Common [under 'Runes and Talismans']; Earth rune x10-50 Common [under 'Runes and Talismans']; Law rune x45 Rare [under 'Runes and Talismans']; Law talisman x1 Rare [under 'Runes and Talismans']; Nature rune x67 Rare [under 'Runes and Talismans']; Uncut sapphire x1 Common [under 'Gems']; Uncut emerald x1 Common [under 'Gems']; Uncut ruby x1 Common [under 'Gems']; Uncut diamond x1 Common [under 'Gems']; Sapphire x1 Common [under 'Gems']; Emerald x1 Common [under 'Gems']; Ruby x1 Common [under 'Gems']; Diamond x1 Common [under 'Gems']; Dragonstone x1 Very rare [under 'Gems']; Coins x100, 1,000 Common [under 'Other drops']; Rune arrow x42 (no rarity given) [under 'Other drops']; Loop half of a key x1 Rare [under 'Other drops']; Tooth half of a key x1 Rare [under 'Other drops']; Coins x3,000 Rare [under 'Other drops']; Court summons x1 Very rare [under 'Other drops']; shield left half x1 very rare [under 'Other drops']"
 sources = ["wiki-ork-statue"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -201,9 +194,8 @@ status = "settled"
 id = "chosen_ork_statue-op2"
 element = "npc:chosen_ork_statue"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ork-statue"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-chosen_ork_statue"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,143 @@
+[[checks]]
+fact = "mort_afflicted_woman-lp-conflict"
+claim_hash = "978d30298a"
+result = "unresolved"
+detail = "cache npc:mort_afflicted_woman line 42546 hitpoints=280. wiki-afflicted revid 518161 (2011-05-18) line 7 |LP = 260/300 (page-level, no per-variant mapping). The wiki's two values match the cache's mort_afflicted_man (300) and mort_afflicted_man2 (260), and no source gives 280 for the woman on the wiki side. Only the cache has a per-npc value for woman, and no dated 2011 source settles it beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mort_afflicted_woman2-lp-conflict"
+claim_hash = "6cccfa0964"
+result = "unresolved"
+detail = "cache npc:mort_afflicted_woman2 line 42722 hitpoints=240. wiki-afflicted revid 518161 (2011-05-18) line 7 |LP = 260/300 (page-level, no per-variant mapping). The wiki's values match the cache's mort_afflicted_man (300) and mort_afflicted_man2 (260) and not woman2 (240). No dated 2011 source settles woman2's value beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2559b9d5ee"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 7: |LP = 260/300"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "460bd303dc"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 11: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "80a897d222"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "5cb2986925"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 13: |immune to poison = Yes. Note from the spec still applies: the cache has no poison-immunity param, so this is a wiki-only value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a2c2282c24"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 14: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3f6c8b1ead"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 15: |weakness = Slash Attacks"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fa0a55cf39"
+result = "ok"
+detail = "wiki-afflicted revid 518161 (2011-05-18) line 17: |examine = A local villager of Mort'ton."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "898d7eb12d"
+result = "ok"
+detail = "wiki Afflicted revid 518161 (2011-05-18), Infobox Monster line 8: '|slaylvl = Not Assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "56acb07bc4"
+result = "ok"
+detail = "wiki Afflicted revid 518161 (2011-05-18), Infobox Monster line 10: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "88fc001db7"
+result = "ok"
+detail = "wiki Afflicted revid 518161 (2011-05-18), Infobox Monster line 16: '|always drops = Bones'. The 100% drops table (line 34) also lists Bones x1 Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "1d09faca20"
+result = "ok"
+detail = "Wiki Afflicted revid 518161 (2011-05-18, before build 2011-05-23) Infobox Monster line 6: '|level = 30-37'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mort_afflicted_man-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:mort_afflicted_man (content/647/scripts/_unpack/all.npc:42450-42454) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mort_afflicted_woman-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:mort_afflicted_woman (all.npc:42509-42513) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mort_afflicted_man2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:mort_afflicted_man2 (all.npc:42622-42626) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mort_afflicted_woman2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:mort_afflicted_woman2 (all.npc:42683-42687) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) lists 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "a91b2b0e77"
+result = "ok"
+detail = "Wiki Afflicted revid 518161 (2011-05-18) Drops section matches all 27 rows in page order: 100% drops Bones 1 Always; Armour and Weapons Bronze med helm 1, Iron dagger 1, Bronze arrow 7, Bronze bolts 5-11, Sling 1 (all Uncommon); Runes and Talismans Mind rune 9, Fire rune 6, Chaos rune 2, Earth rune 4, Earth talisman 1 (all Uncommon); Herbs Grimy guam, marrentill, tarromin, harralander, ranarr, irit, avantoe, kwuarm, cadantine, lantadyme 1 each (Rare), Grimy dwarf weed 1 (Uncommon); Other Coins 10-30 Very common, Cabbage 1 Uncommon, Copper ore 1 Uncommon, Fishing bait 10-30 Rare, Clue scroll (easy) 1 Rare. Page's Trivia says Afflicted drops are the same as Men or Women; that is not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

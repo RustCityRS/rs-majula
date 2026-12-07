@@ -1,0 +1,120 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2cd6846901"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 7: |LP = 630, 720. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a8c0a0ac84"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 13: |aggressive = Yes. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3c9a24109d"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 14: |poisonous = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "699c08c23a"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 15: |immune to poison = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b312b4520e"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 16: |attack style = Melee. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8015d0ff2e"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 17: |max hit = 60 (approx) (level 63), 88 (level 89). Matches the claim exactly. Max-hit formula output is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "029e444859"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 18: |weakness = Stab. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "fdc2223636"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 21: |examine = Never smile at a... Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "e37f9d638f"
+result = "ok"
+detail = "wiki Crocodile revid 527041, 2011-05-18 (before build 2011-05-23). Infobox line 10: |slaylvl = 10. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7c26d26d3f"
+result = "ok"
+detail = "wiki Crocodile revid 527041 (2011-05-18, before build 2011-05-23), line 12: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "55890a987b"
+result = "ok"
+detail = "wiki Crocodile revid 527041 (2011-05-18), line 19: '|always drops = Bones, Big Bones'. Line 28 prose says the level 89 crocodiles 'drop big bones'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f8c970c839"
+result = "ok"
+detail = "wiki Crocodile revid 527041 (2011-05-18, before build 2011-05-23), line 6: '|level = 63, 89'. Same value repeated in the same revid at line 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "crocodile-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:60697 ([crocodile]) has op2=Attack; all.npc:166577 ([crocodile_6779]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crocodile_6779-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:166577 ([crocodile_6779]) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "835dc7b789"
+result = "ok"
+detail = "Wiki Crocodile revid 527041 (2011-05-18), Drops section: line 50 {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} under 'Level 63 crocodiles'; line 55 Big bones Quantity=1 Rarity=Always under '===Level 89 crocodiles==='; line 56 Long bone Quantity=1 Rarity= (empty); line 57 Curved bone Quantity=1 Rarity= (empty). Rows and order match the claim. Revid is dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

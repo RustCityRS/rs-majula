@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "63aec9c7e8"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 7 '|LP = 470'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "e6e095fc8b"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 13 '|aggressive = Yes'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "64643cd86f"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 14 '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "51a90c0209"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 15 '|immune to poison = No' (the wikitext lines shown in the summary were for 'slay = No' and did not settle it; the full text does)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9411c6b31d"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 16 '|attack style = Melee'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "41cfc49cf5"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 17 '|max hit = 50 (approx)'. Our computed max hit (npc_melee_maxhit) was not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "378175326d"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 18 '|Weakness = slash attacks'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "750bd09e52"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 21 '|examine = Guard's prisoners for the black knights.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "cf19785792"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20: infobox line 10 '|slaylvl = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "a687e421de"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20, line 12: '|members = Yes' (Infobox Monster). Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f1620f3f99"
+result = "ok"
+detail = "wiki Jailer revid 538585, 2011-05-20, line 19: '|always drops = [[Bones]], [[jail key]]'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "802bad8005"
+result = "ok"
+detail = "Wiki Jailer revid 538585 (2011-05-20, before the 2011-05-23 build), raw wikitext line 6: '|level = 47' inside {{Infobox Monster}}."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jailer-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc [jailer] (npc 201) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), Mouse controls > Primary button, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Revid predates build 2011-05-23. Not checked: the combat-style and combat-message parts noted as unclaimed."
+checked = "2026-12-07"
+by = "haiku-5.5"

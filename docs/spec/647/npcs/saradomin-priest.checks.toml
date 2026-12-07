@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a84fea1bf6"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 7: '|LP = 900'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "8d7fbad33c"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 10: '|aggressive = Yes (Unless Saradomin items are equipped)'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a814288c20"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 11: '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2c7337c76c"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 14: '|immune to poison = No' (not in the shown best-match lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "f76efae345"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 12: '|attack style = [[Magic]]'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "8ccb2a3d19"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 15: '|max hit = 200 (approx)'. The claim is the wiki value only; the generator's note says our computed max hit is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "7c847db79d"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 13: '|attack speed = 6'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "aae5a6e198"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 17: '|examine = A holy man wearing ancient clothing.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "be896679e4"
+result = "ok"
+detail = "wiki Saradomin priest revid 552307, 2011-05-16, full text line 8: '|slaylvl = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "81f3409513"
+result = "ok"
+detail = "wiki Saradomin priest, revid 552307 (2011-05-16), wikitext line 9: |members = Yes. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "33aa18605a"
+result = "ok"
+detail = "wiki Saradomin priest, revid 552307 (2011-05-16), wikitext line 16: |always drops = [[Bones]]. Source date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "bbb63961c5"
+result = "ok"
+detail = "wiki Saradomin priest, revid 552307, dated 2011-05-16 (before build 2011-05-23, not source-late). Full text Infobox Monster line 6: |level = 113."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "godwars_ancient_saradomin_wizard-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:156433 gives [godwars_ancient_saradomin_wizard] op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build date) Primary button section, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki lists Attack as the default primary-click action for that character type, which matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "070311ee3f"
+result = "ok"
+detail = "Wiki Saradomin priest revid 552307 (2011-05-16, before build date). Raw wikitext: line 23 '===100% drops===' contains line 25 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}' (table closed at line 26). Line 28 '====Others====' is a subheading of 100% drops, and contains line 30 'Clue scroll (hard)' Quantity=1 Rarity=Rare and line 31 'Frozen key piece (saradomin)' Quantity=1 Rarity=Uncommon. Rows are in the claimed page order. No note on the page limits these rows by place, level or quest."
+checked = "2026-12-07"
+by = "haiku-5.5"

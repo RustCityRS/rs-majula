@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Ivory Gromblod (cursed): 108"
+claim = "2011 wiki Infobox Monster 'level' for Ivory Gromblod (cursed): 108"
 sources = ["wiki-ivory-gromblod-cursed"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -154,7 +147,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Ivory Gromblod (cursed): Bones x1 Always; Dragon dagger x1 Common; Dragon longsword x1 Common; Rune dagger x1 ; Rune longsword x1 ; Snapdragon seed x1 Common; Irit seed x ; Ranarr seed x ; Sweetcorn seed x3 ; Strawberry seed x3 ; Watermelon seed x3 ; Death rune x4 ; Mud rune x6 Common; Cosmic rune x6 ; Cosmic talisman x1 ; Earth talisman x1 ; Sapphire x1 (noted) ; Emerald x1 (noted) ; Ruby x1 (noted) ; Adamantite ore x1 ; Silver ore x5 (noted) ; Pure essence x10 (noted) ; Diamond x1 (noted) Rare; Dragonstone x1 (noted) Rare; Coins x2,000 ; Magic essence potion (1) x1 ; Molten glass x2 (noted) ; Chocolate bar x12 (noted) ; Clue scroll (medium) x1 Rare"
+claim = "The 2011 wiki Drops section for Ivory Gromblod (cursed) has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Dragon dagger x1 Common [under 'Weapons']; Dragon longsword x1 Common [under 'Weapons']; Rune dagger x1 (no rarity given) [under 'Weapons']; Rune longsword x1 (no rarity given) [under 'Weapons']; Snapdragon seed x1 Common [under 'Seeds']; Irit seed x (no rarity given) [under 'Seeds']; Ranarr seed x (no rarity given) [under 'Seeds']; Sweetcorn seed x3 (no rarity given) [under 'Seeds']; Strawberry seed x3 (no rarity given) [under 'Seeds']; Watermelon seed x3 (no rarity given) [under 'Seeds']; Death rune x4 (no rarity given) [under 'Runes/Talismans']; Mud rune x6 Common [under 'Runes/Talismans']; Cosmic rune x6 (no rarity given) [under 'Runes/Talismans']; Cosmic talisman x1 (no rarity given) [under 'Runes/Talismans']; Earth talisman x1 (no rarity given) [under 'Runes/Talismans']; Sapphire x1 (noted) (no rarity given) [under 'Gems/Ores']; Emerald x1 (noted) (no rarity given) [under 'Gems/Ores']; Ruby x1 (noted) (no rarity given) [under 'Gems/Ores']; Adamantite ore x1 (no rarity given) [under 'Gems/Ores']; Silver ore x5 (noted) (no rarity given) [under 'Gems/Ores']; Pure essence x10 (noted) (no rarity given) [under 'Gems/Ores']; Diamond x1 (noted) Rare [under 'Gems/Ores']; Dragonstone x1 (noted) Rare [under 'Gems/Ores']; Coins x2,000 (no rarity given) [under 'Other']; Magic essence potion (1) x1 (no rarity given) [under 'Other']; Molten glass x2 (noted) (no rarity given) [under 'Other']; Chocolate bar x12 (noted) (no rarity given) [under 'Other']; Clue scroll (medium) x1 Rare [under 'Other']. The Charms rows are the template {{Charm:Ivory Gromblod (cursed)}}, not expanded on the page, so not listed"
 sources = ["wiki-ivory-gromblod-cursed"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -188,9 +181,8 @@ status = "settled"
 id = "ft3_tooth_gromblod_enemy-op2"
 element = "npc:ft3_tooth_gromblod_enemy"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-ivory-gromblod-cursed"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-ft3_tooth_gromblod_enemy"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

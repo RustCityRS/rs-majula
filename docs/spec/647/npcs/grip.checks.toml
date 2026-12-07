@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4c395de91b"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 7: |LP = 250"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "f6097b240e"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 10: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "877395f51d"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 11: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "eeb6c06ea0"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 12: |immune to poison = No. The shown lines did not include this field, so I opened the full text to find it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "339a3a1655"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 13: |attack style = [[Melee]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d75bb6c195"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 14: |max hit = Cannot attack. The max hit formula is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1d89fe9c1f"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 15: |weakness = [[Ranged]], [[magic]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3d17ad5e91"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 17: |examine = Looks like he's been in the wars."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c00f99ca10"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), full text line 8: |slaylvl = no"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "ad1c31cf6c"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), line 9 of the infobox: '|members = Yes'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "e3bcd93815"
+result = "ok"
+detail = "wiki Grip revid 535739 (2011-05-18), infobox line 16: '|always drops = [[Bones]]'. Text line 26: 'Keys and bones are the only drop from Grip.' Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5adef8e6f6"
+result = "ok"
+detail = "Wiki Grip revid 535739 (2011-05-18), wikitext line 6: '|level = 22'. Date is before build 2011-05-23. Single source, so the entry stays under the needs-a-second-source rule."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "grip-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:grip (content/647/scripts/_unpack/all.npc:26294-26297) has op1=Talk-to and op2=Attack, so the Attack option exists. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) says under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' That matches the claim. The wiki full text has no timestamp, so the 2011-04-29 date is taken from grip.toml."
+checked = "2026-12-07"
+by = "haiku-5.5"

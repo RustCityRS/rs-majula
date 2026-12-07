@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-misc_farmer"
 kind = "cache"
 ref = "npc:misc_farmer"
@@ -83,7 +76,7 @@ ref = "npc:rabbit_npc_farmer03"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Farmer: 7"
+claim = "2011 wiki Infobox Monster 'level' for Farmer: 7"
 sources = ["wiki-farmer"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -204,7 +197,7 @@ sources = []
 [[facts]]
 id = "drops-farmer1"
 section = "drops"
-claim = "2011 wiki drop list for Farmer: Bones x1 Always; Gardening boots x1 Rare; Rake x1 Unknown; Secateurs x1 Unknown; Watering can x1 Rare; Cabbage seed xUnknown Unknown; Strawberry seed xUnknown Common; Potato seed xUnknown Unknown; Tomato seed xUnknown Unknown; Watermelon seed xUnknown Unknown; Evil turnip seed xUnknown Unknown; Cabbage x1 Unknown; Fishing bait x1 Unknown; Chaos rune x2 Unknown; Air rune xUnknown Unknown; Fire rune x6 Unknown; Mind rune x9 Unknown; Earth talisman x1 Unknown; Bronze arrow x7 Unknown; Bronze bolts x3-12 Unknown; Bronze med helm x1 Unknown; Iron dagger x1 Unknown; Copper ore xUnknown Unknown; Grimy ranarr x1 Unknown; Sweetcorn seed xUnknown Unknown; Grimy kwuarm x1 Unknown; Grimy avantoe x1 Unknown; Grimy dwarf weed x1 Unknown; Onion seed xUnknown Unknown; Clue scroll (level 1) x Rare; Coins x3-15 "
+claim = "The 2011 wiki Drops section for Farmer has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Gardening boots x1 Rare [under 'Other drops']; Rake x1 Unknown [under 'Other drops']; Secateurs x1 Unknown [under 'Other drops']; Watering can x1 Rare [under 'Other drops']; Cabbage seed xUnknown Unknown [under 'Other drops']; Strawberry seed xUnknown Common [under 'Other drops']; Potato seed xUnknown Unknown [under 'Other drops']; Tomato seed xUnknown Unknown [under 'Other drops']; Watermelon seed xUnknown Unknown [under 'Other drops']; Evil turnip seed xUnknown Unknown [under 'Other drops']; Cabbage x1 Unknown [under 'Other drops']; Fishing bait x1 Unknown [under 'Other drops']; Chaos rune x2 Unknown [under 'Other drops']; Air rune xUnknown Unknown [under 'Other drops']; Fire rune x6 Unknown [under 'Other drops']; Mind rune x9 Unknown [under 'Other drops']; Earth talisman x1 Unknown [under 'Other drops']; Bronze arrow x7 Unknown [under 'Other drops']; Bronze bolts x3-12 Unknown [under 'Other drops']; Bronze med helm x1 Unknown [under 'Other drops']; Iron dagger x1 Unknown [under 'Other drops']; Copper ore xUnknown Unknown [under 'Other drops']; Grimy ranarr x1 Unknown [under 'Other drops']; Sweetcorn seed xUnknown Unknown [under 'Other drops']; Grimy kwuarm x1 Unknown [under 'Other drops']; Grimy avantoe x1 Unknown [under 'Other drops']; Grimy dwarf weed x1 Unknown [under 'Other drops']; Onion seed xUnknown Unknown [under 'Other drops']; Clue scroll (level 1) x Rare [under 'Other drops']; Coins x3-15 (no rarity given) [under 'Other drops']"
 sources = ["wiki-farmer"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/farmer.rs2:7"
@@ -398,42 +391,38 @@ status = "settled"
 id = "farmer1-op2"
 element = "npc:farmer1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-farmer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-farmer1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "farmer2-op2"
 element = "npc:farmer2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-farmer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-farmer2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "farmer3-op2"
 element = "npc:farmer3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-farmer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-farmer3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "farmer_farming_on_49_51-op2"
 element = "npc:farmer_farming_on_49_51"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-farmer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-farmer_farming_on_49_51"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

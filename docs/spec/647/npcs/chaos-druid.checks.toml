@@ -1,0 +1,167 @@
+[[checks]]
+fact = "chaos_druid-lp-conflict"
+claim_hash = "b0c2b4d768"
+result = "unresolved"
+detail = "cache content/647/scripts/_unpack/all.npc [chaos_druid] hitpoints=130 (line 6606; comment there says void-634 has 130). wiki revid 525119, 2011-05-21, infobox |LP = 200 (line 6). The two disagree and no other listed source settles it. Both are dated before build 2011-05-23, so neither is source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid_2-lp-conflict"
+claim_hash = "fa7c17c396"
+result = "unresolved"
+detail = "cache content/647/scripts/_unpack/all.npc [chaos_druid_2] hitpoints=130 (line 73520). wiki revid 525119, 2011-05-21, infobox |LP = 200 (line 6). The two disagree and no other listed source settles it. Both are dated before build 2011-05-23, so neither is source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid_3-lp-conflict"
+claim_hash = "ee15f5e677"
+result = "unresolved"
+detail = "cache content/647/scripts/_unpack/all.npc [chaos_druid_3] hitpoints=130 (line 172805). wiki revid 525119, 2011-05-21, infobox |LP = 200 (line 6). The two disagree and no other listed source settles it. Both are dated before build 2011-05-23, so neither is source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a64a9f3bae"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 6: |LP = 200. Dated before build 2011-05-23. The cache value (130) conflicts with this and is covered by the conflict entries above."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a42f64ff22"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 9: |aggressive = No (Except in Edgeville Dungeon). Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "117c2da0b9"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 10: |poisonous = No. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "db4dcfbbc1"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 11: |immune to poison = No. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "a2f0e188b6"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 12: |attack style = Melee/ Magic(Weaken)<br>(Magic in Learning the Ropes). The <br> is a line break; the wording matches. Dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f9dd6e275f"
+result = "ok"
+detail = "wiki revid 525119, 2011-05-21, line 13: |max hit = 30 (approx). Dated before build 2011-05-23. This checks only the wiki text, not the strength formula in [proc,npc_melee_maxhit]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9a6fac8205"
+result = "ok"
+detail = "wiki Chaos druid revid 525119, 2011-05-21, line 14: '|weakness = Ranging in [[Learning the Ropes]]'. Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "2ad2ea4610"
+result = "ok"
+detail = "wiki Chaos druid revid 525119, 2011-05-21, line 16: '|examine = A crazy, evil druid.' Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "81a8573317"
+result = "ok"
+detail = "wiki Chaos druid revid 525119, 2011-05-21, line 7: '|slaylvl = Not assigned' . Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "85007bf4f1"
+result = "ok"
+detail = "wiki Chaos druid revid 525119, 2011-05-21, line 8: '|members = Yes (Except in the former tutorial [[Learning the Ropes]])'. Link markup is the only difference from the claim. Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ca54b65436"
+result = "ok"
+detail = "wiki Chaos druid revid 525119, 2011-05-21, line 15: '|always drops = [[Bones]]'. The 'Bones' drop is also in the 100% Drops table, line 53. Dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c983b65d21"
+result = "ok"
+detail = "Wiki Chaos druid revid 525119 (2011-05-21, before build 2011-05-23) line 5: '|level = 13' in the Infobox Monster."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid-void"
+claim_hash = "6e7f43cded"
+result = "ok"
+detail = "Void code, not a 2011 source, judged on code only. ~/src/void/data/entity/npc/humanoid/chaos_druid/chaos_druid.npcs.toml: line 1 [chaos_druid], line 3 'max_hit_melee = 20', line 13 'drop_table = \"chaos_druid\"' (both inside the [chaos_druid] block, before [chaos_druid_1] at line 17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-dump line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:6578 in [chaos_druid] is op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-dump line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:73493 in [chaos_druid_2] is op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chaos_druid_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-dump line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:172780 in [chaos_druid_3] is op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tutorial2_chaos_druid-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), wiki-dump line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:189470 in [tutorial2_chaos_druid] is op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-chaos_druid"
+claim_hash = "0ec22d3061"
+result = "ok"
+detail = "wiki Chaos druid revid 525119 (2011-05-21, before build 2011-05-23), wiki-dump lines 50-176. All 40 DropsLine rows match in name, quantity, rarity and page order: 100% Drops Bones x1 Always (line 53); Herbs 11 Grimy rows (lines 58-68); Runes 6 rows (lines 140-145); Gems 5 rows (lines 150-154); Other 17 rows (lines 159-175). The With/Without Macaw Familiar kill-count tables (lines 72-136) are statistics, not DropsLine rows, and the claim does not list them."
+checked = "2026-12-07"
+by = "haiku-5.5"

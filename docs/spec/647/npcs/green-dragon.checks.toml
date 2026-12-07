@@ -1,0 +1,210 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "a566d3c085"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Shown lines did not contain the value; full source line 12: '|LP = 750'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ada121405b"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 17: '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "00834d0dd2"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 18: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "43cedfb9ac"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 19: '|immune to poison = No'. Shown lines did not contain it; read from full source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "4e040b3d5f"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 21: '|attack style = Melee, Dragonfire'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "d61ed4976d"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 22: '|max hit = [[Melee]] - 85 [[Dragonfire]] - 500+'. Only the wiki value is checked here; our computed max hit is not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "c30540bcf2"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 23: '|weakness = [[Stab]], [[Ranged]], [[Magic]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "6751e81b64"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 20: '|attack speed = 6'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "bcd774e370"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18). Infobox line 25: '|examine = Must be related to [[Elvarg]].'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "8ae7369141"
+result = "ok"
+detail = "wiki Green dragon, revid 535470, 2011-05-18 (before build 2011-05-23), raw wikitext line 13: '|slaylvl = 1'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "42d731bf29"
+result = "ok"
+detail = "wiki Green dragon, revid 535470, 2011-05-18, raw wikitext line 16: '|members = Yes (F2P in Dungeoneering)'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ac08bedb85"
+result = "ok"
+detail = "wiki Green dragon, revid 535470, 2011-05-18, raw wikitext line 24: '|always drops = [[Dragon bones]] and [[Green dragonhide]]' (link markup stripped gives 'Dragon bones and Green dragonhide')."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "3f3258fc0d"
+result = "ok"
+detail = "wiki Green dragon, revid 535470, 2011-05-18, Locations section lines 42-48 match the stored claim: the safespot note (line 42); North of Goblin Village, level 12-14, 3 dragons (line 44); East of Bone Yard, level 19-24, 'Used to be the most popular spot', 23 dragons (line 45); SE of Lava Maze, level 34-38, 5 dragons (line 46); Chaos Tunnels, 3 in one cave and 4 in the other (line 47). The stored claim is cut off mid-word at 'somewhat i' (toml line 189), so only the text shown was checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "a0f5a79e3e"
+result = "ok"
+detail = "Wiki Green dragon revid 535470 (2011-05-18, before build 2011-05-23) line 11: '|level = 79'. Line 28 also says 'with a combat level of 79'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "green_dragon-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 says the primary button performs the default action. cache content/647/scripts/_unpack/all.npc:31411 [green_dragon], line 31416 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "green_dragon2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:120943 [green_dragon2], line 120948 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "green_dragon3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:120986 [green_dragon3], line 120991 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "green_dragon4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:121029 [green_dragon4], line 121034 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "green_dragon5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:121072 [green_dragon5], line 121077 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:233917 [rand_green_dragon_1], line 233919 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:233937 [rand_green_dragon_2], line 233939 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:233957 [rand_green_dragon_3], line 233959 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:233977 [rand_green_dragon_4], line 233979 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29): line 15 'On a character that can be attacked, usually of a higher level: Attack.'; line 12 primary button = default action. cache all.npc:233997 [rand_green_dragon_5], line 233999 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_green_dragon_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:234017-234019: [rand_green_dragon_6] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-green_dragon"
+claim_hash = "a9ff7264f6"
+result = "ok"
+detail = "wiki Green dragon revid 535470 (2011-05-18), full text wiki-535470.txt lines 52-131. All 56 rows match the claim: 100% drop (Dragon bones x1 Always, Green dragonhide x1 Always); Armour (7 rows, lines 59-65); Weapons (7 rows, lines 70-76); Runes/Talismans (Water rune x75 Common, Fire rune x37 Common, Nature rune x15, 30, 75 Common, Law rune x3 Common, Nature talisman x1 Rare, Cosmic talisman x1 Rare); Gems/Ores (5 rows, lines 95-99); Herbs (11 rows, lines 104-114); Other (Coins x11 - 440 Common, Bass x1 Common, Perfect green dragon scale x1 Common with Vannaka Slayer challenge note, Court summons x1 Very rare, Green dragon tail-bone x1 Uncommon with Fur 'n' Seek note, Dragon egg x1 Rare with 99 Summoning note, Starved ancient effigy x1 Very rare, Clue scroll (hard) x1 Rare, Loop half of a key / Tooth half of a key / Shield left half x1 Very rare, Rare drop table Varies Rare). Numbers checked: quantities 1, 3, 11, 15, 30, 37, 40-series 440, 75, 99 (Summoning), and the revid 535470 all appear in the source. Source date 2011-05-18 is before the 2011-05-23 build, so not source-late. Charm template rows are excluded as the claim states."
+checked = "2026-12-07"
+by = "haiku-5.5"

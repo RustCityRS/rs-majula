@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-lumbcat_tomb_wraith_torso_02"
 kind = "cache"
 ref = "npc:lumbcat_tomb_wraith_torso_02"
@@ -53,7 +46,7 @@ ref = "npc:lumbcat_tomb_wraith_torso_04"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Crawling corpse torso: 7"
+claim = "2011 wiki Infobox Monster 'level' for Crawling corpse torso: 7"
 sources = ["wiki-crawling-corpse-torso"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -174,7 +167,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Crawling corpse torso: Bones x1 Always; Air rune x10 Common; Mind rune x22 Common; Water rune x4 Common; Earth rune x4 Common; Fire rune x4 Common; Leather boots x1 Common; Leather body x1 Common; Leather gloves x1 Common; Leather cowl x1 Common; Bronze med helm x1 Common; Bronze chainbody x1 Common; Bronze sq shield x1 Common; Shortbow x1 Common; Magic staff x1 Common; Bronze arrow x20 Common; Staff x1 Common; Copper ore x1 Uncommon; Tin ore x1 Uncommon; Iron bar x1 Uncommon; Bronze bar x1 Uncommon; Coins x100 Common; Fishing bait x35 Common; Leather x1 Common; Gold amulet x1 Common; Gold necklace x1 Common; Thread x25 Uncommon; Mask part 2 x1 Rare"
+claim = "The 2011 wiki Drops section for Crawling corpse torso has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drops']; Air rune x10 Common [under 'Runes']; Mind rune x22 Common [under 'Runes']; Water rune x4 Common [under 'Runes']; Earth rune x4 Common [under 'Runes']; Fire rune x4 Common [under 'Runes']; Leather boots x1 Common [under 'Armour']; Leather body x1 Common [under 'Armour']; Leather gloves x1 Common [under 'Armour']; Leather cowl x1 Common [under 'Armour']; Bronze med helm x1 Common [under 'Armour']; Bronze chainbody x1 Common [under 'Armour']; Bronze sq shield x1 Common [under 'Armour']; Shortbow x1 Common [under 'Weapons']; Magic staff x1 Common [under 'Weapons']; Bronze arrow x20 Common [under 'Weapons']; Staff x1 Common [under 'Weapons']; Copper ore x1 Uncommon [under 'Ores/Bars']; Tin ore x1 Uncommon [under 'Ores/Bars']; Iron bar x1 Uncommon [under 'Ores/Bars']; Bronze bar x1 Uncommon [under 'Ores/Bars']; Coins x100 Common [under 'Other']; Fishing bait x35 Common [under 'Other']; Leather x1 Common [under 'Other']; Gold amulet x1 Common [under 'Other']; Gold necklace x1 Common [under 'Other']; Thread x25 Uncommon [under 'Other']; Mask part 2 x1 Rare [under 'Other']"
 sources = ["wiki-crawling-corpse-torso"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -274,42 +267,38 @@ status = "settled"
 id = "lumbcat_tomb_wraith_torso_01-op2"
 element = "npc:lumbcat_tomb_wraith_torso_01"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-crawling-corpse-torso"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_torso_01"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_torso_02-op2"
 element = "npc:lumbcat_tomb_wraith_torso_02"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-crawling-corpse-torso"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_torso_02"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_torso_03-op2"
 element = "npc:lumbcat_tomb_wraith_torso_03"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-crawling-corpse-torso"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_torso_03"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_torso_04-op2"
 element = "npc:lumbcat_tomb_wraith_torso_04"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-crawling-corpse-torso"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_tomb_wraith_torso_04"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Deadly red spider: 34"
+claim = "2011 wiki Infobox Monster 'level' for Deadly red spider: 34"
 sources = ["wiki-deadly-red-spider"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -200,7 +193,7 @@ sources = ["wiki-deadly-red-spider"]
 [[facts]]
 id = "deadly_red_spider-void"
 section = "combat"
-claim = "Void (634) npc 'deadly_red_spider': drop_table=deadly_red_spider"
+claim = "Void npc data for 'deadly_red_spider' (not a 2011 source): drop_table=deadly_red_spider"
 sources = ["void-deadly_red_spider"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -224,9 +217,8 @@ status = "settled"
 id = "deadly_red_spider-op2"
 element = "npc:deadly_red_spider"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-deadly-red-spider"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-deadly_red_spider"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

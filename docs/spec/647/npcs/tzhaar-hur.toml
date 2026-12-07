@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-tzhaar_hur4"
 kind = "cache"
 ref = "npc:tzhaar_hur4"
@@ -73,7 +66,7 @@ ref = "npc:dillo_tzhaar_hur_captive3"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for TzHaar-Hur: 74"
+claim = "2011 wiki Infobox Monster 'level' for TzHaar-Hur: 74"
 sources = ["wiki-tzhaar-hur"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -194,11 +187,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for TzHaar-Hur: Gold ore x1 ; Silver ore x1-2 ; Soft clay x3 ; Steel bar x1 ; Uncut sapphire x1 ; Uncut emerald x1 ; Uncut ruby x1 ; Uncut diamond x1 ; Onyx bolt tips x1 Rare; Tokkul xVaries Common; Obsidian charm x1 or 2 Common; Molten glass x2 ; Battlestaff x1 ; Hard leather x1 ; Leather x3 ; Wool x8 ; Flax x5-10 ; Pure essence x4-6 ; Lobster x1 ; Starved ancient effigy x1 Rare; Super attack (1) x1 ; Super strength (1) x1 "
+claim = "The 2011 wiki Drops section for TzHaar-Hur has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Gold ore x1 (no rarity given) [under 'Ores and Bars']; Silver ore (noted) x1-2 (no rarity given) [under 'Ores and Bars']; Soft clay (noted) x3 (no rarity given) [under 'Ores and Bars']; Steel bar x1 (no rarity given) [under 'Ores and Bars']; Uncut sapphire x1 (no rarity given) [under 'Gems and Gem products']; Uncut emerald x1 (no rarity given) [under 'Gems and Gem products']; Uncut ruby x1 (no rarity given) [under 'Gems and Gem products']; Uncut diamond x1 (no rarity given) [under 'Gems and Gem products']; Onyx bolt tips x1 Rare [under 'Gems and Gem products']; Tokkul xVaries Common [under 'Other']; Obsidian charm x1 or 2 Common [under 'Other']; Molten glass x2 (no rarity given) [under 'Other']; Battlestaff x1 (no rarity given) [under 'Other']; Hard leather (noted) x1 (no rarity given) [under 'Other']; Leather (noted) x3 (no rarity given) [under 'Other']; Wool (noted) x8 (no rarity given) [under 'Other']; Flax (noted) x5-10 (no rarity given) [under 'Other']; Pure essence (noted) x4-6 (no rarity given) [under 'Other']; Lobster x1 (no rarity given) [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Super attack (1) x1 (no rarity given) [under 'Other']; Super strength (1) x1 (no rarity given) [under 'Other']"
 sources = ["wiki-tzhaar-hur"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Gold ore, Silver ore, Soft clay, Steel bar, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Onyx bolt tips, Tokkul, Obsidian charm, Molten glass, Battlestaff, Hard leather, Leather, Wool, Flax, Pure essence, Lobster, Starved ancient effigy, Super attack (1), Super strength (1)"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Gold ore, Silver ore (noted), Soft clay (noted), Steel bar, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Onyx bolt tips, Tokkul, Obsidian charm, Molten glass, Battlestaff, Hard leather (noted), Leather (noted), Wool (noted), Flax (noted), Pure essence (noted), Lobster, Starved ancient effigy, Super attack (1), Super strength (1)"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -374,44 +367,40 @@ status = "settled"
 id = "tzhaar_hur3-op2"
 element = "npc:tzhaar_hur3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_hur3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_hur4-op2"
 element = "npc:tzhaar_hur4"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_hur4"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_hur5-op2"
 element = "npc:tzhaar_hur5"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_hur5"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_hur6-op2"
 element = "npc:tzhaar_hur6"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_hur6"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -442,11 +431,10 @@ sources = []
 id = "dillo_tzhaar_hur_captive1-op2"
 element = "npc:dillo_tzhaar_hur_captive1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dillo_tzhaar_hur_captive1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -465,11 +453,10 @@ sources = []
 id = "dillo_tzhaar_hur_captive2-op2"
 element = "npc:dillo_tzhaar_hur_captive2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dillo_tzhaar_hur_captive2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -488,9 +475,8 @@ sources = []
 id = "dillo_tzhaar_hur_captive3-op2"
 element = "npc:dillo_tzhaar_hur_captive3"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-hur"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-dillo_tzhaar_hur_captive3"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

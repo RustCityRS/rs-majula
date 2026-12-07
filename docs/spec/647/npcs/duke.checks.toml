@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "c58e85a31e"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 8 '|LP = 1300'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "fb639b3f53"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 11 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c0201eb777"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 12 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "c902b812ba"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 13 '|immune to poison = Yes'. Wiki fact only; the IMPL GAP note (no poison-immunity param in npc cache, poison scripts do not check one) is not a source claim and is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b0abe63c20"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 14 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b585db4ae6"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 15 '|max hit = 140 (approx)'. Our computed max hit is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "06ea917fae"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 16 '|weakness = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b01871e385"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 18 '|examine = A large monkey wielding two scimitars.}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d0dbb1c524"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11): line 9 '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "9cab8a552d"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11), Infobox line 10: '|members = Yes'. Matches the claim. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5aa1c723bf"
+result = "ok"
+detail = "wiki Duke revid 529662 (2010-12-11), Infobox line 17: '|always drops = N/A'. Matches the claim. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f4f0540eaf"
+result = "ok"
+detail = "Wiki 'Duke' revid 529662 (2010-12-11, before build 2011-05-23), Infobox Monster line 7: '|level = 149'. Only one dated source, so the fact's own 'single' status (needs a second source) still stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_duke-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc lines 48755-48759, [mm_duke] op2=Attack (name=Duke, vislevel=149). Wiki 'Game controls' revid 533770, 2011-04-29 (before build 2011-05-23): primary-button list reads 'On a character that can be attacked, usually of a higher level: Attack.' Both match the claim's Attack option and its wiki description."
+checked = "2026-12-07"
+by = "haiku-5.5"

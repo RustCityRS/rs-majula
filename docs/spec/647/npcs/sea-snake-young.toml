@@ -28,17 +28,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Sea Snake Young: 90"
+claim = "2011 wiki Infobox Monster 'level' for Sea Snake Young: 90"
 sources = ["wiki-sea-snake-young"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -159,7 +152,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Sea Snake Young: Big bones x1 Always; Limpwurt seed x1 Uncommon; Wildblood seed x1 Common; Strawberry seed x1 Uncommon; Watermelon seed x1 Rare; Whiteberry seed x1 Uncommon; Belladonna seed x1 Uncommon; Poison ivy seed x1 Rare; Guam seed x1 Uncommon; Marrentill seed x1 Common; Tarromin seed x1 Uncommon; Harralander seed x1 Uncommon; Ranarr seed x1 Rare; Spirit weed seed x1 Uncommon; Toadflax seed x1 Uncommon; Irit seed x1 Uncommon; Avantoe seed x1 Rare; Kwuarm seed x1 Uncommon; Snapdragon seed x1 Very rare; Cadantine seed x1 Rare; Lantadyme seed x1 Very rare; Dwarf weed seed x1 Very rare; Torstol seed x1 Very rare; Grimy guam x1 Common; Grimy marrentill x1 Common; Grimy tarromin x1 Common; Grimy harralander x1 Uncommon; Grimy ranarr x1 Rare; Grimy irit x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy kwuarm x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Very rare; Grimy dwarf weed x1 Very rare; Mist rune xUnknown Common; Water rune x15 Uncommon; Chaos talisman x1-3 Very rare; Coins x24, 32, 44 Common; Casket x1 Rare; Fishing bait x50 Rare; Water orb x1 Uncommon; Seaweed x5 (un-noted) Uncommon; Edible seaweed x5 (un-noted) Uncommon; Raw lobster x1 Uncommon; Raw bass x2 Uncommon; Oyster pearl x2 Common; Adamant dart tip x2 Uncommon; Pearl bolt tips x1 Uncommon; Broad arrow x1,4 Uncommon; Clue scroll (medium) x1 Rare; Giant snake spine x1 Uncommon"
+claim = "The 2011 wiki Drops section for Sea Snake Young has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Always [under '100% drop']; Limpwurt seed x1 Uncommon [under 'Seeds']; Wildblood seed x1 Common [under 'Seeds']; Strawberry seed x1 Uncommon [under 'Seeds']; Watermelon seed x1 Rare [under 'Seeds']; Whiteberry seed x1 Uncommon [under 'Seeds']; Belladonna seed x1 Uncommon [under 'Seeds']; Poison ivy seed x1 Rare [under 'Seeds']; Guam seed x1 Uncommon [under 'Seeds']; Marrentill seed x1 Common [under 'Seeds']; Tarromin seed x1 Uncommon [under 'Seeds']; Harralander seed x1 Uncommon [under 'Seeds']; Ranarr seed x1 Rare [under 'Seeds']; Spirit weed seed x1 Uncommon [under 'Seeds']; Toadflax seed x1 Uncommon [under 'Seeds']; Irit seed x1 Uncommon [under 'Seeds']; Avantoe seed x1 Rare [under 'Seeds']; Kwuarm seed x1 Uncommon [under 'Seeds']; Snapdragon seed x1 Very rare [under 'Seeds']; Cadantine seed x1 Rare [under 'Seeds']; Lantadyme seed x1 Very rare [under 'Seeds']; Dwarf weed seed x1 Very rare [under 'Seeds']; Torstol seed x1 Very rare [under 'Seeds']; Grimy guam x1 Common [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy harralander x1 Uncommon [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Grimy irit x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Very rare [under 'Herbs']; Grimy dwarf weed x1 Very rare [under 'Herbs']; Mist rune xUnknown Common [under 'Runes and Talismans']; Water rune x15 Uncommon [under 'Runes and Talismans']; Chaos talisman x1-3 Very rare [under 'Runes and Talismans']; Coins x24, 32, 44 Common [under 'Other']; Casket x1 Rare [under 'Other']; Fishing bait x50 Rare [under 'Other']; Water orb x1 Uncommon [under 'Other']; Seaweed x5 (un-noted) Uncommon [under 'Other']; Edible seaweed x5 (un-noted) Uncommon [under 'Other']; Raw lobster x1 Uncommon [under 'Other']; Raw bass x2 Uncommon [under 'Other']; Oyster pearl x2 Common [under 'Other']; Adamant dart tip x2 Uncommon [under 'Other']; Pearl bolt tips x1 Uncommon [under 'Other']; Broad arrow x1,4 Uncommon [under 'Other']; Clue scroll (medium) x1 Rare [under 'Other']; Giant snake spine x1 Uncommon [under 'Other']"
 sources = ["wiki-sea-snake-young"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -193,9 +186,8 @@ status = "settled"
 id = "royal_sea_snake_medium-op2"
 element = "npc:royal_sea_snake_medium"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-sea-snake-young"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-royal_sea_snake_medium"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

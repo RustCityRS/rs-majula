@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "3fa52fa979"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 7: '|LP = 70'; line 21: 'has 70 lifepoints'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "60f83e4e83"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 11: '|aggressive = No'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1157679203"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 12: '|poisonous = No'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7360b09158"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 13 of full text: '|immune to poison = No'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7c6f949aa7"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 14: '|attack style = Melee'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0f82c2d055"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 15: '|max hit = 30 (approx) (melee)'. Matches the claim text. The computed value from [proc,npc_melee_maxhit] was not compared here. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "aee7ceeb82"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 16: '|weakness = [[Silverlight]]' (wikilink to Silverlight); line 21 and line 39 also name Silverlight as the weakness. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "c65b102b18"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 18: '|examine = An apocalyptic demon./A freshly summoned demon.' Exact match. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "d0807ecbc8"
+result = "ok"
+detail = "wiki Delrith revid 528118 (2011-05-18), line 8: '|slaylvl = Not assigned'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "13b7170290"
+result = "ok"
+detail = "wiki Delrith, revid 528118 (2011-05-18, before build 2011-05-23), Infobox Monster line 10: |members = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f1e978d5b9"
+result = "ok"
+detail = "wiki Delrith, revid 528118 (2011-05-18, before build 2011-05-23), Infobox Monster line 17: |always drops = Nothing"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "db94cd972d"
+result = "ok"
+detail = "Wiki Delrith revid 528118 (2011-05-18, before build 2011-05-23), line 6: '|level = 27' in Infobox Monster; line 21 prose: 'He has a combat level of 27'. Supported."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "delrith-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:delrith (content/647/scripts/_unpack/all.npc:29191-29194, block [delrith], comment '// 879') has op2=Attack, so the cache gives the npc an Attack option. Wiki Game controls revid 533770 (2011-04-29, before build date 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' (line 15 of wiki-533770.txt). Both parts of the claim are supported. The wiki line is a general example list, not specific to Delrith. Combat styles and combat messages are not checked, per the note."
+checked = "2026-12-07"
+by = "haiku-5.5"

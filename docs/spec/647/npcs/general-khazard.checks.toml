@@ -1,0 +1,128 @@
+[[checks]]
+fact = "general_khazard-lp-conflict"
+claim_hash = "43fbebffb2"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. c-general_khazard (content/647/scripts/_unpack/all.npc:142031, hitpoints=1700 in [general_khazard] at line 142006) gives 1700. wiki-general-khazard (General Khazard (monster), revid 533942, 2011-05-18, before build 2011-05-23, line 8: |LP = 9609) gives 9609. The c-general_khazard_7551/7552/7553 entries are different NPC variants, not general_khazard, so they do not settle it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "39cbf92696"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 8: |LP = 9609."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "203211a1bb"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "888cd7a4b8"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "9c0a48ddd9"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 14: |immune to poison = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "7bcdee6936"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 15: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b34d320935"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 16: |max hit = 92. The generator's note says our computed max hit is not compared here, so only the wiki value is checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "890819700e"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 17: |weakness = [[Ranged]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "0f3331963c"
+result = "ok"
+detail = "General Khazard (monster), revid 533942, 2011-05-18, line 19: |examine = He looks really nasty. Smells bad too."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "99bef6cc9f"
+result = "ok"
+detail = "wiki General Khazard (monster), revid 533942, 2011-05-18 (before build 2011-05-23). Infobox line 9: '|slaylvl = N/A'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "94f6bd664b"
+result = "ok"
+detail = "wiki General Khazard (monster), revid 533942, 2011-05-18 (before build 2011-05-23). Infobox line 11: '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "12d5e8b019"
+result = "ok"
+detail = "wiki General Khazard (monster), revid 533942, 2011-05-18 (before build 2011-05-23). Infobox line 18: '|always drops = Nothing'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "40721027e3"
+result = "ok"
+detail = "Wiki General Khazard (monster) revid 533942 (2011-05-18), Infobox Monster line 7: '|level = 112'. Cache all.npc [general_khazard_7552] line 181896 also has vislevel=112 (corroborating only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "general_khazard-void"
+claim_hash = "14e90cf53d"
+result = "ok"
+detail = "Void data/quest/members/fight_arena/fight_arena.npcs.toml line 22, under [general_khazard] (id = 7552): max_hit_melee = 90. Void is later code, so this confirms the code only and is not a 2011 source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "general_khazard_7552-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): line 15 of the raw wikitext reads '*On a character that can be attacked, usually of a higher level: Attack.' This is the Attack click on a character that can be attacked. cache all.npc:181890-181894 [general_khazard_7552]: op1=Talk-to, op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "general_khazard_7553-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23): line 15 of the raw wikitext reads '*On a character that can be attacked, usually of a higher level: Attack.' This is the Attack click on a character that can be attacked. cache all.npc:181906-181910 [general_khazard_7553]: op1=Talk-to, op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,392 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8ad4bd1b7a"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 7: |LP = Level 143: 1700. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "aff8e5bd64"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 11: |aggressive = Yes. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3f83443600"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 12: |poisonous = No. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "a3fc8aac1e"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 13: |immune to poison = No. The shown match lines (line 8 slaylvl = No) did not contain this field; the full text was read to confirm it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "0ba7bd292a"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 14: |attack style=Melee (crush). Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "c9261ce3f1"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 16: |max hit = 523 (level 143). Exact match. Formula comparison against [proc,npc_melee_maxhit] was not done, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "b357ee2b07"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 17: |weakness = [[Magic]] > Stab > Crush, which is Magic > Stab > Crush after link markup. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "601960aab4"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 15: |attack speed = 4. The shown match lines did not contain this field; the full text was read to confirm it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "e391103670"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07, before build 2011-05-23), line 19: |examine = A heavily armoured guard. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "423edab2ae"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07), infobox line 8: |slaylvl = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d49768a9d3"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07), infobox line 10: |members = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "8dab8a744f"
+result = "ok"
+detail = "wiki Brute revid 523796 (2011-05-07), infobox line 18: |always drops = Bones. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "73d2c09373"
+result = "ok"
+detail = "Wiki Brute revid 523796 (2011-05-07), infobox line 6: '|level = Varies (21, 35, 49, 63, 75, 89, 98, 104, 118, 143)'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237450-237452 [rand_heavy_guard_1] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts of the claim are supported; revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_1_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237472-237474 [rand_heavy_guard_1_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237495-237497 [rand_heavy_guard_2] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_2_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237517-237519 [rand_heavy_guard_2_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237540-237542 [rand_heavy_guard_3] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_3_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237562-237564 [rand_heavy_guard_3_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237585-237587 [rand_heavy_guard_4] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_4_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237607-237609 [rand_heavy_guard_4_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237630-237632 [rand_heavy_guard_5] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_5_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:237652-237654 [rand_heavy_guard_5_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29): 'On a character that can be attacked, usually of a higher level: Attack.' Both parts supported; revid before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237675-237677 [rand_heavy_guard_6] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_6_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237697-237699 [rand_heavy_guard_6_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237720-237722 [rand_heavy_guard_7] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_7_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237742-237744 [rand_heavy_guard_7_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237765-237767 [rand_heavy_guard_8] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_8_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237787-237789 [rand_heavy_guard_8_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237810-237812 [rand_heavy_guard_9] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_9_with_key-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:237832-237834 [rand_heavy_guard_9_with_key] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_1_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:247425-247427 [rand_heavy_guard_1_unblock] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_2_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:247447-247449 [rand_heavy_guard_2_unblock] op2=Attack. Wiki Game controls revid 533770 (2011-04-29 per source listing) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Handler/combat-style claims in the note were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_3_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247471: op2=Attack (npc rand_heavy_guard_3_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_4_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247493: op2=Attack (npc rand_heavy_guard_4_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_5_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247515: op2=Attack (npc rand_heavy_guard_5_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_6_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247537: op2=Attack (npc rand_heavy_guard_6_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_7_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247559: op2=Attack (npc rand_heavy_guard_7_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_8_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247581: op2=Attack (npc rand_heavy_guard_8_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_heavy_guard_9_unblock-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 247603: op2=Attack (npc rand_heavy_guard_9_unblock)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 270263: op2=Attack (npc rand_warped_heavy_guard_1)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 270285: op2=Attack (npc rand_warped_heavy_guard_2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_3-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 270307: op2=Attack (npc rand_warped_heavy_guard_3)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270327-270329 [rand_warped_heavy_guard_4] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270349-270351 [rand_warped_heavy_guard_5] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_6-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270371-270373 [rand_warped_heavy_guard_6] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_7-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270393-270395 [rand_warped_heavy_guard_7] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_8-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270415-270417 [rand_warped_heavy_guard_8] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_warped_heavy_guard_9-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc:270437-270439 [rand_warped_heavy_guard_9] has op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

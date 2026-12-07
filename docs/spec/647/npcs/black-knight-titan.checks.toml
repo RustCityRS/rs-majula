@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "20eb5fd339"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 7: '|LP = 1420'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2d41ebe1e4"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 10: '|aggressive = Not until spoken to.'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "d92c1d3499"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 11: '|poisonous = No'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "fd85896451"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 12: '|immune to poison = No'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "c5f72db17f"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 13: '|attack style = Melee'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ac91588a46"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 14: '|max hit = 150'. Single source. The claim is the wiki value only; the computed max hit from our npc stats is not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "4dbb0b378a"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 15: '|weakness = Magic'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "b9b2aa3ef9"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 17: '|examine = He looks mean and powerful.'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "06f780a309"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), wiki line 8: '|slaylvl = No'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "401c29e8b0"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), infobox line 9: '|members = Yes'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "086f0ab052"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18), infobox line 16: '|always drops = [[Bones]]'; drops section line 32 lists Bones x1 Always. Trivia line 74 says the titan does not drop big bones, which does not contradict the infobox value 'Bones'. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "178b794d76"
+result = "ok"
+detail = "Wiki 'Black Knight Titan' revid 521723 (2011-05-18, before build 2011-05-23) line 6 reads '|level = 120'. Cache all.npc:8144 has vislevel=120, which agrees but is undated and is not needed for this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_knight_titan-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' matches the claimed click on 'a character that can be attacked'. Cache content/647/scripts/_unpack/all.npc:8142 has op2=Attack for npc black_knight_titan (name Black Knight Titan, line 8158). Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "f6346be9ce"
+result = "ok"
+detail = "wiki Black Knight Titan revid 521723 (2011-05-18, before build date 2011-05-23), full text Drops section (lines 28-70). Row order and names match the claim exactly. Quantities: Bones 1 (Rarity=Always, under 100% drops); Water rune and Law rune blank; Cosmic rune 2; Death rune 2; Fire rune 15 (Runes); Grimy ranarr, dwarf weed, lantadyme, marrentill 1 each (Herbs (Members Only)); Charms section is only the {{Charm:Black_Knight_Titan}} template; Iron full helm 1; Coins blank; Body talisman 1; Rune javelin 1; Limpwurt root 1; Uncut sapphire 1; Beer 1; Iron kiteshield 1; Steel longsword 1 (Other). Numbers checked: 1, 2, 15, Always, and the blank quantities all match. The IMPL GAP note is not a claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"

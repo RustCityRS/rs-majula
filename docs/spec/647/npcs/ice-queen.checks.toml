@@ -1,0 +1,128 @@
+[[checks]]
+fact = "ice_queen-lp-conflict"
+claim_hash = "22266bbe33"
+result = "unresolved"
+detail = "cache all.npc:26452 [ice_queen] hitpoints=1040; wiki revid 537594 (2011-05-18) |LP = 1050. Void ice_queens_lair.npcs.toml hitpoints = 1040 agrees with cache but is 634 code, not a May 2011 source, so it does not settle the 2011 value. No dated 2011 source settles it beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "83225ff153"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 8: |LP = 1050. Source is not late. The cache conflict is recorded separately under ice_queen-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2dea9a058e"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 12: |aggressive = No. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "99a5f822e4"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 13: |poisonous = No. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "2874db73f3"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 14: |immune to poison = No. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "513d3ac522"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 15: |attack style = Melee. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "855c40331d"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 16: |max hit = 100 (approx). Source is not late. Formula output not compared here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1175c49842"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 17: |weakness = Fire spells. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6980ade9f5"
+result = "ok"
+detail = "wiki revid 537594 (2011-05-18), line 19: |examine = A cold hearted lady. Source is not late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a8b8a8a093"
+result = "ok"
+detail = "wiki Ice Queen revid 537594 (2011-05-18), infobox line 9: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "50c4989c16"
+result = "ok"
+detail = "wiki Ice Queen revid 537594 (2011-05-18), infobox line 11: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "0dd0a64e3b"
+result = "ok"
+detail = "wiki Ice Queen revid 537594 (2011-05-18), infobox line 18: |always drops = [[Ice gloves]]; body line 24 says her only drop is the Ice Gloves"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "d465ec9f79"
+result = "ok"
+detail = "Wiki Ice Queen revid 537594 (2011-05-18), Infobox Monster line 7: '|level = 111'. Body line 22 also says 'a somewhat powerful level 111'. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ice_queen-void"
+claim_hash = "e8ece40ddb"
+result = "ok"
+detail = "Void (later code, not a 2011 source) data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npcs.toml line 20 in [ice_queen]: 'max_hit_melee = 100'. Void-only fact, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ice_queen-void"
+claim_hash = "e8ece40ddb"
+result = "ok"
+detail = "Void (later code, not a 2011 source) ice_queens_lair.npcs.toml line 22 in [ice_queen]: 'drop_table = \"ice_queen\"'. Void-only fact, so source-late does not apply."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ice_queen-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29, before build 2011-05-23): 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 26421 [ice_queen], line 26423 op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"

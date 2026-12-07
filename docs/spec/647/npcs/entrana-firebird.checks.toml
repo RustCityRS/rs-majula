@@ -1,0 +1,95 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4b7ee40e88"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 7 '|LP = 50'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "942ceab5c4"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "82f434e199"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "b0f81a2ef6"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 13 '|max hit = 10 (approx)'. Formula output in [proc,npc_melee_maxhit] not checked, per generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "93b78d6992"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 12 '|weakness = [[Magic|Water spells]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "ff2af63831"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 16 '|examine = Probably not a chicken.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "77ce8d49e3"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1b3673835c"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 9 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "bbf0ed1a65"
+result = "ok"
+detail = "wiki Entrana firebird revid 531056 (2011-05-18): line 14 '|always drops = [[Bones]], [[fire feather]]'. Drops table lines 24-25 also list Bones and Fire feather as Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c3d0e01773"
+result = "ok"
+detail = "Wiki Entrana firebird revid 531056 (2011-05-18), line 6: '|level = 2' in {{Infobox Monster}}. Revid date is before the 2011-05-23 build. Cache all.npc [fire_bird] line 153593 also has vislevel=2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fire_bird-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:153587-153591 [fire_bird] has op2=Attack. Wiki Game controls revid 533770 (2011-04-29) says: 'On a character that can be attacked, usually of a higher level: Attack.' The claim's wording matches that line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-fire_bird"
+claim_hash = "79e60887d8"
+result = "ok"
+detail = "Wiki Entrana firebird revid 531056 (2011-05-18). Drops table rows: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} and {{DropsLine|Name=Fire feather|Quantity=1|Rarity=Always|...}}. Infobox line 14 'always drops = Bones, fire feather' agrees. Both rows are quantity 1, always."
+checked = "2026-12-07"
+by = "haiku-5.5"

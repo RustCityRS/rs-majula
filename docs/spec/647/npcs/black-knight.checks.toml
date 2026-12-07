@@ -1,0 +1,161 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "2e0dde98b7"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 10: |LP = 420. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "bb606265cd"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 13: |aggressive = Yes. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "4298cb5d88"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 14: |poisonous = No. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "07190cc445"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 15: |immune to poison = No. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "02131a4cb8"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 16: |attack style = Melee. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "91707a86b2"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 17: |max hit = 47. Revid is before the build date. The our-side max hit is not compared here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "8a42bbf41d"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 18: |weakness = Magic, Crush. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d09fc8c198"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 20: |examine = A dark-hearted knight. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "3fc998a72e"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22), line 11: |slaylvl = No. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "59b21eba70"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22, before build): infobox line 12 '|members = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "1fef366d1b"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22): infobox line 19 '|always drops = Bones'; '100% drops' table lines 43-46 list Bones, Quantity 1, Rarity Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "eebcaa7efc"
+result = "ok"
+detail = "wiki Black Knight revid 521720 (2011-05-22): '==Locations==' lines 30-38 list, in order: Black Knights' Fortress; South of Draynor Village (not aggressive); North of Varrock south of wilderness wall (not aggressive); Taverley Dungeon black knights headquarters (members only); Port Sarim's prison, 'This Black Knight only drops bones' (not aggressive); South-west Lava Maze in wilderness; North East of Varrock Jolly Boar Inn (not aggressive); Various locations in Wilderness (lava maze); North Of Edgeville (not aggressive). Claim matches all nine."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "eef547ffb3"
+result = "ok"
+detail = "Wiki Black Knight revid 521720 (2011-05-22), line 9: '|level = 33' in the Infobox Monster block (lines 4-21). The dump file carries no timestamp of its own; the 2011-05-22 date is taken from the source label, which is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_knight-void"
+claim_hash = "28d404d4ac"
+result = "ok"
+detail = "Void ~/src/void/data/entity/npc/monster/knights/black_knights/black_knights.npcs.toml: section [black_knight] (line 1) has drop_table = 'black_knight' at line 11, before the next section [black_knight_1] at line 15. Void is later code, judged only on whether it says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 6418 [black_knight] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "aggressive_black_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 6472 [aggressive_black_knight] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jail_black_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 76911 [jail_black_knight] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wanted_summoned_black_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 78549 [wanted_summoned_black_knight] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kr_aggressive_black_knight-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc line 155338 [kr_aggressive_black_knight] op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "drops-black_knight"
+claim_hash = "dc42a33ab3"
+result = "ok"
+detail = "wiki Black Knight revid 521720, 2011-05-22 (before build 2011-05-23). All 51 DropsLine rows in the claim match the wikitext rows: Bones x1 Always (line 44-46, under 100% drops); 10 rows under Runes and talismans (lines 52-61); 7 under Seeds (members only) (lines 66-72); 9 under Weapons and armour (lines 77-85); 11 under Herbs (members only) (lines 93-103); 13 under Other (lines 108-120). Headings, row order and grouping match. Rarity notes (m) appear on Chaos talisman (line 61), Dragon spear and Rune javelin (lines 84-85), and Tooth half of a key, Starved ancient effigy and Shield left half (lines 117-119), as the claim states. The Charm template is at line 89, unexpanded. Numbers checked, all matching: 1, 2,9, 10, 9, 7, 4,6, 2, 3,4, 50, 6, 4,4,4,3,3,3,2, 3, 5, 1-58, Varies, plus the single-quantity rows (1). No number differs from the source."
+checked = "2026-12-07"
+by = "haiku-5.5"

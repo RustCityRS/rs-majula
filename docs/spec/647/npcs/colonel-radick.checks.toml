@@ -1,0 +1,127 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "4a87254e6d"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 8: |LP = 710. The cache disagrees (hitpoints=650, all.npc:29171); see colonel_radick-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "280a866f7b"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 15: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "3d648d1e5c"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 16: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "02fede2f8d"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 17: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "832ff420e1"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 12: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a63baf9e96"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 13: |max hit = 40. Max hit formula not compared, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "657d33c92f"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 18: |weakness = Mage attacks, melee works well too."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "78f327b93b"
+result = "ok"
+detail = "wiki Colonel Radick, revid 526090, 2011-05-18, Infobox Monster line 21: |examine = A military man. Cache all.npc:29168 desc=A military man. agrees but is not cited on this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "colonel_radick-lp-conflict"
+claim_hash = "8c5f07313c"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. Cache npc:colonel_radick (all.npc:29171) has hitpoints=650. Wiki revid 526090, 2011-05-18, line 8 has |LP = 710. The wiki revid is before build 2011-05-23, so it is not source-late. The Void source is for build 634 and was not cited as an alternative here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1804b4e7f5"
+result = "ok"
+detail = "wiki Colonel Radick revid 526090, 2011-05-18 (before build 2011-05-23): line 10 '|slaylvl = Not assigned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "f90d342801"
+result = "ok"
+detail = "wiki Colonel Radick revid 526090, 2011-05-18 (before build 2011-05-23): line 14 '|members = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "2ab9f51425"
+result = "ok"
+detail = "wiki Colonel Radick revid 526090, 2011-05-18 (before build 2011-05-23): infobox line 19 '|always drops = [[Bones]]'; also 100% Drops table line 29 '{{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c2e44e5826"
+result = "ok"
+detail = "Wiki Colonel Radick revid 526090 (2011-05-18, before build 2011-05-23) line 7: '|level = 38'. Single-source fact; the claim only states the wiki value, so no second source is needed for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "colonel_radick-void"
+claim_hash = "96e16fe382"
+result = "ok"
+detail = "Void (later code, 634; not judged for date) data/area/kandarin/yanille/yanille.npcs.toml [colonel_radick] at line 132: max_hit_melee = 40 (line 139), drop_table = \"soldier_yanille\" (line 142). Code says the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "colonel_radick-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache npc:colonel_radick (content/647/scripts/_unpack/all.npc:29142) has op2=Attack. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-colonel_radick"
+claim_hash = "99f8356593"
+result = "ok"
+detail = "Wiki Colonel Radick revid 526090 (2011-05-18, before build 2011-05-23), full text read. Drops sections match the claim in page order: '100% Drops' Bones x1 Always (line 29); 'Weapons and Armour' Steel longsword x1, Steel med helm x1, Iron med helm x1, all Rarity empty (lines 34-36); 'Runes' Air rune 8, Chaos rune 3, Fire rune 6, Nature rune 2, Blood rune 2, all Rarity empty (lines 41-45); 'Other Items' Coins 6-30 Common, Bronze arrow 4, Steel arrow '2 , 8', Mind talisman 1, Iron ore 1, Rarity empty except Coins (lines 50-54). The page has no notes limiting these rows. The implementation gap in the note is not a source claim and was not checked here."
+checked = "2026-12-07"
+by = "haiku-5.5"

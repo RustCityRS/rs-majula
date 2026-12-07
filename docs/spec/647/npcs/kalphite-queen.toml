@@ -39,13 +39,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-kalphite_flyingqueen"
 kind = "cache"
 ref = "npc:kalphite_flyingqueen"
@@ -63,7 +56,7 @@ ref = "npc:swan_kalphite_2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Kalphite Queen: 333"
+claim = "2011 wiki Infobox Monster 'level' for Kalphite Queen: 333"
 sources = ["wiki-kalphite-queen"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -199,11 +192,11 @@ sources = []
 [[facts]]
 id = "drops-kalphite_flyingqueen"
 section = "drops"
-claim = "2011 wiki drop list for Kalphite Queen: Adamant spear x1 Common; Rune hatchet x1 Common; Rune battleaxe x1 Uncommon; Rune 2h sword x1 Uncommon; Rune warhammer x1 Uncommon; Adamant longsword x1 Uncommon; Lava battlestaff x1 Uncommon; Dragon 2h sword x1 Rare; Dragon spear x1 Very rare; Rune chainbody x1 Common; Rune kiteshield x1 Uncommon; Rune sq shield x1 Uncommon; Dragon chainbody x1 Rare; Dragon med helm x1 Very rare; Mithril arrow x500 Common; Iron arrow x1-355 Uncommon; Steel arrow x1-150 Uncommon; Rune javelin x1-5 Uncommon; Rune arrow x100 Uncommon; Blood rune x19 Common; Nature rune x69,75 Common; Fire rune x600 Common; Law rune x20,45 Uncommon; Death rune x1-54 Uncommon; Sapphire x1 Uncommon; Emerald x1 Uncommon; Ruby x1 Uncommon; Oyster pearls x40 Uncommon; Diamond x1 Rare; Dragonstone x1 Rare; Coins x3,000 Uncommon; Wine of zamorak x20 (noted) Common; Amulet of power x1 Common; Lobster x8 Uncommon; Rune bar x1 Uncommon; Loop half of a key x1 Rare; Tooth half of a key x1 Rare; Clue scroll (hard) x1 Rare; Clue scroll (elite) x1 Rare; Starved ancient effigy x1 Rare; Kalphite Queen head x1 Rare; Shield left half x1 Very rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Kalphite Queen has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Adamant spear x1 Common [under 'Weapons']; Rune hatchet x1 Common [under 'Weapons']; Rune battleaxe x1 Uncommon [under 'Weapons']; Rune 2h sword x1 Uncommon [under 'Weapons']; Rune warhammer x1 Uncommon [under 'Weapons']; Adamant longsword x1 Uncommon [under 'Weapons']; Lava battlestaff x1 Uncommon [under 'Weapons']; Dragon 2h sword x1 Rare [under 'Weapons']; Rune spear x1 Rare [under 'Weapons']; Dragon spear x1 Very rare [under 'Weapons']; Rune chainbody x1 Common [under 'Armour']; Rune kiteshield x1 Uncommon [under 'Armour']; Rune sq shield x1 Uncommon [under 'Armour']; Dragon chainbody x1 Rare [under 'Armour']; Dragon med helm x1 Very rare [under 'Armour']; Mithril arrow x500 Common [under 'Ammunition']; Iron arrow x1-355 Uncommon [under 'Ammunition']; Steel arrow x1-150 Uncommon [under 'Ammunition']; Rune javelin x1-5 Uncommon [under 'Ammunition']; Rune arrow x100 Uncommon [under 'Ammunition']; Blood rune x19 Common [under 'Runes']; Nature rune x69,75 Common [under 'Runes']; Fire rune x600 Common [under 'Runes']; Law rune x20,45 Uncommon [under 'Runes']; Death rune x1-54 Uncommon [under 'Runes']; Sapphire x1 Uncommon [under 'Gems']; Emerald x1 Uncommon [under 'Gems']; Ruby x1 Uncommon [under 'Gems']; Oyster pearls x40 Uncommon [under 'Gems']; Diamond x1 Rare [under 'Gems']; Dragonstone x1 Rare [under 'Gems']; Nothing x Rare [under 'Other']; Coins x3,000 Uncommon [under 'Other']; Wine of zamorak x20 (noted) Common [under 'Other']; Amulet of power x1 Common [under 'Other']; Lobster x8 Uncommon [under 'Other']; Rune bar x1 Uncommon [under 'Other']; Loop half of a key x1 Rare [under 'Other']; Tooth half of a key x1 Rare [under 'Other']; Clue scroll (hard) x1 Rare [under 'Other']; Clue scroll (elite) x1 Rare [under 'Other']; Starved ancient effigy x1 Rare [under 'Other']; Kalphite Queen head x1 Rare [under 'Other']; Shield left half x1 Very rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-kalphite-queen"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/kalphite_queen.rs2:1"
-note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Rune battleaxe, Rune 2h sword, Adamant longsword, Dragon 2h sword, Dragon spear, Rune kiteshield, Rune sq shield, Dragon med helm, Steel arrow, Rune javelin, Sapphire, Emerald, Ruby, Diamond, Dragonstone, Coins, Wine of zamorak, Rune bar, Loop half of a key, Tooth half of a key, Clue scroll (hard), Clue scroll (elite), Starved ancient effigy, Kalphite Queen head, Shield left half, Rare drop table | our table for kalphite_flyingqueen: Rune chainbody x1 (14/128); Lava battlestaff x1 (2/128); Rune warhammer x1 (3/128); Rune hatchet x1 (3/128); Adamant spear x1 (10/128); Mithril arrow x500 (10/128); Iron arrow xadd(random(335) (3/128); Rune arrow x100 (2/128); Oyster pearls x40 (3/128); Blood rune x19 (20/128); Nature rune x75 (14/128); Fire rune x600 (10/128); Law rune x20 (5/128); Death rune x30 (3/128); cert wine of zamorak x20 (10/128); Amulet of power x1 (7/128); Lobster x7 (2/128); Dragon chainbody x1 (1/128) | other: ~trail_hardcluedrop(128, npc_coord); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
+note = "IMPL GAP: items the 2011 wiki lists that our table lacks: Rune battleaxe, Rune 2h sword, Adamant longsword, Dragon 2h sword, Rune spear, Dragon spear, Rune kiteshield, Rune sq shield, Dragon med helm, Steel arrow, Rune javelin, Sapphire, Emerald, Ruby, Diamond, Dragonstone, Coins, Wine of zamorak, Rune bar, Loop half of a key, Tooth half of a key, Clue scroll (hard), Clue scroll (elite), Starved ancient effigy, Kalphite Queen head, Shield left half, Rare drop table | our table for kalphite_flyingqueen: Rune chainbody x1 (14/128); Lava battlestaff x1 (2/128); Rune warhammer x1 (3/128); Rune hatchet x1 (3/128); Adamant spear x1 (10/128); Mithril arrow x500 (10/128); Iron arrow xadd(random(335) (3/128); Rune arrow x100 (2/128); Oyster pearls x40 (3/128); Blood rune x19 (20/128); Nature rune x75 (14/128); Fire rune x600 (10/128); Law rune x20 (5/128); Death rune x30 (3/128); cert wine of zamorak x20 (10/128); Amulet of power x1 (7/128); Lobster x7 (2/128); Dragon chainbody x1 (1/128) | other: ~trail_hardcluedrop(128, npc_coord); obj_add(npc_coord, ~randomjewel, ^lootdrop_duration)"
 needs = "a second dated 2011 source for the drop table"
 gapkind = "wiki drop item missing from our table"
 
@@ -246,7 +239,7 @@ sources = ["wiki-kalphite-queen"]
 [[facts]]
 id = "kalphite_queen-void"
 section = "combat"
-claim = "Void (634) npc 'kalphite_queen': drop_table=kalphite_queen"
+claim = "Void npc data for 'kalphite_queen' (not a 2011 source): drop_table=kalphite_queen"
 sources = ["void-kalphite_queen"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -363,42 +356,38 @@ status = "settled"
 id = "kalphite_queen-op2"
 element = "npc:kalphite_queen"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-kalphite-queen"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-kalphite_queen"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "kalphite_flyingqueen-op2"
 element = "npc:kalphite_flyingqueen"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-kalphite-queen"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-kalphite_flyingqueen"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "swan_kalphite_1-op2"
 element = "npc:swan_kalphite_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-kalphite-queen"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-swan_kalphite_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "swan_kalphite_2-op2"
 element = "npc:swan_kalphite_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-kalphite-queen"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-swan_kalphite_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

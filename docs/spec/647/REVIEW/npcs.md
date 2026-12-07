@@ -11,11 +11,10 @@ May 2011 source. One line each: element | value | source | why. Tyler decides.
 - Bandit (bandit) | drops Air rune, Blood rune, Mind rune, Water rune | our script content/647/scripts/drop tables/scripts/bandit.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Basilisk (basilisk) | drop_table=basilisk | data/area/fremennik_province/rellekka/fremennik_dungeon/basilisk/basilisk.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Basilisk boss (basilisk_boss) | drop_table=bones | data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
-- Black Guard (fai_black_guard_01) | drops Bronze bar, Coal, Coins, Copper ore, Hammer, Iron bar, Iron ore, Tin ore | our script content/647/scripts/drop tables/scripts/dwarf.rs2:15 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Black Guard (fai_black_guard_01) | drops Iron ore, Tin ore | our script content/647/scripts/drop tables/scripts/dwarf.rs2:15 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Black Heather (black_heather) | drops Mind rune, Steel longsword, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Black Heather (black_heather) | max_hit_melee=40, drop_table=wilderness_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Black Knight (black_knight) | drop_table=black_knight | data/entity/npc/monster/knights/black_knights/black_knights.npcs.toml (Void 634) | not May 2011; decide whether to use
-- Black Knight (black_knight) | drops Bones | our script content/647/scripts/drop tables/scripts/black_knight.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Black demon (black_demon) | drop_table=black_demon | data/entity/npc/monster/demon/demons.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Black demon (black_demon) | drops Ashes | our script content/647/scripts/drop tables/scripts/black_demon.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Black dragon (black_dragon) | drop_table=black_dragon | data/entity/npc/monster/draconic/dragons.npcs.toml (Void 634) | not May 2011; decide whether to use
@@ -41,12 +40,12 @@ May 2011 source. One line each: element | value | source | why. Tyler decides.
 - Commander Zilyana (commander_zilyana) | immune_poison=True | data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Cow (cow) | drops $weapon | our script content/647/scripts/drop tables/scripts/cow.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Cow calf (calf) | drops $weapon | our script content/647/scripts/drop tables/scripts/cow.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
-- Cuffs (falador_doric_area_man1) | drops Bones, Bronze med helm, Earth talisman | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Cuffs (falador_doric_area_man1) | drops Bones | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Customs officer (customs_officer) | drop_table=bones | data/area/kharidian_desert/rock_island_prison/rock_island_prison.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Dark warrior (dark_warrior) | max_hit_melee=20, drop_table=dark_warrior | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Deadly red spider (deadly_red_spider) | drop_table=deadly_red_spider | data/entity/npc/monster/reptile/spider/spider.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Desert Wolf (desert_wolf) | max_hit_melee=30, drop_table=wolf_bones | data/area/kharidian_desert/kharidian_desert.npcs.toml (Void 634) | not May 2011; decide whether to use
-- Donny the Lad (donny_the_lad) | drops Body rune, Mind rune, Nature rune, Silver ore, Steel full helm, Steel longsword, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Donny the Lad (donny_the_lad) | drops Body rune, Mind rune, Nature rune, Steel full helm, Steel longsword, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Donny the Lad (donny_the_lad) | max_hit_melee=40, drop_table=wilderness_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Druid (wolf_druid_male1) | drops Bones | our script content/647/scripts/drop tables/scripts/druid.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Drunken man (falador_man1) | drops Bronze arrow, Bronze bolts, Bronze med helm, Cabbage, Chaos rune, Coins, Copper ore, Earth rune, Earth talisman, Fire rune, Fishing bait, Iron dagger | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
@@ -377,7 +376,6 @@ May 2011 source. One line each: element | value | source | why. Tyler decides.
 - TzHaar-Mej (tzhaar_mej) | drop_table=tzhaar_mej | data/area/karamja/tzhaar_city/tzhaar_city.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Ugthanki (ugthanki) | drops Raw ugthanki meat | our script content/647/scripts/drop tables/scripts/ugthanki.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Unicorn (unicorn) | drop_table=unicorn | data/area/misthalin/barbarian_village/barbarian_village.npcs.toml (Void 634) | not May 2011; decide whether to use
-- Unicorn (unicorn) | drops Bones, Unicorn horn | our script content/647/scripts/drop tables/scripts/unicorn.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Vampire (vampire) | drop_table=vampyre | data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Vampyre Juvenile (vampyre_juvenile) | drop_table=empty | data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Viyeldi (viyeldi) | max_hit_melee=80 | data/quest/members/legends_quest/legends_quest.npcs.toml (Void 634) | not May 2011; decide whether to use
@@ -388,6 +386,7 @@ May 2011 source. One line each: element | value | source | why. Tyler decides.
 - Water wizard (water_wizard) | drop_table=water_wizard | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Weaponsmaster (weaponsmaster) | drop_table=bones | data/area/misthalin/varrock/varrock.npcs.toml (Void 634) | not May 2011; decide whether to use
 - White Knight (white_knight) | drop_table=white_knight | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- White Knight (white_knight) | drops Blood rune | our script content/647/scripts/drop tables/scripts/white_knight.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
 - Wingman Skree (wingman_skree) | drop_table=armadyl_bodyguard | data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Wizard (wizard) | drop_table=wizard | data/area/misthalin/wizards_tower/wizards_tower.npcs.toml (Void 634) | not May 2011; decide whether to use
 - Wolf (wolf) | drop_table=wolf | data/entity/npc/animal/wolf/wolf.npcs.toml (Void 634) | not May 2011; decide whether to use

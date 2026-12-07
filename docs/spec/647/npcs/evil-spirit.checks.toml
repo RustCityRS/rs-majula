@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "5f1ddf4d7e"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 7 '|LP = 900'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "016e216320"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e91ea8421b"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d9ff4f2a15"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 12 '|immune to poison = Yes'. Body line 24 also says he is immune to the effects of poison. The npc cache/poison-script gap is a separate code issue, not part of this wiki claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "9cf66cfff2"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 13 '|attack style = [[Melee]]'; body line 20 says it only attacks with Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "f43697ae02"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 14 '|max hit = 280 (approx)'. The max-hit formula comparison against [proc,npc_melee_maxhit] was not done here, per the generator note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "978e0dc97b"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 15 '|weakness = Slash attacks'; body line 20 says it is believed to be weak to slash attacks."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1f1f4819a0"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 17 '|examine = The pun was intended.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "c71da67b9c"
+result = "ok"
+detail = "wiki Evil spirit revid 531233, 2011-05-20: infobox line 8 '|slaylvl = 42'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "04bb28ac98"
+result = "ok"
+detail = "wiki Evil spirit, revid 531233, dated 2011-05-20 (before build 2011-05-23), wikitext line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "54b973aae9"
+result = "ok"
+detail = "wiki Evil spirit, revid 531233, dated 2011-05-20 (before build 2011-05-23), wikitext line 16: |always drops = [[Accursed ashes]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "0df17ddc3f"
+result = "ok"
+detail = "Wiki Evil spirit revid 531233 (2011-05-20, before build): line 6 '|level = 150' in Infobox Monster. Cache [deal_evil_spirit] line 80262 also has vislevel=150."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "deal_evil_spirit-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (Game controls, revid 533770, 2011-04-29, before build 2011-05-23) lists under Primary button: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc, block [deal_evil_spirit] (line 80258), has 'op2=Attack' (line 80261). Both sources match the claim; the wiki's 'usually of a higher level' qualifier is not contradicted by the claim. Combat styles and combat messages for this npc are not covered by these sources and are not part of this claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

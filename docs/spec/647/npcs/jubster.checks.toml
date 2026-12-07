@@ -1,0 +1,103 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "95b607508d"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 7: |LP = 600"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "55b227ff98"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 11: |aggressive = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "bf85d73a0e"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "294122c669"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 13: |immune to poison = No (not in the shown lines; found in the full text)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5233ddf992"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 14: |attack style = Melee"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "a440e6f45a"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 15: |max hit = 90 (approx). Wiki text only; our computed max hit (npc_melee_maxhit) not compared here"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "909222b880"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 17: |examine = A jubbly bird with claws."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "15a5cf1198"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 8: |slaylvl = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "55319e5a18"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18), wiki-538815.txt line 10: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "4831a978cd"
+result = "ok"
+detail = "wiki Jubster revid 538815 (2011-05-18, before build 2011-05-23), dump line 16: '|always drops = [[Bones]], 3-7 [[Raw jubbly]]'. Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "c8fd8a35f2"
+result = "ok"
+detail = "Wiki Jubster revid 538815 (2011-05-18, before build 2011-05-23), Infobox Monster line 6: '|level = 87'. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_jubster-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki-game-controls-533770 (revid 533770, 2011-04-29) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache npc:tol_jubster (all.npc-142690 block, [tol_jubster]) line op2=Attack. Both sources predate the 2011-05-23 build. The combat styles and combat messages are not claimed here and were not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "b78b0f03a1"
+result = "ok"
+detail = "wiki-jubster (revid 538815, 2011-05-18) Drops section. Under '===100%===': {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}} and {{DropsLine|Name=Raw jubbly|Quantity=3-7|Rarity=Always}}. Under '===Other===': {{DropsLine|Name=Gold satchel|Quantity=1|Rarity=}} and {{DropsLine|Name=Tea flask|Quantity=1|Rarity=}}, with no rarity given. Source predates the 2011-05-23 build. Infobox line 16 'always drops = Bones, 3-7 Raw jubbly' agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"

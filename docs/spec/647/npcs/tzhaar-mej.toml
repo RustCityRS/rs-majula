@@ -34,13 +34,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-tzhaar_mej_2592"
 kind = "cache"
 ref = "npc:tzhaar_mej_2592"
@@ -73,7 +66,7 @@ ref = "npc:tzhaar_mej_7753"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for TzHaar-Mej: 103"
+claim = "2011 wiki Infobox Monster 'level' for TzHaar-Mej: 103"
 sources = ["wiki-tzhaar-mej"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -194,11 +187,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for TzHaar-Mej: Fire battlestaff x1 Uncommon; Staff of fire x1 Uncommon; Obsidian cape x1 Rare; Toktz-mej-tal x1 Rare; Air rune x11-80 ; Water rune x11-80 ; Earth rune x11-80 ; Fire rune x11-80 Common; Death rune x1-6 ; Blood rune x1-6 ; Nature rune x2-8 ; Chaos rune x5-8 ; Smoke rune x1-10 ; Law rune x2-5 Uncommon; Fire talisman x1 ; Tokkul x1 Common; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Uncommon; Uncut diamond x1 Rare; Obsidian charm x1 Common; Onyx bolt tips x1 Uncommon; Pure essence x4 Rare"
+claim = "The 2011 wiki Drops section for TzHaar-Mej has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Fire battlestaff x1 Uncommon [under 'Weapons and armour']; Staff of fire x1 Uncommon [under 'Weapons and armour']; Obsidian cape x1 Rare [under 'Weapons and armour']; Toktz-mej-tal x1 Rare [under 'Weapons and armour']; Air rune x11-80 (no rarity given) [under 'Runes and talismans']; Water rune x11-80 (no rarity given) [under 'Runes and talismans']; Earth rune x11-80 (no rarity given) [under 'Runes and talismans']; Fire rune x11-80 Common [under 'Runes and talismans']; Death rune x1-6 (no rarity given) [under 'Runes and talismans']; Blood rune x1-6 (no rarity given) [under 'Runes and talismans']; Nature rune x2-8 (no rarity given) [under 'Runes and talismans']; Chaos rune x5-8 (no rarity given) [under 'Runes and talismans']; Smoke rune x1-10 (no rarity given) [under 'Runes and talismans']; Lava rune x10-40 (no rarity given) [under 'Runes and talismans']; Law rune x2-5 Uncommon [under 'Runes and talismans']; Fire talisman x1 (no rarity given) [under 'Runes and talismans']; Tokkul x1 Common [under 'Other']; Uncut sapphire x1 Uncommon [under 'Other']; Uncut emerald x1 Uncommon [under 'Other']; Uncut ruby x1 Uncommon [under 'Other']; Uncut diamond x1 Rare [under 'Other']; Obsidian charm x1 Common [under 'Other']; Onyx bolt tips x1 Uncommon [under 'Other']; Pure essence x4 Rare [under 'Other']"
 sources = ["wiki-tzhaar-mej"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Fire battlestaff, Staff of fire, Obsidian cape, Toktz-mej-tal, Air rune, Water rune, Earth rune, Fire rune, Death rune, Blood rune, Nature rune, Chaos rune, Smoke rune, Law rune, Fire talisman, Tokkul, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Obsidian charm, Onyx bolt tips, Pure essence"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Fire battlestaff, Staff of fire, Obsidian cape, Toktz-mej-tal, Air rune, Water rune, Earth rune, Fire rune, Death rune, Blood rune, Nature rune, Chaos rune, Smoke rune, Lava rune, Law rune, Fire talisman, Tokkul, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Obsidian charm, Onyx bolt tips, Pure essence"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -212,7 +205,7 @@ status = "settled"
 [[facts]]
 id = "tzhaar_mej-void"
 section = "combat"
-claim = "Void (634) npc 'tzhaar_mej': drop_table=tzhaar_mej"
+claim = "Void npc data for 'tzhaar_mej' (not a 2011 source): drop_table=tzhaar_mej"
 sources = ["void-tzhaar_mej"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -360,66 +353,60 @@ status = "settled"
 id = "tzhaar_mej-op2"
 element = "npc:tzhaar_mej"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_mej_2592-op2"
 element = "npc:tzhaar_mej_2592"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej_2592"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_mej_2594-op2"
 element = "npc:tzhaar_mej_2594"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej_2594"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_mej_2595-op2"
 element = "npc:tzhaar_mej_2595"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej_2595"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_mej_2596-op2"
 element = "npc:tzhaar_mej_2596"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej_2596"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "tzhaar_mej_2597-op2"
 element = "npc:tzhaar_mej_2597"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-tzhaar-mej"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-tzhaar_mej_2597"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

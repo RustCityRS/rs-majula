@@ -44,13 +44,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-rocko_customs_officer_male"
 kind = "cache"
 ref = "npc:rocko_customs_officer_male"
@@ -58,7 +51,7 @@ ref = "npc:rocko_customs_officer_male"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Customs officer: 35"
+claim = "2011 wiki Infobox Monster 'level' for Customs officer: 35"
 sources = ["wiki-customs-officer"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -186,7 +179,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Customs officer: Bones x1 Always; Mithril scimitar x1 Always; Customs hat x1 Always; Customs shirt x1 Always; Customs trousers x1 Always"
+claim = "The 2011 wiki Drops section for Customs officer has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Mithril scimitar x1 Always [under '100% drop']; Customs hat x1 Always [under '100% drop']; Customs shirt x1 Always [under '100% drop']; Customs trousers x1 Always [under '100% drop']"
 sources = ["wiki-customs-officer"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -204,7 +197,7 @@ status = "settled"
 [[facts]]
 id = "customs_officer-void"
 section = "combat"
-claim = "Void (634) npc 'customs_officer': drop_table=bones"
+claim = "Void npc data for 'customs_officer' (not a 2011 source): drop_table=bones"
 sources = ["void-customs_officer"]
 status = "gap"
 needs = "a May 2011 source; Void is 634"
@@ -271,20 +264,18 @@ sources = []
 id = "rocko_customs_officer_female-op2"
 element = "npc:rocko_customs_officer_female"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-customs-officer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rocko_customs_officer_female"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "rocko_customs_officer_male-op2"
 element = "npc:rocko_customs_officer_male"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-customs-officer"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-rocko_customs_officer_male"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

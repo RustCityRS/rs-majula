@@ -1,0 +1,112 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "71d9e215ae"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 7: |LP = 500"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "c1713e02b3"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 11: |aggressive = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2939aba0f1"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 12: |poisonous = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8f98bee377"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 13: |immune to poison = No"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "918ec7531d"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 17: |attack style = Melle"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "da659f4eb3"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 14: |max hit = 40 (approx)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "09c3711961"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 19: |weakness = Range}}"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "91a2065eb3"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 18: |attack speed = 6"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "6f338a9183"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), infobox line 16: |examine = Nice shave."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a386de64e5"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), line 8: '|slaylvl = Not assigned'. Matches the claim. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1a2e6c313b"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), line 10: '|members = Yes'. Matches the claim. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "daa6b42eae"
+result = "ok"
+detail = "wiki Palmer revid 546539 (2011-01-10), line 15: '|always drops = [[Bones]]'. Matches the claim. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "79a3b78e55"
+result = "ok"
+detail = "Wiki Palmer revid 546539 (2011-01-10, before build 2011-05-23) line 6: '|level = 37' in Template Infobox Monster. Lines shown settle it. Cache all.npc line 117879 vislevel=37 agrees but is not needed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lunar_pirate_generic_pirate_5_attackable-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:117874-117877 [lunar_pirate_generic_pirate_5_attackable] has op2=Attack (name=Palmer). Wiki Game controls, revid 533770, 2011-04-29, line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Our handlers are [opnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1 and [apnpc2,_] at :2. Combat styles and combat messages were not checked; the note excludes them."
+checked = "2026-12-07"
+by = "haiku-5.5"

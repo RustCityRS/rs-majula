@@ -33,17 +33,10 @@ ref = "Game controls, revid 533770"
 date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
-[[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Arrg: 171"
+claim = "2011 wiki Infobox Monster 'level' for Arrg: 171"
 sources = ["wiki-arrg"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -172,7 +165,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Arrg: Bones x1 Always; Coins x5-100 Common; Coal x3 Uncommon; Earth rune x25-60 Uncommon; Nature rune x1-7 Uncommon; Grimy tarromin x1 Uncommon; Grimy guam x1 Uncommon; Grimy irit x1 Uncommon; Mushroom spore x1 Uncommon; Belladonna seed x1 Uncommon; Ranarr seed x1 Uncommon; Watermelon seed x1 Uncommon; Cactus seed x1 Uncommon; Limpwurt seed x1 Uncommon; Spirit weed seed x1 Uncommon; Black warhammer x1 Uncommon; Steel warhammer x1 Uncommon; Steel med helm x1 Uncommon; Tooth half of a key x1 Rare; Snapdragon seed x1 Rare; Mithril sq shield x1 Rare"
+claim = "The 2011 wiki Drops section for Arrg has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always; Coins x5-100 Common; Coal x3 Uncommon; Earth rune x25-60 Uncommon; Nature rune x1-7 Uncommon; Grimy tarromin x1 Uncommon; Grimy guam x1 Uncommon; Grimy irit x1 Uncommon; Mushroom spore x1 Uncommon; Belladonna seed x1 Uncommon; Ranarr seed x1 Uncommon; Watermelon seed x1 Uncommon; Cactus seed x1 Uncommon; Limpwurt seed x1 Uncommon; Spirit weed seed x1 Uncommon; Black warhammer x1 Uncommon; Steel warhammer x1 Uncommon; Steel med helm x1 Uncommon; Tooth half of a key x1 Rare; Snapdragon seed x1 Rare; Mithril sq shield x1 Rare"
 sources = ["wiki-arrg"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -231,9 +224,8 @@ sources = []
 id = "trollromance_arrg_attackable-op2"
 element = "npc:trollromance_arrg_attackable"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-arrg"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-trollromance_arrg_attackable"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

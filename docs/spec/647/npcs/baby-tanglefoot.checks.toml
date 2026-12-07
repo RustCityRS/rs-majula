@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "163a9e1127"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 7 '|LP = 400'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "ffe667fac2"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "0dfc32525b"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "d8c4752449"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 12 '|immune to poison = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "578e551c42"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 13 '|attack style = Melee'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1eadaf7659"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 14 '|max hit = at least 50'. Formula output is not compared here, per the source note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "e21f1d2b9c"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 15 '|weakness = A high [[Farming]] level', which renders as 'A high Farming level'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "18d02053a4"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 17 '|examine = An animated shrub ''or'' An aggressive bush.' The double-apostrophe italics around 'or' are markup only; the text matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "71452f62d5"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346, 2011-05-18: line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "705925b6c1"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346 (2011-05-18, before build 2011-05-23), infobox line 9: '|members = Yes'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "173f934bce"
+result = "ok"
+detail = "wiki Baby tanglefoot revid 520346 (2011-05-18, before build 2011-05-23), infobox line 16: '|always drops = [[Leaves]]'. Single source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "66db13d11d"
+result = "ok"
+detail = "Wiki Baby tanglefoot revid 520346 (2011-05-18), raw text line 6: '|level = 45'. Date is before the 2011-05-23 build. Cache [fairy_tanglefoot_sml1] vislevel=45 at all.npc:91871 agrees, though it is not the cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fairy_tanglefoot_sml1-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:91869 [fairy_tanglefoot_sml1] has op2=Attack. wiki-game-controls-533770 (revid 533770, dated 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button section. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fairy_tanglefoot_sml2-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache all.npc:91882 [fairy_tanglefoot_sml2] has op2=Attack. wiki-game-controls-533770 (revid 533770, dated 2011-04-29, before build 2011-05-23) line 15: 'On a character that can be attacked, usually of a higher level: Attack.' under the primary-button section. Claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "03639682ab"
+result = "ok"
+detail = "wiki-baby-tanglefoot (revid 520346, dated 2011-05-18, before build 2011-05-23), Drops section lines 25-27: {{DropsLine|Name=Leaves|Rarity=Always|Quantity=Unknown}} is the only row, with no notes on the page limiting it. Claim matches. Single source only; the spec's 'needs' asks for a second dated 2011 source, which this check does not supply."
+checked = "2026-12-07"
+by = "haiku-5.5"

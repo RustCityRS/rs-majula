@@ -1,0 +1,121 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "7f713fc2f9"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 10: '|LP = 10,000'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "d44d75a193"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 13: '|aggressive = Yes, unless it's in its \"Mound\" form'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c5a4bb7154"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 14: '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "95437c8df6"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 15: '|immune to poison = Yes'. The IMPL GAP note concerns the cache and poison scripts, not this wiki claim, so it is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "819f31e14d"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 16: '|attack style = Melee, Magic, Ranged'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "1becdfe037"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 18: '|max hit = Range: 194, Magic: 500+, Melee 166+'. The max-hit formula comparison is a separate code-side check and is not judged here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "76cbfc452e"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 19: '|weakness = Ruby Bolts (e), Stab, Slash, Ice spells, Water Spells'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "301beec12a"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 17: '|attack speed = 6'. The shown lines did not include this, so the full source was opened to confirm it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "41c39e48db"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), infobox line 21: '|examine = It's made of pure fire.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "44735a1964"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), line 11: '|slaylvl = Not assigned'. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "7b78e951f0"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), line 12: '|members = Yes'. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "5667e111cb"
+result = "ok"
+detail = "wiki WildyWyrm revid 561483 (2011-05-18), line 20: '|always drops = [[Fury shark]] (When controlled by a [[Jagex Moderator]])', which matches the claim. Line 27 says Jagex Moderator-controlled wyrms that were defeated always drop the fury shark. Source predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "aee509e08b"
+result = "ok"
+detail = "Wiki WildyWyrm revid 561483 (2011-05-18, before build), infobox line 9: '|level = 382 - 562'. Matches. Prose line 25 also gives combat levels 'from 382 up to 562' under Jagex Moderator control."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wildywyrm-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 92204 in [wildywyrm] (block at line 92196): op2=Attack. Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "9b8a0e2819"
+result = "ok"
+detail = "Wiki WildyWyrm revid 561483 (2011-05-18, before build 2011-05-23). Every row in the claim matches a DropsLine in the full text with the same quantity and rarity: Fury shark 1-2 Always (line 55, with the Mod-controlled note at lines 55 and 57); Black d'hide body/chaps, Dragon dagger (p++), Rune platebody/platelegs, Mystic robe top/bottom (blue and dark), Mystic lava staff, Rune 2h sword, Rune battleaxe, Dragon med helm (lines 61-75); Lava rune, Blood rune, Death rune, Rune arrow, Dragon bolts (e) (lines 85-89); the seven herbs and grimy herbs (lines 96-107); Super attack/strength/defence and Prayer potion (4) (lines 114-117); Uncut sapphire, Dragonstone (lines 123-124); Shark, Fury shark 1-2 Rare, Coins 3000, Rune bar 1 and 15 noted, the three key halves, Shield left half, Clue scroll (hard), Clue scroll (elite) (lines 131-139). The page itself lists Fury shark twice, as Always (line 55) and Rare (line 132), and the claim keeps both rows."
+checked = "2026-12-07"
+by = "haiku-5.5"

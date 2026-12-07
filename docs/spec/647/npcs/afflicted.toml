@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-mort_afflicted_woman"
 kind = "cache"
 ref = "npc:mort_afflicted_woman"
@@ -53,7 +46,7 @@ ref = "npc:mort_afflicted_woman2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Afflicted: 30-37"
+claim = "2011 wiki Infobox Monster 'level' for Afflicted: 30-37"
 sources = ["wiki-afflicted"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -167,7 +160,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Afflicted: Bones x1 Always; Bronze med helm x1 Uncommon; Iron dagger x1 Uncommon; Bronze arrow x7 Uncommon; Bronze bolts x5-11 Uncommon; Sling x1 Uncommon; Mind rune x9 Uncommon; Fire rune x6 Uncommon; Chaos rune x2 Uncommon; Earth rune x4 Uncommon; Earth talisman x1 Uncommon; Grimy guam x1 Rare; Grimy marrentill x1 Rare; Grimy tarromin x1 Rare; Grimy harralander x1 Rare; Grimy ranarr x1 Rare; Grimy irit x1 Rare; Grimy avantoe x1 Rare; Grimy kwuarm x1 Rare; Grimy cadantine x1 Rare; Grimy lantadyme x1 Rare; Grimy dwarf weed x1 Uncommon; Coins x10-30 Very common; Cabbage x1 Uncommon; Copper ore x1 Uncommon; Fishing bait x10-30 Rare; Clue scroll (easy) x1 Rare"
+claim = "The 2011 wiki Drops section for Afflicted has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drops']; Bronze med helm x1 Uncommon [under 'Armour and Weapons']; Iron dagger x1 Uncommon [under 'Armour and Weapons']; Bronze arrow x7 Uncommon [under 'Armour and Weapons']; Bronze bolts x5-11 Uncommon [under 'Armour and Weapons']; Sling x1 Uncommon [under 'Armour and Weapons']; Mind rune x9 Uncommon [under 'Runes and Talismans']; Fire rune x6 Uncommon [under 'Runes and Talismans']; Chaos rune x2 Uncommon [under 'Runes and Talismans']; Earth rune x4 Uncommon [under 'Runes and Talismans']; Earth talisman x1 Uncommon [under 'Runes and Talismans']; Grimy guam x1 Rare [under 'Herbs']; Grimy marrentill x1 Rare [under 'Herbs']; Grimy tarromin x1 Rare [under 'Herbs']; Grimy harralander x1 Rare [under 'Herbs']; Grimy ranarr x1 Rare [under 'Herbs']; Grimy irit x1 Rare [under 'Herbs']; Grimy avantoe x1 Rare [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy dwarf weed x1 Uncommon [under 'Herbs']; Coins x10-30 Very common [under 'Other']; Cabbage x1 Uncommon [under 'Other']; Copper ore x1 Uncommon [under 'Other']; Fishing bait x10-30 Rare [under 'Other']; Clue scroll (easy) x1 Rare [under 'Other']"
 sources = ["wiki-afflicted"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -347,11 +340,10 @@ sources = []
 id = "mort_afflicted_man-op2"
 element = "npc:mort_afflicted_man"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-afflicted"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-mort_afflicted_man"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -370,11 +362,10 @@ sources = []
 id = "mort_afflicted_woman-op2"
 element = "npc:mort_afflicted_woman"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-afflicted"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-mort_afflicted_woman"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -393,11 +384,10 @@ sources = []
 id = "mort_afflicted_man2-op2"
 element = "npc:mort_afflicted_man2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-afflicted"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-mort_afflicted_man2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -416,9 +406,8 @@ sources = []
 id = "mort_afflicted_woman2-op2"
 element = "npc:mort_afflicted_woman2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-afflicted"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-mort_afflicted_woman2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

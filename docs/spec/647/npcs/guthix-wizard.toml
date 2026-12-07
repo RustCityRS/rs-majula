@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-guthix_wizard_11639"
 kind = "cache"
 ref = "npc:guthix_wizard_11639"
@@ -43,7 +36,7 @@ ref = "npc:guthix_wizard_11639"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Guthix wizard: 125, 110"
+claim = "2011 wiki Infobox Monster 'level' for Guthix wizard: 125, 110"
 sources = ["wiki-guthix-wizard"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,7 +157,7 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Guthix wizard: Bones x1 Always; Air battlestaff x1 Uncommon; Water battlestaff x1 Uncommon; Earth battlestaff x1 Uncommon; Fire battlestaff x1 Uncommon; Earth rune x79, 86 Uncommon; Fire rune x51 Uncommon; Nature rune x30 Uncommon; Death rune x45 Uncommon; Blood rune x8 Uncommon; Law rune x9, 10 Uncommon; Water rune x42, 146 Uncommon; Coins x89 Uncommon"
+claim = "The 2011 wiki Drops section for Guthix wizard has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Air battlestaff x1 Uncommon [under 'Weapons and armour']; Water battlestaff x1 Uncommon [under 'Weapons and armour']; Earth battlestaff x1 Uncommon [under 'Weapons and armour']; Fire battlestaff x1 Uncommon [under 'Weapons and armour']; Earth rune x79, 86 Uncommon [under 'Runes']; Fire rune x51 Uncommon [under 'Runes']; Nature rune x30 Uncommon [under 'Runes']; Death rune x45 Uncommon [under 'Runes']; Blood rune x8 Uncommon [under 'Runes']; Law rune x9, 10 Uncommon [under 'Runes']; Water rune x42, 146 Uncommon [under 'Runes']; Coins x89 Uncommon [under 'Other']"
 sources = ["wiki-guthix-wizard"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
@@ -204,20 +197,18 @@ status = "settled"
 id = "guthix_wizard-op2"
 element = "npc:guthix_wizard"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-guthix-wizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-guthix_wizard"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "guthix_wizard_11639-op2"
 element = "npc:guthix_wizard_11639"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-guthix-wizard"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-guthix_wizard_11639"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

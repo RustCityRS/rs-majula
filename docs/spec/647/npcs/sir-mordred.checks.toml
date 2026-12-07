@@ -1,0 +1,113 @@
+[[checks]]
+fact = "sir_mordred-lp-conflict"
+claim_hash = "e55e515664"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. cache all.npc:8845 'hitpoints=380' (npc:sir_mordred); wiki Sir Mordred revid 553551, 2011-05-18, infobox line 7 '|LP = 500'. The revision's prose gives no LP number."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "00d79043a8"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 7 '|LP = 500'. This conflicts with cache hitpoints=380 (all.npc:8845); see sir_mordred-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "da0b689c7c"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 10 '|aggressive = Only when talked to.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1dad7770ed"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 12 '|poisonous = No'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "eea9d574db"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 11 '|immune to poison = No' (in the full text, not in the shown lines)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "cbcac84975"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 17 '|attack style = Melee'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ef9d419a11"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 13 '|max hit = 57'. The max-hit formula is not compared here, per the spec note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "10e204f065"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 14 '|weakness = Slash'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "3dbbc4118b"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551, 2011-05-18, infobox line 16 '|examine = Leader of the Renegade Knights.'; prose line 22 agrees. Cache desc matches at all.npc:8841."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a8089578f6"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551 (2011-05-18), infobox line 8: '|slaylvl = No'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "3b7286781f"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551 (2011-05-18), infobox line 9: '|members = Yes'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dff083d28c"
+result = "ok"
+detail = "wiki Sir Mordred revid 553551 (2011-05-18), infobox line 15: '|always drops = [[Bones]]'. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9725d2739a"
+result = "ok"
+detail = "wiki Sir Mordred, revid 553551, dated 2011-05-18 in the spec's source record (the dump file has no timestamp), before build 2011-05-23. Infobox line 6: '|level = 39'. Single wiki source; cache vislevel=39 (all.npc:8832) exists but is not cited for this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "sir_mordred-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc, [sir_mordred] block (line 8827), line 8831 'op2=Attack'. Wiki: Game controls, revid 533770, 2011-04-29 (before build 2011-05-23), line 15: '*On a character that can be attacked, usually of a higher level: Attack.' Both sources match the claim. The wiki's 'usually of a higher level' qualifier is not repeated in the claim but does not contradict it."
+checked = "2026-12-07"
+by = "haiku-5.5"

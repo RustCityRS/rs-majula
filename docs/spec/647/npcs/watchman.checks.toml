@@ -1,0 +1,120 @@
+[[checks]]
+fact = "yanille_watchman-lp-conflict"
+claim_hash = "cb5cc447c5"
+result = "unresolved"
+detail = "Conflict between two sources, and neither settles it. c-yanille_watchman (all.npc line 1350): hitpoints=220. wiki-watchman (revid 560839, 2011-05-20, before build 2011-05-23): |LP = 700 (line 9). No other cited source addresses this value, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9bfab1b03a"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |LP = 700 (line 9)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "33a924eab8"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |aggressive = Yes (line 12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "2d167dc406"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |poisonous = No (line 13)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "7e4a8414a1"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |immune to poison = No (line 14)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "b965891763"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |attack style = Melee (line 15)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "ce1b847cf8"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |max hit = Varies (line 17). The claim is the wiki's value only; our computed max hit was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "1aac11bf36"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |weakness = Crush attacks (line 18)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "df401d1864"
+result = "ok"
+detail = "wiki-watchman revid 560839, 2011-05-20 (before build 2011-05-23): |attack speed = 1/2 (line 16)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f783d3a4ec"
+result = "ok"
+detail = "wiki Watchman revid 560839, dated 2011-05-20 (before build 2011-05-23). Line 20: |examine = The strong arm of the law. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "14bf932dba"
+result = "ok"
+detail = "wiki Watchman revid 560839, dated 2011-05-20 (before build 2011-05-23). Line 10: |slaylvl = No. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d9a38d2bfd"
+result = "ok"
+detail = "wiki Watchman revid 560839, dated 2011-05-20 (before build 2011-05-23). Line 11: |members = Yes. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "71c8b709a0"
+result = "ok"
+detail = "wiki Watchman revid 560839, dated 2011-05-20 (before build 2011-05-23). Line 19: |always drops = Nothing. Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "f6d001b9af"
+result = "ok"
+detail = "wiki Watchman revid 560839 (dated 2011-05-20 in the spec's source metadata, before build 2011-05-23), infobox line 8: '|level = Varies'. Exact match. The raw text has no timestamp, so the date comes from the spec's source entry. Single source, so the 'needs a second dated 2011 source' condition still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "yanille_watchman-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:1328-1331 [yanille_watchman] has op2=Attack. Wiki Game controls revid 533770 (dated 2011-04-29, before build 2011-05-23) line 15 reads 'On a character that can be attacked, usually of a higher level: Attack.' The source supports the claim; its 'usually of a higher level' qualifier is omitted from the claim, which does not change the match."
+checked = "2026-12-07"
+by = "haiku-5.5"

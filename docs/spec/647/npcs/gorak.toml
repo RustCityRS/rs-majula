@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-gorak_6218"
 kind = "cache"
 ref = "npc:gorak_6218"
@@ -68,7 +61,7 @@ ref = "npc:gorak_10211"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Gorak: 145/149"
+claim = "2011 wiki Infobox Monster 'level' for Gorak: 145/149"
 sources = ["wiki-gorak"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -205,11 +198,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Gorak: Big bones x1 Common; Curved bone x1 ; Long bone x1 ; Adamant kiteshield x1 Uncommon; Steel plateskirt x1 Uncommon; Steel platelegs x1 Uncommon; Rune med helm x1 ; Shield left half x1 Very rare; Iron 2h sword x1 Uncommon; Iron halberd x1 Common; Steel thrownaxe x1 ; Mithril thrownaxe x1 ; Mithril arrow (p++) x4 ; Rune javelin x5 ; Bronze dagger (p+) x1 ; Rune spear x1 Rare; Dragon spear x1 Very rare; Uncut sapphire x1 Uncommon; Uncut emerald x1 Uncommon; Uncut ruby x1 Common; Uncut diamond x1 Common; Grimy guam x1 Common; Grimy marrentill x1 Common; Grimy tarromin x1 Common; Grimy ranarr x1 Uncommon; Grimy avantoe x1 Uncommon; Grimy kwuarm x1 Uncommon; Grimy cadantine x1 Uncommon; Grimy lantadyme x1 Uncommon; Coins x27, 97, 104, 132, 286 Common; Gorak claws x1 Common; Loop half of a key x1 Uncommon; Tooth half of a key x1 Uncommon; Long, sharp claws x1 Common; Nature talisman x1 Common; Ring of life x1 Rare; Clue scroll (hard) x1 Rare; Court summons x1 Rare; Rare drop table xVaries Rare"
+claim = "The 2011 wiki Drops section for Gorak has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Big bones x1 Common [under 'Bones']; Curved bone x1 (no rarity given) [under 'Bones']; Long bone x1 (no rarity given) [under 'Bones']; Adamant kiteshield x1 Uncommon [under 'Armour']; Steel plateskirt x1 Uncommon [under 'Armour']; Steel platelegs x1 Uncommon [under 'Armour']; Rune med helm x1 (no rarity given) [under 'Armour']; Rune chainbody x1 Rare [under 'Armour']; Shield left half x1 Very rare [under 'Armour']; Iron 2h sword x1 Uncommon [under 'Weapons']; Iron halberd x1 Common [under 'Weapons']; Steel thrownaxe x1 (no rarity given) [under 'Weapons']; Mithril thrownaxe x1 (no rarity given) [under 'Weapons']; Mithril arrow (p++) x4 (no rarity given) [under 'Weapons']; Rune javelin x5 (no rarity given) [under 'Weapons']; Bronze dagger (p+) x1 (no rarity given) [under 'Weapons']; Rune spear x1 Rare [under 'Weapons']; Dragon spear x1 Very rare [under 'Weapons']; Uncut sapphire x1 Uncommon [under 'Gems']; Uncut emerald x1 Uncommon [under 'Gems']; Uncut ruby x1 Common [under 'Gems']; Uncut diamond x1 Common [under 'Gems']; Grimy guam x1 Common [under 'Herbs']; Grimy marrentill x1 Common [under 'Herbs']; Grimy tarromin x1 Common [under 'Herbs']; Grimy ranarr x1 Uncommon [under 'Herbs']; Grimy avantoe x1 Uncommon [under 'Herbs']; Grimy kwuarm x1 Uncommon [under 'Herbs']; Grimy cadantine x1 Uncommon [under 'Herbs']; Grimy lantadyme x1 Uncommon [under 'Herbs']; Coins x27, 97, 104, 132, 286 Common [under 'Other']; Gorak claws x1 Common [under 'Other']; Loop half of a key x1 Uncommon [under 'Other']; Tooth half of a key x1 Uncommon [under 'Other']; Long, sharp claws x1 Common (wiki note: Only dropped during [[Fur 'n' Seek/Wish list) [under 'Other']; Nature talisman x1 Common [under 'Other']; Ring of life x1 Rare [under 'Other']; Clue scroll (hard) x1 Rare [under 'Other']; Court summons x1 Rare [under 'Other']; Rare drop table xVaries Rare [under 'Other']"
 sources = ["wiki-gorak"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Big bones, Curved bone, Long bone, Adamant kiteshield, Steel plateskirt, Steel platelegs, Rune med helm, Shield left half, Iron 2h sword, Iron halberd, Steel thrownaxe, Mithril thrownaxe, Mithril arrow (p++), Rune javelin, Bronze dagger (p+), Rune spear, Dragon spear, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy ranarr, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Coins, Gorak claws, Loop half of a key, Tooth half of a key, Long, sharp claws, Nature talisman, Ring of life, Clue scroll (hard), Court summons, Rare drop table"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Big bones, Curved bone, Long bone, Adamant kiteshield, Steel plateskirt, Steel platelegs, Rune med helm, Rune chainbody, Shield left half, Iron 2h sword, Iron halberd, Steel thrownaxe, Mithril thrownaxe, Mithril arrow (p++), Rune javelin, Bronze dagger (p+), Rune spear, Dragon spear, Uncut sapphire, Uncut emerald, Uncut ruby, Uncut diamond, Grimy guam, Grimy marrentill, Grimy tarromin, Grimy ranarr, Grimy avantoe, Grimy kwuarm, Grimy cadantine, Grimy lantadyme, Coins, Gorak claws, Loop half of a key, Tooth half of a key, Long, sharp claws, Nature talisman, Ring of life, Clue scroll (hard), Court summons, Rare drop table"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -371,33 +364,30 @@ status = "settled"
 id = "fairytale2_gorak-op2"
 element = "npc:fairytale2_gorak"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fairytale2_gorak"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "gorak_6218-op2"
 element = "npc:gorak_6218"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_6218"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "gorak_10207-op2"
 element = "npc:gorak_10207"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_10207"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -416,11 +406,10 @@ sources = []
 id = "gorak_10208-op2"
 element = "npc:gorak_10208"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_10208"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -439,11 +428,10 @@ sources = []
 id = "gorak_10209-op2"
 element = "npc:gorak_10209"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_10209"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -462,11 +450,10 @@ sources = []
 id = "gorak_10210-op2"
 element = "npc:gorak_10210"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_10210"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -485,11 +472,10 @@ sources = []
 id = "gorak_10211-op2"
 element = "npc:gorak_10211"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-gorak"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-gorak_10211"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]

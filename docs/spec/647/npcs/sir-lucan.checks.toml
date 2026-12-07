@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "a46149ae9a"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 8: '|aggressive = Yes'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "c29a11d1ba"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 9: '|poisonous = No'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ea776b3069"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 10: '|immune to poison = No'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "40d12a621d"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 11: '|attack style = Melee'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "3c461b1577"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 12: '|max hit = 180 (approx)+'. Revid predates build 2011-05-23. The comparison with our computed max hit was not made here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "5c73e867e5"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 13: '|weakness = Crush'; body line 22 also says 'He is vulnerable to crush attacks.' Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "628d485d9a"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 15: '|examine = One of the Knights of the Round Table.' Exact match. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "e4ee80fe2a"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 7: '|members = Yes'. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "9db2ccee68"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12), infobox line 14: '|always drops = Nothing'. This line was not in the shown excerpt; it was found by opening the full dump. Revid predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "9f33753159"
+result = "ok"
+detail = "wiki Sir Lucan revid 553549 (2010-12-12, before build 2011-05-23). Full text: '==Locations==' then '*[[Camelot training room|Knight Waves Training Grounds]]' (line 25), and '[[Category:Quest NPCs]]' (line 27). Both parts of the claim are present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ba38d5fc40"
+result = "ok"
+detail = "Wiki Sir Lucan revid 553549, 2010-12-12 (before the 2011-05-23 build). Line 4: '|level = 120' in {{Infobox Monster}} for name = Sir Lucan (line 2)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sir_lucan-void"
+claim_hash = "25322ec826"
+result = "ok"
+detail = "Void ~/src/void/data/area/kandarin/camelot/castle/camelot_castle.npcs.toml: [sir_lucan] (line 106) has id = 6173 (line 107, matching the cache's // 6173 for kr_knight5) and max_hit_melee = 190 at line 113. Void is later code, so no source-late check applies. The other values at lines 49 (sir_bedivere, 140) and 62 (sir_gawain, 190) belong to other NPCs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kr_knight5-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls, revid 533770 (2011-04-29), 'Mouse controls > Primary button' list: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc line 154994: [kr_knight5] op2=Attack (name=Sir Lucan, size=1). Both sources are dated before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

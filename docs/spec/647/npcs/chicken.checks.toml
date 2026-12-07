@@ -1,0 +1,199 @@
+[[checks]]
+fact = "newbiechicken-level-conflict"
+claim_hash = "ea88d2a7c5"
+result = "unresolved"
+detail = "cache all.npc:31795-31797 [newbiechicken] vislevel=3 (name=Chicken). wiki Chicken revid 525370 (2011-05-18) infobox line 7 |level = 1 and line 22 'a level 1 monster'. The wiki's Locations table (line 59) says Terrova's Tutorial Island chickens are level 3, but it does not name newbiechicken, so it does not settle which value newbiechicken has. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "d64c078dbe"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 8: |LP = 30."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "64ff4da532"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 12: |aggressive = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "122683cff7"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 13: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "95c2c5962b"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 14: |immune to poison = No. (Not in the shown lines; found in the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "730585df15"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 15: |attack style = Melee. (Found in the full text.)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "727953f49e"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 16: |max hit = 15, although this monster rarely ever deals any damage at all. The claim's combat-formula comparison is out of scope for this check."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "9043989ad7"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 17: |weakness = None."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-speed"
+claim_hash = "31043bf2ff"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 18: |attack speed = 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "d5701de3de"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 20: |examine = Yep. Definitely a chicken. [[Daemonheim]]: \"Who are you calling chicken?\". The [[ ]] is wiki link markup, so the rendered text matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "1d195d59be"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 9: |slaylvl = 1."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d83b868829"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 11: |members = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "d358114989"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), line 19: |always drops = [[Bones]], [[raw chicken]]."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-locations"
+claim_hash = "e6200103ed"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), Locations table lines 37-120. Every row in the stored claim matches on location, number of chickens, closest bank and members: Farm across from cow field (8 approx., Top floor in Lumbridge Castle, run time 53 seconds, No); Fred's farm (5, Lumbridge, run time 48 seconds, No); Farm south of Falador (8, Port Sarim deposit box, run time 22 seconds, No); Terrova's house on Tutorial Island (4, None, No); North-western Entrana (4, Port Sarim deposit box, Yes). The stored claim text ends at 'Deposit box at the mon', so the later rows (Champions' Guild onward) are not part of the claim and were not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5822b62fdc"
+result = "ok"
+detail = "wiki-chicken revid 525370 (2011-05-18), line 7: '|level = 1' in Infobox Monster; line 22: 'A Chicken is a level 1 monster'. Single source, so the spec's 'needs a second source' note still stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chicken-void"
+claim_hash = "d662f1bd5a"
+result = "ok"
+detail = "void data/entity/npc/animal/chicken/chicken.npcs.toml: line 1 [chicken], line 8 immune_poison = true, line 11 drop_table = 'chicken'. Later code, not a 2011 source; judged only on what the code says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chicken-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc [chicken] line 1574: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "newbiechicken-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [newbiechicken] line 31801: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chicken_brown-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [chicken_brown] line 33935: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_chicken-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [misc_chicken] line 47819: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_chicken_brown-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [misc_chicken_brown] line 47851: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "farm_chicken_brown-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [farm_chicken_brown] line 68360: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "farm_chicken_dark_brown-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [farm_chicken_dark_brown] line 68399: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "farm_chicken_tan-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "wiki Game controls revid 533770 (2011-04-29), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache all.npc [farm_chicken_tan] line 68440: op2=Attack."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-chicken"
+claim_hash = "2871c65829"
+result = "ok"
+detail = "wiki Chicken revid 525370 (2011-05-18), Drops section lines 125-129 in page order: {{DropsLine|Name=Bones|Quantity=1|Rarity=Always}}, Raw chicken Quantity=1 Always, Feather Quantity=5,10,15 Always, Egg Quantity=1 Common, Cornucopia Quantity=1 Rare. All five rows match the claim in order, quantity and rarity."
+checked = "2026-12-07"
+by = "haiku-5.5"

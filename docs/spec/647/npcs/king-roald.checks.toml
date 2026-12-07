@@ -1,0 +1,112 @@
+[[checks]]
+fact = "surok_king-lp-conflict"
+claim_hash = "ef33003ab8"
+result = "unresolved"
+detail = "Two cited sources disagree and no third source settles it. Cache npc:surok_king (content/647/scripts/_unpack/all.npc:147582) has hitpoints=750. Wiki King Roald (monster), revid 539745, 2011-05-22, has |LP = 600 at line 7 of the raw text. The wiki revid is dated before the 2011-05-23 build, so it is not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "26a6d939c9"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |LP = 600 (line 7). This is the wiki value only. The cache disagrees (hitpoints=750), which is recorded under surok_king-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "2238851e55"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |aggressive = Yes (line 10)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "1a63a30ed1"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |poisonous = No (line 11)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "331dd6574b"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |immune to poison = No (line 12)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "af3ca762f2"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |attack style = Melee (line 13)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "114dbd9cd3"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |max hit = 40 (approx) (line 14). The computed in-game max hit is not compared here, as the generator's note states."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "3277ede7eb"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |weakness = Slash attacks (line 15)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "a86bfe26f5"
+result = "ok"
+detail = "Wiki King Roald (monster), revid 539745, 2011-05-22: |examine = Varrock's resident monarch. He looks strangely evil! (line 17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "78fc5c2e5c"
+result = "ok"
+detail = "wiki King Roald (monster), revid 539745, 2011-05-22, line 8: '|slaylvl = Not assigned'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "1b92eba910"
+result = "ok"
+detail = "wiki King Roald (monster), revid 539745, 2011-05-22, line 9: '|members = Yes'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "ee220bcc78"
+result = "ok"
+detail = "wiki King Roald (monster), revid 539745, 2011-05-22, line 16: '|always drops = None'. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "6494b276b9"
+result = "ok"
+detail = "Wiki King Roald (monster) revid 539745 (2011-05-22, before the 2011-05-23 build date), infobox line 6: '|level = 47'. Line 27 also says 'He has a combat level of 47'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "surok_king-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc, block [surok_king] (line ~147556-147559) has op2=Attack, so the cache gives the npc an Attack option. Wiki Game controls, revid 533770 (2011-04-29, before build 2011-05-23), full text wiki-533770.txt: 'On a character that can be attacked, usually of a higher level: Attack.' The wiki line matches the claim. The date comes from the source metadata; the dump file itself carries no revid header."
+checked = "2026-12-07"
+by = "haiku-5.5"

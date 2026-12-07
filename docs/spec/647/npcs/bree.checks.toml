@@ -1,0 +1,119 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "8b1813db90"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 7 '|LP = 1620'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "3e108a3bb9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 10 '|aggressive = Yes'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a71ecaaeaf"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "64046eafa9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 12 '|immune to poison = No' (the shown match was line 8, slaylvl; line 12 in the full text is the immune-to-poison field)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "12b3cd5c98"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 13 '|attack style = Ranged'; line 19 text says 'He uses strong ranged attacks'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "561a1b43d9"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 14 '|max hit = 160'. Wiki-level only; our computed max hit in [proc,npc_melee_maxhit] was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "64ef9a509b"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 15 '|weakness = Slash'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f601eb5e5d"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 17 '|examine = Champion of Truth.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "088456194e"
+result = "ok"
+detail = "wiki Bree revid 523229 (2011-05-12): line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "cda9afb703"
+result = "ok"
+detail = "wiki Bree revid 523229, 2011-05-12, line 9: |members = Yes (before build date 2011-05-23)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "319fdc6567"
+result = "ok"
+detail = "wiki Bree revid 523229, 2011-05-12, line 16: |always drops = Bones. Drops table line 26 also has Bones Rarity=Always."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "9f0006591b"
+result = "ok"
+detail = "Wiki Bree revid 523229 (2011-05-12, before build 2011-05-23) infobox line 6: '|level = 146'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bree-void"
+claim_hash = "8ada0909a0"
+result = "ok"
+detail = "Void (later code, judged only on the claim) data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml, [bree] block (id = 6252), line 57: drop_table = 'saradomin_bodyguard'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bree-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc, [bree] block (line 156409): op2=Attack, name=Bree, vislevel=146. Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Both halves of the claim are in the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drops-default"
+claim_hash = "1ae315369a"
+result = "ok"
+detail = "Wiki Bree revid 523229 (2011-05-12, before build 2011-05-23), Drops table lines 26-35, in page order: Bones Qty 1 Always; Coins Qty 1,300-1,500 Common; Ashes 1 Uncommon; Unicorn horn 6 Uncommon; Snape grass 5 Uncommon; Summer pie 1 Uncommon; Clue scroll (elite) 1 Rare; Godsword shard 1 1 Rare; Godsword shard 2 1 Rare; Godsword shard 3 1 Rare; Saradomin sword 1 Very rare. Every row and rarity matches the claim exactly. The claim's 'notes may limit a row' caveat is not contradicted by these lines."
+checked = "2026-12-07"
+by = "haiku-5.5"

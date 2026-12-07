@@ -1,0 +1,96 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "98e13d81b5"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 9: |LP = 250. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "493fc9441a"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 11: |aggressive = No. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "7265546ba4"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 12: |poisonous = No. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "ab7f6321e5"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 8: |immune to poison = No. Not in the shown best-match lines; found in the full text. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "8e17ba9e86"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 13: |attack style = [[Melee]]. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "6bab117e9e"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 14: |max hit = 20. Before build date. Only the wiki value was checked; the code's computed max hit ([proc,npc_melee_maxhit]) was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "dd1dc97bc3"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 16: |examine = A member of the Hazeel Cult. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "b9e78c188b"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 7: |slaylvl = No. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "4559f73c70"
+result = "ok"
+detail = "wiki revid 536725 (2010-12-11), line 10: |members = Yes. Before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "f936d17cb8"
+result = "ok"
+detail = "wiki Hazeel Cultist, revid 536725, dated 2010-12-11 (before build 2011-05-23). Infobox line 15: '|always drops = [[Bones]]'. Source date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "44ff437a6c"
+result = "ok"
+detail = "wiki Hazeel Cultist revid 536725, dated 2010-12-11 (before build 2011-05-23), Infobox Monster line 6: '|level = 13'. Not cited for this fact, but the cache [hazeel_cultist] block line 'vislevel=13' agrees."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hazeel_cultist-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Wiki Game controls revid 533770 (2011-04-29, before build 2011-05-23), line 15: 'On a character that can be attacked, usually of a higher level: Attack.' Cache content/647/scripts/_unpack/all.npc-29675 [hazeel_cultist] has op2=Attack (op1=Talk-to). The wiki line adds 'usually of a higher level', which the claim omits but does not contradict."
+checked = "2026-12-07"
+by = "haiku-5.5"

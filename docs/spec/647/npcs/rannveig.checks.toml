@@ -1,0 +1,104 @@
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9298137f8f"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 7 '|LP = 10'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "1ced1dbb7d"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 10 '|aggressive = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "e5519785c9"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 11 '|poisonous = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "264d0f0074"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 12 '|immune to poison = No' (found in the full text; the shown line 8 is slaylvl, not this field)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "5a6c257e62"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 13 '|attack style = [[Melee]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "4e557e525a"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 14 '|max hit = 10 (approx)'. Wiki text only; the strength/strengthbonus formula in [proc,npc_melee_maxhit] was not compared."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a23f20344f"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 17 '|weakness = [[Melee]], [[ranged]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "f786293764"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 18 '|examine = A subject of Miscellania.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "a161d0d85a"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18): line 8 '|slaylvl = No'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "d38839fc60"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18, before build 2011-05-23), raw wikitext line 9: |members = Yes"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "27e0409954"
+result = "ok"
+detail = "wiki Rannveig revid 549186 (2011-05-18, before build 2011-05-23), raw wikitext line 15: |always drops = [[Bones]]"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "ab4f9139d3"
+result = "ok"
+detail = "Wiki Rannveig revid 549186, 2011-05-18 (before build 2011-05-23), raw text line 6: '|level = 2' inside {{Infobox Monster}} (line 1, name = Rannveig at line 2). The infobox level is 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_woman_4-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc line 47289 under [misc_woman_4] reads op2=Attack (op1=Talk-to at line 47288). Wiki Game controls revid 533770 (dated 2011-04-29, before build date 2011-05-23), Primary button section: '*On a character that can be attacked, usually of a higher level: Attack.' The claim's wiki statement matches. The wiki line is one example under the primary-button default action, and the claim does not go beyond that."
+checked = "2026-12-07"
+by = "haiku-5.5"

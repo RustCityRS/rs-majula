@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-lumbcat_skeleton_goblin"
 kind = "cache"
 ref = "npc:lumbcat_skeleton_goblin"
@@ -43,7 +36,7 @@ ref = "npc:lumbcat_skeleton_goblin"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Skoblin: 14, 15"
+claim = "2011 wiki Infobox Monster 'level' for Skoblin: 14, 15"
 sources = ["wiki-skoblin"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -164,11 +157,11 @@ sources = []
 [[facts]]
 id = "drops-default"
 section = "drops"
-claim = "2011 wiki drop list for Skoblin: Bones x1 Always"
+claim = "The 2011 wiki Drops section for Skoblin has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100%']; Shortbow x1 common [under 'Weapons']; Bronze mace x1 common [under 'Weapons']; Staff of air x1 rare [under 'Weapons']; Magic staff x1 common (wiki note: (1 in 10 killed)) [under 'Weapons']; Staff x1 uncommon [under 'Weapons']; Sling x1 rare [under 'Weapons']; Bronze arrow x28 common [under 'Runes and Ammunition']; Fire rune x6 common [under 'Runes and Ammunition']; Air rune x12 uncommon [under 'Runes and Ammunition']; Water rune x6,8 common [under 'Runes and Ammunition']; Mind rune x33 (no rarity given) [under 'Runes and Ammunition']; Earth rune x6 (no rarity given) [under 'Runes and Ammunition']; Bronze chainbody x1 uncommon [under 'Armour and Jewellery']; Bronze sq shield x1 common [under 'Armour and Jewellery']; Bronze med helm x1 uncommon [under 'Armour and Jewellery']; Amulet of magic x1 rare [under 'Armour and Jewellery']; Gold amulet x1 rare [under 'Armour and Jewellery']; Holy symbol x1 common [under 'Armour and Jewellery']; Gold ring x1 common [under 'Armour and Jewellery']; Gold necklace x1 common [under 'Armour and Jewellery']; Leather body x1 uncommon [under 'Armour and Jewellery']; Leather cowl x1 common [under 'Armour and Jewellery']; Leather boots x1 common [under 'Armour and Jewellery']; Leather gloves x1 common [under 'Armour and Jewellery']; Amulet of defence x1 Rare [under 'Armour and Jewellery']; Copper ore x1 uncommon [under 'Ores and Bars']; Tin ore x2 uncommon [under 'Ores and Bars']; Iron bar x1 rare [under 'Ores and Bars']; Coins x235 , 400 Common [under 'Other']; Thread x10,42 common [under 'Other']; Feather x10 common [under 'Other']; Leather x1 common [under 'Other']; Fishing bait x20-50 common [under 'Other']; Earth talisman x1 rare [under 'Other']; Water talisman x1 rare [under 'Other']; Air talisman x1 common [under 'Other']; Mind talisman x1 common [under 'Other']; Fire talisman x1 Rare [under 'Other']; Mask part 4 x1 Rare [under 'Other']; Champion's scroll This creature drops the Skeleton champion scroll, but may drop the Goblin scroll also, as it is both a Skeleton and a Goblin. x1 Very rare [under 'Other']. The page closes the Drops section early with the top-level heading(s) ==Runes and Ammunition==, whose rows are drop rows too, so they are listed under that name"
 sources = ["wiki-skoblin"]
 status = "single"
 impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:3"
-note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones"
+note = "IMPL GAP: no drop script for this npc; only the default [ai_queue3,_] death_drop runs. Wiki items: Bones, Shortbow, Bronze mace, Staff of air, Magic staff, Staff, Sling, Bronze arrow, Fire rune, Air rune, Water rune, Mind rune, Earth rune, Bronze chainbody, Bronze sq shield, Bronze med helm, Amulet of magic, Gold amulet, Holy symbol, Gold ring, Gold necklace, Leather body, Leather cowl, Leather boots, Leather gloves, Amulet of defence, Copper ore, Tin ore, Iron bar, Coins, Thread, Feather, Leather, Fishing bait, Earth talisman, Water talisman, Air talisman, Mind talisman, Fire talisman, Mask part 4"
 gapkind = "no drop script (default death drop only)"
 needs = "a second dated 2011 source for the drop table"
 
@@ -220,20 +213,18 @@ status = "settled"
 id = "lotg_goblin_skeleton-op2"
 element = "npc:lotg_goblin_skeleton"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skoblin"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lotg_goblin_skeleton"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
 id = "lumbcat_skeleton_goblin-op2"
 element = "npc:lumbcat_skeleton_goblin"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-skoblin"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-lumbcat_skeleton_goblin"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"

@@ -1,0 +1,112 @@
+[[checks]]
+fact = "viking_draugen-lp-conflict"
+claim_hash = "263297f33e"
+result = "unresolved"
+detail = "Two sources disagree and no third source settles it. Cache content/647/scripts/_unpack/all.npc line 43268 (npc:viking_draugen) has hitpoints=600. Wiki The Draugen revid 557242 (2011-05-22) line 7 has |LP = 690."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lp"
+claim_hash = "9532d089cd"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 7: |LP = 690. This matches the wiki claim only; the cache value (hitpoints=600, all.npc line 43268) is the conflicting source tracked in viking_draugen-lp-conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-aggressive"
+claim_hash = "95146cdbbc"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 11: |aggressive = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-poisonous"
+claim_hash = "a5a0648215"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 12: |poisonous = No."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-immune-to-poison"
+claim_hash = "8a40c4fe08"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 13: |immune to poison = Yes. Line 30 also says 'The Draugen cannot be poisoned'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-attack-style"
+claim_hash = "3f2d97ad04"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 14: |attack style = Melee."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-max-hit"
+claim_hash = "0c142658a2"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 15: |max hit = 70 (approx) (Melee)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-weakness"
+claim_hash = "a8770def76"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 16: |weakness = [[Salve amulet (unenchanted)|Salve amulet]] [[Salve amulet (e)|(e)]], Stab. Rendered: Salve amulet (e), Stab."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-examine"
+claim_hash = "1f49034bf9"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22) line 18: |examine = A fearful spirit of the drowned. Cache all.npc line 43265 (desc) has the same text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-slaylvl"
+claim_hash = "9641603ad7"
+result = "ok"
+detail = "wiki The Draugen, revid 557242 (2011-05-22), Infobox Monster line 8: '|slaylvl = No'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-members"
+claim_hash = "eebb85f328"
+result = "ok"
+detail = "wiki The Draugen, revid 557242 (2011-05-22), Infobox Monster line 10: '|members = Yes'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-always-drops"
+claim_hash = "dd3ec59c00"
+result = "ok"
+detail = "wiki The Draugen, revid 557242 (2011-05-22), Infobox Monster line 17: '|always drops = Nothing'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-level"
+claim_hash = "5db62443b1"
+result = "ok"
+detail = "Wiki The Draugen revid 557242 (2011-05-22, before build 2011-05-23) line 6: '|level = 69'. Line 21 of the same revision: 'The Draugen is a level 69 monster...'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_draugen-op2"
+claim_hash = "e355f4ea7f"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc line 43256, [viking_draugen], op2=Attack (name=The Draugen). Wiki 'Game controls' revid 533770, dated 2011-04-29 (before build 2011-05-23): under 'Primary button', 'On a character that can be attacked, usually of a higher level: Attack.' Both sources support the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

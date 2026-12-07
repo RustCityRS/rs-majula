@@ -29,13 +29,6 @@ date = "2011-04-29"
 url = "http://138.197.104.72:8090/index.php?oldid=533770&action=raw"
 
 [[sources]]
-id = "wiki-monster-544061"
-kind = "wiki"
-ref = "Monster, revid 544061"
-date = "2011-05-21"
-url = "http://138.197.104.72:8090/index.php?oldid=544061&action=raw"
-
-[[sources]]
 id = "c-feud_arabian_guard1_1"
 kind = "cache"
 ref = "npc:feud_arabian_guard1_1"
@@ -88,7 +81,7 @@ ref = "npc:feud_arabian_guard2_2"
 [[facts]]
 id = "wiki-level"
 section = "combat"
-claim = "2011 wiki Infobox Monster 'combat levels' for Bandit: 22, 41, 56, 57, 74"
+claim = "2011 wiki Infobox Monster 'level' for Bandit: 22, 41, 56, 57, 74"
 sources = ["wiki-bandit"]
 status = "single"
 needs = "a second dated 2011 source (recording or cache) for this value"
@@ -217,7 +210,7 @@ sources = []
 [[facts]]
 id = "drops-bandit"
 section = "drops"
-claim = "2011 wiki drop list for Bandit: Bones x1 Always; Chaos rune x2 Common; Death rune x2 Uncommon; Nature rune x2 Uncommon; Law rune x2 Uncommon; Cosmic rune x2 Common; Grimy dwarf weed x1 Rare; Grimy lantadyme x1 Rare; Grimy cadantine x1 Rare; Grimy kwuarm x1 Rare; Grimy avantoe x1 Rare; Grimy irit x1 Rare; Grimy ranarr x1 Rare; Grimy tarromin x1 Uncommon; Grimy marrentill x1 Uncommon; Grimy guam x1 Uncommon; Iron battleaxe x1 Uncommon; Iron scimitar x1 Uncommon; Steel hatchet x1 Common; Steel sq shield x1 Uncommon; Uncut sapphire x1 Common; Uncut emerald x1 Common; Uncut ruby x1 Uncommon; Uncut diamond x1 Rare; Coins x12-50 Common; Coal x1 Common; Steel bar x1 Uncommon; Court summons x1 Very rare"
+claim = "The 2011 wiki Drops section for Bandit has these rows, in page order (notes elsewhere on the page may limit a row to some places, levels or quests): Bones x1 Always [under '100% drop']; Chaos rune x2 Common [under 'Runes']; Death rune x2 Uncommon [under 'Runes']; Nature rune x2 Uncommon [under 'Runes']; Law rune x2 Uncommon [under 'Runes']; Cosmic rune x2 Common [under 'Runes']; Grimy dwarf weed x1 Rare [under 'Herbs']; Grimy lantadyme x1 Rare [under 'Herbs']; Grimy cadantine x1 Rare [under 'Herbs']; Grimy kwuarm x1 Rare [under 'Herbs']; Grimy avantoe x1 Rare [under 'Herbs']; Grimy irit x1 Rare [under 'Herbs']; Grimy ranarr x1 Rare (wiki note: Less rare than the other rare herb drops.) [under 'Herbs']; Grimy tarromin x1 Uncommon [under 'Herbs']; Grimy marrentill x1 Uncommon [under 'Herbs']; Grimy guam x1 Uncommon [under 'Herbs']; Iron battleaxe x1 Uncommon [under 'Weapons/Armour']; Iron scimitar x1 Uncommon [under 'Weapons/Armour']; Steel hatchet x1 Common [under 'Weapons/Armour']; Steel sq shield x1 Uncommon [under 'Weapons/Armour']; Uncut sapphire x1 Common [under 'Gems']; Uncut emerald x1 Common [under 'Gems']; Uncut ruby x1 Uncommon [under 'Gems']; Uncut diamond x1 Rare [under 'Gems']; Coins x12-50 Common [under 'Other Items']; Coal x1 Common [under 'Other Items']; Steel bar x1 Uncommon [under 'Other Items']; Court summons x1 Very rare [under 'Other Items']"
 sources = ["wiki-bandit"]
 status = "single"
 impl = "content/647/scripts/drop tables/scripts/bandit.rs2:1"
@@ -397,11 +390,10 @@ status = "settled"
 id = "bandit-op2"
 element = "npc:bandit"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-bandit"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -420,11 +412,10 @@ sources = []
 id = "feud_arabian_guard1_1-op2"
 element = "npc:feud_arabian_guard1_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-feud_arabian_guard1_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -455,11 +446,10 @@ sources = []
 id = "feud_arabian_guard1_2-op2"
 element = "npc:feud_arabian_guard1_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-feud_arabian_guard1_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -514,11 +504,10 @@ sources = []
 id = "fourdiamonds_sword_bandit_1-op2"
 element = "npc:fourdiamonds_sword_bandit_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fourdiamonds_sword_bandit_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -597,11 +586,10 @@ sources = []
 id = "fourdiamonds_sword_bandit_free-op2"
 element = "npc:fourdiamonds_sword_bandit_free"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-fourdiamonds_sword_bandit_free"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -632,11 +620,10 @@ sources = []
 id = "feud_arabian_guard2_1-op2"
 element = "npc:feud_arabian_guard2_1"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-feud_arabian_guard2_1"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
@@ -667,11 +654,10 @@ sources = []
 id = "feud_arabian_guard2_2-op2"
 element = "npc:feud_arabian_guard2_2"
 action = "op2 Attack"
-outcome = "The player attacks the npc and combat starts (wiki \"Game controls\": attackable characters have the Attack option; wiki \"Monster\": \"Melee monsters will chase you if attacked far away\"). Messages: no 2011 source yet."
-sources = ["wiki-game-controls-533770", "wiki-monster-544061", "wiki-bandit"]
-status = "single"
-note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler"
-needs = "a dated 2011 Knowledge Base page or recording of this click"
+outcome = "The cache gives this npc an Attack option. The wiki \"Game controls\" page lists Attack as the click on \"a character that can be attacked\"."
+sources = ["wiki-game-controls-533770", "c-feud_arabian_guard2_2"]
+status = "settled"
+note = "cache op2=Attack; our handler [opnpc2,_]; approach [apnpc2,_] at content/647/scripts/skill_combat/scripts/player/player_combat.rs2:2; generic handler; not claimed here (no 2011 source yet, on REVIEW/npcs.md): which combat styles can hit this npc, and the combat messages"
 impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:1"
 
 [[interactions]]
