@@ -37,7 +37,9 @@ def fix_quotes(blk):
 def brief(spec, model):
     p = subprocess.run(["python3", VB, spec, "--model", model, "--dump", DUMP], capture_output=True, text=True)
     m = re.match(r"(\d+) entries", p.stderr.strip() or p.stdout.strip())
-    n = int(m.group(1)) if m else 0
+    if p.returncode or not m:  # a crashed brief is an error, never "0 entries"
+        raise RuntimeError(f"verify_brief failed on {spec} (exit {p.returncode}): {(p.stderr or p.stdout)[-300:]!r}")
+    n = int(m.group(1))
     return n, p.stdout
 
 
@@ -46,8 +48,8 @@ def spec_hashes(spec):
     ids = {}
     def walk(o):
         if isinstance(o, dict):
-            if "id" in o and ("claim" in o or "text" in o):
-                ids[o["id"]] = hashlib.sha1((o.get("claim") or o.get("text")).encode()).hexdigest()[:10]
+            if "id" in o and ("claim" in o or "outcome" in o or "text" in o):
+                ids[o["id"]] = hashlib.sha1((o.get("claim") or o.get("outcome") or o.get("text")).encode()).hexdigest()[:10]
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -61,7 +63,11 @@ def run_one(spec, model, today, max_briefs):
     out, k = [], 0
     known = spec_hashes(spec)
     while k < max_briefs:
-        n, text = brief(spec, model)
+        try:
+            n, text = brief(spec, model)
+        except RuntimeError as err:
+            out.append(f"{spec}\t-\t0\t0\t0\tbrief-error: {err}")
+            break
         if n == 0:
             out.append(f"{spec}\t-\t0\t0\t0\tdone")
             break
@@ -98,6 +104,10 @@ def run_one(spec, model, today, max_briefs):
                 c = tomllib.loads(blk)["checks"][0]
             except (tomllib.TOMLDecodeError, KeyError, IndexError):
                 bad.append(blk); continue
+            for key, val in (("checked", today), ("by", BY[model])):  # the model often leaves these two out
+                if not c.get(key):
+                    c[key] = val
+                    blk = blk.rstrip() + f'\n{key} = "{val}"'
             ok = all(c.get(x) for x in ("fact", "claim_hash", "result", "checked", "by"))
             ok = ok and known.get(c["fact"]) == c["claim_hash"]  # a real fact, its current claim
             blk = blk.replace(DUMP + "/", "").replace(str(Path.home()), "~")  # no machine paths in the repo
