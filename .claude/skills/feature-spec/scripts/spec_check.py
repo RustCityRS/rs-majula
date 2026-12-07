@@ -31,7 +31,7 @@ SECTIONS = {"requirements", "steps", "dialogue", "varps", "items", "npcs", "locs
 CACHE_FILES = {"obj", "npc", "loc", "varp", "varbit", "varpbit", "quest", "enum", "struct", "param",
                "inv", "seq", "spotanim", "dbrow", "dbtable", "area", "bas", "hunt", "mel", "idk",
                "varc", "vars", "varclan", "varclansetting", "controller", "cursor", "hitmark",
-               "mesanim", "quickchatphrase", "quickchatcat", "flo", "flu", "msi", "wma"}
+               "mesanim", "quickchatphrase", "quickchatcat", "flo", "flu", "msi", "wma", "cs2"}
 # Categories a spec may have ([feature] category). See docs/spec/647/PLAN.md.
 CATEGORIES = {"quest", "item", "npc", "loc", "spell", "skill", "interface", "shop", "system",
               "minigame", "area", "world", "music", "emote", "prayer", "combat", "transport", "random_event",
