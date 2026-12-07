@@ -1,0 +1,119 @@
+// The Clan Camp's Scribe (cache npc clan_camp_scribe) at 647. Every line is
+// from the dated 2011 Clan Camp videos (NClemKJS390, 2011-04-17; roylQDDWgQk,
+// 2011-04-13; BbiSfAJFOZE, 2011-04-13): see the PR for what is left out. The
+// player's lines repeat the option they chose, as Jagex's menus do.
+//
+// What a script cannot do (use the charter on a player, ask the database
+// whether a name is taken, found the clan) the engine does: rs-engine
+// clan_founding.rs. It keeps %clan_charter_signatures_varp (how many founders
+// signed the charter) and %clan_member_varp (in a clan) for this script.
+[opnpc1,clan_camp_scribe]
+if (inv_total(inv, clan_charter) > 0) {
+    ~chatnpc("<p,neutral>How wonderful to see you again, <text_gender("my lord", "my lady")>. Are you here to discuss clans?");
+    if (%clan_charter_signatures_varp >= ^clan_charter_cofounders) {
+        @clan_scribe_menu_full;
+    }
+    @clan_scribe_menu_chartered;
+}
+~chatnpc("<p,neutral>Good day, <text_gender("my lord", "my lady")>. Are you here to discuss clans?");
+@clan_scribe_menu;
+
+[label,clan_scribe_menu]
+switch_int (~p_choice3_header("Who are you?", 1, "Tell me about clans.", 2, "How do I start a clan?", 3, "What would you like to say?")) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,neutral>I keep a record of all clans, and distribute clan charters to those who wish to start a clan.");
+    case 2 : @clan_scribe_about_clans;
+    case 3 : @clan_scribe_how_to_start;
+}
+
+[label,clan_scribe_menu_chartered]
+switch_int (~p_choice2_header("Tell me about clans.", 1, "I've got to go now.", 2, "What would you like to say?")) {
+    case 1 : @clan_scribe_about_clans;
+    case 2 : ~chatplayer("<p,neutral>I've got to go now.");
+}
+
+// A full charter (BbiSfAJFOZE 2:20 and NClemKJS390 3:35): the option to
+// register the clan is first.
+[label,clan_scribe_menu_full]
+switch_int (~p_choice3_header("My charter is full. May I register my new clan?", 1, "Tell me about clans.", 2, "I've got to go now.", 3, "What would you like to say?")) {
+    case 1 : @clan_scribe_register;
+    case 2 : @clan_scribe_about_clans;
+    case 3 : ~chatplayer("<p,neutral>I've got to go now.");
+}
+
+[label,clan_scribe_register]
+~chatplayer("<p,neutral>My charter is full. May I register my new clan?");
+@clan_scribe_name;
+
+// The name box (clan_create_input, 20 characters) waits for the engine, which
+// asks the database whether another clan has the typed name before this goes on:
+// last_string is the name and last_int is 1 if it is taken. The engine founds
+// the clan when the player confirms the name.
+[label,clan_scribe_name]
+if_openmain(clan_create_input);
+p_stringdialog;
+def_string $name = last_string;
+def_int $taken = last_int;
+if_close;
+if ($taken = ^yes) {
+    mes("That clan name already exists. Please choose a new one.");
+    @clan_scribe_name;
+}
+switch_int (~p_choice2_header($name, 1, "Choose a different name.", 2, "Please confirm your chosen clan name.")) {
+    case 1 : if_close;
+    case 2 : @clan_scribe_name;
+}
+
+[label,clan_scribe_about_clans]
+~chatplayer("<p,quiz>Tell me about clans.");
+~chatnpc("<p,neutral>A clan allows you to form a group with other adventurers who share your outlook or interests.");
+~chatnpc("<p,neutral>If you prefer to develop your skills, then maybe a skilling clan suits your needs better.");
+switch_int (~p_choice2_header("How do I start a clan?", 1, "Let's talk about something else.", 2, "Select an Option")) {
+    case 1 : @clan_scribe_how_to_start;
+    case 2 :
+        ~chatplayer("<p,neutral>Let's talk about something else.");
+        @clan_scribe_menu;
+}
+
+[label,clan_scribe_how_to_start]
+~chatplayer("<p,quiz>How do I start a clan?");
+~chatnpc("<p,neutral>Ah, fancy yourself as a leader, <text_gender("sir", "madam")>? Well, the clan charter requires the names of a leader and four other founders.");
+~chatnpc("<p,neutral>A prospective clan leader will have to obtain a clan charter from me, and then obtain the signatures of four founders by using the charter on them directly.");
+~chatnpc("<p,neutral>You will have to assemble your fellow clan founders in the Clan Camp area to do this. You cannot start a clan anywhere else.");
+~chatnpc("<p,neutral>Make sure you get four founders to sign, mind. I cannot abide incomplete charters; you would not believe the number of times...");
+~chatnpc("<p,neutral>Ahem, anyway, once I receive a fully completed charter, I will register the clan for you.");
+~chatnpc("<p,neutral>But do not forget that you and your four founders are just the start. To make the most of a clan, you'll want to start recruiting more and more players.");
+~chatnpc("<p,neutral>Once registered, you may recruit other players using your clan vexillum, which I shall also provide you with.");
+~chatnpc("<p,neutral>Would you like me to provide you with a charter?");
+switch_int (~p_choice2_header("Yes.", 1, "No.", 2, "Select an Option")) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes.");
+        if (inv_freespace(inv) = 0) {
+            mes("You don't have enough room in your inventory.");
+            return;
+        }
+        inv_add(inv, clan_charter, 1);
+        ~chatnpc("<p,neutral>Your charter, <text_gender("sir", "madam")>, allows you to create your new clan.");
+        ~chatnpc("<p,neutral>Use your charter on someone to sign them up as a founder. Once you and four other founders are signed up on your charter, bring it back to me and I shall register you as a new clan.");
+        ~chatnpc("<p,neutral>In order to complete the process, all founders must remain nearby. Please ask your fellows to stay around the Clan Camp area.");
+        ~chatnpc("<p,neutral>Remember that you may only be part of one clan at a time, so if someone already belongs to another clan, you cannot recruit them into yours unless they leave that other clan first.");
+        ~chatnpc("<p,neutral>So, good luck to you, <text_gender("sir", "madam")>. Go forth and find the founders of your new clan!");
+    case 2 : ~chatplayer("<p,neutral>No.");
+}
+
+// "Get-vexillum" (cache npc op 3): the lines are BbiSfAJFOZE 1:10 (not in a
+// clan) and NClemKJS390 3:52, BbiSfAJFOZE 2:22 (in one).
+[opnpc3,clan_camp_scribe]
+~chatplayer("<p,quiz>Can I have a clan vexillum?");
+if (%clan_member_varp = ^no) {
+    ~chatnpc("<p,neutral>You need to be in a clan first.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough room in your inventory.");
+    return;
+}
+~chatnpc("<p,happy>Why, of course!");
+inv_add(inv, clan_flag, 1);
+~objbox(clan_flag, "The scribe hands you a vexillum.", 250, 0, ^objbox_height);

@@ -1,0 +1,12 @@
+// The Clan Camp's Captain of the Guard (cache npc clan_camp_captain): its
+// "Get-cloak" gives the clan cloak (dated 2011 videos NClemKJS390 4:20 and
+// l0JsfnycfEU, 2011-04-13). The Captain's other dialogue and the player's
+// request line were not filmed, so there are none.
+[opnpc3,clan_camp_captain]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough room in your inventory.");
+    return;
+}
+inv_add(inv, clan_cloak, 1);
+~chatnpc("<p,happy>Sure, here you go!");
+~objbox(clan_cloak, "The Captain of the Guard hands you a clan cloak.", 250, 0, ^objbox_height);

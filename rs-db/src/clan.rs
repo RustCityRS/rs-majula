@@ -280,21 +280,40 @@ impl Db {
 
     /// Founds a clan called `name` with the player as its owner.
     pub async fn found_clan(&self, owner_hash: u64, name: &str) -> Result<ClanFounded, Error> {
+        self.found_clan_with(owner_hash, name, &[]).await
+    }
+
+    /// Founds a clan called `name` with the player as its owner and `founders`
+    /// as its co-founders, who are Recruits (the dated 2011 video NClemKJS390
+    /// shows the four co-founders with the Recruit icon in the clan list).
+    /// One transaction: if the owner or a co-founder is in a clan or not
+    /// registered, or the name is taken, nothing is founded.
+    pub async fn found_clan_with(
+        &self,
+        owner_hash: u64,
+        name: &str,
+        founders: &[u64],
+    ) -> Result<ClanFounded, Error> {
         let mut tx = self.pool.begin().await?;
-        let owner: Option<(i64,)> = sqlx::query_as("SELECT id FROM players WHERE name_hash = $1")
-            .bind(owner_hash as i64)
-            .fetch_optional(&mut *tx)
-            .await?;
-        let Some((owner,)) = owner else {
-            return Ok(ClanFounded::Unregistered);
-        };
-        let member: Option<(i64,)> =
-            sqlx::query_as("SELECT clan_id FROM clan_members WHERE player_id = $1")
-                .bind(owner)
-                .fetch_optional(&mut *tx)
-                .await?;
-        if member.is_some() {
-            return Ok(ClanFounded::AlreadyInClan);
+        let mut players = Vec::with_capacity(1 + founders.len());
+        for hash in std::iter::once(&owner_hash).chain(founders) {
+            let player: Option<(i64,)> =
+                sqlx::query_as("SELECT id FROM players WHERE name_hash = $1")
+                    .bind(*hash as i64)
+                    .fetch_optional(&mut *tx)
+                    .await?;
+            let Some((player,)) = player else {
+                return Ok(ClanFounded::Unregistered);
+            };
+            let member: Option<(i64,)> =
+                sqlx::query_as("SELECT clan_id FROM clan_members WHERE player_id = $1")
+                    .bind(player)
+                    .fetch_optional(&mut *tx)
+                    .await?;
+            if member.is_some() || players.contains(&player) {
+                return Ok(ClanFounded::AlreadyInClan);
+            }
+            players.push(player);
         }
         let clan: Option<(i64,)> = sqlx::query_as(
             "INSERT INTO clans (name, name_key) VALUES ($1, lower($1))
@@ -306,14 +325,31 @@ impl Db {
         let Some((clan,)) = clan else {
             return Ok(ClanFounded::NameTaken);
         };
-        sqlx::query("INSERT INTO clan_members (player_id, clan_id, rank) VALUES ($1, $2, $3)")
-            .bind(owner)
+        for (index, player) in players.into_iter().enumerate() {
+            // clock_timestamp(), not now(): the clan lists them in the order
+            // they joined, the owner first and the co-founders as they signed.
+            sqlx::query(
+                "INSERT INTO clan_members (player_id, clan_id, rank, joined_at)
+                 VALUES ($1, $2, $3, clock_timestamp())",
+            )
+            .bind(player)
             .bind(clan)
-            .bind(RANK_OWNER)
+            .bind(if index == 0 { RANK_OWNER } else { 0 })
             .execute(&mut *tx)
             .await?;
+        }
         tx.commit().await?;
         Ok(ClanFounded::Founded(clan))
+    }
+
+    /// Whether a clan has the name, whatever its case.
+    pub async fn clan_name_taken(&self, name: &str) -> Result<bool, Error> {
+        let taken: (bool,) =
+            sqlx::query_as("SELECT EXISTS (SELECT 1 FROM clans WHERE name_key = lower($1))")
+                .bind(name)
+                .fetch_one(&self.pool)
+                .await?;
+        Ok(taken.0)
     }
 
     /// Adds the player to the clan at `rank`. `false` if they belong to a
