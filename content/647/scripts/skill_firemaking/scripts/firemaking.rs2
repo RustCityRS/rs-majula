@@ -113,7 +113,19 @@ facesquare($fire_coord);
 mes("The fire catches and the logs begin to burn.");
 def_int $delay = calc(100 + random(100)); // firemaking length: https://archive.is/zF5hb
 // Temp note: dur does not need updated
-loc_add($fire_coord, fire, 1, centrepiece_straight, $delay);
+// 2011's: Red logs, Blue logs, Green logs, Purple logs and White logs (2011 wiki, each
+// page, 2011-02 to 2011-04): "When these logs are burnt, they ignite and create a [colour]
+// fire." The five fire locs are cache 786's red_fire, blue_fire, green_fire,
+// trail_purple_fire and trail_white_fire (all named Fire, category cooking_fire).
+def_loc $fire = fire;
+switch_obj($log) {
+    case red_logs : $fire = red_fire;
+    case green_logs : $fire = green_fire;
+    case blue_logs : $fire = blue_fire;
+    case trail_logs_purple : $fire = trail_purple_fire;
+    case trail_logs_white : $fire = trail_white_fire;
+}
+loc_add($fire_coord, $fire, 1, centrepiece_straight, $delay);
 
 // -2 to match osrs behavior. Potentially this is an engine problem with world_delay being too slow though
 world_delay(add($delay, -2));
@@ -166,3 +178,36 @@ if (lineofwalk(coord, movecoord(coord, 0, 0, 1)) = true & coord = $origin_coord)
     p_teleport(movecoord(coord, 0, 0, 1));
     p_delay(0);
 }
+
+// 2011's: Gnomish firelighters (2011 wiki, rev 534532, 2011-05-03): used on regular logs,
+// the logs "turn into the colour of the gnomish firelighter used" and the firelighter is
+// used up; "You coat the logs with the (colour) chemicals." Logs (wiki rev 541018, 2011-05-21):
+// normal logs are "the only log that can be used with the coloured firelighters".
+// Which firelighter makes which logs is cache 786's: obj names Red/Green/Blue/Purple/White
+// firelighter and Red/Green/Blue/Purple/White logs.
+[label,coat_logs](obj $firelighter, obj $logs, int $logs_slot)
+if ($logs ! logs) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_namedobj $coloured;
+def_string $colour;
+switch_obj($firelighter) {
+    case gnomish_firelighter_red : $coloured = red_logs; $colour = "red";
+    case gnomish_firelighter_green : $coloured = green_logs; $colour = "green";
+    case gnomish_firelighter_blue : $coloured = blue_logs; $colour = "blue";
+    case trail_gnomish_firelighter_purple : $coloured = trail_logs_purple; $colour = "purple";
+    case trail_gnomish_firelighter_white : $coloured = trail_logs_white; $colour = "white";
+    case default : ~displaymessage(^dm_default); return;
+}
+inv_del(inv, $firelighter, 1);
+inv_setslot(inv, $logs_slot, $coloured, 1);
+mes("You coat the logs with the <$colour> chemicals.");
+
+// The firelighter is the target and the logs the item used. The other order, the logs as
+// the target, is [opheldu,_category_22] in fletching's cut_logs.rs2, which calls this too.
+[opheldu,gnomish_firelighter_red] @coat_logs(last_item, last_useitem, last_useslot);
+[opheldu,gnomish_firelighter_green] @coat_logs(last_item, last_useitem, last_useslot);
+[opheldu,gnomish_firelighter_blue] @coat_logs(last_item, last_useitem, last_useslot);
+[opheldu,trail_gnomish_firelighter_purple] @coat_logs(last_item, last_useitem, last_useslot);
+[opheldu,trail_gnomish_firelighter_white] @coat_logs(last_item, last_useitem, last_useslot);
