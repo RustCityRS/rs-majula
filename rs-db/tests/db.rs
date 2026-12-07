@@ -246,8 +246,9 @@ async fn new_accounts_get_lobby_details_that_staff_can_change(pool: PgPool) {
     assert_eq!(account.display_name, player(42).display_name);
     assert_eq!(account.gender, None);
     assert!(!account.subscribed && !account.underage && account.account_guardian);
-    // Unregistered, as every account starts.
+    // Unregistered, as every account starts, and no recovery questions.
     assert_eq!(account.email_status, 0);
+    assert_eq!(account.recovery_days, None);
     assert_eq!(
         (account.members_until_ms, account.date_of_birth_days),
         (None, None)
@@ -5139,6 +5140,153 @@ async fn email_registration_moves_through_2011s_statuses(pool: PgPool) {
             .await
             .is_err()
     );
+}
+
+/// 2011's recovery questions: a new account has none ("Not Set" in the
+/// lobby), the first set is in force at once, a change waits 14 days with the
+/// old set still in force and can be cancelled, and what the lobby reads is
+/// the day the set in force took effect, or while a change waits, the day it
+/// will.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn recovery_questions_are_not_set_until_the_player_sets_them(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&NewPlayer {
+        staff_mod_level: 0,
+        ..player(42)
+    })
+    .await
+    .unwrap();
+    let id = player_id(&pool, 42).await;
+    let day = |db: Db| async move { db.lobby_account(42).await.unwrap().unwrap().recovery_days };
+    let today: i32 =
+        sqlx::query_scalar("SELECT (now() AT TIME ZONE 'UTC')::date - DATE '1970-01-01'")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    let sets = || async {
+        sqlx::query_scalar::<_, i64>("SELECT count(*) FROM recovery_question_sets")
+            .fetch_one(&pool)
+            .await
+            .unwrap()
+    };
+    let questions = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("{tag} question {n}"))
+            .collect::<Vec<_>>()
+    };
+    let hashes = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("$argon2id$secret-{tag}-{n}"))
+            .collect::<Vec<_>>()
+    };
+
+    // A brand-new account has none: the lobby is sent day 0, "Not Set".
+    let fresh = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!((fresh.set_on, fresh.pending_on), (None, None));
+    assert_eq!(day(db.clone()).await, None);
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert!(
+        db.set_recovery_questions(id + 100, &questions("x"), &hashes("x"))
+            .await
+            .unwrap()
+            .is_none()
+    );
+
+    // The first set is in force at once: "Set", with today's date.
+    let first = db
+        .set_recovery_questions(id, &questions("first"), &hashes("first"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(!first.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // A change waits 14 days: the lobby says "Changed" with the day it
+    // takes effect, and the first set stays in force until then.
+    let second = db
+        .set_recovery_questions(id, &questions("second"), &hashes("second"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(second.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on.as_deref(), Some(second.active_on.as_str()));
+    assert_eq!(day(db.clone()).await, Some(today + 14));
+    assert_eq!(sets().await, 2);
+
+    // Another change replaces the one waiting; the one in force stays.
+    let third = db
+        .set_recovery_questions(id, &questions("third"), &hashes("third"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(third.pending);
+    assert_eq!(sets().await, 2);
+    let waiting: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(waiting, ["first question 1", "third question 1"]);
+
+    // The export lists the questions and when they took effect, never the
+    // answers' hashes.
+    let json = db.export_account(42).await.unwrap().unwrap();
+    assert!(
+        json.contains("third question 1") && !json.contains("secret"),
+        "{json}"
+    );
+
+    // Cancelling drops what waits, and "Set" is back with its first date.
+    assert!(db.cancel_recovery_questions(id).await.unwrap());
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert_eq!(sets().await, 1);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // Once a waiting change's day comes, it is the set in force, dated then,
+    // and the next change pushes the old sets out.
+    db.set_recovery_questions(id, &questions("fourth"), &hashes("fourth"))
+        .await
+        .unwrap();
+    // (Back-dated: the first set has been in force for a month, and the
+    // waiting one's 14 days ended yesterday.)
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '30 days' WHERE questions[1] = 'first question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '1 day' WHERE questions[1] = 'fourth question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert!(state.set_on.is_some() && state.pending_on.is_none());
+    assert_eq!(day(db.clone()).await, Some(today - 1));
+    db.set_recovery_questions(id, &questions("fifth"), &hashes("fifth"))
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 2);
+    let kept: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(kept, ["fourth question 1", "fifth question 1"]);
+
+    // They go with the account.
+    sqlx::query("DELETE FROM players WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 0);
 }
 
 /// A clan is founded by one player, who owns it; no two share a name (whatever
