@@ -82,6 +82,60 @@ def prune_stale(spec, known):
 UNKNOWN_HASH = hashlib.sha1(b"unknown").hexdigest()[:10]
 
 
+def sidecar(spec):
+    return Path(Path(spec).with_suffix("").as_posix() + ".checks.toml")
+
+
+def rehome(specs):
+    """A regen can move a fact to another split file (npcs-01 -> npcs-02). Move its checks along
+    when the fact id and claim hash match exactly one other spec in this run, instead of letting
+    prune_stale drop them and paying for the same check again. Returns the number moved."""
+    known = {s: spec_hashes(s) for s in specs}
+    where = {}
+    for s, ids in known.items():
+        for fid, h in ids.items():
+            where.setdefault((fid, h), []).append(s)
+    moves = {}
+    for s in specs:
+        side = sidecar(s)
+        if not side.exists():
+            continue
+        head, *blocks = re.split(r"(?m)^(?=\[\[checks\]\])", side.read_text())
+        keep = []
+        for b in blocks:
+            try:
+                c = tomllib.loads(b)["checks"][0]
+            except (tomllib.TOMLDecodeError, KeyError, IndexError):
+                keep.append(b); continue
+            key = (c.get("fact"), c.get("claim_hash"))
+            dest = where.get(key, [])
+            if known[s].get(key[0]) != key[1] and len(dest) == 1 and dest[0] != s:
+                moves.setdefault(dest[0], []).append((key, b))
+            else:
+                keep.append(b)
+        if len(keep) < len(blocks):
+            side.write_text(head + "".join(keep))
+    n = 0
+    for dest, items in moves.items():
+        side = sidecar(dest)
+        have = set()
+        if side.exists():
+            for b in re.split(r"(?m)^(?=\[\[checks\]\])", side.read_text())[1:]:
+                try:
+                    c = tomllib.loads(b)["checks"][0]
+                    have.add((c.get("fact"), c.get("claim_hash")))
+                except (tomllib.TOMLDecodeError, KeyError, IndexError):
+                    pass
+        add = [b if b.endswith("\n") else b + "\n" for key, b in items if key not in have]
+        if add:
+            with open(side, "a") as f:
+                if side.stat().st_size and not side.read_text().endswith("\n"):
+                    f.write("\n")
+                f.write("".join(add))
+            n += len(add)
+    return n
+
+
 def run_one(spec, model, today, max_briefs):
     out, k = [], 0
     known = spec_hashes(spec)
@@ -173,6 +227,9 @@ def main():
     ap.add_argument("--prune-only", action="store_true", help="only drop stale checks, ask no model")
     ap.add_argument("specs", nargs="+")
     a = ap.parse_args()
+    moved = rehome(a.specs)
+    if moved:
+        print(f"# moved {moved} checks to the split file their fact now lives in", file=sys.stderr)
     if a.prune_only:
         for s in a.specs:
             print(f"{s}\t{prune_stale(s, spec_hashes(s))} pruned")
