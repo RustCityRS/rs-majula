@@ -50678,9 +50678,11 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// 289's troll_attack/troll_block/troll_death are on frame base 461, but Arrg's models (bas_1787) are on
+// base 2400. These seqs are on base 2400, in the frame range of bas_1787's own ready and walk seqs.
+param=attack_anim,seq_13791
+param=defend_anim,seq_13792
+param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
