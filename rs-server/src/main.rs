@@ -784,6 +784,20 @@ fn public_host(host: &str) -> Result<String, String> {
     }
 }
 
+/// Where the lobby's links open: `--site-origin`, checked as a world checks
+/// it, with the same warning when it can't be used.
+#[cfg(since_647)]
+fn lobby_site_origin(origins: Option<&str>) -> Option<String> {
+    let origins = origins?;
+    let origin = rs_engine::link_origin(origins);
+    if origin.is_none() {
+        warn!(
+            "--site-origin {origins:?}: lobby links need an http or https origin of at most 200 characters, so they open nothing"
+        );
+    }
+    origin
+}
+
 #[cfg(since_647)]
 async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
     let tcp = 40000 + args.lobby_id;
@@ -819,6 +833,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
             auto_register: args.auto_register,
             block_multilog: args.block_multilog,
             passwords: Arc::new(Passwords::new(&secrets.pepper)),
+            site_origin: lobby_site_origin(args.site_origin.as_deref()),
         },
         db,
         assets,
@@ -1091,6 +1106,11 @@ async fn bootstrap(
                 "allowed"
             }
         );
+        // Rev-647: the coins obj, which Grand Exchange refunds pay in, known
+        // before the database task's first connect applies any leftover
+        // save's steps.
+        #[cfg(all(since_647, before_742))]
+        rs_engine::stockmarket::set_coins(cache);
         spawn(db_client_task(config, req_rx, resp_tx));
         (Some(req_tx), resp_rx)
     };
@@ -1224,6 +1244,7 @@ async fn bootstrap(
                 world,
                 &args.lobby_address,
                 args.lobby_id,
+                args.members,
             )
             .into(),
         ),

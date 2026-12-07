@@ -182,6 +182,13 @@ pub struct Engine {
     pub ether_ready: bool,
     #[cfg(since_647)]
     pub world_list: WorldList,
+    /// The Grand Exchange's guide prices by obj, read from the database each
+    /// time this world connects (see [`crate::stockmarket::guide_price`]).
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_prices: FxHashMap<u16, i32>,
+    /// The Grand Exchange book of a world without a database.
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_local: crate::stockmarket::LocalBook,
     pub pending_logins: Vec<PendingLogin>,
     pub next_login_id: u32,
     pub login_failures: FxHashMap<IpAddr, LoginFailures>,
@@ -284,6 +291,9 @@ impl Engine {
         db_tx: Option<UnboundedSender<DbRequest>>,
         db_rx: UnboundedReceiver<DbResponse>,
     ) -> (Self, watch::Receiver<u64>) {
+        // Rev-647: the coins obj, which Grand Exchange trades pay in.
+        #[cfg(all(since_647, before_742))]
+        crate::stockmarket::set_coins(cache);
         // Rev-647 move clicks carry ONLY the destination tile -- the client has
         // no waypoint list to hand us (see `handlers/move_click.rs`). Trusting
         // it would queue that single tile as the whole route and walk the
@@ -379,6 +389,10 @@ impl Engine {
             ether_ready: false,
             #[cfg(since_647)]
             world_list: world_list(Vec::new()),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_prices: FxHashMap::default(),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_local: Default::default(),
             pending_logins: Vec::new(),
             next_login_id: 0,
             login_failures: FxHashMap::default(),

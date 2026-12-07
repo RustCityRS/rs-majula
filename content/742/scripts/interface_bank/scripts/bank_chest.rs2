@@ -1,0 +1,18 @@
+// 2011's bank chests: "one click is all you need to open your bank" (2011 wiki "Bank chest"
+// rev 520682, 19 April 2011). Cache 786 names seven locs "Bank chest"; these five have a bank
+// op, and every placement of each opens the bank:
+// - castlewars_bankchest: Castle Wars (Use).
+// - activity_cave_bank: the Gamers' Grotto (Use).
+// - fris_bank_chest_open: Neitiznot's four (Use). "Neitiznot" rev 545015: "4 chests".
+// - duel2_chestopen: the Duel Arena (its op is Bank, the second).
+// - bank_chest_42192: Soul Wars' Nomad camp (Use).
+// Not done: pest_bank_chest has no op, and easter11_snow_imp_chest_closed is the Easter 2011
+// event's (not on this server).
+// Not done: the chests' Collect ops (the Grand Exchange's collection box; the page: only the
+// Gamers' Grotto chest collects), which need the Grand Exchange (PR #121).
+// Not done: the Bank PIN the page says a chest still asks for (no Bank PIN on this server yet).
+[oploc1,castlewars_bankchest] @openbank;
+[oploc1,activity_cave_bank] @openbank;
+[oploc1,fris_bank_chest_open] @openbank;
+[oploc2,duel2_chestopen] @openbank;
+[oploc1,bank_chest_42192] @openbank;

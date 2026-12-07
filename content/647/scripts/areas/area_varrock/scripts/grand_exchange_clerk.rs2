@@ -1,0 +1,79 @@
+// 2011's Grand Exchange clerks (npcs 6528-6531, cache 786: Talk-to,
+// Exchange, History, Sets), behind the desk in the middle of the Grand
+// Exchange. Players reach them across the desk, as the bankers beside them.
+// Sources: recordings S0MnrJ9S0Wk (2010-01-23), UK2KVL9KY (2010-02-25),
+// M4Sl3DsTtio (2010-05-20), QQIu-18wID8 (2011-01-08), 07PHniIaNZc
+// (2011-01-20); vO9sc8-t9AE (2009-03-15) where no later one shows a line.
+// Item sets (Sets, "Can you help me with item sets?") are not ported yet.
+
+[apnpc1,grand_exchange_clerk] @ge_clerk_op(1);
+[apnpc1,grand_exchange_clerk_6529] @ge_clerk_op(1);
+[apnpc1,grand_exchange_clerk_6530] @ge_clerk_op(1);
+[apnpc1,grand_exchange_clerk_6531] @ge_clerk_op(1);
+[apnpc3,grand_exchange_clerk] @ge_clerk_op(3);
+[apnpc3,grand_exchange_clerk_6529] @ge_clerk_op(3);
+[apnpc3,grand_exchange_clerk_6530] @ge_clerk_op(3);
+[apnpc3,grand_exchange_clerk_6531] @ge_clerk_op(3);
+[apnpc4,grand_exchange_clerk] @ge_clerk_op(4);
+[apnpc4,grand_exchange_clerk_6529] @ge_clerk_op(4);
+[apnpc4,grand_exchange_clerk_6530] @ge_clerk_op(4);
+[apnpc4,grand_exchange_clerk_6531] @ge_clerk_op(4);
+
+[label,ge_clerk_op](int $op)
+// Across the desk, as a bank teller (banker.rs2).
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (%exchange_tutorial = 0) {
+    @ge_clerk_lesson_first;
+}
+if ($op = 3) {
+    // 2011: Exchange opens the exchange straight away (F3NbR2TUm3U
+    // 2010-07-17, OOdpfWzmdVI 2010-12-31).
+    @stockmarket_open;
+}
+if ($op = 4) {
+    // 2011: History opens the history straight away (07PHniIaNZc @ 58-62,
+    // 2011-01-20).
+    @exchange_history_open;
+}
+@ge_clerk_talk;
+
+[label,ge_clerk_lesson_first]
+// 2010's: S0MnrJ9S0Wk @ 19.5-27.5 (2010-01-23), from Exchange: one line over
+// two boxes, the first ending at "and". Only "sir" is seen; the clerk says
+// "madam" to a woman in her other lines (M4Sl3DsTtio @ 61.5, 145). Talk-to
+// and History before the lesson are not seen: they give the same line.
+~chatnpcrange("<p,neutral>Excuse me, <text_gender("sir", "madam")>, but may I ask you to speak with Brugsen Bursen or the Grand Exchange Tutor near the entrance for a lesson. Brugsen will give an interesting, complete lesson on the Grand Exchange and the Tutor will give a smaller, plain lesson.");
+
+[label,ge_clerk_talk]
+// 2010-11's: UK2KVL9KY @ 109-112 (2010-02-25), M4Sl3DsTtio @ 57, 145
+// (2010-05-20, "madam"), QQIu-18wID8 @ 247-258 (2011-01-08).
+~chatplayer("<p,neutral>Hi there.");
+~chatnpcrange("<p,happy>Good day to you, <text_gender("sir", "madam")>. How can I help?");
+def_int $option = ~p_choice5("I want to access the Grand Exchange, please.", 1, "I want to collect my items.", 2, "Can I see a history of my offers?", 3, "Can you help me with item sets?", 4, "I'm fine, actually.", 5);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,neutral>I want to access the Grand Exchange, please.");
+        // 2009's (vO9sc8-t9AE @ 137.5, 2009-03-15; no later recording shows
+        // this branch). Only "sir" is seen.
+        ~chatnpcrange("<p,happy>Only too happy to help you, <text_gender("sir", "madam")>.");
+        @stockmarket_open;
+    case 2 :
+        ~chatplayer("<p,neutral>I want to collect my items.");
+        // 2010's: M4Sl3DsTtio @ 59.5-64.5 (2010-05-20). Only "madam" is seen.
+        ~chatnpcrange("<p,neutral>As you wish, <text_gender("sir", "madam")>.");
+        @stockcollect_open;
+    case 3 :
+        // No recording shows this branch: the player says it, as in the two
+        // above, and the history opens, as from History.
+        ~chatplayer("<p,quiz>Can I see a history of my offers?");
+        @exchange_history_open;
+    case 4 :
+        // No recording shows this branch, and item sets are not ported yet.
+        ~chatplayer("<p,quiz>Can you help me with item sets?");
+    case 5 :
+        // No recording shows this branch: the player says it.
+        ~chatplayer("<p,neutral>I'm fine, actually.");
+}

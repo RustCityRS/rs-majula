@@ -1823,3 +1823,82 @@ fn message_clanchannel_matches_client() {
     assert_eq!(p.remaining(), 2);
     assert_eq!(message.sizeof(), bytes.len());
 }
+
+/// Client UPDATE_STOCKMARKET_SLOT (`ServerProt.java`: id 33, size 20; `client.java:3074`):
+/// `g1 slot`, then `g1`; 0 empties the slot, anything else steps back one byte for
+/// `new StockMarketOffer(packet)` (`StockMarketOffer.java`): `g1b flags`, `g2 item`,
+/// `g4 price`, `g4 count`, `g4 completed_count`, `g4 completed_gold`. `get_status()` is
+/// `flags & 7` and `get_type()` is 1 (sell) when `flags & 8`.
+#[test]
+fn update_stockmarket_slot_matches_client() {
+    use rs_protocol::network::game::server::update_stockmarket_slot::UpdateStockmarketSlot;
+    use rs_protocol::network::game::server_prot::ServerProt;
+    assert_eq!(ServerProt::UpdateStockmarketSlot as u8, 33);
+    assert!(matches!(UpdateStockmarketSlot::FRAME, PacketFrame::Fixed));
+
+    // A sell offer of 1,000 coal at 228 gp, 400 sold so far for 91,200 gp, in slot 5.
+    let message = UpdateStockmarketSlot {
+        slot: 5,
+        state: 2 | 8,
+        obj: 453,
+        price: 228,
+        count: 1000,
+        completed_count: 400,
+        completed_gold: 91_200,
+    };
+    let bytes = encode(&message);
+    assert_eq!(message.sizeof(), 20);
+    let mut p = ClientPacket::new(&bytes);
+    assert_eq!(p.g1(), 5, "slot");
+    assert_ne!(p.g1(), 0, "a filled slot");
+    p.pos -= 1;
+    let flags = p.g1s();
+    assert_eq!(flags & 0x7, 2, "status");
+    assert_eq!(i32::from(flags & 0x8 == 8), 1, "sell");
+    assert_eq!(p.g2(), 453, "item");
+    assert_eq!(p.g4s(), 228, "price");
+    assert_eq!(p.g4s(), 1000, "count");
+    assert_eq!(p.g4s(), 400, "completed count");
+    assert_eq!(p.g4s(), 91_200, "completed gold");
+    p.done(20);
+
+    // A price near the 32-bit limit survives the signed read.
+    let message = UpdateStockmarketSlot {
+        slot: 0,
+        state: 5,
+        obj: 1038,
+        price: i32::MAX,
+        count: 1,
+        completed_count: 1,
+        completed_gold: i32::MAX,
+    };
+    let bytes = encode(&message);
+    let mut p = ClientPacket::new(&bytes);
+    assert_eq!(p.g1(), 0);
+    p.g1();
+    p.pos -= 1;
+    let flags = p.g1s();
+    assert_eq!((flags & 0x7, flags & 0x8), (5, 0), "a finished buy offer");
+    assert_eq!(p.g2(), 1038);
+    assert_eq!(p.g4s(), i32::MAX);
+    assert_eq!(p.g4s(), 1);
+    assert_eq!(p.g4s(), 1);
+    assert_eq!(p.g4s(), i32::MAX);
+    p.done(20);
+
+    // An empty slot: the client stops after the zero, but the packet is still 20 bytes.
+    let message = UpdateStockmarketSlot {
+        slot: 3,
+        state: 0,
+        obj: 0,
+        price: 0,
+        count: 0,
+        completed_count: 0,
+        completed_gold: 0,
+    };
+    let bytes = encode(&message);
+    assert_eq!(bytes.len(), 20);
+    let mut p = ClientPacket::new(&bytes);
+    assert_eq!(p.g1(), 3);
+    assert_eq!(p.g1(), 0, "empty");
+}

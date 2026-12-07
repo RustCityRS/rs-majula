@@ -114,6 +114,12 @@ if ($inv = worn) {
 // [if_close,bank_main] @closebank;
 
 [label,openbank]
+// 2011: a set PIN keeps the bank shut until it is entered, once a login (Bank PIN,
+// bankpin.rs2).
+if (~bankpin_asks = true) {
+    @bankpin_enter(^bankpin_for_bank);
+}
+~bankpin_bank_button;
 %bankcert = 0;
 // 2011: the bank opens on a tab, 1 for all of it (varbit 4893, void-634
 // open_bank_tab, default 1); at 0 its client shows a search's results
@@ -297,17 +303,34 @@ if ($obj = mm_monkey_in_backpack) {
     return(false);
 }
 
-if (playermember = ^false) {
-    // check for f2p bank limits, use the player's membership status rather than world type
-    if ((inv_total(bank, oc_uncert($obj)) = 0) & (sub(inv_size(bank), inv_freespace(bank)) >= ^bank_free_slots)) {
+// The player's membership status rather than the world type, and the account's email
+// status (bank.constant). A bank already over its limit keeps what it holds and takes no
+// new kinds of item until it is under it.
+if ((inv_total(bank, oc_uncert($obj)) = 0) & (sub(inv_size(bank), inv_freespace(bank)) >= ~bank_slot_limit)) {
+    if (playermember = ^false) {
         // https://youtu.be/yv-H5-IoRLs?t=9 (2006)
         // https://web.archive.org/web/20041126073829/http://img39.imageshack.us/img39/3412/firemaking.jpg (2004)
         mes("You need to subscribe for a members account if you want to");
         mes("store any more items in the bank.");
-        return(false);
+    } else {
+        // No source found for a member at 506 without an email: the full bank's message.
+        mes("You don't have enough space in your bank account.");
     }
+    return(false);
 }
 return(true);
+
+// How many kinds of item the player's bank holds: 68 free or 506 members, and 10 more
+// with a registered email (bank.constant).
+[proc,bank_slot_limit]()(int)
+def_int $limit = ^bank_free_slots;
+if (playermember = ^true) {
+    $limit = ^bank_member_slots;
+}
+if (%varclient_1324 > 2) {
+    $limit = add($limit, ^bank_email_slots);
+}
+return($limit);
 
 [label,insert_bank](int $start_slot, int $target_slot)
 def_int $src = $start_slot;

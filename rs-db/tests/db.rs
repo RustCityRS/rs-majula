@@ -1,11 +1,11 @@
 use rs_db::{
     ACTIVITY_STEP_MS, AccountDeleted, AppealFiled, CROWDED_ADDRESS, CROWDED_BROWSER, ChatLog,
-    Claim, Db, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS, ModAction, NewAppeal,
-    NewPlayer, NewRecovery, NewReplay, NewSnapshot, PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS,
-    RECOVERIES_WAITING, RESET_LOCKED, Reconciled, RecoveryAnswers, RecoveryDecided, RecoveryFiled,
-    ReplayChunk, ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog,
-    SessionLog, TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal,
-    transfer,
+    Claim, ClanFounded, ClanVar, Db, HISCORE_CATEGORIES, LobbyVisit, LogBatch, LoginAdmission,
+    LoginDevice, MAX_OTHERS, MIN_RANKED_LEVEL, ModAction, NewAppeal, NewPlayer, NewRecovery,
+    NewReplay, NewSnapshot, PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING,
+    RESET_LOCKED, Reconciled, RecoveryAnswers, RecoveryDecided, RecoveryFiled, ReplayChunk,
+    ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog, SessionLog,
+    TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal, transfer,
 };
 use rs_util::base37::to_userhash;
 use sqlx::postgres::PgPoolOptions;
@@ -123,7 +123,7 @@ async fn players_see_change_export_and_delete_their_account(pool: PgPool) {
         "{json}"
     );
     assert!(!json.contains("argon2id"), "{json}");
-    assert!(json.contains(r#""email_status": 3"#), "{json}");
+    assert!(json.contains(r#""email_status": 0"#), "{json}");
     assert!(
         json.contains(r#""name": "Spoons""#) && json.contains(r#""friend": "Test 43""#),
         "{json}"
@@ -246,7 +246,9 @@ async fn new_accounts_get_lobby_details_that_staff_can_change(pool: PgPool) {
     assert_eq!(account.display_name, player(42).display_name);
     assert_eq!(account.gender, None);
     assert!(!account.subscribed && !account.underage && account.account_guardian);
-    assert_eq!(account.email_status, 3);
+    // Unregistered, as every account starts, and no recovery questions.
+    assert_eq!(account.email_status, 0);
+    assert_eq!(account.recovery_days, None);
     assert_eq!(
         (account.members_until_ms, account.date_of_birth_days),
         (None, None)
@@ -1176,8 +1178,15 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     let db = Db::from_pool(pool.clone());
     // Attack 99 (13,034,431 XP) + Hitpoints 10.
     ranked(&db, 1, "Maxed", 0, &[(0, 130_344_310), (3, 11_540)]).await;
-    // Attack 40 + Runecrafting 2.
-    ranked(&db, 2, "Middle", 0, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    // Attack 40 + Runecrafting 30.
+    ranked(
+        &db,
+        2,
+        "Middle",
+        0,
+        &[(0, 372_240), (3, 11_540), (20, 133_630)],
+    )
+    .await;
     // Same Attack as Middle, reached later.
     ranked(&db, 3, "Second", 0, &[(0, 372_240), (3, 11_540)]).await;
     // Never ranked: a J-Mod, and a banned player.
@@ -1196,11 +1205,12 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     );
     assert_eq!(db.hiscores_count(1).await.unwrap(), 3);
 
-    // Overall: total level over the 19 skills (untrained ones count as 1).
+    // Overall: total level over every skill (untrained ones count as 1).
+    let skills = HISCORE_CATEGORIES.len() as i16 - 1;
     let overall = db.hiscores_page(0, 0, 10).await.unwrap();
     assert_eq!(names(&overall), ["Maxed", "Middle", "Second"]);
-    assert_eq!(overall[0].level, 99 + 10 + 17);
-    assert_eq!(overall[1].level, 40 + 10 + 2 + 16);
+    assert_eq!(overall[0].level, 99 + 10 + (skills - 2));
+    assert_eq!(overall[1].level, 40 + 10 + 30 + (skills - 3));
 
     // Untrained skills aren't ranked.
     assert_eq!(
@@ -1213,7 +1223,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert!(second.rank(21).is_none());
 
     // Saving unchanged XP keeps your place; gaining XP moves you.
-    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 133_630)]).await;
     assert_eq!(
         db.player_hiscores(2)
             .await
@@ -1238,7 +1248,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
 
     // An autosave doesn't touch the hiscores; the logout save does.
     db.claim_session(2, 1, 60).await.unwrap();
-    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 830)]);
+    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 133_630)]);
     assert_eq!(
         db.store_save(2, 1, &more).await.unwrap(),
         SaveResult::Stored
@@ -1261,7 +1271,42 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert_eq!(tail.iter().map(|e| e.rank).collect::<Vec<_>>(), [2, 3]);
 }
 
-/// The migration's SQL backfill builds the same rows a save does.
+/// From 2011 a skill's table starts at level 30, as runescape.com's did; the
+/// earlier sites rank any trained skill. Overall has no floor.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn hiscores_rank_skills_from_their_floor(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    // Attack 30 (13,363 XP) and Defence 29 (12,031 XP).
+    ranked(
+        &db,
+        1,
+        "Thirty",
+        0,
+        &[(0, 133_630), (1, 120_310), (3, 11_540)],
+    )
+    .await;
+    assert_eq!(
+        names(&db.hiscores_page(1, 0, 10).await.unwrap()),
+        ["Thirty"]
+    );
+    let defence = db.hiscores_page(2, 0, 10).await.unwrap();
+    let ranks = db.player_hiscores(1).await.unwrap().unwrap();
+    assert!(ranks.rank(0).is_some());
+    assert!(ranks.rank(1).is_some());
+    if MIN_RANKED_LEVEL == 30 {
+        assert!(defence.is_empty());
+        assert_eq!(db.hiscores_count(2).await.unwrap(), 0);
+        assert!(ranks.rank(2).is_none());
+    } else {
+        assert_eq!(names(&defence), ["Thirty"]);
+        assert_eq!(ranks.rank(2).unwrap().rank, 1);
+    }
+}
+
+/// The migration's SQL backfill builds the same rows a save does. It knows
+/// the 2004 skills only, as the database it ran on held 2004 saves.
+#[cfg(before_647)]
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn hiscores_backfill_matches_saves(pool: PgPool) {
@@ -3230,7 +3275,8 @@ async fn staff_keep_players_off_the_hiscores(pool: PgPool) {
     // Player moderators are ranked; Jagex moderators and maintainers aren't.
     ranked(&db, 3, "Jmod", 2, &[(0, 200_000_000)]).await;
     ranked(&db, 4, "Dev", 3, &[(0, 200_000_000)]).await;
-    ranked(&db, 5, "Pmod", 1, &[(0, 100)]).await;
+    // Level 30: 2011's tables start there.
+    ranked(&db, 5, "Pmod", 1, &[(0, 133_630)]).await;
     assert_eq!(
         names(&db.hiscores_page(1, 0, 10).await.unwrap()),
         ["Maxed", "Cheater", "Pmod"]
@@ -4553,4 +4599,785 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
         .unwrap();
     assert!(!db.name_taken(&held).await.unwrap());
     assert!(db.claim_display_name(43, &held).await.unwrap());
+}
+
+const COINS: i32 = 995;
+const COAL: i32 = 453;
+
+fn place(slot: i16, sell: bool, obj: i32, count: i32, price: i32) -> rs_db::StockmarketOp {
+    rs_db::StockmarketOp::Place {
+        slot,
+        sell,
+        obj,
+        count,
+        price,
+    }
+}
+
+/// A save that carries the Grand Exchange steps `ops`.
+fn steps(ops: &[(i64, rs_db::StockmarketOp)]) -> PlayerSave {
+    PlayerSave {
+        stockmarket_ops: ops.to_vec(),
+        stockmarket_coins: COINS,
+        ..save()
+    }
+}
+
+/// The book's copy of player `name_hash`'s slots.
+async fn book(db: &Db, name_hash: u64) -> rs_db::StockmarketState {
+    db.stockmarket_state(name_hash).await.unwrap().unwrap()
+}
+
+/// The slot's box as (obj, count) pairs.
+fn boxed(s: &rs_db::StockmarketSlot) -> Vec<(i32, i32)> {
+    s.collect_objs
+        .iter()
+        .zip(&s.collect_counts)
+        .map(|(&o, &n)| (o, n))
+        .collect()
+}
+
+/// A player's Grand Exchange steps go with their save: applied only for the
+/// world that holds their session, each once though a save is sent again,
+/// and read back by the login that claims it. A save without steps leaves
+/// the slots alone. An import (a first save) writes them whole.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn a_players_steps_go_with_their_save(pool: PgPool) {
+    use rs_db::StockmarketOp::{Abort, Take};
+    let db = Db::from_pool(pool);
+    db.create_player(&player(42)).await.unwrap();
+    db.claim_session(42, 1, 60).await.unwrap();
+
+    let placed = [
+        (1, place(1, true, COAL, 1000, 228)),
+        (2, place(4, false, 1333, 1, 15_000)),
+    ];
+    assert_eq!(
+        db.store_save(42, 1, &steps(&placed)).await.unwrap(),
+        SaveResult::Stored
+    );
+    let held = book(&db, 42).await;
+    assert_eq!(held.op_seq, 2);
+    assert_eq!(
+        held.slots.iter().map(|s| s.slot).collect::<Vec<_>>(),
+        [1, 4]
+    );
+    let coal = &held.slots[0];
+    assert_eq!(
+        (coal.state, coal.obj, coal.count, coal.price),
+        (2 | 8, COAL, 1000, 228)
+    );
+    assert!(
+        coal.seq >= 10_000_000_000_000,
+        "the book's order, after any older offer"
+    );
+    assert!(held.slots[1].seq > coal.seq, "placed after");
+    assert_eq!(
+        db.load_save(42).await.unwrap().unwrap().stockmarket,
+        Some(held.slots.clone())
+    );
+
+    // World 2 doesn't hold the session: refused, and nothing is applied.
+    assert_eq!(
+        db.store_save(42, 2, &steps(&[(3, Abort { slot: 1 })]))
+            .await
+            .unwrap(),
+        SaveResult::NotOwner
+    );
+    assert_eq!(book(&db, 42).await.slots, held.slots);
+
+    // A save without steps leaves them, and the next login reads them.
+    assert_eq!(
+        db.store_logout_save(42, 1, &save()).await.unwrap(),
+        SaveResult::Stored
+    );
+    match db.claim_session(42, 2, 60).await.unwrap() {
+        Claim::Claimed {
+            save: Some(save), ..
+        } => {
+            assert_eq!(save.stockmarket, Some(held.slots.clone()));
+            assert_eq!(save.stockmarket_op_seq, 2);
+            assert_eq!(save.stockmarket_rev, held.rev);
+        }
+        _ => panic!("expected the save"),
+    }
+
+    // Sent again with a new step (its answer was lost): only the new step.
+    let again = [placed[0], placed[1], (3, Abort { slot: 1 })];
+    assert_eq!(
+        db.store_save(42, 2, &steps(&again)).await.unwrap(),
+        SaveResult::Stored
+    );
+    let aborted = book(&db, 42).await;
+    assert_eq!(aborted.op_seq, 3);
+    assert_eq!(aborted.slots.len(), 2, "no offer placed twice");
+    assert_eq!(aborted.slots[0].state, 5 | 8);
+    assert_eq!(
+        boxed(&aborted.slots[0]),
+        [(COAL, 1000), (-1, 0)],
+        "the coal back"
+    );
+    assert!(aborted.rev > held.rev);
+    assert!(aborted.slots[0].rev > held.slots[0].rev);
+    assert_eq!(aborted.slots[1], held.slots[1], "the other slot untouched");
+
+    // Collected: the finished offer is gone.
+    let take = Take {
+        slot: 1,
+        obj: COAL,
+        count: 1000,
+    };
+    assert_eq!(
+        db.store_save(42, 2, &steps(&[(4, take)])).await.unwrap(),
+        SaveResult::Stored
+    );
+    assert_eq!(book(&db, 42).await.slots, [held.slots[1].clone()]);
+
+    // Every step sent again (an old save's answer was lost): the emptied
+    // slot stays empty. Placed a second time, the coal would be sold twice.
+    let all = [placed[0], placed[1], (3, Abort { slot: 1 }), (4, take)];
+    assert_eq!(
+        db.store_save(42, 2, &steps(&all)).await.unwrap(),
+        SaveResult::Stored
+    );
+    assert_eq!(
+        book(&db, 42).await.slots,
+        [held.slots[1].clone()],
+        "applied once"
+    );
+
+    // An import writes a first save's slots whole.
+    db.create_player(&player(43)).await.unwrap();
+    let imported = PlayerSave {
+        stockmarket: Some(vec![held.slots[1].clone()]),
+        ..save()
+    };
+    assert!(db.import_save(43, &imported).await.unwrap());
+    let theirs = book(&db, 43).await;
+    assert_eq!(theirs.slots.len(), 1);
+    assert_eq!((theirs.slots[0].slot, theirs.slots[0].obj), (4, 1333));
+}
+
+/// Offers that cross trade at the earlier offer's price, oldest first, bit
+/// by bit; the buyer gets the difference back, in the box's first space,
+/// then the objs. Each other player whose offer traded is told on the
+/// `stockmarket` channel. Offers that do not cross wait.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn crossing_offers_trade_at_the_earlier_offers_price(pool: PgPool) {
+    let db = Db::from_pool(pool);
+    for p in 1..=3 {
+        db.create_player(&player(p)).await.unwrap();
+        db.claim_session(p, 1, 60).await.unwrap();
+    }
+    let mut listener = db.stockmarket_listen().await.unwrap();
+
+    // 10 coal on sale at 213; then 4 wanted at 214.
+    db.store_save(1, 1, &steps(&[(1, place(0, true, COAL, 10, 213))]))
+        .await
+        .unwrap();
+    db.store_save(2, 1, &steps(&[(1, place(0, false, COAL, 4, 214))]))
+        .await
+        .unwrap();
+    let buy = &book(&db, 2).await.slots[0];
+    assert_eq!(
+        (buy.state, buy.completed_count, buy.completed_gold),
+        (5, 4, 852)
+    );
+    assert_eq!(
+        boxed(buy),
+        [(COINS, 4), (COAL, 4)],
+        "the change, then the coal"
+    );
+    let sale = &book(&db, 1).await.slots[0];
+    assert_eq!(
+        (sale.state, sale.completed_count, sale.completed_gold),
+        (2 | 8, 4, 852)
+    );
+    assert_eq!(boxed(sale), [(COINS, 852), (-1, 0)]);
+    let told = tokio::time::timeout(std::time::Duration::from_secs(5), listener.recv())
+        .await
+        .expect("a notice")
+        .unwrap();
+    assert_eq!(
+        told,
+        Some(1),
+        "the seller's world is told; the buyer's has the answer"
+    );
+
+    // A cheaper sale placed later waits its turn: 8 wanted at 220 take the
+    // first sale's 6 at 213, then 2 of the second's at 200.
+    db.store_save(3, 1, &steps(&[(1, place(0, true, COAL, 10, 200))]))
+        .await
+        .unwrap();
+    db.store_save(2, 1, &steps(&[(2, place(1, false, COAL, 8, 220))]))
+        .await
+        .unwrap();
+    let buy = &book(&db, 2).await.slots[1];
+    assert_eq!((buy.state, buy.completed_count), (5, 8));
+    assert_eq!(buy.completed_gold, 6 * 213 + 2 * 200);
+    assert_eq!(boxed(buy), [(COINS, 6 * 7 + 2 * 20), (COAL, 8)]);
+    assert_eq!(
+        book(&db, 1).await.slots[0].state,
+        5 | 8,
+        "the first sale is done"
+    );
+    let second = &book(&db, 3).await.slots[0];
+    assert_eq!((second.state, second.completed_count), (2 | 8, 2));
+    let mut told = Vec::new();
+    while let Ok(note) =
+        tokio::time::timeout(std::time::Duration::from_millis(500), listener.recv()).await
+    {
+        told.push(note.unwrap().unwrap());
+    }
+    told.sort_unstable();
+    assert_eq!(told, [1, 3]);
+
+    // A buy below every price waits.
+    db.store_save(1, 1, &steps(&[(2, place(1, false, COAL, 5, 199))]))
+        .await
+        .unwrap();
+    let waiting = &book(&db, 1).await.slots[1];
+    assert_eq!((waiting.state, waiting.completed_count), (2, 0));
+}
+
+/// World 1 and World 2 share the book. Players on each place offers for
+/// the same coal at once: each coal trades once, and no coins or coal are
+/// made or lost.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn two_worlds_placing_crossing_offers_at_once_trade_each_coal_once(pool: PgPool) {
+    use rs_db::StockmarketOp::{Abort, Take};
+    let db = Db::from_pool(pool);
+    let world = |p: u64| if p.is_multiple_of(2) { 2 } else { 1 };
+    for p in 1..=4 {
+        db.create_player(&player(p)).await.unwrap();
+        db.claim_session(p, world(p), 60).await.unwrap();
+    }
+    // Each player's next step number.
+    let mut next = [0i64; 5];
+    let mut step = |p: usize| {
+        next[p] += 1;
+        next[p]
+    };
+    for round in 0..10 {
+        let obj = COAL + round * 2;
+        // A sale on World 1 and a buy on World 2 at once, then a buy on
+        // each world at once for what is left.
+        let sale = steps(&[(step(1), place(0, true, obj, 10, 200))]);
+        let buy = steps(&[(step(2), place(0, false, obj, 7, 210))]);
+        let (a, b) = join!(db.store_save(1, 1, &sale), db.store_save(2, 2, &buy));
+        assert_eq!(
+            (a.unwrap(), b.unwrap()),
+            (SaveResult::Stored, SaveResult::Stored)
+        );
+        let (buy3, buy4) = (
+            steps(&[(step(3), place(0, false, obj, 7, 205))]),
+            steps(&[(step(4), place(0, false, obj, 7, 205))]),
+        );
+        let (c, d) = join!(db.store_save(3, 1, &buy3), db.store_save(4, 2, &buy4));
+        assert_eq!(
+            (c.unwrap(), d.unwrap()),
+            (SaveResult::Stored, SaveResult::Stored)
+        );
+
+        let mut slots = Vec::new();
+        for p in 1..=4 {
+            slots.push(book(&db, p).await.slots[0].clone());
+        }
+        let sold = slots[0].completed_count;
+        let bought: i32 = slots[1..].iter().map(|s| s.completed_count).sum();
+        assert_eq!((sold, bought), (10, 10), "round {round}: each coal once");
+        let in_boxes = |obj: i32| -> i64 {
+            slots
+                .iter()
+                .flat_map(boxed)
+                .filter(|&(o, _)| o == obj)
+                .map(|(_, n)| n as i64)
+                .sum()
+        };
+        assert_eq!(
+            in_boxes(obj),
+            10,
+            "round {round}: the coal, in the buyers' boxes"
+        );
+        // The buyers paid 7 x 210 and 2 x 7 x 205 up front: it is in the
+        // boxes, or still held by the buys.
+        let held: i64 = slots[1..]
+            .iter()
+            .map(|s| (s.count - s.completed_count) as i64 * s.price as i64)
+            .sum();
+        assert_eq!(
+            in_boxes(COINS) + held,
+            7 * 210 + 2 * 7 * 205,
+            "round {round}: coins kept"
+        );
+        assert_eq!(
+            slots[0].completed_gold,
+            slots[1..].iter().map(|s| s.completed_gold).sum::<i32>(),
+            "round {round}: the seller got what the buyers paid"
+        );
+
+        // Each player aborts and collects everything, for the next round.
+        for p in 1..=4 {
+            let ops = [
+                (step(p), Abort { slot: 0 }),
+                (
+                    step(p),
+                    Take {
+                        slot: 0,
+                        obj: COINS,
+                        count: i32::MAX,
+                    },
+                ),
+                (
+                    step(p),
+                    Take {
+                        slot: 0,
+                        obj,
+                        count: i32::MAX,
+                    },
+                ),
+            ];
+            let p = p as u64;
+            assert_eq!(
+                db.store_save(p, world(p), &steps(&ops)).await.unwrap(),
+                SaveResult::Stored
+            );
+            assert!(
+                book(&db, p).await.slots.is_empty(),
+                "round {round}: player {p} cleared"
+            );
+        }
+    }
+}
+
+/// Offers saved before the book matched (by a world without matching)
+/// trade when a world connects.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn the_book_trades_offers_saved_before_it_matched(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for p in 1..=2 {
+        db.create_player(&player(p)).await.unwrap();
+    }
+    for (p, state, price, seq) in [(1u64, 2 | 8, 200, 5i64), (2, 2, 230, 9)] {
+        query(
+            "INSERT INTO stockmarket_slots (player_id, slot, state, obj, price, count, \
+             completed_count, completed_gold, seq, collect_objs, collect_counts) \
+             SELECT id, 0, $2, $3, $4, 5, 0, 0, $5, '{-1,-1}', '{0,0}' FROM players WHERE name_hash = $1",
+        )
+        .bind(p as i64)
+        .bind(state as i16)
+        .bind(COAL)
+        .bind(price)
+        .bind(seq)
+        .execute(&pool)
+        .await
+        .unwrap();
+    }
+    assert_eq!(db.stockmarket_match_book(COINS).await.unwrap(), 1);
+    let sale = &book(&db, 1).await.slots[0];
+    assert_eq!(
+        (sale.state, sale.completed_gold),
+        (5 | 8, 1000),
+        "at the older sale's 200"
+    );
+    let buy = &book(&db, 2).await.slots[0];
+    assert_eq!(boxed(buy), [(COINS, 150), (COAL, 5)]);
+    assert_eq!(
+        db.stockmarket_match_book(COINS).await.unwrap(),
+        0,
+        "nothing left"
+    );
+}
+
+/// The player row `name_hash` was given.
+async fn player_id(pool: &PgPool, name_hash: u64) -> i64 {
+    sqlx::query_scalar("SELECT id FROM players WHERE name_hash = $1")
+        .bind(name_hash as i64)
+        .fetch_one(pool)
+        .await
+        .unwrap()
+}
+
+/// 2011's statuses: Unregistered, then Pending Confirmation once an address
+/// is entered, then Registered once its code is. Changing the address keeps
+/// the old one registered until the new code is entered.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn email_registration_moves_through_2011s_statuses(pool: PgPool) {
+    use rs_db::email_status::{PENDING, REGISTERED, UNREGISTERED};
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&player(42)).await.unwrap();
+    let id = player_id(&pool, 42).await;
+    let reg = |db: Db| async move { db.email_registration(id).await.unwrap().unwrap() };
+
+    let fresh = reg(db.clone()).await;
+    assert_eq!(
+        (fresh.status, fresh.email, fresh.pending),
+        (UNREGISTERED, None, None)
+    );
+    assert_eq!((fresh.code_hash, fresh.sent_secs_ago), (None, None));
+    assert!(db.email_registration(id + 1).await.unwrap().is_none());
+
+    // The email says when its code runs out.
+    let expiry = db.email_code_expiry(48).await.unwrap();
+    let now: i64 = sqlx::query_scalar("SELECT extract(epoch FROM now())::bigint")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert!((expiry.until - now - 48 * 3600).abs() <= 5, "{expiry:?}");
+    assert!(
+        expiry.says.ends_with(" UTC") && expiry.says.contains(" at "),
+        "{expiry:?}"
+    );
+    let until = expiry.until;
+
+    assert!(
+        db.begin_email_registration(id, "Zezima@Example.com", "hash1", until)
+            .await
+            .unwrap()
+    );
+    let pending = reg(db.clone()).await;
+    assert_eq!(pending.status, PENDING);
+    assert_eq!(pending.pending.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(pending.code_hash.as_deref(), Some("hash1"));
+    assert!(matches!(pending.sent_secs_ago, Some(0..=5)), "{pending:?}");
+    // enter_code.ws finds it by the address, in any case.
+    let found = db
+        .pending_email_codes("zezima@example.COM", 5)
+        .await
+        .unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(
+        (found[0].player_id, found[0].code_hash.as_str()),
+        (id, "hash1")
+    );
+    assert!(
+        db.pending_email_codes("other@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+
+    // Only the code still waiting registers it.
+    assert_eq!(db.confirm_email(id, "hash0").await.unwrap(), None);
+    assert_eq!(reg(db.clone()).await.status, PENDING);
+    assert_eq!(
+        db.confirm_email(id, "hash1").await.unwrap().as_deref(),
+        Some("Zezima@Example.com")
+    );
+    let registered = reg(db.clone()).await;
+    assert_eq!(registered.status, REGISTERED);
+    assert_eq!(registered.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!((registered.pending, registered.code_hash), (None, None));
+    assert_eq!(db.confirm_email(id, "hash1").await.unwrap(), None);
+
+    // A new address: still Registered, with the old one, until its code.
+    db.begin_email_registration(id, "new@example.com", "hash2", until)
+        .await
+        .unwrap();
+    let changing = reg(db.clone()).await;
+    assert_eq!(changing.status, REGISTERED);
+    assert_eq!(changing.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(changing.pending.as_deref(), Some("new@example.com"));
+    assert_eq!(
+        db.confirm_email(id, "hash2").await.unwrap().as_deref(),
+        Some("new@example.com")
+    );
+
+    // A code that has run out does nothing, and isn't offered.
+    db.create_player(&player(43)).await.unwrap();
+    let other = player_id(&pool, 43).await;
+    db.begin_email_registration(other, "late@example.com", "hash3", now - 1)
+        .await
+        .unwrap();
+    let late = db.email_registration(other).await.unwrap().unwrap();
+    assert_eq!((late.status, late.code_hash), (PENDING, None));
+    assert_eq!(db.confirm_email(other, "hash3").await.unwrap(), None);
+    assert!(
+        db.pending_email_codes("late@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        !db.begin_email_registration(other + 100, "x@example.com", "h", until)
+            .await
+            .unwrap()
+    );
+
+    // Before November 2010 two accounts could share an address: both codes
+    // are offered, the newest first.
+    db.create_player(&player(44)).await.unwrap();
+    db.create_player(&player(45)).await.unwrap();
+    let (first, second) = (player_id(&pool, 44).await, player_id(&pool, 45).await);
+    for (player, hash) in [(first, "hash4"), (second, "hash5")] {
+        db.begin_email_registration(player, "Shared@example.com", hash, until)
+            .await
+            .unwrap();
+    }
+    let shared = db
+        .pending_email_codes("shared@example.com", 5)
+        .await
+        .unwrap();
+    let ids: Vec<_> = shared.iter().map(|c| c.player_id).collect();
+    assert_eq!(ids, [second, first]);
+    assert_eq!(
+        db.pending_email_codes("shared@example.com", 1)
+            .await
+            .unwrap()
+            .len(),
+        1
+    );
+
+    // The column only holds the client's five values.
+    assert!(
+        sqlx::query("UPDATE account_details SET email_status = 5")
+            .execute(&pool)
+            .await
+            .is_err()
+    );
+}
+
+/// 2011's recovery questions: a new account has none ("Not Set" in the
+/// lobby), the first set is in force at once, a change waits 14 days with the
+/// old set still in force and can be cancelled, and what the lobby reads is
+/// the day the set in force took effect, or while a change waits, the day it
+/// will.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn recovery_questions_are_not_set_until_the_player_sets_them(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&NewPlayer {
+        staff_mod_level: 0,
+        ..player(42)
+    })
+    .await
+    .unwrap();
+    let id = player_id(&pool, 42).await;
+    let day = |db: Db| async move { db.lobby_account(42).await.unwrap().unwrap().recovery_days };
+    let today: i32 =
+        sqlx::query_scalar("SELECT (now() AT TIME ZONE 'UTC')::date - DATE '1970-01-01'")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    let sets = || async {
+        sqlx::query_scalar::<_, i64>("SELECT count(*) FROM recovery_question_sets")
+            .fetch_one(&pool)
+            .await
+            .unwrap()
+    };
+    let questions = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("{tag} question {n}"))
+            .collect::<Vec<_>>()
+    };
+    let hashes = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("$argon2id$secret-{tag}-{n}"))
+            .collect::<Vec<_>>()
+    };
+
+    // A brand-new account has none: the lobby is sent day 0, "Not Set".
+    let fresh = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!((fresh.set_on, fresh.pending_on), (None, None));
+    assert_eq!(day(db.clone()).await, None);
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert!(
+        db.set_recovery_questions(id + 100, &questions("x"), &hashes("x"))
+            .await
+            .unwrap()
+            .is_none()
+    );
+
+    // The first set is in force at once: "Set", with today's date.
+    let first = db
+        .set_recovery_questions(id, &questions("first"), &hashes("first"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(!first.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // A change waits 14 days: the lobby says "Changed" with the day it
+    // takes effect, and the first set stays in force until then.
+    let second = db
+        .set_recovery_questions(id, &questions("second"), &hashes("second"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(second.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on.as_deref(), Some(second.active_on.as_str()));
+    assert_eq!(day(db.clone()).await, Some(today + 14));
+    assert_eq!(sets().await, 2);
+
+    // Another change replaces the one waiting; the one in force stays.
+    let third = db
+        .set_recovery_questions(id, &questions("third"), &hashes("third"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(third.pending);
+    assert_eq!(sets().await, 2);
+    let waiting: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(waiting, ["first question 1", "third question 1"]);
+
+    // The export lists the questions and when they took effect, never the
+    // answers' hashes.
+    let json = db.export_account(42).await.unwrap().unwrap();
+    assert!(
+        json.contains("third question 1") && !json.contains("secret"),
+        "{json}"
+    );
+
+    // Cancelling drops what waits, and "Set" is back with its first date.
+    assert!(db.cancel_recovery_questions(id).await.unwrap());
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert_eq!(sets().await, 1);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // Once a waiting change's day comes, it is the set in force, dated then,
+    // and the next change pushes the old sets out.
+    db.set_recovery_questions(id, &questions("fourth"), &hashes("fourth"))
+        .await
+        .unwrap();
+    // (Back-dated: the first set has been in force for a month, and the
+    // waiting one's 14 days ended yesterday.)
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '30 days' WHERE questions[1] = 'first question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '1 day' WHERE questions[1] = 'fourth question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert!(state.set_on.is_some() && state.pending_on.is_none());
+    assert_eq!(day(db.clone()).await, Some(today - 1));
+    db.set_recovery_questions(id, &questions("fifth"), &hashes("fifth"))
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 2);
+    let kept: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(kept, ["fourth question 1", "fifth question 1"]);
+
+    // They go with the account.
+    sqlx::query("DELETE FROM players WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 0);
+}
+
+/// A clan is founded by one player, who owns it; no two share a name (whatever
+/// its case) and a player is in one at most. Its members, ban list and
+/// settings read back in the order the client lists them.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn clans_are_founded_and_read_with_their_members(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for hash in [61, 62, 63, 64] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    assert_eq!(db.clan_of(61).await.unwrap(), None);
+    assert_eq!(
+        db.found_clan(99, "Nobody").await.unwrap(),
+        ClanFounded::Unregistered
+    );
+
+    let ClanFounded::Founded(clan) = db.found_clan(61, "The Spoons").await.unwrap() else {
+        panic!("founded");
+    };
+    assert_eq!(
+        db.found_clan(62, "the spoons").await.unwrap(),
+        ClanFounded::NameTaken
+    );
+    assert_eq!(
+        db.found_clan(61, "Forks").await.unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+
+    assert!(db.add_clan_member(clan, 62, 0).await.unwrap());
+    assert!(db.add_clan_member(clan, 63, 100).await.unwrap());
+    assert!(
+        !db.add_clan_member(clan, 62, 5).await.unwrap(),
+        "one clan each"
+    );
+    db.set_clan_var(clan, 1, &ClanVar::Text("Eat soup".into()))
+        .await
+        .unwrap();
+    db.set_clan_var(clan, 3, &ClanVar::Int(0x10)).await.unwrap();
+    db.set_clan_var(clan, 3, &ClanVar::Int(0x12)).await.unwrap();
+    sqlx::query(
+        "INSERT INTO clan_bans (clan_id, player_id)
+         SELECT $1, id FROM players WHERE name_hash = 64",
+    )
+    .bind(clan)
+    .execute(&pool)
+    .await
+    .unwrap();
+
+    let record = db.clan_of(62).await.unwrap().unwrap();
+    assert_eq!(record.name, "The Spoons");
+    assert!(!record.allow_guests);
+    assert_eq!((record.rank_talk, record.rank_kick), (0, 0));
+    let members: Vec<_> = record
+        .members
+        .iter()
+        .map(|m| (m.name_hash, m.display_name.as_str(), m.rank))
+        .collect();
+    assert_eq!(
+        members,
+        [
+            (61, "Test 61", 126),
+            (62, "Test 62", 0),
+            (63, "Test 63", 100)
+        ]
+    );
+    assert_eq!(record.banned, ["Test 64"]);
+    assert_eq!(
+        record.vars,
+        [
+            (1, ClanVar::Text("Eat soup".into())),
+            (3, ClanVar::Int(0x12))
+        ]
+    );
+    assert_eq!(db.clan_of(64).await.unwrap(), None);
+}
+
+/// The Grand Exchange's guide prices are 2011-05-12's (migration 0053): one
+/// for each of the 3,415 objs cache 786 lists on the exchange
+/// (`stockmarket=yes`). Coal is 214 gp, a rune scimitar 15,300 gp and a red
+/// partyhat 1,400,000,000 gp on the RuneScape Wiki's history for that day.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn the_guide_prices_are_2011_05_12s(pool: PgPool) {
+    let db = Db::from_pool(pool);
+    let prices: BTreeMap<i32, i32> = db.stockmarket_prices().await.unwrap().into_iter().collect();
+    assert_eq!(prices.len(), 3415);
+    assert_eq!(prices.get(&453), Some(&214), "coal");
+    assert_eq!(prices.get(&1333), Some(&15_300), "rune scimitar");
+    assert_eq!(prices.get(&1038), Some(&1_400_000_000), "red partyhat");
+    assert_eq!(prices.get(&995), None, "coins are not on the exchange");
+    assert!(prices.values().all(|&p| p > 0));
 }
