@@ -18,7 +18,7 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 | shops | #222 | REVIEW/shops.md | 192 | stock lists whose comments cite OSRS, the classic wiki or 2004-06 screenshots |
 | systems | #223 | REVIEW/systems.md | 3 | bank slot count, lodestones, wiki rule sentences |
 | activities | #224 | REVIEW/activities.md | 5 | unnamed random event keys, four activities with no 2011 page |
-| items | pending | REVIEW/items.md | - | written by gen_items.py |
+| items | #225 | REVIEW/items.md | 196 | Void animation ids for the 190 weapons that punch, wiki examine/member conflicts |
 
 ## Decisions that cut across categories
 
