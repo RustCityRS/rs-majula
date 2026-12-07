@@ -4244,7 +4244,13 @@ scope=perm
 transmit=yes
 
 // 1119
-[varplayer_1119]
+// The Grand Exchange's price warning was shown for the sell offer on the
+// page (stockmarket_offers.rs2). Server-only: no 2011 clientscript, varbit
+// or server script uses varp 1119, and it is never sent.
+[stockmarket_warned]
+transmit=no
+scope=temp
+protect=no
 
 // 1120
 [varplayer_1120]
