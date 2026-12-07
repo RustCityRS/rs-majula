@@ -1,0 +1,17 @@
+[[checks]]
+fact = "yrsasshoestore-identity"
+claim_hash = "134ecc4296"
+result = "ok"
+detail = "Wiki Yrsa's Shoe Store revid 562475 (2011-04-14, before build 2011-05-23). Infobox lines: '| name = Yrsa's Shoe Store' (line 2), '| members = Yes' (line 6), '| location = [[Rellekka]]' (line 7), '| owner = [[Yrsa]]' (line 8), '| general = No' (line 9), '| special = [[Makeover]]' (line 10). All six infobox facts in the claim match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "yrsasshoestore-viking_clothing_shopkeeper-op3"
+claim_hash = "d3e56a0599"
+result = "ok"
+detail = "Both halves of the claim are supported, all sources dated before build 2011-05-23. (a) Right-click Trade goes to the shop screen: wayback KB Controls - Shops 2011-01-04 (web.archive.org/web/20110104001321) says players 'using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen' (text line 39); wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option' (line 4). The cache npc:viking_clothing_shopkeeper (content/647/scripts/_unpack/all.npc:44066-44071) has op3=Trade, so the option is named Trade. The cache does not itself say the option opens the shop screen; that comes from the KB and wiki lines. (b) The 2011 page names Yrsa as owner: wiki Yrsa's Shoe Store revid 562475 (2011-04-14), infobox line 8 'owner = [[Yrsa]]'."
+checked = "2026-12-07"
+by = "haiku-5.5"

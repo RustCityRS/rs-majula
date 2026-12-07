@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 16 says same-type shops are sometimes linked (same player, shop to shop), which does not contradict per-player stock. cache inv:chainmailshop (all.inv:431-445) has scope=temp, which is consistent with a per-player copy but does not state it on its own."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wayne-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:wayne (all.npc:19492-19529) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "b513f3aac4"
+result = "ok"
+detail = "Wiki Wayne's Chains revid 560984 (2011-03-21). Line 2: name = Wayne's Chains - Chainmail specialist. Line 6: members = No. Line 7: location = Falador. Line 8: owner = Wayne. Line 9: general = No. Line 10: special = Chainbody (Chainbodies)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wayne-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, Wayback snapshot 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc:19492-19497 [wayne] has op3=Trade; content/647/scripts/shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper] ~openshop_activenpc;' opens the shop. Both wiki and KB sources are dated before the 2011-05-23 build. The handler is 647 code cited for the open-shop step, not a 289 source."
+checked = "2026-12-07"
+by = "haiku-5.5"

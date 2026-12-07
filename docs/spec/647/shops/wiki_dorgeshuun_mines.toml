@@ -28,10 +28,17 @@ id = "cache-npc-dttd_bone_dealer"
 kind = "cache"
 ref = "npc:dttd_bone_dealer"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "nardoksboneweapons-identity"
 section = "identity"
-claim = "Nardok's Bone Weapons: members=yes, location Dorgeshuun Mines, owner Nardok, general=no, special Dorgeshuun weapons."
+claim = "Infobox name 'Cave Goblin Weapon Shop': members=yes, location Dorgeshuun Mines, owner Nardok, general=no, special Dorgeshuun weapons."
 sources = ["wiki-nardoksboneweapons-544885"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "nardoksboneweapons-dttd_bone_dealer-op3"
 element = "npc:dttd_bone_dealer"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dttd_bone_dealer", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Nardok's Bone Weapons' names Nardok as owner."
+sources = ["cache-npc-dttd_bone_dealer", "wiki-nardoksboneweapons-544885", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dttd_bone_dealer] or [opnpc3,_None] handler; no shop inv for Nardok's Bone Weapons"
 

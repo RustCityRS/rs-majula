@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-craftingshop2", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:654 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +61,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Dommik's Crafting Store', members=no, location Al Kharid, owner Dommik, general=no, special Crafting items."
+claim = "2011 wiki infobox: name 'Dommik's Crafting Store', members=no, location Al Kharid, owner Dommik, general=no, special Crafting items."
 sources = ["wiki-dommikscraftingstore-528741"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -121,77 +121,77 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 1: Chisel (obj:chisel), base stock 2, restocks one every 100 ticks."
+claim = "Slot 1: Chisel (obj:chisel), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-ring_mould"
 section = "stock"
-claim = "Slot 2: Ring mould (obj:ring_mould), base stock 4, restocks one every 100 ticks."
+claim = "Slot 2: Ring mould (obj:ring_mould), base stock 4; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-necklace_mould"
 section = "stock"
-claim = "Slot 3: Necklace mould (obj:necklace_mould), base stock 2, restocks one every 100 ticks."
+claim = "Slot 3: Necklace mould (obj:necklace_mould), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-amulet_mould"
 section = "stock"
-claim = "Slot 4: Amulet mould (obj:amulet_mould), base stock 2, restocks one every 100 ticks."
+claim = "Slot 4: Amulet mould (obj:amulet_mould), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-needle"
 section = "stock"
-claim = "Slot 5: Needle (obj:needle), base stock 3, restocks one every 100 ticks."
+claim = "Slot 5: Needle (obj:needle), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-thread"
 section = "stock"
-claim = "Slot 6: Thread (obj:thread), base stock 100, restocks one every 5 ticks."
+claim = "Slot 6: Thread (obj:thread), base stock 100; the cache stock line's third field is 5."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-holy_symbol_mould"
 section = "stock"
-claim = "Slot 7: Holy mould (obj:holy_symbol_mould), base stock 3, restocks one every 100 ticks."
+claim = "Slot 7: Holy mould (obj:holy_symbol_mould), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-sickle_mould"
 section = "stock"
-claim = "Slot 8: Sickle mould (obj:sickle_mould), base stock 6, restocks one every 15 ticks."
+claim = "Slot 8: Sickle mould (obj:sickle_mould), base stock 6; the cache stock line's third field is 15."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-tiara_mould"
 section = "stock"
-claim = "Slot 9: Tiara mould (obj:tiara_mould), base stock 10, restocks one every 100 ticks."
+claim = "Slot 9: Tiara mould (obj:tiara_mould), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-xbows_silver_bolt_mould"
 section = "stock"
-claim = "Slot 10: Bolt mould (obj:xbows_silver_bolt_mould), base stock 10, restocks one every 100 ticks."
+claim = "Slot 10: Bolt mould (obj:xbows_silver_bolt_mould), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_bracelet_mould"
 section = "stock"
-claim = "Slot 11: Bracelet mould (obj:jewl_bracelet_mould), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Bracelet mould (obj:jewl_bracelet_mould), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-craftingshop2"]
 status = "settled"
 
@@ -216,11 +216,12 @@ note = "Handler [opnpc1,dommik] opens the shop."
 id = "dommik-op3"
 element = "npc:dommik"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-dommik", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/areas/area_alkharid/scripts/dommik.rs2:3"
-note = "Handler [opnpc3,dommik] opens the shop."
+note = "Handler [opnpc3,dommik] opens the shop. It checks conditions (if-branches) before opening the shop, so the generic 'Trade opens the shop' sources do not settle it."
+needs = "a 2011 recording or page showing what Dommik's Trade option did before and after the conditions in content/647/scripts/areas/area_alkharid/scripts/dommik.rs2:3"
+sources = []
 
 [[interactions]]
 id = "craftingshop2-value-stock"

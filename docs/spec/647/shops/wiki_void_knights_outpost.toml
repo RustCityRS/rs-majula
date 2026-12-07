@@ -10,38 +10,16 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "wiki-shop-553252"
-kind = "wiki"
-ref = "Shop, revid 553252"
-date = "2011-04-18"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553252"
-
-[[sources]]
 id = "wiki-voidknightarcherystore-560415"
 kind = "wiki"
 ref = "Void Knight Archery Store, revid 560415"
 date = "2010-12-12"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560415"
 
-[[sources]]
-id = "cache-npc-pest_squire_rangeshop"
-kind = "cache"
-ref = "npc:pest_squire_rangeshop"
-
-[[sources]]
-id = "cache-npc-pest_squire_runeshop"
-kind = "cache"
-ref = "npc:pest_squire_runeshop"
-
-[[sources]]
-id = "cache-npc-pest_squire_storemaster"
-kind = "cache"
-ref = "npc:pest_squire_storemaster"
-
 [[facts]]
 id = "voidknightarcherystore-identity"
 section = "identity"
-claim = "Void Knight Archery Store: members=yes, location Void Knights' Outpost, owner Squire, general=no, special Javelins & Arrowtips."
+claim = "Infobox name 'Void Knight Archery Store': members=yes, location Void Knights' Outpost, owner Squire, general=no, special Javelins & Arrowtips."
 sources = ["wiki-voidknightarcherystore-560415"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -227,10 +205,12 @@ sources = []
 id = "voidknightarcherystore-pest_squire_rangeshop-op3"
 element = "npc:pest_squire_rangeshop"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-pest_squire_rangeshop", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,pest_squire_rangeshop] or [opnpc3,_None] handler; no shop inv for Void Knight Archery Store"
+note = "The 2011 page 'Void Knight Archery Store' names owner 'Squire', and 3 cache npcs with a Trade option share that name: pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster."
+needs = "a 2011 source saying which of pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster runs 'Void Knight Archery Store'"
+sources = []
 
 [[interactions]]
 id = "voidknightarcherystore-pest_squire_blacksmith-op1"
@@ -256,10 +236,12 @@ sources = []
 id = "voidknightarcherystore-pest_squire_runeshop-op3"
 element = "npc:pest_squire_runeshop"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-pest_squire_runeshop", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,pest_squire_runeshop] or [opnpc3,_None] handler; no shop inv for Void Knight Archery Store"
+note = "The 2011 page 'Void Knight Archery Store' names owner 'Squire', and 3 cache npcs with a Trade option share that name: pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster."
+needs = "a 2011 source saying which of pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster runs 'Void Knight Archery Store'"
+sources = []
 
 [[interactions]]
 id = "voidknightarcherystore-pest_squire_storemaster-op1"
@@ -275,10 +257,12 @@ sources = []
 id = "voidknightarcherystore-pest_squire_storemaster-op3"
 element = "npc:pest_squire_storemaster"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-pest_squire_storemaster", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,pest_squire_storemaster] or [opnpc3,_None] handler; no shop inv for Void Knight Archery Store"
+note = "The 2011 page 'Void Knight Archery Store' names owner 'Squire', and 3 cache npcs with a Trade option share that name: pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster."
+needs = "a 2011 source saying which of pest_squire_rangeshop, pest_squire_runeshop, pest_squire_storemaster runs 'Void Knight Archery Store'"
+sources = []
 
 [[interactions]]
 id = "voidknightarcherystore-pest_squire_ship_island-op1"

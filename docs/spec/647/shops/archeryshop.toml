@@ -34,6 +34,13 @@ id = "cache-npc-lowe"
 kind = "cache"
 ref = "npc:lowe"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-archeryshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:147 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Lowe's Archery Emporium', members=no, location Varrock, owner Lowe, general=no, special Bows and arrows."
+claim = "2011 wiki infobox: name 'Lowe's Archery Emporium', members=no, location Varrock, owner Lowe, general=no, special Bows and arrows."
 sources = ["wiki-lowesarcheryemporium-541186"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 1: Bronze arrow (obj:bronze_arrow), base stock 1000, restocks one every 10 ticks."
+claim = "Slot 1: Bronze arrow (obj:bronze_arrow), base stock 1000; the cache stock line's third field is 10."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=3."
@@ -109,7 +116,7 @@ note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=3."
 [[facts]]
 id = "stock-iron_arrow"
 section = "stock"
-claim = "Slot 2: Iron arrow (obj:iron_arrow), base stock 100, restocks one every 15 ticks."
+claim = "Slot 2: Iron arrow (obj:iron_arrow), base stock 100; the cache stock line's third field is 15."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=20, Buy=11."
@@ -117,7 +124,7 @@ note = "Wiki StoreLine: Stock=100, Sell=20, Buy=11."
 [[facts]]
 id = "stock-steel_arrow"
 section = "stock"
-claim = "Slot 3: Steel arrow (obj:steel_arrow), base stock 100, restocks one every 20 ticks."
+claim = "Slot 3: Steel arrow (obj:steel_arrow), base stock 100; the cache stock line's third field is 20."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=46, Buy=25."
@@ -125,7 +132,7 @@ note = "Wiki StoreLine: Stock=100, Sell=46, Buy=25."
 [[facts]]
 id = "stock-mithril_arrow"
 section = "stock"
-claim = "Slot 4: Mithril arrow (obj:mithril_arrow), base stock 100, restocks one every 100 ticks."
+claim = "Slot 4: Mithril arrow (obj:mithril_arrow), base stock 100; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=76, Buy=41."
@@ -133,7 +140,7 @@ note = "Wiki StoreLine: Stock=100, Sell=76, Buy=41."
 [[facts]]
 id = "stock-adamant_arrow"
 section = "stock"
-claim = "Slot 5: Adamant arrow (obj:adamant_arrow), base stock 30, restocks one every 100 ticks."
+claim = "Slot 5: Adamant arrow (obj:adamant_arrow), base stock 30; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=30, Sell=172, Buy=94."
@@ -141,7 +148,7 @@ note = "Wiki StoreLine: Stock=30, Sell=172, Buy=94."
 [[facts]]
 id = "stock-bolt"
 section = "stock"
-claim = "Slot 6: Bronze bolts (obj:bolt), base stock 300, restocks one every 10 ticks."
+claim = "Slot 6: Bronze bolts (obj:bolt), base stock 300; the cache stock line's third field is 10."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=300, Sell=3, Buy=1."
@@ -149,7 +156,7 @@ note = "Wiki StoreLine: Stock=300, Sell=3, Buy=1."
 [[facts]]
 id = "stock-shortbow"
 section = "stock"
-claim = "Slot 7: Shortbow (obj:shortbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Shortbow (obj:shortbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=50, Buy=27."
@@ -157,7 +164,7 @@ note = "Wiki StoreLine: Stock=10, Sell=50, Buy=27."
 [[facts]]
 id = "stock-longbow"
 section = "stock"
-claim = "Slot 8: Longbow (obj:longbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Longbow (obj:longbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=80, Buy=44."
@@ -165,7 +172,7 @@ note = "Wiki StoreLine: Stock=10, Sell=80, Buy=44."
 [[facts]]
 id = "stock-oak_shortbow"
 section = "stock"
-claim = "Slot 9: Oak shortbow (obj:oak_shortbow), base stock 10, restocks one every 200 ticks."
+claim = "Slot 9: Oak shortbow (obj:oak_shortbow), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=100, Buy=55."
@@ -173,7 +180,7 @@ note = "Wiki StoreLine: Stock=10, Sell=100, Buy=55."
 [[facts]]
 id = "stock-oak_longbow"
 section = "stock"
-claim = "Slot 10: Oak longbow (obj:oak_longbow), base stock 10, restocks one every 200 ticks."
+claim = "Slot 10: Oak longbow (obj:oak_longbow), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=160, Buy=88."
@@ -181,7 +188,7 @@ note = "Wiki StoreLine: Stock=10, Sell=160, Buy=88."
 [[facts]]
 id = "stock-willow_shortbow"
 section = "stock"
-claim = "Slot 11: Willow shortbow (obj:willow_shortbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Willow shortbow (obj:willow_shortbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=200, Buy=110."
@@ -189,7 +196,7 @@ note = "Wiki StoreLine: Stock=10, Sell=200, Buy=110."
 [[facts]]
 id = "stock-willow_longbow"
 section = "stock"
-claim = "Slot 12: Willow longbow (obj:willow_longbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 12: Willow longbow (obj:willow_longbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=320, Buy=176."
@@ -197,7 +204,7 @@ note = "Wiki StoreLine: Stock=10, Sell=320, Buy=176."
 [[facts]]
 id = "stock-maple_shortbow"
 section = "stock"
-claim = "Slot 13: Maple shortbow (obj:maple_shortbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 13: Maple shortbow (obj:maple_shortbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=400, Buy=220."
@@ -205,7 +212,7 @@ note = "Wiki StoreLine: Stock=10, Sell=400, Buy=220."
 [[facts]]
 id = "stock-maple_longbow"
 section = "stock"
-claim = "Slot 14: Maple longbow (obj:maple_longbow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 14: Maple longbow (obj:maple_longbow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=640, Buy=325."
@@ -213,7 +220,7 @@ note = "Wiki StoreLine: Stock=10, Sell=640, Buy=325."
 [[facts]]
 id = "stock-crossbow"
 section = "stock"
-claim = "Slot 15: Crossbow (obj:crossbow), base stock 10, restocks one every 400 ticks."
+claim = "Slot 15: Crossbow (obj:crossbow), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-archeryshop", "wiki-lowesarcheryemporium-541186"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=70, Buy=38."
@@ -221,7 +228,7 @@ note = "Wiki StoreLine: Stock=10, Sell=70, Buy=38."
 [[facts]]
 id = "stock-leather_armour"
 section = "stock"
-claim = "Slot 16: Leather body (obj:leather_armour), base stock 10, restocks one every 100 ticks."
+claim = "Slot 16: Leather body (obj:leather_armour), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -229,7 +236,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 17: Leather gloves (obj:leather_gloves), base stock 10, restocks one every 100 ticks."
+claim = "Slot 17: Leather gloves (obj:leather_gloves), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -237,7 +244,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 18: Leather boots (obj:leather_boots), base stock 10, restocks one every 100 ticks."
+claim = "Slot 18: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -245,7 +252,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-leather_chaps"
 section = "stock"
-claim = "Slot 19: Leather chaps (obj:leather_chaps), base stock 10, restocks one every 100 ticks."
+claim = "Slot 19: Leather chaps (obj:leather_chaps), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -253,7 +260,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-studded_body"
 section = "stock"
-claim = "Slot 20: Studded body (obj:studded_body), base stock 10, restocks one every 100 ticks."
+claim = "Slot 20: Studded body (obj:studded_body), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -261,7 +268,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-studded_chaps"
 section = "stock"
-claim = "Slot 21: Studded chaps (obj:studded_chaps), base stock 10, restocks one every 100 ticks."
+claim = "Slot 21: Studded chaps (obj:studded_chaps), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -269,7 +276,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-hardleather_body"
 section = "stock"
-claim = "Slot 22: Hardleather body (obj:hardleather_body), base stock 10, restocks one every 100 ticks."
+claim = "Slot 22: Hardleather body (obj:hardleather_body), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -288,8 +295,8 @@ note = "Handler [opnpc1,lowe] opens the shop."
 id = "lowe-op3"
 element = "npc:lowe"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-lowe", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-lowe", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

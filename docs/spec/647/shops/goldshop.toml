@@ -34,6 +34,13 @@ id = "cache-npc-grum"
 kind = "cache"
 ref = "npc:grum"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-goldshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:553 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Grum's Gold Exchange', members=no, location Port Sarim, owner Grum, general=no, special Jewellery."
+claim = "2011 wiki infobox: name 'Grum's Gold Exchange', members=no, location Port Sarim, owner Grum, general=no, special Jewellery."
 sources = ["wiki-grumsgoldexchange-535813"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -121,140 +128,140 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-gold_ring"
 section = "stock"
-claim = "Slot 1: Gold ring (obj:gold_ring), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 1: Gold ring (obj:gold_ring), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-sapphire_ring"
 section = "stock"
-claim = "Slot 2: Sapphire ring (obj:sapphire_ring), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 2: Sapphire ring (obj:sapphire_ring), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-emerald_ring"
 section = "stock"
-claim = "Slot 3: Emerald ring (obj:emerald_ring), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 3: Emerald ring (obj:emerald_ring), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-ruby_ring"
 section = "stock"
-claim = "Slot 4: Ruby ring (obj:ruby_ring), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 4: Ruby ring (obj:ruby_ring), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-diamond_ring"
 section = "stock"
-claim = "Slot 5: Diamond ring (obj:diamond_ring), base stock 0, restocks one every 3000 ticks."
+claim = "Slot 5: Diamond ring (obj:diamond_ring), base stock 0; the cache stock line's third field is 3000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-gold_necklace"
 section = "stock"
-claim = "Slot 6: Gold necklace (obj:gold_necklace), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 6: Gold necklace (obj:gold_necklace), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-sapphire_necklace"
 section = "stock"
-claim = "Slot 7: Sapphire necklace (obj:sapphire_necklace), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 7: Sapphire necklace (obj:sapphire_necklace), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-emerald_necklace"
 section = "stock"
-claim = "Slot 8: Emerald necklace (obj:emerald_necklace), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 8: Emerald necklace (obj:emerald_necklace), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-ruby_necklace"
 section = "stock"
-claim = "Slot 9: Ruby necklace (obj:ruby_necklace), base stock 0, restocks one every 3000 ticks."
+claim = "Slot 9: Ruby necklace (obj:ruby_necklace), base stock 0; the cache stock line's third field is 3000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-diamond_necklace"
 section = "stock"
-claim = "Slot 10: Diamond necklace (obj:diamond_necklace), base stock 0, restocks one every 3000 ticks."
+claim = "Slot 10: Diamond necklace (obj:diamond_necklace), base stock 0; the cache stock line's third field is 3000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-strung_gold_amulet"
 section = "stock"
-claim = "Slot 11: Gold amulet (obj:strung_gold_amulet), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 11: Gold amulet (obj:strung_gold_amulet), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-strung_sapphire_amulet"
 section = "stock"
-claim = "Slot 12: Sapphire amulet (obj:strung_sapphire_amulet), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 12: Sapphire amulet (obj:strung_sapphire_amulet), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-strung_emerald_amulet"
 section = "stock"
-claim = "Slot 13: Emerald amulet (obj:strung_emerald_amulet), base stock 0, restocks one every 3000 ticks."
+claim = "Slot 13: Emerald amulet (obj:strung_emerald_amulet), base stock 0; the cache stock line's third field is 3000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-strung_ruby_amulet"
 section = "stock"
-claim = "Slot 14: Ruby amulet (obj:strung_ruby_amulet), base stock 0, restocks one every 4000 ticks."
+claim = "Slot 14: Ruby amulet (obj:strung_ruby_amulet), base stock 0; the cache stock line's third field is 4000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-strung_diamond_amulet"
 section = "stock"
-claim = "Slot 15: Diamond amulet (obj:strung_diamond_amulet), base stock 0, restocks one every 5000 ticks."
+claim = "Slot 15: Diamond amulet (obj:strung_diamond_amulet), base stock 0; the cache stock line's third field is 5000."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_gold_bracelet"
 section = "stock"
-claim = "Slot 16: Gold bracelet (obj:jewl_gold_bracelet), base stock 0, restocks one every 100 ticks."
+claim = "Slot 16: Gold bracelet (obj:jewl_gold_bracelet), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_emerald_bracelet"
 section = "stock"
-claim = "Slot 17: Emerald bracelet (obj:jewl_emerald_bracelet), base stock 0, restocks one every 100 ticks."
+claim = "Slot 17: Emerald bracelet (obj:jewl_emerald_bracelet), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_ruby_bracelet"
 section = "stock"
-claim = "Slot 18: Ruby bracelet (obj:jewl_ruby_bracelet), base stock 0, restocks one every 100 ticks."
+claim = "Slot 18: Ruby bracelet (obj:jewl_ruby_bracelet), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_sapphire_bracelet"
 section = "stock"
-claim = "Slot 19: Sapphire bracelet (obj:jewl_sapphire_bracelet), base stock 0, restocks one every 100 ticks."
+claim = "Slot 19: Sapphire bracelet (obj:jewl_sapphire_bracelet), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jewl_diamond_bracelet"
 section = "stock"
-claim = "Slot 20: Diamond bracelet (obj:jewl_diamond_bracelet), base stock 0, restocks one every 100 ticks."
+claim = "Slot 20: Diamond bracelet (obj:jewl_diamond_bracelet), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-goldshop"]
 status = "settled"
 
@@ -272,8 +279,8 @@ note = "Handler [opnpc1,grum] opens the shop."
 id = "grum-op3"
 element = "npc:grum"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-grum", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-grum", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

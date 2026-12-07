@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:cookeryshop (content/647/scripts/_unpack/all.inv:1346) has scope=temp and restock=yes, but does not itself say 'per player'. Wiki Shop revid 553252 (2011-04-18), 'Personalised shops' section, line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" The per-player behaviour and the 2 September 2009 date come from the wiki. Revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "frenita-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:frenita (all.npc:19971) has op1=Talk-to; all.npc:19995 has param owned_shop,cookeryshop. Wiki Shop revid 553252 (2011-04-18), intro line 4: \"Players can left-click to talk to the character and ask to buy/sell items.\" The claim that op1 starts the dialogue which offers the shop matches. Revid date is before build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "frenita-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:frenita: all.npc [frenita] line 19972 reads op3=Trade (op1=Talk-to at line 19971). KB Controls - Shops, wayback 2011-01-04 (20110104001321): players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen. Wiki Shop, revid 553252 (2011-04-18 per the spec; the dump file has no date header): players can usually trade with the merchant directly by right-clicking and selecting the appropriate option; this is general support only and does not name Trade. Both dated sources are before the 2011-05-23 build date. The claim matches the KB and the cache."
+checked = "2026-12-07"
+by = "haiku-5.5"

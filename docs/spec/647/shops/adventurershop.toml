@@ -35,6 +35,13 @@ kind = "cache"
 ref = "npc:aemad"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "cache-npc-kortan"
 kind = "cache"
 ref = "npc:kortan"
@@ -53,7 +60,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-adventurershop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1079 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -66,7 +73,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Aemad's Adventuring Supplies', members=yes, location East Ardougne, owner Aemad, general=yes, special -."
+claim = "2011 wiki infobox: name 'Aemad's Adventuring Supplies', members=yes, location East Ardougne, owner Aemad, general=yes, special -."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -129,7 +136,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-vial_water"
 section = "stock"
-claim = "Slot 1: Vial of water (obj:vial_water), base stock 500, restocks one every 30 ticks."
+claim = "Slot 1: Vial of water (obj:vial_water): base stock, cache 500 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -142,7 +149,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-bronze_pickaxe"
 section = "stock"
-claim = "Slot 2: Bronze pickaxe (obj:bronze_pickaxe), base stock 2, restocks one every 100 ticks."
+claim = "Slot 2: Bronze pickaxe (obj:bronze_pickaxe): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -155,7 +162,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-iron_axe"
 section = "stock"
-claim = "Slot 3: Iron hatchet (obj:iron_axe), base stock 2, restocks one every 100 ticks."
+claim = "Slot 3: Iron hatchet (obj:iron_axe): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -168,7 +175,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-cooked_meat"
 section = "stock"
-claim = "Slot 4: Cooked meat (obj:cooked_meat), base stock 2, restocks one every 100 ticks."
+claim = "Slot 4: Cooked meat (obj:cooked_meat): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -181,7 +188,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 5: Tinderbox (obj:tinderbox), base stock 2, restocks one every 100 ticks."
+claim = "Slot 5: Tinderbox (obj:tinderbox): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -194,7 +201,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-ball_of_wool"
 section = "stock"
-claim = "Slot 6: Ball of wool (obj:ball_of_wool), base stock 30, restocks one every 100 ticks."
+claim = "Slot 6: Ball of wool (obj:ball_of_wool): base stock, cache 30 vs wiki 100."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -207,7 +214,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 7: Bronze arrow (obj:bronze_arrow), base stock 500, restocks one every 10 ticks."
+claim = "Slot 7: Bronze arrow (obj:bronze_arrow): base stock, cache 500 vs wiki 1000."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -220,7 +227,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 8: Rope (obj:rope), base stock 20, restocks one every 100 ticks."
+claim = "Slot 8: Rope (obj:rope): base stock, cache 20 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -233,7 +240,7 @@ sources = ["wiki-aemadsadventuringsupplies-518157"]
 [[facts]]
 id = "stock-papyrus"
 section = "stock"
-claim = "Slot 9: Papyrus (obj:papyrus), base stock 50, restocks one every 1000 ticks."
+claim = "Slot 9: Papyrus (obj:papyrus): base stock, cache 50 vs wiki 10."
 sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
 status = "conflict"
 [[facts.alternatives]]
@@ -295,8 +302,8 @@ impl_gap = "no [opnpc1,aemad] or [opnpc1,_shop_keeper] handler; the client shows
 id = "aemad-op3"
 element = "npc:aemad"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-aemad", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-aemad", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."
@@ -314,8 +321,8 @@ impl_gap = "no [opnpc1,kortan] or [opnpc1,_shop_keeper] handler; the client show
 id = "kortan-op3"
 element = "npc:kortan"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-kortan", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-kortan", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

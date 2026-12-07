@@ -1,0 +1,90 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, line 7): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:shilofishingshop (all.inv line 1693) has scope=temp. The wiki line states the per-player behaviour and the 2 September 2009 date. Line 16 of the same page says some same-type shops are linked, but that does not concern this shop's stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shilofishowner-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:shilofishowner (all.npc line 17151: op1=Talk-to). wiki Shop revid 553252 (2011-04-18, line 4): 'Players can left-click to talk to the character and ask to buy/sell items.' The left-click talk option and the shop offer are both in the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-fishing_rod"
+claim_hash = "96a57900e7"
+result = "unresolved"
+detail = "cache all.inv [shilofishingshop] stock1=fishing_rod,5,100 (base 5); wiki Fernahei's Fishing Hut revid 532119 (2011-05-20) line 19 {{StoreLine|Name=Fishing rod|Stock=10}} (base 10). Only these two sources exist for this fact and they disagree 1 to 1; nothing cited settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-fly_fishing_rod"
+claim_hash = "973ecdbc27"
+result = "unresolved"
+detail = "cache all.inv [shilofishingshop] stock2=fly_fishing_rod,5,100 (base 5); wiki revid 532119 (2011-05-20) line 20 Stock=10 (base 10). Only these two sources, 1 to 1; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-fishing_bait"
+claim_hash = "e48d58348d"
+result = "unresolved"
+detail = "cache all.inv [shilofishingshop] stock3=fishing_bait,200,1 (base 200); wiki revid 532119 (2011-05-20) line 21 Stock=1000 (base 1000). Only these two sources, 1 to 1; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-feather"
+claim_hash = "d56e7f0fcc"
+result = "unresolved"
+detail = "cache all.inv [shilofishingshop] stock4=feather,800,1 (base 800); wiki revid 532119 (2011-05-20) line 22 Stock=1000 (base 1000). Only these two sources, 1 to 1; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-raw_trout"
+claim_hash = "068450f7c4"
+result = "ok"
+detail = "cache all.inv [shilofishingshop] stock5=raw_trout,0,1500 (base 0, third field 1500); wiki revid 532119 (2011-05-20) line 23 Stock=0. Base stock 0 and third field 1500 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-raw_pike"
+claim_hash = "e40aba0b78"
+result = "ok"
+detail = "cache all.inv [shilofishingshop] stock6=raw_pike,0,1800 (base 0, third field 1800); wiki revid 532119 (2011-05-20) line 24 Stock=0. Base stock 0 and third field 1800 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-raw_salmon"
+claim_hash = "e65b00c6bc"
+result = "ok"
+detail = "cache all.inv [shilofishingshop] stock7=raw_salmon,0,2100 (base 0, third field 2100); wiki revid 532119 (2011-05-20) line 25 Stock=0. Base stock 0 and third field 2100 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "130978e954"
+result = "ok"
+detail = "Wiki Fernahei's Fishing Hut revid 532119 (2011-05-20, before build date 2011-05-23). Infobox: name = Fernahei's Fishing Hut (line 2), members = Yes (line 6), location = Shilo Village (line 7), owner = Fernahei (line 8), general = No (line 9), special = Fly Fishing Supplies (line 10). Lead text (line 14) also says it is a fishing shop in Shilo Village run by Fernahei."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "shilofishowner-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, Wayback 2011-01-04 (before build 2011-05-23): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252, 2011-04-18: merchants can be 'usually' traded with directly 'by right-clicking and selecting the appropriate option from the context menu.' Cache npc [shilofishowner] (content/647/scripts/_unpack/all.npc:17147-17152): op1=Talk-to, op3=Trade, category=shop_keeper. The op3 handler [opnpc3,_shop_keeper] is in content/647/scripts/shop/scripts/shop.rs2:12, which is not one of the cited sources and was not used for the verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"

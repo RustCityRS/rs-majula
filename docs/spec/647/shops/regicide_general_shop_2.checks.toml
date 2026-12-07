@@ -1,0 +1,15 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:regicide_general_shop_2 (content/647/scripts/_unpack/all.inv:2445-2446) shows only scope=temp and does not itself state per-player copies; the wiki line carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "regicidegeneralshopkeeper-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:regicidegeneralshopkeeper (content/647/scripts/_unpack/all.npc:40690-40694) has op1=Talk-to; the same block (all.npc:40725-40727) has category=shop_keeper and param=owned_shop,regicide_general_shop_2, which supports 'offers the shop'. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. That wiki line describes merchants in general, not this NPC specifically."
+checked = "2026-12-07"
+by = "haiku-5.5"

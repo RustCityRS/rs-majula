@@ -27,6 +27,13 @@ id = "cache-npc-zambo"
 kind = "cache"
 ref = "npc:zambo"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -41,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-boozeshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:586 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -94,21 +101,21 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-beer"
 section = "stock"
-claim = "Slot 1: Beer (obj:beer), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Beer (obj:beer), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-boozeshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-karamja_rum"
 section = "stock"
-claim = "Slot 2: Karamjan rum (obj:karamja_rum), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Karamjan rum (obj:karamja_rum), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-boozeshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-jug_wine"
 section = "stock"
-claim = "Slot 3: Jug of wine (obj:jug_wine), base stock 10, restocks one every 15000 ticks."
+claim = "Slot 3: Jug of wine (obj:jug_wine), base stock 10; the cache stock line's third field is 15000."
 sources = ["cache-inv-boozeshop"]
 status = "settled"
 
@@ -127,8 +134,8 @@ sources = []
 id = "zambo-op3"
 element = "npc:zambo"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-zambo", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-zambo", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

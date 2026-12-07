@@ -1,0 +1,210 @@
+[[checks]]
+fact = "price-steel_sword"
+claim_hash = "0e57b25150"
+result = "unresolved"
+detail = "Conflict between alt-1 (325) and alt-2 (235). cache inv:swordshop (content/647/scripts/_unpack/all.inv:118-138) has no price field, so it does not support alt-1 by itself. The 325 figure is the item cost=325 in all.obj [steel_sword], which is not a cited source. wiki-varrockswordshop-560035 (revid 560035, 2011-04-08) line 21: {{StoreLine|Name=Steel sword|Stock=10|Sell=235|Buy=195}}. No source beyond the two that disagree settles the buy price. The cached shop NPC params (all.npc swordshop1/swordshop2: shop_sell_multiplier 1000, shop_buy_multiplier 600) are not cited and do not settle it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-black_longsword"
+claim_hash = "cfe58f8d35"
+result = "unresolved"
+detail = "Conflict between alt-1 (960) and alt-2 (624). cache inv:swordshop has no price field, so it does not support alt-1 by itself. The 960 figure is the item cost=960 in all.obj [black_longsword], which is not a cited source. wiki-varrockswordshop-560035 (revid 560035, 2011-04-08) line 28: {{StoreLine|Name=Black longsword|Stock=10|Sell=624|Buy=576}}. Line 22 is the separate 'Black sword' row (Sell=624, Buy=374). No source beyond the two that disagree settles the buy price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:swordshop (all.inv:118-123) has scope=temp, which is the per-player inventory flag. The per-player stock claim matches the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "swordshop1-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:swordshop1 all.npc:18360 op1=Talk-to. wiki Shop revid 553252 (2011-04-18) paragraph 2: players can left-click to talk to the character and ask to buy/sell items. The cache lines do not describe the dialogue contents; the wiki line is the only description of what talking offers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "swordshop2-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:swordshop2 all.npc:18398 op1=Talk-to. wiki Shop revid 553252 (2011-04-18) paragraph 2: players can left-click to talk to the character and ask to buy/sell items. The cache lines do not describe the dialogue contents; the wiki line is the only description of what talking offers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_sword"
+claim_hash = "3a27bf491d"
+result = "ok"
+detail = "cache inv:swordshop (all.inv [swordshop]) stock1=bronze_sword,10,100: count 10, third field 100. wiki Varrock Sword Shop revid 560035 (2011-04-08, before build 2011-05-23) line 19: Bronze sword Stock=10 (line 18, Stock=1 Sell=Free, is the free sample row)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_sword"
+claim_hash = "80da66ade3"
+result = "ok"
+detail = "cache inv:swordshop stock2=iron_sword,10,200: count 10, third field 200. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 20: Iron sword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_sword"
+claim_hash = "a0f5c1bc91"
+result = "ok"
+detail = "cache inv:swordshop stock3=steel_sword,10,400: count 10, third field 400. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 21: Steel sword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_sword"
+claim_hash = "feae81579b"
+result = "ok"
+detail = "cache inv:swordshop stock4=black_sword,10,1000: count 10, third field 1000. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 22: Black sword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_sword"
+claim_hash = "20ee7c1a76"
+result = "ok"
+detail = "cache inv:swordshop stock5=mithril_sword,10,3000: count 10, third field 3000. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 23: Mithril sword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_sword"
+claim_hash = "304571091c"
+result = "ok"
+detail = "cache inv:swordshop stock6=adamant_sword,10,12000: count 10, third field 12000. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 24: Adamant sword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_longsword"
+claim_hash = "a5c53405e1"
+result = "ok"
+detail = "cache inv:swordshop stock7=bronze_longsword,10,100: count 10, third field 100. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 25: Bronze longsword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_longsword"
+claim_hash = "a459b1ca63"
+result = "ok"
+detail = "cache inv:swordshop stock8=iron_longsword,10,200: count 10, third field 200. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 26: Iron longsword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_longsword"
+claim_hash = "73ddec6230"
+result = "ok"
+detail = "cache inv:swordshop stock9=steel_longsword,10,400: count 10, third field 400. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 27: Steel longsword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_longsword"
+claim_hash = "9b198d95d3"
+result = "ok"
+detail = "cache inv:swordshop stock10=black_longsword,10,1000: count 10, third field 1000. wiki Varrock Sword Shop revid 560035 (2011-04-08) line 28: Black longsword Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_longsword"
+claim_hash = "c7084caf8b"
+result = "ok"
+detail = "cache all.inv:137 stock11=mithril_longsword,10,3000 (base 10, third field 3000); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 29: StoreLine Name=Mithril longsword Stock=10 Sell=1300 Buy=780. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_longsword"
+claim_hash = "eed6c25754"
+result = "ok"
+detail = "cache all.inv:138 stock12=adamant_longsword,10,12000 (base 10, third field 12000); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 30: StoreLine Name=Adamant longsword Stock=10 Sell=3200 Buy=1920. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_dagger"
+claim_hash = "ea63361d2f"
+result = "ok"
+detail = "cache all.inv:139 stock13=bronze_dagger,10,100 (base 10, third field 100); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 31: StoreLine Name=Bronze dagger Stock=10 Sell=10 Buy=6. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_dagger"
+claim_hash = "d368d6d8a9"
+result = "ok"
+detail = "cache all.inv:140 stock14=iron_dagger,10,200 (base 10, third field 200); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 32: StoreLine Name=Iron dagger Stock=10 Sell=35 Buy=21. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_dagger"
+claim_hash = "39eebe8dd2"
+result = "ok"
+detail = "cache all.inv:141 stock15=steel_dagger,10,400 (base 10, third field 400); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 33: StoreLine Name=Steel dagger Stock=10 Sell=125 Buy=75. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_dagger"
+claim_hash = "0ae113a03e"
+result = "ok"
+detail = "cache all.inv:142 stock16=black_dagger,10,1000 (base 10, third field 1000); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 34: StoreLine Name=Black dagger Stock=10 Sell=240 Buy=144. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_dagger"
+claim_hash = "583289a31e"
+result = "ok"
+detail = "cache all.inv:143 stock17=mithril_dagger,10,3000 (base 10, third field 3000); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 35: StoreLine Name=Mithril dagger Stock=10 Sell=325 Buy=195. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_dagger"
+claim_hash = "bfd46b56a4"
+result = "ok"
+detail = "cache all.inv:144 stock18=adamant_dagger,10,12000 (base 10, third field 12000); wiki Varrock Sword Shop revid 560035 (2011-04-08) line 36: StoreLine Name=Adamant dagger Stock=10 Sell=800 Buy=480. Stock 10 matches in both; the third field is cache-only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "6af10e8114"
+result = "ok"
+detail = "wiki Varrock Sword Shop revid 560035 (2011-04-08, before build 2011-05-23). Infobox lines 1-11 have no name field. Line 5 members = No; line 6 location = Varrock; line 7 owner = Shopkeeper; line 8 general = No; line 9 special = Daggers, swords, scimitars and longswords; line 13 title '''Varrock Sword Shop'''."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "swordshop1-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchant can 'usually' be traded with directly by right-clicking and selecting the appropriate option from the context menu; this is a hedge, not a contradiction. Cache all.npc:18356-18389 [swordshop1]: op3=Trade. Handler scripts/shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper] ~openshop_activenpc' opens the shop. Wiki file has no revid header; date taken from source label. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "swordshop2-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchant can 'usually' be traded with directly by right-clicking and selecting the appropriate option from the context menu; this is a hedge, not a contradiction. Cache all.npc:18392-18421 [swordshop2]: op3=Trade (line 18399). Handler scripts/shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper] ~openshop_activenpc' opens the shop. Wiki file has no revid header; date taken from source label. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

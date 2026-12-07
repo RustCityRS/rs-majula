@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:bedabincampshop (content/647/scripts/_unpack/all.inv:1510-1519) has scope=temp and allstock=no, which fits per-player stock but does not state per-player copies by itself. The 2 September 2009 date comes from the wiki line only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bedabin-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:bedabin (content/647/scripts/_unpack/all.npc:27718-27766) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Caveat: the wiki line is a general statement about merchants, not specific to Bedabin. No Bedabin-specific dialogue script was found in the .rs2 files, so the 'offers the shop' part rests on that general line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "1914ffdd9d"
+result = "ok"
+detail = "wiki Bedabin Village Bartering revid 521355 (2010-10-02, https://wiki.runescape.tylertelis.com/index.php?oldid=521355), infobox lines: name = 'Bedabin Village Bartering' (line 2); members = Yes (line 6); location = Bedabin Camp (line 7); owner = Bedabin Nomad (line 8); general = No (line 9); special = None (line 10). Only one source, as the spec's 'single' status says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "bedabin-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache npc:bedabin (content/647/scripts/_unpack/all.npc:27722-27723): op1=Talk-to, op3=Trade, category=shop_keeper, param owned_shop=bedabincampshop. KB Controls - Shops, Wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; the wiki does not name the Trade option. The KB line is a general shops statement, not specific to Bedabin; the cache supplies the Trade op for this NPC. The shop.rs2:12 handler is later code and was not used as evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"

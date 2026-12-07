@@ -1,0 +1,122 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:magearena_runeshop (all.inv:2056) has scope=temp, the per-player scope the engine's restock path works on (rs-engine/src/phases/cleanup.rs restock_invs)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magearena_runeshop-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:magearena_runeshop (content/647/scripts/_unpack/all.npc:30001) has op1=Talk-to with cursor1=1,cursor_talkto. wiki Shop revid 553252 (2011-04-18, before build) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The sources agree that the first option starts the dialogue offering the shop. The link from left-click to op1 is not stated in the wiki text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-firerune"
+claim_hash = "e521f3b59b"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock1=firerune,200,50 gives base 200. wiki revid 541448 (2011-05-22) line 20 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-waterrune"
+claim_hash = "75ea0b4ed6"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock2=waterrune,200,50 gives base 200. wiki revid 541448 (2011-05-22) line 21 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-airrune"
+claim_hash = "c2940d6aed"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock3=airrune,200,50 gives base 200. wiki revid 541448 (2011-05-22) line 22 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-earthrune"
+claim_hash = "9da4e12843"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock4=earthrune,200,50 gives base 200. wiki revid 541448 (2011-05-22) line 23 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mindrune"
+claim_hash = "65aa53212b"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock5=mindrune,140,50 gives base 140. wiki revid 541448 (2011-05-22) line 24 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bodyrune"
+claim_hash = "7f122295e4"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock6=bodyrune,140,50 gives base 140. wiki revid 541448 (2011-05-22) line 25 gives Stock=1,000. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-naturerune"
+claim_hash = "4a16946224"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock7=naturerune,250,300 gives base 250. wiki revid 541448 (2011-05-22) line 26 gives Stock=300. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chaosrune"
+claim_hash = "7d4252bdc7"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock8=chaosrune,250,100 gives base 250. wiki revid 541448 (2011-05-22) line 27 gives Stock=300. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-lawrune"
+claim_hash = "9745edb1b3"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock9=lawrune,250,300 gives base 250. wiki revid 541448 (2011-05-22) line 28 gives Stock=100. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cosmicrune"
+claim_hash = "98c5dec6a1"
+result = "unresolved"
+detail = "Conflict. cache all.inv [magearena_runeshop] stock10=cosmicrune,20,100 gives base 20. wiki revid 541448 (2011-05-22) line 29 gives Stock=300. Only these two sources exist, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-deathrune"
+claim_hash = "0eb0797feb"
+result = "unresolved"
+detail = "cache inv:magearena_runeshop (content/647/scripts/_unpack/all.inv:2071): stock11=deathrune,250,150. The second field is 250, which matches the claimed base 250. wiki Lundail's Arena-side Rune Shop, revid 541448, 2011-05-22 (before build 2011-05-23): line 30 '{{StoreLine|Name=Death rune|Stock=300|Sell=310|Buy=84}}', so 300. The wiki Stock column is not labelled as base stock. Only these two sources bear on the slot, and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "35a2ef2615"
+result = "ok"
+detail = "wiki Lundail's Arena-side Rune Shop revid 541448 (2011-05-22, before build 2011-05-23). Infobox lines: line 2 'name = Lundail's arena-side rune shop'; line 6 'members = Yes'; line 8 'location = Mage arena bank'; line 9 'owner = [[Lundail]]'; line 10 'general = No'; line 11 'special = [[Runes]]'. All six infobox fields match the claim. The source is single, so the spec's 'single' status still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "magearena_runeshop-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, Wayback 2011-01-04 (20110104001321), line 39: \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252 (2011-04-18): players can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu. Cache content/647/scripts/_unpack/all.npc:30002 [magearena_runeshop] has op3=Trade. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

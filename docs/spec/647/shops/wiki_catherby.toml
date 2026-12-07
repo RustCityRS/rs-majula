@@ -35,10 +35,17 @@ id = "cache-npc-trader_stan"
 kind = "cache"
 ref = "npc:trader_stan"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "catherbyfarmingshop-identity"
 section = "identity"
-claim = "Catherby Farming Shop: members=yes, location Catherby, owner Dantaera, general=no, special Sells player stocked hops."
+claim = "Infobox name 'Catherby Farming Shop': members=yes, location Catherby, owner Dantaera, general=no, special Sells player stocked hops."
 sources = ["wiki-catherbyfarmingshop-524762"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -55,7 +62,7 @@ sources = []
 [[facts]]
 id = "traderstanstradingpost-identity"
 section = "identity"
-claim = "Trader Stan's Trading Post: members=yes, location Catherby, Brimhaven, Musa Point, Oo'glog, Port Khazard, Port Phasmatys, Mos Le'Harmless, Port Tyras, owner Trader Stan, general=yes, special ?."
+claim = "Infobox name 'Trader Stan's Trading Post': members=yes, location Catherby, Brimhaven, Musa Point, Oo'glog, Port Khazard, Port Phasmatys, Mos Le'Harmless, Port Tyras, owner Trader Stan, general=yes, special ?."
 sources = ["wiki-traderstanstradingpost-558879"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -133,8 +140,8 @@ sources = []
 id = "traderstanstradingpost-trader_stan-op3"
 element = "npc:trader_stan"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-trader_stan", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Trader Stan's Trading Post' names Trader Stan as owner."
+sources = ["cache-npc-trader_stan", "wiki-traderstanstradingpost-558879", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,trader_stan] or [opnpc3,_None] handler; no shop inv for Trader Stan's Trading Post"
 

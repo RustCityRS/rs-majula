@@ -27,6 +27,13 @@ id = "cache-npc-gnome_waiter"
 kind = "cache"
 ref = "npc:gnome_waiter"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -41,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-giannerestaurant", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1907 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -101,91 +108,91 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-premade_vegetable_batta"
 section = "stock"
-claim = "Slot 1: Premade veg batta (obj:premade_vegetable_batta), base stock 3, restocks one every 100 ticks."
+claim = "Slot 1: Premade veg batta (obj:premade_vegetable_batta), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_worm_batta"
 section = "stock"
-claim = "Slot 2: Premade w'm batta (obj:premade_worm_batta), base stock 3, restocks one every 100 ticks."
+claim = "Slot 2: Premade w'm batta (obj:premade_worm_batta), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_toad_batta"
 section = "stock"
-claim = "Slot 3: Premade t'd batta (obj:premade_toad_batta), base stock 3, restocks one every 100 ticks."
+claim = "Slot 3: Premade t'd batta (obj:premade_toad_batta), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_fruit_batta"
 section = "stock"
-claim = "Slot 4: Premade fr't batta (obj:premade_fruit_batta), base stock 3, restocks one every 100 ticks."
+claim = "Slot 4: Premade fr't batta (obj:premade_fruit_batta), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_c_t_batta"
 section = "stock"
-claim = "Slot 5: Premade c+t batta (obj:premade_c_t_batta), base stock 10, restocks one every 100 ticks."
+claim = "Slot 5: Premade c+t batta (obj:premade_c_t_batta), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_worm_hole"
 section = "stock"
-claim = "Slot 6: Premade worm hole (obj:premade_worm_hole), base stock 3, restocks one every 100 ticks."
+claim = "Slot 6: Premade worm hole (obj:premade_worm_hole), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_tangled_toads_legs"
 section = "stock"
-claim = "Slot 7: Premade ttl (obj:premade_tangled_toads_legs), base stock 3, restocks one every 100 ticks."
+claim = "Slot 7: Premade ttl (obj:premade_tangled_toads_legs), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_veg_ball"
 section = "stock"
-claim = "Slot 8: Premade veg ball (obj:premade_veg_ball), base stock 3, restocks one every 100 ticks."
+claim = "Slot 8: Premade veg ball (obj:premade_veg_ball), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_chocolate_bomb"
 section = "stock"
-claim = "Slot 9: Premade choc bomb (obj:premade_chocolate_bomb), base stock 3, restocks one every 100 ticks."
+claim = "Slot 9: Premade choc bomb (obj:premade_chocolate_bomb), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_worm_crunchies"
 section = "stock"
-claim = "Slot 10: Premade w'm crun' (obj:premade_worm_crunchies), base stock 3, restocks one every 100 ticks."
+claim = "Slot 10: Premade w'm crun' (obj:premade_worm_crunchies), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_toad_crunchies"
 section = "stock"
-claim = "Slot 11: Premade t'd crunch (obj:premade_toad_crunchies), base stock 3, restocks one every 100 ticks."
+claim = "Slot 11: Premade t'd crunch (obj:premade_toad_crunchies), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_chocchip_crunchies"
 section = "stock"
-claim = "Slot 12: Premade ch' crunch (obj:premade_chocchip_crunchies), base stock 3, restocks one every 100 ticks."
+claim = "Slot 12: Premade ch' crunch (obj:premade_chocchip_crunchies), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-premade_spicy_crunchies"
 section = "stock"
-claim = "Slot 13: Premade s'y crunch (obj:premade_spicy_crunchies), base stock 3, restocks one every 100 ticks."
+claim = "Slot 13: Premade s'y crunch (obj:premade_spicy_crunchies), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 
@@ -202,8 +209,8 @@ impl_gap = "no [opnpc1,gnome_waiter] or [opnpc1,_shop_keeper] handler; the clien
 id = "gnome_waiter-op3"
 element = "npc:gnome_waiter"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-gnome_waiter", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-gnome_waiter", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

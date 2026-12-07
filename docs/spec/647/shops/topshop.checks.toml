@@ -1,0 +1,74 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:topshop (all.inv:1031) has scope=temp, which is consistent but does not state personalisation itself. Line 16 says same-type shops sometimes have linked inventories; it does not concern this shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zenesha-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:zenesha (all.npc:19816) op1=Talk-to, cursor1=1,cursor_talkto, and param=owned_shop,topshop (all.npc:19840). wiki Shop revid 553252 (2011-04-18) line 4: players can left-click to talk to the character and ask to buy/sell items. The wiki does not name op1 as the left-click option; the cursor data supports the mapping."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_platebody"
+claim_hash = "e9c83f2f5e"
+result = "unresolved"
+detail = "cache inv:topshop (content/647/scripts/_unpack/all.inv:1036) stock1=bronze_platebody,3,100 gives base stock 3. wiki Zenesha's Platebody Shop revid 562803 (2011-04-20) line 20 gives Stock=10. Only these two sources bear on the claim and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_platebody"
+claim_hash = "526a20683a"
+result = "unresolved"
+detail = "cache inv:topshop (all.inv:1037) stock2=iron_platebody,1,200 gives base stock 1. wiki revid 562803 (2011-04-20) line 21 gives Stock=10. Only these two sources bear on the claim and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_platebody"
+claim_hash = "55ccca94b0"
+result = "unresolved"
+detail = "cache inv:topshop (all.inv:1038) stock3=steel_platebody,1,400 gives base stock 1. wiki revid 562803 (2011-04-20) line 22 gives Stock=10. Only these two sources bear on the claim and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_platebody"
+claim_hash = "126090fbd9"
+result = "unresolved"
+detail = "cache inv:topshop (all.inv:1039) stock4=black_platebody,1,3000 gives base stock 1. wiki revid 562803 (2011-04-20) line 23 gives Stock=10 (Sell=3840). Only these two sources bear on the claim and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_platebody"
+claim_hash = "adaf21e627"
+result = "unresolved"
+detail = "cache inv:topshop (all.inv:1040) stock5=mithril_platebody,1,3000 gives base stock 1. wiki revid 562803 (2011-04-20) line 24 gives Stock=10 (Sell=5200). Only these two sources bear on the claim and they disagree, so neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "56ecca4873"
+result = "ok"
+detail = "wiki Zenesha's Platebody Shop revid 562803 (2011-04-20, before build 2011-05-23) infobox, full text: name = Zenesha's Platebody Shop (line 2); members = Yes (line 6); location = East Ardougne (line 7); owner = Zenesha (line 8); general = No (line 9); special = No (line 10). The 2011 wiki has no conflicting value. The infobox 'update' field (30 April 2002) is not part of the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "zenesha-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen', which matches the claim. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu', which supports the right-click Trade path but does not say 'straight to the shop screen'. Cache: content/647/scripts/_unpack/all.npc:19812-19817 [zenesha] has op3=Trade; content/647/scripts/shop/scripts/shop.rs2:12 `[opnpc3,_shop_keeper] ~openshop_activenpc;` opens the shop on op3. Both wiki and KB predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

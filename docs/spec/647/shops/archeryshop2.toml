@@ -34,6 +34,13 @@ id = "cache-npc-hickton"
 kind = "cache"
 ref = "npc:hickton"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-archeryshop2", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:931 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Hickton's Archery Emporium', members=yes, location Catherby, owner Hickton, general=no, special Archery supplies, Fletching cape."
+claim = "2011 wiki infobox: name 'Hickton's Archery Emporium', members=yes, location Catherby, owner Hickton, general=no, special Archery supplies, Fletching cape."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,7 +115,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bolt"
 section = "stock"
-claim = "Slot 1: Bronze bolts (obj:bolt), base stock 200, restocks one every 10 ticks."
+claim = "Slot 1: Bronze bolts (obj:bolt): base stock, cache 200 vs wiki 300."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -121,7 +128,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 2: Bronze arrow (obj:bronze_arrow), base stock 1000, restocks one every 10 ticks."
+claim = "Slot 2: Bronze arrow (obj:bronze_arrow), base stock 1000; the cache stock line's third field is 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=?."
@@ -129,7 +136,7 @@ note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=?."
 [[facts]]
 id = "stock-iron_arrow"
 section = "stock"
-claim = "Slot 3: Iron arrow (obj:iron_arrow), base stock 800, restocks one every 20 ticks."
+claim = "Slot 3: Iron arrow (obj:iron_arrow): base stock, cache 800 vs wiki 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -142,7 +149,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-steel_arrow"
 section = "stock"
-claim = "Slot 4: Steel arrow (obj:steel_arrow), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 4: Steel arrow (obj:steel_arrow), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=46, Buy=?."
@@ -150,7 +157,7 @@ note = "Wiki StoreLine: Stock=0, Sell=46, Buy=?."
 [[facts]]
 id = "stock-mithril_arrow"
 section = "stock"
-claim = "Slot 5: Mithril arrow (obj:mithril_arrow), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 5: Mithril arrow (obj:mithril_arrow), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=76, Buy=?."
@@ -158,7 +165,7 @@ note = "Wiki StoreLine: Stock=0, Sell=76, Buy=?."
 [[facts]]
 id = "stock-adamant_arrow"
 section = "stock"
-claim = "Slot 6: Adamant arrow (obj:adamant_arrow), base stock 0, restocks one every 3000 ticks."
+claim = "Slot 6: Adamant arrow (obj:adamant_arrow), base stock 0; the cache stock line's third field is 3000."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=172, Buy=?."
@@ -166,7 +173,7 @@ note = "Wiki StoreLine: Stock=0, Sell=172, Buy=?."
 [[facts]]
 id = "stock-rune_arrow"
 section = "stock"
-claim = "Slot 7: Rune arrow (obj:rune_arrow), base stock 0, restocks one every 4000 ticks."
+claim = "Slot 7: Rune arrow (obj:rune_arrow), base stock 0; the cache stock line's third field is 4000."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=510, Buy=?."
@@ -174,7 +181,7 @@ note = "Wiki StoreLine: Stock=0, Sell=510, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_bronze"
 section = "stock"
-claim = "Slot 8: Bronze brutal (obj:zogre_brutal_bronze), base stock 0, restocks one every 100 ticks."
+claim = "Slot 8: Bronze brutal (obj:zogre_brutal_bronze), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=5, Buy=?."
@@ -182,7 +189,7 @@ note = "Wiki StoreLine: Stock=0, Sell=5, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_iron"
 section = "stock"
-claim = "Slot 9: Iron brutal (obj:zogre_brutal_iron), base stock 0, restocks one every 100 ticks."
+claim = "Slot 9: Iron brutal (obj:zogre_brutal_iron), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=10, Buy=?."
@@ -190,7 +197,7 @@ note = "Wiki StoreLine: Stock=0, Sell=10, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_steel"
 section = "stock"
-claim = "Slot 10: Steel brutal (obj:zogre_brutal_steel), base stock 0, restocks one every 100 ticks."
+claim = "Slot 10: Steel brutal (obj:zogre_brutal_steel), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
@@ -198,7 +205,7 @@ note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_black"
 section = "stock"
-claim = "Slot 11: Black brutal (obj:zogre_brutal_black), base stock 0, restocks one every 100 ticks."
+claim = "Slot 11: Black brutal (obj:zogre_brutal_black), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=35, Buy=?."
@@ -206,7 +213,7 @@ note = "Wiki StoreLine: Stock=0, Sell=35, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_mithril"
 section = "stock"
-claim = "Slot 12: Mithril brutal (obj:zogre_brutal_mithril), base stock 0, restocks one every 100 ticks."
+claim = "Slot 12: Mithril brutal (obj:zogre_brutal_mithril), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=50, Buy=?."
@@ -214,7 +221,7 @@ note = "Wiki StoreLine: Stock=0, Sell=50, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_adamant"
 section = "stock"
-claim = "Slot 13: Adamant brutal (obj:zogre_brutal_adamant), base stock 0, restocks one every 100 ticks."
+claim = "Slot 13: Adamant brutal (obj:zogre_brutal_adamant), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=95, Buy=?."
@@ -222,7 +229,7 @@ note = "Wiki StoreLine: Stock=0, Sell=95, Buy=?."
 [[facts]]
 id = "stock-zogre_brutal_rune"
 section = "stock"
-claim = "Slot 14: Rune brutal (obj:zogre_brutal_rune), base stock 0, restocks one every 100 ticks."
+claim = "Slot 14: Rune brutal (obj:zogre_brutal_rune), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=450, Buy=?."
@@ -230,7 +237,7 @@ note = "Wiki StoreLine: Stock=0, Sell=450, Buy=?."
 [[facts]]
 id = "stock-bronze_arrowheads"
 section = "stock"
-claim = "Slot 15: Bronze arrowtips (obj:bronze_arrowheads), base stock 1000, restocks one every 10 ticks."
+claim = "Slot 15: Bronze arrowtips (obj:bronze_arrowheads): base stock, cache 1000 vs wiki 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -243,7 +250,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-iron_arrowheads"
 section = "stock"
-claim = "Slot 16: Iron arrowtips (obj:iron_arrowheads), base stock 800, restocks one every 20 ticks."
+claim = "Slot 16: Iron arrowtips (obj:iron_arrowheads): base stock, cache 800 vs wiki 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -256,7 +263,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-steel_arrowheads"
 section = "stock"
-claim = "Slot 17: Steel arrowtips (obj:steel_arrowheads), base stock 600, restocks one every 40 ticks."
+claim = "Slot 17: Steel arrowtips (obj:steel_arrowheads): base stock, cache 600 vs wiki 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -269,7 +276,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-mithril_arrowheads"
 section = "stock"
-claim = "Slot 18: Mithril arrowtips (obj:mithril_arrowheads), base stock 400, restocks one every 40 ticks."
+claim = "Slot 18: Mithril arrowtips (obj:mithril_arrowheads): base stock, cache 400 vs wiki 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -282,7 +289,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-adamant_arrowheads"
 section = "stock"
-claim = "Slot 19: Adamant arrowtips (obj:adamant_arrowheads), base stock 200, restocks one every 40 ticks."
+claim = "Slot 19: Adamant arrowtips (obj:adamant_arrowheads): base stock, cache 200 vs wiki 30."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -295,7 +302,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-rune_arrowheads"
 section = "stock"
-claim = "Slot 20: Rune arrowtips (obj:rune_arrowheads), base stock 100, restocks one every 40 ticks."
+claim = "Slot 20: Rune arrowtips (obj:rune_arrowheads): base stock, cache 100 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -308,7 +315,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-shortbow"
 section = "stock"
-claim = "Slot 21: Shortbow (obj:shortbow), base stock 4, restocks one every 100 ticks."
+claim = "Slot 21: Shortbow (obj:shortbow): base stock, cache 4 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -321,7 +328,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-longbow"
 section = "stock"
-claim = "Slot 22: Longbow (obj:longbow), base stock 2, restocks one every 200 ticks."
+claim = "Slot 22: Longbow (obj:longbow): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -334,7 +341,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-crossbow"
 section = "stock"
-claim = "Slot 23: Crossbow (obj:crossbow), base stock 2, restocks one every 400 ticks."
+claim = "Slot 23: Crossbow (obj:crossbow): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -347,7 +354,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-oak_shortbow"
 section = "stock"
-claim = "Slot 24: Oak shortbow (obj:oak_shortbow), base stock 4, restocks one every 800 ticks."
+claim = "Slot 24: Oak shortbow (obj:oak_shortbow): base stock, cache 4 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -360,7 +367,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-oak_longbow"
 section = "stock"
-claim = "Slot 25: Oak longbow (obj:oak_longbow), base stock 4, restocks one every 1600 ticks."
+claim = "Slot 25: Oak longbow (obj:oak_longbow): base stock, cache 4 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -373,7 +380,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-zogre_bow"
 section = "stock"
-claim = "Slot 26: Comp ogre bow (obj:zogre_bow), base stock 10, restocks one every 100 ticks."
+claim = "Slot 26: Comp ogre bow (obj:zogre_bow), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=180, Buy=?."
@@ -381,7 +388,7 @@ note = "Wiki StoreLine: Stock=10, Sell=180, Buy=?."
 [[facts]]
 id = "stock-studded_body"
 section = "stock"
-claim = "Slot 27: Studded body (obj:studded_body), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 27: Studded body (obj:studded_body): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -394,7 +401,7 @@ sources = ["wiki-hicktonsarcheryemporium-537049"]
 [[facts]]
 id = "stock-studded_chaps"
 section = "stock"
-claim = "Slot 28: Studded chaps (obj:studded_chaps), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 28: Studded chaps (obj:studded_chaps): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
 status = "conflict"
 [[facts.alternatives]]
@@ -417,8 +424,8 @@ impl_gap = "no [opnpc1,hickton] or [opnpc1,_shop_keeper] handler; the client sho
 id = "hickton-op3"
 element = "npc:hickton"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-hickton", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-hickton", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

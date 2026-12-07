@@ -34,6 +34,13 @@ id = "cache-npc-ranging_guild_armour_salesman"
 kind = "cache"
 ref = "npc:ranging_guild_armour_salesman"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1616 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Aaron's Archery Appendages', members=yes, location Ranging Guild, owner Armour Salesman, general=no, special Ranged armour."
+claim = "2011 wiki infobox: name 'Aaron's Archery Appendages', members=yes, location Ranging Guild, owner Armour Salesman, general=no, special Ranged armour."
 sources = ["wiki-aaronsarcheryappendages-517311"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-leather_armour"
 section = "stock"
-claim = "Slot 1: Leather body (obj:leather_armour), base stock 10, restocks one every 50 ticks."
+claim = "Slot 1: Leather body (obj:leather_armour), base stock 10; the cache stock line's third field is 50."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=21, Buy=."
@@ -109,7 +116,7 @@ note = "Wiki StoreLine: Stock=10, Sell=21, Buy=."
 [[facts]]
 id = "stock-hardleather_body"
 section = "stock"
-claim = "Slot 2: Hardleather body (obj:hardleather_body), base stock 10, restocks one every 60 ticks."
+claim = "Slot 2: Hardleather body (obj:hardleather_body), base stock 10; the cache stock line's third field is 60."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=170, Buy=."
@@ -117,7 +124,7 @@ note = "Wiki StoreLine: Stock=10, Sell=170, Buy=."
 [[facts]]
 id = "stock-studded_body"
 section = "stock"
-claim = "Slot 3: Studded body (obj:studded_body), base stock 10, restocks one every 70 ticks."
+claim = "Slot 3: Studded body (obj:studded_body), base stock 10; the cache stock line's third field is 70."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=850, Buy=."
@@ -125,7 +132,7 @@ note = "Wiki StoreLine: Stock=10, Sell=850, Buy=."
 [[facts]]
 id = "stock-leather_chaps"
 section = "stock"
-claim = "Slot 4: Leather chaps (obj:leather_chaps), base stock 20, restocks one every 50 ticks."
+claim = "Slot 4: Leather chaps (obj:leather_chaps): base stock, cache 20 vs wiki 10."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "conflict"
 [[facts.alternatives]]
@@ -138,7 +145,7 @@ sources = ["wiki-aaronsarcheryappendages-517311"]
 [[facts]]
 id = "stock-studded_chaps"
 section = "stock"
-claim = "Slot 5: Studded chaps (obj:studded_chaps), base stock 15, restocks one every 80 ticks."
+claim = "Slot 5: Studded chaps (obj:studded_chaps): base stock, cache 15 vs wiki 10."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "conflict"
 [[facts.alternatives]]
@@ -151,7 +158,7 @@ sources = ["wiki-aaronsarcheryappendages-517311"]
 [[facts]]
 id = "stock-coif"
 section = "stock"
-claim = "Slot 6: Coif (obj:coif), base stock 10, restocks one every 50 ticks."
+claim = "Slot 6: Coif (obj:coif), base stock 10; the cache stock line's third field is 50."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=200, Buy=."
@@ -159,7 +166,7 @@ note = "Wiki StoreLine: Stock=10, Sell=200, Buy=."
 [[facts]]
 id = "stock-leather_cowl"
 section = "stock"
-claim = "Slot 7: Leather cowl (obj:leather_cowl), base stock 10, restocks one every 70 ticks."
+claim = "Slot 7: Leather cowl (obj:leather_cowl), base stock 10; the cache stock line's third field is 70."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=24, Buy=."
@@ -167,7 +174,7 @@ note = "Wiki StoreLine: Stock=10, Sell=24, Buy=."
 [[facts]]
 id = "stock-leather_vambraces"
 section = "stock"
-claim = "Slot 8: Leather vambraces (obj:leather_vambraces), base stock 10, restocks one every 150 ticks."
+claim = "Slot 8: Leather vambraces (obj:leather_vambraces), base stock 10; the cache stock line's third field is 150."
 sources = ["cache-inv-ranging_guild_armourshop", "wiki-aaronsarcheryappendages-517311"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=18, Buy=."
@@ -185,8 +192,8 @@ impl_gap = "no [opnpc1,ranging_guild_armour_salesman] or [opnpc1,_shop_keeper] h
 id = "ranging_guild_armour_salesman-op3"
 element = "npc:ranging_guild_armour_salesman"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-ranging_guild_armour_salesman", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-ranging_guild_armour_salesman", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

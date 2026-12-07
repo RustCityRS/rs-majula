@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:amuletshop (content/647/scripts/_unpack/all.inv:881-896) has scope=temp, allstock=no, restock=yes; the cache lines do not themselves state per-player copies or the 2009 date, so the claim rests on the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "davon-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:davon (all.npc:19772-19810) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18) line 4: players 'can left-click to talk to the character and ask to buy/sell items'. Neither source explicitly says op1 is the left-click option; that mapping is implied by the matching labels. Otherwise the claim (talk starts the dialogue that offers the shop) matches both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "davon-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:davon (content/647/scripts/_unpack/all.npc:19777) has op3=Trade. KB Controls - Shops (wayback 2011-01-04, 20110104001321) says multi-button mouse users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says merchants can 'usually' be traded with directly by right-clicking and choosing the appropriate context-menu option; it does not name Trade. Both sources predate the 2011-05-23 build. The handler [opnpc3,_shop_keeper] was not found in the cache dump (searched content/647 for _shop_keeper and opnpc3); the claim does not depend on it."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,23 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: every store's stock is unique to each player; when a player buys or sells to a shop, the quantity available to other players stays unchanged; this changed as of an update on 2 September 2009. This matches the claim in full. cache inv:teashop (all.inv:1384-1390) shows only scope=temp and says nothing about per-player copies, so the wiki is the supporting source. The wiki's line 16 caveat about some same-type shops sharing linked inventory concerns shops sharing stock with each other, not a player's own copy, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cup_of_tea"
+claim_hash = "0dbed62e88"
+result = "unresolved"
+detail = "Conflict. cache all.inv [teashop] (line 1384-1391) has stock1=cup_of_tea,20,50, so the cache gives 20. wiki revid 562290 (2011-05-11, before build 2011-05-23) line 25: {{StoreLine|Name=Cup of tea|Stock=10|Sell=10|Buy=?}}, so the wiki gives 10. The cache line's second field is read as base stock here, and the cache block does not label it. The other listed sources (wiki Shop revid 553252, cache npc:tea_seller) do not give a cup-of-tea stock count, so nothing settles the conflict beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a983f43e71"
+result = "ok"
+detail = "wiki Ye Olde Tea Shoppe, revid 562290 (2011-05-11), full text at wiki-562290.txt: line 2 name = Ye Olde Tea Shoppe; line 6 members = Yes; line 7 location = [[Varrock]]; line 8 owner = [[Tea seller]]; line 9 general = No; line 10 special = Cups of tea. All six infobox values in the claim match. Source revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

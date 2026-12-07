@@ -35,6 +35,13 @@ kind = "cache"
 ref = "npc:swordshop1"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "cache-npc-swordshop2"
 kind = "cache"
 ref = "npc:swordshop2"
@@ -53,7 +60,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-swordshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:118 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -66,7 +73,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Varrock Sword Shop', members=no, location Varrock, owner Shopkeeper, general=no, special Daggers, swords, scimitars and longswords."
+claim = "2011 wiki infobox: no name field; page title 'Varrock Sword Shop', members=no, location Varrock, owner Shopkeeper, general=no, special Daggers, swords, scimitars and longswords."
 sources = ["wiki-varrockswordshop-560035"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -122,7 +129,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_sword"
 section = "stock"
-claim = "Slot 1: Bronze sword (obj:bronze_sword), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Bronze sword (obj:bronze_sword), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=26, Buy=15."
@@ -130,7 +137,7 @@ note = "Wiki StoreLine: Stock=10, Sell=26, Buy=15."
 [[facts]]
 id = "stock-iron_sword"
 section = "stock"
-claim = "Slot 2: Iron sword (obj:iron_sword), base stock 10, restocks one every 200 ticks."
+claim = "Slot 2: Iron sword (obj:iron_sword), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=91, Buy=54."
@@ -138,7 +145,7 @@ note = "Wiki StoreLine: Stock=10, Sell=91, Buy=54."
 [[facts]]
 id = "stock-steel_sword"
 section = "stock"
-claim = "Slot 3: Steel sword (obj:steel_sword), base stock 10, restocks one every 400 ticks."
+claim = "Slot 3: Steel sword (obj:steel_sword), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=235, Buy=195."
@@ -159,7 +166,7 @@ sources = ["wiki-varrockswordshop-560035"]
 [[facts]]
 id = "stock-black_sword"
 section = "stock"
-claim = "Slot 4: Black sword (obj:black_sword), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 4: Black sword (obj:black_sword), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=624, Buy=374."
@@ -167,7 +174,7 @@ note = "Wiki StoreLine: Stock=10, Sell=624, Buy=374."
 [[facts]]
 id = "stock-mithril_sword"
 section = "stock"
-claim = "Slot 5: Mithril sword (obj:mithril_sword), base stock 10, restocks one every 3000 ticks."
+claim = "Slot 5: Mithril sword (obj:mithril_sword), base stock 10; the cache stock line's third field is 3000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=845, Buy=507."
@@ -175,7 +182,7 @@ note = "Wiki StoreLine: Stock=10, Sell=845, Buy=507."
 [[facts]]
 id = "stock-adamant_sword"
 section = "stock"
-claim = "Slot 6: Adamant sword (obj:adamant_sword), base stock 10, restocks one every 12000 ticks."
+claim = "Slot 6: Adamant sword (obj:adamant_sword), base stock 10; the cache stock line's third field is 12000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2080, Buy=1248."
@@ -183,7 +190,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2080, Buy=1248."
 [[facts]]
 id = "stock-bronze_longsword"
 section = "stock"
-claim = "Slot 7: Bronze longsword (obj:bronze_longsword), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Bronze longsword (obj:bronze_longsword), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=40, Buy=24."
@@ -191,7 +198,7 @@ note = "Wiki StoreLine: Stock=10, Sell=40, Buy=24."
 [[facts]]
 id = "stock-iron_longsword"
 section = "stock"
-claim = "Slot 8: Iron longsword (obj:iron_longsword), base stock 10, restocks one every 200 ticks."
+claim = "Slot 8: Iron longsword (obj:iron_longsword), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=140, Buy=84."
@@ -199,7 +206,7 @@ note = "Wiki StoreLine: Stock=10, Sell=140, Buy=84."
 [[facts]]
 id = "stock-steel_longsword"
 section = "stock"
-claim = "Slot 9: Steel longsword (obj:steel_longsword), base stock 10, restocks one every 400 ticks."
+claim = "Slot 9: Steel longsword (obj:steel_longsword), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=500, Buy=300."
@@ -207,7 +214,7 @@ note = "Wiki StoreLine: Stock=10, Sell=500, Buy=300."
 [[facts]]
 id = "stock-black_longsword"
 section = "stock"
-claim = "Slot 10: Black longsword (obj:black_longsword), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 10: Black longsword (obj:black_longsword), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=624, Buy=576."
@@ -228,7 +235,7 @@ sources = ["wiki-varrockswordshop-560035"]
 [[facts]]
 id = "stock-mithril_longsword"
 section = "stock"
-claim = "Slot 11: Mithril longsword (obj:mithril_longsword), base stock 10, restocks one every 3000 ticks."
+claim = "Slot 11: Mithril longsword (obj:mithril_longsword), base stock 10; the cache stock line's third field is 3000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1300, Buy=780."
@@ -236,7 +243,7 @@ note = "Wiki StoreLine: Stock=10, Sell=1300, Buy=780."
 [[facts]]
 id = "stock-adamant_longsword"
 section = "stock"
-claim = "Slot 12: Adamant longsword (obj:adamant_longsword), base stock 10, restocks one every 12000 ticks."
+claim = "Slot 12: Adamant longsword (obj:adamant_longsword), base stock 10; the cache stock line's third field is 12000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=3200, Buy=1920."
@@ -244,7 +251,7 @@ note = "Wiki StoreLine: Stock=10, Sell=3200, Buy=1920."
 [[facts]]
 id = "stock-bronze_dagger"
 section = "stock"
-claim = "Slot 13: Bronze dagger (obj:bronze_dagger), base stock 10, restocks one every 100 ticks."
+claim = "Slot 13: Bronze dagger (obj:bronze_dagger), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=10, Buy=6."
@@ -252,7 +259,7 @@ note = "Wiki StoreLine: Stock=10, Sell=10, Buy=6."
 [[facts]]
 id = "stock-iron_dagger"
 section = "stock"
-claim = "Slot 14: Iron dagger (obj:iron_dagger), base stock 10, restocks one every 200 ticks."
+claim = "Slot 14: Iron dagger (obj:iron_dagger), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=35, Buy=21."
@@ -260,7 +267,7 @@ note = "Wiki StoreLine: Stock=10, Sell=35, Buy=21."
 [[facts]]
 id = "stock-steel_dagger"
 section = "stock"
-claim = "Slot 15: Steel dagger (obj:steel_dagger), base stock 10, restocks one every 400 ticks."
+claim = "Slot 15: Steel dagger (obj:steel_dagger), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=125, Buy=75."
@@ -268,7 +275,7 @@ note = "Wiki StoreLine: Stock=10, Sell=125, Buy=75."
 [[facts]]
 id = "stock-black_dagger"
 section = "stock"
-claim = "Slot 16: Black dagger (obj:black_dagger), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 16: Black dagger (obj:black_dagger), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=240, Buy=144."
@@ -276,7 +283,7 @@ note = "Wiki StoreLine: Stock=10, Sell=240, Buy=144."
 [[facts]]
 id = "stock-mithril_dagger"
 section = "stock"
-claim = "Slot 17: Mithril dagger (obj:mithril_dagger), base stock 10, restocks one every 3000 ticks."
+claim = "Slot 17: Mithril dagger (obj:mithril_dagger), base stock 10; the cache stock line's third field is 3000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=325, Buy=195."
@@ -284,7 +291,7 @@ note = "Wiki StoreLine: Stock=10, Sell=325, Buy=195."
 [[facts]]
 id = "stock-adamant_dagger"
 section = "stock"
-claim = "Slot 18: Adamant dagger (obj:adamant_dagger), base stock 10, restocks one every 12000 ticks."
+claim = "Slot 18: Adamant dagger (obj:adamant_dagger), base stock 10; the cache stock line's third field is 12000."
 sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=800, Buy=480."
@@ -303,8 +310,8 @@ note = "Handler [opnpc1,swordshop1] opens the shop."
 id = "swordshop1-op3"
 element = "npc:swordshop1"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-swordshop1", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-swordshop1", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."
@@ -323,8 +330,8 @@ note = "Handler [opnpc1,swordshop2] opens the shop."
 id = "swordshop2-op3"
 element = "npc:swordshop2"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-swordshop2", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-swordshop2", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

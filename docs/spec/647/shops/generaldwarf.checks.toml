@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache all.inv line 448-451 [generaldwarf] has scope=temp; the cache line does not itself say per-player or 2009, so the date and per-player wording rest on the wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarven_shopkeeper-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache all.npc line 19536 [dwarven_shopkeeper] op1=Talk-to. wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 4: \"Players can left-click to talk to the character and ask to buy/sell items.\" The wiki line is generic to merchants; the NPC's dialogue script (handler opnpc1,dwarven_shopkeeper) is not in the cited sources, so only the Talk-to option and the generic talk-then-buy/sell statement are confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "dwarven_shopkeeper-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04 01:13:21): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:dwarven_shopkeeper (content/647/scripts/_unpack/all.npc:19532-19537): op3=Trade. Handler [opnpc3,_shop_keeper] at content/647/scripts/shop/scripts/shop.rs2:12 runs ~openshop_activenpc, so the Trade option opens the shop directly."
+checked = "2026-12-07"
+by = "haiku-5.5"

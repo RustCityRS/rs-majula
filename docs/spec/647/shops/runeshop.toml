@@ -34,6 +34,13 @@ id = "cache-npc-varrock_rune_seller"
 kind = "cache"
 ref = "npc:varrock_rune_seller"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-runeshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:97 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Aubury's Rune Shop', members=no, location Varrock, owner Aubury, general=no, special Runes."
+claim = "2011 wiki infobox: name 'Aubury's Rune Shop', members=no, location Varrock, owner Aubury, general=no, special Runes."
 sources = ["wiki-auburysruneshop-520084"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 1: Fire rune (obj:firerune), base stock 300, restocks one every 10 ticks."
+claim = "Slot 1: Fire rune (obj:firerune), base stock 300; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
@@ -109,7 +116,7 @@ note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune), base stock 300, restocks one every 10 ticks."
+claim = "Slot 2: Water rune (obj:waterrune), base stock 300; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
@@ -117,7 +124,7 @@ note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 3: Air rune (obj:airrune), base stock 300, restocks one every 10 ticks."
+claim = "Slot 3: Air rune (obj:airrune), base stock 300; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
@@ -125,7 +132,7 @@ note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 4: Earth rune (obj:earthrune), base stock 300, restocks one every 10 ticks."
+claim = "Slot 4: Earth rune (obj:earthrune), base stock 300; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
@@ -133,7 +140,7 @@ note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune), base stock 100, restocks one every 10 ticks."
+claim = "Slot 5: Mind rune (obj:mindrune), base stock 100; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=17, Buy=10."
@@ -141,7 +148,7 @@ note = "Wiki StoreLine: Stock=100, Sell=17, Buy=10."
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune), base stock 100, restocks one every 10 ticks."
+claim = "Slot 6: Body rune (obj:bodyrune), base stock 100; the cache stock line's third field is 10."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=16, Buy=9."
@@ -149,7 +156,7 @@ note = "Wiki StoreLine: Stock=100, Sell=16, Buy=9."
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 30, restocks one every 100 ticks."
+claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 30; the cache stock line's third field is 100."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=30, Sell=140, Buy=84."
@@ -157,7 +164,7 @@ note = "Wiki StoreLine: Stock=30, Sell=140, Buy=84."
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 8: Death rune (obj:deathrune), base stock 10, restocks one every 150 ticks."
+claim = "Slot 8: Death rune (obj:deathrune), base stock 10; the cache stock line's third field is 150."
 sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=310, Buy=186."
@@ -177,8 +184,8 @@ sources = []
 id = "varrock_rune_seller-op4"
 element = "npc:varrock_rune_seller"
 action = "op4 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-varrock_rune_seller", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-varrock_rune_seller", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:36"
 note = "Handler [opnpc4,varrock_rune_seller] opens the shop."

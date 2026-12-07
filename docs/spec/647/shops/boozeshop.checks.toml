@@ -1,0 +1,20 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop rev 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:boozeshop (all.inv:590) has scope=temp, which the cache does not describe in words. The per-player behaviour and the date come from the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "zambo-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, URL timestamp 20110104001321): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (date 2011-04-18, from the spec's source entry; the dump text has no revid header): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:zambo (content/647/scripts/_unpack/all.npc, block [zambo], line 18986): op3=Trade, which confirms the right-click option exists. The cache does not show the shop-screen outcome itself; the KB page supplies that."
+checked = "2026-12-07"
+by = "haiku-5.5"

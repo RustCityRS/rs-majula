@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Line 237 repeats the 2 September 2009 date. Cache inv:generalshopogre (content/647/scripts/_unpack/all.inv:1394-1398) has scope=temp, consistent with a per-player copy but not stating it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ogre_trader1-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:ogre_trader1 (all.npc:28954-28959) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: \"Players can left-click to talk to the character and ask to buy/sell items.\""
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "ogre_trader1-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04 snapshot, before build 2011-05-23): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:ogre_trader1 ([ogre_trader1], line 28960): op3=Trade. The cache block does not itself show the shop-opening handler (the [opnpc3,_shop_keeper] note is not in the cited lines), so the link from this NPC to the shop screen rests on op3=Trade plus the KB's general statement."
+checked = "2026-12-07"
+by = "haiku-5.5"

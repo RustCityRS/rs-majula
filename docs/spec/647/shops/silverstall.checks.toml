@@ -1,0 +1,57 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" This matches the claim. cache inv:silverstall (all.inv:1433) has scope=temp, which is consistent. wiki line 16 says some same-type shops are linked to each other, but that concerns linking across shops, not the per-player copy of this shop, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "silver_merchant-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:silver_merchant (all.npc:19020) has op1=Talk-to, and cursor1=1,cursor_talkto (all.npc:19043). wiki-shop-553252 (revid 553252, 2011-04-18) line 4: \"Players can left-click to talk to the character and ask to buy/sell items.\" Together these support that op1 starts the dialogue that offers the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-nostringstar"
+claim_hash = "2d958a2531"
+result = "unresolved"
+detail = "Conflict. cache inv:silverstall line 1437 'stock1=nostringstar,2,100' gives base stock 2. wiki Ardougne Silver Stall revid 519399 (2011-04-21, before build) line 24 '{{StoreLine|Name=Unstrung symbol|Stock=10|Sell=200|Buy=}}' gives 10. No third source in the set settles which is right, and both alternatives come from the disagreeing sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-silver_ore"
+claim_hash = "7d64fee1ca"
+result = "unresolved"
+detail = "Conflict. cache inv:silverstall line 1438 'stock2=silver_ore,1,2000' gives base stock 1. wiki revid 519399 (2011-04-21) line 25 '{{StoreLine|Name=Silver ore|Stock=0|Sell=75|Buy=}}' gives 0. The wiki's thieving text (line 14, 'one silver ore') is a theft reward, not stock, so it does not settle the count. No third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-silver_bar"
+claim_hash = "a44aa284a8"
+result = "unresolved"
+detail = "Conflict. cache inv:silverstall line 1439 'stock3=silver_bar,1,1000' gives base stock 1. wiki revid 519399 (2011-04-21) line 26 '{{StoreLine|Name=Silver bar|Stock=0|Sell=150|Buy=}}' gives 0. No third source in the set settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "6cb0575b36"
+result = "ok"
+detail = "Wiki Ardougne Silver Stall revid 519399 (2011-04-21), before build 2011-05-23. Infobox: name = Ardougne Silver Stall; members = Yes; location = East Ardougne; owner = Silver merchant; general = No; special = Silver."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "silver_merchant-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, wayback 2011-01-04 (web.archive.org/web/20110104001321): line 39 says players with a multiple-button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc, [silver_merchant] at line 19016: line 19021 is 'op3=Trade' (op1=Talk-to at 19020). The cache block alone shows only the menu label; the handler [opnpc3,_shop_keeper] named in the note was not in the cited sources, so the shop-opening part rests on the two wiki/KB sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,40 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:1639 scope=temp for ranging_guild_tribalshop. Line 16 says same-type shops are inconsistently linked; it does not contradict the per-player claim for this shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ranging_guild_tribal_salesman-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache all.npc:23218 op1=Talk-to and all.npc:23242 cursor1=1,cursor_talkto. Wiki 'Shop' revid 553252 (2011-04-18), line 4: players 'can left-click to talk to the character and ask to buy/sell items'. The cache does not itself show the dialogue opening the shop; the wiki line supplies that link."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "0031d602a9"
+result = "ok"
+detail = "wiki Authentic Throwing Weapons revid 520132 (source date 2010-12-19), infobox lines: name= Authentic Trowing Weapons (typo kept as in claim), members= Yes, location= Ranging Guild, owner= Tribal Weapons Salesman, general= No, special= Javelins and thrownaxes. All six fields match the claim. This is the only dated source for the infobox, so the spec's 'single' status still stands."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "owner-tribalweaponssalesman"
+claim_hash = "caa0ceb008"
+result = "ok"
+detail = "wiki Authentic Throwing Weapons revid 520132 (2010-12-19, before build) line 8: owner = Tribal Weapons Salesman. cache npc all.npc:23228: name=Tribal Weapon Salesman (singular). all.npc:23245: param=owned_shop,ranging_guild_tribalshop, which ties this shopkeeper to this inv (all.inv:1635 [ranging_guild_tribalshop])."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "ranging_guild_tribal_salesman-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache all.npc line 23214-23219: [ranging_guild_tribal_salesman] has op3=Trade, so the NPC's right-click option is Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually' be traded with directly by right-clicking the context-menu option; this is a general, hedged statement. All sources predate the 2011-05-23 build. Handler shop/scripts/shop.rs2:12 (note in the spec, not a cited source) is not used for this result."
+checked = "2026-12-07"
+by = "haiku-5.5"

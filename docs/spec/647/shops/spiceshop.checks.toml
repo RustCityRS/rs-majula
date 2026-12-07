@@ -1,0 +1,7 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop rev 553252 (2011-04-18, before build 2011-05-23) 'Personalised shops' section: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Lines 7 and 16 also match. Cache content/647/scripts/_unpack/all.inv, [spiceshop] (line 1100): scope=temp, allstock=no, restock=yes, stock1=spicespot,1,100. The cache block does not define what scope=temp means, so the per-player reading rests on the wiki text, not on the cache line."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -36,7 +36,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-ranging_guild_bowshop_skillcape", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:3818 block: scope=None. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -81,21 +81,21 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-playerkit_dummy_shadow_necklace"
 section = "stock"
-claim = "Slot 1: Junk (obj:playerkit_dummy_shadow_necklace), base stock 1, restocks one every 0 ticks."
+claim = "Slot 1: Junk (obj:playerkit_dummy_shadow_necklace), base stock 1; the cache stock line's third field is 0."
 sources = ["cache-inv-ranging_guild_bowshop_skillcape"]
 status = "settled"
 
 [[facts]]
 id = "stock-playerkit_ranger_bow"
 section = "stock"
-claim = "Slot 2: Junk (obj:playerkit_ranger_bow), base stock 1, restocks one every 0 ticks."
+claim = "Slot 2: Junk (obj:playerkit_ranger_bow), base stock 1; the cache stock line's third field is 0."
 sources = ["cache-inv-ranging_guild_bowshop_skillcape"]
 status = "settled"
 
 [[facts]]
 id = "stock-playerkit_ranger_arrow"
 section = "stock"
-claim = "Slot 3: Junk (obj:playerkit_ranger_arrow), base stock 1, restocks one every 0 ticks."
+claim = "Slot 3: Junk (obj:playerkit_ranger_arrow), base stock 1; the cache stock line's third field is 0."
 sources = ["cache-inv-ranging_guild_bowshop_skillcape"]
 status = "settled"
 

@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-duel_rottenfruitshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2098 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +61,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Shop of Distaste', members=no, location Duel Arena, owner Fadli, general=no, special Rotten tomatoes."
+claim = "2011 wiki infobox: name 'Shop of Distaste', members=no, location Duel Arena, owner Fadli, general=no, special Rotten tomatoes."
 sources = ["wiki-shopofdistaste-553256"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-rotten_tomato"
 section = "stock"
-claim = "Slot 1: Rotten tomato (obj:rotten_tomato), base stock 2000, restocks one every 10 ticks."
+claim = "Slot 1: Rotten tomato (obj:rotten_tomato), base stock 2000; the cache stock line's third field is 10."
 sources = ["cache-inv-duel_rottenfruitshop"]
 status = "settled"
 

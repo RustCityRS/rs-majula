@@ -34,6 +34,13 @@ id = "cache-npc-jatix"
 kind = "cache"
 ref = "npc:jatix"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-herbloreshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:787 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Jatix's Herblore Shop', members=yes, location Taverley, owner Jatix, general=no, special Herblore equipment."
+claim = "2011 wiki infobox: name 'Jatix's Herblore Shop', members=yes, location Taverley, owner Jatix, general=no, special Herblore equipment."
 sources = ["wiki-jatixsherbloreshop-538666"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,35 +115,35 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-vial_empty"
 section = "stock"
-claim = "Slot 1: Vial (obj:vial_empty), base stock 800, restocks one every 100 ticks."
+claim = "Slot 1: Vial (obj:vial_empty), base stock 800; the cache stock line's third field is 100."
 sources = ["cache-inv-herbloreshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-shop_pack_vial_empty"
 section = "stock"
-claim = "Slot 2: Vial pack (obj:shop_pack_vial_empty), base stock 6, restocks one every 100 ticks."
+claim = "Slot 2: Vial pack (obj:shop_pack_vial_empty), base stock 6; the cache stock line's third field is 100."
 sources = ["cache-inv-herbloreshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-pestle_and_mortar"
 section = "stock"
-claim = "Slot 3: Pestle and mortar (obj:pestle_and_mortar), base stock 3, restocks one every 100 ticks."
+claim = "Slot 3: Pestle and mortar (obj:pestle_and_mortar), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-herbloreshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-eye_of_newt"
 section = "stock"
-claim = "Slot 4: Eye of newt (obj:eye_of_newt), base stock 800, restocks one every 20 ticks."
+claim = "Slot 4: Eye of newt (obj:eye_of_newt), base stock 800; the cache stock line's third field is 20."
 sources = ["cache-inv-herbloreshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-shop_pack_eye_of_newt"
 section = "stock"
-claim = "Slot 5: Eye of newt pack (obj:shop_pack_eye_of_newt), base stock 20, restocks one every 100 ticks."
+claim = "Slot 5: Eye of newt pack (obj:shop_pack_eye_of_newt), base stock 20; the cache stock line's third field is 100."
 sources = ["cache-inv-herbloreshop"]
 status = "settled"
 
@@ -154,8 +161,8 @@ note = "Handler [opnpc1,jatix] opens the shop."
 id = "jatix-op3"
 element = "npc:jatix"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-jatix", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-jatix", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

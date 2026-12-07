@@ -1,0 +1,33 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "unresolved"
+detail = "Conflict. Wiki 'Shop' revid 553252 (2011-04-18), section 'Personalised shops', line 7: 'Every store's stock is unique to each player... This feature was changed as of an update on 2 September 2009.' This supports the claim. Cache inv:shieldshop (content/647/scripts/_unpack/all.inv:299) says 'scope=shared', which contradicts per-player stock. No other source settles it. The spec note's 'scope=temp' does not match the cache block."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cassie-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:cassie (all.npc:19342) has op1=Talk-to. Wiki 'Shop' revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The talk option leads to the shop offer, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "2c66beaab1"
+result = "ok"
+detail = "Wiki Cassie's Shield Shop revid 524659 (2011-05-07, before build 2011-05-23) infobox: name= Cassie's Shield Shop; members= No; location= [[Falador]]; owner= [[Cassie]]; general= No; special= [[Shield]]s. Lines 2, 6 and 14 of the full text show name, members and the Falador/owner/shields prose. The source is single, as the spec status says, but it says exactly the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "cassie-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 20110104001321, 2011-01-04): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with by right-clicking and selecting the appropriate context-menu option; the page does not name 'Trade'. Cache npc:cassie (content/647/scripts/_unpack/all.npc:19334-19372): op3=Trade, category=shop_keeper, param=owned_shop,shieldshop. The opnpc3 handler note was not in any cited source and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"

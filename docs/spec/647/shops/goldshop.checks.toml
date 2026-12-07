@@ -1,0 +1,42 @@
+[[checks]]
+fact = "members-conflict"
+claim_hash = "22183cdfe5"
+result = "unresolved"
+detail = "Wiki wiki-grumsgoldexchange-535813 (revid 535813, 2011-02-27): infobox line 6 '| members= No', and the stock table (lines 135-168) lists Gold, Sapphire, Emerald, Ruby and Diamond bracelet at Default Stock 0. Cache inv:goldshop lines 579-583 stock jewl_gold/emerald/ruby/sapphire/diamond_bracelet. Not a cited source, checked anyway: content/647/scripts/_unpack/all.obj [jewl_*_bracelet] blocks (lines 183695-184031) each carry members=yes. So the stock list is confirmed and the items are members-flagged. Whether the shop itself is members-only is stated only by the wiki infobox, and nothing cited settles that beyond the disagreeing source. Neither alternative is settled, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252, 2011-04-18 (before build 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:goldshop line 556 has scope=temp and restock=yes, which is consistent but does not itself say per-player; the wiki line carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "grum-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:grum (all.npc line 18559), line 18562: op1=Talk-to. Wiki Shop revid 553252, 2011-04-18, line 4: merchants can be accessed when 'Players can left-click to talk to the character and ask to buy/sell items'. The wiki wording is generic about merchants, not Grum-specific, and the handler script ([opnpc1,grum]) is not a cited source; the label and generic wording match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "8c619a7be1"
+result = "ok"
+detail = "Wiki Grum's Gold Exchange revid 535813 (2011-02-27, before build). Infobox lines: name= Grum's Gold Exchange (line 2), members= No (line 6), location= Port Sarim (line 7), owner= Grum (line 8), general= No (line 9), special= Jewellery (line 10)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "grum-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:grum (content/647/scripts/_unpack/all.npc:18559-18562, [grum]) has op3=Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18 (before build 2011-05-23): merchant can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All three sources agree on the right-click Trade route to the shop screen."
+checked = "2026-12-07"
+by = "haiku-5.5"

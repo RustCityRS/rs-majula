@@ -34,6 +34,13 @@ id = "cache-npc-ranging_guild_tribal_salesman"
 kind = "cache"
 ref = "npc:ranging_guild_tribal_salesman"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-ranging_guild_tribalshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1635 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Authentic Throwing Weapons', members=yes, location Ranging Guild, owner Tribal Weapons Salesman, general=no, special Javelins and thrownaxes."
+claim = "2011 wiki infobox: name 'Authentic Trowing Weapons', members=yes, location Ranging Guild, owner Tribal Weapons Salesman, general=no, special Javelins and thrownaxes."
 sources = ["wiki-authenticthrowingweapons-520132"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -92,9 +99,9 @@ note = "category=shop_keeper"
 [[facts]]
 id = "owner-tribalweaponssalesman"
 section = "npcs"
-claim = "The 2011 wiki names 'Tribal Weapons Salesman' as owner; no shopkeeper of this inv has that name (Tribal Weapon Salesman)."
-sources = ["wiki-authenticthrowingweapons-520132"]
-status = "single"
+claim = "The 2011 wiki names 'Tribal Weapons Salesman' as owner. The cache shopkeeper(s) of this inv are named: Tribal Weapon Salesman."
+sources = ["wiki-authenticthrowingweapons-520132", "cache-npc-ranging_guild_tribal_salesman"]
+status = "settled"
 note = "IMPL GAP: a 2011 shopkeeper may be missing."
 needs = "the npc in the cache by name, or a recording"
 
@@ -117,84 +124,84 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_javelin"
 section = "stock"
-claim = "Slot 1: Bronze javelin (obj:bronze_javelin), base stock 900, restocks one every 20 ticks."
+claim = "Slot 1: Bronze javelin (obj:bronze_javelin), base stock 900; the cache stock line's third field is 20."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_javelin"
 section = "stock"
-claim = "Slot 2: Iron javelin (obj:iron_javelin), base stock 800, restocks one every 20 ticks."
+claim = "Slot 2: Iron javelin (obj:iron_javelin), base stock 800; the cache stock line's third field is 20."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_javelin"
 section = "stock"
-claim = "Slot 3: Steel javelin (obj:steel_javelin), base stock 700, restocks one every 40 ticks."
+claim = "Slot 3: Steel javelin (obj:steel_javelin), base stock 700; the cache stock line's third field is 40."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_javelin"
 section = "stock"
-claim = "Slot 4: Mithril javelin (obj:mithril_javelin), base stock 600, restocks one every 60 ticks."
+claim = "Slot 4: Mithril javelin (obj:mithril_javelin), base stock 600; the cache stock line's third field is 60."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-adamant_javelin"
 section = "stock"
-claim = "Slot 5: Adamant javelin (obj:adamant_javelin), base stock 500, restocks one every 80 ticks."
+claim = "Slot 5: Adamant javelin (obj:adamant_javelin), base stock 500; the cache stock line's third field is 80."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rune_javelin"
 section = "stock"
-claim = "Slot 6: Rune javelin (obj:rune_javelin), base stock 400, restocks one every 100 ticks."
+claim = "Slot 6: Rune javelin (obj:rune_javelin), base stock 400; the cache stock line's third field is 100."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_thrownaxe"
 section = "stock"
-claim = "Slot 7: Bronze thrownaxe (obj:bronze_thrownaxe), base stock 900, restocks one every 20 ticks."
+claim = "Slot 7: Bronze thrownaxe (obj:bronze_thrownaxe), base stock 900; the cache stock line's third field is 20."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_thrownaxe"
 section = "stock"
-claim = "Slot 8: Iron thrownaxe (obj:iron_thrownaxe), base stock 800, restocks one every 20 ticks."
+claim = "Slot 8: Iron thrownaxe (obj:iron_thrownaxe), base stock 800; the cache stock line's third field is 20."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_thrownaxe"
 section = "stock"
-claim = "Slot 9: Steel thrownaxe (obj:steel_thrownaxe), base stock 700, restocks one every 40 ticks."
+claim = "Slot 9: Steel thrownaxe (obj:steel_thrownaxe), base stock 700; the cache stock line's third field is 40."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_thrownaxe"
 section = "stock"
-claim = "Slot 10: Mithril thrownaxe (obj:mithril_thrownaxe), base stock 600, restocks one every 60 ticks."
+claim = "Slot 10: Mithril thrownaxe (obj:mithril_thrownaxe), base stock 600; the cache stock line's third field is 60."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-adamnt_thrownaxe"
 section = "stock"
-claim = "Slot 11: Adamant thrownaxe (obj:adamnt_thrownaxe), base stock 500, restocks one every 80 ticks."
+claim = "Slot 11: Adamant thrownaxe (obj:adamnt_thrownaxe), base stock 500; the cache stock line's third field is 80."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rune_thrownaxe"
 section = "stock"
-claim = "Slot 12: Rune thrownaxe (obj:rune_thrownaxe), base stock 400, restocks one every 100 ticks."
+claim = "Slot 12: Rune thrownaxe (obj:rune_thrownaxe), base stock 400; the cache stock line's third field is 100."
 sources = ["cache-inv-ranging_guild_tribalshop"]
 status = "settled"
 
@@ -211,8 +218,8 @@ impl_gap = "no [opnpc1,ranging_guild_tribal_salesman] or [opnpc1,_shop_keeper] h
 id = "ranging_guild_tribal_salesman-op3"
 element = "npc:ranging_guild_tribal_salesman"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-ranging_guild_tribal_salesman", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-ranging_guild_tribal_salesman", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

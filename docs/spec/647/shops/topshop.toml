@@ -34,6 +34,13 @@ id = "cache-npc-zenesha"
 kind = "cache"
 ref = "npc:zenesha"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-topshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1028 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Zenesha's Platebody Shop', members=yes, location East Ardougne, owner Zenesha, general=no, special No."
+claim = "2011 wiki infobox: name 'Zenesha's Platebody Shop', members=yes, location East Ardougne, owner Zenesha, general=no, special No."
 sources = ["wiki-zeneshasplatebodyshop-562803"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_platebody"
 section = "stock"
-claim = "Slot 1: Bronze platebody (obj:bronze_platebody), base stock 3, restocks one every 100 ticks."
+claim = "Slot 1: Bronze platebody (obj:bronze_platebody): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-topshop", "wiki-zeneshasplatebodyshop-562803"]
 status = "conflict"
 [[facts.alternatives]]
@@ -114,7 +121,7 @@ sources = ["wiki-zeneshasplatebodyshop-562803"]
 [[facts]]
 id = "stock-iron_platebody"
 section = "stock"
-claim = "Slot 2: Iron platebody (obj:iron_platebody), base stock 1, restocks one every 200 ticks."
+claim = "Slot 2: Iron platebody (obj:iron_platebody): base stock, cache 1 vs wiki 10."
 sources = ["cache-inv-topshop", "wiki-zeneshasplatebodyshop-562803"]
 status = "conflict"
 [[facts.alternatives]]
@@ -127,7 +134,7 @@ sources = ["wiki-zeneshasplatebodyshop-562803"]
 [[facts]]
 id = "stock-steel_platebody"
 section = "stock"
-claim = "Slot 3: Steel platebody (obj:steel_platebody), base stock 1, restocks one every 400 ticks."
+claim = "Slot 3: Steel platebody (obj:steel_platebody): base stock, cache 1 vs wiki 10."
 sources = ["cache-inv-topshop", "wiki-zeneshasplatebodyshop-562803"]
 status = "conflict"
 [[facts.alternatives]]
@@ -140,7 +147,7 @@ sources = ["wiki-zeneshasplatebodyshop-562803"]
 [[facts]]
 id = "stock-black_platebody"
 section = "stock"
-claim = "Slot 4: Black platebody (obj:black_platebody), base stock 1, restocks one every 3000 ticks."
+claim = "Slot 4: Black platebody (obj:black_platebody): base stock, cache 1 vs wiki 10."
 sources = ["cache-inv-topshop", "wiki-zeneshasplatebodyshop-562803"]
 status = "conflict"
 [[facts.alternatives]]
@@ -153,7 +160,7 @@ sources = ["wiki-zeneshasplatebodyshop-562803"]
 [[facts]]
 id = "stock-mithril_platebody"
 section = "stock"
-claim = "Slot 5: Mithril platebody (obj:mithril_platebody), base stock 1, restocks one every 3000 ticks."
+claim = "Slot 5: Mithril platebody (obj:mithril_platebody): base stock, cache 1 vs wiki 10."
 sources = ["cache-inv-topshop", "wiki-zeneshasplatebodyshop-562803"]
 status = "conflict"
 [[facts.alternatives]]
@@ -176,8 +183,8 @@ impl_gap = "no [opnpc1,zenesha] or [opnpc1,_shop_keeper] handler; the client sho
 id = "zenesha-op3"
 element = "npc:zenesha"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-zenesha", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-zenesha", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

@@ -1,0 +1,145 @@
+[[checks]]
+fact = "price-leather_boots"
+claim_hash = "8135b0419b"
+result = "unresolved"
+detail = "wiki revid 561105 (2011-04-20) line 27 gives Leather boots Sell=18, which is the only shop price in the cited sources. cache all.inv [upassgeneralshop] (line 2189) has no price field, so the 6 gp alternative is not in the cited block. The only 6 gp value in the cache is all.obj [leather_boots] cost=6 (line 17803), which is the item cost, not a shop price. No cited source settles the shop price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-stock-shortbow"
+claim_hash = "3a4b5dca08"
+result = "unresolved"
+detail = "Wiki West Ardougne General Store revid 561105 (2011-04-20), line 28: {{StoreLine|Name=Shortbow|Stock=10|Sell=80|Buy=32}}, so the wiki lists Shortbow as stocked at 10. Cache inv:upassgeneralshop (content/647/scripts/_unpack/all.inv:2175-2195) has stock1-stock13 and no Shortbow line (stock8 is longbow). Both halves of the claim are true as stated. Each alternative rests only on the source that disagrees with the other, and no third dated source settles it, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:upassgeneralshop block (all.inv:2175-2178) has scope=temp, which alone does not state per-player behaviour; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chadwell-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:chadwell (all.npc:32497-32502): op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_empty"
+claim_hash = "8dc374e30c"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2183 'stock1=pot_empty,3,100' gives base 3. Wiki West Ardougne General Store revid 561105 (2011-04-20) line 21 '{{StoreLine|Name=Empty pot|Stock=30|...}}' gives base 30. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rope"
+claim_hash = "f3edb509fc"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2184 'stock2=rope,3,100' gives base 3. Wiki revid 561105 (2011-04-20) line 22 'Rope|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_pickaxe"
+claim_hash = "d1e8984693"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2185 'stock3=bronze_pickaxe,2,100' gives base 2. Wiki revid 561105 (2011-04-20) line 23 'Bronze pickaxe|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_empty"
+claim_hash = "1dd62d08ac"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2186 'stock4=bucket_empty,2,100' gives base 2. Wiki revid 561105 (2011-04-20) line 24 'Bucket|Stock=30' gives base 30. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "0dcd77b1a3"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2187 'stock5=tinderbox,2,100' gives base 2. Wiki revid 561105 (2011-04-20) line 25 'Tinderbox|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "ef3e53ff9a"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2188 'stock6=hammer,3,100' gives base 3. Wiki revid 561105 (2011-04-20) line 26 'Hammer|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_boots"
+claim_hash = "08ac353083"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2189 'stock7=leather_boots,2,100' gives base 2. Wiki revid 561105 (2011-04-20) line 27 'Leather boots|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_arrow"
+claim_hash = "1118ef9ba4"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2191 'stock9=bronze_arrow,20,100' gives base 20. Wiki revid 561105 (2011-04-20) line 29 'Bronze arrow|Stock=100' gives base 100. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bread"
+claim_hash = "b42e4fe8c2"
+result = "unresolved"
+detail = "Conflict. cache all.inv [upassgeneralshop] line 2194 'stock12=bread,5,100' gives base 5. Wiki revid 561105 (2011-04-20) line 32 'Bread|Stock=10' gives base 10. No third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-salmon"
+claim_hash = "b3122fc240"
+result = "ok"
+detail = "Cache all.inv [upassgeneralshop] line 2192 'stock10=salmon,10,100' gives base 10 (the third field 100 is not part of this claim). Wiki revid 561105 (2011-04-20) line 30 'Salmon|Stock=10' gives base 10. Both sources agree and the wiki date is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-meat_pie"
+claim_hash = "1e71e2b608"
+result = "ok"
+detail = "cache [upassgeneralshop] (all.inv:2193) has stock11=meat_pie,10,100, so slot 11, base stock 10, third field 100. wiki West Ardougne General Store revid 561105 (2011-04-20, before build 2011-05-23) line 31 has Stock=10 for Meat pie."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cooked_meat"
+claim_hash = "671ee22581"
+result = "ok"
+detail = "cache [upassgeneralshop] (all.inv:2195) has stock13=cooked_meat,10,100, so slot 13, base stock 10, third field 100. wiki West Ardougne General Store revid 561105 (2011-04-20, before build 2011-05-23) line 33 has Stock=10 for Cooked meat."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "cd023b6669"
+result = "ok"
+detail = "Wiki West Ardougne General Store revid 561105 (2011-04-20, before build date 2011-05-23), full text infobox lines 1-12: name = West Ardougne General Store (line 2); members = Yes (line 6); location = West Ardougne (line 8); owner = Chadwell (line 9); general = Yes (line 10); special = Sells food also (line 11)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "chadwell-op3"
+claim_hash = "99bf2fb595"
+result = "unsupported"
+detail = "Cache npc:chadwell (all.npc:32497-32513) has op3=Trade, so the option exists, but the block has no category=shop_keeper line. The handler the note cites, [opnpc3,_shop_keeper] at content/647/scripts/shop/scripts/shop.rs2:12, applies to NPCs in that category, so the cache does not show that Chadwell opens the shop screen. KB Controls - Shops (wayback 2011-01-04, lines 39): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen' is stated for shops generally, not for Chadwell. Wiki Shop revid 553252 (2011-04-18, line 4): merchants can 'usually' be traded with by right-clicking, which is not specific to Chadwell. Unsupported part: that Chadwell's Trade opens the shop screen; the cited sources do not show Chadwell is a shop_keeper-category NPC."
+checked = "2026-12-07"
+by = "haiku-5.5"

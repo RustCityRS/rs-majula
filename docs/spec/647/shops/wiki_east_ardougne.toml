@@ -2,31 +2,31 @@
 # Verify facts against their sources; record results in <name>.checks.toml, not here.
 
 [feature]
-id = "shop-wiki-ranging_guild"
-name = "2011 shops in ranging guild with no inv here"
+id = "shop-wiki-east_ardougne"
+name = "2011 shops in east ardougne with no inv here"
 category = "shop"
 members = true
 build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "wiki-dargaudsbowsandarrows-527706"
+id = "wiki-ardougnefurstall-519395"
 kind = "wiki"
-ref = "Dargaud's Bows and Arrows, revid 527706"
-date = "2011-02-05"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=527706"
+ref = "Ardougne Fur Stall, revid 519395"
+date = "2011-04-20"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=519395"
 
 [[facts]]
-id = "dargaudsbowsandarrows-identity"
+id = "ardougnefurstall-identity"
 section = "identity"
-claim = "Dargaud's Bows and Arrows: members=yes, location Ranging Guild, owner [[Bow, Arrow salesman]], general=no, special Ranged equipment."
-sources = ["wiki-dargaudsbowsandarrows-527706"]
+claim = "Infobox name 'Ardougne Fur Stall': members=yes, location East Ardougne, owner Fur Trader, general=no, special Furs."
+sources = ["wiki-ardougnefurstall-519395"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording)"
 
 [[facts]]
-id = "dargaudsbowsandarrows-stock"
+id = "ardougnefurstall-stock"
 section = "stock"
 claim = "The wiki page shows its stock only as a screenshot, not a table."
 status = "unknown"
@@ -34,17 +34,17 @@ needs = "the stock list (a recording of the shop window or a RuneHQ/Wayback tabl
 sources = []
 
 [[interactions]]
-id = "dargaudsbowsandarrows-trade"
-element = "npc:bowarrowsalesman"
+id = "ardougnefurstall-trade"
+element = "npc:furtradereastardougne"
 action = "op Trade / Talk-to the shopkeeper"
-outcome = "Opens the shop window."
-sources = ["wiki-dargaudsbowsandarrows-527706"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache"
-needs = "a second dated source"
+needs = "a 2011 source saying how a player opens this shop (npc, stall or object)"
+sources = []
 
 [[interactions]]
-id = "dargaudsbowsandarrows-buy"
+id = "ardougnefurstall-buy"
 element = "if:shop_template:main"
 action = "Buy 1/5/10/50/500"
 outcome = "unknown"
@@ -54,7 +54,7 @@ needs = "a 2011 source showing what this action did"
 sources = []
 
 [[interactions]]
-id = "dargaudsbowsandarrows-sell"
+id = "ardougnefurstall-sell"
 element = "if:shop_template_side:inventory_layer"
 action = "Sell 1/5/10/50"
 outcome = "unknown"

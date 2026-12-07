@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:dragonaxeshop (content/647/scripts/_unpack/all.inv:865-866) has scope=temp, which is consistent but does not state the per-player rule by itself."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "helemos-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:helemos (content/647/scripts/_unpack/all.npc, [helemos] block, line 26515) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The wiki does not name an op slot; the op1 mapping rests on the cache label Talk-to together with the left-click talk line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a7c762d5fe"
+result = "ok"
+detail = "wiki Happy Heroes' H'Emporium revid 536548 (2011-04-26) infobox: name = Happy Heroes 'H'Emporium (line 2); members = Yes (line 6); location = Second floor of the Heroes' Guild (line 7); owner = Helemos (line 8); general = No (line 9); special = Dragon (line 10). Body line 13 also says it is on the second floor of the Heroes' Guild and run by Helemos. Single dated wiki source, as the fact's status says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "helemos-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache all.npc:26512-26549 ([helemos]): op3=Trade, category=shop_keeper, param=owned_shop,dragonaxeshop. The _shop_keeper handler is not in the unpacked cache (grep finds no script of that name), so the cache shows the Trade option and shop category but not the code that opens the shop. KB Controls - Shops, wayback 2011-01-04: 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

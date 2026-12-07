@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:urbi"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-jamilascraftstall-538604"
 kind = "wiki"
 ref = "Jamila's Craft Stall, revid 538604"
@@ -74,7 +81,7 @@ ref = "npc:embalmer"
 [[facts]]
 id = "bladesbyurbi-identity"
 section = "identity"
-claim = "Blades by Urbi: members=yes, location Sophanem, owner Urbi, general=no, special Daggers and Scimitars."
+claim = "Infobox name 'Blades by Urbi': members=yes, location Sophanem, owner Urbi, general=no, special Daggers and Scimitars."
 sources = ["wiki-bladesbyurbi-522164"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -91,7 +98,7 @@ sources = []
 [[facts]]
 id = "jamilascraftstall-identity"
 section = "identity"
-claim = "Jamila's Craft Stall: members=yes, location Sophanem, owner Jamila, general=no, special Moulds and other Crafting materials."
+claim = "Infobox name 'Jamila's Craft Stall': members=yes, location Sophanem, owner Jamila, general=no, special Moulds and other Crafting materials."
 sources = ["wiki-jamilascraftstall-538604"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -108,7 +115,7 @@ sources = []
 [[facts]]
 id = "nathifasbakestall-identity"
 section = "identity"
-claim = "Nathifa's Bake Stall: members=yes, location Sophanem, owner Nathifa, general=no, special Baked goods."
+claim = "Infobox name 'Nathifa's Bake Stall': members=yes, location Sophanem, owner Nathifa, general=no, special Baked goods."
 sources = ["wiki-nathifasbakestall-544910"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -125,7 +132,7 @@ sources = []
 [[facts]]
 id = "raetulandcosclothstore-identity"
 section = "identity"
-claim = "Raetul and Co's Cloth Store: members=yes, location Sophanem, owner Raetul, general=no, special Linen (quest item)."
+claim = "Infobox name 'Raetul and Co's Cloth Store': members=yes, location Sophanem, owner Raetul, general=no, special Linen (quest item)."
 sources = ["wiki-raetulandcosclothstore-548961"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -142,7 +149,7 @@ sources = []
 [[facts]]
 id = "thespiceisright-identity"
 section = "identity"
-claim = "The Spice is Right: members=yes, location Sophanem, owner Embalmer, general=no, special Spice and Antipoison."
+claim = "Infobox name 'The Spice is Right': members=yes, location Sophanem, owner Embalmer, general=no, special Spice and Antipoison."
 sources = ["wiki-thespiceisright-557444"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -170,8 +177,8 @@ sources = []
 id = "bladesbyurbi-urbi-op3"
 element = "npc:urbi"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-urbi", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Blades by Urbi' names Urbi as owner."
+sources = ["cache-npc-urbi", "wiki-bladesbyurbi-522164", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,urbi] or [opnpc3,_None] handler; no shop inv for Blades by Urbi"
 
@@ -209,8 +216,8 @@ sources = []
 id = "jamilascraftstall-jamila-op3"
 element = "npc:jamila"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-jamila", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Jamila's Craft Stall' names Jamila as owner."
+sources = ["cache-npc-jamila", "wiki-jamilascraftstall-538604", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,jamila] or [opnpc3,_None] handler; no shop inv for Jamila's Craft Stall"
 
@@ -248,8 +255,8 @@ sources = []
 id = "nathifasbakestall-nathifa-op3"
 element = "npc:nathifa"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-nathifa", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Nathifa's Bake Stall' names Nathifa as owner."
+sources = ["cache-npc-nathifa", "wiki-nathifasbakestall-544910", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,nathifa] or [opnpc3,_None] handler; no shop inv for Nathifa's Bake Stall"
 
@@ -317,8 +324,8 @@ sources = []
 id = "thespiceisright-embalmer-op3"
 element = "npc:embalmer"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-embalmer", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'The Spice is Right' names Embalmer as owner."
+sources = ["cache-npc-embalmer", "wiki-thespiceisright-557444", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,embalmer] or [opnpc3,_None] handler; no shop inv for The Spice is Right"
 

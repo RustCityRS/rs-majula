@@ -34,6 +34,13 @@ id = "cache-npc-gnome_gulluck"
 kind = "cache"
 ref = "npc:gnome_gulluck"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-gnomeshop_gulluck", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1737 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Gulluck and Sons', members=yes, location Grand Tree, owner Gulluck, his sons, general=no, special Weapons."
+claim = "2011 wiki infobox: no name field; page title 'Gulluck and Sons', members=yes, location Grand Tree, owner Gulluck and his sons, general=no, special Weapons."
 sources = ["wiki-gulluckandsons-535970"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -90,15 +97,6 @@ status = "settled"
 note = "category=shop_keeper"
 
 [[facts]]
-id = "owner-hissons"
-section = "npcs"
-claim = "The 2011 wiki names 'his sons' as owner; no shopkeeper of this inv has that name (Gulluck)."
-sources = ["wiki-gulluckandsons-535970"]
-status = "single"
-note = "IMPL GAP: a 2011 shopkeeper may be missing."
-needs = "the npc in the cache by name, or a recording"
-
-[[facts]]
 id = "prices-gnome_gulluck"
 section = "stock"
 claim = "Gulluck: shop_sell_multiplier=1000, shop_buy_multiplier=250, shop_delta=10, title 'Gulluck and Sons'."
@@ -117,147 +115,147 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 1: Bronze arrow (obj:bronze_arrow), base stock 200, restocks one every 10 ticks."
+claim = "Slot 1: Bronze arrow (obj:bronze_arrow), base stock 200; the cache stock line's third field is 10."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-bolt"
 section = "stock"
-claim = "Slot 2: Bronze bolts (obj:bolt), base stock 150, restocks one every 10 ticks."
+claim = "Slot 2: Bronze bolts (obj:bolt), base stock 150; the cache stock line's third field is 10."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-pearl_bolt"
 section = "stock"
-claim = "Slot 3: Pearl bolts (obj:pearl_bolt), base stock 1, restocks one every 1500 ticks."
+claim = "Slot 3: Pearl bolts (obj:pearl_bolt), base stock 1; the cache stock line's third field is 1500."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-shortbow"
 section = "stock"
-claim = "Slot 4: Shortbow (obj:shortbow), base stock 4, restocks one every 100 ticks."
+claim = "Slot 4: Shortbow (obj:shortbow), base stock 4; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-longbow"
 section = "stock"
-claim = "Slot 5: Longbow (obj:longbow), base stock 2, restocks one every 200 ticks."
+claim = "Slot 5: Longbow (obj:longbow), base stock 2; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-crossbow"
 section = "stock"
-claim = "Slot 6: Crossbow (obj:crossbow), base stock 2, restocks one every 400 ticks."
+claim = "Slot 6: Crossbow (obj:crossbow), base stock 2; the cache stock line's third field is 400."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_arrowheads"
 section = "stock"
-claim = "Slot 7: Bronze arrowtips (obj:bronze_arrowheads), base stock 200, restocks one every 10 ticks."
+claim = "Slot 7: Bronze arrowtips (obj:bronze_arrowheads), base stock 200; the cache stock line's third field is 10."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_arrowheads"
 section = "stock"
-claim = "Slot 8: Iron arrowtips (obj:iron_arrowheads), base stock 180, restocks one every 20 ticks."
+claim = "Slot 8: Iron arrowtips (obj:iron_arrowheads), base stock 180; the cache stock line's third field is 20."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_arrowheads"
 section = "stock"
-claim = "Slot 9: Steel arrowtips (obj:steel_arrowheads), base stock 160, restocks one every 40 ticks."
+claim = "Slot 9: Steel arrowtips (obj:steel_arrowheads), base stock 160; the cache stock line's third field is 40."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_arrowheads"
 section = "stock"
-claim = "Slot 10: Mithril arrowtips (obj:mithril_arrowheads), base stock 140, restocks one every 80 ticks."
+claim = "Slot 10: Mithril arrowtips (obj:mithril_arrowheads), base stock 140; the cache stock line's third field is 80."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_axe"
 section = "stock"
-claim = "Slot 11: Iron hatchet (obj:iron_axe), base stock 5, restocks one every 200 ticks."
+claim = "Slot 11: Iron hatchet (obj:iron_axe), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_axe"
 section = "stock"
-claim = "Slot 12: Steel hatchet (obj:steel_axe), base stock 3, restocks one every 400 ticks."
+claim = "Slot 12: Steel hatchet (obj:steel_axe), base stock 3; the cache stock line's third field is 400."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_battleaxe"
 section = "stock"
-claim = "Slot 13: Iron battleaxe (obj:iron_battleaxe), base stock 5, restocks one every 100 ticks."
+claim = "Slot 13: Iron battleaxe (obj:iron_battleaxe), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_battleaxe"
 section = "stock"
-claim = "Slot 14: Steel battleaxe (obj:steel_battleaxe), base stock 2, restocks one every 200 ticks."
+claim = "Slot 14: Steel battleaxe (obj:steel_battleaxe), base stock 2; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_battleaxe"
 section = "stock"
-claim = "Slot 15: Mithril battleaxe (obj:mithril_battleaxe), base stock 1, restocks one every 3000 ticks."
+claim = "Slot 15: Mithril battleaxe (obj:mithril_battleaxe), base stock 1; the cache stock line's third field is 3000."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_2h_sword"
 section = "stock"
-claim = "Slot 16: Bronze 2h sword (obj:bronze_2h_sword), base stock 4, restocks one every 200 ticks."
+claim = "Slot 16: Bronze 2h sword (obj:bronze_2h_sword), base stock 4; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_2h_sword"
 section = "stock"
-claim = "Slot 17: Iron 2h sword (obj:iron_2h_sword), base stock 3, restocks one every 300 ticks."
+claim = "Slot 17: Iron 2h sword (obj:iron_2h_sword), base stock 3; the cache stock line's third field is 300."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_2h_sword"
 section = "stock"
-claim = "Slot 18: Steel 2h sword (obj:steel_2h_sword), base stock 2, restocks one every 500 ticks."
+claim = "Slot 18: Steel 2h sword (obj:steel_2h_sword), base stock 2; the cache stock line's third field is 500."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-black_2h_sword"
 section = "stock"
-claim = "Slot 19: Black 2h sword (obj:black_2h_sword), base stock 1, restocks one every 700 ticks."
+claim = "Slot 19: Black 2h sword (obj:black_2h_sword), base stock 1; the cache stock line's third field is 700."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_2h_sword"
 section = "stock"
-claim = "Slot 20: Mithril 2h sword (obj:mithril_2h_sword), base stock 1, restocks one every 1000 ticks."
+claim = "Slot 20: Mithril 2h sword (obj:mithril_2h_sword), base stock 1; the cache stock line's third field is 1000."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
 [[facts]]
 id = "stock-adamant_2h_sword"
 section = "stock"
-claim = "Slot 21: Adamant 2h sword (obj:adamant_2h_sword), base stock 1, restocks one every 15000 ticks."
+claim = "Slot 21: Adamant 2h sword (obj:adamant_2h_sword), base stock 1; the cache stock line's third field is 15000."
 sources = ["cache-inv-gnomeshop_gulluck"]
 status = "settled"
 
@@ -274,8 +272,8 @@ impl_gap = "no [opnpc1,gnome_gulluck] or [opnpc1,_shop_keeper] handler; the clie
 id = "gnome_gulluck-op3"
 element = "npc:gnome_gulluck"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-gnome_gulluck", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-gnome_gulluck", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

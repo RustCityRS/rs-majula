@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Cache inv:mcannonshop (content/647/scripts/_unpack/all.inv:1560) has scope=temp, the per-player scope. Wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Matches the claim, including the 2 September 2009 date. Wiki revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nulodion-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:nulodion (all.npc:7771) has op1=Talk-to and cursor1=1,cursor_talkto. Wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Talk-to as op1 with the wiki's left-click talk-and-trade description matches the claim. The link from left-click to op1 is inferred from the cursor and option data, not stated in either source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "nulodion-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:nulodion (content/647/scripts/_unpack/all.npc, [nulodion] block at line 7767) has op3=Trade, so the right-click Trade option exists. KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

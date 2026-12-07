@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Line 237 repeats the 2 September 2009 date. cache inv:taxfree (content/647/scripts/_unpack/all.inv:806-820) has scope=temp, which is consistent but does not itself state per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "noterazzo-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:noterazzo (content/647/scripts/_unpack/all.npc:20131) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: \"Players can left-click to talk to the character and ask to buy/sell items\". Caveat: the wiki line is a general statement about shop merchants, not about Noterazzo; the cache shows only the op label, not what Talk-to opens."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "noterazzo-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04 01:32:21): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc [noterazzo] (content/647/scripts/_unpack/all.npc:20127-20132) has op3=Trade. The handler note ([opnpc3,_shop_keeper]) is not in the unpacked cache (grep finds no _shop_keeper), so the 'opens the shop' part is not verified by the cache; the claim itself is supported by the two dated sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

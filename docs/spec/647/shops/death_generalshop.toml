@@ -34,6 +34,13 @@ id = "cache-npc-death_shopkeeper"
 kind = "cache"
 ref = "npc:death_shopkeeper"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-death_generalshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2323 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Burthorpe Supplies', members=yes, location Burthorpe, owner Wistan, general=yes, special None."
+claim = "2011 wiki infobox: no name field; page title 'Burthorpe Supplies', members=yes, location Burthorpe, owner Wistan, general=yes, special None."
 sources = ["wiki-burthorpesupplies-524064"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 1: Empty pot (obj:pot_empty), base stock 3, restocks one every 100 ticks."
+claim = "Slot 1: Empty pot (obj:pot_empty): base stock, cache 3 vs wiki 30."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -114,7 +121,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 2: Jug (obj:jug_empty), base stock 2, restocks one every 100 ticks."
+claim = "Slot 2: Jug (obj:jug_empty): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -127,7 +134,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-shears"
 section = "stock"
-claim = "Slot 3: Shears (obj:shears), base stock 2, restocks one every 100 ticks."
+claim = "Slot 3: Shears (obj:shears): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -140,7 +147,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 4: Bucket (obj:bucket_empty), base stock 2, restocks one every 100 ticks."
+claim = "Slot 4: Bucket (obj:bucket_empty): base stock, cache 2 vs wiki 30."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -153,7 +160,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 5: Tinderbox (obj:tinderbox), base stock 2, restocks one every 100 ticks."
+claim = "Slot 5: Tinderbox (obj:tinderbox): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -166,7 +173,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 6: Chisel (obj:chisel), base stock 2, restocks one every 100 ticks."
+claim = "Slot 6: Chisel (obj:chisel): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -179,7 +186,7 @@ sources = ["wiki-burthorpesupplies-524064"]
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 7: Hammer (obj:hammer), base stock 5, restocks one every 100 ticks."
+claim = "Slot 7: Hammer (obj:hammer): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-death_generalshop", "wiki-burthorpesupplies-524064"]
 status = "conflict"
 [[facts.alternatives]]
@@ -229,8 +236,8 @@ note = "Handler [opnpc1,death_shopkeeper] opens the shop."
 id = "death_shopkeeper-op3"
 element = "npc:death_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-death_shopkeeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-death_shopkeeper", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

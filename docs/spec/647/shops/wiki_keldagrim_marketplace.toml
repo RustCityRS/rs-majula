@@ -29,21 +29,18 @@ kind = "cache"
 ref = "npc:xbows_sales_dwarf_keldegrim"
 
 [[sources]]
-id = "cache-npc-xbows_sales_dwarf_white_wolf_mt"
-kind = "cache"
-ref = "npc:xbows_sales_dwarf_white_wolf_mt"
-
-[[sources]]
-id = "cache-npc-xbows_sales_dwarf_mine"
-kind = "cache"
-ref = "npc:xbows_sales_dwarf_mine"
-
-[[sources]]
 id = "wiki-crossbowstall-527064"
 kind = "wiki"
 ref = "Crossbow stall, revid 527064"
 date = "2011-04-09"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=527064"
+
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
 
 [[sources]]
 id = "wiki-vermundisclothesstall-560239"
@@ -60,7 +57,7 @@ ref = "npc:dwarf_city_shop_cloth_poor"
 [[facts]]
 id = "crossbowshop-identity"
 section = "identity"
-claim = "Crossbow shop: members=yes, location Keldagrim Marketplace, under White Wolf Mountain, and in the Dwarven Mines., owner Hirko, Holoy, Hura, general=no, special Yes."
+claim = "Infobox name 'Crossbow Shop': members=yes, location Keldagrim Marketplace, under White Wolf Mountain, and in the Dwarven Mines., owner Hirko, Holoy, and Hura, general=no, special Yes."
 sources = ["wiki-crossbowshop-527063"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -77,7 +74,7 @@ sources = []
 [[facts]]
 id = "crossbowstall-identity"
 section = "identity"
-claim = "Crossbow stall: members=yes, location Keldagrim Marketplace, owner Hirko, general=no, special Yes."
+claim = "Infobox name 'Crossbow Shop': members=yes, location Keldagrim Marketplace, owner Hirko, general=no, special Yes."
 sources = ["wiki-crossbowstall-527064"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -94,7 +91,7 @@ sources = []
 [[facts]]
 id = "vermundisclothesstall-identity"
 section = "identity"
-claim = "Vermundi's Clothes Stall: members=yes, location Keldagrim Marketplace, owner Vermundi, general=no, special Clothing."
+claim = "Infobox name 'Vermundi's Clothes Stall': members=yes, location Keldagrim Marketplace, owner Vermundi, general=no, special Clothing."
 sources = ["wiki-vermundisclothesstall-560239"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -122,10 +119,12 @@ sources = []
 id = "crossbowshop-xbows_sales_dwarf_keldegrim-op3"
 element = "npc:xbows_sales_dwarf_keldegrim"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-xbows_sales_dwarf_keldegrim", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,xbows_sales_dwarf_keldegrim] or [opnpc3,_None] handler; no shop inv for Crossbow shop"
+note = "The 2011 page 'Crossbow shop' names owner 'Hirko', and 3 cache npcs with a Trade option share that name: xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine."
+needs = "a 2011 source saying which of xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine runs 'Crossbow shop'"
+sources = []
 
 [[interactions]]
 id = "crossbowshop-xbows_sales_dwarf_white_wolf_mt-op1"
@@ -141,10 +140,12 @@ sources = []
 id = "crossbowshop-xbows_sales_dwarf_white_wolf_mt-op3"
 element = "npc:xbows_sales_dwarf_white_wolf_mt"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-xbows_sales_dwarf_white_wolf_mt", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,xbows_sales_dwarf_white_wolf_mt] or [opnpc3,_None] handler; no shop inv for Crossbow shop"
+note = "The 2011 page 'Crossbow shop' names owner 'Holoy', and 3 cache npcs with a Trade option share that name: xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine."
+needs = "a 2011 source saying which of xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine runs 'Crossbow shop'"
+sources = []
 
 [[interactions]]
 id = "crossbowshop-xbows_sales_dwarf_mine-op1"
@@ -160,10 +161,12 @@ sources = []
 id = "crossbowshop-xbows_sales_dwarf_mine-op3"
 element = "npc:xbows_sales_dwarf_mine"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-xbows_sales_dwarf_mine", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,xbows_sales_dwarf_mine] or [opnpc3,_None] handler; no shop inv for Crossbow shop"
+note = "The 2011 page 'Crossbow shop' names owner 'Hura', and 3 cache npcs with a Trade option share that name: xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine."
+needs = "a 2011 source saying which of xbows_sales_dwarf_keldegrim, xbows_sales_dwarf_white_wolf_mt, xbows_sales_dwarf_mine runs 'Crossbow shop'"
+sources = []
 
 [[interactions]]
 id = "crossbowshop-buy"
@@ -199,8 +202,8 @@ sources = []
 id = "crossbowstall-xbows_sales_dwarf_keldegrim-op3"
 element = "npc:xbows_sales_dwarf_keldegrim"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-xbows_sales_dwarf_keldegrim", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Crossbow stall' names Hirko as owner."
+sources = ["cache-npc-xbows_sales_dwarf_keldegrim", "wiki-crossbowstall-527064", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,xbows_sales_dwarf_keldegrim] or [opnpc3,_None] handler; no shop inv for Crossbow stall"
 
@@ -238,8 +241,8 @@ sources = []
 id = "vermundisclothesstall-dwarf_city_shop_cloth_poor-op3"
 element = "npc:dwarf_city_shop_cloth_poor"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dwarf_city_shop_cloth_poor", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Vermundi's Clothes Stall' names Vermundi as owner."
+sources = ["cache-npc-dwarf_city_shop_cloth_poor", "wiki-vermundisclothesstall-560239", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dwarf_city_shop_cloth_poor] or [opnpc3,_None] handler; no shop inv for Vermundi's Clothes Stall"
 

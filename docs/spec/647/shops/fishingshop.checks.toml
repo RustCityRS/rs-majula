@@ -1,0 +1,50 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:fishingshop, all.inv:605, has scope=temp. Line 16 says same-type shops sometimes share restock, which does not contradict per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq2_gerrant_sick-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:vkq2_gerrant_sick, all.npc:251997: op1=Talk-to; all.npc:252027: param=owned_shop,fishingshop. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gerrant_npc-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:gerrant_npc, all.npc:260089: op1=Talk-to; all.npc:260121: param=owned_shop,fishingshop. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "f270e85af1"
+result = "ok"
+detail = "wiki Gerrant's Fishy Business revid 533979 (2011-04-10) infobox: line 4 name= Gerrant's Fishy Business; line 8 members= No; line 9 location= Port Sarim; line 10 owner= Gerrant; line 11 general= No; line 12 special= Fishing items. Body line 16: 'located in Port Sarim ... run by Gerrant'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "vkq2_gerrant_sick-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:vkq2_gerrant_sick (content/647/scripts/_unpack/all.npc:251993-252001) has op1=Talk-to and op3=Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both wiki and KB sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gerrant_npc-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:gerrant_npc (content/647/scripts/_unpack/all.npc:260085-260090) has op1=Talk-to and op3=Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both wiki and KB sources are dated before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -34,6 +34,13 @@ id = "cache-npc-magearena_runeshop"
 kind = "cache"
 ref = "npc:magearena_runeshop"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-magearena_runeshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2052 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Lundail's Arena-side Rune Shop', members=yes, location Mage arena bank, owner Lundail, general=no, special Runes."
+claim = "2011 wiki infobox: name 'Lundail's arena-side rune shop', members=yes, location Mage arena bank, owner Lundail, general=no, special Runes."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 1: Fire rune (obj:firerune), base stock 200, restocks one every 50 ticks."
+claim = "Slot 1: Fire rune (obj:firerune): base stock, cache 200 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -114,7 +121,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune), base stock 200, restocks one every 50 ticks."
+claim = "Slot 2: Water rune (obj:waterrune): base stock, cache 200 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -127,7 +134,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 3: Air rune (obj:airrune), base stock 200, restocks one every 50 ticks."
+claim = "Slot 3: Air rune (obj:airrune): base stock, cache 200 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -140,7 +147,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 4: Earth rune (obj:earthrune), base stock 200, restocks one every 50 ticks."
+claim = "Slot 4: Earth rune (obj:earthrune): base stock, cache 200 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -153,7 +160,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune), base stock 140, restocks one every 50 ticks."
+claim = "Slot 5: Mind rune (obj:mindrune): base stock, cache 140 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -166,7 +173,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune), base stock 140, restocks one every 50 ticks."
+claim = "Slot 6: Body rune (obj:bodyrune): base stock, cache 140 vs wiki 1000."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -179,7 +186,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-naturerune"
 section = "stock"
-claim = "Slot 7: Nature rune (obj:naturerune), base stock 250, restocks one every 300 ticks."
+claim = "Slot 7: Nature rune (obj:naturerune): base stock, cache 250 vs wiki 300."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -192,7 +199,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 8: Chaos rune (obj:chaosrune), base stock 250, restocks one every 100 ticks."
+claim = "Slot 8: Chaos rune (obj:chaosrune): base stock, cache 250 vs wiki 300."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -205,7 +212,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-lawrune"
 section = "stock"
-claim = "Slot 9: Law rune (obj:lawrune), base stock 250, restocks one every 300 ticks."
+claim = "Slot 9: Law rune (obj:lawrune): base stock, cache 250 vs wiki 100."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -218,7 +225,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-cosmicrune"
 section = "stock"
-claim = "Slot 10: Cosmic rune (obj:cosmicrune), base stock 20, restocks one every 100 ticks."
+claim = "Slot 10: Cosmic rune (obj:cosmicrune): base stock, cache 20 vs wiki 300."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -231,7 +238,7 @@ sources = ["wiki-lundailsarenasideruneshop-541448"]
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 11: Death rune (obj:deathrune), base stock 250, restocks one every 150 ticks."
+claim = "Slot 11: Death rune (obj:deathrune): base stock, cache 250 vs wiki 300."
 sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "conflict"
 [[facts.alternatives]]
@@ -254,8 +261,8 @@ impl_gap = "no [opnpc1,magearena_runeshop] or [opnpc1,_None] handler; the client
 id = "magearena_runeshop-op3"
 element = "npc:magearena_runeshop"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-magearena_runeshop", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-magearena_runeshop", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,magearena_runeshop] or [opnpc3,_None] handler; the client shows the op, the default handler runs"
 

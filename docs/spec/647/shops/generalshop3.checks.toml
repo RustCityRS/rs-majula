@@ -1,0 +1,50 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:generalshop3 (all.inv:284) has scope=temp, consistent with per-player stock; the wiki text is what states the per-player meaning. Line 16 says some same-type shops have linked stock, which concerns shop-to-shop linking and does not contradict per-player copies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalshopkeeper3-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:generalshopkeeper3 (all.npc:17384) op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalassistant3-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:generalassistant3 (all.npc:17413) op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "d7261a1fb9"
+result = "ok"
+detail = "Wiki Al Kharid General Store revid 518434 (2011-04-20, before build 2011-05-23), infobox lines 2-10: name = Al Kharid General Store; members = No; location = Al Kharid; owner = Shopkeeper; general = Yes; special = Nothing. Line 14: 'The Al Kharid General Store is a general store located in the desert town of Al Kharid.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "generalshopkeeper3-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Cache npc:generalshopkeeper3 (content/647/scripts/_unpack/all.npc:17380-17406) has op3=Trade. Wiki Shop revid 553252 (2011-04-18) says merchants can 'usually' be traded with directly by right-clicking and selecting the appropriate option. The handler [opnpc3,_shop_keeper] named in the note is not in the 647 scripts (grep for _shop_keeper returned nothing), so the direct-to-shop behaviour rests on the KB page."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalassistant3-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Cache npc:generalassistant3 (content/647/scripts/_unpack/all.npc:17409-) has op3=Trade. Wiki Shop revid 553252 (2011-04-18) says merchants can 'usually' be traded with directly by right-clicking and selecting the appropriate option. The handler [opnpc3,_shop_keeper] named in the note is not in the 647 scripts (grep for _shop_keeper returned nothing), so the direct-to-shop behaviour rests on the KB page."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:warguild_armour_shopkeeper"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-warriorsguildfoodshop-560816"
 kind = "wiki"
 ref = "Warriors' Guild Food Shop, revid 560816"
@@ -43,7 +50,7 @@ ref = "npc:warguild_food_shopkeeper"
 [[facts]]
 id = "warriorsguildarmoury-identity"
 section = "identity"
-claim = "Warriors' Guild Armoury: members=yes, location Burthorpe Warriors' Guild, owner Anton, general=no, special Weapons."
+claim = "Infobox name 'Warriors' Guild Armoury': members=yes, location Burthorpe Warriors' Guild, owner Anton, general=no, special Weapons."
 sources = ["wiki-warriorsguildarmoury-560815"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -60,7 +67,7 @@ sources = []
 [[facts]]
 id = "warriorsguildfoodshop-identity"
 section = "identity"
-claim = "Warriors' Guild Food Shop: members=yes, location Burthorpe Warriors' Guild, owner Lidio, general=no, special Food."
+claim = "Infobox name 'Warriors' Guild Food Shop': members=yes, location Burthorpe Warriors' Guild, owner Lidio, general=no, special Food."
 sources = ["wiki-warriorsguildfoodshop-560816"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -88,8 +95,8 @@ sources = []
 id = "warriorsguildarmoury-warguild_armour_shopkeeper-op3"
 element = "npc:warguild_armour_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-warguild_armour_shopkeeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Warriors' Guild Armoury' names Anton as owner."
+sources = ["cache-npc-warguild_armour_shopkeeper", "wiki-warriorsguildarmoury-560815", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,warguild_armour_shopkeeper] or [opnpc3,_None] handler; no shop inv for Warriors' Guild Armoury"
 
@@ -127,8 +134,8 @@ sources = []
 id = "warriorsguildfoodshop-warguild_food_shopkeeper-op3"
 element = "npc:warguild_food_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-warguild_food_shopkeeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Warriors' Guild Food Shop' names Lidio as owner."
+sources = ["cache-npc-warguild_food_shopkeeper", "wiki-warriorsguildfoodshop-560816", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,warguild_food_shopkeeper] or [opnpc3,_None] handler; no shop inv for Warriors' Guild Food Shop"
 

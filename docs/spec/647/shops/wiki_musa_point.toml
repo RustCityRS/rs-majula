@@ -10,68 +10,16 @@ build_date = "2011-05-23"
 status = "generated"
 
 [[sources]]
-id = "wiki-shop-553252"
-kind = "wiki"
-ref = "Shop, revid 553252"
-date = "2011-04-18"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553252"
-
-[[sources]]
 id = "wiki-karamjageneralstore-539168"
 kind = "wiki"
 ref = "Karamja General Store, revid 539168"
 date = "2011-03-27"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=539168"
 
-[[sources]]
-id = "cache-npc-generalshopkeeper1"
-kind = "cache"
-ref = "npc:generalshopkeeper1"
-
-[[sources]]
-id = "cache-npc-generalshopkeeper2"
-kind = "cache"
-ref = "npc:generalshopkeeper2"
-
-[[sources]]
-id = "cache-npc-generalshopkeeper3"
-kind = "cache"
-ref = "npc:generalshopkeeper3"
-
-[[sources]]
-id = "cache-npc-generalshopkeeper4"
-kind = "cache"
-ref = "npc:generalshopkeeper4"
-
-[[sources]]
-id = "cache-npc-generalshopkeeper5"
-kind = "cache"
-ref = "npc:generalshopkeeper5"
-
-[[sources]]
-id = "cache-npc-generalshopkeeper6"
-kind = "cache"
-ref = "npc:generalshopkeeper6"
-
-[[sources]]
-id = "cache-npc-swordshop1"
-kind = "cache"
-ref = "npc:swordshop1"
-
-[[sources]]
-id = "cache-npc-khazard_shopkeeper"
-kind = "cache"
-ref = "npc:khazard_shopkeeper"
-
-[[sources]]
-id = "cache-npc-lathas_shopkeeper"
-kind = "cache"
-ref = "npc:lathas_shopkeeper"
-
 [[facts]]
 id = "karamjageneralstore-identity"
 section = "identity"
-claim = "Karamja General Store: members=no, location Musa Point (Karamja), owner Shop Keeper, general=yes, special No."
+claim = "Infobox name 'Karamja General Store': members=no, location Musa Point (Karamja), owner Shop Keeper, general=yes, special No."
 sources = ["wiki-karamjageneralstore-539168"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -99,10 +47,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper1-op3"
 element = "npc:generalshopkeeper1"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper1", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-generalshopkeeper2-op1"
@@ -118,10 +68,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper2-op3"
 element = "npc:generalshopkeeper2"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper2", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-generalshopkeeper3-op1"
@@ -137,10 +89,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper3-op3"
 element = "npc:generalshopkeeper3"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper3", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-generalshopkeeper4-op1"
@@ -156,10 +110,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper4-op3"
 element = "npc:generalshopkeeper4"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper4", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-generalshopkeeper5-op1"
@@ -175,10 +131,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper5-op3"
 element = "npc:generalshopkeeper5"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper5", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-generalshopkeeper6-op1"
@@ -194,10 +152,12 @@ sources = []
 id = "karamjageneralstore-generalshopkeeper6-op3"
 element = "npc:generalshopkeeper6"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-generalshopkeeper6", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-swordshop1-op1"
@@ -213,10 +173,12 @@ sources = []
 id = "karamjageneralstore-swordshop1-op3"
 element = "npc:swordshop1"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-swordshop1", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-khazard_shopkeeper-op1"
@@ -232,10 +194,12 @@ sources = []
 id = "karamjageneralstore-khazard_shopkeeper-op3"
 element = "npc:khazard_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-khazard_shopkeeper", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-lathas_shopkeeper-op1"
@@ -251,10 +215,12 @@ sources = []
 id = "karamjageneralstore-lathas_shopkeeper-op3"
 element = "npc:lathas_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-lathas_shopkeeper", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
+note = "The 2011 page 'Karamja General Store' names owner 'Shopkeeper', and 9 cache npcs with a Trade option share that name: generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper."
+needs = "a 2011 source saying which of generalshopkeeper1, generalshopkeeper2, generalshopkeeper3, generalshopkeeper4, generalshopkeeper5, generalshopkeeper6, swordshop1, khazard_shopkeeper, lathas_shopkeeper runs 'Karamja General Store'"
+sources = []
 
 [[interactions]]
 id = "karamjageneralstore-buy"

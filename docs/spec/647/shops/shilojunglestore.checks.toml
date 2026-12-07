@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237 repeats the 2 September 2009 date. Cache inv:shilojunglestore (content/647/scripts/_unpack/all.inv:2142-2149) has scope=temp, restock=yes, allstock=yes; the cache line does not itself say 'personalised', so the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shilogeneralstore-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:shilogeneralstore (content/647/scripts/_unpack/all.npc:17117) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The cache gives the option label and the wiki gives the dialogue offering the shop; together they match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "06b02f633a"
+result = "ok"
+detail = "Wiki Obli's General Store revid 545679 (2011-04-20) infobox: line 2 name = Obli's General Store; line 6 members = Yes; line 7 location = Shilo Village; line 8 owner = Obli; line 9 general = Yes; line 10 'special =' is blank, which the claim's 'special ?' stands for (no value given)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "shilogeneralstore-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (Wayback 2011-01-04, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc:17113-17118 [shilogeneralstore] has op3=Trade. Both wiki and KB dates are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

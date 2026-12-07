@@ -1,0 +1,33 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop rev 553252 (2011-04-18, https://wiki.runescape.tylertelis.com/index.php?oldid=553252) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:scimitarshop (content/647/scripts/_unpack/all.inv:252-263) has scope=temp and restock=yes, which is consistent with a per-player copy but does not state personalisation in words. Wiki line 16 says some same-type shops have linked inventories; it does not name this shop, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zeke-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:zeke (all.npc:17967-18004) line 17971: op1=Talk-to. wiki Shop rev 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki line is generic to merchants, not Zeke-specific, but together with op1=Talk-to it supports the claim that the talk option starts the shopkeeper dialogue offering the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "2d529d6653"
+result = "ok"
+detail = "wiki Zeke's Superior Scimitars revid 562795 (2011-05-22, before build 2011-05-23). Infobox: name= Zeke's Superior Scimitars (line 2); members= No (line 6); location= Al Kharid (line 7); owner= Zeke (line 8); general= No (line 9); special= Scimitars (line 10). Line 14 gives 'located in Al Kharid'. Cache npc zeke (all.npc lines 17967-18008) gives name=Zeke and shop_title 'Zeke's Superior Scimitars.' and owned_shop=scimitarshop, which is consistent but does not state members or general."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "zeke-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:zeke (content/647/scripts/_unpack/all.npc:17967-17973) has op1=Talk-to and op3=Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Caveat: the cited handler [opnpc3,_shop_keeper] is not in the tree. No _shop_keeper handler exists, and content/647/scripts/areas/area_alkharid/scripts/zeke.rs2 only defines [opnpc1,zeke], which opens the shop via ~openshop_activenpc. The op3 shop-opening behaviour for Zeke is therefore shown by the general KB and wiki text, not by a Zeke-specific script."
+checked = "2026-12-07"
+by = "haiku-5.5"

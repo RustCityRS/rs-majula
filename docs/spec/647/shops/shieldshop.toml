@@ -34,6 +34,13 @@ id = "cache-npc-cassie"
 kind = "cache"
 ref = "npc:cassie"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-shieldshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:322 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Cassie's Shield Shop', members=no, location Falador, owner Cassie, general=no, special Shields."
+claim = "2011 wiki infobox: name 'Cassie's Shield Shop', members=no, location Falador, owner Cassie, general=no, special Shields."
 sources = ["wiki-cassiesshieldshop-524659"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,56 +108,56 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-wooden_shield"
 section = "stock"
-claim = "Slot 1: Wooden shield (obj:wooden_shield), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Wooden shield (obj:wooden_shield), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_sq_shield"
 section = "stock"
-claim = "Slot 2: Bronze sq shield (obj:bronze_sq_shield), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Bronze sq shield (obj:bronze_sq_shield), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_kiteshield"
 section = "stock"
-claim = "Slot 3: Bronze kiteshield (obj:bronze_kiteshield), base stock 10, restocks one every 300 ticks."
+claim = "Slot 3: Bronze kiteshield (obj:bronze_kiteshield), base stock 10; the cache stock line's third field is 300."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_sq_shield"
 section = "stock"
-claim = "Slot 4: Iron sq shield (obj:iron_sq_shield), base stock 10, restocks one every 400 ticks."
+claim = "Slot 4: Iron sq shield (obj:iron_sq_shield), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_kiteshield"
 section = "stock"
-claim = "Slot 5: Iron kiteshield (obj:iron_kiteshield), base stock 10, restocks one every 1500 ticks."
+claim = "Slot 5: Iron kiteshield (obj:iron_kiteshield), base stock 10; the cache stock line's third field is 1500."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_sq_shield"
 section = "stock"
-claim = "Slot 6: Steel sq shield (obj:steel_sq_shield), base stock 10, restocks one every 1500 ticks."
+claim = "Slot 6: Steel sq shield (obj:steel_sq_shield), base stock 10; the cache stock line's third field is 1500."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_kiteshield"
 section = "stock"
-claim = "Slot 7: Steel kiteshield (obj:steel_kiteshield), base stock 10, restocks one every 1500 ticks."
+claim = "Slot 7: Steel kiteshield (obj:steel_kiteshield), base stock 10; the cache stock line's third field is 1500."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_sq_shield"
 section = "stock"
-claim = "Slot 8: Mithril sq shield (obj:mithril_sq_shield), base stock 10, restocks one every 1500 ticks."
+claim = "Slot 8: Mithril sq shield (obj:mithril_sq_shield), base stock 10; the cache stock line's third field is 1500."
 sources = ["cache-inv-shieldshop"]
 status = "settled"
 
@@ -168,8 +175,8 @@ note = "Handler [opnpc1,cassie] opens the shop."
 id = "cassie-op3"
 element = "npc:cassie"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-cassie", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-cassie", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

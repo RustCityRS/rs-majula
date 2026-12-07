@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:dorgesh_market_head"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-miltogslamps-543080"
 kind = "wiki"
 ref = "Miltog's Lamps, revid 543080"
@@ -55,7 +62,7 @@ ref = "npc:dorgesh_male_leather_seller"
 [[facts]]
 id = "dorgeshkaangeneralsupplies-identity"
 section = "identity"
-claim = "Dorgesh-Kaan General Supplies: members=yes, location Dorgesh-Kaan, owner Lurgon, general=yes, special Cave goblin general wares.."
+claim = "Infobox name 'Dorgesh-Kaan General Supplies': members=yes, location Dorgesh-Kaan, owner Lurgon, general=yes, special Cave goblin general wares.."
 sources = ["wiki-dorgeshkaangeneralsupplies-528793"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -72,7 +79,7 @@ sources = []
 [[facts]]
 id = "miltogslamps-identity"
 section = "identity"
-claim = "Miltog's Lamps: members=yes, location Dorgesh-Kaan, owner Miltog, general=no, special Lamps."
+claim = "Infobox name 'Miltog's Lamps': members=yes, location Dorgesh-Kaan, owner Miltog, general=no, special Lamps."
 sources = ["wiki-miltogslamps-543080"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -161,7 +168,7 @@ needs = "a second dated source"
 [[facts]]
 id = "reldaksleatherarmour-identity"
 section = "identity"
-claim = "Reldak's Leather Armour: members=yes, location Dorgesh-Kaan, owner Reldak, general=no, special Frog-leather armour."
+claim = "Page title (infobox has no name field) 'Reldak's Leather Armour': members=yes, location Dorgesh-Kaan, owner Reldak, general=no, special Frog-leather armour."
 sources = ["wiki-reldaksleatherarmour-549775"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -205,8 +212,8 @@ sources = []
 id = "dorgeshkaangeneralsupplies-dorgesh_market_head-op3"
 element = "npc:dorgesh_market_head"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dorgesh_market_head", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Dorgesh-Kaan General Supplies' names Lurgon as owner."
+sources = ["cache-npc-dorgesh_market_head", "wiki-dorgeshkaangeneralsupplies-528793", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dorgesh_market_head] or [opnpc3,_None] handler; no shop inv for Dorgesh-Kaan General Supplies"
 
@@ -244,8 +251,8 @@ sources = []
 id = "miltogslamps-dorgesh_female_lamp_seller-op3"
 element = "npc:dorgesh_female_lamp_seller"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dorgesh_female_lamp_seller", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Miltog's Lamps' names Miltog as owner."
+sources = ["cache-npc-dorgesh_female_lamp_seller", "wiki-miltogslamps-543080", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dorgesh_female_lamp_seller] or [opnpc3,_None] handler; no shop inv for Miltog's Lamps"
 
@@ -283,8 +290,8 @@ sources = []
 id = "reldaksleatherarmour-dorgesh_male_leather_seller-op3"
 element = "npc:dorgesh_male_leather_seller"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dorgesh_male_leather_seller", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Reldak's Leather Armour' names Reldak as owner."
+sources = ["cache-npc-dorgesh_male_leather_seller", "wiki-reldaksleatherarmour-549775", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dorgesh_male_leather_seller] or [opnpc3,_None] handler; no shop inv for Reldak's Leather Armour"
 

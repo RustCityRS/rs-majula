@@ -34,6 +34,13 @@ id = "cache-npc-arhein"
 kind = "cache"
 ref = "npc:arhein"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-arheinstore", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:901 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Arhein's Store', members=yes, location Catherby, owner Arhein, general=yes, special Pineapples and seaweed."
+claim = "2011 wiki infobox: name 'Arhein's Store (Catherby General Store)', members=yes, location Catherby, owner Arhein, general=yes, special Pineapples and seaweed."
 sources = ["wiki-arheinsstore-519631"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,63 +108,63 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 1: Bucket (obj:bucket_empty), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Bucket (obj:bucket_empty), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-bronze_pickaxe"
 section = "stock"
-claim = "Slot 2: Bronze pickaxe (obj:bronze_pickaxe), base stock 2, restocks one every 100 ticks."
+claim = "Slot 2: Bronze pickaxe (obj:bronze_pickaxe), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 3: Bowl (obj:bowl_empty), base stock 2, restocks one every 100 ticks."
+claim = "Slot 3: Bowl (obj:bowl_empty), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-cake_tin"
 section = "stock"
-claim = "Slot 4: Cake tin (obj:cake_tin), base stock 2, restocks one every 100 ticks."
+claim = "Slot 4: Cake tin (obj:cake_tin), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 5: Tinderbox (obj:tinderbox), base stock 2, restocks one every 100 ticks."
+claim = "Slot 5: Tinderbox (obj:tinderbox), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 6: Chisel (obj:chisel), base stock 2, restocks one every 100 ticks."
+claim = "Slot 6: Chisel (obj:chisel), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 7: Hammer (obj:hammer), base stock 5, restocks one every 100 ticks."
+claim = "Slot 7: Hammer (obj:hammer), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 8: Rope (obj:rope), base stock 2, restocks one every 300 ticks."
+claim = "Slot 8: Rope (obj:rope), base stock 2; the cache stock line's third field is 300."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 9: Empty pot (obj:pot_empty), base stock 2, restocks one every 100 ticks."
+claim = "Slot 9: Empty pot (obj:pot_empty), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-arheinstore"]
 status = "settled"
 
@@ -174,8 +181,8 @@ impl_gap = "no [opnpc1,arhein] or [opnpc1,_shop_keeper] handler; the client show
 id = "arhein-op3"
 element = "npc:arhein"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-arhein", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-arhein", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

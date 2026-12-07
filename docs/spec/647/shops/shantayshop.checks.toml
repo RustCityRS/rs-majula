@@ -1,0 +1,152 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18, before build) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:1534 [shantayshop] has scope=temp, consistent with per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-water_skin4"
+claim_hash = "6bbf6fd386"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (content/647/scripts/_unpack/all.inv:1541, stock1=water_skin4,100,10) gives base 100. Wiki revid 553110 (2011-04-29), line 18 StoreLine Waterskin (4) Stock = 30 gives base 30. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-water_skin0"
+claim_hash = "eba8f533c2"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1542, stock2=water_skin0,100,10) gives base 100. Wiki revid 553110 (2011-04-29), line 19 StoreLine Waterskin (0) Stock = 30 gives base 30. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_bar"
+claim_hash = "76bc1f1954"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1550, stock10=bronze_bar,10,500) gives base 10. Wiki revid 553110 (2011-04-29), line 27 StoreLine Bronze bar Stock = 0 gives base 0; this line is outside the matched lines and was read from the full text. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-feather"
+claim_hash = "98ef907523"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1551, stock11=feather,500,50) gives base 500. Wiki revid 553110 (2011-04-29), line 28 StoreLine Feather Stock = 1000 gives base 1000. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_empty"
+claim_hash = "4bd0e27f66"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1553, stock13=bucket_empty,0,100) gives base 0. Wiki revid 553110 (2011-04-29), line 30 StoreLine Bucket Stock = 30 gives base 30. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bowl_empty"
+claim_hash = "67f197bb97"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1554, stock14=bowl_empty,0,100) gives base 0. Wiki revid 553110 (2011-04-29), line 31 StoreLine Bowl Stock = 10 gives base 10. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-jug_empty"
+claim_hash = "c79fc6d847"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1555, stock15=jug_empty,0,100) gives base 0. Wiki revid 553110 (2011-04-29), line 32 StoreLine Jug Stock = 10 gives base 10. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-shantay_pass"
+claim_hash = "df46bd6836"
+result = "unresolved"
+detail = "Conflict. Cache inv:shantayshop (all.inv:1556, stock16=shantay_pass,500,1) gives base 500. Wiki revid 553110 (2011-04-29), line 33 StoreLine Shantay pass Stock = 300 gives base 300. No other cited source covers this slot, so neither alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-jug_water"
+claim_hash = "a219649e46"
+result = "ok"
+detail = "Cache inv:shantayshop (all.inv:1543, stock3=jug_water,10,100) gives base 10 and third field 100. Wiki revid 553110 (2011-04-29), line 20 StoreLine Jug of water Stock = 10 matches the base."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bowl_water"
+claim_hash = "2085b36944"
+result = "ok"
+detail = "Cache inv:shantayshop (all.inv:1544, stock4=bowl_water,10,100) gives base 10 and third field 100. Wiki revid 553110 (2011-04-29), line 21 StoreLine Bowl of water Stock = 10 matches the base."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_water"
+claim_hash = "00d7035363"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock5=bucket_water,10,100 (base 10, third field 100). Wiki revid 553110 (2011-04-29) StoreLine: Name = Bucket of water, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-knife"
+claim_hash = "e18bb4378c"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock6=knife,10,100 (base 10, third field 100). Wiki revid 553110 (2011-04-29) StoreLine: Name = Knife, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-desert_shirt"
+claim_hash = "ab5c4f87f1"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock7=desert_shirt,10,500 (base 10, third field 500). Wiki revid 553110 (2011-04-29) StoreLine: Name = Desert shirt, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-desert_robe"
+claim_hash = "db17625d45"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock8=desert_robe,10,500 (base 10, third field 500). Wiki revid 553110 (2011-04-29) StoreLine: Name = Desert robe, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-desert_boots"
+claim_hash = "ce70733907"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock9=desert_boots,10,500 (base 10, third field 500). Wiki revid 553110 (2011-04-29) StoreLine: Name = Desert boots, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "06ea264ed5"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock12=hammer,10,500 (base 10, third field 500). Wiki revid 553110 (2011-04-29) StoreLine: Name = Hammer, Stock = 10. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rope"
+claim_hash = "9a98f314d5"
+result = "ok"
+detail = "cache all.inv [shantayshop] stock17=rope,100,100 (base 100, third field 100). Wiki revid 553110 (2011-04-29) StoreLine: Name = Rope, Stock = 100. Source predates build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "15a959310b"
+result = "ok"
+detail = "wiki-553110 (revid dated 2011-04-29, before build): infobox has members=Yes (line 5), location=Shantay Pass (line 7), owner=Shantay (line 8), general=No (line 9), special=Desert equipment (line 10); no name field. Title 'Shantay Pass Shop' is the page title in the source ref. Single source only, so the spec's 'needs' stays open."
+checked = "2026-12-07"
+by = "haiku-5.5"

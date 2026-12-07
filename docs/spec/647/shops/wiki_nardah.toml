@@ -29,21 +29,18 @@ kind = "cache"
 ref = "npc:hunting_shop_owner_nardah"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-rokschocsbox-550518"
 kind = "wiki"
 ref = "Rok's Chocs Box, revid 550518"
 date = "2010-12-12"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=550518"
-
-[[sources]]
-id = "cache-npc-elid_choc_ice_seller"
-kind = "cache"
-ref = "npc:elid_choc_ice_seller"
-
-[[sources]]
-id = "cache-npc-apmeken_choc_ice_seller"
-kind = "cache"
-ref = "npc:apmeken_choc_ice_seller"
 
 [[sources]]
 id = "wiki-seddusadventurersstore-552741"
@@ -60,7 +57,7 @@ ref = "npc:elid_shield_seller"
 [[facts]]
 id = "nardahhuntershop-identity"
 section = "identity"
-claim = "Nardah Hunter Shop: members=yes, location Nardah, owner Artimeus, general=no, special Yes - Hunter."
+claim = "Infobox name 'Nardah Hunter Shop': members=yes, location Nardah, owner Artimeus, general=no, special Yes - Hunter."
 sources = ["wiki-nardahhuntershop-544878"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -77,7 +74,7 @@ sources = []
 [[facts]]
 id = "rokschocsbox-identity"
 section = "identity"
-claim = "Rok's Chocs Box: members=yes, location Nardah, owner Rokuh, general=no, special Yes."
+claim = "Infobox name 'Rok's Chocs Box': members=yes, location Nardah, owner Rokuh, general=no, special Yes."
 sources = ["wiki-rokschocsbox-550518"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -94,7 +91,7 @@ sources = []
 [[facts]]
 id = "seddusadventurersstore-identity"
 section = "identity"
-claim = "Seddu's Adventurers' Store: members=yes, location Nardah, owner Seddu, general=no, special Yes."
+claim = "Infobox name 'Seddu's Adventurer Store': members=yes, location Nardah, owner Seddu, general=no, special Yes."
 sources = ["wiki-seddusadventurersstore-552741"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -122,8 +119,8 @@ sources = []
 id = "nardahhuntershop-hunting_shop_owner_nardah-op5"
 element = "npc:hunting_shop_owner_nardah"
 action = "op5 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-hunting_shop_owner_nardah", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Nardah Hunter Shop' names Artimeus as owner."
+sources = ["cache-npc-hunting_shop_owner_nardah", "wiki-nardahhuntershop-544878", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc5,hunting_shop_owner_nardah] or [opnpc5,_None] handler; no shop inv for Nardah Hunter Shop"
 
@@ -161,10 +158,12 @@ sources = []
 id = "rokschocsbox-elid_choc_ice_seller-op3"
 element = "npc:elid_choc_ice_seller"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-elid_choc_ice_seller", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,elid_choc_ice_seller] or [opnpc3,_None] handler; no shop inv for Rok's Chocs Box"
+note = "The 2011 page 'Rok's Chocs Box' names owner 'Rokuh', and 2 cache npcs with a Trade option share that name: elid_choc_ice_seller, apmeken_choc_ice_seller."
+needs = "a 2011 source saying which of elid_choc_ice_seller, apmeken_choc_ice_seller runs 'Rok's Chocs Box'"
+sources = []
 
 [[interactions]]
 id = "rokschocsbox-apmeken_choc_ice_seller-op1"
@@ -180,10 +179,12 @@ sources = []
 id = "rokschocsbox-apmeken_choc_ice_seller-op3"
 element = "npc:apmeken_choc_ice_seller"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-apmeken_choc_ice_seller", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,apmeken_choc_ice_seller] or [opnpc3,_None] handler; no shop inv for Rok's Chocs Box"
+note = "The 2011 page 'Rok's Chocs Box' names owner 'Rokuh', and 2 cache npcs with a Trade option share that name: elid_choc_ice_seller, apmeken_choc_ice_seller."
+needs = "a 2011 source saying which of elid_choc_ice_seller, apmeken_choc_ice_seller runs 'Rok's Chocs Box'"
+sources = []
 
 [[interactions]]
 id = "rokschocsbox-apmeken_choc_ice_seller-op4"
@@ -229,8 +230,8 @@ sources = []
 id = "seddusadventurersstore-elid_shield_seller-op3"
 element = "npc:elid_shield_seller"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-elid_shield_seller", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Seddu's Adventurers' Store' names Seddu as owner."
+sources = ["cache-npc-elid_shield_seller", "wiki-seddusadventurersstore-552741", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,elid_shield_seller] or [opnpc3,_None] handler; no shop inv for Seddu's Adventurers' Store"
 

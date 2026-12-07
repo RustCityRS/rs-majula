@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-fancyclothesstore", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1206 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +61,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Fancy Clothes Store', members=yes, location Varrock, owner Fancy Dress Shop Owner, general=no, special Clothes."
+claim = "2011 wiki infobox: name 'Fancy Clothes Store', members=yes, location Varrock, owner Fancy Dress Shop Owner, general=no, special Clothes."
 sources = ["wiki-fancyclothesstore-531833"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-chefs_hat"
 section = "stock"
-claim = "Slot 1: Chef's hat (obj:chefs_hat), base stock 0, restocks one every 100 ticks."
+claim = "Slot 1: Chef's hat (obj:chefs_hat): base stock, cache 0 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -121,23 +121,33 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-bluewizhat"
 section = "stock"
-claim = "Slot 2: Wizard hat (obj:bluewizhat), base stock 3, restocks one every 100 ticks."
+claim = "Slot 2: Wizard hat (obj:bluewizhat): base stock, cache 3 vs wiki 10."
+sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
+status = "conflict"
+[[facts.alternatives]]
+claim = "Wizard hat: base stock 3"
 sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+[[facts.alternatives]]
+claim = "Wizard hat: base stock 10"
+sources = ["wiki-fancyclothesstore-531833"]
 
 [[facts]]
 id = "stock-yellow_cape"
 section = "stock"
-claim = "Slot 3: Cape (obj:yellow_cape), base stock 1, restocks one every 100 ticks."
+claim = "Slot 3: Cape (obj:yellow_cape): base stock, cache 1 vs wiki 10."
+sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
+status = "conflict"
+[[facts.alternatives]]
+claim = "Cape: base stock 1"
 sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+[[facts.alternatives]]
+claim = "Cape: base stock 10"
+sources = ["wiki-fancyclothesstore-531833"]
 
 [[facts]]
 id = "stock-grey_wolf_fur"
 section = "stock"
-claim = "Slot 4: Grey wolf fur (obj:grey_wolf_fur), base stock 3, restocks one every 100 ticks."
+claim = "Slot 4: Grey wolf fur (obj:grey_wolf_fur): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -150,7 +160,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-fur"
 section = "stock"
-claim = "Slot 5: Bear fur (obj:fur), base stock 3, restocks one every 100 ticks."
+claim = "Slot 5: Bear fur (obj:fur): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -163,7 +173,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-needle"
 section = "stock"
-claim = "Slot 6: Needle (obj:needle), base stock 3, restocks one every 100 ticks."
+claim = "Slot 6: Needle (obj:needle): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -176,7 +186,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-thread"
 section = "stock"
-claim = "Slot 7: Thread (obj:thread), base stock 100, restocks one every 5 ticks."
+claim = "Slot 7: Thread (obj:thread): base stock, cache 100 vs wiki 1000."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -189,7 +199,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 8: Leather gloves (obj:leather_gloves), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Leather gloves (obj:leather_gloves): base stock, cache 10 vs wiki 30."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -202,7 +212,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 9: Leather boots (obj:leather_boots), base stock 10, restocks one every 100 ticks."
+claim = "Slot 9: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
@@ -210,23 +220,33 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
 [[facts]]
 id = "stock-priest_robe"
 section = "stock"
-claim = "Slot 10: Priest gown (obj:priest_robe), base stock 3, restocks one every 100 ticks."
+claim = "Slot 10: Priest gown (obj:priest_robe): base stock, cache 3 vs wiki 10."
+sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
+status = "conflict"
+[[facts.alternatives]]
+claim = "Priest gown: base stock 3"
 sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+[[facts.alternatives]]
+claim = "Priest gown: base stock 10"
+sources = ["wiki-fancyclothesstore-531833"]
 
 [[facts]]
 id = "stock-priest_gown"
 section = "stock"
-claim = "Slot 11: Priest gown (obj:priest_gown), base stock 3, restocks one every 100 ticks."
+claim = "Slot 11: Priest gown (obj:priest_gown): base stock, cache 3 vs wiki 10."
+sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
+status = "conflict"
+[[facts.alternatives]]
+claim = "Priest gown: base stock 3"
 sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+[[facts.alternatives]]
+claim = "Priest gown: base stock 10"
+sources = ["wiki-fancyclothesstore-531833"]
 
 [[facts]]
 id = "stock-brown_apron"
 section = "stock"
-claim = "Slot 12: Brown apron (obj:brown_apron), base stock 1, restocks one every 100 ticks."
+claim = "Slot 12: Brown apron (obj:brown_apron): base stock, cache 1 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -239,7 +259,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-pink_skirt"
 section = "stock"
-claim = "Slot 13: Pink skirt (obj:pink_skirt), base stock 5, restocks one every 100 ticks."
+claim = "Slot 13: Pink skirt (obj:pink_skirt): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -252,7 +272,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-black_skirt"
 section = "stock"
-claim = "Slot 14: Black skirt (obj:black_skirt), base stock 3, restocks one every 100 ticks."
+claim = "Slot 14: Black skirt (obj:black_skirt): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -265,7 +285,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-blue_skirt"
 section = "stock"
-claim = "Slot 15: Blue skirt (obj:blue_skirt), base stock 2, restocks one every 100 ticks."
+claim = "Slot 15: Blue skirt (obj:blue_skirt): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -278,15 +298,20 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-red_cape"
 section = "stock"
-claim = "Slot 16: Cape (obj:red_cape), base stock 4, restocks one every 100 ticks."
+claim = "Slot 16: Cape (obj:red_cape): base stock, cache 4 vs wiki 10."
+sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
+status = "conflict"
+[[facts.alternatives]]
+claim = "Cape: base stock 4"
 sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+[[facts.alternatives]]
+claim = "Cape: base stock 10"
+sources = ["wiki-fancyclothesstore-531833"]
 
 [[facts]]
 id = "stock-eye_patch"
 section = "stock"
-claim = "Slot 17: Eye patch (obj:eye_patch), base stock 3, restocks one every 2000 ticks."
+claim = "Slot 17: Eye patch (obj:eye_patch): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "conflict"
 [[facts.alternatives]]
@@ -299,7 +324,7 @@ sources = ["wiki-fancyclothesstore-531833"]
 [[facts]]
 id = "stock-hunting_jungle_feather"
 section = "stock"
-claim = "Slot 18: Red feather (obj:hunting_jungle_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 18: Red feather (obj:hunting_jungle_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=10, Buy=6."
@@ -307,7 +332,7 @@ note = "Wiki StoreLine: Stock=0, Sell=10, Buy=6."
 [[facts]]
 id = "stock-hunting_desert_feather"
 section = "stock"
-claim = "Slot 19: Yellow feather (obj:hunting_desert_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 19: Yellow feather (obj:hunting_desert_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=13, Buy=?."
@@ -315,7 +340,7 @@ note = "Wiki StoreLine: Stock=0, Sell=13, Buy=?."
 [[facts]]
 id = "stock-hunting_woodland_feather"
 section = "stock"
-claim = "Slot 20: Orange feather (obj:hunting_woodland_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 20: Orange feather (obj:hunting_woodland_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=15, Buy=?."
@@ -323,7 +348,7 @@ note = "Wiki StoreLine: Stock=0, Sell=15, Buy=?."
 [[facts]]
 id = "stock-hunting_polar_feather"
 section = "stock"
-claim = "Slot 21: Blue feather (obj:hunting_polar_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 21: Blue feather (obj:hunting_polar_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=16, Buy=?."
@@ -331,7 +356,7 @@ note = "Wiki StoreLine: Stock=0, Sell=16, Buy=?."
 [[facts]]
 id = "stock-hunting_stripy_bird_feather"
 section = "stock"
-claim = "Slot 22: Stripy feather (obj:hunting_stripy_bird_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 22: Stripy feather (obj:hunting_stripy_bird_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
@@ -339,75 +364,10 @@ note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
 [[facts]]
 id = "stock-hunting_wimpy_feather"
 section = "stock"
-claim = "Slot 23: Wimpy feather (obj:hunting_wimpy_feather), base stock 0, restocks one every 100 ticks."
+claim = "Slot 23: Wimpy feather (obj:hunting_wimpy_feather), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
 status = "settled"
 note = "Wiki StoreLine: Stock=0, Sell=25, Buy=?."
-
-[[facts]]
-id = "wiki-stock-wizardhatblue"
-section = "stock"
-claim = "2011 wiki StoreLine lists Wizard hat (blue) (Stock=10, Sell=2) but the cache inv has no such stock line."
-sources = ["wiki-fancyclothesstore-531833", "cache-inv-fancyclothesstore"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Wizard hat (blue) is stocked, Stock=10"
-sources = ["wiki-fancyclothesstore-531833"]
-[[facts.alternatives]]
-claim = "inv:fancyclothesstore has no stock line for Wizard hat (blue)"
-sources = ["cache-inv-fancyclothesstore"]
-
-[[facts]]
-id = "wiki-stock-capeyellow"
-section = "stock"
-claim = "2011 wiki StoreLine lists Cape (yellow) (Stock=10, Sell=20) but the cache inv has no such stock line."
-sources = ["wiki-fancyclothesstore-531833", "cache-inv-fancyclothesstore"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cape (yellow) is stocked, Stock=10"
-sources = ["wiki-fancyclothesstore-531833"]
-[[facts.alternatives]]
-claim = "inv:fancyclothesstore has no stock line for Cape (yellow)"
-sources = ["cache-inv-fancyclothesstore"]
-
-[[facts]]
-id = "wiki-stock-priestgownbottom"
-section = "stock"
-claim = "2011 wiki StoreLine lists Priest gown (bottom) (Stock=10, Sell=5) but the cache inv has no such stock line."
-sources = ["wiki-fancyclothesstore-531833", "cache-inv-fancyclothesstore"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown (bottom) is stocked, Stock=10"
-sources = ["wiki-fancyclothesstore-531833"]
-[[facts.alternatives]]
-claim = "inv:fancyclothesstore has no stock line for Priest gown (bottom)"
-sources = ["cache-inv-fancyclothesstore"]
-
-[[facts]]
-id = "wiki-stock-priestgowntop"
-section = "stock"
-claim = "2011 wiki StoreLine lists Priest gown (top) (Stock=10, Sell=5) but the cache inv has no such stock line."
-sources = ["wiki-fancyclothesstore-531833", "cache-inv-fancyclothesstore"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown (top) is stocked, Stock=10"
-sources = ["wiki-fancyclothesstore-531833"]
-[[facts.alternatives]]
-claim = "inv:fancyclothesstore has no stock line for Priest gown (top)"
-sources = ["cache-inv-fancyclothesstore"]
-
-[[facts]]
-id = "wiki-stock-capered"
-section = "stock"
-claim = "2011 wiki StoreLine lists Cape (red) (Stock=10, Sell=20) but the cache inv has no such stock line."
-sources = ["wiki-fancyclothesstore-531833", "cache-inv-fancyclothesstore"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cape (red) is stocked, Stock=10"
-sources = ["wiki-fancyclothesstore-531833"]
-[[facts.alternatives]]
-claim = "inv:fancyclothesstore has no stock line for Cape (red)"
-sources = ["cache-inv-fancyclothesstore"]
 
 [[interactions]]
 id = "tailorp-op1"
@@ -423,11 +383,12 @@ note = "Handler [opnpc1,tailorp] opens the shop."
 id = "tailorp-op3"
 element = "npc:tailorp"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-tailorp", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/areas/area_varrock/scripts/fancy_dress_shop_owner.rs2:18"
-note = "Handler [opnpc3,tailorp] opens the shop."
+note = "Handler [opnpc3,tailorp] opens the shop. It checks conditions (if-branches) before opening the shop, so the generic 'Trade opens the shop' sources do not settle it."
+needs = "a 2011 recording or page showing what Fancy-dress shop owner's Trade option did before and after the conditions in content/647/scripts/areas/area_varrock/scripts/fancy_dress_shop_owner.rs2:18"
+sources = []
 
 [[interactions]]
 id = "fancyclothesstore-value-stock"

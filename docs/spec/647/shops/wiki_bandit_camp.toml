@@ -19,7 +19,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=520552"
 [[facts]]
 id = "banditdutyfree-identity"
 section = "identity"
-claim = "Bandit Duty Free: members=no, location Bandit Camp, owner Notterazzo, general=yes, special No."
+claim = "Infobox name 'Bandit Duty Free': members=no, location Bandit Camp, owner Notterazzo, general=yes, special No."
 sources = ["wiki-banditdutyfree-520552"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -37,11 +37,11 @@ sources = []
 id = "banditdutyfree-trade"
 element = "npc:notterazzo"
 action = "op Trade / Talk-to the shopkeeper"
-outcome = "Opens the shop window."
-sources = ["wiki-banditdutyfree-520552"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache"
-needs = "a second dated source"
+needs = "a 2011 source saying how a player opens this shop (npc, stall or object)"
+sources = []
 
 [[interactions]]
 id = "banditdutyfree-buy"

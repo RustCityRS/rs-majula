@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:frisd_armourmerchant"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-contrabandyakproduce-526387"
 kind = "wiki"
 ref = "Contraband Yak Produce, revid 526387"
@@ -86,7 +93,7 @@ ref = "npc:frisd_weaponmerchant"
 [[facts]]
 id = "armourshopjatizso-identity"
 section = "identity"
-claim = "Armour Shop (Jatizso): members=yes, location Jatizso, owner Raum Urda-Stein, general=no, special Mithril armour."
+claim = "Infobox name 'Armour Shop': members=yes, location Jatizso, owner Raum Urda-Stein, general=no, special Mithril armour."
 sources = ["wiki-armourshopjatizso-519744"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -159,7 +166,7 @@ needs = "a second dated source"
 [[facts]]
 id = "contrabandyakproduce-identity"
 section = "identity"
-claim = "Contraband Yak Produce: members=yes, location Jatizso, owner Vanligga Gastfrihet, general=no, special Yak goods."
+claim = "Infobox name 'Contraband Yak Produce': members=yes, location Jatizso, owner Vanligga Gastfrihet, general=no, special Yak goods."
 sources = ["wiki-contrabandyakproduce-526387"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -192,7 +199,7 @@ needs = "a second dated source"
 [[facts]]
 id = "flosisfishmongers-identity"
 section = "identity"
-claim = "Flosi's Fishmongers: members=yes, location Jatizso, owner Flosi Dalksson, general=no, special Raw seafood."
+claim = "Infobox name 'Flosi's Fishmongers': members=yes, location Jatizso, owner Flosi Dalksson, general=no, special Raw seafood."
 sources = ["wiki-flosisfishmongers-532654"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -249,7 +256,7 @@ needs = "a second dated source"
 [[facts]]
 id = "keepakettilonsstore-identity"
 section = "identity"
-claim = "Keepa Kettilon's Store: members=yes, location Jatizso, owner Keepa Kettilon, general=no (formerly), special Cooked seafood."
+claim = "Infobox name 'Keepa Kettilon's Store': members=yes, location Jatizso, owner Keepa Kettilon, general=no (formerly), special Cooked seafood."
 sources = ["wiki-keepakettilonsstore-539509"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -306,7 +313,7 @@ needs = "a second dated source"
 [[facts]]
 id = "orestore-identity"
 section = "identity"
-claim = "Ore Store: members=yes, location Jatizso, owner Hring Hring, general=no, special Ore."
+claim = "Infobox name 'Ore Store': members=yes, location Jatizso, owner Hring Hring, general=no, special Ore."
 sources = ["wiki-orestore-546191"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -379,7 +386,7 @@ needs = "a second dated source"
 [[facts]]
 id = "weaponsgalore-identity"
 section = "identity"
-claim = "Weapons Galore: members=yes, location Jatizso, owner Skuli Myrka, general=no, special Mithril weapons."
+claim = "Infobox name 'Weapons Galore': members=yes, location Jatizso, owner Skuli Myrka, general=no, special Mithril weapons."
 sources = ["wiki-weaponsgalore-561035"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -439,8 +446,8 @@ sources = []
 id = "armourshopjatizso-frisd_armourmerchant-op3"
 element = "npc:frisd_armourmerchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisd_armourmerchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Armour Shop (Jatizso)' names Raum Urda-Stein as owner."
+sources = ["cache-npc-frisd_armourmerchant", "wiki-armourshopjatizso-519744", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisd_armourmerchant] or [opnpc3,_None] handler; no shop inv for Armour Shop (Jatizso)"
 
@@ -508,8 +515,8 @@ sources = []
 id = "flosisfishmongers-frisd_fishmerchant-op3"
 element = "npc:frisd_fishmerchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisd_fishmerchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Flosi's Fishmongers' names Flosi Dalksson as owner."
+sources = ["cache-npc-frisd_fishmerchant", "wiki-flosisfishmongers-532654", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisd_fishmerchant] or [opnpc3,_None] handler; no shop inv for Flosi's Fishmongers"
 
@@ -547,8 +554,8 @@ sources = []
 id = "keepakettilonsstore-frisd_cook-op3"
 element = "npc:frisd_cook"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisd_cook", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Keepa Kettilon's Store' names Keepa Kettilon as owner."
+sources = ["cache-npc-frisd_cook", "wiki-keepakettilonsstore-539509", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisd_cook] or [opnpc3,_None] handler; no shop inv for Keepa Kettilon's Store"
 
@@ -586,8 +593,8 @@ sources = []
 id = "orestore-frisd_oremerchant-op3"
 element = "npc:frisd_oremerchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisd_oremerchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Ore Store' names Hring Hring as owner."
+sources = ["cache-npc-frisd_oremerchant", "wiki-orestore-546191", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisd_oremerchant] or [opnpc3,_None] handler; no shop inv for Ore Store"
 
@@ -625,8 +632,8 @@ sources = []
 id = "weaponsgalore-frisd_weaponmerchant-op3"
 element = "npc:frisd_weaponmerchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisd_weaponmerchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Weapons Galore' names Skuli Myrka as owner."
+sources = ["cache-npc-frisd_weaponmerchant", "wiki-weaponsgalore-561035", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisd_weaponmerchant] or [opnpc3,_None] handler; no shop inv for Weapons Galore"
 

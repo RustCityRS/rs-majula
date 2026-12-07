@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:mm_daga"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-hamabscraftingemporium-536486"
 kind = "wiki"
 ref = "Hamab's Crafting Emporium, revid 536486"
@@ -67,7 +74,7 @@ ref = "npc:mm_tutab"
 [[facts]]
 id = "dagasscimitarsmithy-identity"
 section = "identity"
-claim = "Daga's Scimitar Smithy: members=yes, location Ape Atoll, owner Daga, general=no, special Yes."
+claim = "Infobox name 'Daga's Scimitar Smithy': members=yes, location Ape Atoll, owner Daga, general=no, special Yes."
 sources = ["wiki-dagasscimitarsmithy-527533"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -116,7 +123,7 @@ needs = "a second dated source"
 [[facts]]
 id = "hamabscraftingemporium-identity"
 section = "identity"
-claim = "Hamab's Crafting Emporium: members=yes, location Ape Atoll, owner Hamab, general=no, special Crafting items."
+claim = "Infobox name 'Hamab's Crafting Emporium': members=yes, location Ape Atoll, owner Hamab, general=no, special Crafting items."
 sources = ["wiki-hamabscraftingemporium-536486"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -133,7 +140,7 @@ sources = []
 [[facts]]
 id = "solihibsfoodstall-identity"
 section = "identity"
-claim = "Solihib's Food Stall: members=yes, location Ape Atoll, owner Solihib, general=no, special Food."
+claim = "Infobox name 'Monkey Food stall': members=yes, location Ape Atoll, owner Solihib, general=no, special Food."
 sources = ["wiki-solihibsfoodstall-554361"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -150,7 +157,7 @@ sources = []
 [[facts]]
 id = "tutabsmagicalmarket-identity"
 section = "identity"
-claim = "Tutab's Magical Market: members=yes, location Ape Atoll, owner Tutab, general=no, special Runes."
+claim = "Infobox name 'Magic Stall': members=yes, location Ape Atoll, owner Tutab, general=no, special Runes."
 sources = ["wiki-tutabsmagicalmarket-559296"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -178,8 +185,8 @@ sources = []
 id = "dagasscimitarsmithy-mm_daga-op3"
 element = "npc:mm_daga"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mm_daga", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Daga's Scimitar Smithy' names Daga as owner."
+sources = ["cache-npc-mm_daga", "wiki-dagasscimitarsmithy-527533", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mm_daga] or [opnpc3,_None] handler; no shop inv for Daga's Scimitar Smithy"
 
@@ -217,8 +224,8 @@ sources = []
 id = "hamabscraftingemporium-mm_hamab-op3"
 element = "npc:mm_hamab"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mm_hamab", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Hamab's Crafting Emporium' names Hamab as owner."
+sources = ["cache-npc-mm_hamab", "wiki-hamabscraftingemporium-536486", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mm_hamab] or [opnpc3,_None] handler; no shop inv for Hamab's Crafting Emporium"
 
@@ -256,8 +263,8 @@ sources = []
 id = "solihibsfoodstall-mm_solihib-op3"
 element = "npc:mm_solihib"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mm_solihib", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Solihib's Food Stall' names Solihib as owner."
+sources = ["cache-npc-mm_solihib", "wiki-solihibsfoodstall-554361", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mm_solihib] or [opnpc3,_None] handler; no shop inv for Solihib's Food Stall"
 
@@ -295,8 +302,8 @@ sources = []
 id = "tutabsmagicalmarket-mm_tutab-op3"
 element = "npc:mm_tutab"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mm_tutab", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Tutab's Magical Market' names Tutab as owner."
+sources = ["cache-npc-mm_tutab", "wiki-tutabsmagicalmarket-559296", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mm_tutab] or [opnpc3,_None] handler; no shop inv for Tutab's Magical Market"
 

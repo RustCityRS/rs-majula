@@ -1,0 +1,24 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), full text line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Same text under the 'Personalised shops' heading (history, line 237). cache inv:duel_rottenfruitshop (all.inv:2098) has scope=temp, restock=yes, stock1=rotten_tomato,2000,10; its block does not itself state per-player semantics, so the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "duel_fadli-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:duel_fadli (all.npc:32029-32063): op1=Talk-to, cursor1=cursor_talkto, op5=Buy, param owned_shop=duel_rottenfruitshop, shop_title=Shop of Distaste. wiki Shop revid 553252 (2011-04-18), full text line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Both sources agree that the left-click (op1) talk option opens the shopkeeper dialogue that offers the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "cc4f614cba"
+result = "ok"
+detail = "wiki-shopofdistaste-553256 (revid 553256, 2011-01-29), full wikitext infobox lines 1-12: name = Shop of Distaste; members = No; location = [[Duel Arena]]; owner = [[Fadli]]; general = No; special = [[Rotten tomato]]es (renders as 'Rotten tomatoes'). All six infobox values match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

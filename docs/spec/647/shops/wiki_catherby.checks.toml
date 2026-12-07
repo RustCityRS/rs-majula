@@ -1,0 +1,24 @@
+[[checks]]
+fact = "catherbyfarmingshop-identity"
+claim_hash = "85112e7df3"
+result = "ok"
+detail = "Wiki Catherby Farming Shop revid 524762 (2010-12-24, before build date) infobox: name = Catherby Farming Shop; members = Yes; location = Catherby; owner = [[Dantaera]]; general = No; special = Sells player stocked hops. Body line 13 describes it as a Farming shop in Catherby."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "traderstanstradingpost-identity"
+claim_hash = "0be9f12281"
+result = "ok"
+detail = "Wiki Trader Stan's Trading Post revid 558879 (2010-12-12, before build date) infobox: name = Trader Stan's Trading Post; members = Yes; location = Catherby, Brimhaven, Musa Point, Oo'glog, Port Khazard, Port Phasmatys, Mos Le'Harmless, Port Tyras (exact list); owner = [[Trader Stan]]; general = Yes; special is blank in the infobox, so the claim's 'special ?' asserts no value and is not contradicted."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "traderstanstradingpost-trader_stan-op3"
+claim_hash = "58d6d548bd"
+result = "ok"
+detail = "Wiki Controls - Shops (Wayback 2011-01-04, before build date 2011-05-23): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Cache npc:trader_stan (content/647/scripts/_unpack/all.npc, block [trader_stan] at line 120113): op1=Talk-To, op3=Trade, op4=Charter, name=Trader Stan. Shop inventory trader_stan_shop exists in all.inv:3730. Wiki Trader Stan's Trading Post revid 558879 (2010-12-12): owner = [[Trader Stan]]. Wiki Shop revid 553252 (2011-04-18): 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. The cache shows the Trade label on op3 but does not itself show which mouse button op3 maps to; that link rests on the KB statement."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,17 @@
+[[checks]]
+fact = "nardoksboneweapons-identity"
+claim_hash = "0cb7328dc5"
+result = "ok"
+detail = "wiki Nardok's Bone Weapons revid 544885 (2011-04-24), full text infobox: name = Cave Goblin Weapon Shop (line 2), members = Yes (line 6), location = Dorgeshuun Mines (line 7), owner = Nardok (line 8), general = No (line 9), special = Dorgeshuun weapons (line 10). Revid date 2011-04-24 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "nardoksboneweapons-dttd_bone_dealer-op3"
+claim_hash = "083588a8e5"
+result = "ok"
+detail = "Right-click Trade: cache npc:dttd_bone_dealer (content/647/scripts/_unpack/all.npc, line 112411 block) has op1=Talk-to and op3=Trade, so Trade is a non-default context option on this NPC. KB Controls - Shops, wayback 2011-01-04 (20110104001321): multiple-button users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking', consistent with that. Owner: wiki Nardok's Bone Weapons revid 544885 (2011-04-24), infobox 'owner = [[Nardok]]'. All source dates are before the build date 2011-05-23. Caveat: the cache entry does not name a shop, so the link between this NPC and the Nardok's Bone Weapons shop rests on the wiki page."
+checked = "2026-12-07"
+by = "haiku-5.5"

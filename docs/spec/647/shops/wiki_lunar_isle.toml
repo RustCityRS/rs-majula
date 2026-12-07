@@ -24,16 +24,6 @@ date = "2011-04-25"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=520298"
 
 [[sources]]
-id = "cache-npc-lunar_moonclan_baba_yaga"
-kind = "cache"
-ref = "npc:lunar_moonclan_baba_yaga"
-
-[[sources]]
-id = "cache-npc-evq_babahouse_baba_yaga"
-kind = "cache"
-ref = "npc:evq_babahouse_baba_yaga"
-
-[[sources]]
 id = "wiki-moonclanfineclothes-544082"
 kind = "wiki"
 ref = "Moon Clan Fine Clothes, revid 544082"
@@ -44,6 +34,13 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=544082"
 id = "cache-npc-lunar_moonclan_monk5"
 kind = "cache"
 ref = "npc:lunar_moonclan_monk5"
+
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
 
 [[sources]]
 id = "wiki-moonclangeneralstore-544083"
@@ -60,7 +57,7 @@ ref = "npc:lunar_moonclan_monk3"
 [[facts]]
 id = "babayagasmagicshop-identity"
 section = "identity"
-claim = "Baba Yaga's Magic Shop: members=yes, location Lunar Isle, owner Baba Yaga, general=no, special Runes."
+claim = "Infobox name 'Baba Yaga's Magic Shop': members=yes, location Lunar Isle, owner Baba Yaga, general=no, special Runes."
 sources = ["wiki-babayagasmagicshop-520298"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -77,7 +74,7 @@ sources = []
 [[facts]]
 id = "moonclanfineclothes-identity"
 section = "identity"
-claim = "Moon Clan Fine Clothes: members=yes, location Lunar Isle, owner Rimae Sirsalis, general=no, special Clothes."
+claim = "Infobox name 'Moon Clan Fine Clothes': members=yes, location Lunar Isle, owner Rimae Sirsalis, general=no, special Clothes."
 sources = ["wiki-moonclanfineclothes-544082"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -94,7 +91,7 @@ sources = []
 [[facts]]
 id = "moonclangeneralstore-identity"
 section = "identity"
-claim = "Moon Clan General Store: members=yes, location Lunar Isle, owner Melana Moonlander, general=yes, special Nothing."
+claim = "Infobox name 'Moon Clan General Store': members=yes, location Lunar Isle, owner Melana Moonlander, general=yes, special Nothing."
 sources = ["wiki-moonclangeneralstore-544083"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -202,10 +199,12 @@ sources = []
 id = "babayagasmagicshop-lunar_moonclan_baba_yaga-op3"
 element = "npc:lunar_moonclan_baba_yaga"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-lunar_moonclan_baba_yaga", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,lunar_moonclan_baba_yaga] or [opnpc3,_None] handler; no shop inv for Baba Yaga's Magic Shop"
+note = "The 2011 page 'Baba Yaga's Magic Shop' names owner 'Baba Yaga', and 2 cache npcs with a Trade option share that name: lunar_moonclan_baba_yaga, evq_babahouse_baba_yaga."
+needs = "a 2011 source saying which of lunar_moonclan_baba_yaga, evq_babahouse_baba_yaga runs 'Baba Yaga's Magic Shop'"
+sources = []
 
 [[interactions]]
 id = "babayagasmagicshop-evq_dream_fight_baba-op1"
@@ -301,10 +300,12 @@ sources = []
 id = "babayagasmagicshop-evq_babahouse_baba_yaga-op3"
 element = "npc:evq_babahouse_baba_yaga"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-evq_babahouse_baba_yaga", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,evq_babahouse_baba_yaga] or [opnpc3,_None] handler; no shop inv for Baba Yaga's Magic Shop"
+note = "The 2011 page 'Baba Yaga's Magic Shop' names owner 'Baba Yaga', and 2 cache npcs with a Trade option share that name: lunar_moonclan_baba_yaga, evq_babahouse_baba_yaga."
+needs = "a 2011 source saying which of lunar_moonclan_baba_yaga, evq_babahouse_baba_yaga runs 'Baba Yaga's Magic Shop'"
+sources = []
 
 [[interactions]]
 id = "babayagasmagicshop-buy"
@@ -340,8 +341,8 @@ sources = []
 id = "moonclanfineclothes-lunar_moonclan_monk5-op3"
 element = "npc:lunar_moonclan_monk5"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-lunar_moonclan_monk5", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Moon Clan Fine Clothes' names Rimae Sirsalis as owner."
+sources = ["cache-npc-lunar_moonclan_monk5", "wiki-moonclanfineclothes-544082", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,lunar_moonclan_monk5] or [opnpc3,_None] handler; no shop inv for Moon Clan Fine Clothes"
 
@@ -379,8 +380,8 @@ sources = []
 id = "moonclangeneralstore-lunar_moonclan_monk3-op3"
 element = "npc:lunar_moonclan_monk3"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-lunar_moonclan_monk3", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Moon Clan General Store' names Melana Moonlander as owner."
+sources = ["cache-npc-lunar_moonclan_monk3", "wiki-moonclangeneralstore-544083", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,lunar_moonclan_monk3] or [opnpc3,_None] handler; no shop inv for Moon Clan General Store"
 

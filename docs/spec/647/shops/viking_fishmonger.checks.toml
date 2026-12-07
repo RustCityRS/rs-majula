@@ -1,0 +1,33 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Settles the claim. The cache inv block (content/647/scripts/_unpack/all.inv:2742, [viking_fishmonger]) was not opened because the wiki line settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fish_monger-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:fish_monger (content/647/scripts/_unpack/all.npc:44701-44706): op1=Talk-to, and param owned_shop=viking_fishmonger (line 44735). wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The Talk-to option and the ask-to-buy/sell dialogue are both shown. The dialogue handler script was not opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "cd42e54aa6"
+result = "ok"
+detail = "Wiki Fish stall revid 532383 (2011-01-12, before build date) infobox: name 'Fish stall' (line 2), members = Yes (line 6), location Rellekka or Miscellania and Etceteria (line 7), owner fishmonger (line 8), general = No (line 9), special Fish and Fishing supplies (line 10)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "fish_monger-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, wayback 2011-01-04 (20110104001321), lines 39 and 45: multi-button mouse users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:fish_monger (content/647/scripts/_unpack/all.npc:44701-44707): op1=Talk-to, op3=Trade. Handler content/647/scripts/shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper] ~openshop_activenpc;' opens the shop on op3. The cache block shows no category line tying fish_monger to _shop_keeper within the lines read, so that link rests on the handler being the shopkeeper op3 handler."
+checked = "2026-12-07"
+by = "haiku-5.5"

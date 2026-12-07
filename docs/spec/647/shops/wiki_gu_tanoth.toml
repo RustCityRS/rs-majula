@@ -19,7 +19,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=535808"
 [[facts]]
 id = "grudsherblorestall-identity"
 section = "identity"
-claim = "Grud's Herblore Stall: members=yes, location Gu'Tanoth, owner Grud, general=no, special Herblore."
+claim = "Infobox name 'Grud's Herblore Stall': members=yes, location Gu'Tanoth, owner Grud, general=no, special Herblore."
 sources = ["wiki-grudsherblorestall-535808"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -37,11 +37,11 @@ sources = []
 id = "grudsherblorestall-trade"
 element = "npc:grud"
 action = "op Trade / Talk-to the shopkeeper"
-outcome = "Opens the shop window."
-sources = ["wiki-grudsherblorestall-535808"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache"
-needs = "a second dated source"
+needs = "a 2011 source saying how a player opens this shop (npc, stall or object)"
+sources = []
 
 [[interactions]]
 id = "grudsherblorestall-buy"

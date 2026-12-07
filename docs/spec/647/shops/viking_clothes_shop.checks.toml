@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:viking_clothes_shop (content/647/scripts/_unpack/all.inv, [viking_clothes_shop] block, lines 2657-2663) has scope=temp, restock=yes, allstock=no. Wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_clothing_shopkeeper-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:viking_clothing_shopkeeper (content/647/scripts/_unpack/all.npc, [viking_clothing_shopkeeper] block, line 44070) has op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: players 'can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "73c58f787d"
+result = "ok"
+detail = "wiki-562474 (revid 562474, 2011-04-18) infobox: line 2 name = Yrsa's Accoutrements; line 6 members = Yes; line 7 location = [[Rellekka]]; line 8 owner = [[Yrsa]]; line 9 general = No; line 10 special = Clothing. Line 13 prose also says the shop is run by Yrsa in Rellekka."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "viking_clothing_shopkeeper-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321) says: 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen. Single button mouse users should click on the shopkeeper and select the 'Trade' option.' That matches the claim's right-click Trade to shop screen. Wiki Shop revid 553252 (2011-04-18) says players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu', which agrees with a hedge ('usually'). Cache npc:viking_clothing_shopkeeper (content/647/scripts/_unpack/all.npc:44066-44072) lists op3=Trade, which confirms the option name but not the behaviour; the behaviour comes from the two wiki/KB sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

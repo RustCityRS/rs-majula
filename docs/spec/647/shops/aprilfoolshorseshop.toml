@@ -34,6 +34,13 @@ id = "cache-npc-aprilfoolshorsesalesman"
 kind = "cache"
 ref = "npc:aprilfoolshorsesalesman"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-aprilfoolshorseshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2114 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Diango's Toy Store', members=no, location Draynor Village, owner Diango, general=no, special Toys."
+claim = "2011 wiki infobox: name 'Diango's Toy Store', members=no, location Draynor Village, owner Diango, general=no, special Toys."
 sources = ["wiki-diangostoystore-528487"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,91 +108,91 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-horsey_brown"
 section = "stock"
-claim = "Slot 1: Toy horsey (obj:horsey_brown), base stock 10, restocks one every 20 ticks."
+claim = "Slot 1: Toy horsey (obj:horsey_brown), base stock 10; the cache stock line's third field is 20."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-horsey_white"
 section = "stock"
-claim = "Slot 2: Toy horsey (obj:horsey_white), base stock 10, restocks one every 20 ticks."
+claim = "Slot 2: Toy horsey (obj:horsey_white), base stock 10; the cache stock line's third field is 20."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-horsey_black"
 section = "stock"
-claim = "Slot 3: Toy horsey (obj:horsey_black), base stock 10, restocks one every 20 ticks."
+claim = "Slot 3: Toy horsey (obj:horsey_black), base stock 10; the cache stock line's third field is 20."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-horsey_grey"
 section = "stock"
-claim = "Slot 4: Toy horsey (obj:horsey_grey), base stock 10, restocks one every 20 ticks."
+claim = "Slot 4: Toy horsey (obj:horsey_grey), base stock 10; the cache stock line's third field is 20."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-spinning_plate"
 section = "stock"
-claim = "Slot 5: Spinning plate (obj:spinning_plate), base stock 10, restocks one every 0 ticks."
+claim = "Slot 5: Spinning plate (obj:spinning_plate), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-apr08_dragon_kite"
 section = "stock"
-claim = "Slot 6: Toy kite (obj:apr08_dragon_kite), base stock 10, restocks one every 0 ticks."
+claim = "Slot 6: Toy kite (obj:apr08_dragon_kite), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-celebration_cake"
 section = "stock"
-claim = "Slot 7: Celebration cake (obj:celebration_cake), base stock 10, restocks one every 0 ticks."
+claim = "Slot 7: Celebration cake (obj:celebration_cake), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-celebration_candles"
 section = "stock"
-claim = "Slot 8: Celebration candles (obj:celebration_candles), base stock 100, restocks one every 0 ticks."
+claim = "Slot 8: Celebration candles (obj:celebration_candles), base stock 100; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rowed_firework"
 section = "stock"
-claim = "Slot 9: Firework (obj:rowed_firework), base stock 50, restocks one every 0 ticks."
+claim = "Slot 9: Firework (obj:rowed_firework), base stock 50; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rowed_firecracker"
 section = "stock"
-claim = "Slot 10: Firecracker (obj:rowed_firecracker), base stock 400, restocks one every 0 ticks."
+claim = "Slot 10: Firecracker (obj:rowed_firecracker), base stock 400; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rowed_bubble_maker"
 section = "stock"
-claim = "Slot 11: Bubble maker (obj:rowed_bubble_maker), base stock 10, restocks one every 0 ticks."
+claim = "Slot 11: Bubble maker (obj:rowed_bubble_maker), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rowed_confetti"
 section = "stock"
-claim = "Slot 12: Confetti (obj:rowed_confetti), base stock 10, restocks one every 0 ticks."
+claim = "Slot 12: Confetti (obj:rowed_confetti), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rowed_souvenir_mug"
 section = "stock"
-claim = "Slot 13: Souvenir mug (obj:rowed_souvenir_mug), base stock 10, restocks one every 0 ticks."
+claim = "Slot 13: Souvenir mug (obj:rowed_souvenir_mug), base stock 10; the cache stock line's third field is 0."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 
@@ -202,8 +209,8 @@ impl_gap = "no [opnpc1,aprilfoolshorsesalesman] or [opnpc1,_shop_keeper] handler
 id = "aprilfoolshorsesalesman-op3"
 element = "npc:aprilfoolshorsesalesman"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-aprilfoolshorsesalesman", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-aprilfoolshorsesalesman", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

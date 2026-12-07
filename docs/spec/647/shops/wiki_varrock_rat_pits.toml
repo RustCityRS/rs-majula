@@ -19,7 +19,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=549247"
 [[facts]]
 id = "ratpitbarvarrock-identity"
 section = "identity"
-claim = "Ratpit bar (Varrock): members=yes, location Varrock Rat Pits, owner unknown, general=?, special Beer."
+claim = "Infobox name 'Ratpits Bar': members=yes, location Varrock Rat Pits, owner (no owner field), general=?, special Beer."
 sources = ["wiki-ratpitbarvarrock-549247"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -37,11 +37,11 @@ sources = []
 id = "ratpitbarvarrock-trade"
 element = "npc:unknown"
 action = "op Trade / Talk-to the shopkeeper"
-outcome = "Opens the shop window."
-sources = ["wiki-ratpitbarvarrock-549247"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache"
-needs = "a second dated source"
+needs = "a 2011 source saying how a player opens this shop (npc, stall or object)"
+sources = []
 
 [[interactions]]
 id = "ratpitbarvarrock-buy"

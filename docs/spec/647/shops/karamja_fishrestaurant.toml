@@ -34,6 +34,13 @@ id = "cache-npc-alfonse_the_waiter"
 kind = "cache"
 ref = "npc:alfonse_the_waiter"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-karamja_fishrestaurant", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2392 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'The Shrimp and Parrot', members=yes, location Brimhaven, owner Alfonse the Waiter, Charlie the Cook, general=no, special Fish."
+claim = "2011 wiki infobox: name 'The Shrimp and Parrot', members=yes, location Brimhaven, owner Alfonse the Waiter/Charlie the Cook, general=no, special Fish."
 sources = ["wiki-theshrimpandparrot-557437"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -92,9 +99,9 @@ note = "category=shop_keeper"
 [[facts]]
 id = "owner-charliethecook"
 section = "npcs"
-claim = "The 2011 wiki names 'Charlie the Cook' as owner; no shopkeeper of this inv has that name (Alfonse the waiter)."
-sources = ["wiki-theshrimpandparrot-557437"]
-status = "single"
+claim = "The 2011 wiki names 'Charlie the Cook' as owner. The cache shopkeeper(s) of this inv are named: Alfonse the waiter."
+sources = ["wiki-theshrimpandparrot-557437", "cache-npc-alfonse_the_waiter"]
+status = "settled"
 note = "IMPL GAP: a 2011 shopkeeper may be missing."
 needs = "the npc in the cache by name, or a recording"
 
@@ -117,42 +124,42 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-herring"
 section = "stock"
-claim = "Slot 1: Herring (obj:herring), base stock 5, restocks one every 900 ticks."
+claim = "Slot 1: Herring (obj:herring), base stock 5; the cache stock line's third field is 900."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-cod"
 section = "stock"
-claim = "Slot 2: Cod (obj:cod), base stock 5, restocks one every 1100 ticks."
+claim = "Slot 2: Cod (obj:cod), base stock 5; the cache stock line's third field is 1100."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-tuna"
 section = "stock"
-claim = "Slot 3: Tuna (obj:tuna), base stock 5, restocks one every 2300 ticks."
+claim = "Slot 3: Tuna (obj:tuna), base stock 5; the cache stock line's third field is 2300."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-lobster"
 section = "stock"
-claim = "Slot 4: Lobster (obj:lobster), base stock 3, restocks one every 2600 ticks."
+claim = "Slot 4: Lobster (obj:lobster), base stock 3; the cache stock line's third field is 2600."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-swordfish"
 section = "stock"
-claim = "Slot 5: Swordfish (obj:swordfish), base stock 2, restocks one every 2900 ticks."
+claim = "Slot 5: Swordfish (obj:swordfish), base stock 2; the cache stock line's third field is 2900."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
 [[facts]]
 id = "stock-tbwt_cooked_karambwan"
 section = "stock"
-claim = "Slot 6: Cooked karambwan (obj:tbwt_cooked_karambwan), base stock 3, restocks one every 900 ticks."
+claim = "Slot 6: Cooked karambwan (obj:tbwt_cooked_karambwan), base stock 3; the cache stock line's third field is 900."
 sources = ["cache-inv-karamja_fishrestaurant"]
 status = "settled"
 
@@ -169,8 +176,8 @@ impl_gap = "no [opnpc1,alfonse_the_waiter] or [opnpc1,_shop_keeper] handler; the
 id = "alfonse_the_waiter-op3"
 element = "npc:alfonse_the_waiter"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-alfonse_the_waiter", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-alfonse_the_waiter", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

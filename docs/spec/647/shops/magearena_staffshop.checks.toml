@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop rev 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:magearena_staffshop (content/647/scripts/_unpack/all.inv:2078) has only scope=temp, which does not itself state personalisation; the per-player claim rests on the wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magearena_guardian-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:magearena_guardian (all.npc:30026) op1=Talk-to. wiki Shop rev 553252 (2011-04-18), line 4: \"Players can left-click to talk to the character and ask to buy/sell items\". The wiki line supports talking to the merchant to ask for the shop; it does not use the word 'dialogue'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "magearena_guardian-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321) says players with a multiple-button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:magearena_guardian (content/647/scripts/_unpack/all.npc, [magearena_guardian]) has op3=Trade, so the Trade option is the third right-click option. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

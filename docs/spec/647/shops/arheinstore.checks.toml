@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:arheinstore (content/647/scripts/_unpack/all.inv:901-904) has scope=temp, which is consistent with a per-player copy (the file's herbloreshop2 block is scope=shared), but the block does not define scope, so the wiki line carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "arhein-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:arhein (all.npc:18838) op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Together these support that op1 starts the dialogue offering the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "1c3e8f0ae9"
+result = "ok"
+detail = "wiki Arhein's Store revid 519631 (2011-04-24), full text: infobox line 2 name = 'Arhein's Store (Catherby General Store)'; line 6 members = Yes; line 7 location = Catherby; line 8 owner = Arhein; line 9 general = Yes; line 10 special = 'Pineapples and seaweed'. Lead line 14 confirms Catherby general store run by Arhein."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "arhein-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 001321): line 39 says players using a multiple button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:arhein (all.npc:18834-18839): op1=Talk-to, op3=Trade, category=shop_keeper, param=owned_shop,arheinstore. The handler note [opnpc3,_shop_keeper] is not in the cited cache lines; the claim is settled by the KB, wiki, and cache lines without it."
+checked = "2026-12-07"
+by = "haiku-5.5"

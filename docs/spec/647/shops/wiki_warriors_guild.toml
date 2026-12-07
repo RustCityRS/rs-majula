@@ -28,10 +28,17 @@ id = "cache-npc-warguild_potion_shopkeeper"
 kind = "cache"
 ref = "npc:warguild_potion_shopkeeper"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "warriorsguildpotionshop-identity"
 section = "identity"
-claim = "Warriors' Guild Potion Shop: members=yes, location Warriors' Guild, owner Lilly, general=no, special Potions."
+claim = "Infobox name 'Warrior Guild Potion Shop': members=yes, location Warriors' Guild, owner Lilly, general=no, special Potions."
 sources = ["wiki-warriorsguildpotionshop-560817"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "warriorsguildpotionshop-warguild_potion_shopkeeper-op3"
 element = "npc:warguild_potion_shopkeeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-warguild_potion_shopkeeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Warriors' Guild Potion Shop' names Lilly as owner."
+sources = ["cache-npc-warguild_potion_shopkeeper", "wiki-warriorsguildpotionshop-560817", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,warguild_potion_shopkeeper] or [opnpc3,_None] handler; no shop inv for Warriors' Guild Potion Shop"
 

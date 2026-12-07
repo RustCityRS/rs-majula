@@ -1,0 +1,26 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:lathastrainingstore, content/647/scripts/_unpack/all.inv:1314 is scope=temp, which does not itself state ownership or a date. Wiki line 16 (linked inventories between same-type shops) concerns cross-shop stock, not other players' copies, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lathas_shopkeeper-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:lathas_shopkeeper, content/647/scripts/_unpack/all.npc:18758 op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The cache gives only the op label; the dialogue-offers-shop part rests on the wiki's general statement, not on a cache dialogue script."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "lathas_shopkeeper-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321) says: players 'using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:lathas_shopkeeper (content/647/scripts/_unpack/all.npc:18754-18759) has op3=Trade. Both quoted phrases match the claim text."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -34,6 +34,13 @@ id = "cache-npc-viking_weapons_salesman"
 kind = "cache"
 ref = "npc:viking_weapons_salesman"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-viking_weapons_shop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2698 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Skulgrimen's Battle Gear', members=yes, location Rellekka, owner Skulgrimen, general=no, special Warhammers, Fremennik helmets."
+claim = "2011 wiki infobox: name 'Skulgrimen's Battle Gear', members=yes, location Rellekka, owner Skulgrimen, general=no, special Warhammers, Fremennik helmets."
 sources = ["wiki-skulgrimensbattlegear-553790"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,77 +115,77 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_warhammer"
 section = "stock"
-claim = "Slot 1: Bronze warhammer (obj:bronze_warhammer), base stock 5, restocks one every 100 ticks."
+claim = "Slot 1: Bronze warhammer (obj:bronze_warhammer), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_warhammer"
 section = "stock"
-claim = "Slot 2: Iron warhammer (obj:iron_warhammer), base stock 4, restocks one every 100 ticks."
+claim = "Slot 2: Iron warhammer (obj:iron_warhammer), base stock 4; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_warhammer"
 section = "stock"
-claim = "Slot 3: Steel warhammer (obj:steel_warhammer), base stock 3, restocks one every 100 ticks."
+claim = "Slot 3: Steel warhammer (obj:steel_warhammer), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-black_warhammer"
 section = "stock"
-claim = "Slot 4: Black warhammer (obj:black_warhammer), base stock 3, restocks one every 100 ticks."
+claim = "Slot 4: Black warhammer (obj:black_warhammer), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_warhammer"
 section = "stock"
-claim = "Slot 5: Mithril warhammer (obj:mithril_warhammer), base stock 2, restocks one every 100 ticks."
+claim = "Slot 5: Mithril warhammer (obj:mithril_warhammer), base stock 2; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-adamnt_warhammer"
 section = "stock"
-claim = "Slot 6: Adamant warhammer (obj:adamnt_warhammer), base stock 1, restocks one every 100 ticks."
+claim = "Slot 6: Adamant warhammer (obj:adamnt_warhammer), base stock 1; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-rune_warhammer"
 section = "stock"
-claim = "Slot 7: Rune warhammer (obj:rune_warhammer), base stock 0, restocks one every 100 ticks."
+claim = "Slot 7: Rune warhammer (obj:rune_warhammer), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-viking_helmet_range"
 section = "stock"
-claim = "Slot 8: Archer helm (obj:viking_helmet_range), base stock 5, restocks one every 100 ticks."
+claim = "Slot 8: Archer helm (obj:viking_helmet_range), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-viking_helmet_crush"
 section = "stock"
-claim = "Slot 9: Berserker helm (obj:viking_helmet_crush), base stock 5, restocks one every 100 ticks."
+claim = "Slot 9: Berserker helm (obj:viking_helmet_crush), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-viking_helmet_slash"
 section = "stock"
-claim = "Slot 10: Warrior helm (obj:viking_helmet_slash), base stock 5, restocks one every 100 ticks."
+claim = "Slot 10: Warrior helm (obj:viking_helmet_slash), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
 [[facts]]
 id = "stock-viking_helmet_magic"
 section = "stock"
-claim = "Slot 11: Farseer helm (obj:viking_helmet_magic), base stock 5, restocks one every 100 ticks."
+claim = "Slot 11: Farseer helm (obj:viking_helmet_magic), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-viking_weapons_shop"]
 status = "settled"
 
@@ -195,8 +202,8 @@ impl_gap = "no [opnpc1,viking_weapons_salesman] or [opnpc1,_shop_keeper] handler
 id = "viking_weapons_salesman-op3"
 element = "npc:viking_weapons_salesman"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-viking_weapons_salesman", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-viking_weapons_salesman", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

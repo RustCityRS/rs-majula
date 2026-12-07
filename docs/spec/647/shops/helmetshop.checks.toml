@@ -1,0 +1,122 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:helmetshop (all.inv:232) has scope=temp, which is consistent but does not by itself say 'personalised'. The wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "peksa-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache all.npc:17853 'op1=Talk-to' on [peksa]. Wiki 'Shop' revid 553252 (2011-04-18, before build) says 'Players can left-click to talk to the character and ask to buy/sell items'. The wiki line is generic to shops, not Peksa-specific. The handler [opnpc1,peksa] (peksa.rs2:4) is not a 2011 source and was not used as evidence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_med_helm"
+claim_hash = "577c40f3ed"
+result = "ok"
+detail = "cache all.inv:239 stock1=bronze_med_helm,10,100 (third field 100). Wiki Peksa's Helmet Shop revid 546793 (2011-04-20 per spec source record; dump has no timestamp) line 19: Stock=10. Date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_med_helm"
+claim_hash = "8c12f2fdc6"
+result = "ok"
+detail = "cache all.inv:240 stock2=iron_med_helm,10,200 (third field 200). Wiki revid 546793 (2011-04-20 per spec record) line 20: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_med_helm"
+claim_hash = "a05c35c876"
+result = "ok"
+detail = "cache all.inv:241 stock3=steel_med_helm,10,400 (third field 400). Wiki revid 546793 (2011-04-20 per spec record) line 21: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_med_helm"
+claim_hash = "e2af6ca503"
+result = "ok"
+detail = "cache all.inv:242 stock4=mithril_med_helm,10,3000 (third field 3000). Wiki revid 546793 (2011-04-20 per spec record) line 22: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_med_helm"
+claim_hash = "bfe1181094"
+result = "ok"
+detail = "cache all.inv:243 stock5=adamant_med_helm,10,12000 (third field 12000). Wiki revid 546793 (2011-04-20 per spec record) line 23: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_full_helm"
+claim_hash = "4f03bd8784"
+result = "ok"
+detail = "cache all.inv:244 stock6=bronze_full_helm,10,100 (third field 100). Wiki revid 546793 (2011-04-20 per spec record) line 24: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_full_helm"
+claim_hash = "1643293d2d"
+result = "ok"
+detail = "cache all.inv:245 stock7=iron_full_helm,10,200 (third field 200). Wiki revid 546793 (2011-04-20 per spec record) line 25: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_full_helm"
+claim_hash = "f3e0e0d064"
+result = "ok"
+detail = "cache all.inv:246 stock8=steel_full_helm,10,400 (third field 400). Wiki revid 546793 (2011-04-20 per spec record) line 26: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_full_helm"
+claim_hash = "32e85e009d"
+result = "ok"
+detail = "cache all.inv:247 stock9=black_full_helm,10,100 (third field 100). Wiki revid 546793 (2011-04-20 per spec record) line 27: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_full_helm"
+claim_hash = "c9cbbaf4b5"
+result = "ok"
+detail = "cache all.inv:248 stock10=mithril_full_helm,10,3000 (third field 3000). Wiki revid 546793 (2011-04-20 per spec record) line 28: Stock=10. Date before build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_full_helm"
+claim_hash = "4eb1c693c5"
+result = "ok"
+detail = "Wiki Peksa's Helmet Shop revid 546793 (2011-04-20), StoreLine: Name=Adamant full helm|Stock=10|Sell=3,520|Buy=2,112 (base stock 10). Cache content/647/scripts/_unpack/all.inv:249: stock11=adamant_full_helm,10,12000 (slot 11, third field 12000)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "8f36996036"
+result = "ok"
+detail = "Wiki Peksa's Helmet Shop revid 546793 (2011-04-20, before build 2011-05-23). Infobox (full text): name = Peksa's Helmet Shop (line 2); members = No (line 6); location = Gunnarsgrunn (line 8); owner = Peksa (line 9); general = No (line 10); special = Helmets (line 11). Lead text (line 14) also places the shop in central Gunnarsgrunn."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "peksa-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops) says players 'using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. That is the exact claim. Wiki Shop revid 553252 (2011-04-18) says merchants can 'usually' be traded with by right-clicking and selecting 'the appropriate option from the context menu'. It does not name Trade, so it is looser but does not contradict. Cache npc:peksa (all.npc, [peksa], line 17859) has op3=Trade, so the Trade option is the third right-click option. The cache lines shown do not include the [opnpc3,_shop_keeper] handler, so that note is not verified by this check. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

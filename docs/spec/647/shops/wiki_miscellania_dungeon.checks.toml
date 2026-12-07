@@ -1,0 +1,17 @@
+[[checks]]
+fact = "miscellanianfoodshop-identity"
+claim_hash = "7426e76d1e"
+result = "ok"
+detail = "wiki Miscellanian Food Shop, revid 543311 (2010-12-12, before build 2011-05-23). Infobox: line 6 'members = Yes', line 7 'location = Miscellania dungeon', line 8 'owner = Osvald', line 9 'general = No', line 10 'special = Food'. Body line 14 also places it in the Miscellania & Etceteria Dungeon."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "miscellanianfoodshop-royal_foodshop_owner-op3"
+claim_hash = "0964933aa7"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache all.npc:104814 [royal_foodshop_owner] has op3=Trade (op1=Talk-to), which confirms the Trade option exists on this NPC. Wiki Miscellanian Food Shop revid 543311 (2010-12-12) infobox: owner = Osvald. All sources are dated before build 2011-05-23. The cache line shows only that the option exists, not the shop-screen behaviour; that comes from the KB page."
+checked = "2026-12-07"
+by = "haiku-5.5"

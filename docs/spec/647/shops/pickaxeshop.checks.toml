@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:pickaxeshop (all.inv:1367) has scope=temp, restock=yes, which is consistent with a per-player copy but does not state personalisation itself; the behaviour and date come from the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "nurmof-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18): 'Players can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking'. Cache npc:nurmof (all.npc:20006) has op1=Talk-to, cursor1=cursor_talkto, param owned_shop,pickaxeshop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "6c0e788aa8"
+result = "ok"
+detail = "Wiki Nurmof's Pickaxe Shop revid 545542 (2011-05-12, before build 2011-05-23), full text read: line 2 name= Nurmof's Pickaxe Shop; line 6 members= No; line 7 location= Dwarven Mines; line 8 owner= Nurmof; line 9 general= No; line 10 special= Pickaxes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "nurmof-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:nurmof (content/647/scripts/_unpack/all.npc:20002-20027) has op3=Trade and category=shop_keeper, and the shop handler [opnpc3,_shop_keeper] at content/647/scripts/shop/scripts/shop.rs2:12 opens the shop. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,98 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), section 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged.' Same section: 'This feature was changed as of an update on 2 September 2009.' cache inv:ranging_guild_armourshop (all.inv:1620) is scope=temp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ranging_guild_armour_salesman-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:ranging_guild_armour_salesman (all.npc:22841-22870) has op1=Talk-to and param owned_shop=ranging_guild_armourshop. wiki Shop revid 553252 (2011-04-18): 'Players can left-click to talk to the character and ask to buy/sell items.' The cache does not spell out 'starts the dialogue'; the wiki's general statement covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_chaps"
+claim_hash = "d053153414"
+result = "unresolved"
+detail = "Conflict with no settling source. cache inv:ranging_guild_armourshop (all.inv line 1628) has stock4=leather_chaps,20,50, so base stock 20. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Leather chaps|Stock=10|Sell=20}}, so base stock 10. Only these two sources are cited, so neither can be picked as an alternative."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-studded_chaps"
+claim_hash = "a25358ea4f"
+result = "unresolved"
+detail = "Conflict with no settling source. cache inv:ranging_guild_armourshop (all.inv line 1629) has stock5=studded_chaps,15,80, so base stock 15. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Studded chaps|Stock=10|Sell=750}}, so base stock 10. Only these two sources are cited, so neither can be picked as an alternative."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_armour"
+claim_hash = "74dd125929"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1625) has stock1=leather_armour,10,50: base stock 10, third field 50. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Leather body|Stock=10|Sell=21}}. The obj block [leather_armour] has cost=21, which matches the wiki sell price and supports the Leather body identity."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hardleather_body"
+claim_hash = "065a8cd22f"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1626) has stock2=hardleather_body,10,60: base stock 10, third field 60. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Hardleather body|Stock=10|Sell=170}}. The obj block [hardleather_body] has cost=170, matching the wiki sell price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-studded_body"
+claim_hash = "9765bfba31"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1627) has stock3=studded_body,10,70: base stock 10, third field 70. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Studded body|Stock=10|Sell=850}}. The obj block [studded_body] has cost=850, matching the wiki sell price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-coif"
+claim_hash = "b7a023ebe0"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1630) has stock6=coif,10,50: base stock 10, third field 50. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Coif|Stock=10|Sell=200}}. The obj block [coif] has cost=200, matching the wiki sell price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_cowl"
+claim_hash = "c187455676"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1631) has stock7=leather_cowl,10,70: base stock 10, third field 70. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Leather cowl|Stock=10|Sell=24}}. The obj block [leather_cowl] has cost=24, matching the wiki sell price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_vambraces"
+claim_hash = "fd43240317"
+result = "ok"
+detail = "cache inv:ranging_guild_armourshop (all.inv line 1632) has stock8=leather_vambraces,10,150: base stock 10, third field 150. wiki-aaronsarcheryappendages-517311 (revid 517311, 2010-07-27, before build date) has {{StoreLine|Name=Leather vambraces|Stock=10|Sell=18}}. The obj block [leather_vambraces] has cost=18, matching the wiki sell price."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "043a1efd03"
+result = "ok"
+detail = "wiki Aaron's Archery Appendages revid 517311 (2010-07-27, before build 2011-05-23) infobox: name= Aaron's Archery Appendages; members= Yes; location= [[Ranging Guild]]; owner= [[Armour Salesman]]; general= No; special= [[Ranged armour]]. All claimed fields match. Only one source supports this, so the fact stays single-sourced even though this source states the whole claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "ranging_guild_armour_salesman-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache all.npc line 22841-22846 [ranging_guild_armour_salesman] has op3=Trade (op1=Talk-to). KB Controls - Shops (Wayback 2011-01-04 20:13:21, controls_shops): players using a multiple button mouse 'can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All dated before 2011-05-23 build. Handler [opnpc3,_shop_keeper] note not used as a claim source."
+checked = "2026-12-07"
+by = "haiku-5.5"

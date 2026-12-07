@@ -27,6 +27,13 @@ id = "cache-npc-fishguildshop"
 kind = "cache"
 ref = "npc:fishguildshop"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -41,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-fishingguild", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1135 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -101,98 +108,98 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-fishing_bait"
 section = "stock"
-claim = "Slot 1: Fishing bait (obj:fishing_bait), base stock 2000, restocks one every 1 ticks."
+claim = "Slot 1: Fishing bait (obj:fishing_bait), base stock 2000; the cache stock line's third field is 1."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-feather"
 section = "stock"
-claim = "Slot 2: Feather (obj:feather), base stock 1500, restocks one every 1 ticks."
+claim = "Slot 2: Feather (obj:feather), base stock 1500; the cache stock line's third field is 1."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_cod"
 section = "stock"
-claim = "Slot 3: Raw cod (obj:raw_cod), base stock 0, restocks one every 300 ticks."
+claim = "Slot 3: Raw cod (obj:raw_cod), base stock 0; the cache stock line's third field is 300."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_mackerel"
 section = "stock"
-claim = "Slot 4: Raw mackerel (obj:raw_mackerel), base stock 0, restocks one every 600 ticks."
+claim = "Slot 4: Raw mackerel (obj:raw_mackerel), base stock 0; the cache stock line's third field is 600."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_bass"
 section = "stock"
-claim = "Slot 5: Raw bass (obj:raw_bass), base stock 0, restocks one every 900 ticks."
+claim = "Slot 5: Raw bass (obj:raw_bass), base stock 0; the cache stock line's third field is 900."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_tuna"
 section = "stock"
-claim = "Slot 6: Raw tuna (obj:raw_tuna), base stock 0, restocks one every 2300 ticks."
+claim = "Slot 6: Raw tuna (obj:raw_tuna), base stock 0; the cache stock line's third field is 2300."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_lobster"
 section = "stock"
-claim = "Slot 7: Raw lobster (obj:raw_lobster), base stock 0, restocks one every 2600 ticks."
+claim = "Slot 7: Raw lobster (obj:raw_lobster), base stock 0; the cache stock line's third field is 2600."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_swordfish"
 section = "stock"
-claim = "Slot 8: Raw swordfish (obj:raw_swordfish), base stock 0, restocks one every 2900 ticks."
+claim = "Slot 8: Raw swordfish (obj:raw_swordfish), base stock 0; the cache stock line's third field is 2900."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-cod"
 section = "stock"
-claim = "Slot 9: Cod (obj:cod), base stock 0, restocks one every 300 ticks."
+claim = "Slot 9: Cod (obj:cod), base stock 0; the cache stock line's third field is 300."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-mackerel"
 section = "stock"
-claim = "Slot 10: Mackerel (obj:mackerel), base stock 0, restocks one every 600 ticks."
+claim = "Slot 10: Mackerel (obj:mackerel), base stock 0; the cache stock line's third field is 600."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-bass"
 section = "stock"
-claim = "Slot 11: Bass (obj:bass), base stock 0, restocks one every 900 ticks."
+claim = "Slot 11: Bass (obj:bass), base stock 0; the cache stock line's third field is 900."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-tuna"
 section = "stock"
-claim = "Slot 12: Tuna (obj:tuna), base stock 0, restocks one every 2300 ticks."
+claim = "Slot 12: Tuna (obj:tuna), base stock 0; the cache stock line's third field is 2300."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-lobster"
 section = "stock"
-claim = "Slot 13: Lobster (obj:lobster), base stock 0, restocks one every 2600 ticks."
+claim = "Slot 13: Lobster (obj:lobster), base stock 0; the cache stock line's third field is 2600."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
 [[facts]]
 id = "stock-swordfish"
 section = "stock"
-claim = "Slot 14: Swordfish (obj:swordfish), base stock 0, restocks one every 2900 ticks."
+claim = "Slot 14: Swordfish (obj:swordfish), base stock 0; the cache stock line's third field is 2900."
 sources = ["cache-inv-fishingguild"]
 status = "settled"
 
@@ -210,8 +217,8 @@ note = "Handler [opnpc1,fishguildshop] opens the shop."
 id = "fishguildshop-op3"
 element = "npc:fishguildshop"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-fishguildshop", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-fishguildshop", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

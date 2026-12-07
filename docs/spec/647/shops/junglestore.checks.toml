@@ -1,0 +1,225 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before build) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv [junglestore] has scope=temp, the per-player copy the engine refills. Line 16 (shops of the same type sharing stock) concerns shop-to-shop linking and does not contradict per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jiminua-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "all.npc:18708 'op1=Talk-to' for [jiminua]; wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. Together these support talking to the merchant and being offered the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "c0ea6d0bb5"
+result = "unresolved"
+detail = "cache all.inv:1283 'stock1=tinderbox,2,500' (base 2). wiki revid 538747 (2010-12-26, before build 2011-05-23) line 19 'Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_empty"
+claim_hash = "4073363949"
+result = "unresolved"
+detail = "cache all.inv:1286 'stock4=pot_empty,3,500' (base 3). wiki revid 538747 (2010-12-26) line 22 'Empty pot|Stock=30'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_armour"
+claim_hash = "fcd89cb0d2"
+result = "unresolved"
+detail = "cache all.inv:1288 'stock6=leather_armour,12,500' (base 12). wiki revid 538747 (2010-12-26) line 24 'Leather body|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cooked_meat"
+claim_hash = "b3f421cff7"
+result = "unresolved"
+detail = "cache all.inv:1291 'stock9=cooked_meat,2,500' (base 2). wiki revid 538747 (2010-12-26) line 27 'Cooked meat|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-vial_empty"
+claim_hash = "3ede77c964"
+result = "unresolved"
+detail = "cache all.inv:1293 'stock11=vial_empty,10,500' (base 10). wiki revid 538747 (2010-12-26) line 29 'Vial|Stock=300'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-vial_water"
+claim_hash = "9db07e38b0"
+result = "unresolved"
+detail = "cache all.inv:1294 'stock12=vial_water,50,200' (base 50). wiki revid 538747 (2010-12-26) line 30 'Vial of water|Stock=300'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pestle_and_mortar"
+claim_hash = "f84333ffef"
+result = "unresolved"
+detail = "cache all.inv:1295 'stock13=pestle_and_mortar,3,500' (base 3). wiki revid 538747 (2010-12-26) line 31 'Pestle and mortar|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-papyrus"
+claim_hash = "42c05ae462"
+result = "unresolved"
+detail = "cache all.inv:1297 'stock15=papyrus,50,200' (base 50). wiki revid 538747 (2010-12-26) line 33 'Papyrus|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-charcoal"
+claim_hash = "ed65177355"
+result = "unresolved"
+detail = "cache all.inv:1298 'stock16=charcoal,50,200' (base 50). wiki revid 538747 (2010-12-26) line 34 'Charcoal|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-knife"
+claim_hash = "5538254aa1"
+result = "unresolved"
+detail = "cache all.inv:1299 'stock17=knife,2,100' (base 2). wiki revid 538747 (2010-12-26) line 35 'Knife|Stock=10'. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-machette"
+claim_hash = "ad7572b1a0"
+result = "unresolved"
+detail = "cache all.inv:1301 (inv junglestore) stock19=machette,50,200 gives base stock 50. wiki revid 538747 (2010-12-26, before build date) row 37 'Machete|Stock=10|Sell=52' gives 10. No other cited source gives this stock; the two sources disagree and nothing settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_axe"
+claim_hash = "c553918361"
+result = "unresolved"
+detail = "cache all.inv:1304 stock22=bronze_axe,2,500 gives base stock 2. wiki revid 538747 (2010-12-26) row 40 'Bronze hatchet|Stock=10|Sell=16' gives 10. No other cited source gives this stock; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_pickaxe"
+claim_hash = "c093eba34f"
+result = "unresolved"
+detail = "cache all.inv:1305 stock23=bronze_pickaxe,2,500 gives base stock 2. wiki revid 538747 (2010-12-26) row 41 'Bronze pickaxe|Stock=10|Sell=1' gives 10. No other cited source gives this stock; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_axe"
+claim_hash = "c9ad398f6e"
+result = "unresolved"
+detail = "cache all.inv:1306 stock24=iron_axe,5,700 gives base stock 5. wiki revid 538747 (2010-12-26) row 42 'Iron hatchet|Stock=10|Sell=56' gives 10. No other cited source gives this stock; unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-unlit_candle"
+claim_hash = "1519036dd9"
+result = "ok"
+detail = "cache all.inv:1284 stock2=unlit_candle,10,500 gives base stock 10 and third field 500. wiki revid 538747 (2010-12-26) row 20 'Candle|Stock=10|Sell=3' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-torch_unlit"
+claim_hash = "afddf64be6"
+result = "ok"
+detail = "cache all.inv:1285 stock3=torch_unlit,10,500 gives base stock 10 and third field 500. wiki revid 538747 (2010-12-26) row 21 'Unlit torch|Stock=10|Sell=4' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rope"
+claim_hash = "926b279ce5"
+result = "ok"
+detail = "cache all.inv:1287 stock5=rope,10,200 gives base stock 10 and third field 200. wiki revid 538747 (2010-12-26) row 23 'Rope|Stock=10|Sell=18' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_gloves"
+claim_hash = "a78828f896"
+result = "ok"
+detail = "cache all.inv:1289 stock7=leather_gloves,10,500 gives base stock 10 and third field 500. wiki revid 538747 (2010-12-26) row 25 'Leather gloves|Stock=10|Sell=6' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_boots"
+claim_hash = "1fda0acdcc"
+result = "ok"
+detail = "cache all.inv:1290 stock8=leather_boots,10,500 gives base stock 10 and third field 500. wiki revid 538747 (2010-12-26) row 26 'Leather boots|Stock=10|Sell=6' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bread"
+claim_hash = "0248d9ca6b"
+result = "ok"
+detail = "cache all.inv:1292 stock10=bread,10,500 gives base stock 10 and third field 500. wiki revid 538747 (2010-12-26) row 28 'Bread|Stock=10|Sell=24' agrees on stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-3doseantipoison"
+claim_hash = "ef0c03b4a5"
+result = "ok"
+detail = "cache inv:junglestore stock14=3doseantipoison,10,150 (all.inv, [junglestore]): slot 14 is 3doseantipoison, stock 10, third field 150. Wiki Jiminua's Jungle Store revid 538747 (2010-12-26, before build 2011-05-23) line 32: {{StoreLine|Name=Antipoison (3)|Stock=10|Sell=288|Buy=}}, so base stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "ec78f9d137"
+result = "ok"
+detail = "cache inv:junglestore stock18=hammer,10,500: slot 18 is hammer, stock 10, third field 500. Wiki revid 538747 (2010-12-26) line 36: {{StoreLine|Name=Hammer|Stock=10|Sell=13|Buy=}}, so base stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chisel"
+claim_hash = "4e298519d0"
+result = "ok"
+detail = "cache inv:junglestore stock20=chisel,10,500: slot 20 is chisel, stock 10, third field 500. Wiki revid 538747 (2010-12-26) line 38: {{StoreLine|Name=Chisel|Stock=10|Sell=14|Buy=}}, so base stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-spade"
+claim_hash = "4787de7c65"
+result = "ok"
+detail = "cache inv:junglestore stock21=spade,10,500: slot 21 is spade, stock 10, third field 500. Wiki revid 538747 (2010-12-26) line 39: {{StoreLine|Name=Spade|Stock=10|Sell=3|Buy=}}, so base stock 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "5472835815"
+result = "ok"
+detail = "Wiki Jiminua's Jungle Store revid 538747 (2010-12-26, before build 2011-05-23). Infobox lines: 2 |name = Jiminua's Jungle Store; 6 |members = Yes; 7 |location = Karamja; 8 |owner = Jiminua; 9 |general = Yes; 10 |special = No. All six infobox fields in the claim match the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "jiminua-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\" (full text line 39). Matches the claim. Cache all.npc:18704-18709 [jiminua] has op1=Talk-to and op3=Trade, so the Trade option exists. Wiki Shop revid 553252 (2011-04-18) says players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu' (wikitext lines 1-4), consistent with the claim. The cache does not show the handler's behaviour, so the 'straight to the shop screen' part rests on the KB and wiki lines. The KB qualifies the right-click route as for multiple-button mouse users."
+checked = "2026-12-07"
+by = "haiku-5.5"

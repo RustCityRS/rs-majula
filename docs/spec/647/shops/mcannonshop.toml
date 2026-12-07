@@ -27,6 +27,13 @@ id = "cache-npc-nulodion"
 kind = "cache"
 ref = "npc:nulodion"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -41,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-mcannonshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1560 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -101,42 +108,42 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-twpart1"
 section = "stock"
-claim = "Slot 1: Cannon base (obj:twpart1), base stock 5, restocks one every 100 ticks."
+claim = "Slot 1: Cannon base (obj:twpart1), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-twpart2"
 section = "stock"
-claim = "Slot 2: Cannon stand (obj:twpart2), base stock 5, restocks one every 100 ticks."
+claim = "Slot 2: Cannon stand (obj:twpart2), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-twpart3"
 section = "stock"
-claim = "Slot 3: Cannon barrels (obj:twpart3), base stock 5, restocks one every 100 ticks."
+claim = "Slot 3: Cannon barrels (obj:twpart3), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-twpart4"
 section = "stock"
-claim = "Slot 4: Cannon furnace (obj:twpart4), base stock 5, restocks one every 100 ticks."
+claim = "Slot 4: Cannon furnace (obj:twpart4), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mcannonbook"
 section = "stock"
-claim = "Slot 5: Instruction manual (obj:mcannonbook), base stock 5, restocks one every 100 ticks."
+claim = "Slot 5: Instruction manual (obj:mcannonbook), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-ammo_mould"
 section = "stock"
-claim = "Slot 6: Ammo mould (obj:ammo_mould), base stock 5, restocks one every 100 ticks."
+claim = "Slot 6: Ammo mould (obj:ammo_mould), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-mcannonshop"]
 status = "settled"
 
@@ -153,8 +160,8 @@ impl_gap = "no [opnpc1,nulodion] or [opnpc1,_None] handler; the client shows the
 id = "nulodion-op3"
 element = "npc:nulodion"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-nulodion", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-nulodion", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,nulodion] or [opnpc3,_None] handler; the client shows the op, the default handler runs"
 

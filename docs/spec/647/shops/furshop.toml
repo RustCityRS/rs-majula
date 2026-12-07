@@ -16,13 +16,6 @@ kind = "cache"
 ref = "inv:furshop"
 
 [[sources]]
-id = "wiki-ardougnefurstall-519395"
-kind = "wiki"
-ref = "Ardougne Fur Stall, revid 519395"
-date = "2011-04-20"
-url = "https://wiki.runescape.tylertelis.com/index.php?oldid=519395"
-
-[[sources]]
 id = "wiki-shop-553252"
 kind = "wiki"
 ref = "Shop, revid 553252"
@@ -33,6 +26,13 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553252"
 id = "cache-npc-fur_merchant"
 kind = "cache"
 ref = "npc:fur_merchant"
+
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
 
 [[facts]]
 id = "inv"
@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-furshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1111 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,10 +61,10 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Ardougne Fur Stall', members=yes, location East Ardougne, owner Fur Trader, general=no, special Furs."
-sources = ["wiki-ardougnefurstall-519395"]
-status = "single"
-needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
+claim = "No page in the 2011 wiki mirror's shop list matched this inv by owner, title or stock."
+status = "unknown"
+needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23, RuneHQ via Wayback)"
+sources = []
 
 [[facts]]
 id = "members-stock"
@@ -108,84 +108,84 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-fur"
 section = "stock"
-claim = "Slot 1: Bear fur (obj:fur), base stock 3, restocks one every 100 ticks."
+claim = "Slot 1: Bear fur (obj:fur), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-grey_wolf_fur"
 section = "stock"
-claim = "Slot 2: Grey wolf fur (obj:grey_wolf_fur), base stock 3, restocks one every 100 ticks."
+claim = "Slot 2: Grey wolf fur (obj:grey_wolf_fur), base stock 3; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-huntingbeast_polar_fur"
 section = "stock"
-claim = "Slot 3: Polar kebbit fur (obj:huntingbeast_polar_fur), base stock 0, restocks one every 100 ticks."
+claim = "Slot 3: Polar kebbit fur (obj:huntingbeast_polar_fur), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-huntingbeast_woodland_fur"
 section = "stock"
-claim = "Slot 4: Common kebbit fur (obj:huntingbeast_woodland_fur), base stock 0, restocks one every 100 ticks."
+claim = "Slot 4: Common kebbit fur (obj:huntingbeast_woodland_fur), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-huntingbeast_jungle_fur"
 section = "stock"
-claim = "Slot 5: Feldip weasel fur (obj:huntingbeast_jungle_fur), base stock 0, restocks one every 100 ticks."
+claim = "Slot 5: Feldip weasel fur (obj:huntingbeast_jungle_fur), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-huntingbeast_desert_fur"
 section = "stock"
-claim = "Slot 6: Desert devil fur (obj:huntingbeast_desert_fur), base stock 0, restocks one every 100 ticks."
+claim = "Slot 6: Desert devil fur (obj:huntingbeast_desert_fur), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_jaguar_shabby"
 section = "stock"
-claim = "Slot 7: Tatty larupia fur (obj:hunting_fur_jaguar_shabby), base stock 0, restocks one every 100 ticks."
+claim = "Slot 7: Tatty larupia fur (obj:hunting_fur_jaguar_shabby), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_jaguar_perfect"
 section = "stock"
-claim = "Slot 8: Larupia fur (obj:hunting_fur_jaguar_perfect), base stock 0, restocks one every 100 ticks."
+claim = "Slot 8: Larupia fur (obj:hunting_fur_jaguar_perfect), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_leopard_shabby"
 section = "stock"
-claim = "Slot 9: Tatty graahk fur (obj:hunting_fur_leopard_shabby), base stock 0, restocks one every 100 ticks."
+claim = "Slot 9: Tatty graahk fur (obj:hunting_fur_leopard_shabby), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_leopard_perfect"
 section = "stock"
-claim = "Slot 10: Graahk fur (obj:hunting_fur_leopard_perfect), base stock 0, restocks one every 100 ticks."
+claim = "Slot 10: Graahk fur (obj:hunting_fur_leopard_perfect), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_tiger_shabby"
 section = "stock"
-claim = "Slot 11: Tatty kyatt fur (obj:hunting_fur_tiger_shabby), base stock 0, restocks one every 100 ticks."
+claim = "Slot 11: Tatty kyatt fur (obj:hunting_fur_tiger_shabby), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-hunting_fur_tiger_perfect"
 section = "stock"
-claim = "Slot 12: Kyatt fur (obj:hunting_fur_tiger_perfect), base stock 0, restocks one every 100 ticks."
+claim = "Slot 12: Kyatt fur (obj:hunting_fur_tiger_perfect), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-furshop"]
 status = "settled"
 
@@ -202,8 +202,8 @@ impl_gap = "no [opnpc1,fur_merchant] or [opnpc1,_shop_keeper] handler; the clien
 id = "fur_merchant-op3"
 element = "npc:fur_merchant"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-fur_merchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-fur_merchant", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

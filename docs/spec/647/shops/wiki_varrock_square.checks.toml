@@ -1,0 +1,31 @@
+[[checks]]
+fact = "varrockfurstall-stock-bearfur"
+claim_hash = "78ca718349"
+result = "ok"
+detail = "wiki Varrock fur stall revid 560075 (2011-02-11): line 27 is {{StoreLine|Name=Bear fur|Stock=N/A|Sell=18|Buy=12}}. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrockfurstall-stock-greywolffur"
+claim_hash = "d790bab0c2"
+result = "ok"
+detail = "wiki Varrock fur stall revid 560075 (2011-02-11): line 28 is {{StoreLine|Name=Grey wolf fur|Stock=N/A|Sell=N/A|Buy=120}}. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "uristscraftingsupplies-identity"
+claim_hash = "829b747f30"
+result = "ok"
+detail = "wiki-uristscraftingsupplies-559829, revid 559829, 2010-12-12 (before build 2011-05-23). Infobox lines match the claim: line 6 members = Yes, line 7 location = Varrock square, line 8 owner = [[Urist Loric]], line 9 general = No, line 10 special = Crafting equipment. Full text checked. The IMPL GAP note (no matching shop inv in all.inv) is outside this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrockfurstall-identity"
+claim_hash = "65234c61f2"
+result = "ok"
+detail = "wiki-varrockfurstall-560075, revid 560075, 2011-02-11 (before build 2011-05-23). Infobox lines match the claim: line 6 members = No, line 7 location = [[Varrock Square]], line 8 owner = [[Baraek]], line 9 general = No, line 10 special = [[Fur]]s (Furs). Full text checked. Line 14 names the fur trader Baraek Brigson. The IMPL GAP note (no matching shop inv in all.inv) is outside this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"

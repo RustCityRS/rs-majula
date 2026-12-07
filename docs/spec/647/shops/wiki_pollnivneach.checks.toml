@@ -1,0 +1,17 @@
+[[checks]]
+fact = "pollnivneachgeneralstore-identity"
+claim_hash = "b16a7c2faf"
+result = "ok"
+detail = "wiki Pollnivneach General store revid 547737 (2010-12-12) infobox: name = Pollnivneach General store.; members = Yes; location = [[Pollnivneach]]; owner = [[Market seller]]; general = Yes; special = No (But Stocks Gnome Cocktail Fruit). All six fields match the claim. The shop-inventory gap in the spec is not part of this claim and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "pollnivneachgeneralstore-feud_marketseller-op3"
+claim_hash = "86a90da6a4"
+result = "ok"
+detail = "Cache npc:feud_marketseller (content/647/scripts/_unpack/all.npc:57738-57753) has op3=Trade and name=Market seller, so the Trade label matches. wiki Pollnivneach General store revid 547737 (2010-12-12) has owner = [[Market seller]], which matches the owner part. KB Controls - Shops (wayback 2011-01-04) says players using a multiple button mouse 'can right-click and choose the Trade option to go straight to the shop screen', which matches the shop-screen part as a general rule. wiki Shop revid 553252 (2011-04-18) says merchants can 'usually' be traded with by right-clicking, which is consistent but hedged. Judgement call: the shop-screen behaviour comes from the general KB rule, not from a source naming feud_marketseller; the cache line itself does not show shop-screen behaviour. All dated sources are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

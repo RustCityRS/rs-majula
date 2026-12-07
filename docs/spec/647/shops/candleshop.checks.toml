@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player... This feature was changed as of an update on 2 September 2009.' cache inv:candleshop (all.inv:920-928) has scope=temp, restock=yes, stock1=unlit_candle,10,100, consistent with a per-player copy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "candle_maker-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:candle_maker (all.npc:18794-18799) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "f7117fcb3e"
+result = "ok"
+detail = "wiki Candle Shop revid 524425 (2011-04-24, before build date 2011-05-23), infobox: name = Candle Shop; members = Yes; location = [[Catherby]]; owner = [[Candle-maker|Candle maker]]; general = No; special = [[Candle]]s. Lines 2, 6-10 of the full text. Single source, so the fact stays single per its own status."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "candle_maker-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Cache npc candle_maker (all.npc:18794-18799): op1=Talk-to, op3=Trade. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; it does not name 'Trade', but is consistent. All dated sources precede the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

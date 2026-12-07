@@ -1,0 +1,66 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:ardougnegemstall (all.inv:1449) has scope=temp, which is per-player stock. wiki Shop revid 553252 (2011-04-18) section 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged.' It says this changed on 2 September 2009."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gem_merchant-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:gem_merchant (all.npc:19060) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18): 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-sapphire"
+claim_hash = "d853bc568d"
+result = "unresolved"
+detail = "Cache inv:ardougnegemstall line 1454 stock1=sapphire,2,15000 gives base 2. Wiki Ardougne Gem Stall revid 519396 (2011-04-20, before build 2011-05-23) line 25 StoreLine Stock=0 and line 23 'The default stock is 0 of each gem' give base 0. No other cited source gives a sapphire stock value (Shop revid 553252 has none), so neither alternative is settled beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-emerald"
+claim_hash = "b8676074f9"
+result = "unresolved"
+detail = "Cache inv:ardougnegemstall line 1455 stock2=emerald,1,35000 gives base 1. Wiki revid 519396 (2011-04-20, before build) line 26 StoreLine Stock=0 and line 23 'The default stock is 0 of each gem' give base 0. No other cited source gives an emerald stock value, so neither alternative is settled beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-ruby"
+claim_hash = "bc59a35584"
+result = "unresolved"
+detail = "Cache inv:ardougnegemstall line 1456 stock3=ruby,1,60000 gives base 1. Wiki revid 519396 (2011-04-20, before build) line 27 StoreLine Stock=0 and line 23 'The default stock is 0 of each gem' give base 0. No other cited source gives a ruby stock value, so neither alternative is settled beyond the two that disagree."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-diamond"
+claim_hash = "ab2554dd9e"
+result = "ok"
+detail = "Cache inv:ardougnegemstall line 1457 stock4=diamond,0,4000: base stock 0 in the second field, 4000 in the third. Wiki revid 519396 (2011-04-20, before build) line 28 StoreLine Name=Diamond Stock=0 Sell=2000 Buy= gives base 0. Both sources agree on base stock 0; the claim does not assert the wiki Sell value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "b27bff14fe"
+result = "ok"
+detail = "wiki Ardougne Gem Stall revid 519396 (2011-04-20), infobox: '|name = Ardougne Gem Stall' (line 2), '|members = Yes' (line 6), '|location = [[East Ardougne]]' (line 7), '|owner = [[Gem Merchant]]' (line 8), '|general = No' (line 9), '|special = Gemstones' (line 10). Source date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "gem_merchant-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252 (2011-04-18): players \"can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu\". Cache all.npc:19056-19061 [gem_merchant]: op1=Talk-to, op3=Trade."
+checked = "2026-12-07"
+by = "haiku-5.5"

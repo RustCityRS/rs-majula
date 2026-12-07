@@ -28,10 +28,17 @@ id = "cache-npc-dwarf_city_shop_weapons"
 kind = "cache"
 ref = "npc:dwarf_city_shop_weapons"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "qualityweaponsshop-identity"
 section = "identity"
-claim = "Quality Weapons Shop: members=yes, location North-west corner of Keldagrim, owner Santiri, general=no, special Yes, weapons."
+claim = "Infobox name 'Quality Weapons Shop': members=yes, location North-west corner of Keldagrim, owner Santiri, general=no, special Yes, weapons."
 sources = ["wiki-qualityweaponsshop-548745"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "qualityweaponsshop-dwarf_city_shop_weapons-op3"
 element = "npc:dwarf_city_shop_weapons"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dwarf_city_shop_weapons", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Quality Weapons Shop' names Santiri as owner."
+sources = ["cache-npc-dwarf_city_shop_weapons", "wiki-qualityweaponsshop-548745", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dwarf_city_shop_weapons] or [opnpc3,_None] handler; no shop inv for Quality Weapons Shop"
 

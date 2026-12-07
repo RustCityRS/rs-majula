@@ -34,6 +34,13 @@ id = "cache-npc-werewolfshopkeeper1"
 kind = "cache"
 ref = "npc:werewolfshopkeeper1"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-werewolfstore1", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:2213 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Rufus's Meat Emporium', members=yes, location Canifis, owner Rufus, general=no, special Food."
+claim = "2011 wiki infobox: name 'Rufus's Meat Emporium', members=yes, location Canifis, owner Rufus, general=no, special Food."
 sources = ["wiki-rufussmeatemporium-550756"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,56 +115,56 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-raw_beef"
 section = "stock"
-claim = "Slot 1: Raw beef (obj:raw_beef), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Raw beef (obj:raw_beef), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_chicken"
 section = "stock"
-claim = "Slot 2: Raw chicken (obj:raw_chicken), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Raw chicken (obj:raw_chicken), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_rat_meat"
 section = "stock"
-claim = "Slot 3: Raw rat meat (obj:raw_rat_meat), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Raw rat meat (obj:raw_rat_meat), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_bear_meat"
 section = "stock"
-claim = "Slot 4: Raw bear meat (obj:raw_bear_meat), base stock 10, restocks one every 100 ticks."
+claim = "Slot 4: Raw bear meat (obj:raw_bear_meat), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_trout"
 section = "stock"
-claim = "Slot 5: Raw trout (obj:raw_trout), base stock 5, restocks one every 500 ticks."
+claim = "Slot 5: Raw trout (obj:raw_trout), base stock 5; the cache stock line's third field is 500."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_pike"
 section = "stock"
-claim = "Slot 6: Raw pike (obj:raw_pike), base stock 5, restocks one every 500 ticks."
+claim = "Slot 6: Raw pike (obj:raw_pike), base stock 5; the cache stock line's third field is 500."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_salmon"
 section = "stock"
-claim = "Slot 7: Raw salmon (obj:raw_salmon), base stock 5, restocks one every 500 ticks."
+claim = "Slot 7: Raw salmon (obj:raw_salmon), base stock 5; the cache stock line's third field is 500."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_shark"
 section = "stock"
-claim = "Slot 8: Raw shark (obj:raw_shark), base stock 1, restocks one every 1000 ticks."
+claim = "Slot 8: Raw shark (obj:raw_shark), base stock 1; the cache stock line's third field is 1000."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 
@@ -174,8 +181,8 @@ impl_gap = "no [opnpc1,werewolfshopkeeper1] or [opnpc1,_shop_keeper] handler; th
 id = "werewolfshopkeeper1-op3"
 element = "npc:werewolfshopkeeper1"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-werewolfshopkeeper1", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-werewolfshopkeeper1", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

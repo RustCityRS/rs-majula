@@ -28,10 +28,17 @@ id = "cache-npc-poh_sawmill_opp"
 kind = "cache"
 ref = "npc:poh_sawmill_opp"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "sawmill-identity"
 section = "identity"
-claim = "Sawmill: members=no, but only members can use the features, location North-east of Varrock, owner Sawmill operator, general=no, special Makes planks, sells saws, bolts of cloth and nails."
+claim = "Infobox name 'Sawmill': members=no, but only members can use the features, location North-east of Varrock, owner Sawmill operator, general=no, special Makes planks, sells saws, bolts of cloth and nails."
 sources = ["wiki-sawmill-552383"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -69,8 +76,8 @@ sources = []
 id = "sawmill-poh_sawmill_opp-op4"
 element = "npc:poh_sawmill_opp"
 action = "op4 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-poh_sawmill_opp", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Sawmill' names Sawmill operator as owner."
+sources = ["cache-npc-poh_sawmill_opp", "wiki-sawmill-552383", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc4,poh_sawmill_opp] or [opnpc4,_None] handler; no shop inv for Sawmill"
 

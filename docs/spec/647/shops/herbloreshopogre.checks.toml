@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:herbloreshopogre (content/647/scripts/_unpack/all.inv:1412-1416) sets scope=temp; the cache line alone does not say per-player, so the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ogre_merchant-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:ogre_merchant (all.npc:28995-28996) has op1=Talk-to. Wiki 'Shop' revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki sentence is about merchants in general, not Grud specifically."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "ogre_merchant-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): right-clicking and choosing 'Trade' goes straight to the shop screen. Wiki Shop revid 553252 (2011-04-18): right-click a merchant and select the appropriate context-menu option, without naming 'Trade'. Cache npc ogre_merchant (content/647/scripts/_unpack/all.npc:28997): op3=Trade, confirming the Trade right-click option exists; the cache does not itself show the shop opening. The handler [opnpc3,_shop_keeper] named in the note is not a cited source and was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"

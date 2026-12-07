@@ -1,0 +1,146 @@
+[[checks]]
+fact = "wiki-stock-vialofwaterpack"
+claim_hash = "37a922045d"
+result = "unresolved"
+detail = "Both halves of the claim match their sources. wiki revid 518157 (2011-04-20) line 22 '{{StoreLine|Name=Vial of water pack|gemw=no|Image=Vial of water pack.png|Stock=6|Sell=500}}' is present. The cache inv:adventurershop block (all.inv:1079-1097, stock1 to stock9) has no vial_water_pack line. The two sources disagree on whether the pack is stocked, and nothing else settles it, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-stock-knife"
+claim_hash = "7a22751f51"
+result = "unresolved"
+detail = "Conflict. wiki revid 518157 (2011-04-20, before build 2011-05-23) line 31: '{{StoreLine|Name=Knife|Stock=10|Sell=25|Buy=10}}', so Knife is stocked at Stock=10. cache inv:adventurershop has stock1-stock9 (vial_water, bronze_pickaxe, iron_axe, cooked_meat, tinderbox, ball_of_wool, bronze_arrow, rope, papyrus) and no knife line. Only these two sources speak to it, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-stock-jug"
+claim_hash = "cb00e7f130"
+result = "unresolved"
+detail = "Conflict. wiki revid 518157 (2011-04-20) line 32: '{{StoreLine|Name=Jug|Stock=10|Sell=1|Buy=1}}', so Jug is stocked at Stock=10. cache inv:adventurershop stock1-stock9 has no jug line. Only these two sources speak to it, and they disagree, so no alternative is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:adventurershop shows scope=temp and restock=yes, which is consistent but does not by itself state per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "aemad-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:aemad [aemad] line 19851: op1=Talk-to; line 19880 category=shop_keeper; line 19881 param=owned_shop,adventurershop. wiki revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kortan-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:kortan [kortan] line 19893: op1=Talk-to; line 19929 category=shop_keeper; line 19930 param=owned_shop,adventurershop. wiki revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-vial_water"
+claim_hash = "4cdd585dad"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1089: stock1=vial_water,500,30 (base 500). wiki revid 518157 (2011-04-20) line 21: StoreLine Name=Vial of water Stock=10. The two sources disagree and no third source settles it. Wiki line 22 'Vial of water pack' Sell=500 is a different item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_pickaxe"
+claim_hash = "384615c40f"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1090: stock2=bronze_pickaxe,2,100 (base 2). wiki revid 518157 (2011-04-20) line 23: StoreLine Name=Bronze pickaxe Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_axe"
+claim_hash = "f7d0509d0e"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1091: stock3=iron_axe,2,100 (base 2). wiki revid 518157 (2011-04-20) line 24: StoreLine Name=Iron hatchet Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cooked_meat"
+claim_hash = "630d799594"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1092: stock4=cooked_meat,2,100 (base 2). wiki revid 518157 (2011-04-20) line 25: StoreLine Name=Cooked meat Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "0dcd77b1a3"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1093: stock5=tinderbox,2,100 (base 2). wiki revid 518157 (2011-04-20) line 26: StoreLine Name=Tinderbox Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-ball_of_wool"
+claim_hash = "532c1b2583"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1094: stock6=ball_of_wool,30,100 (base 30). wiki revid 518157 (2011-04-20) line 27: StoreLine Name=Ball of wool Stock=100. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_arrow"
+claim_hash = "2c2ff62ed5"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1095: stock7=bronze_arrow,500,10 (base 500). wiki revid 518157 (2011-04-20) line 28: StoreLine Name=Bronze arrow Stock=1000. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rope"
+claim_hash = "1ab0aa92c3"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1096: stock8=rope,20,100 (base 20). wiki revid 518157 (2011-04-20) line 29: StoreLine Name=Rope Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-papyrus"
+claim_hash = "1aa088f4b7"
+result = "unresolved"
+detail = "cache all.inv [adventurershop] line 1097: stock9=papyrus,50,1000 (base 50). wiki revid 518157 (2011-04-20) line 30: StoreLine Name=Papyrus Stock=10. The two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "f676fef77c"
+result = "ok"
+detail = "Wiki Aemad's Adventuring Supplies revid 518157 (2011-04-20) infobox, full text read: name = Aemad's Adventuring Supplies (line 2); members = Yes (line 6); location = East Ardougne (line 7); owner = Aemad (line 8); general = Yes (line 9); special = - (line 10). All six infobox fields match the claim. Revid date 2011-04-20 is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "aemad-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:aemad (all.npc:19847-19886) has op3=Trade, category=shop_keeper, param=owned_shop,adventurershop. KB Controls - Shops (wayback 2011-01-04): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate build 2011-05-23. The handler [opnpc3,_shop_keeper] is not in the cache lines I read; the claim does not depend on it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kortan-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:kortan (all.npc:19889-19931) has op3=Trade, category=shop_keeper, param=owned_shop,adventurershop. KB Controls - Shops (wayback 2011-01-04): right-click 'Trade' goes 'straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate build 2011-05-23. The handler [opnpc3,_shop_keeper] is not in the cache lines I read; the claim does not depend on it."
+checked = "2026-12-07"
+by = "haiku-5.5"

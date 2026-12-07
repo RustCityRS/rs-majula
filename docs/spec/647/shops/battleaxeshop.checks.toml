@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:battleaxeshop (all.inv:418) has scope=temp; that line alone does not say per-player, so the per-player wording comes from the wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brian-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:brian (all.npc:18666) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The wiki supports the talk-then-buy/sell claim; the cache gives only the option name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "brian-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:brian (content/647/scripts/_unpack/all.npc:18662-18700): op3=Trade, category=shop_keeper, owned_shop=battleaxeshop. Handler [opnpc3,_shop_keeper] ~openshop_activenpc at content/647/scripts/shop/scripts/shop.rs2:12 opens the shop. KB Controls - Shops, wayback 2011-01-04 (20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252, 2011-04-18: merchant can be \"trade[d] with ... directly by right-clicking and selecting the appropriate option from the context menu\". Both sources predate build 2011-05-23. The KB qualifies the right-click route to multiple-button mice; the claim does not contradict this."
+checked = "2026-12-07"
+by = "haiku-5.5"

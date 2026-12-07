@@ -19,7 +19,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=546989"
 [[facts]]
 id = "petshopyanille-identity"
 section = "identity"
-claim = "Pet Shop (Yanille): members=yes, location Taverley and Yanille, owner Yanille owner, Taverley owner, general=no, special Summoning."
+claim = "Infobox name 'Pet shop': members=yes, location Taverley and Yanille, owner *Yanille owner *Taverley owner, general=no, special Summoning."
 sources = ["wiki-petshopyanille-546989"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -35,13 +35,13 @@ sources = []
 
 [[interactions]]
 id = "petshopyanille-trade"
-element = "npc:yanilleownertaverleyowner"
+element = "npc:petshopowneryanillepetshopowne"
 action = "op Trade / Talk-to the shopkeeper"
-outcome = "Opens the shop window."
-sources = ["wiki-petshopyanille-546989"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache"
-needs = "a second dated source"
+needs = "a 2011 source saying how a player opens this shop (npc, stall or object)"
+sources = []
 
 [[interactions]]
 id = "petshopyanille-buy"

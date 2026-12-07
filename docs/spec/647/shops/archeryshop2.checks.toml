@@ -1,0 +1,258 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build) line 7: every store's stock is unique to each player, and the feature was changed as of an update on 2 September 2009. The cache line (all.inv:935 scope=temp) does not itself state per-player stock; the wiki text carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hickton-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:hickton (content/647/scripts/_unpack/all.npc line 19257): op1=Talk-to, op3=Trade. Wiki Shop revid 553252 (2011-04-18) line 4: players can left-click to talk to the merchant and ask to buy/sell items. The wiki line is generic to all shops, not Hickton-specific; the op1 mapping comes from the cache."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bolt"
+claim_hash = "3b1bfb7b03"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 942: stock1=bolt,200,10 (base stock 200). wiki revid 537049, 2011-05-11, line 20: {{StoreLine|Name=Bronze bolts|Stock=300|Sell=3}} (300). Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_arrow"
+claim_hash = "19c1b194b3"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 944: stock3=iron_arrow,800,20 (800). wiki revid 537049, 2011-05-11, line 22: Iron arrow Stock=100. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_arrowheads"
+claim_hash = "db8be4f74b"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 956: stock15=bronze_arrowheads,1000,10 (1000). wiki revid 537049, 2011-05-11, line 34: Bronze arrowtips Stock=100. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_arrowheads"
+claim_hash = "de81868c0d"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 957: stock16=iron_arrowheads,800,20 (800). wiki revid 537049, 2011-05-11, line 35: Iron arrowtips Stock=100. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_arrowheads"
+claim_hash = "4c36c0bc68"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 958: stock17=steel_arrowheads,600,40 (600). wiki revid 537049, 2011-05-11, line 36: Steel arrowtips Stock=100. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_arrowheads"
+claim_hash = "43e393ca9a"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 959: stock18=mithril_arrowheads,400,40 (400). wiki revid 537049, 2011-05-11, line 37: Mithril arrowtips Stock=100. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_arrowheads"
+claim_hash = "cf5cbc5f80"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 960: stock19=adamant_arrowheads,200,40 (200). wiki revid 537049, 2011-05-11, line 38: Adamant arrowtips Stock=30. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rune_arrowheads"
+claim_hash = "9f3324068d"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 961: stock20=rune_arrowheads,100,40 (100). wiki revid 537049, 2011-05-11, line 39: Rune arrowtips Stock=10. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-shortbow"
+claim_hash = "a93c5935e4"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 962: stock21=shortbow,4,100 (4). wiki revid 537049, 2011-05-11, line 40: Shortbow Stock=10. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-longbow"
+claim_hash = "d7010b75ee"
+result = "unresolved"
+detail = "cache all.inv [archeryshop2] line 963: stock22=longbow,2,200 (2). wiki revid 537049, 2011-05-11, line 41: Longbow Stock=10. Only these two sources are cited and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-crossbow"
+claim_hash = "35e70f189a"
+result = "unresolved"
+detail = "Cache inv:archeryshop2 line stock24=crossbow,2,400 gives base stock 2. Wiki revid 537049 (2011-05-11) StoreLine 42 gives Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-oak_shortbow"
+claim_hash = "5b9ed47c1f"
+result = "unresolved"
+detail = "Cache inv:archeryshop2 line stock24=oak_shortbow,4,800 gives base stock 4. Wiki revid 537049 (2011-05-11) StoreLine 43 gives Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-oak_longbow"
+claim_hash = "944353d44d"
+result = "unresolved"
+detail = "Cache inv:archeryshop2 line stock25=oak_longbow,4,1600 gives base stock 4. Wiki revid 537049 (2011-05-11) StoreLine 44 gives Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-studded_body"
+claim_hash = "23ba3f953d"
+result = "unresolved"
+detail = "Cache inv:archeryshop2 line stock27=studded_body,2,1000 gives base stock 2. Wiki revid 537049 (2011-05-11) StoreLine 46 gives Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-studded_chaps"
+claim_hash = "6f3cfabcaf"
+result = "unresolved"
+detail = "Cache inv:archeryshop2 line stock28=studded_chaps,2,1000 gives base stock 2. Wiki revid 537049 (2011-05-11) StoreLine 47 gives Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_arrow"
+claim_hash = "b2ef3ea21d"
+result = "ok"
+detail = "Cache inv:archeryshop2 line stock2=bronze_arrow,1000,10 gives base stock 1000 and third field 10. Wiki revid 537049 (2011-05-11) StoreLine 21 gives Stock=1000, Sell=7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_arrow"
+claim_hash = "3bf5ccd7d4"
+result = "ok"
+detail = "Cache inv:archeryshop2 line stock4=steel_arrow,0,1000 gives base stock 0 and third field 1000. Wiki revid 537049 (2011-05-11) StoreLine 23 gives Stock=0, Sell=46."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_arrow"
+claim_hash = "c9f476ace7"
+result = "ok"
+detail = "Cache inv:archeryshop2 line stock5=mithril_arrow,0,2000 gives base stock 0 and third field 2000. Wiki revid 537049 (2011-05-11) StoreLine 24 gives Stock=0, Sell=76."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-adamant_arrow"
+claim_hash = "8a6f2fae23"
+result = "ok"
+detail = "Cache inv:archeryshop2 line stock6=adamant_arrow,0,3000 gives base stock 0 and third field 3000. Wiki revid 537049 (2011-05-11) StoreLine 25 gives Stock=0, Sell=172."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-rune_arrow"
+claim_hash = "759c8e4cc0"
+result = "ok"
+detail = "Cache inv:archeryshop2 line stock7=rune_arrow,0,4000 gives base stock 0 and third field 4000. Wiki revid 537049 (2011-05-11) StoreLine 26 gives Stock=0, Sell=510."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_bronze"
+claim_hash = "19dd566bd5"
+result = "ok"
+detail = "cache content/647/scripts/_unpack/all.inv:949 [archeryshop2] stock8=zogre_brutal_bronze,0,100 (base 0, third field 100). Wiki Hickton's Archery Emporium revid 537049, 2011-05-11, stock table line 27: {{StoreLine|Name=Bronze brutal|Stock=0|Sell=5}}. Revid is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_iron"
+claim_hash = "1bb1d76d93"
+result = "ok"
+detail = "cache all.inv:950 [archeryshop2] stock9=zogre_brutal_iron,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 28: {{StoreLine|Name=Iron brutal|Stock=0|Sell=10}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_steel"
+claim_hash = "f55cfe5bed"
+result = "ok"
+detail = "cache all.inv:951 [archeryshop2] stock10=zogre_brutal_steel,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 29: {{StoreLine|Name=Steel brutal|Stock=0|Sell=20}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_black"
+claim_hash = "a21b5adb0c"
+result = "ok"
+detail = "cache all.inv:952 [archeryshop2] stock11=zogre_brutal_black,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 30: {{StoreLine|Name=Black brutal|Stock=0|Sell=35}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_mithril"
+claim_hash = "e78f17812a"
+result = "ok"
+detail = "cache all.inv:953 [archeryshop2] stock12=zogre_brutal_mithril,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 31: {{StoreLine|Name=Mithril brutal|Stock=0|Sell=50}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_adamant"
+claim_hash = "3eec3f582d"
+result = "ok"
+detail = "cache all.inv:954 [archeryshop2] stock13=zogre_brutal_adamant,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 32: {{StoreLine|Name=Adamant brutal|Stock=0|Sell=95}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_brutal_rune"
+claim_hash = "06d4e21626"
+result = "ok"
+detail = "cache all.inv:955 [archeryshop2] stock14=zogre_brutal_rune,0,100 (base 0, third field 100). Wiki revid 537049, 2011-05-11, line 33: {{StoreLine|Name=Rune brutal|Stock=0|Sell=450}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-zogre_bow"
+claim_hash = "901444fbae"
+result = "ok"
+detail = "cache all.inv:967 [archeryshop2] stock26=zogre_bow,10,100 (base 10, third field 100). Wiki revid 537049, 2011-05-11, line 45: {{StoreLine|Name=Comp ogre bow|Stock=10|Sell=180}}. Revid is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "1ce9a43458"
+result = "ok"
+detail = "wiki Hickton's Archery Emporium revid 537049 (2011-05-11, before build 2011-05-23). Infobox lines: name= Hickton's Archery Emporium (line 2); members= Yes (line 6); location= Catherby (line 7); owner= Hickton (line 8); general= No (line 9); special= Archery supplies, Fletching cape (line 10). Single source, as the spec's status already says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "hickton-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 20110104001321, 2011-01-04): players with a multiple-button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Cache npc:hickton (content/647/scripts/_unpack/all.npc:19254-19258): op3=Trade. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; it does not name 'Trade' or the shop screen, but does not contradict the claim. Both sources predate the 2011-05-23 build date. The handler note [opnpc3,_shop_keeper] is not one of the cited sources and was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"

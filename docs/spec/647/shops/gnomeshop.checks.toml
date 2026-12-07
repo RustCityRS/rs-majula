@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:gnomeshop, content/647/scripts/_unpack/all.inv:1189 has scope=temp, which is consistent with per-player stock but does not itself say 'personalised'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "treevillage_shopkeeper1-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:treevillage_shopkeeper1, all.npc:15578: op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: players 'can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "treevillage_shopkeeper1-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:treevillage_shopkeeper1 (content/647/scripts/_unpack/all.npc:15574-15581) has op3=Trade, so the right-click option is the shop's Trade entry. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. All dated sources precede the 2011-05-23 build. Handler [opnpc3,_shop_keeper] is at content/647/scripts/shop/scripts/shop.rs2:12; it was not a cited source and was not used for this result."
+checked = "2026-12-07"
+by = "haiku-5.5"

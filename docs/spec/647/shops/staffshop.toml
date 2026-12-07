@@ -34,6 +34,13 @@ id = "cache-npc-zaff"
 kind = "cache"
 ref = "npc:zaff"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-staffshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:212 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Zaff's Superior Staves', members=no, location Varrock, owner Zaff, general=no, special Magical staves."
+claim = "2011 wiki infobox: name 'Zaff's Superior Staves', members=no, location Varrock, owner Zaff, general=no, special Magical staves."
 sources = ["wiki-zaffssuperiorstaves-562514"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -93,7 +100,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-plainstaff"
 section = "stock"
-claim = "Slot 1: Staff (obj:plainstaff), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Staff (obj:plainstaff), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=15, Buy=8."
@@ -101,7 +108,7 @@ note = "Wiki StoreLine: Stock=10, Sell=15, Buy=8."
 [[facts]]
 id = "stock-magic_staff"
 section = "stock"
-claim = "Slot 2: Magic staff (obj:magic_staff), base stock 10, restocks one every 200 ticks."
+claim = "Slot 2: Magic staff (obj:magic_staff), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=200, Buy=120."
@@ -109,7 +116,7 @@ note = "Wiki StoreLine: Stock=10, Sell=200, Buy=120."
 [[facts]]
 id = "stock-staff_of_air"
 section = "stock"
-claim = "Slot 3: Staff of air (obj:staff_of_air), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 3: Staff of air (obj:staff_of_air), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
@@ -117,7 +124,7 @@ note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
 [[facts]]
 id = "stock-staff_of_water"
 section = "stock"
-claim = "Slot 4: Staff of water (obj:staff_of_water), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 4: Staff of water (obj:staff_of_water), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
@@ -125,7 +132,7 @@ note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
 [[facts]]
 id = "stock-staff_of_earth"
 section = "stock"
-claim = "Slot 5: Staff of earth (obj:staff_of_earth), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 5: Staff of earth (obj:staff_of_earth), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
@@ -133,7 +140,7 @@ note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
 [[facts]]
 id = "stock-staff_of_fire"
 section = "stock"
-claim = "Slot 6: Staff of fire (obj:staff_of_fire), base stock 10, restocks one every 1000 ticks."
+claim = "Slot 6: Staff of fire (obj:staff_of_fire), base stock 10; the cache stock line's third field is 1000."
 sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
@@ -172,8 +179,8 @@ note = "Handler [opnpc1,zaff] opens the shop."
 id = "zaff-op3"
 element = "npc:zaff"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-zaff", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-zaff", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/areas/area_varrock/scripts/zaff.rs2:11"
 note = "Handler [opnpc3,zaff] opens the shop."

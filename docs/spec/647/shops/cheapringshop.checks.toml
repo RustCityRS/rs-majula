@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache all.inv:742-749 [cheapringshop] has scope=temp and restock=yes, which is consistent with a per-player copy. Wiki line 16 says some same-type shops have linked inventories; that concerns restocking between shops, not per-player copies, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "irksol-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache all.npc:18929-18947 [irksol] has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: players \"can left-click to talk to the character and ask to buy/sell items\". The sources do not state outright that left-click is the op1 slot; that mapping is inferred from the cache's op1 entry being Talk-to."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "irksol-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; it does not name Trade. Cache npc:irksol (content/647/scripts/_unpack/all.npc ~line 18934): 'op3=Trade', category=shop_keeper, param=owned_shop,cheapringshop. The handler [opnpc3,_shop_keeper] was not found in the unpacked scripts, so the shop-opening behaviour rests on the KB text."
+checked = "2026-12-07"
+by = "haiku-5.5"

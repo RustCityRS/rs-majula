@@ -34,6 +34,13 @@ id = "cache-npc-herquin"
 kind = "cache"
 ref = "npc:herquin"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-gemshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:510 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Herquin's Gems', members=no, location Falador, owner Herquin, general=no, special Gems."
+claim = "2011 wiki infobox: name 'Herquin's Gems', members=no, location Falador, owner Herquin, general=no, special Gems."
 sources = ["wiki-herquinsgems-537028"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,56 +108,56 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-uncut_sapphire"
 section = "stock"
-claim = "Slot 1: Uncut sapphire (obj:uncut_sapphire), base stock 0, restocks one every 25000 ticks."
+claim = "Slot 1: Uncut sapphire (obj:uncut_sapphire), base stock 0; the cache stock line's third field is 25000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-uncut_emerald"
 section = "stock"
-claim = "Slot 2: Uncut emerald (obj:uncut_emerald), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 2: Uncut emerald (obj:uncut_emerald), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-uncut_ruby"
 section = "stock"
-claim = "Slot 3: Uncut ruby (obj:uncut_ruby), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 3: Uncut ruby (obj:uncut_ruby), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-uncut_diamond"
 section = "stock"
-claim = "Slot 4: Uncut diamond (obj:uncut_diamond), base stock 0, restocks one every 4000 ticks."
+claim = "Slot 4: Uncut diamond (obj:uncut_diamond), base stock 0; the cache stock line's third field is 4000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-sapphire"
 section = "stock"
-claim = "Slot 5: Sapphire (obj:sapphire), base stock 0, restocks one every 15000 ticks."
+claim = "Slot 5: Sapphire (obj:sapphire), base stock 0; the cache stock line's third field is 15000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-emerald"
 section = "stock"
-claim = "Slot 6: Emerald (obj:emerald), base stock 0, restocks one every 1000 ticks."
+claim = "Slot 6: Emerald (obj:emerald), base stock 0; the cache stock line's third field is 1000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-ruby"
 section = "stock"
-claim = "Slot 7: Ruby (obj:ruby), base stock 0, restocks one every 2000 ticks."
+claim = "Slot 7: Ruby (obj:ruby), base stock 0; the cache stock line's third field is 2000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-diamond"
 section = "stock"
-claim = "Slot 8: Diamond (obj:diamond), base stock 0, restocks one every 4000 ticks."
+claim = "Slot 8: Diamond (obj:diamond), base stock 0; the cache stock line's third field is 4000."
 sources = ["cache-inv-gemshop"]
 status = "settled"
 
@@ -168,8 +175,8 @@ note = "Handler [opnpc1,herquin] opens the shop."
 id = "herquin-op3"
 element = "npc:herquin"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-herquin", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-herquin", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

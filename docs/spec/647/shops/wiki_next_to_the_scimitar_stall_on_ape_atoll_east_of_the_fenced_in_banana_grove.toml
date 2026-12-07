@@ -28,10 +28,17 @@ id = "cache-npc-mm_ifaba"
 kind = "cache"
 ref = "npc:mm_ifaba"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "ifabasgeneralstore-identity"
 section = "identity"
-claim = "Ifaba's General Store: members=yes, location Next to the scimitar stall on Ape Atoll. East of the fenced-in banana grove., owner Ifaba, general=yes, special None."
+claim = "Infobox name 'Ifaba's General Store': members=yes, location Next to the scimitar stall on Ape Atoll. East of the fenced-in banana grove., owner Ifaba, general=yes, special None."
 sources = ["wiki-ifabasgeneralstore-537745"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "ifabasgeneralstore-mm_ifaba-op3"
 element = "npc:mm_ifaba"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mm_ifaba", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Ifaba's General Store' names Ifaba as owner."
+sources = ["cache-npc-mm_ifaba", "wiki-ifabasgeneralstore-537745", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mm_ifaba] or [opnpc3,_None] handler; no shop inv for Ifaba's General Store"
 

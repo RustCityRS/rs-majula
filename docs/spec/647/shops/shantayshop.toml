@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-shantayshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1529 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +61,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Shantay Pass Shop', members=yes, location Shantay Pass, owner Shantay, general=no, special Desert equipment."
+claim = "2011 wiki infobox: no name field; page title 'Shantay Pass Shop', members=yes, location Shantay Pass, owner Shantay, general=no, special Desert equipment."
 sources = ["wiki-shantaypassshop-553110"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -115,7 +115,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-water_skin4"
 section = "stock"
-claim = "Slot 1: Waterskin (4) (obj:water_skin4), base stock 100, restocks one every 10 ticks."
+claim = "Slot 1: Waterskin (4) (obj:water_skin4): base stock, cache 100 vs wiki 30."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -128,7 +128,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-water_skin0"
 section = "stock"
-claim = "Slot 2: Waterskin (0) (obj:water_skin0), base stock 100, restocks one every 10 ticks."
+claim = "Slot 2: Waterskin (0) (obj:water_skin0): base stock, cache 100 vs wiki 30."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -141,7 +141,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-jug_water"
 section = "stock"
-claim = "Slot 3: Jug of water (obj:jug_water), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Jug of water (obj:jug_water), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1."
@@ -149,7 +149,7 @@ note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1."
 [[facts]]
 id = "stock-bowl_water"
 section = "stock"
-claim = "Slot 4: Bowl of water (obj:bowl_water), base stock 10, restocks one every 100 ticks."
+claim = "Slot 4: Bowl of water (obj:bowl_water), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=4, Buy=?."
@@ -157,7 +157,7 @@ note = "Wiki StoreLine: Stock=10, Sell=4, Buy=?."
 [[facts]]
 id = "stock-bucket_water"
 section = "stock"
-claim = "Slot 5: Bucket of water (obj:bucket_water), base stock 10, restocks one every 100 ticks."
+claim = "Slot 5: Bucket of water (obj:bucket_water), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
@@ -165,7 +165,7 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 6: Knife (obj:knife), base stock 10, restocks one every 100 ticks."
+claim = "Slot 6: Knife (obj:knife), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15."
@@ -173,7 +173,7 @@ note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15."
 [[facts]]
 id = "stock-desert_shirt"
 section = "stock"
-claim = "Slot 7: Desert shirt (obj:desert_shirt), base stock 10, restocks one every 500 ticks."
+claim = "Slot 7: Desert shirt (obj:desert_shirt), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
@@ -181,7 +181,7 @@ note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
 [[facts]]
 id = "stock-desert_robe"
 section = "stock"
-claim = "Slot 8: Desert robe (obj:desert_robe), base stock 10, restocks one every 500 ticks."
+claim = "Slot 8: Desert robe (obj:desert_robe), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
@@ -189,7 +189,7 @@ note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
 [[facts]]
 id = "stock-desert_boots"
 section = "stock"
-claim = "Slot 9: Desert boots (obj:desert_boots), base stock 10, restocks one every 500 ticks."
+claim = "Slot 9: Desert boots (obj:desert_boots), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?."
@@ -197,7 +197,7 @@ note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?."
 [[facts]]
 id = "stock-bronze_bar"
 section = "stock"
-claim = "Slot 10: Bronze bar (obj:bronze_bar), base stock 10, restocks one every 500 ticks."
+claim = "Slot 10: Bronze bar (obj:bronze_bar): base stock, cache 10 vs wiki 0."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -210,7 +210,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-feather"
 section = "stock"
-claim = "Slot 11: Feather (obj:feather), base stock 500, restocks one every 50 ticks."
+claim = "Slot 11: Feather (obj:feather): base stock, cache 500 vs wiki 1000."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -223,7 +223,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 12: Hammer (obj:hammer), base stock 10, restocks one every 500 ticks."
+claim = "Slot 12: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=13, Buy=?."
@@ -231,7 +231,7 @@ note = "Wiki StoreLine: Stock=10, Sell=13, Buy=?."
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 13: Bucket (obj:bucket_empty), base stock 0, restocks one every 100 ticks."
+claim = "Slot 13: Bucket (obj:bucket_empty): base stock, cache 0 vs wiki 30."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -244,7 +244,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 14: Bowl (obj:bowl_empty), base stock 0, restocks one every 100 ticks."
+claim = "Slot 14: Bowl (obj:bowl_empty): base stock, cache 0 vs wiki 10."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -257,7 +257,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 15: Jug (obj:jug_empty), base stock 0, restocks one every 100 ticks."
+claim = "Slot 15: Jug (obj:jug_empty): base stock, cache 0 vs wiki 10."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -270,7 +270,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-shantay_pass"
 section = "stock"
-claim = "Slot 16: Shantay pass (obj:shantay_pass), base stock 500, restocks one every 1 ticks."
+claim = "Slot 16: Shantay pass (obj:shantay_pass): base stock, cache 500 vs wiki 300."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "conflict"
 [[facts.alternatives]]
@@ -283,7 +283,7 @@ sources = ["wiki-shantaypassshop-553110"]
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 17: Rope (obj:rope), base stock 100, restocks one every 100 ticks."
+claim = "Slot 17: Rope (obj:rope), base stock 100; the cache stock line's third field is 100."
 sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
 status = "settled"
 note = "Wiki StoreLine: Stock=100, Sell=18, Buy=?."

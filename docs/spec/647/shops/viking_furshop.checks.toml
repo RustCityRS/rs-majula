@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237: the update 'came out on 2 September 2009 and is the current system for trading with shops called personalised shops'. Cache inv:viking_furshop (all.inv:2772-2791) has scope=temp, restock=yes and does not itself state per-player stock; the wiki carries the claim. Revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_fur_monger-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:viking_fur_monger (all.npc:44742-44748): op1=Talk-to, op3=Trade; param owned_shop=viking_furshop (all.npc:44777). wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking...'. Caveat: the wiki line is a general statement about merchants ('A shop is often accessed via a merchant'), and the cache gives only the op label, not the dialogue text. Read as supporting the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "viking_fur_monger-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:viking_fur_monger, content/647/scripts/_unpack/all.npc:44742-44748: [viking_fur_monger] has op1=Talk-to and op3=Trade. KB Controls - Shops, wayback 2011-01-04 (web.archive.org/web/20110104001321), full text line 39: players using a multiple button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18), wiki-553252.txt line 4: players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All three sources are dated on or before the 2011-05-23 build date or are cache data. The KB line is qualified to multi-button mice, and the claim does not contradict that."
+checked = "2026-12-07"
+by = "haiku-5.5"

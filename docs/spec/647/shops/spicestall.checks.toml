@@ -1,0 +1,58 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:spicestall line 'scope=temp' does not itself state per-player stock; the wiki supplies that part."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spice_merchant-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:spice_merchant (all.npc:19143): 'op1=Talk-to', with 'cursor1=1,cursor_talkto' (all.npc:19172). wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-spicespot"
+claim_hash = "c9e11014a6"
+result = "unresolved"
+detail = "cache inv:spicestall (content/647/scripts/_unpack/all.inv:1474) has stock1=spicespot,1,100, so base stock 1. wiki Ardougne Spice Stall revid 519400 (2011-04-20, before build) has StoreLine Name=Spice Stock=10 (wiki-519400.txt line 23), so base stock 10. Only these two sources exist for this slot and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-knife"
+claim_hash = "f30e099189"
+result = "ok"
+detail = "cache inv:spicestall (all.inv:1475) has stock2=knife,10,100: base stock 10, third field 100. wiki revid 519400 (2011-04-20) has StoreLine Name=Knife Stock=10 (wiki-519400.txt line 24)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-garlic"
+claim_hash = "d5020c7a4d"
+result = "ok"
+detail = "cache inv:spicestall (all.inv:1476) has stock3=garlic,10,100: base stock 10, third field 100. wiki revid 519400 (2011-04-20) has StoreLine Name=Garlic Stock=10 (wiki-519400.txt line 25)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "73b1b730ad"
+result = "ok"
+detail = "wiki Ardougne Spice Stall revid 519400 (2011-04-20, before build date), infobox: name = Ardougne Spice Stall (line 2); members = Yes (line 6); location = East Ardougne (line 7); owner = Spice seller (line 8); general = No (line 9); special = Spice (line 10). Single source: this result covers only the claim as sourced, not the toml's separate needs-a-second-source status."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "spice_merchant-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\", which says the claim directly. Wiki Shop revid 553252 (2011-04-18): players \"can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu\". This is looser (no 'Trade' label, no 'straight to the shop screen') but does not contradict it. Cache npc:spice_merchant (content/647/scripts/_unpack/all.npc:19139-19144): op3=Trade, so the option exists. The cache does not show that it opens the shop; the handler [opnpc3,_shop_keeper] is our code and is not used as evidence. All sources are dated before the build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"

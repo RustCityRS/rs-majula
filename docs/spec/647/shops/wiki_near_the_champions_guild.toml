@@ -28,10 +28,17 @@ id = "cache-npc-gnomecopter_merchant"
 kind = "cache"
 ref = "npc:gnomecopter_merchant"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "beefybillssupplies-identity"
 section = "identity"
-claim = "Beefy Bill's Supplies: members=no, location Near the Champions' Guild, owner Beefy Bill, general=no, special ?."
+claim = "Infobox name 'Beefy Bill's Supplies': members=no, location Near the Champions' Guild, owner Beefy Bill, general=no, special ?."
 sources = ["wiki-beefybillssupplies-521371"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -155,8 +162,8 @@ sources = []
 id = "beefybillssupplies-gnomecopter_merchant-op3"
 element = "npc:gnomecopter_merchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-gnomecopter_merchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Beefy Bill's Supplies' names Beefy Bill as owner."
+sources = ["cache-npc-gnomecopter_merchant", "wiki-beefybillssupplies-521371", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,gnomecopter_merchant] or [opnpc3,_None] handler; no shop inv for Beefy Bill's Supplies"
 

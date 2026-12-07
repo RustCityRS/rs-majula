@@ -34,6 +34,13 @@ id = "cache-npc-wydin"
 kind = "cache"
 ref = "npc:wydin"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-wydinstore", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1485 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Wydin's Food Store', members=no, location Port Sarim, owner Wydin, general=no, special Food Store."
+claim = "2011 wiki infobox: name 'Wydin's Food Store', members=no, location Port Sarim, owner Wydin, general=no, special Food Store."
 sources = ["wiki-wydinsfoodstore-562173"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,84 +108,84 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-pot_flour"
 section = "stock"
-claim = "Slot 1: Pot of flour (obj:pot_flour), base stock 500, restocks one every 100 ticks."
+claim = "Slot 1: Pot of flour (obj:pot_flour), base stock 500; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_beef"
 section = "stock"
-claim = "Slot 2: Raw beef (obj:raw_beef), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Raw beef (obj:raw_beef), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-raw_chicken"
 section = "stock"
-claim = "Slot 3: Raw chicken (obj:raw_chicken), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Raw chicken (obj:raw_chicken), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-cabbage"
 section = "stock"
-claim = "Slot 4: Cabbage (obj:cabbage), base stock 10, restocks one every 100 ticks."
+claim = "Slot 4: Cabbage (obj:cabbage), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-banana"
 section = "stock"
-claim = "Slot 5: Banana (obj:banana), base stock 0, restocks one every 100 ticks."
+claim = "Slot 5: Banana (obj:banana), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-redberries"
 section = "stock"
-claim = "Slot 6: Redberries (obj:redberries), base stock 0, restocks one every 100 ticks."
+claim = "Slot 6: Redberries (obj:redberries), base stock 0; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-bread"
 section = "stock"
-claim = "Slot 7: Bread (obj:bread), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Bread (obj:bread), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 8: Chocolate bar (obj:chocolate_bar), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Chocolate bar (obj:chocolate_bar), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-cheese"
 section = "stock"
-claim = "Slot 9: Cheese (obj:cheese), base stock 10, restocks one every 100 ticks."
+claim = "Slot 9: Cheese (obj:cheese), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-tomato"
 section = "stock"
-claim = "Slot 10: Tomato (obj:tomato), base stock 10, restocks one every 100 ticks."
+claim = "Slot 10: Tomato (obj:tomato), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-potato"
 section = "stock"
-claim = "Slot 11: Potato (obj:potato), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Potato (obj:potato), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
 [[facts]]
 id = "stock-garlic"
 section = "stock"
-claim = "Slot 12: Garlic (obj:garlic), base stock 10, restocks one every 100 ticks."
+claim = "Slot 12: Garlic (obj:garlic), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 
@@ -197,8 +204,8 @@ sources = []
 id = "wydin-op3"
 element = "npc:wydin"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-wydin", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-wydin", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

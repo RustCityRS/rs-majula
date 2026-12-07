@@ -1,0 +1,35 @@
+[[checks]]
+fact = "members-conflict"
+claim_hash = "fd33bae1e5"
+result = "alt-2"
+detail = "wiki-dommikscraftingstore-528741 (revid 528741, 2011-04-20, before build 2011-05-23): infobox line 8 says '| members= No', but its own stock table marks Sickle mould(m), Bolt mould(m) and Bracelet mould(m) (lines 55, 63, 67). cache inv:craftingshop2 (content/647/scripts/_unpack/all.inv:671, 673, 674) lists sickle_mould, xbows_silver_bolt_mould, jewl_bracelet_mould. The cache obj definitions mark all three members=yes (all.obj:51376, 155850, 183649), which settles the item-level claim beyond the wiki infobox. The shop-level members=no (alt-1) rests on the wiki infobox alone; no other source states a shop-level flag."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18, before build): line 7 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:craftingshop2 (all.inv:657) has scope=temp; the per-player meaning comes from the wiki line, not the cache line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dommik-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:dommik (all.npc:18116) op1=Talk-to. wiki-shop-553252 (revid 553252, 2011-04-18, before build), line 4: players 'can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "7e440a964d"
+result = "ok"
+detail = "wiki Dommik's Crafting Store revid 528741 (2011-04-20) infobox: line 4 name= Dommik's Crafting Store; line 8 members= No; line 9 location= Al Kharid; line 10 owner= Dommik; line 11 general= No; line 12 special= Crafting items. All six fields match the claim. The spec's 'single' status is about needing a second source, not about this claim's accuracy."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+

@@ -48,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-runeplateshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:717 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +61,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Oziach's Body Armour Shop', members=no, location Edgeville, owner Oziach, general=no, special Armour."
+claim = "2011 wiki infobox: name 'Oziach's Body Armour Shop', members=no, location Edgeville, owner Oziach, general=no, special Armour."
 sources = ["wiki-oziachsbodyarmourshop-546322"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +101,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-rune_platebody"
 section = "stock"
-claim = "Slot 1: Rune platebody (obj:rune_platebody), base stock 10, restocks one every 500 ticks."
+claim = "Slot 1: Rune platebody (obj:rune_platebody), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-runeplateshop", "wiki-oziachsbodyarmourshop-546322"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=65000, Buy=."
@@ -109,7 +109,7 @@ note = "Wiki StoreLine: Stock=10, Sell=65000, Buy=."
 [[facts]]
 id = "stock-dragonhide_body"
 section = "stock"
-claim = "Slot 2: Green d'hide body (obj:dragonhide_body), base stock 10, restocks one every 500 ticks."
+claim = "Slot 2: Green d'hide body (obj:dragonhide_body), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-runeplateshop", "wiki-oziachsbodyarmourshop-546322"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=7800, Buy=."
@@ -128,11 +128,12 @@ note = "Handler [opnpc1,oziach] opens the shop."
 id = "oziach-op3"
 element = "npc:oziach"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-oziach", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl = "content/647/scripts/areas/area_edgeville/scripts/oziach.rs2:36"
-note = "Handler [opnpc3,oziach] opens the shop."
+note = "Handler [opnpc3,oziach] opens the shop. It checks conditions (if-branches) before opening the shop, so the generic 'Trade opens the shop' sources do not settle it."
+needs = "a 2011 recording or page showing what Oziach's Trade option did before and after the conditions in content/647/scripts/areas/area_edgeville/scripts/oziach.rs2:36"
+sources = []
 
 [[interactions]]
 id = "runeplateshop-value-stock"

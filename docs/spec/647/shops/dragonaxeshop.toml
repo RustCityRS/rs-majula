@@ -34,6 +34,13 @@ id = "cache-npc-helemos"
 kind = "cache"
 ref = "npc:helemos"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-dragonaxeshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:865 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Happy Heroes' H'Emporium', members=yes, location Second floor of the Heroes' Guild, owner Helemos, general=no, special Dragon."
+claim = "2011 wiki infobox: name 'Happy Heroes 'H'Emporium', members=yes, location Second floor of the Heroes' Guild, owner Helemos, general=no, special Dragon."
 sources = ["wiki-happyheroeshemporium-536548"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,14 +115,14 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-dragon_battleaxe"
 section = "stock"
-claim = "Slot 1: Dragon battleaxe (obj:dragon_battleaxe), base stock 2, restocks one every 500 ticks."
+claim = "Slot 1: Dragon battleaxe (obj:dragon_battleaxe), base stock 2; the cache stock line's third field is 500."
 sources = ["cache-inv-dragonaxeshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-dragon_mace"
 section = "stock"
-claim = "Slot 2: Dragon mace (obj:dragon_mace), base stock 2, restocks one every 500 ticks."
+claim = "Slot 2: Dragon mace (obj:dragon_mace), base stock 2; the cache stock line's third field is 500."
 sources = ["cache-inv-dragonaxeshop"]
 status = "settled"
 
@@ -132,8 +139,8 @@ impl_gap = "no [opnpc1,helemos] or [opnpc1,_shop_keeper] handler; the client sho
 id = "helemos-op3"
 element = "npc:helemos"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-helemos", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-helemos", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

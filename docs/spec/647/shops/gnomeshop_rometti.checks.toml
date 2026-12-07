@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:gnomeshop_rometti (all.inv:1707) has scope=temp, restock=yes, allstock=no, which is the per-player stock setup."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_rometti-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:gnome_rometti (all.npc:20290-20292) has op1=Talk-to. Wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "b61aea6e19"
+result = "ok"
+detail = "Wiki Fine Fashions revid 532214, dated 2011-01-18 (before build 2011-05-23). Full text infobox: name 'Fine Fashions'; '| members = Yes'; '| location = [[Grand Tree]]'; '| owner = [[Rometti]]'; '| general = No'; '| special = Sells clothes'. Line 13 also says the shop is owned by Rometti."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "gnome_rometti-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (Wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:gnome_rometti (content/647/scripts/_unpack/all.npc:20286-20289): op1=Talk-to, op3=Trade. Both dated sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

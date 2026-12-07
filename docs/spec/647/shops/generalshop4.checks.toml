@@ -1,0 +1,50 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:generalshop4 (content/647/scripts/_unpack/all.inv:357-363) has scope=temp, restock=yes, allstock=yes, which is the per-player temp inventory. Both the 2 September 2009 date and the per-player behaviour are stated in the listed sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalshopkeeper4-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:generalshopkeeper4 (all.npc:17436-17476) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The claim that talking starts the shopkeeper's dialogue which offers the shop matches the wiki line. The handler [opnpc1,generalshopkeeper4] at content/647/scripts/shop/scripts/generalshop.rs2:5 is a non-listed note, not needed for the verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalassistant4-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:generalassistant4 (all.npc:17479-17517) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Handler [opnpc1,generalassistant4] at content/647/scripts/shop/scripts/generalshop.rs2:6 is a non-listed note."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "aecfd6a396"
+result = "ok"
+detail = "wiki Falador General Store revid 531736, 2010-12-11 (full text): name = Falador General Store; members = No; location = Falador; owner = Shopkeeper; general = Yes; special = Nothing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "generalshopkeeper4-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache all.npc line 17436-17441: [generalshopkeeper4] has op3=Trade, which confirms the option exists on this NPC; the handler is not checked here. KB Controls - Shops (Wayback 2011-01-04, controls_shops): players 'using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. The KB qualifies this to multi-button mice; the claim does not. Wiki Shop (revid 553252, 2011-04-18): merchants can 'usually' be traded with directly by right-clicking and selecting the appropriate option from the context menu, which is weaker than the claim and supports it only in general terms."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "generalassistant4-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache all.npc line 17479-17484: [generalassistant4] has op3=Trade, which confirms the option exists on this NPC; the handler is not checked here. KB Controls - Shops (Wayback 2011-01-04, controls_shops): players 'using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. The KB qualifies this to multi-button mice; the claim does not. Wiki Shop (revid 553252, 2011-04-18): merchants can 'usually' be traded with directly by right-clicking and selecting the appropriate option from the context menu, which is weaker than the claim and supports it only in general terms."
+checked = "2026-12-07"
+by = "haiku-5.5"

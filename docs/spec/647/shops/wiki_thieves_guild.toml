@@ -28,10 +28,17 @@ id = "cache-npc-thigui_shopkeeper"
 kind = "cache"
 ref = "npc:thigui_shopkeeper"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "dodgydereksdirtydeals-identity"
 section = "identity"
-claim = "Dodgy Derek's Dirty Deals: members=yes, location Thieves' Guild, owner Dodgy Derek, general=yes, special Thieving items."
+claim = "Infobox name 'Dodgy Derek's Dirty Deals': members=yes, location Thieves' Guild, owner Dodgy Derek, general=yes, special Thieving items."
 sources = ["wiki-dodgydereksdirtydeals-528724"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "dodgydereksdirtydeals-thigui_shopkeeper-op4"
 element = "npc:thigui_shopkeeper"
 action = "op4 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-thigui_shopkeeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Dodgy Derek's Dirty Deals' names Dodgy Derek as owner."
+sources = ["cache-npc-thigui_shopkeeper", "wiki-dodgydereksdirtydeals-528724", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc4,thigui_shopkeeper] or [opnpc4,_None] handler; no shop inv for Dodgy Derek's Dirty Deals"
 

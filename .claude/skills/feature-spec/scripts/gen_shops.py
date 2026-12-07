@@ -260,14 +260,16 @@ def wiki_universe():
             if f.get("name"):
                 stock.append(f)
         owners = []
-        for chunk in re.split(r"<br\s*/?>|,|;|\band\b|/|\n", info.get("owner", "")):
-            m = re.search(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", chunk)
-            name = (m.group(1) if m else chunk).strip()
-            name = re.sub(r"<[^>]+>|\{\{[^}]*\}\}|'''?", "", name).strip()
+        owner_raw = next((v for k2, v in info.items() if k2.lower().startswith("owner")), "")
+        links = re.findall(r"\[\[([^|\]]*)(?:\|[^\]]*)?\]\]", owner_raw)
+        for chunk in (links or re.split(r"<br\s*/?>|,|;|/|\n", owner_raw)):
+            name = re.sub(r"<[^>]+>|\{\{[^}]*\}\}|'''?", "", chunk).strip()
             if name and name.lower() not in ("none", "n/a", "various", "unknown"):
                 owners.append(name)
+        owner_text = gs.strip_wiki(re.sub(r"<br\s*/?>", ", ", owner_raw)).strip() or "(no owner field)"
+        iname = gs.strip_wiki(info.get("name", "")).strip() or ptitle
         loc = gs.strip_wiki(info.get("location", "")) or "unknown"
-        shops[ptitle] = dict(title=ptitle, revid=revid, date=date, text=text, info=info, stock=stock, owners=owners,
+        shops[ptitle] = dict(title=ptitle, revid=revid, date=date, text=text, info=info, stock=stock, owners=owners, owner_text=owner_text, iname=iname,
                              location=loc, members=info.get("members", "").strip().lower(),
                              general=info.get("general", "").strip().lower())
     return shops
@@ -284,7 +286,7 @@ def wiki_shop_source(sw):
 
 
 def currency_in(text):
-    low = text.lower()
+    low = re.sub(r"\{\{\s*StoreLine[^{}]*\}\}", "", text).lower()
     return sorted({v for k, v in CURRENCY_WORDS.items() if k in low})
 
 
@@ -312,7 +314,7 @@ def match_wiki(invs, openers, comments, wshops, objname):
         for k in invs:
             score = 0.0
             if wnames & {n for n in inv_names[k] if n}:
-                score += 4
+                score += 10 if len(wnames) == 1 else 4  # a one-owner page naming the shopkeeper beats a chain of stalls listing many owners
             if norm(t) and norm(t) in comment_text[k]:
                 score += 4
             if witems and inv_items[k]:
@@ -438,12 +440,12 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
             f"restock={b.get('restock')}, scope={b.get('scope')}.", [s_inv], "settled", note=f"cache: {cache_inv_ref}")
     sw.fact("personalised", "identity", "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock "
             "(since 2 September 2009).", [s_inv, sh_src], "settled",
-            note=f"scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev {shop_page[1]}: \"Every store's stock is unique to each player.\"")
+            note=f"cache {cache_inv_ref} block: scope={b.get('scope')}. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev {shop_page[1]}: \"Every store's stock is unique to each player.\"")
     sw.fact("currency", "identity", "Currency: coins.", [s_inv], "single" if False else "settled",
             note=f"Ours: %shop_currency = coins ({SHOP_RS2}:{L['currency']}); no shop here pays in another currency.")
     if w:
         loc, owners = w["location"], ", ".join(w["owners"]) or "unknown"
-        sw.fact("wiki-identity", "identity", f"2011 wiki: '{w['title']}', members={w['members'] or '?'}, location {loc}, owner {owners}, "
+        sw.fact("wiki-identity", "identity", f"2011 wiki infobox: {'name' if w['info'].get('name') else 'no name field; page title'} '{w['iname']}', members={w['members'] or '?'}, location {loc}, owner {w['owner_text']}, "
                 f"general={w['general'] or '?'}, special {gs.strip_wiki(w['info'].get('special', '')) or '?'}.", [wsrc], "single",
                 needs="a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)")
         if w["general"] in ("yes", "no") and (w["general"] == "yes") != general:
@@ -455,7 +457,7 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
                     alternatives=[dict(claim=f"members = {w['members']}", sources=[wsrc]), dict(claim=f"stock lists members' items: {', '.join(members_stock[:8])}", sources=[s_inv])])
         cur = currency_in(w["text"])
         if cur:
-            sw.fact("wiki-currency", "identity", f"The wiki page mentions {', '.join(cur)}: the shop may not take coins.", [wsrc], "single",
+            sw.fact("wiki-currency", "identity", f"The wiki page text names {', '.join(cur)}.", [wsrc], "single",
                     note=f"IMPL GAP: our shop takes coins only ({SHOP_RS2}:{L['currency']}).", needs="the page's own wording (Haiku check)")
     else:
         sw.fact("wiki-identity", "identity", "No page in the 2011 wiki mirror's shop list matched this inv by owner, title or stock.", [], "unknown",
@@ -487,9 +489,13 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
             if hk and opens:
                 members_branch |= S.branches_on_members(*hk)
             is_trade = v.lower() == "trade"
-            if is_trade:
-                outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-                srcs, status = [s_npc, sh_src], "settled"
+            gated = bool(hk and hk[1] == npc_key and any(re.match(r"\s*if\s*\(", l) for l in S.body(*hk)[1][1:]))
+            if is_trade and gated:
+                # The generic sources say Trade opens the shop; they say nothing about this npc's own conditions.
+                outcome, srcs, status = "unknown", [], "unknown"
+            elif is_trade:
+                outcome = TRADE_OUTCOME
+                srcs, status = [s_npc, kb_src(sw), sh_src], "settled"
             elif v.lower() == "talk-to":
                 outcome = ("Starts the shopkeeper's dialogue, which offers the shop (wiki 'Shop': players 'can left-click to talk to the character and ask to buy/sell items')."
                            if opens or not hk else "Starts the shopkeeper's dialogue.")
@@ -504,6 +510,9 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
                 kw["impl_gap"] = f"no [{trig},{npc_key}] or [{trig},_{cat}] handler" + ("; the client shows the op, the default handler runs" if True else "")
             if status == "unknown":
                 kw["needs"] = "a 2011 recording or page showing what this op did"
+            if is_trade and gated:
+                kw["note"] += " It checks conditions (if-branches) before opening the shop, so the generic 'Trade opens the shop' sources do not settle it."
+                kw["needs"] = f"a 2011 recording or page showing what {nname}'s Trade option did before and after the conditions in {href}"
             if is_trade and not opens and hk:
                 kw["note"] += " IMPL BUG: the Trade op's handler never opens a shop."
             sw.interaction(f"{npc_key}-op{n}", f"npc:{npc_key}", f"op{n} {v}", outcome, srcs, status, **kw)
@@ -520,8 +529,8 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
         names = {norm(npc[k].get("name", "")) for k in keepers}
         for o in w["owners"]:
             if norm(o) not in names and not any(norm(o) in n or n in norm(o) for n in names if n):
-                sw.fact(f"owner-{norm(o)[:30]}", "npcs", f"The 2011 wiki names '{o}' as owner; no shopkeeper of this inv has that name ({', '.join(npc[k].get('name', k) for k in keepers)}).",
-                        [wsrc], "single", note="IMPL GAP: a 2011 shopkeeper may be missing.", needs="the npc in the cache by name, or a recording")
+                sw.fact(f"owner-{norm(o)[:30]}", "npcs", f"The 2011 wiki names '{o}' as owner. The cache shopkeeper(s) of this inv are named: {', '.join(npc[k].get('name', k) for k in keepers)}.",
+                        [wsrc] + [sw.source(f"cache-npc-{k}", "cache", ref=f"npc:{k}") for k in keepers], "settled", note="IMPL GAP: a 2011 shopkeeper may be missing.", needs="the npc in the cache by name, or a recording")
 
     # --- price rules
     prm = {}
@@ -542,19 +551,26 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
 
     # --- stock
     wstock = {norm(s["name"]): s for s in w["stock"]} if w else {}
+    walias = {}  # "Cape (red)" -> "red cape" and "cape"; "Priest gown (bottom)" -> "priest gown"
+    for k2, s2 in wstock.items():
+        m2 = re.fullmatch(r"(.*?)\s*\(([^()]*)\)\s*", s2["name"])
+        if m2:
+            walias.setdefault(norm(f"{m2.group(2)} {m2.group(1)}"), []).append(k2)
+            walias.setdefault(norm(m2.group(1)), []).append(k2)
     seen = set()
     for n, o, cnt, rate in stock:
         nm = objname(o)
-        ws = wstock.get(norm(nm))
+        key2 = norm(nm) if norm(nm) in wstock else next((a for a in walias.get(norm(nm), []) if a not in seen), None)
+        ws = wstock.get(key2) if key2 else None
         srcs = [s_inv]
-        claim = f"Slot {n}: {nm} (obj:{o}), base stock {cnt}, restocks one every {rate} ticks."
+        claim = f"Slot {n}: {nm} (obj:{o}), base stock {cnt}; the cache stock line's third field is {rate}."
         if ws:
-            seen.add(norm(nm))
+            seen.add(key2)
             srcs.append(wsrc)
             wc = re.sub(r"[^0-9]", "", ws.get("stock", ""))
             cost = obj[o].get("cost") if o in obj else None
             if wc and int(wc) != cnt:
-                sw.fact(f"stock-{o}", "stock", claim, srcs, "conflict",
+                sw.fact(f"stock-{o}", "stock", f"Slot {n}: {nm} (obj:{o}): base stock, cache {cnt} vs wiki {wc}.", srcs, "conflict",
                         alternatives=[dict(claim=f"{nm}: base stock {cnt}", sources=[s_inv]), dict(claim=f"{nm}: base stock {wc}", sources=[wsrc])])
             else:
                 note = f"Wiki StoreLine: Stock={ws.get('stock', '?')}, Sell={ws.get('sell', '?')}, Buy={ws.get('buy', '?')}."
@@ -603,8 +619,10 @@ def build_wiki_only(towns, wshops, matched_titles, S):
             members = {"yes": True, "no": False}.get(w["members"])
             any_members |= bool(members)
             owners = ", ".join(w["owners"]) or "unknown"
-            sw.fact(f"{p}-identity", "identity", f"{t}: members={w['members'] or '?'}, location {w['location']}, owner {owners}, general={w['general'] or '?'}, "
-                    f"special {gs.strip_wiki(w['info'].get('special', '')) or '?'}.", [wsrc], "single",
+            selfc = WIKI_SELF_CONFLICTS.get(t)
+            sw.fact(f"{p}-identity", "identity", f"{'Infobox name' if w['info'].get('name') else 'Page title (infobox has no name field)'} '{w['iname']}': members={w['members'] or '?'}, location {w['location']}, owner {w['owner_text']}, "
+                    f"general={w['general'] or '?'}, special {gs.strip_wiki(w['info'].get('special', '')) or '?'}.", [wsrc], "conflict" if selfc else "single",
+                    **(dict(alternatives=[dict(claim=a, sources=[wsrc]) for a in selfc]) if selfc else {}),
                     note="IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper).", needs="a second dated source (RuneHQ via Wayback, a 2011 recording)")
             cur = currency_in(w["text"])
             if cur:
@@ -618,6 +636,7 @@ def build_wiki_only(towns, wshops, matched_titles, S):
             keepers = []
             for o in w["owners"]:
                 keepers += [k for k in by_name.get(norm(o), [])]
+            traders = [k for k in keepers if any(v.lower() == "trade" for v in npc[k].ops().values())]
             for k in keepers:
                 b = npc[k]
                 s_npc = sw.source(f"cache-npc-{k}", "cache", ref=f"npc:{k}")
@@ -625,13 +644,17 @@ def build_wiki_only(towns, wshops, matched_titles, S):
                     hk, href = npc_handler(S, k, b.get("category"), n)
                     kw = {"impl": href} if hk else {"impl_gap": f"no [opnpc{n},{k}] or [opnpc{n},_{b.get('category')}] handler; no shop inv for {t}" if v.lower() == "trade"
                                                       else f"no [opnpc{n},{k}] handler"}
-                    if v.lower() == "trade":
-                        sw.interaction(f"{p}-{k}-op{n}", f"npc:{k}", f"op{n} Trade", "Opens the shop window.", [s_npc, sh_src], "settled", **kw)
+                    if v.lower() == "trade" and len(traders) > 1:
+                        sw.interaction(f"{p}-{k}-op{n}", f"npc:{k}", f"op{n} Trade", "unknown", [], "unknown", **kw,
+                                       note=f"The 2011 page '{t}' names owner '{b.get('name', k)}', and {len(traders)} cache npcs with a Trade option share that name: {', '.join(traders)}.",
+                                       needs=f"a 2011 source saying which of {', '.join(traders)} runs '{t}'")
+                    elif v.lower() == "trade":
+                        sw.interaction(f"{p}-{k}-op{n}", f"npc:{k}", f"op{n} Trade", TRADE_OUTCOME + f" The 2011 page '{t}' names {b.get('name', k)} as owner.", [s_npc, wsrc, kb_src(sw), sh_src], "settled", **kw)
                     else:
                         sw.interaction(f"{p}-{k}-op{n}", f"npc:{k}", f"op{n} {v}", "unknown", [], "unknown", **kw, needs="a 2011 recording or page")
             if not keepers:
-                sw.interaction(f"{p}-trade", f"npc:{norm(owners)[:30] or 'shopkeeper'}", "op Trade / Talk-to the shopkeeper", "Opens the shop window.", [wsrc], "single",
-                               impl_gap="no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache", needs="a second dated source")
+                sw.interaction(f"{p}-trade", f"npc:{norm(owners)[:30] or 'shopkeeper'}", "op Trade / Talk-to the shopkeeper", "unknown", [], "unknown",
+                               impl_gap="no inv / no shopkeeper: the 2011 shopkeeper is not an npc in the cache", needs="a 2011 source saying how a player opens this shop (npc, stall or object)")
             sw.interaction(f"{p}-buy", "if:shop_template:main", "Buy 1/5/10/50/500", "unknown", [], "unknown", impl_gap="no inv / no shopkeeper")
             sw.interaction(f"{p}-sell", "if:shop_template_side:inventory_layer", "Sell 1/5/10/50", "unknown", [], "unknown", impl_gap="no inv / no shopkeeper")
         sw.feature["members"] = any_members
@@ -656,9 +679,28 @@ def build_unlinked(S, covered, wiki_owner_npcs):
                 continue
             kw = {"impl": href, "note": f"Handler [{hk[0]},{hk[1]}] does not call ~openshop."} if hk else \
                 {"impl_gap": f"no [opnpc{n},{k}] or [opnpc{n},_{b.get('category')}] handler; the Trade op has no shop behind it"}
-            sw.interaction(f"{k}-op{n}", f"npc:{k}", f"op{n} Trade", "Opens a shop window (the op is named Trade in the cache).", [s_npc, sh_src], "settled", **kw)
+            sw.interaction(f"{k}-op{n}", f"npc:{k}", f"op{n} Trade", "unknown", [], "unknown",
+                           needs=f"a 2011 source on what {b.get('name', k)}'s Trade op does (no shop inv is linked to this npc)", **kw)
             n_total += 1
     return sw, n_total
+
+
+WIKI_SELF_CONFLICTS = {
+    "The Milk Shop": ["infobox: location North of Port Sarim",
+                      "same revision's prose: 'located in farm south of Falador and also in Lumbridge'"],
+}
+
+KB_SHOPS = dict(ref="RuneScape Knowledge Base: Controls - Shops", date="2011-01-04",
+                url="https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops")
+
+
+def kb_src(sw):
+    return sw.source("kb-controls-shops", "wayback", **KB_SHOPS)
+
+
+TRADE_OUTCOME = ("The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose "
+                 "the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade "
+                 "with the merchant directly by right-clicking and selecting the appropriate option from the context menu').")
 
 
 def review_lines(invs, comments, wmatch):

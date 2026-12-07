@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:royal_clotheshop_owner"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-miscellaniangeneralstore-543312"
 kind = "wiki"
 ref = "Miscellanian General Store, revid 543312"
@@ -43,7 +50,7 @@ ref = "npc:royal_generalstore_owner"
 [[facts]]
 id = "miscellanianclothesshop-identity"
 section = "identity"
-claim = "Miscellanian Clothes Shop: members=yes, location Miscellania & Etceteria Dungeon, owner Halla, general=no, special Clothes."
+claim = "Infobox name 'Miscellanian Clothes Shop': members=yes, location Miscellania & Etceteria Dungeon, owner Halla, general=no, special Clothes."
 sources = ["wiki-miscellanianclothesshop-543310"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -60,7 +67,7 @@ sources = []
 [[facts]]
 id = "miscellaniangeneralstore-identity"
 section = "identity"
-claim = "Miscellanian General Store: members=yes, location Miscellania & Etceteria Dungeon, owner Finn, general=yes, special No."
+claim = "Infobox name 'Miscellanian General Store': members=yes, location Miscellania & Etceteria Dungeon, owner Finn, general=yes, special No."
 sources = ["wiki-miscellaniangeneralstore-543312"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -108,8 +115,8 @@ sources = []
 id = "miscellanianclothesshop-royal_clotheshop_owner-op3"
 element = "npc:royal_clotheshop_owner"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-royal_clotheshop_owner", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Miscellanian Clothes Shop' names Halla as owner."
+sources = ["cache-npc-royal_clotheshop_owner", "wiki-miscellanianclothesshop-543310", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,royal_clotheshop_owner] or [opnpc3,_None] handler; no shop inv for Miscellanian Clothes Shop"
 
@@ -147,8 +154,8 @@ sources = []
 id = "miscellaniangeneralstore-royal_generalstore_owner-op3"
 element = "npc:royal_generalstore_owner"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-royal_generalstore_owner", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Miscellanian General Store' names Finn as owner."
+sources = ["cache-npc-royal_generalstore_owner", "wiki-miscellaniangeneralstore-543312", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,royal_generalstore_owner] or [opnpc3,_None] handler; no shop inv for Miscellanian General Store"
 

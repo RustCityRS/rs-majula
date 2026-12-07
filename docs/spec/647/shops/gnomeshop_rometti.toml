@@ -34,6 +34,13 @@ id = "cache-npc-gnome_rometti"
 kind = "cache"
 ref = "npc:gnome_rometti"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-gnomeshop_rometti", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1707 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Fine Fashions', members=yes, location Grand Tree, owner Rometti, general=no, special Sells clothes."
+claim = "2011 wiki infobox: name 'Fine Fashions', members=yes, location Grand Tree, owner Rometti, general=no, special Sells clothes."
 sources = ["wiki-finefashions-532214"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,140 +115,140 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-gnome_robebottoms_pink"
 section = "stock"
-claim = "Slot 1: Pink robe bottoms (obj:gnome_robebottoms_pink), base stock 5, restocks one every 200 ticks."
+claim = "Slot 1: Pink robe bottoms (obj:gnome_robebottoms_pink), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robebottoms_green"
 section = "stock"
-claim = "Slot 2: Green robe bottoms (obj:gnome_robebottoms_green), base stock 5, restocks one every 200 ticks."
+claim = "Slot 2: Green robe bottoms (obj:gnome_robebottoms_green), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robebottoms_blue"
 section = "stock"
-claim = "Slot 3: Blue robe bottoms (obj:gnome_robebottoms_blue), base stock 5, restocks one every 200 ticks."
+claim = "Slot 3: Blue robe bottoms (obj:gnome_robebottoms_blue), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robebottoms_cream"
 section = "stock"
-claim = "Slot 4: Cream robe bottoms (obj:gnome_robebottoms_cream), base stock 5, restocks one every 200 ticks."
+claim = "Slot 4: Cream robe bottoms (obj:gnome_robebottoms_cream), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robebottoms_turquoise"
 section = "stock"
-claim = "Slot 5: Turquoise robe bottoms (obj:gnome_robebottoms_turquoise), base stock 5, restocks one every 200 ticks."
+claim = "Slot 5: Turquoise robe bottoms (obj:gnome_robebottoms_turquoise), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_hat_pink"
 section = "stock"
-claim = "Slot 6: Pink hat (obj:gnome_hat_pink), base stock 5, restocks one every 200 ticks."
+claim = "Slot 6: Pink hat (obj:gnome_hat_pink), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_hat_green"
 section = "stock"
-claim = "Slot 7: Green hat (obj:gnome_hat_green), base stock 5, restocks one every 200 ticks."
+claim = "Slot 7: Green hat (obj:gnome_hat_green), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_hat_blue"
 section = "stock"
-claim = "Slot 8: Blue hat (obj:gnome_hat_blue), base stock 5, restocks one every 200 ticks."
+claim = "Slot 8: Blue hat (obj:gnome_hat_blue), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_hat_cream"
 section = "stock"
-claim = "Slot 9: Cream hat (obj:gnome_hat_cream), base stock 5, restocks one every 200 ticks."
+claim = "Slot 9: Cream hat (obj:gnome_hat_cream), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_hat_turquoise"
 section = "stock"
-claim = "Slot 10: Turquoise hat (obj:gnome_hat_turquoise), base stock 5, restocks one every 200 ticks."
+claim = "Slot 10: Turquoise hat (obj:gnome_hat_turquoise), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robetop_pink"
 section = "stock"
-claim = "Slot 11: Pink robe top (obj:gnome_robetop_pink), base stock 5, restocks one every 200 ticks."
+claim = "Slot 11: Pink robe top (obj:gnome_robetop_pink), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robetop_green"
 section = "stock"
-claim = "Slot 12: Green robe top (obj:gnome_robetop_green), base stock 5, restocks one every 200 ticks."
+claim = "Slot 12: Green robe top (obj:gnome_robetop_green), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robetop_blue"
 section = "stock"
-claim = "Slot 13: Blue robe top (obj:gnome_robetop_blue), base stock 5, restocks one every 200 ticks."
+claim = "Slot 13: Blue robe top (obj:gnome_robetop_blue), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robetop_cream"
 section = "stock"
-claim = "Slot 14: Cream robe top (obj:gnome_robetop_cream), base stock 5, restocks one every 200 ticks."
+claim = "Slot 14: Cream robe top (obj:gnome_robetop_cream), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_robetop_turquoise"
 section = "stock"
-claim = "Slot 15: Turquoise robe top (obj:gnome_robetop_turquoise), base stock 5, restocks one every 200 ticks."
+claim = "Slot 15: Turquoise robe top (obj:gnome_robetop_turquoise), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_boots_pink"
 section = "stock"
-claim = "Slot 16: Pink boots (obj:gnome_boots_pink), base stock 5, restocks one every 200 ticks."
+claim = "Slot 16: Pink boots (obj:gnome_boots_pink), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_boots_green"
 section = "stock"
-claim = "Slot 17: Green boots (obj:gnome_boots_green), base stock 5, restocks one every 200 ticks."
+claim = "Slot 17: Green boots (obj:gnome_boots_green), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_boots_blue"
 section = "stock"
-claim = "Slot 18: Blue boots (obj:gnome_boots_blue), base stock 5, restocks one every 200 ticks."
+claim = "Slot 18: Blue boots (obj:gnome_boots_blue), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_boots_cream"
 section = "stock"
-claim = "Slot 19: Cream boots (obj:gnome_boots_cream), base stock 5, restocks one every 200 ticks."
+claim = "Slot 19: Cream boots (obj:gnome_boots_cream), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
 [[facts]]
 id = "stock-gnome_boots_turquoise"
 section = "stock"
-claim = "Slot 20: Turquoise boots (obj:gnome_boots_turquoise), base stock 5, restocks one every 200 ticks."
+claim = "Slot 20: Turquoise boots (obj:gnome_boots_turquoise), base stock 5; the cache stock line's third field is 200."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 
@@ -258,8 +265,8 @@ impl_gap = "no [opnpc1,gnome_rometti] or [opnpc1,_shop_keeper] handler; the clie
 id = "gnome_rometti-op3"
 element = "npc:gnome_rometti"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-gnome_rometti", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-gnome_rometti", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

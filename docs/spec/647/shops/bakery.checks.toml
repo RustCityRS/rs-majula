@@ -1,0 +1,65 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:bakery has scope=temp (all.inv:1047), which is consistent with a per-player copy but does not state it or the date; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "baker_merchant-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:baker_merchant content/647/scripts/_unpack/all.npc:19105 'op1=Talk-to'. wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki describes merchants generally and does not name op1 or map left-click to it; the cache lines shown do not contain the dialogue itself."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cake"
+claim_hash = "931e663e97"
+result = "unresolved"
+detail = "Cache inv:bakery stock2=cake,3,800 gives base stock 3 (content/647/scripts/_unpack/all.inv:1057). Wiki Ardougne Baker's Stall revid 519385 (2011-04-20, before build date) StoreLine line 27 gives Cake Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_slice"
+claim_hash = "dacf3d3302"
+result = "unresolved"
+detail = "Cache inv:bakery stock3=chocolate_slice,8,200 gives base stock 8 (all.inv:1058). Wiki Ardougne Baker's Stall revid 519385 (2011-04-20) StoreLine line 28 gives Chocolate slice Stock=10. The two cited sources disagree and no third cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bread"
+claim_hash = "fd9046e249"
+result = "ok"
+detail = "Cache inv:bakery stock1=bread,10,100 (all.inv:1056): base stock 10, third field 100. Wiki Ardougne Baker's Stall revid 519385 (2011-04-20) StoreLine line 26: Bread Stock=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_bar"
+claim_hash = "614d1287b5"
+result = "ok"
+detail = "Cache inv:bakery stock4=chocolate_bar,100,100 (all.inv:1059): base stock 100, third field 100. Wiki Ardougne Baker's Stall revid 519385 (2011-04-20) StoreLine line 29: Chocolate bar Stock=100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a74c5a0ccc"
+result = "ok"
+detail = "wiki Ardougne Baker's Stall revid 519385 (2011-04-20), infobox: line 2 name = Ardougne Bakery Stalls; line 6 members = Yes; line 7 location = [[East Ardougne]]; line 8 owner = [[Baker]]; line 9 general = No; line 10 special = Baked food. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "baker_merchant-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache-npc-baker_merchant (all.npc:19101-19106): [baker_merchant] has op3=Trade. kb-controls-shops (wayback 2011-01-04, 20110104001321): players with a multiple-button mouse 'can right-click and choose the Trade option to go straight to the shop screen'. wiki-shop-553252 (revid 553252, 2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. All three are dated before 2011-05-23. The handler [opnpc3,_shop_keeper] in shop.rs2:12 is 289 code, not cited as the source for the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

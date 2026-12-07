@@ -1,0 +1,17 @@
+[[checks]]
+fact = "qualityweaponsshop-identity"
+claim_hash = "a1b1604fd9"
+result = "ok"
+detail = "wiki-qualityweaponsshop-548745 (revid 548745, 2011-04-19) infobox, raw lines 2-10: name = Quality Weapons Shop; members = Yes; location = North-west corner of [[Keldagrim]]; owner = [[Santiri]]; general = No; special = Yes, [[weapon]]s. Body line 12 confirms 'located in north-western [[Keldagrim]], and is owned by [[Santiri]]'. Revid date 2011-04-19 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "qualityweaponsshop-dwarf_city_shop_weapons-op3"
+claim_hash = "18366989b4"
+result = "ok"
+detail = "Right-click Trade: wayback KB Controls - Shops (2011-01-04, wayback-20110104001321, line 39) says multiple-button mouse users 'can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18, line 4) says merchants can usually be traded with directly by right-clicking. Cache npc:dwarf_city_shop_weapons (content/647/scripts/_unpack/all.npc, block header line 64188) has op3=Trade (line 64196). Owner: wiki Quality Weapons Shop (revid 548745, 2011-04-19, lines 8 and 12) gives owner = Santiri; cache name=Santiri (line 64203). Both revids and the KB snapshot are dated before 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"

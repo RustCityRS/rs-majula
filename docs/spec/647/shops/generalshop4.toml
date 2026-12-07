@@ -35,6 +35,13 @@ kind = "cache"
 ref = "npc:generalshopkeeper4"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "cache-npc-generalassistant4"
 kind = "cache"
 ref = "npc:generalassistant4"
@@ -53,7 +60,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-generalshop4", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:357 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -66,7 +73,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Falador General Store', members=no, location Falador, owner Shopkeeper, general=yes, special Nothing."
+claim = "2011 wiki infobox: name 'Falador General Store', members=no, location Falador, owner Shopkeeper, general=yes, special Nothing."
 sources = ["wiki-faladorgeneralstore-531736"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -122,77 +129,77 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 1: Empty pot (obj:pot_empty), base stock 30, restocks one every 100 ticks."
+claim = "Slot 1: Empty pot (obj:pot_empty), base stock 30; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 2: Jug (obj:jug_empty), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Jug (obj:jug_empty), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-shears"
 section = "stock"
-claim = "Slot 3: Shears (obj:shears), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Shears (obj:shears), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 4: Bucket (obj:bucket_empty), base stock 30, restocks one every 100 ticks."
+claim = "Slot 4: Bucket (obj:bucket_empty), base stock 30; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 5: Bowl (obj:bowl_empty), base stock 10, restocks one every 100 ticks."
+claim = "Slot 5: Bowl (obj:bowl_empty), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-cake_tin"
 section = "stock"
-claim = "Slot 6: Cake tin (obj:cake_tin), base stock 10, restocks one every 100 ticks."
+claim = "Slot 6: Cake tin (obj:cake_tin), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 7: Tinderbox (obj:tinderbox), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Tinderbox (obj:tinderbox), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 8: Chisel (obj:chisel), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 9: Hammer (obj:hammer), base stock 10, restocks one every 100 ticks."
+claim = "Slot 9: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-newcomer_map"
 section = "stock"
-claim = "Slot 10: Newcomer map (obj:newcomer_map), base stock 10, restocks one every 100 ticks."
+claim = "Slot 10: Newcomer map (obj:newcomer_map), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
 [[facts]]
 id = "stock-sos_security_book"
 section = "stock"
-claim = "Slot 11: Security book (obj:sos_security_book), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Security book (obj:sos_security_book), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-generalshop4"]
 status = "settled"
 
@@ -210,8 +217,8 @@ note = "Handler [opnpc1,generalshopkeeper4] opens the shop."
 id = "generalshopkeeper4-op3"
 element = "npc:generalshopkeeper4"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-generalshopkeeper4", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-generalshopkeeper4", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."
@@ -230,8 +237,8 @@ note = "Handler [opnpc1,generalassistant4] opens the shop."
 id = "generalassistant4-op3"
 element = "npc:generalassistant4"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-generalassistant4", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-generalassistant4", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

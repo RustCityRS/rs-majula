@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:lighthouseshop (all.inv:2794-2799) has scope=temp, restock=yes, allstock=yes. Wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237: the system from 2 September 2009 is 'personalised shops'. The cache line alone does not define scope=temp; the wiki text supplies the meaning."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horror_lighthousekeeeper_well-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:horror_lighthousekeeeper_well (all.npc:45355-45357) has op1=Talk-to. Wiki 'Shop' revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The wiki line is a general statement about merchants, not this NPC. The NPC's dialogue script is not in the cited sources, so the 'offers the shop' part rests on the general wiki statement."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "horror_lighthousekeeeper_well-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (Wayback 2011-01-04, 20110104001321) says: players 'using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Cache npc:horror_lighthousekeeeper_well (content/647/scripts/_unpack/all.npc, line 45355 block) has op3=Trade, which confirms the option exists on this NPC. Wiki Shop (oldid 553252) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. The wiki dump has no timestamp, so its date is taken from the spec entry (2011-04-18), not checked. The claim rests on the KB and cache lines; the wiki line is consistent with it but hedged ('usually')."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv generalshop7 (content/647/scripts/_unpack/all.inv:697-701) has scope=temp. The wiki lines settle the per-player stock and the 2 September 2009 date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq2_kofi-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Cache npc vkq2_kofi (content/647/scripts/_unpack/all.npc:251455-251461) has op1=Talk-to. The wiki line supports a left-click talk that offers buying and selling. The handler opnpc1 is not in the cited sources and is not used for this verdict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "vkq2_kofi-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.npc:251455-251461 [vkq2_kofi] has op3=Trade, so the NPC's third option is Trade. KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): players with a multiple-button mouse can right-click and choose the 'Trade' option to go straight to the shop screen. Wiki Shop revid 553252 (2011-04-18): players can right-click the merchant and select the appropriate option from the context menu to trade directly. Both sources predate the 2011-05-23 build. Note: the handler [opnpc3,_shop_keeper] named in the check note was not found in content/647/scripts/_unpack (only an unrelated find_newmode=opnpc3 in all.hunt:72), so the link from op3 to the shop-opening script is not shown in the cache; the claim itself is supported by the two sources."
+checked = "2026-12-07"
+by = "haiku-5.5"

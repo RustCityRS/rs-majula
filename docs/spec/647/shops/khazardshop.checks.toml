@@ -1,0 +1,27 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:khazardshop (content/647/scripts/_unpack/all.inv:1164) has scope=temp, which gives each player their own copy. wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "khazard_shopkeeper-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:khazard_shopkeeper (all.npc:18527) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki sentence is a general description of shop merchants, not specific to this NPC; the NPC-specific link to the shop is the cache param owned_shop=khazardshop (all.npc:18551). Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "khazard_shopkeeper-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache npc:khazard_shopkeeper (content/647/scripts/_unpack/all.npc:18528-18533) has op3=Trade. KB Controls - Shops (wayback 2011-01-04 01:13:21, line 39): multi-button mouse users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18, line 4): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; this supports the right-click path but does not name 'Trade' or 'straight to the shop screen'. Both wiki revid and wayback dates are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

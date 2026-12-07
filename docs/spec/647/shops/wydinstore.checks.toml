@@ -1,0 +1,26 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), 'Personalised shops' section, line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This covers Wydin's store because the sentence applies to every store. cache inv:wydinstore (content/647/scripts/_unpack/all.inv:1485-1507) has scope=temp, which fits a per-player copy but does not state the rule or the date by itself. Wiki line 16 (inventories linked between shops of the same type) is about stock shared across shops, not across players, so it does not conflict."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "e18100ac25"
+result = "ok"
+detail = "wiki Wydin's Food Store revid 562173 (2011-04-21, before build), infobox lines 2-11: name = Wydin's Food Store; members = No; location = Port Sarim; owner = Wydin; general = No; special = Food Store. The lines shown (2, 8, 14) are consistent with the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wydin-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc lines 18609-18613 [wydin]: op3=Trade. Handler content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc opens the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"

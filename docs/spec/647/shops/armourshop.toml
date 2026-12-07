@@ -34,6 +34,13 @@ id = "cache-npc-horvik_the_armourer"
 kind = "cache"
 ref = "npc:horvik_the_armourer"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-armourshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:23 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Horvik's Armour Shop', members=no, location Varrock, owner Horvik, general=no, special Armour."
+claim = "2011 wiki infobox: name 'Horvik's Armour Shop', members=no, location Varrock, owner Horvik, general=no, special Armour."
 sources = ["wiki-horviksarmourshop-537357"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,7 +108,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_chainbody"
 section = "stock"
-claim = "Slot 1: Bronze chainbody (obj:bronze_chainbody), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: Bronze chainbody (obj:bronze_chainbody), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=60, Buy=36."
@@ -109,7 +116,7 @@ note = "Wiki StoreLine: Stock=10, Sell=60, Buy=36."
 [[facts]]
 id = "stock-iron_chainbody"
 section = "stock"
-claim = "Slot 2: Iron chainbody (obj:iron_chainbody), base stock 10, restocks one every 200 ticks."
+claim = "Slot 2: Iron chainbody (obj:iron_chainbody), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=210, Buy=126."
@@ -117,7 +124,7 @@ note = "Wiki StoreLine: Stock=10, Sell=210, Buy=126."
 [[facts]]
 id = "stock-bronze_med_helm"
 section = "stock"
-claim = "Slot 3: Bronze med helm (obj:bronze_med_helm), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Bronze med helm (obj:bronze_med_helm), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14."
@@ -125,7 +132,7 @@ note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14."
 [[facts]]
 id = "stock-iron_med_helm"
 section = "stock"
-claim = "Slot 4: Iron med helm (obj:iron_med_helm), base stock 10, restocks one every 100 ticks."
+claim = "Slot 4: Iron med helm (obj:iron_med_helm), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50."
@@ -133,7 +140,7 @@ note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50."
 [[facts]]
 id = "stock-bronze_platebody"
 section = "stock"
-claim = "Slot 5: Bronze platebody (obj:bronze_platebody), base stock 10, restocks one every 100 ticks."
+claim = "Slot 5: Bronze platebody (obj:bronze_platebody), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=160, Buy=96."
@@ -141,7 +148,7 @@ note = "Wiki StoreLine: Stock=10, Sell=160, Buy=96."
 [[facts]]
 id = "stock-iron_platebody"
 section = "stock"
-claim = "Slot 6: Iron platebody (obj:iron_platebody), base stock 10, restocks one every 200 ticks."
+claim = "Slot 6: Iron platebody (obj:iron_platebody), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=560, Buy=336."
@@ -149,7 +156,7 @@ note = "Wiki StoreLine: Stock=10, Sell=560, Buy=336."
 [[facts]]
 id = "stock-bronze_sq_shield"
 section = "stock"
-claim = "Slot 7: Bronze sq shield (obj:bronze_sq_shield), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Bronze sq shield (obj:bronze_sq_shield), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=48, Buy=29."
@@ -157,7 +164,7 @@ note = "Wiki StoreLine: Stock=10, Sell=48, Buy=29."
 [[facts]]
 id = "stock-iron_sq_shield"
 section = "stock"
-claim = "Slot 8: Iron sq shield (obj:iron_sq_shield), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Iron sq shield (obj:iron_sq_shield), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=168, Buy=100."
@@ -165,7 +172,7 @@ note = "Wiki StoreLine: Stock=10, Sell=168, Buy=100."
 [[facts]]
 id = "stock-bronze_platelegs"
 section = "stock"
-claim = "Slot 9: Bronze platelegs (obj:bronze_platelegs), base stock 10, restocks one every 100 ticks."
+claim = "Slot 9: Bronze platelegs (obj:bronze_platelegs), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
@@ -173,7 +180,7 @@ note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
 [[facts]]
 id = "stock-iron_platelegs"
 section = "stock"
-claim = "Slot 10: Iron platelegs (obj:iron_platelegs), base stock 10, restocks one every 100 ticks."
+claim = "Slot 10: Iron platelegs (obj:iron_platelegs), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
@@ -181,7 +188,7 @@ note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
 [[facts]]
 id = "stock-bronze_plateskirt"
 section = "stock"
-claim = "Slot 11: Bronze plateskirt (obj:bronze_plateskirt), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Bronze plateskirt (obj:bronze_plateskirt), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
@@ -189,7 +196,7 @@ note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
 [[facts]]
 id = "stock-iron_plateskirt"
 section = "stock"
-claim = "Slot 12: Iron plateskirt (obj:iron_plateskirt), base stock 10, restocks one every 100 ticks."
+claim = "Slot 12: Iron plateskirt (obj:iron_plateskirt), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
@@ -197,7 +204,7 @@ note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
 [[facts]]
 id = "stock-steel_platebody"
 section = "stock"
-claim = "Slot 13: Steel platebody (obj:steel_platebody), base stock 10, restocks one every 400 ticks."
+claim = "Slot 13: Steel platebody (obj:steel_platebody), base stock 10; the cache stock line's third field is 400."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2000, Buy=1200."
@@ -205,7 +212,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2000, Buy=1200."
 [[facts]]
 id = "stock-black_platebody"
 section = "stock"
-claim = "Slot 14: Black platebody (obj:black_platebody), base stock 10, restocks one every 3000 ticks."
+claim = "Slot 14: Black platebody (obj:black_platebody), base stock 10; the cache stock line's third field is 3000."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=3840, Buy=2304."
@@ -213,7 +220,7 @@ note = "Wiki StoreLine: Stock=10, Sell=3840, Buy=2304."
 [[facts]]
 id = "stock-mithril_platebody"
 section = "stock"
-claim = "Slot 15: Mithril platebody (obj:mithril_platebody), base stock 10, restocks one every 3000 ticks."
+claim = "Slot 15: Mithril platebody (obj:mithril_platebody), base stock 10; the cache stock line's third field is 3000."
 sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=5200, Buy=3120."
@@ -232,8 +239,8 @@ note = "Handler [opnpc1,horvik_the_armourer] opens the shop."
 id = "horvik_the_armourer-op3"
 element = "npc:horvik_the_armourer"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-horvik_the_armourer", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-horvik_the_armourer", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

@@ -1,0 +1,90 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), section 'Personalised shops', line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:runeshop (all.inv lines 97-101) only shows scope=temp, which does not state the personalisation itself; the wiki line is what settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-firerune"
+claim_hash = "6b14dbc0f2"
+result = "ok"
+detail = "cache inv:runeshop stock1=firerune,300,10 (base 300, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 25: Fire rune Stock=300 Sell=17 Buy=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-waterrune"
+claim_hash = "71c4a6f8bb"
+result = "ok"
+detail = "cache inv:runeshop stock2=waterrune,300,10 (base 300, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 26: Water rune Stock=300 Sell=17 Buy=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-airrune"
+claim_hash = "73eecd8b60"
+result = "ok"
+detail = "cache inv:runeshop stock3=airrune,300,10 (base 300, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 27: Air rune Stock = 300 Sell = 17 Buy = 10. Line 23 (Air rune Stock=30 Sell=0) is the free sample and is not the base stock the claim uses."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-earthrune"
+claim_hash = "3e42e1a5f6"
+result = "ok"
+detail = "cache inv:runeshop stock4=earthrune,300,10 (base 300, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 28: Earth rune Stock=300 Sell=17 Buy=10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mindrune"
+claim_hash = "b5f071b7ba"
+result = "ok"
+detail = "cache inv:runeshop stock5=mindrune,100,10 (base 100, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 29: Mind rune Stock = 100 Sell = 17 Buy = 10. Line 24 (Mind rune Stock=30 Sell=0) is the free sample."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bodyrune"
+claim_hash = "6d923e7e15"
+result = "ok"
+detail = "cache inv:runeshop stock6=bodyrune,100,10 (base 100, third field 10). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 30: Body rune Stock=100 Sell=16 Buy=9 (base stock matches; the claim does not use the wiki's Sell/Buy)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chaosrune"
+claim_hash = "43e9a3e137"
+result = "ok"
+detail = "cache inv:runeshop stock7=chaosrune,30,100 (base 30, third field 100). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 31: Chaos rune Stock=30 Sell=140 Buy=84."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-deathrune"
+claim_hash = "3fed8a6cdd"
+result = "ok"
+detail = "cache inv:runeshop stock8=deathrune,10,150 (base 10, third field 150). wiki Aubury's Rune Shop revid 520084 (2011-04-11) line 32: Death rune Stock=10 Sell=310 Buy=186."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a213354cd5"
+result = "ok"
+detail = "Wiki Aubury's Rune Shop revid 520084 (2011-04-11, before build 2011-05-23) infobox: name= Aubury's Rune Shop (line 2); members= No (line 6); location= Varrock (line 7); owner= Aubury (line 8); general= No (line 9); special= Runes (line 10). All six fields match the claim. Only one source, so the fact's 'single' status still applies."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "varrock_rune_seller-op4"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04 20:13:21, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says merchants can 'usually be traded with directly by right-clicking and selecting the appropriate option'. Cache npc:varrock_rune_seller (npc 5913, [varrock_rune_seller]) has op4=Trade. Handler aubury.rs2 line 36, [opnpc4,varrock_rune_seller] ~openshop_activenpc, opens the shop. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

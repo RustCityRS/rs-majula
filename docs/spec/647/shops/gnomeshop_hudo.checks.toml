@@ -1,0 +1,274 @@
+[[checks]]
+fact = "price-pot_of_cream"
+claim_hash = "1a75a07152"
+result = "unresolved"
+detail = "cache inv:gnomeshop_hudo (all.inv:1800-1835) has no price field, so it does not support 19 gp. The cost=19 line is at content/647/scripts/_unpack/all.obj:36836, which is a different block and not the cited source; it is an item cost, not a shop sell price. wiki-grandtreegroceries-535149 (revid 535149, 2010-10-06) line 34 reads {{StoreLine|Name=Pot of cream|Stock=10|Sell=12|Buy=}}, the only cited shop sell price, giving 12 gp. No cited source settles 19 vs 12, so unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-knife"
+claim_hash = "743a294940"
+result = "unresolved"
+detail = "wiki revid 535149 (2010-10-06) line 36 gives Sell=12 at Stock=10. cache inv:gnomeshop_hudo (all.inv:1831) has no price, so the alt-1 claim of 25 gp (item cost) is not in its cited source. The wiki price is tied to a stock level (10) that conflicts with the cache base stock (5), so 'at full stock' cannot be settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-giannes_cook_book"
+claim_hash = "a1a4fd7322"
+result = "unresolved"
+detail = "wiki revid 535149 (2010-10-06) line 37 gives Sell=12 at Stock=10. cache inv:gnomeshop_hudo (all.inv:1832) has no price, so the alt-1 claim of 2 gp (item cost) is not in its cited source. The wiki price is tied to a stock level (10) that conflicts with the cache base stock (5), so 'at full stock' cannot be settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-batta_tin"
+claim_hash = "3b0849c8f7"
+result = "alt-2"
+detail = "wiki revid 535149 (2010-10-06) line 38 says {{StoreLine|Name=Batta tin|Stock=10|Sell=12}}, which matches the cache base stock of 10 (all.inv:1833, stock24=batta_tin,10,100). The cache inv has no price, so the alt-1 claim of 10 gp (item cost) is not in its cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-crunchy_tray"
+claim_hash = "c5212d4a23"
+result = "alt-2"
+detail = "wiki revid 535149 (2010-10-06) line 39 says {{StoreLine|Name=Crunchy tray|Stock=10|Sell=12}}, which matches the cache base stock of 10 (all.inv:1834, stock25=crunchy_tray,10,100). The cache inv has no price, so the alt-1 claim of 10 gp (item cost) is not in its cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "price-gnomebowl_mould"
+claim_hash = "a588de8716"
+result = "alt-2"
+detail = "wiki revid 535149 (2010-10-06) line 40 says {{StoreLine|Name=Gnomebowl mould|Stock=10|Sell=12}}, which matches the cache base stock of 10 (all.inv:1835, stock26=gnomebowl_mould,10,100). The cache inv has no price, so the alt-1 claim of 10 gp (item cost) is not in its cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) says 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:gnomeshop_hudo (all.inv:1803) has scope=temp, which is consistent with per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_hudo-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:gnome_hudo (all.npc:20245-20248): op1=Talk-to. wiki Shop revid 553252 (2011-04-18, before build) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The shop-offer part is the wiki's wording for that talk option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-gianne_dough"
+claim_hash = "bfe61bd48f"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1810 [gnomeshop_hudo] stock1=gianne_dough,8,100 gives 8. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 17 {{StoreLine|Name=Gianne dough|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-equa_leaves"
+claim_hash = "f64d896144"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1811 stock2=equa_leaves,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 18 {{StoreLine|Name=Equa leaves|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_flour"
+claim_hash = "4da12d50c8"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1812 stock3=pot_flour,5,200 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 19 {{StoreLine|Name=Pot of flour|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-gnome_spice"
+claim_hash = "820189326f"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1813 stock4=gnome_spice,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 20 {{StoreLine|Name=Gnome spice|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-onion"
+claim_hash = "d3b7dc4a4e"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1814 stock5=onion,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 21 {{StoreLine|Name=Onion|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-potato"
+claim_hash = "70950313fd"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1815 stock6=potato,3,100 gives 3. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 22 {{StoreLine|Name=Potato|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cabbage"
+claim_hash = "e6d3fa4a2d"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1816 stock7=cabbage,3,100 gives 3. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 23 {{StoreLine|Name=Cabbage|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tomato"
+claim_hash = "ef94c24af3"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1817 stock8=tomato,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 24 {{StoreLine|Name=Tomato|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cheese"
+claim_hash = "5d286710bf"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1818 stock9=cheese,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 25 {{StoreLine|Name=Cheese|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-lime"
+claim_hash = "5063a331da"
+result = "unresolved"
+detail = "Conflict between two sources that disagree, and no third source settles it. cache all.inv:1821 stock12=lime,5,100 gives 5. wiki revid 535149 (2010-10-06, before build 2011-05-23) line 26 {{StoreLine|Name=Lime|Stock=10}} gives 10."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-orange"
+claim_hash = "632981515a"
+result = "unresolved"
+detail = "cache all.inv:1822 'stock13=orange,5,100' says base 5; wiki revid 535149 (2010-10-06) line 27 '{{StoreLine|Name=Orange|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-lemon"
+claim_hash = "97a65fb038"
+result = "unresolved"
+detail = "cache all.inv:1823 'stock14=lemon,5,100' says base 5; wiki revid 535149 (2010-10-06) line 28 '{{StoreLine|Name=Lemon|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pineapple"
+claim_hash = "9bda44a3ff"
+result = "unresolved"
+detail = "cache all.inv:1824 'stock15=pineapple,5,100' says base 5; wiki revid 535149 (2010-10-06) line 29 '{{StoreLine|Name=Pineapple|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-dwellberries"
+claim_hash = "2b6b4c15a6"
+result = "unresolved"
+detail = "cache all.inv:1825 'stock16=dwellberries,3,100' says base 3; wiki revid 535149 (2010-10-06) line 30 '{{StoreLine|Name=Dwellberries|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cocktail_shaker"
+claim_hash = "8306f3d334"
+result = "unresolved"
+detail = "cache all.inv:1826 'stock17=cocktail_shaker,5,200' says base 5; wiki revid 535149 (2010-10-06) line 31 '{{StoreLine|Name=Cocktail shaker|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_bar"
+claim_hash = "32cbdb7226"
+result = "unresolved"
+detail = "cache all.inv:1827 'stock18=chocolate_bar,8,100' says base 8; wiki revid 535149 (2010-10-06) line 32 '{{StoreLine|Name=Chocolate bar|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_dust"
+claim_hash = "a08d7cbaf4"
+result = "unresolved"
+detail = "cache all.inv:1828 'stock19=chocolate_dust,5,100' says base 5; wiki revid 535149 (2010-10-06) line 33 '{{StoreLine|Name=Chocolate dust|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_of_cream"
+claim_hash = "5d64e09306"
+result = "unresolved"
+detail = "cache all.inv:1829 'stock20=pot_of_cream,5,100' says base 5; wiki revid 535149 (2010-10-06) line 34 '{{StoreLine|Name=Pot of cream|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_milk"
+claim_hash = "0090a9cecf"
+result = "unresolved"
+detail = "cache all.inv:1830 'stock21=bucket_milk,5,100' says base 5; wiki revid 535149 (2010-10-06) line 35 '{{StoreLine|Name=Bucket of milk|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-knife"
+claim_hash = "2d3321febd"
+result = "unresolved"
+detail = "cache all.inv:1831 'stock22=knife,5,200' says base 5; wiki revid 535149 (2010-10-06) line 36 '{{StoreLine|Name=Knife|Stock=10}}' says base 10. Two sources disagree and no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-giannes_cook_book"
+claim_hash = "2eb388d37d"
+result = "unresolved"
+detail = "cache inv:gnomeshop_hudo (all.inv:1832) stock23=giannes_cook_book,5,100 gives base stock 5. wiki Grand Tree Groceries revid 535149 (2010-10-06, before build date) line 37 gives Stock=10. Only these two sources are cited and they disagree; no third source settles it, so no alt-N."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-batta_tin"
+claim_hash = "a8b056c294"
+result = "ok"
+detail = "cache inv:gnomeshop_hudo (all.inv:1833) stock24=batta_tin,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 38 Stock=10, Sell=12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-crunchy_tray"
+claim_hash = "487e2ccca5"
+result = "ok"
+detail = "cache inv:gnomeshop_hudo (all.inv:1834) stock25=crunchy_tray,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 39 Stock=10, Sell=12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-gnomebowl_mould"
+claim_hash = "19da83912b"
+result = "ok"
+detail = "cache inv:gnomeshop_hudo (all.inv:1835) stock26=gnomebowl_mould,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 40 Stock=10, Sell=12."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "11ac4a04a1"
+result = "ok"
+detail = "Wiki Grand Tree Groceries revid 535149 (2010-10-06, before build). Infobox lines 1-11 have no name field and show members = Yes (line 5), location = Grand Tree (line 6), owner = Hudo (line 7), general = No (line 8), special = Gnome Restaurant supplies (line 9). Line 12 opens with the bolded '''Grand Tree Groceries''', so the title matches. Single source, as the spec already notes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "gnome_hudo-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:gnome_hudo: op3=Trade (content/647/scripts/_unpack/all.npc, [gnome_hudo] block, line 20248). KB Controls - Shops, wayback 2011-01-04 (20110104001321): for multiple button mouse users, right-click and choose the 'Trade' option to go straight to the shop screen. Wiki Shop revid 553252, 2011-04-18: players can right-click the merchant and select the appropriate option from the context menu; it says 'usually' and does not name 'Trade'. Code: content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc opens the shop. All source dates precede the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

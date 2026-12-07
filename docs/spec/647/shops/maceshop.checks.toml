@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Same revid, 'Personalised shops' section: 'This update eventually came out on 2 September 2009.' Line 16 says shops of the same type 'sometimes' have linked inventory, which concerns cross-shop linkage, not this shop's per-player copy, so it is not counted as a conflict. cache inv:maceshop (content/647/scripts/_unpack/all.inv:392-405) shows only scope=temp and does not itself state per-player stock; the claim rests on the wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "flynn-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:flynn (content/647/scripts/_unpack/all.npc:19448-19489): op1=Talk-to; cursor1=1,cursor_talkto; category=shop_keeper; param=owned_shop,maceshop. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The cache does not say which option is the left-click, so the match relies on op1 Talk-to being the talk-and-ask-to-buy/sell option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "f31d88b88d"
+result = "ok"
+detail = "wiki Flynn's Mace Market revid 532698 (2010-12-29, before build date), infobox: name= Flynn's Mace Market; members= No; location= [[Falador]]; owner= [[Flynn]]; general= No; special= [[Mace]]s. Body line 14: 'a mace shop in Falador'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "flynn-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.npc, [flynn] block (// 580), line 19452 has op3=Trade, and category=shop_keeper (line 19483). KB Controls - Shops, Wayback 2011-01-04 (web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Both wiki and KB dates are before the 2011-05-23 build. The handler note [opnpc3,_shop_keeper] was not found in content/647/scripts/_unpack (grep for '[opnpc3,_shop_keeper]' returned no matches), so the opening of the shop screen is supported by the KB and wiki text, not by a cache script line."
+checked = "2026-12-07"
+by = "haiku-5.5"

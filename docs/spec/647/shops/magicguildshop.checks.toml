@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This matches the claim. Cache inv:magicguildshop (content/647/scripts/_unpack/all.inv:1250) has scope=temp, which is consistent but does not state the per-player rule or the date. Wiki line 16 says shops of the same type sometimes share inventory with each other; that is shop-to-shop linking, not player-to-player, so it does not contradict per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magic_store_owner-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:magic_store_owner (content/647/scripts/_unpack/all.npc:15223) has op1=Talk-to, and all.npc:15259 has param=owned_shop,magicguildshop, which links the NPC to this shop. Wiki 'Shop' revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki line is written for merchants in general rather than naming this NPC; the NPC-specific link to the shop comes from the owned_shop param."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "magic_store_owner-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache npc:magic_store_owner (content/647/scripts/_unpack/all.npc:15220-15224, [magic_store_owner]) has op3=Trade, so the right-click option is 'Trade'. KB Controls - Shops (Wayback 2011-01-04, controls_shops) says players 'right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -1,0 +1,42 @@
+[[checks]]
+fact = "general-conflict"
+claim_hash = "6c6acb8e62"
+result = "unresolved"
+detail = "wiki-tonyspizzabases-558597 (revid 558597, 2011-02-04) line 9: |general= Yes. cache inv:pizzabaseshop (content/647/scripts/_unpack/all.inv:826-830): scope=temp, allstock=no, and no general key. allstock=no does not say whether the shop is a general store, so it is not a direct contradiction. No source beyond these two settles it: wiki-shop-553252 (revid 553252, 2011-04-18) describes general stores generically and does not list this shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:pizzabaseshop (all.inv:826) has scope=temp, which is consistent with a per-player copy but does not state it alone. Lines 209 and 16 of the same revid describe older shared stock and linked stock between shops of the same type; neither contradicts per-player stock for this shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fat_tony-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:fat_tony (all.npc:20082) op1=Talk-to, with cursor1=1,cursor_talkto at all.npc:20114. wiki-shop-553252 (revid 553252, 2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "47f3eb5780"
+result = "ok"
+detail = "Wiki Tony's Pizza Bases revid 558597 (2011-02-04), full text: infobox name='Tony's Pizza Bases' (line 2), members=No (line 6), location=Wilderness Bandit Camp (line 7), owner=Fat Tony (line 8), general=Yes (line 9), special=Pizza bases (line 10). Lead text line 13 repeats the shop owner and location."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "fat_tony-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "Cache npc:fat_tony (content/647/scripts/_unpack/all.npc, entry at line 20078): op3=Trade (line 20083), category=shop_keeper (line 20118). KB Controls - Shops, Wayback 2011-01-04 (web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Both wiki and KB predate 2011-05-23. The handler [opnpc3,_shop_keeper] is noted in the spec only; it is not in the cache lines checked."
+checked = "2026-12-07"
+by = "haiku-5.5"

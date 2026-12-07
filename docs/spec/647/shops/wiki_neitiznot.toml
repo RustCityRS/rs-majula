@@ -28,10 +28,17 @@ id = "cache-npc-frisb_n_sto"
 kind = "cache"
 ref = "npc:frisb_n_sto"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "neitiznotsupplies-identity"
 section = "identity"
-claim = "Neitiznot Supplies: members=yes, location Neitiznot, owner Jofridr Mordstatter, general=no, special Some Crafting supplies."
+claim = "Infobox name 'Neitiznot Supplies': members=yes, location Neitiznot, owner Jofridr Mordstatter, general=no, special Some Crafting supplies."
 sources = ["wiki-neitiznotsupplies-545018"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "neitiznotsupplies-frisb_n_sto-op3"
 element = "npc:frisb_n_sto"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-frisb_n_sto", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Neitiznot Supplies' names Jofridr Mordstatter as owner."
+sources = ["cache-npc-frisb_n_sto", "wiki-neitiznotsupplies-545018", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,frisb_n_sto] or [opnpc3,_None] handler; no shop inv for Neitiznot Supplies"
 

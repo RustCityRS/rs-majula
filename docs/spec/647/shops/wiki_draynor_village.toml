@@ -24,16 +24,6 @@ date = "2011-04-20"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=529424"
 
 [[sources]]
-id = "cache-npc-seed_merchant"
-kind = "cache"
-ref = "npc:seed_merchant"
-
-[[sources]]
-id = "cache-npc-wom_olivia"
-kind = "cache"
-ref = "npc:wom_olivia"
-
-[[sources]]
 id = "wiki-fortunatosfinewine-532819"
 kind = "wiki"
 ref = "Fortunato's Fine Wine, revid 532819"
@@ -45,10 +35,17 @@ id = "cache-npc-rag_wine_merchant"
 kind = "cache"
 ref = "npc:rag_wine_merchant"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "draynorseedmarket-identity"
 section = "identity"
-claim = "Draynor Seed Market: members=free-to-play area, but only acessible by members, location Draynor Village, owner Olivia, general=no, special Seeds."
+claim = "Infobox name 'Draynor Seed Market': members=free-to-play area, but only acessible by members, location Draynor Village, owner Olivia, general=no, special Seeds."
 sources = ["wiki-draynorseedmarket-529424"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -65,7 +62,7 @@ sources = []
 [[facts]]
 id = "fortunatosfinewine-identity"
 section = "identity"
-claim = "Fortunato's Fine Wine: members=no, location Draynor Village, owner Fortunato, general=no, special Wine."
+claim = "Infobox name 'Fortunato's Fine Wine': members=no, location Draynor Village, owner Fortunato, general=no, special Wine."
 sources = ["wiki-fortunatosfinewine-532819"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -93,10 +90,12 @@ sources = []
 id = "draynorseedmarket-seed_merchant-op3"
 element = "npc:seed_merchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-seed_merchant", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,seed_merchant] or [opnpc3,_None] handler; no shop inv for Draynor Seed Market"
+note = "The 2011 page 'Draynor Seed Market' names owner 'Olivia', and 2 cache npcs with a Trade option share that name: seed_merchant, wom_olivia."
+needs = "a 2011 source saying which of seed_merchant, wom_olivia runs 'Draynor Seed Market'"
+sources = []
 
 [[interactions]]
 id = "draynorseedmarket-wom_olivia-op1"
@@ -112,10 +111,12 @@ sources = []
 id = "draynorseedmarket-wom_olivia-op3"
 element = "npc:wom_olivia"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-wom_olivia", "wiki-shop-553252"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
 impl_gap = "no [opnpc3,wom_olivia] or [opnpc3,_None] handler; no shop inv for Draynor Seed Market"
+note = "The 2011 page 'Draynor Seed Market' names owner 'Olivia', and 2 cache npcs with a Trade option share that name: seed_merchant, wom_olivia."
+needs = "a 2011 source saying which of seed_merchant, wom_olivia runs 'Draynor Seed Market'"
+sources = []
 
 [[interactions]]
 id = "draynorseedmarket-buy"
@@ -151,8 +152,8 @@ sources = []
 id = "fortunatosfinewine-rag_wine_merchant-op3"
 element = "npc:rag_wine_merchant"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-rag_wine_merchant", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Fortunato's Fine Wine' names Fortunato as owner."
+sources = ["cache-npc-rag_wine_merchant", "wiki-fortunatosfinewine-532819", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,rag_wine_merchant] or [opnpc3,_None] handler; no shop inv for Fortunato's Fine Wine"
 

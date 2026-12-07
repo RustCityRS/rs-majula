@@ -34,6 +34,13 @@ id = "cache-npc-zeke"
 kind = "cache"
 ref = "npc:zeke"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-scimitarshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:252 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Zeke's Superior Scimitars', members=no, location Al Kharid, owner Zeke, general=no, special Scimitars."
+claim = "2011 wiki infobox: name 'Zeke's Superior Scimitars', members=no, location Al Kharid, owner Zeke, general=no, special Scimitars."
 sources = ["wiki-zekessuperiorscimitars-562795"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -101,28 +108,28 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-bronze_scimitar"
 section = "stock"
-claim = "Slot 1: Bronze scimitar (obj:bronze_scimitar), base stock 5, restocks one every 100 ticks."
+claim = "Slot 1: Bronze scimitar (obj:bronze_scimitar), base stock 5; the cache stock line's third field is 100."
 sources = ["cache-inv-scimitarshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-iron_scimitar"
 section = "stock"
-claim = "Slot 2: Iron scimitar (obj:iron_scimitar), base stock 3, restocks one every 200 ticks."
+claim = "Slot 2: Iron scimitar (obj:iron_scimitar), base stock 3; the cache stock line's third field is 200."
 sources = ["cache-inv-scimitarshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-steel_scimitar"
 section = "stock"
-claim = "Slot 3: Steel scimitar (obj:steel_scimitar), base stock 2, restocks one every 600 ticks."
+claim = "Slot 3: Steel scimitar (obj:steel_scimitar), base stock 2; the cache stock line's third field is 600."
 sources = ["cache-inv-scimitarshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mithril_scimitar"
 section = "stock"
-claim = "Slot 4: Mithril scimitar (obj:mithril_scimitar), base stock 1, restocks one every 4000 ticks."
+claim = "Slot 4: Mithril scimitar (obj:mithril_scimitar), base stock 1; the cache stock line's third field is 4000."
 sources = ["cache-inv-scimitarshop"]
 status = "settled"
 
@@ -140,8 +147,8 @@ note = "Handler [opnpc1,zeke] opens the shop."
 id = "zeke-op3"
 element = "npc:zeke"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-zeke", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-zeke", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

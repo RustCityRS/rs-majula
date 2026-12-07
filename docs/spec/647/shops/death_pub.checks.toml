@@ -1,0 +1,60 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Also line 237 gives the same 2 September 2009 date. Cache inv:death_pub (all.inv:2343-2344) has scope=temp, which is consistent with per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "death_barman-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:death_barman (all.npc:35843) op1=Talk-to, category=shop_keeper (all.npc:35866). wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "boardgames_barmaid-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:boardgames_barmaid (all.npc:46304) op1=Talk-to, category=shop_keeper (all.npc:46324). wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "boardgames_barmaid2-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:boardgames_barmaid2 (all.npc:46335) op1=Talk-to, category=shop_keeper (all.npc:46355). wiki Shop revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "death_barman-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache all.npc [death_barman] (line 35838): op3=Trade, category=shop_keeper, owned_shop death_pub, shop_title The Toad and Chicken. KB Controls - Shops (wayback 2011-01-04, full text): 'right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Handler shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper] ~openshop_activenpc' confirms op3 opens the shop (only the 289/void-style code note, not the fact's own source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "boardgames_barmaid-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache all.npc [boardgames_barmaid] (line 46302): op3=Trade, category=shop_keeper, owned_shop death_pub, shop_title The Toad and Chicken. KB Controls - Shops (wayback 2011-01-04): 'Trade' option goes straight to the shop screen. Wiki Shop revid 553252 (2011-04-18): trade directly by right-clicking the merchant. Handler shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper]' opens the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "boardgames_barmaid2-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache all.npc [boardgames_barmaid2] (line 46333): op3=Trade, owned_shop death_pub via shared shop_keeper entry pattern (lines 46333-46345 show op3=Trade, name Rachael). KB Controls - Shops (wayback 2011-01-04): 'Trade' option goes straight to the shop screen. Wiki Shop revid 553252 (2011-04-18): trade directly by right-clicking the merchant. Handler shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper]' opens the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"

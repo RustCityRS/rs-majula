@@ -28,10 +28,17 @@ id = "cache-npc-fever_dodgy_mike"
 kind = "cache"
 ref = "npc:fever_dodgy_mike"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "dodgymikessecondhandclothing-identity"
 section = "identity"
-claim = "Dodgy Mike's Second-hand Clothing: members=yes, location Mos Le'Harmless, owner Mike, general=no, special Clothes."
+claim = "Infobox name 'Dodgy Mike's Second-hand Clothing': members=yes, location Mos Le'Harmless, owner Mike, general=no, special Clothes."
 sources = ["wiki-dodgymikessecondhandclothing-528726"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "dodgymikessecondhandclothing-fever_dodgy_mike-op3"
 element = "npc:fever_dodgy_mike"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-fever_dodgy_mike", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Dodgy Mike's Second-hand Clothing' names Mike as owner."
+sources = ["cache-npc-fever_dodgy_mike", "wiki-dodgymikessecondhandclothing-528726", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,fever_dodgy_mike] or [opnpc3,_None] handler; no shop inv for Dodgy Mike's Second-hand Clothing"
 

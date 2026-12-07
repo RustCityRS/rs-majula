@@ -1,0 +1,19 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" That covers each player having their own copy, a buy/sell changing only that player's stock, and the 2 September 2009 date. cache inv:viking_bar (content/647/scripts/_unpack/all.inv:2688) has scope=temp, which is consistent but does not state per-player stock in words."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+[[checks]]
+fact = "viking_longhall_barkeep-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with by right-clicking and selecting the appropriate option, which the wiki hedges with 'usually'. Cache npc:viking_longhall_barkeep (all.npc:44030-44035): op1=Talk to, op3=Trade. The cache gives the option label only; the 'goes straight to the shop screen' behaviour comes from the KB and wiki sources. Both are dated before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

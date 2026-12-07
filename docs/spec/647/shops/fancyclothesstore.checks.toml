@@ -1,0 +1,211 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:fancyclothesstore line 1209 shows only 'scope=temp', which does not itself state personalisation; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tailorp-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:tailorp line 18482 'op1=Talk-to'. Wiki Shop revid 553252 (2011-04-18) line 4: players 'can left-click to talk to the character and ask to buy/sell items'. The wiki source is the generic Shop article, not this NPC page. No cited source names op1 as the left-click default; the match rests on the Talk-to option and the buy/sell dialogue wording."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chefs_hat"
+claim_hash = "90667b00a1"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock1=chefs_hat,0,100 (base 0) vs wiki revid 531833 (2011-04-11) line 25 {{StoreLine|Name=Chef's hat|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bluewizhat"
+claim_hash = "63704c9c50"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock2=bluewizhat,3,100 (base 3) vs wiki revid 531833 (2011-04-11) line 26 {{StoreLine|Name=Wizard hat (blue)|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-yellow_cape"
+claim_hash = "29bce8e8e0"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock3=yellow_cape,1,100 (base 1) vs wiki revid 531833 (2011-04-11) line 27 {{StoreLine|Name=Cape (yellow)|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-grey_wolf_fur"
+claim_hash = "ffa9792de4"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock4=grey_wolf_fur,3,100 (base 3) vs wiki revid 531833 (2011-04-11) line 28 {{StoreLine|Name=Grey wolf fur|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-fur"
+claim_hash = "c3248b1882"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock5=fur,3,100 (base 3) vs wiki revid 531833 (2011-04-11) line 29 {{StoreLine|Name=Bear fur|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-needle"
+claim_hash = "6fd62d162e"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock6=needle,3,100 (base 3) vs wiki revid 531833 (2011-04-11) line 30 {{StoreLine|Name=Needle|Stock=10}} (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-thread"
+claim_hash = "3f69494cb8"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock7=thread,100,5 (base 100) vs wiki revid 531833 (2011-04-11) line 31 {{StoreLine|Name=Thread|Stock=1000}} (base 1000). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_gloves"
+claim_hash = "05f8027170"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock8=leather_gloves,10,100 (base 10) vs wiki revid 531833 (2011-04-11) line 32 {{StoreLine|Name=Leather gloves|Stock=30}} (base 30). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-priest_robe"
+claim_hash = "2e1b9bd008"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock10=priest_robe,3,100 (base 3) vs wiki revid 531833 (2011-04-11) lines 34-35 {{StoreLine|Name=Priest gown (bottom)|Stock=10}} and (top) Stock=10 (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-priest_gown"
+claim_hash = "9ddcd08d08"
+result = "unresolved"
+detail = "Conflict: cache all.inv [fancyclothesstore] stock11=priest_gown,3,100 (base 3) vs wiki revid 531833 (2011-04-11) lines 34-35 {{StoreLine|Name=Priest gown (bottom)|Stock=10}} and (top) Stock=10 (base 10). Only these two sources exist and they disagree; no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-brown_apron"
+claim_hash = "1a198e39f3"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock12=brown_apron,1,100 gives base stock 1. Wiki revid 531833 (2011-04-11) line 36 gives Brown apron Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pink_skirt"
+claim_hash = "fa5f87bbef"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock13=pink_skirt,5,100 gives base stock 5. Wiki revid 531833 (2011-04-11) line 37 gives Pink skirt Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_skirt"
+claim_hash = "b1f52981ab"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock14=black_skirt,3,100 gives base stock 3. Wiki revid 531833 (2011-04-11) line 38 gives Black skirt Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-blue_skirt"
+claim_hash = "0b3f1b8871"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock15=blue_skirt,2,100 gives base stock 2. Wiki revid 531833 (2011-04-11) line 39 gives Blue skirt Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-red_cape"
+claim_hash = "67b57cc6c5"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock16=red_cape,4,100 gives base stock 4. Wiki revid 531833 (2011-04-11) line 40 gives Cape (red) Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-eye_patch"
+claim_hash = "cb7d428e51"
+result = "unresolved"
+detail = "cache all.inv [fancyclothesstore] stock17=eye_patch,3,2000 gives base stock 3. Wiki revid 531833 (2011-04-11) line 41 gives Eye patch Stock=10. The two cited sources disagree and no other cited source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_boots"
+claim_hash = "4b4609e9d6"
+result = "ok"
+detail = "cache all.inv [fancyclothesstore] stock9=leather_boots,10,100 gives base stock 10 with third field 100. Wiki revid 531833 (2011-04-11) line 33 gives Leather boots Stock=10. Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_jungle_feather"
+claim_hash = "687c49f3f2"
+result = "ok"
+detail = "cache all.inv [fancyclothesstore] stock18=hunting_jungle_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) lines 42-47 give Red feather Stock=0. Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_desert_feather"
+claim_hash = "46c7c923aa"
+result = "ok"
+detail = "cache all.inv [fancyclothesstore] stock19=hunting_desert_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) line 48 gives Yellow feather Stock=0. Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_woodland_feather"
+claim_hash = "33661254c6"
+result = "ok"
+detail = "cache all.inv [fancyclothesstore] stock20=hunting_woodland_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) line 49 gives Orange feather Stock=0. Both sources match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_polar_feather"
+claim_hash = "04e5a4f8fd"
+result = "ok"
+detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 50: {{StoreLine|Name=Blue feather|Stock=0|Sell=16|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1236: stock21=hunting_polar_feather,0,100 (base stock 0, third field 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_stripy_bird_feather"
+claim_hash = "0469e1480e"
+result = "ok"
+detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 51: {{StoreLine|Name=Stripy feather|Stock=0|Sell=20|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1237: stock22=hunting_stripy_bird_feather,0,100 (base stock 0, third field 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hunting_wimpy_feather"
+claim_hash = "00f55642bf"
+result = "ok"
+detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 52: {{StoreLine|Name=Wimpy feather|Stock=0|Sell=25|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1238: stock23=hunting_wimpy_feather,0,100 (base stock 0, third field 100)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "79fd241492"
+result = "ok"
+detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), infobox lines: 2 name=Fancy Clothes Store; 6 members=Yes; 7 location=Varrock; 8 owner=Fancy Dress Shop Owner; 9 general=No; 10 special=Clothes. All six infobox fields match the claim, and the revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+

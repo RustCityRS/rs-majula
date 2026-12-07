@@ -1,0 +1,170 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before build) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache line 1773 'scope=temp' does not itself state per-player stock, so the claim rests on the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "gnome_heckelfunch-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc gnome_heckelfunch line 20356 'op1=Talk-to'. Wiki Shop revid 553252 (2011-04-18, before build) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki line does not name op1 itself, but Talk-to matches the talk-and-offer-shop behaviour it describes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-brandy"
+claim_hash = "82db37a398"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1780 stock1=brandy,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 17 {{StoreLine|Name=Brandy|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-gin"
+claim_hash = "f64d6db02e"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1781 stock2=gin,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 18 {{StoreLine|Name=Gin|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-vodka"
+claim_hash = "81c458ce17"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1782 stock3=vodka,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 19 {{StoreLine|Name=Vodka|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-whisky"
+claim_hash = "5e7262bb00"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1783 stock4=whisky,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 20 {{StoreLine|Name=Whisky|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pineapple"
+claim_hash = "1f00fd42d3"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1784 stock5=pineapple,5,200 gives base 5. wiki revid 533581 (2010-12-12) line 21 {{StoreLine|Name=Pineapple|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-equa_leaves"
+claim_hash = "60fd8b7750"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1785 stock6=equa_leaves,3,100 gives base 3. wiki revid 533581 (2010-12-12) line 22 {{StoreLine|Name=Equa leaves|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-orange"
+claim_hash = "a535479774"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1786 stock7=orange,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 23 {{StoreLine|Name=Orange|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-lemon"
+claim_hash = "5a3d65161f"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1787 stock8=lemon,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 24 {{StoreLine|Name=Lemon|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-lime"
+claim_hash = "a7cfa9db34"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1788 stock9=lime,5,100 gives base 5. wiki revid 533581 (2010-12-12) line 25 {{StoreLine|Name=Lime|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-dwellberries"
+claim_hash = "1b854a7e39"
+result = "unresolved"
+detail = "cache all.inv [gnomeshop_heck] line 1789 stock10=dwellberries,3,100 gives base 3. wiki revid 533581 (2010-12-12) line 26 {{StoreLine|Name=Dwellberries|Stock=10}} gives 10. Only these two cited sources cover the fact and they disagree, so no alt is settled."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cocktail_shaker"
+claim_hash = "de839c9fd7"
+result = "unresolved"
+detail = "cache all.inv:1790 (inv gnomeshop_heck) stock11=cocktail_shaker,5,200 gives base 5; wiki Funch's Fine Groceries revid 533581 (2010-12-12) line 27 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:65 (funchs_fine_groceries, later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_bar"
+claim_hash = "44ac113c86"
+result = "unresolved"
+detail = "cache all.inv:1791 stock12=chocolate_bar,5,100 gives base 5; wiki revid 533581 (2010-12-12) line 28 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:66 (later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chocolate_dust"
+claim_hash = "55db11c2cf"
+result = "unresolved"
+detail = "cache all.inv:1792 stock13=chocolate_dust,5,100 gives base 5; wiki revid 533581 (2010-12-12) line 29 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:67 (later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_of_cream"
+claim_hash = "8e88c05548"
+result = "unresolved"
+detail = "cache all.inv:1793 stock14=pot_of_cream,5,100 gives base 5; wiki revid 533581 (2010-12-12) line 30 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:68 (later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_milk"
+claim_hash = "1f35bd3ce4"
+result = "unresolved"
+detail = "cache all.inv:1794 stock15=bucket_milk,5,100 gives base 5; wiki revid 533581 (2010-12-12) line 31 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:69 (later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-knife"
+claim_hash = "78b9eb63e1"
+result = "unresolved"
+detail = "cache all.inv:1795 stock16=knife,5,200 gives base 5; wiki revid 533581 (2010-12-12) line 32 Stock=10. Only these two cited sources, and they disagree. Void grand_tree.shops.toml:70 (later code, not cited) says 10 but cannot settle the 2011 value."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cocktail_glass_empty"
+claim_hash = "ee0685676d"
+result = "ok"
+detail = "cache all.inv:1797 stock18=cocktail_glass_empty,10,100 gives base 10 with third field 100. Wiki Funch's Fine Groceries revid 533581 (2010-12-12) line 33 Stock=10, Sell=1. Both sources match the claim; revid is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "0ee676b0e1"
+result = "ok"
+detail = "wiki Funch's Fine Groceries revid 533581 (2010-12-12, before build 2011-05-23). Infobox lines: location = [[Grand Tree]] (line 6), owner = [[Heckel Funch]] (line 7), members = Yes, general = No, special = [[Gnome cooking]], and no name field. Line 12 gives the title 'Funch's Fine Groceries'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "gnome_heckelfunch-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:gnome_heckelfunch (content/647/scripts/_unpack/all.npc:20354-20357): op3=Trade. Both wiki sources predate the 2011-05-23 build date. The note's handler [opnpc3,_shop_keeper] was not found in the unpacked scripts (grep for opnpc3 hits only all.hunt:72 find_newmode=opnpc3; no _shop_keeper script match), but the claim does not depend on it."
+checked = "2026-12-07"
+by = "haiku-5.5"

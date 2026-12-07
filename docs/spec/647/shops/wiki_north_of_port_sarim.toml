@@ -28,14 +28,27 @@ id = "cache-npc-milkshop_keeper"
 kind = "cache"
 ref = "npc:milkshop_keeper"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "themilkshop-identity"
 section = "identity"
-claim = "The Milk Shop: members=no, location North of Port Sarim, owner Milk seller, general=no, special Milk."
+claim = "Infobox name 'The Milk Shop': members=no, location North of Port Sarim, owner Milk sellers, general=no, special Milk."
 sources = ["wiki-themilkshop-557361"]
-status = "single"
+status = "conflict"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording)"
+[[facts.alternatives]]
+claim = "infobox: location North of Port Sarim"
+sources = ["wiki-themilkshop-557361"]
+[[facts.alternatives]]
+claim = "same revision's prose: 'located in farm south of Falador and also in Lumbridge'"
+sources = ["wiki-themilkshop-557361"]
 
 [[facts]]
 id = "themilkshop-stock"
@@ -59,8 +72,8 @@ sources = []
 id = "themilkshop-milkshop_keeper-op3"
 element = "npc:milkshop_keeper"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-milkshop_keeper", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'The Milk Shop' names Milk seller as owner."
+sources = ["cache-npc-milkshop_keeper", "wiki-themilkshop-557361", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,milkshop_keeper] or [opnpc3,_None] handler; no shop inv for The Milk Shop"
 

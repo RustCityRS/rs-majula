@@ -1,0 +1,34 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache-inv-legsshop (inv:legsshop, all.inv:266-279) has scope=temp and restock=yes; the cache does not itself state per-player ownership, so the per-player claim rests on the wiki line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "louie_legs-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache-npc-louie_legs (npc:louie_legs, all.npc:18011) has op1=Talk-to. wiki-shop-553252 (revid 553252, 2011-04-18, before build) line 4: 'Players can left-click to talk to the character and ask to buy/sell items'. The cache shows the op name; the wiki line is general, not specific to Louie, and does not describe the dialogue text itself."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a62e88a707"
+result = "ok"
+detail = "wiki Louie's Armoured Legs Bazaar revid 541157 (2011-05-03, before build 2011-05-23) infobox: name= Louie's Armoured Legs Bazaar; members= No; location= Al Kharid; owner= Louie Legs; general= No; special= Platelegs. Only one dated source, so the fact stays single-sourced."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "louie_legs-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321), line 39: multiple-button users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18), line 4: merchants can 'usually be traded with directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc [louie_legs] (content/647/scripts/_unpack/all.npc, line 18012): op3=Trade, so the Trade option is on the right-click menu. The shop-opening handler [opnpc3,_shop_keeper] from the note was not found by grepping _unpack for _shop_keeper, so the 'goes straight to the shop screen' part rests on the KB and wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"

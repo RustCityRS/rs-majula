@@ -1,0 +1,28 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:herbloreshop2 (all.inv line 975) has scope=temp, which is the per-player stock copy. wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The claim's 2009 date and per-player behaviour both match. Revid date 2011-04-18 is before the build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "frincos-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "cache npc:frincos (all.npc line 19380) has op1=Talk-to. wiki Shop revid 553252 (2011-04-18), line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' Both sources support talking to the merchant to reach the shop offer. Revid date is before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+
+
+[[checks]]
+fact = "frincos-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops (wayback 2011-01-04 20:13:21, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc:19376-19381: [frincos] has op1=Talk-to and op3=Trade. Handler content/647/scripts/shop/scripts/shop.rs2:12: [opnpc3,_shop_keeper] ~openshop_activenpc. Both sources predate build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"

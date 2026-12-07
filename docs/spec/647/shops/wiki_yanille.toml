@@ -28,10 +28,17 @@ id = "cache-npc-hunting_shop_owner_yanille"
 kind = "cache"
 ref = "npc:hunting_shop_owner_yanille"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "aleckshunteremporium-identity"
 section = "identity"
-claim = "Aleck's Hunter Emporium: members=yes, location Yanille, owner Aleck, general=no, special Yes - Hunter."
+claim = "Infobox name 'Aleck's Hunter Emporium': members=yes, location Yanille, owner Aleck, general=no, special Yes - Hunter."
 sources = ["wiki-aleckshunteremporium-518497"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -59,8 +66,8 @@ sources = []
 id = "aleckshunteremporium-hunting_shop_owner_yanille-op5"
 element = "npc:hunting_shop_owner_yanille"
 action = "op5 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-hunting_shop_owner_yanille", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Aleck's Hunter Emporium' names Aleck as owner."
+sources = ["cache-npc-hunting_shop_owner_yanille", "wiki-aleckshunteremporium-518497", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc5,hunting_shop_owner_yanille] or [opnpc5,_None] handler; no shop inv for Aleck's Hunter Emporium"
 

@@ -34,6 +34,13 @@ id = "cache-npc-gnome_hudo"
 kind = "cache"
 ref = "npc:gnome_hudo"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1800 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Grand Tree Groceries', members=yes, location Grand Tree, owner Hudo, general=no, special Gnome Restaurant supplies."
+claim = "2011 wiki infobox: no name field; page title 'Grand Tree Groceries', members=yes, location Grand Tree, owner Hudo, general=no, special Gnome Restaurant supplies."
 sources = ["wiki-grandtreegroceries-535149"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,7 +115,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-gianne_dough"
 section = "stock"
-claim = "Slot 1: Gianne dough (obj:gianne_dough), base stock 8, restocks one every 100 ticks."
+claim = "Slot 1: Gianne dough (obj:gianne_dough): base stock, cache 8 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -121,7 +128,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-equa_leaves"
 section = "stock"
-claim = "Slot 2: Equa leaves (obj:equa_leaves), base stock 5, restocks one every 100 ticks."
+claim = "Slot 2: Equa leaves (obj:equa_leaves): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -134,7 +141,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-pot_flour"
 section = "stock"
-claim = "Slot 3: Pot of flour (obj:pot_flour), base stock 5, restocks one every 200 ticks."
+claim = "Slot 3: Pot of flour (obj:pot_flour): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -147,7 +154,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-gnome_spice"
 section = "stock"
-claim = "Slot 4: Gnome spice (obj:gnome_spice), base stock 5, restocks one every 100 ticks."
+claim = "Slot 4: Gnome spice (obj:gnome_spice): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -160,7 +167,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-onion"
 section = "stock"
-claim = "Slot 5: Onion (obj:onion), base stock 5, restocks one every 100 ticks."
+claim = "Slot 5: Onion (obj:onion): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -173,7 +180,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-potato"
 section = "stock"
-claim = "Slot 6: Potato (obj:potato), base stock 3, restocks one every 100 ticks."
+claim = "Slot 6: Potato (obj:potato): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -186,7 +193,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-cabbage"
 section = "stock"
-claim = "Slot 7: Cabbage (obj:cabbage), base stock 3, restocks one every 100 ticks."
+claim = "Slot 7: Cabbage (obj:cabbage): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -199,7 +206,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-tomato"
 section = "stock"
-claim = "Slot 8: Tomato (obj:tomato), base stock 5, restocks one every 100 ticks."
+claim = "Slot 8: Tomato (obj:tomato): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -212,7 +219,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-cheese"
 section = "stock"
-claim = "Slot 9: Cheese (obj:cheese), base stock 5, restocks one every 100 ticks."
+claim = "Slot 9: Cheese (obj:cheese): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -225,7 +232,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-tbw_spider_on_stick_cooked"
 section = "stock"
-claim = "Slot 10: Spider on stick (obj:tbw_spider_on_stick_cooked), base stock 10, restocks one every 100 ticks."
+claim = "Slot 10: Spider on stick (obj:tbw_spider_on_stick_cooked), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_hudo"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -233,7 +240,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-tbw_spider_on_shaft_cooked"
 section = "stock"
-claim = "Slot 11: Spider on shaft (obj:tbw_spider_on_shaft_cooked), base stock 10, restocks one every 100 ticks."
+claim = "Slot 11: Spider on shaft (obj:tbw_spider_on_shaft_cooked), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_hudo"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -241,7 +248,7 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-lime"
 section = "stock"
-claim = "Slot 12: Lime (obj:lime), base stock 5, restocks one every 100 ticks."
+claim = "Slot 12: Lime (obj:lime): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -254,7 +261,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-orange"
 section = "stock"
-claim = "Slot 13: Orange (obj:orange), base stock 5, restocks one every 100 ticks."
+claim = "Slot 13: Orange (obj:orange): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -267,7 +274,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-lemon"
 section = "stock"
-claim = "Slot 14: Lemon (obj:lemon), base stock 5, restocks one every 100 ticks."
+claim = "Slot 14: Lemon (obj:lemon): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -280,7 +287,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-pineapple"
 section = "stock"
-claim = "Slot 15: Pineapple (obj:pineapple), base stock 5, restocks one every 100 ticks."
+claim = "Slot 15: Pineapple (obj:pineapple): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -293,7 +300,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-dwellberries"
 section = "stock"
-claim = "Slot 16: Dwellberries (obj:dwellberries), base stock 3, restocks one every 100 ticks."
+claim = "Slot 16: Dwellberries (obj:dwellberries): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -306,7 +313,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-cocktail_shaker"
 section = "stock"
-claim = "Slot 17: Cocktail shaker (obj:cocktail_shaker), base stock 5, restocks one every 200 ticks."
+claim = "Slot 17: Cocktail shaker (obj:cocktail_shaker): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -319,7 +326,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 18: Chocolate bar (obj:chocolate_bar), base stock 8, restocks one every 100 ticks."
+claim = "Slot 18: Chocolate bar (obj:chocolate_bar): base stock, cache 8 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -332,7 +339,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-chocolate_dust"
 section = "stock"
-claim = "Slot 19: Chocolate dust (obj:chocolate_dust), base stock 5, restocks one every 100 ticks."
+claim = "Slot 19: Chocolate dust (obj:chocolate_dust): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -345,7 +352,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-pot_of_cream"
 section = "stock"
-claim = "Slot 20: Pot of cream (obj:pot_of_cream), base stock 5, restocks one every 100 ticks."
+claim = "Slot 20: Pot of cream (obj:pot_of_cream): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -371,7 +378,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-bucket_milk"
 section = "stock"
-claim = "Slot 21: Bucket of milk (obj:bucket_milk), base stock 5, restocks one every 100 ticks."
+claim = "Slot 21: Bucket of milk (obj:bucket_milk): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -384,7 +391,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 22: Knife (obj:knife), base stock 5, restocks one every 200 ticks."
+claim = "Slot 22: Knife (obj:knife): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -410,7 +417,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-giannes_cook_book"
 section = "stock"
-claim = "Slot 23: Gianne's cook book (obj:giannes_cook_book), base stock 5, restocks one every 100 ticks."
+claim = "Slot 23: Gianne's cook book (obj:giannes_cook_book): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
@@ -436,7 +443,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-batta_tin"
 section = "stock"
-claim = "Slot 24: Batta tin (obj:batta_tin), base stock 10, restocks one every 100 ticks."
+claim = "Slot 24: Batta tin (obj:batta_tin), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
@@ -457,7 +464,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-crunchy_tray"
 section = "stock"
-claim = "Slot 25: Crunchy tray (obj:crunchy_tray), base stock 10, restocks one every 100 ticks."
+claim = "Slot 25: Crunchy tray (obj:crunchy_tray), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
@@ -478,7 +485,7 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-gnomebowl_mould"
 section = "stock"
-claim = "Slot 26: Gnomebowl mould (obj:gnomebowl_mould), base stock 10, restocks one every 100 ticks."
+claim = "Slot 26: Gnomebowl mould (obj:gnomebowl_mould), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
@@ -509,8 +516,8 @@ impl_gap = "no [opnpc1,gnome_hudo] or [opnpc1,_shop_keeper] handler; the client 
 id = "gnome_hudo-op3"
 element = "npc:gnome_hudo"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-gnome_hudo", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-gnome_hudo", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

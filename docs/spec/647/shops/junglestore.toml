@@ -34,6 +34,13 @@ id = "cache-npc-jiminua"
 kind = "cache"
 ref = "npc:jiminua"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-junglestore", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1275 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Jiminua's Jungle Store', members=yes, location Karamja, owner Jiminua, general=yes, special No."
+claim = "2011 wiki infobox: name 'Jiminua's Jungle Store', members=yes, location Karamja, owner Jiminua, general=yes, special No."
 sources = ["wiki-jiminuasjunglestore-538747"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -108,7 +115,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 1: Tinderbox (obj:tinderbox), base stock 2, restocks one every 500 ticks."
+claim = "Slot 1: Tinderbox (obj:tinderbox): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -121,7 +128,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-unlit_candle"
 section = "stock"
-claim = "Slot 2: Candle (obj:unlit_candle), base stock 10, restocks one every 500 ticks."
+claim = "Slot 2: Candle (obj:unlit_candle), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
@@ -129,7 +136,7 @@ note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
 [[facts]]
 id = "stock-torch_unlit"
 section = "stock"
-claim = "Slot 3: Unlit torch (obj:torch_unlit), base stock 10, restocks one every 500 ticks."
+claim = "Slot 3: Unlit torch (obj:torch_unlit), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=4, Buy=."
@@ -137,7 +144,7 @@ note = "Wiki StoreLine: Stock=10, Sell=4, Buy=."
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 4: Empty pot (obj:pot_empty), base stock 3, restocks one every 500 ticks."
+claim = "Slot 4: Empty pot (obj:pot_empty): base stock, cache 3 vs wiki 30."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -150,7 +157,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 5: Rope (obj:rope), base stock 10, restocks one every 200 ticks."
+claim = "Slot 5: Rope (obj:rope), base stock 10; the cache stock line's third field is 200."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=18, Buy=."
@@ -158,7 +165,7 @@ note = "Wiki StoreLine: Stock=10, Sell=18, Buy=."
 [[facts]]
 id = "stock-leather_armour"
 section = "stock"
-claim = "Slot 6: Leather body (obj:leather_armour), base stock 12, restocks one every 500 ticks."
+claim = "Slot 6: Leather body (obj:leather_armour): base stock, cache 12 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -171,7 +178,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 7: Leather gloves (obj:leather_gloves), base stock 10, restocks one every 500 ticks."
+claim = "Slot 7: Leather gloves (obj:leather_gloves), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
@@ -179,7 +186,7 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 8: Leather boots (obj:leather_boots), base stock 10, restocks one every 500 ticks."
+claim = "Slot 8: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
@@ -187,7 +194,7 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
 [[facts]]
 id = "stock-cooked_meat"
 section = "stock"
-claim = "Slot 9: Cooked meat (obj:cooked_meat), base stock 2, restocks one every 500 ticks."
+claim = "Slot 9: Cooked meat (obj:cooked_meat): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -200,7 +207,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-bread"
 section = "stock"
-claim = "Slot 10: Bread (obj:bread), base stock 10, restocks one every 500 ticks."
+claim = "Slot 10: Bread (obj:bread), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=24, Buy=."
@@ -208,7 +215,7 @@ note = "Wiki StoreLine: Stock=10, Sell=24, Buy=."
 [[facts]]
 id = "stock-vial_empty"
 section = "stock"
-claim = "Slot 11: Vial (obj:vial_empty), base stock 10, restocks one every 500 ticks."
+claim = "Slot 11: Vial (obj:vial_empty): base stock, cache 10 vs wiki 300."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -221,7 +228,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-vial_water"
 section = "stock"
-claim = "Slot 12: Vial of water (obj:vial_water), base stock 50, restocks one every 200 ticks."
+claim = "Slot 12: Vial of water (obj:vial_water): base stock, cache 50 vs wiki 300."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -234,7 +241,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-pestle_and_mortar"
 section = "stock"
-claim = "Slot 13: Pestle and mortar (obj:pestle_and_mortar), base stock 3, restocks one every 500 ticks."
+claim = "Slot 13: Pestle and mortar (obj:pestle_and_mortar): base stock, cache 3 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -247,7 +254,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-3doseantipoison"
 section = "stock"
-claim = "Slot 14: Antipoison (3) (obj:3doseantipoison), base stock 10, restocks one every 150 ticks."
+claim = "Slot 14: Antipoison (3) (obj:3doseantipoison), base stock 10; the cache stock line's third field is 150."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=288, Buy=."
@@ -255,7 +262,7 @@ note = "Wiki StoreLine: Stock=10, Sell=288, Buy=."
 [[facts]]
 id = "stock-papyrus"
 section = "stock"
-claim = "Slot 15: Papyrus (obj:papyrus), base stock 50, restocks one every 200 ticks."
+claim = "Slot 15: Papyrus (obj:papyrus): base stock, cache 50 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -268,7 +275,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-charcoal"
 section = "stock"
-claim = "Slot 16: Charcoal (obj:charcoal), base stock 50, restocks one every 200 ticks."
+claim = "Slot 16: Charcoal (obj:charcoal): base stock, cache 50 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -281,7 +288,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 17: Knife (obj:knife), base stock 2, restocks one every 100 ticks."
+claim = "Slot 17: Knife (obj:knife): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -294,7 +301,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 18: Hammer (obj:hammer), base stock 10, restocks one every 500 ticks."
+claim = "Slot 18: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=13, Buy=."
@@ -302,7 +309,7 @@ note = "Wiki StoreLine: Stock=10, Sell=13, Buy=."
 [[facts]]
 id = "stock-machette"
 section = "stock"
-claim = "Slot 19: Machete (obj:machette), base stock 50, restocks one every 200 ticks."
+claim = "Slot 19: Machete (obj:machette): base stock, cache 50 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -315,7 +322,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 20: Chisel (obj:chisel), base stock 10, restocks one every 500 ticks."
+claim = "Slot 20: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=14, Buy=."
@@ -323,7 +330,7 @@ note = "Wiki StoreLine: Stock=10, Sell=14, Buy=."
 [[facts]]
 id = "stock-spade"
 section = "stock"
-claim = "Slot 21: Spade (obj:spade), base stock 10, restocks one every 500 ticks."
+claim = "Slot 21: Spade (obj:spade), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
@@ -331,7 +338,7 @@ note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
 [[facts]]
 id = "stock-bronze_axe"
 section = "stock"
-claim = "Slot 22: Bronze hatchet (obj:bronze_axe), base stock 2, restocks one every 500 ticks."
+claim = "Slot 22: Bronze hatchet (obj:bronze_axe): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -344,7 +351,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-bronze_pickaxe"
 section = "stock"
-claim = "Slot 23: Bronze pickaxe (obj:bronze_pickaxe), base stock 2, restocks one every 500 ticks."
+claim = "Slot 23: Bronze pickaxe (obj:bronze_pickaxe): base stock, cache 2 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -357,7 +364,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-iron_axe"
 section = "stock"
-claim = "Slot 24: Iron hatchet (obj:iron_axe), base stock 5, restocks one every 700 ticks."
+claim = "Slot 24: Iron hatchet (obj:iron_axe): base stock, cache 5 vs wiki 10."
 sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
 status = "conflict"
 [[facts.alternatives]]
@@ -370,7 +377,7 @@ sources = ["wiki-jiminuasjunglestore-538747"]
 [[facts]]
 id = "stock-bronze_bar"
 section = "stock"
-claim = "Slot 25: Bronze bar (obj:bronze_bar), base stock 10, restocks one every 500 ticks."
+claim = "Slot 25: Bronze bar (obj:bronze_bar), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-junglestore"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -389,8 +396,8 @@ note = "Handler [opnpc1,jiminua] opens the shop."
 id = "jiminua-op3"
 element = "npc:jiminua"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-jiminua", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-jiminua", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

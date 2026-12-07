@@ -34,6 +34,13 @@ id = "cache-npc-thessalia"
 kind = "cache"
 ref = "npc:thessalia"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -48,7 +55,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-clotheshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:184 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -61,7 +68,7 @@ note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:
 [[facts]]
 id = "wiki-identity"
 section = "identity"
-claim = "2011 wiki: 'Thessalia's Fine Clothes', members=no, location Varrock, owner Thessalia, general=no, special Clothes."
+claim = "2011 wiki infobox: name 'Thessalia's Fine Clothes', members=no, location Varrock, owner Thessalia, general=no, special Clothes."
 sources = ["wiki-thessaliasfineclothes-557595"]
 status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
@@ -69,7 +76,7 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "wiki-currency"
 section = "identity"
-claim = "The wiki page mentions tokens: the shop may not take coins."
+claim = "The wiki page text names tokens."
 sources = ["wiki-thessaliasfineclothes-557595"]
 status = "single"
 note = "IMPL GAP: our shop takes coins only (content/647/scripts/shop/scripts/shop.rs2:43)."
@@ -110,7 +117,7 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-white_apron"
 section = "stock"
-claim = "Slot 1: White apron (obj:white_apron), base stock 10, restocks one every 100 ticks."
+claim = "Slot 1: White apron (obj:white_apron), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
@@ -118,7 +125,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
 [[facts]]
 id = "stock-leather_armour"
 section = "stock"
-claim = "Slot 2: Leather body (obj:leather_armour), base stock 10, restocks one every 100 ticks."
+claim = "Slot 2: Leather body (obj:leather_armour), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=21, Buy=11."
@@ -126,7 +133,7 @@ note = "Wiki StoreLine: Stock=10, Sell=21, Buy=11."
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 3: Leather gloves (obj:leather_gloves), base stock 10, restocks one every 100 ticks."
+claim = "Slot 3: Leather gloves (obj:leather_gloves), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=3."
@@ -134,7 +141,7 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=3."
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 4: Leather boots (obj:leather_boots), base stock 10, restocks one every 100 ticks."
+claim = "Slot 4: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=6, Buy=3."
@@ -142,7 +149,7 @@ note = "Wiki StoreLine: Stock=10, Sell=6, Buy=3."
 [[facts]]
 id = "stock-brown_apron"
 section = "stock"
-claim = "Slot 5: Brown apron (obj:brown_apron), base stock 10, restocks one every 100 ticks."
+claim = "Slot 5: Brown apron (obj:brown_apron), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
@@ -150,7 +157,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
 [[facts]]
 id = "stock-pink_skirt"
 section = "stock"
-claim = "Slot 6: Pink skirt (obj:pink_skirt), base stock 10, restocks one every 100 ticks."
+claim = "Slot 6: Pink skirt (obj:pink_skirt), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
@@ -158,7 +165,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
 [[facts]]
 id = "stock-black_skirt"
 section = "stock"
-claim = "Slot 7: Black skirt (obj:black_skirt), base stock 10, restocks one every 100 ticks."
+claim = "Slot 7: Black skirt (obj:black_skirt), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
@@ -166,7 +173,7 @@ note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
 [[facts]]
 id = "stock-blue_skirt"
 section = "stock"
-claim = "Slot 8: Blue skirt (obj:blue_skirt), base stock 10, restocks one every 100 ticks."
+claim = "Slot 8: Blue skirt (obj:blue_skirt), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
@@ -174,15 +181,15 @@ note = "Wiki StoreLine: Stock=10, Sell=2, Buy=1."
 [[facts]]
 id = "stock-red_cape"
 section = "stock"
-claim = "Slot 9: Cape (obj:red_cape), base stock 10, restocks one every 100 ticks."
-sources = ["cache-inv-clotheshop"]
+claim = "Slot 9: Cape (obj:red_cape), base stock 10; the cache stock line's third field is 100."
+sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=11."
 
 [[facts]]
 id = "stock-silk"
 section = "stock"
-claim = "Slot 10: Silk (obj:silk), base stock 10, restocks one every 500 ticks."
+claim = "Slot 10: Silk (obj:silk), base stock 10; the cache stock line's third field is 500."
 sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
 note = "Wiki StoreLine: Stock=10, Sell=55, Buy=30."
@@ -190,23 +197,23 @@ note = "Wiki StoreLine: Stock=10, Sell=55, Buy=30."
 [[facts]]
 id = "stock-priest_robe"
 section = "stock"
-claim = "Slot 11: Priest gown (obj:priest_robe), base stock 10, restocks one every 100 ticks."
-sources = ["cache-inv-clotheshop"]
+claim = "Slot 11: Priest gown (obj:priest_robe), base stock 10; the cache stock line's third field is 100."
+sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=2."
 
 [[facts]]
 id = "stock-priest_gown"
 section = "stock"
-claim = "Slot 12: Priest gown (obj:priest_gown), base stock 10, restocks one every 100 ticks."
-sources = ["cache-inv-clotheshop"]
+claim = "Slot 12: Priest gown (obj:priest_gown), base stock 10; the cache stock line's third field is 100."
+sources = ["cache-inv-clotheshop", "wiki-thessaliasfineclothes-557595"]
 status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=2."
 
 [[facts]]
 id = "stock-needle"
 section = "stock"
-claim = "Slot 13: Needle (obj:needle), base stock 10, restocks one every 100 ticks."
+claim = "Slot 13: Needle (obj:needle), base stock 10; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
@@ -214,49 +221,10 @@ note = "Not in the wiki page's StoreLine table (the wiki page lists none or list
 [[facts]]
 id = "stock-thread"
 section = "stock"
-claim = "Slot 14: Thread (obj:thread), base stock 1000, restocks one every 100 ticks."
+claim = "Slot 14: Thread (obj:thread), base stock 1000; the cache stock line's third field is 100."
 sources = ["cache-inv-clotheshop"]
 status = "settled"
 note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
-
-[[facts]]
-id = "wiki-stock-capered"
-section = "stock"
-claim = "2011 wiki StoreLine lists Cape (red) (Stock=10, Sell=20) but the cache inv has no such stock line."
-sources = ["wiki-thessaliasfineclothes-557595", "cache-inv-clotheshop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cape (red) is stocked, Stock=10"
-sources = ["wiki-thessaliasfineclothes-557595"]
-[[facts.alternatives]]
-claim = "inv:clotheshop has no stock line for Cape (red)"
-sources = ["cache-inv-clotheshop"]
-
-[[facts]]
-id = "wiki-stock-priestgowntop"
-section = "stock"
-claim = "2011 wiki StoreLine lists Priest gown (top) (Stock=10, Sell=5) but the cache inv has no such stock line."
-sources = ["wiki-thessaliasfineclothes-557595", "cache-inv-clotheshop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown (top) is stocked, Stock=10"
-sources = ["wiki-thessaliasfineclothes-557595"]
-[[facts.alternatives]]
-claim = "inv:clotheshop has no stock line for Priest gown (top)"
-sources = ["cache-inv-clotheshop"]
-
-[[facts]]
-id = "wiki-stock-priestgownbottom"
-section = "stock"
-claim = "2011 wiki StoreLine lists Priest gown (bottom) (Stock=10, Sell=5) but the cache inv has no such stock line."
-sources = ["wiki-thessaliasfineclothes-557595", "cache-inv-clotheshop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown (bottom) is stocked, Stock=10"
-sources = ["wiki-thessaliasfineclothes-557595"]
-[[facts.alternatives]]
-claim = "inv:clotheshop has no stock line for Priest gown (bottom)"
-sources = ["cache-inv-clotheshop"]
 
 [[interactions]]
 id = "thessalia-op1"
@@ -271,8 +239,8 @@ impl_gap = "no [opnpc1,thessalia] or [opnpc1,_shop_keeper] handler; the client s
 id = "thessalia-op3"
 element = "npc:thessalia"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-thessalia", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-thessalia", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

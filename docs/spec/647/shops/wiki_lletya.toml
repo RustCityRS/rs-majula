@@ -29,6 +29,13 @@ kind = "cache"
 ref = "npc:dalldav"
 
 [[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
 id = "wiki-lletyafoodstore-540925"
 kind = "wiki"
 ref = "Lletya Food Store, revid 540925"
@@ -67,7 +74,7 @@ ref = "npc:oronwen"
 [[facts]]
 id = "lletyaarcheryshop-identity"
 section = "identity"
-claim = "Lletya Archery Shop: members=yes, location Lletya, owner Dalldav, general=no, special Bows, crossbows, and arrows."
+claim = "Infobox name 'Lletya Archery Shop': members=yes, location Lletya, owner Dalldav, general=no, special Bows, crossbows, and arrows."
 sources = ["wiki-lletyaarcheryshop-540924"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -164,7 +171,7 @@ needs = "a second dated source"
 [[facts]]
 id = "lletyafoodstore-identity"
 section = "identity"
-claim = "Lletya Food Store: members=yes, location Lletya, owner Gethin, general=no, special Food."
+claim = "Infobox name 'Lletya Food Store': members=yes, location Lletya, owner Gethin, general=no, special Food."
 sources = ["wiki-lletyafoodstore-540925"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -213,7 +220,7 @@ needs = "a second dated source"
 [[facts]]
 id = "lletyageneralstore-identity"
 section = "identity"
-claim = "Lletya General Store: members=yes, location Lletya, owner Eudav, general=yes, special None."
+claim = "Infobox name 'Lletya General Store': members=yes, location Lletya, owner Eudav, general=yes, special None."
 sources = ["wiki-lletyageneralstore-540926"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -230,7 +237,7 @@ sources = []
 [[facts]]
 id = "lletyaseamstress-identity"
 section = "identity"
-claim = "Lletya Seamstress: members=yes, location Lletya, owner Oronwen, general=no, special Clothes."
+claim = "Infobox name 'Lletya Seamstress': members=yes, location Lletya, owner Oronwen, general=no, special Clothes."
 sources = ["wiki-lletyaseamstress-540927"]
 status = "single"
 note = "IMPL GAP: no shop inv in all.inv matches this shop (no inv / no shopkeeper)."
@@ -258,8 +265,8 @@ sources = []
 id = "lletyaarcheryshop-dalldav-op3"
 element = "npc:dalldav"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-dalldav", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Lletya Archery Shop' names Dalldav as owner."
+sources = ["cache-npc-dalldav", "wiki-lletyaarcheryshop-540924", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,dalldav] or [opnpc3,_None] handler; no shop inv for Lletya Archery Shop"
 
@@ -297,8 +304,8 @@ sources = []
 id = "lletyafoodstore-gethin-op3"
 element = "npc:gethin"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-gethin", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Lletya Food Store' names Gethin as owner."
+sources = ["cache-npc-gethin", "wiki-lletyafoodstore-540925", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,gethin] or [opnpc3,_None] handler; no shop inv for Lletya Food Store"
 
@@ -336,8 +343,8 @@ sources = []
 id = "lletyageneralstore-mourning_stores_man-op3"
 element = "npc:mourning_stores_man"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-mourning_stores_man", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Lletya General Store' names Eudav as owner."
+sources = ["cache-npc-mourning_stores_man", "wiki-lletyageneralstore-540926", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,mourning_stores_man] or [opnpc3,_None] handler; no shop inv for Lletya General Store"
 
@@ -375,8 +382,8 @@ sources = []
 id = "lletyaseamstress-oronwen-op3"
 element = "npc:oronwen"
 action = "op3 Trade"
-outcome = "Opens the shop window."
-sources = ["cache-npc-oronwen", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'). The 2011 page 'Lletya Seamstress' names Oronwen as owner."
+sources = ["cache-npc-oronwen", "wiki-lletyaseamstress-540927", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl_gap = "no [opnpc3,oronwen] or [opnpc3,_None] handler; no shop inv for Lletya Seamstress"
 

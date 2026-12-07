@@ -1,0 +1,18 @@
+[[checks]]
+fact = "silverstall-identity"
+claim_hash = "68d63e3d8b"
+result = "ok"
+detail = "wiki Silver stall, revid 553469, 2011-05-01 (before build 2011-05-23): infobox line 2 'name = Silver Stall', line 6 'members = Yes', line 7 'location = [[East Ardougne]] and [[Keldagrim]]', line 8 'owner = [[Silver Merchant]]', line 9 'general = No', line 10 'special = Yes'. All six infobox values match the claim. The IMPL GAP note is not part of the claim and was not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+
+[[checks]]
+fact = "silverstall-silver_merchant-op3"
+claim_hash = "8f33340c01"
+result = "ok"
+detail = "cache npc:silver_merchant (content/647/scripts/_unpack/all.npc:19020-19025): op1=Talk-to, op3=Trade, so the right-click Trade option exists. wayback Controls - Shops 2011-01-04 (web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. wiki Shop revid 553252 (2011-04-18): merchants can usually be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. wiki Silver stall revid 553469 (2011-05-01): infobox owner = [[Silver Merchant]]. All sources are dated before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"

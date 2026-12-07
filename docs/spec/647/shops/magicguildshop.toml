@@ -27,6 +27,13 @@ id = "cache-npc-magic_store_owner"
 kind = "cache"
 ref = "npc:magic_store_owner"
 
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -41,7 +48,7 @@ section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
 sources = ["cache-inv-magicguildshop", "wiki-shop-553252"]
 status = "settled"
-note = "scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+note = "cache content/647/scripts/_unpack/all.inv:1241 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
 
 [[facts]]
 id = "currency"
@@ -101,112 +108,112 @@ note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 1: Air rune (obj:airrune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 1: Air rune (obj:airrune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 2: Water rune (obj:waterrune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 3: Earth rune (obj:earthrune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 3: Earth rune (obj:earthrune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 4: Fire rune (obj:firerune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 4: Fire rune (obj:firerune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 5: Mind rune (obj:mindrune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune), base stock 3000, restocks one every 18 ticks."
+claim = "Slot 6: Body rune (obj:bodyrune), base stock 3000; the cache stock line's third field is 18."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 1000, restocks one every 100 ticks."
+claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 1000; the cache stock line's third field is 100."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-naturerune"
 section = "stock"
-claim = "Slot 8: Nature rune (obj:naturerune), base stock 1000, restocks one every 300 ticks."
+claim = "Slot 8: Nature rune (obj:naturerune), base stock 1000; the cache stock line's third field is 300."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 9: Death rune (obj:deathrune), base stock 1000, restocks one every 150 ticks."
+claim = "Slot 9: Death rune (obj:deathrune), base stock 1000; the cache stock line's third field is 150."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-lawrune"
 section = "stock"
-claim = "Slot 10: Law rune (obj:lawrune), base stock 1000, restocks one every 300 ticks."
+claim = "Slot 10: Law rune (obj:lawrune), base stock 1000; the cache stock line's third field is 300."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-bloodrune"
 section = "stock"
-claim = "Slot 11: Blood rune (obj:bloodrune), base stock 1000, restocks one every 300 ticks."
+claim = "Slot 11: Blood rune (obj:bloodrune), base stock 1000; the cache stock line's third field is 300."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-soulrune"
 section = "stock"
-claim = "Slot 12: Soul rune (obj:soulrune), base stock 50, restocks one every 100 ticks."
+claim = "Slot 12: Soul rune (obj:soulrune), base stock 50; the cache stock line's third field is 100."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-staff_of_fire"
 section = "stock"
-claim = "Slot 13: Staff of fire (obj:staff_of_fire), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 13: Staff of fire (obj:staff_of_fire), base stock 2; the cache stock line's third field is 1000."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-staff_of_water"
 section = "stock"
-claim = "Slot 14: Staff of water (obj:staff_of_water), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 14: Staff of water (obj:staff_of_water), base stock 2; the cache stock line's third field is 1000."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-staff_of_air"
 section = "stock"
-claim = "Slot 15: Staff of air (obj:staff_of_air), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 15: Staff of air (obj:staff_of_air), base stock 2; the cache stock line's third field is 1000."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
 [[facts]]
 id = "stock-staff_of_earth"
 section = "stock"
-claim = "Slot 16: Staff of earth (obj:staff_of_earth), base stock 2, restocks one every 1000 ticks."
+claim = "Slot 16: Staff of earth (obj:staff_of_earth), base stock 2; the cache stock line's third field is 1000."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 
@@ -223,8 +230,8 @@ impl_gap = "no [opnpc1,magic_store_owner] or [opnpc1,_shop_keeper] handler; the 
 id = "magic_store_owner-op3"
 element = "npc:magic_store_owner"
 action = "op3 Trade"
-outcome = "Opens the shop window (2011 wiki: players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option')."
-sources = ["cache-npc-magic_store_owner", "wiki-shop-553252"]
+outcome = "The right-click Trade option goes straight to the shop screen (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki Shop: players 'can left-click to talk to the character and ask to buy/sell items, but can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu')."
+sources = ["cache-npc-magic_store_owner", "kb-controls-shops", "wiki-shop-553252"]
 status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:12"
 note = "Handler [opnpc3,_shop_keeper] opens the shop."

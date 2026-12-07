@@ -1,0 +1,33 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:craftingshop (all.inv:533) has scope=temp, consistent with per-player stock."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rommik-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:rommik (all.npc:19649) has op1=Talk-to with cursor1=1,cursor_talkto. Wiki 'Shop' revid 553252 (2011-04-18) line 4: 'Players can left-click to talk to the character and ask to buy/sell items.' The wiki line is general, not Rommik-specific, and the cache has no dialogue text, but together they support the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "members-conflict"
+claim_hash = "fd33bae1e5"
+result = "unresolved"
+detail = "Wiki revid 550548 (2011-04-17) infobox line 8: 'members= No'. Cache inv:craftingshop lines 547-550 stock sickle_mould, tiara_mould, xbows_silver_bolt_mould, jewl_bracelet_mould. Cache all.obj shows sickle_mould (line 51376), xbows_silver_bolt_mould (line 155850) and jewl_bracelet_mould (line 183649) as members=yes, so the stock items are members items as claimed. The wiki stock table (lines 25-43) lists none of the three moulds. No source settles whether the shop itself is members-only beyond the two that disagree, so this is unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "3dc7267ace"
+result = "ok"
+detail = "Wiki revid 550548 (2011-04-17) infobox: line 4 name 'Rommik's Crafty Supplies', line 8 members= No, line 9 location Rimmington, line 10 owner Rommik, line 11 general= No, line 12 special Crafting items. Line 16: 'located in Rimmington'."
+checked = "2026-12-07"
+by = "haiku-5.5"

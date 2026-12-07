@@ -1,0 +1,154 @@
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (revid 553252, 2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Matches the claim. cache inv:armourshop (content/647/scripts/_unpack/all.inv:23-49) shows only scope=temp, which does not itself state per-player stock; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "horvik_the_armourer-op1"
+claim_hash = "fb2cc15447"
+result = "ok"
+detail = "Cache npc:horvik_the_armourer (all.npc:18276): op1=Talk-to. Wiki 'Shop' revid 553252 (2011-04-18), line 4: players 'can left-click to talk to the character and ask to buy/sell items'. The cited sources support talk-to and asking to buy/sell. They do not show the dialogue itself; the handler content/647/scripts/areas/area_varrock/scripts/horvik.rs2 is not a cited source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_chainbody"
+claim_hash = "bc3e2dda25"
+result = "ok"
+detail = "Wiki revid 537357 line 25: Bronze chainbody Stock=10. Cache all.inv [armourshop] stock1=bronze_chainbody,10,100 (third field 100). Date 2011-04-29 comes from the claim and the cache comment; the dump file has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_chainbody"
+claim_hash = "666e92a60e"
+result = "ok"
+detail = "Wiki revid 537357 line 26: Iron chainbody Stock=10. Cache all.inv [armourshop] stock2=iron_chainbody,10,200 (third field 200). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_med_helm"
+claim_hash = "b689d49f99"
+result = "ok"
+detail = "Wiki revid 537357 line 27: Bronze med helm Stock=10. Cache all.inv [armourshop] stock3=bronze_med_helm,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_med_helm"
+claim_hash = "9a172be995"
+result = "ok"
+detail = "Wiki revid 537357 line 28: Iron med helm Stock=10. Cache all.inv [armourshop] stock4=iron_med_helm,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_platebody"
+claim_hash = "50bcecc69b"
+result = "ok"
+detail = "Wiki revid 537357 line 35: Bronze platebody Stock=10. Cache all.inv [armourshop] stock5=bronze_platebody,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_platebody"
+claim_hash = "e19de789a4"
+result = "ok"
+detail = "Wiki revid 537357 line 36: Iron platebody Stock=10. Cache all.inv [armourshop] stock6=iron_platebody,10,200 (third field 200). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_sq_shield"
+claim_hash = "6de901d95e"
+result = "ok"
+detail = "Wiki revid 537357 line 29: Bronze sq shield Stock=10. Cache all.inv [armourshop] stock7=bronze_sq_shield,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_sq_shield"
+claim_hash = "9c7cef724e"
+result = "ok"
+detail = "Wiki revid 537357 line 30: Iron sq shield Stock=10. Cache all.inv [armourshop] stock8=iron_sq_shield,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_platelegs"
+claim_hash = "bb47dec03f"
+result = "ok"
+detail = "Wiki revid 537357 line 31: Bronze platelegs Stock=10. Cache all.inv [armourshop] stock9=bronze_platelegs,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_platelegs"
+claim_hash = "a0479a1079"
+result = "ok"
+detail = "Wiki revid 537357 line 32: Iron platelegs Stock=10. Cache all.inv [armourshop] stock10=iron_platelegs,10,100 (third field 100). Date 2011-04-29 from the claim and cache comment; dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bronze_plateskirt"
+claim_hash = "f562149d89"
+result = "ok"
+detail = "cache inv:armourshop line 45: stock11=bronze_plateskirt,10,100 (slot 11, base stock 10, third field 100). wiki Horvik's Armour Shop revid 537357 (2011-04-29), line 33: Stock=10, Sell=80, Buy=48. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-iron_plateskirt"
+claim_hash = "d6738d20e2"
+result = "ok"
+detail = "cache inv:armourshop line 46: stock12=iron_plateskirt,10,100 (slot 12, base stock 10, third field 100). wiki revid 537357 (2011-04-29), line 34: Stock=10, Sell=280, Buy=168. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-steel_platebody"
+claim_hash = "be53aa496b"
+result = "ok"
+detail = "cache inv:armourshop line 47: stock13=steel_platebody,10,400 (slot 13, base stock 10, third field 400). wiki revid 537357 (2011-04-29), line 37: Stock=10, Sell=2000, Buy=1200. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_platebody"
+claim_hash = "b18d5f9b39"
+result = "ok"
+detail = "cache inv:armourshop line 48: stock14=black_platebody,10,3000 (slot 14, base stock 10, third field 3000). wiki revid 537357 (2011-04-29), line 38: Stock=10, Sell=3840, Buy=2304. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-mithril_platebody"
+claim_hash = "a57d844233"
+result = "ok"
+detail = "cache inv:armourshop line 49: stock15=mithril_platebody,10,3000 (slot 15, base stock 10, third field 3000). wiki revid 537357 (2011-04-29), line 39: Stock=10, Sell=5200, Buy=3120. Revid is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "3163e19d68"
+result = "ok"
+detail = "wiki Horvik's Armour Shop revid 537357 (2011-04-29, before build 2011-05-23), infobox: '|name=Horvik's Armour Shop' (line 2), '|members=No' (line 6), '|location=[[Varrock]]' (line 7), '|owner=[[Horvik]]' (line 8), '|general=No' (line 9), '|special=[[Armour]]' (line 10). All six infobox values in the claim match the full text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+
+[[checks]]
+fact = "horvik_the_armourer-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "KB Controls - Shops, wayback 2011-01-04 (web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache all.npc [horvik_the_armourer] (line 18277): op3=Trade; line 18308: category=shop_keeper, param owned_shop=armourshop. Both sources predate the 2011-05-23 build. Note: grep of content/647/scripts/_unpack found no [opnpc3,_shop_keeper] handler text, so the handler's shop-opening step is not confirmed from the cache; the claim itself rests on the KB and wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
