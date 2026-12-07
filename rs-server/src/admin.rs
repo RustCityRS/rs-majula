@@ -1966,6 +1966,10 @@ async fn obj_search(
 fn change(edit: PlayerEdit) -> Change {
     match edit {
         PlayerEdit::SetStat { stat, level } => Change::SetStat { stat, level },
+        PlayerEdit::SetVarp { varp, value } => Change::SetVarp {
+            varp: varp.to_string(),
+            value,
+        },
         PlayerEdit::Give { inv, obj, count } => Change::Give { inv, obj, count },
         PlayerEdit::Take { inv, obj, count } => Change::Take { inv, obj, count },
         PlayerEdit::Move { x, z, level } => Change::Move { x, z, level },
@@ -3085,6 +3089,28 @@ mod tests {
                 .all(|b| b == b'-' || CODE_ALPHABET.contains(&b))
         );
         assert_ne!(reset_code(), code);
+    }
+
+    #[test]
+    fn set_varp_edits_name_the_varp_or_give_its_id() {
+        let named: PlayerEdit =
+            serde_json::from_str(r#"{"kind":"set_varp","varp":"cookquest","value":2}"#).unwrap();
+        let by_id: PlayerEdit =
+            serde_json::from_str(r#"{"kind":"set_varp","varp":29,"value":2}"#).unwrap();
+        let (Change::SetVarp { varp: a, value: 2 }, Change::SetVarp { varp: b, value: 2 }) =
+            (change(named), change(by_id))
+        else {
+            panic!("set_varp is a SetVarp");
+        };
+        assert_eq!((a.as_str(), b.as_str()), ("cookquest", "29"));
+        assert_eq!(
+            edit_level(&PlayerEdit::SetVarp {
+                varp: rs_admin_api::VarpRef::Id(29),
+                value: 0
+            })
+            .0,
+            MAINTAINER
+        );
     }
 
     #[test]
