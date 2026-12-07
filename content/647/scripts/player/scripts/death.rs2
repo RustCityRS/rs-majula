@@ -179,6 +179,10 @@ if (inv_total(worn, $obj) > 0) {
 } else if (inv_total(inv, $obj) > 0) {
     inv_moveitem(inv, deathkeep, $obj, 1);
 }
+// Troll Romance: a kept sled is no longer stood on.
+if ($obj = trollromance_toboggon_waxed) {
+    %wearing_sled = ^false;
+}
 
 // What a death does with what is left in a slot: 289's destroy_drop and
 // destroy_death objs and 2011's always-lost ones are destroyed, an untradeable
