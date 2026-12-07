@@ -1,0 +1,100 @@
+// Lumbridge Home Teleport (2011's spellbook, magic:sb48 = 192:24). Not in 289 (the spell is from
+// 27 September 2006). 2011's, from the wiki's Lumbridge Home Teleport page, rev 541256
+// (2011-05-16): no runes, no experience, level 0; about ten seconds to cast; it cannot be cast in
+// combat and combat interrupts it; useless beyond level 20 Wilderness; its 30-minute wait was
+// removed by a hidden update on 28 March 2011, so there is none. Edgeville Home Teleport, rev
+// 530377 (2011-04-27): "Similar to logging out, the spell can only be used 10 seconds after
+// combat" (logging out waits 16 ticks: login_logout/combat_preventlogout.rs2). Cache 786's Task
+// "There's No Place Like Home" (task 372, struct 1533): "This spell costs no runes, but takes a
+// while to cast and is interrupted if you are attacked", to "return to Lumbridge Castle". The
+// same struct's "once every half hour" is the Task's November 2010 text, before the March update.
+[if_button,magic:sb48]
+if_close;
+if (p_finduid(uid) = false) {
+    return;
+}
+// 2011's Lumbridge Teleport refusal for the same rule (teleport.rs2).
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~home_teleport_in_combat = true) {
+    // No source found for the refusal's text: a stand-in, unverified.
+    mes("You can't use this teleport during combat.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+p_stopaction;
+clearqueue(home_teleport);
+~home_teleport_play(1);
+weakqueue(home_teleport, 0, map_clock);
+
+// Within 16 ticks (10 seconds) of being hit by an npc or a player.
+[proc,home_teleport_in_combat]()(boolean)
+if (add(%lastcombat, 16) > map_clock | add(%lastcombat_pvp, 16) > map_clock) {
+    return(true);
+}
+return(false);
+
+// One step a tick, counted from the cast's first tick ($start), so each step lands on its own
+// tick however the weak queue is walked (a script queued from a queue script runs a tick later
+// than its delay says when nothing follows it in the queue). A weak queue: walking or any other
+// action ends it (the wiki's "draw circle" emote: moving once the circle is drawn leaves it on the
+// ground), and so does a hit, checked here.
+[queue,home_teleport](int $start)
+if (~home_teleport_in_combat = true) {
+    return;
+}
+def_int $step = add(sub(map_clock, $start), 1);
+if ($step > 17) {
+    ~tele_checks;
+    // Lumbridge Teleport's own square (magic_spells.dbrow, 3221 3218), in the castle's
+    // courtyard: the wiki's List of spells, rev 540850 (2011-05-17), has Dungeon Home Teleport
+    // go to "the centre of Lumbridge Castle, the same destination as Lumbridge Home Teleport".
+    // Void's, unconfirmed: its lumbridge_teleport area, 3221-3222 x 3217-3220, lies inside.
+    ~p_telejump_safe(map_findsquare(0_50_50_21_18, 0, 2, ^map_findsquare_lineofwalk));
+    %varplayerbit_8532 = 1;
+    ~task_complete(372);
+    return;
+}
+if ($step > 1) {
+    ~home_teleport_play($step);
+}
+weakqueue(home_teleport, 0, $start);
+
+[proc,home_teleport_play](int $step)
+def_seq $seq;
+def_spotanim $spotanim;
+$seq, $spotanim = ~home_teleport_step($step);
+anim($seq, 0);
+spotanim_pl($spotanim, 0, 0);
+
+// The cast's seventeen steps. Void's, unconfirmed: the seqs (void-634 teleport.anims.toml,
+// home_tele_1..17). Cache 786 backs them: all seventeen are on one skeleton (1576) with
+// postanim_move=abortanim, each a tick long before a 30-cycle hold, so one a tick runs about
+// ten seconds. The circle's spotanims are cache 786's seventeen on model 1202 (775, 800-804,
+// 1703-1713), in id order; each one's seq has its step's frame delays (seq_114 with seq_1722 and
+// so on, the last pair alike frame for frame). Void's own list skips 802 and step 8.
+[proc,home_teleport_step](int $step)(seq, spotanim)
+switch_int ($step) {
+    case 1 : return(seq_1722, spotanim_775);
+    case 2 : return(seq_1723, spotanim_800);
+    case 3 : return(seq_1724, spotanim_801);
+    case 4 : return(seq_1725, spotanim_802);
+    case 5 : return(seq_2798, spotanim_803);
+    case 6 : return(seq_2799, spotanim_804);
+    case 7 : return(seq_2800, spotanim_1703);
+    case 8 : return(seq_3195, spotanim_1704);
+    case 9 : return(seq_4643, spotanim_1705);
+    case 10 : return(seq_4645, spotanim_1706);
+    case 11 : return(seq_4646, spotanim_1707);
+    case 12 : return(seq_4847, spotanim_1708);
+    case 13 : return(seq_4848, spotanim_1709);
+    case 14 : return(seq_4849, spotanim_1710);
+    case 15 : return(seq_4850, spotanim_1711);
+    case 16 : return(seq_4851, spotanim_1712);
+    case default : return(seq_4852, spotanim_1713);
+}

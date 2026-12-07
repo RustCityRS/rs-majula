@@ -22894,6 +22894,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=The left hand side of the gate.
+// 289's category (areas/area_barbarian_outpost/configs/barbarian_outpost.loc): the gate's
+// script is [oploc1,_outpost_gate].
+category=outpost_gate
 
 // 2116
 [barbariangater]
@@ -22905,6 +22908,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=The right hand side of the gate.
+// 289's category (areas/area_barbarian_outpost/configs/barbarian_outpost.loc): the gate's
+// script is [oploc1,_outpost_gate].
+category=outpost_gate
 
 // 2117
 [scorpionwall]
@@ -26564,6 +26570,7 @@ name=Cupboard
 cursor1=1,cursor_open
 occlude=yes
 desc=This may be worth opening.
+param=cupboard_other,grandtree_cupboardopen
 
 // 2435
 [grandtree_cupboardopen]
@@ -26576,6 +26583,7 @@ name=Cupboard
 cursor1=2,cursor_search
 occlude=yes
 desc=This may be worth opening.
+param=cupboard_other,grandtree_cupboardclosed
 
 // 2436
 [grandtree_chestclosed]
@@ -26604,6 +26612,7 @@ model=5,model_968
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=shipyard_gate
 
 // 2439
 [grandtree_fencegate_r]
@@ -26616,6 +26625,7 @@ model=5,model_968
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=shipyard_gate
 
 // 2440
 [grandtree_pillart]
@@ -26625,6 +26635,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2441
 [grandtree_pillaru]
@@ -26634,6 +26645,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2442
 [grandtree_pillarz]
@@ -26643,6 +26655,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2443
 [grandtree_pillaro]
@@ -26652,6 +26665,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2444
 [grandtree_trapdoorclosed]
@@ -45092,6 +45106,10 @@ model=8,model_4135
 name=Broken Wall
 occlude=yes
 desc=Looks like a pile of ancient rubble.
+category=category_226
+param=next_loc_stage,templewall_1
+param=temple_wall_level,0
+op3=hidden
 
 // 4069
 [templewall_1]
@@ -45101,6 +45119,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_2
+param=prev_loc_stage,templewall_base
+param=temple_wall_level,1
+op3=hidden
 
 // 4070
 [templewall_2]
@@ -45110,6 +45133,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_3
+param=prev_loc_stage,templewall_1
+param=temple_wall_level,2
+op3=hidden
 
 // 4071
 [templewall_3]
@@ -45119,6 +45147,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_4
+param=prev_loc_stage,templewall_2
+param=temple_wall_level,3
+op3=hidden
 
 // 4072
 [templewall_4]
@@ -45128,6 +45161,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_5
+param=prev_loc_stage,templewall_3
+param=temple_wall_level,4
+op3=hidden
 
 // 4073
 [templewall_5]
@@ -45137,6 +45175,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_6
+param=prev_loc_stage,templewall_4
+param=temple_wall_level,5
+op3=hidden
 
 // 4074
 [templewall_6]
@@ -45146,6 +45189,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_7
+param=prev_loc_stage,templewall_5
+param=temple_wall_level,6
+op3=hidden
 
 // 4075
 [templewall_7]
@@ -45155,6 +45203,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_8
+param=prev_loc_stage,templewall_6
+param=temple_wall_level,7
+op3=hidden
 
 // 4076
 [templewall_8]
@@ -45164,6 +45217,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_9
+param=prev_loc_stage,templewall_7
+param=temple_wall_level,8
+op3=hidden
 
 // 4077
 [templewall_9]
@@ -45173,6 +45231,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=It's nearly a wall.
+category=category_226
+param=next_loc_stage,templewall_10
+param=prev_loc_stage,templewall_8
+param=temple_wall_level,9
+op3=hidden
 
 // 4078
 [templewall_10]
@@ -45182,6 +45245,10 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=A rebuilt wall.
+category=category_226
+param=temple_wall_level,10
+param=prev_loc_stage,templewall_9
+op3=hidden
 
 // 4079
 [templewallcorner_base]
@@ -45190,6 +45257,10 @@ model=8,model_4137
 name=Broken Wall
 occlude=yes
 desc=The broken wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_1
+param=temple_wall_level,0
+op3=hidden
 
 // 4080
 [templewallcorner_1]
@@ -45199,6 +45270,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_2
+param=prev_loc_stage,templewallcorner_base
+param=temple_wall_level,1
+op3=hidden
 
 // 4081
 [templewallcorner_2]
@@ -45208,6 +45284,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_3
+param=prev_loc_stage,templewallcorner_1
+param=temple_wall_level,2
+op3=hidden
 
 // 4082
 [templewallcorner_3]
@@ -45217,6 +45298,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_4
+param=prev_loc_stage,templewallcorner_2
+param=temple_wall_level,3
+op3=hidden
 
 // 4083
 [templewallcorner_4]
@@ -45226,6 +45312,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_5
+param=prev_loc_stage,templewallcorner_3
+param=temple_wall_level,4
+op3=hidden
 
 // 4084
 [templewallcorner_5]
@@ -45235,6 +45326,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_6
+param=prev_loc_stage,templewallcorner_4
+param=temple_wall_level,5
+op3=hidden
 
 // 4085
 [templewallcorner_6]
@@ -45244,6 +45340,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_7
+param=prev_loc_stage,templewallcorner_5
+param=temple_wall_level,6
+op3=hidden
 
 // 4086
 [templewallcorner_7]
@@ -45253,6 +45354,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_8
+param=prev_loc_stage,templewallcorner_6
+param=temple_wall_level,7
+op3=hidden
 
 // 4087
 [templewallcorner_8]
@@ -45262,6 +45368,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_9
+param=prev_loc_stage,templewallcorner_7
+param=temple_wall_level,8
+op3=hidden
 
 // 4088
 [templewallcorner_9]
@@ -45271,6 +45382,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The nearly repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_10
+param=prev_loc_stage,templewallcorner_8
+param=temple_wall_level,9
+op3=hidden
 
 // 4089
 [templewallcorner_10]
@@ -45280,6 +45396,10 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The repaired wall of a temple.
+category=category_226
+param=prev_loc_stage,templewallcorner_9
+param=temple_wall_level,10
+op3=hidden
 
 // 4090
 [templefire_altar]
@@ -45300,6 +45420,7 @@ name=Fire altar
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=An ancient fire altar.
+op3=hidden
 
 // 4092
 [templefire_altar_nofire_broken]
@@ -45317,6 +45438,7 @@ model=8,model_4138
 name=Funeral Pyre
 occlude=yes
 desc=A place to cremate the dead. Needs some wood.
+op4=hidden
 
 // 4094
 [temple_pyre_logs]
@@ -45326,6 +45448,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_logs
 
 // 4095
 [temple_pyre_oak]
@@ -45339,6 +45463,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_oak
 
 // 4096
 [temple_pyre_willow]
@@ -45348,6 +45474,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_willow
 
 // 4097
 [temple_pyre_maple]
@@ -45361,6 +45489,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_maple
 
 // 4098
 [temple_pyre_yew]
@@ -45370,6 +45500,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_yew
 
 // 4099
 [afr_hotel_bed_multi]
@@ -45389,6 +45521,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_logs
+op4=hidden
 
 // 4101
 [temple_pyre_bones_oak]
@@ -45403,6 +45538,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_oak_logs
+op4=hidden
 
 // 4102
 [temple_pyre_bones_willow]
@@ -45413,6 +45551,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_willow_logs
+op4=hidden
 
 // 4103
 [temple_pyre_bones_maple]
@@ -45427,6 +45568,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_maple_logs
+op4=hidden
 
 // 4104
 [temple_pyre_bones_yew]
@@ -45437,6 +45581,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_yew_logs
+op4=hidden
 
 // 4105
 [afr_hairdryer_multi]
@@ -52850,6 +52997,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, full of bananas.
+// 289's server keys (mm_bananatreefull, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreefour
 
 // 4750
 [mm_bananatreefour]
@@ -52864,6 +53014,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with lots of bananas.
+// 289's server keys (mm_bananatreefour, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreethree
 
 // 4751
 [mm_bananatreethree]
@@ -52878,6 +53031,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with many bananas.
+// 289's server keys (mm_bananatreethree, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreetwo
 
 // 4752
 [mm_bananatreetwo]
@@ -52892,6 +53048,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with a few bananas.
+// 289's server keys (mm_bananatreetwo, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeone
 
 // 4753
 [mm_bananatreeone]
@@ -52906,6 +53065,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with but one banana.
+// 289's server keys (mm_bananatreeone, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeempty
 
 // 4754
 [mm_bananatreeempty]
@@ -112898,6 +113060,7 @@ bgsoundvolume=50
 model=8,model_8310
 name=Cooking range
 occlude=yes
+category=cooking_oven
 
 // 8751
 [elf_village_counter]
@@ -147412,6 +147575,11 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1156
 desc=The door is closed.
+// Falador's castle and town doors (cache 786's l46_52 and l47_52: 22 shut, 5 open) stand where
+// 289 had its ordinary door pair, 1530 and 1531, on the same tiles and angles (Sir Vyvin's at
+// level 2, 2982,3337, among them). 11715 is this door open: the same models, op1 Close.
+category=door_closed
+param=next_loc_stage,fai_falador_poor_castle_door_open
 
 // 11715
 [fai_falador_poor_castle_door_open]
@@ -147438,6 +147606,8 @@ name=Door
 occlude=yes
 unknown170=1156
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,fai_falador_poor_castle_door
 
 // 11716
 [fai_falador_castledoubledoorl]
@@ -291021,6 +291191,8 @@ name=Door
 occlude=yes
 unknown170=948
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,door_24376
 
 // 24376
 [door_24376]
@@ -291048,6 +291220,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,door_24375
 
 // 24377
 [fai_varrock_door_open_taller]
@@ -291075,6 +291249,8 @@ name=Door
 occlude=yes
 unknown170=1111
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,door_24378
 
 // 24378
 [door_24378]
@@ -291103,6 +291279,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1111
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,fai_varrock_door_open_taller
 
 // 24379
 [door_24379]
@@ -311303,6 +311481,9 @@ model=1,model_27342
 name=Odd-looking wall
 cursor1=1,cursor_open
 occlude=no
+// 289's category and open form, which the wall's script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,elemental_workshop_oddwall_r_open
 
 // 26115
 [elemental_workshop_oddwall_l]
@@ -311314,6 +311495,9 @@ model=1,model_27334
 name=Odd-looking wall
 cursor1=1,cursor_open
 occlude=no
+// 289's category and open form, which the wall's script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,elemental_workshop_oddwall_l_open
 
 // 26116
 [elemental_workshop_oddwall_r_open]
@@ -346242,6 +346426,8 @@ recol2d=1451
 model=8,model_32061
 name=Funeral pyre
 occlude=yes
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_magic
 
 // 29182
 [temple_pyre_bones_magic]
@@ -346255,6 +346441,9 @@ model=8,model_32061
 name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
+category=category_2052
+param=funeral_pyre_struct,pyre_magic_logs
+op4=hidden
 
 // 29183
 [loc_29183]
@@ -383920,6 +384109,8 @@ model=8,model_37215
 name=Root
 cursor1=1,cursor_search
 occlude=yes
+// 289's largeroot_gnome / largeroot2_gnome (The Grand Tree's roots; their ids are compost bins in cache 786).
+category=grandtree_root
 
 // 32320
 [di2_largeroot_gnome_02]
@@ -383935,6 +384126,8 @@ model=8,model_37201
 name=Root
 cursor1=1,cursor_search
 occlude=yes
+// 289's largeroot_gnome / largeroot2_gnome (The Grand Tree's roots; their ids are compost bins in cache 786).
+category=grandtree_root
 
 // 32321
 [di2_gargoyle]
