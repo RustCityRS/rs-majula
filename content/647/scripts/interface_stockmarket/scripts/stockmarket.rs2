@@ -1,0 +1,85 @@
+// 2011's Grand Exchange windows: the exchange itself (stockmarket, 105), the
+// collection box (stockcollect, 109) and the trade history
+// (exchange_history, 643). The clerks open all three (grand_exchange_clerk.rs2);
+// a banker's or a booth's Collect opens the collection box (banker.rs2,
+// bank_booth.rs2). A player's six offers reach the client at login
+// (UPDATE_STOCKMARKET_SLOT, rs-engine stockmarket.rs); each offer's two-space
+// collection box is inv stockmarket_collect0-5 (enum 1079), which the
+// windows' clientscripts draw. 2011's client keys an inv by its id, so
+// each is sent whole when a window opens, and stops going when it closes.
+
+[label,stockmarket_open]
+// 2011's client shows the summary of all six offers while varp 1112 (the
+// offer looked at) is -1, or while that offer is empty and varp 1113 (the
+// kind of new offer chosen) is -1 (clientscript 621,
+// stockmarket_onstocktransmit_to_layer_move). The exchange opens on the
+// summary.
+%varplayer_1112 = -1;
+%varplayer_1113 = -1;
+~stockmarket_transmit_collect(stockmarket:offersummary0, stockmarket:offersummary1, stockmarket:offersummary2, stockmarket:offersummary3, stockmarket:offersummary4, stockmarket:offersummary5);
+if_openmain(stockmarket);
+// The cache shows the box "Warning: You're trying to sell an item for far
+// less than its guide price!" (stockmarket:warning_layer) over the sell page
+// from the start. It shows only when Confirm triggers it
+// (stockmarket_offers.rs2), so it is hidden each time the exchange opens.
+~stockmarket_unwarn;
+// An offer page's two box spaces: their options are the client's
+// (proc 593, sm_updaterunninglayer); stockmarket_collect.rs2.
+if_setevents(stockmarket:offercollect_a, -1, -1, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+if_setevents(stockmarket:offercollect_b, -1, -1, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);
+
+[label,stockcollect_open]
+// 2011's collection box draws each offer's box from its inv
+// (clientscript 654, stockcollect_onload; proc 4114, stockcollect_refresh).
+~stockmarket_transmit_collect(stockcollect:offerbutton0, stockcollect:offerbutton1, stockcollect:offerbutton2, stockcollect:offerbutton3, stockcollect:offerbutton4, stockcollect:offerbutton5);
+// Its title is the cache's own, " Collection Box": "Collection Box" in
+// May 2011 (3ussM7P1j00 @ 398.2, 2011-05-13; 1TgCfiATbLE @ 72, 2011-06-21).
+// Before the exchange's update of 1 February 2011 it was "Grand Exchange -
+// Collection Box" (07PHniIaNZc @ 108, 2011-01-20; M4Sl3DsTtio @ 244,
+// 2010-05-20).
+if_openmain(stockcollect);
+// Each offer's two spaces, the sub-components 0 and 2 the client makes in
+// its stockcollect:offersummary (proc 662); stockmarket_collect.rs2.
+~stockcollect_events(stockcollect:offersummary0);
+~stockcollect_events(stockcollect:offersummary1);
+~stockcollect_events(stockcollect:offersummary2);
+~stockcollect_events(stockcollect:offersummary3);
+~stockcollect_events(stockcollect:offersummary4);
+~stockcollect_events(stockcollect:offersummary5);
+
+[label,exchange_history_open]
+// 2011's history lists the player's last five trades under "Offer type",
+// "Item name", "Quantity" and "Price" (07PHniIaNZc @ 62-76, 2011-01-20; its
+// title, the cache's "Item Back History", is what 2011 showed). No trade is
+// kept yet, so its five rows are empty: the cache's are placeholders
+// ("xxxxxxxxxxxxx", "name name name name name", "2,000,000,000", "2,000,000,000
+// gp"). An empty row is not seen in a recording.
+~exchange_history_row(exchange_history:history_1_type, exchange_history:history_1_name, exchange_history:com_30, exchange_history:com_40);
+~exchange_history_row(exchange_history:history_2_type, exchange_history:history_2_name, exchange_history:com_31, exchange_history:com_41);
+~exchange_history_row(exchange_history:history_3_type, exchange_history:history_3_name, exchange_history:com_32, exchange_history:com_42);
+~exchange_history_row(exchange_history:history_4_type, exchange_history:history_4_name, exchange_history:com_33, exchange_history:com_43);
+~exchange_history_row(exchange_history:history_5_type, exchange_history:history_5_name, exchange_history:com_34, exchange_history:com_44);
+if_openmain(exchange_history);
+
+// One empty row of the history: its offer type, item name, quantity (com_30-34)
+// and price (com_40-44).
+[proc,exchange_history_row](component $type, component $name, component $quantity, component $price)
+if_settext($type, "");
+if_settext($name, "");
+if_settext($quantity, "");
+if_settext($price, "");
+
+// Each offer's collection box goes to the client while its window is open
+// (2011's client reads inv stockmarket_collect<n> for offer n, enum 1079),
+// bound to that offer's own part of the window: a component transmits one
+// inv at a time.
+[proc,stockmarket_transmit_collect](component $com0, component $com1, component $com2, component $com3, component $com4, component $com5)
+inv_transmit(stockmarket_collect0, $com0);
+inv_transmit(stockmarket_collect1, $com1);
+inv_transmit(stockmarket_collect2, $com2);
+inv_transmit(stockmarket_collect3, $com3);
+inv_transmit(stockmarket_collect4, $com4);
+inv_transmit(stockmarket_collect5, $com5);
+
+[proc,stockcollect_events](component $com)
+if_setevents($com, 0, 2, ~inv_ops(^if_op1, ^if_op2, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, false, false);

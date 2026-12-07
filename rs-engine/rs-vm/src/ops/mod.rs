@@ -49,6 +49,8 @@ pub mod player;
 #[cfg(since_530)]
 pub mod region;
 pub mod server;
+#[cfg(all(since_647, before_742))]
+pub mod stockmarket;
 pub mod string;
 pub mod r#struct;
 /// `#testscript` commands, registered only by the headless runner.

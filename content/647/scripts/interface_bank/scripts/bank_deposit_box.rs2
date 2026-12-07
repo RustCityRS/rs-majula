@@ -1,0 +1,90 @@
+// 2011's deposit boxes (2011 wiki, Deposit Box, revid 528160, 16 May 2011):
+// "To use the deposit box, players simply click the box to open up the bank
+// deposit box window, which is an interface that shows the same items which
+// were in their inventory before clicking the bank deposit box. They can then
+// deposit items by clicking on the item, and can choose to deposit more than
+// one as if they were accessing their bank account through the normal method."
+// "Players can also deposit items to the bank deposit box without opening the
+// deposit box window. To do this, players click on the item and choose "use
+// item" and then clicking on the bank deposit box. A window will open in the
+// player's chat screen, asking the number of items the player wanted to store
+// into their bank." A box cannot withdraw or show the bank, and asks for no
+// PIN.
+//
+// Cache 786: the window is interface 11 bank_deposit_box, "The Bank of
+// RuneScape - Deposit Box": the backpack's grid (icons, 11:17), "Deposit
+// carried items" (deposit_inv, 11:18), "Deposit worn items" (deposit_worn,
+// 11:20), "Deposit beast of burden inventory" (bobdump, 11:22) and Close
+// (11:15). Recording YJa8YIqTeTM (uploaded 25 January 2011, Port Sarim) @
+// 4:09-4:13: the box's "Deposit", then the window with the backpack seven
+// across and four down, the three buttons under it, and every pot of flour
+// gone in one deposit. The grid's ops are void-634's (bank.ifaces.toml:
+// Deposit-1, -5, -10, -X as op5, -All as op6, Examine as op10), the bank's
+// own (bank_deposit.rs2) but for Deposit-<X>; RSBot's 2011 Bank.java deposits
+// with the same names. In the recording the backpack's side panel is hidden
+// while the window is open; here it stays (how 2011 hid it, no source shows).
+//
+// The boxes: cache 786's locs with op1 Deposit that 647's map places and the
+// wiki calls deposit boxes (its list: banks, stand-alone boxes, Barbarian
+// Assault, Trouble Brewing, and the random events' boxes, Leo the
+// Gravedigger's being his mausoleum). Stealing Creation's (sc_bank_deposit_box,
+// with its own Deposit-all) is that minigame's, not ported here.
+[oploc1,bank_deposit_box] @deposit_box_open;
+[oploc1,bank_deposit_box_26969] @deposit_box_open;
+[oploc1,bank_deposit_box_34755] @deposit_box_open;
+[oploc1,bank_deposit_box_36788] @deposit_box_open;
+[oploc1,deposit_box_24995] @deposit_box_open;
+[oploc1,kr_bank_deposit_box] @deposit_box_open;
+[oploc1,barbassault_bank_deposit_box] @deposit_box_open;
+[oploc1,game_brew_deposit_box] @deposit_box_open;
+[oploc1,gravedigger_mausoleum] @deposit_box_open;
+[oploc1,ame_update_certers_office_deposit_box] @deposit_box_open;
+[oploc1,ame_update_combilock_deopsit_box] @deposit_box_open;
+[oploc1,ame_update_sandwich_deopsit_box] @deposit_box_open;
+[oploc1,ame_update_prison_pete_deposit_box] @deposit_box_open;
+[oploc1,ame_update_evil_bob_deopsit_box] @deposit_box_open;
+[oploc1,ame_update_freakyforester_deposit_box] @deposit_box_open;
+
+// An item used on a box: "A window will open in the player's chat screen,
+// asking the number of items" (the wiki, above): the bank's Deposit-X.
+[oplocu,bank_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,bank_deposit_box_26969] @bank_deposit(last_useslot, null);
+[oplocu,bank_deposit_box_34755] @bank_deposit(last_useslot, null);
+[oplocu,bank_deposit_box_36788] @bank_deposit(last_useslot, null);
+[oplocu,deposit_box_24995] @bank_deposit(last_useslot, null);
+[oplocu,kr_bank_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,barbassault_bank_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,game_brew_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,gravedigger_mausoleum] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_certers_office_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_combilock_deopsit_box] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_sandwich_deopsit_box] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_prison_pete_deposit_box] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_evil_bob_deopsit_box] @bank_deposit(last_useslot, null);
+[oplocu,ame_update_freakyforester_deposit_box] @bank_deposit(last_useslot, null);
+
+[label,deposit_box_open]
+inv_transmit(inv, bank_deposit_box:icons);
+if_openmain(bank_deposit_box);
+// The grid, built by the client from the backpack as the trade screen's and
+// the shop's are (clientscript 150, interface_inv_init_big): seven across,
+// four down, as the recording shows it.
+runclientscript("interface_inv_init_big(bank_deposit_box:icons, inv, 7, 4, 0, null, \"Deposit-1\", \"Deposit-5\", \"Deposit-10\", \"\", \"Deposit-X\", \"Deposit-All\", \"\", \"\", \"\")");
+if_setevents(bank_deposit_box:icons, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^no_op, ^if_op5, ^if_op6, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+
+[if_close,bank_deposit_box]
+inv_stoptransmit(bank_deposit_box:icons);
+
+// The bank's own deposit (bank_deposit.rs2): its amounts, its X (asked, and
+// kept for the bank's Deposit-<X>), its checks and its messages.
+[if_button1,bank_deposit_box:icons] @bank_deposit(last_slot, 1);
+[if_button2,bank_deposit_box:icons] @bank_deposit(last_slot, 5);
+[if_button3,bank_deposit_box:icons] @bank_deposit(last_slot, 10);
+[if_button5,bank_deposit_box:icons] @bank_deposit(last_slot, null);
+[if_button6,bank_deposit_box:icons] @bank_deposit(last_slot, ^max_32bit_int);
+[if_button10,bank_deposit_box:icons] ~inv_examine(last_slot);
+
+// The bank's own buttons (bank.rs2), with its messages.
+[if_button,bank_deposit_box:deposit_inv] @bank_deposit_all(inv, "You have no items in your inventory to deposit.");
+[if_button,bank_deposit_box:deposit_worn] @bank_deposit_all(worn, "You have no equipped items to deposit.");
+[if_button,bank_deposit_box:bobdump] mes("You do not have a beast of burden.");

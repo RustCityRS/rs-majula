@@ -10,3 +10,6 @@ if (npc_findcat(loc_coord, bank_teller, 2, 0) = true) {
 
 // [oploc2,bankbooth] @openbank;
 [oploc2,_bank_booth] @openbank;
+// 2011: a booth's Collect (op3, cache 786) opens the Grand Exchange collection
+// box, as a banker's does (wiki "Bank", rev 520675, 2011-05-21).
+[oploc3,_bank_booth] @stockcollect_open;

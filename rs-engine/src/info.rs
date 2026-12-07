@@ -1646,6 +1646,12 @@ mod client_decode_tests {
             last_link: None,
             #[cfg(since_647)]
             client_session: 0,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_save: false,
+            #[cfg(since_647)]
+            count_prompt_tick: None,
         }
     }
 

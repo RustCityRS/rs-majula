@@ -203,6 +203,8 @@ pub mod update_reboot_timer;
 pub mod update_runenergy;
 pub mod update_runweight;
 pub mod update_stat;
+#[cfg(all(since_647, before_742))]
+pub mod update_stockmarket_slot;
 pub mod update_zone_full_follows;
 pub mod update_zone_partial_enclosed;
 pub mod update_zone_partial_follows;

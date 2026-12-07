@@ -13,7 +13,8 @@ use rs_vm::session::EngineHost;
 ///
 /// Collects opcode handler functions from the operation modules (core, db, debug,
 /// enum, interface, inv, lc, loc, nc, npc, number, obj, oc, player, server, string, struct, vars,
-/// region from rev 530 and controller from rev 647) and registers them in a single
+/// region from rev 530, controller from rev 647, and the Grand Exchange's
+/// stockmarket at 647) and registers them in a single
 /// registry that the VM uses at runtime to dispatch script opcodes.
 ///
 /// # Returns
@@ -48,6 +49,8 @@ pub fn register_ops() -> OpsRegistry<EngineHost<Engine>> {
     ops.extend(ops::region::build::<Engine>());
     #[cfg(since_647)]
     ops.extend(ops::controller::build::<Engine>());
+    #[cfg(all(since_647, before_742))]
+    ops.extend(ops::stockmarket::build::<Engine>());
     ops
 }
 
@@ -65,6 +68,33 @@ mod tests {
             IF_SETRESUMEBUTTONS,
             POP_VARPBIT,
             P_LOGOUT,
+        ] {
+            assert!(ops.contains(opcode), "missing opcode {opcode}");
+        }
+    }
+
+    /// The Grand Exchange's commands (rs-runec 0.7.6) run at 647, but for
+    /// the history's four, which the trading PR adds.
+    #[cfg(before_742)]
+    #[test]
+    fn world_registers_the_grand_exchange_commands() {
+        use runec::opcodes::*;
+        let ops = register_ops();
+        for opcode in [
+            STOCKMARKET_BUY,
+            STOCKMARKET_SELL,
+            STOCKMARKET_ABORT,
+            STOCKMARKET_GETOFFERTYPE,
+            STOCKMARKET_GETOFFERITEM,
+            STOCKMARKET_GETOFFERPRICE,
+            STOCKMARKET_GETOFFERCOUNT,
+            STOCKMARKET_GETOFFERCOMPLETEDCOUNT,
+            STOCKMARKET_GETOFFERCOMPLETEDGOLD,
+            STOCKMARKET_ISOFFEREMPTY,
+            STOCKMARKET_ISOFFERSTABLE,
+            STOCKMARKET_ISOFFERADDING,
+            STOCKMARKET_ISOFFERFINISHED,
+            STOCKMARKET_GUIDEPRICE,
         ] {
             assert!(ops.contains(opcode), "missing opcode {opcode}");
         }

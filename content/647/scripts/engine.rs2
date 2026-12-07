@@ -198,6 +198,37 @@
 [command,p_clanforumqfcdialog]
 [command,p_stringdialog]
 [command,p_setdisplayname](string $name)
+
+// Grand Exchange (rs-runec 0.7.6). The reads are the client's own commands
+// 3903-3913, on the active player's offer slots (0-5).
+// info: 0 if the offer in $slot is to buy, 1 to sell
+[command,stockmarket_getoffertype](int $slot)(int)
+// info: The obj the offer in $slot trades, or null for an empty slot
+[command,stockmarket_getofferitem](int $slot)(obj)
+// info: The price each of the offer in $slot
+[command,stockmarket_getofferprice](int $slot)(int)
+// info: How many the offer in $slot is to trade
+[command,stockmarket_getoffercount](int $slot)(int)
+// info: How many the offer in $slot has traded
+[command,stockmarket_getoffercompletedcount](int $slot)(int)
+// info: The coins the offer in $slot has traded for
+[command,stockmarket_getoffercompletedgold](int $slot)(int)
+// info: Return true if $slot has no offer
+[command,stockmarket_isofferempty](int $slot)(boolean)
+// info: Return true if the offer in $slot is trading
+[command,stockmarket_isofferstable](int $slot)(boolean)
+// info: Return true if the offer in $slot is being submitted
+[command,stockmarket_isofferadding](int $slot)(boolean)
+// info: Return true if the offer in $slot is finished: all traded, or aborted
+[command,stockmarket_isofferfinished](int $slot)(boolean)
+// info: The guide price of $obj (2011-05-12's), or -1 if it is not on the exchange
+[command,stockmarket_guideprice](obj $obj)(int)
+// info: Place an offer in the empty $slot to buy $count of $obj at $price each; the script takes the coins first. Return false if the slot is not empty
+[command,stockmarket_buy](int $slot, obj $obj, int $count, int $price)(boolean)
+// info: Place an offer in the empty $slot to sell $count of $obj at $price each; the script takes the objs first. Return false if the slot is not empty
+[command,stockmarket_sell](int $slot, obj $obj, int $count, int $price)(boolean)
+// info: Abort the offer in $slot: what it has not traded goes to its collection box. Return false if it is not trading
+[command,stockmarket_abort](int $slot)(boolean)
 [command,p_get_suggestion](int $index)(string)
 [command,p_next_suggestions]
 [command,p_prev_suggestions]

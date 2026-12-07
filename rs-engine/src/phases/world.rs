@@ -33,6 +33,9 @@ impl Engine {
         self.process_obj_delayed_queue();
         // - npc hunt players
         self.process_npc_hunt_players();
+        // - Grand Exchange offers placed last tick start trading
+        #[cfg(all(since_647, before_742))]
+        self.stockmarket_submit();
     }
 
     /// Drains the world script queue and executes any scripts whose delay
