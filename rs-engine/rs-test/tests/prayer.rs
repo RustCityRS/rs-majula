@@ -655,3 +655,76 @@ fn a_free_world_refuses_retribution() {
         );
     });
 }
+
+/// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
+/// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
+/// 547940's table, and each bone's page: Bat bones 521026, Wyvern bones
+/// 562188, Zogre bones 562982, Fayrg bones 531955, Raurg bones 549256, Ourg
+/// bones 546257, Dagannoth bones 527558, Frost dragon bones 533456, Long bone
+/// 541033, Curved bone 527296, Ancient bones 518849, Monkey bones 544005,
+/// Monkey bones (Zombie) 544006, Monkey bones (large) 544007 ("18 or 20").
+/// The ninja monkeys' and skeleton's bones keep 289's (no 2011 page).
+#[cfg(since_647)]
+#[test]
+fn bones_bury_for_2011s_xp() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("bonexp").expect("login");
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (name, xp) in [
+            ("bat_bones", 53),
+            ("wyvern_bones", 500),
+            ("zogre_bones", 225),
+            ("zogre_ancestral_bones_fayg", 840),
+            ("zogre_ancestral_bones_raurg", 960),
+            ("zogre_ancestral_bones_ourg", 1400),
+            ("ourg_bones", 1400),
+            ("dagannoth_king_bones", 1250),
+            ("frost_dragon_bones", 1800),
+            ("dorgesh_construction_bone", 150),
+            ("dorgesh_construction_bone_curved", 150),
+            ("restless_bones", 2000),
+            ("mm_normal_monkey_bones", 50),
+            ("mm_small_zombie_monkey_bones", 50),
+            ("mm_large_zombie_monkey_bones", 50),
+            ("mm_normal_gorilla_monkey_bones", 180),
+            ("mm_bearded_gorilla_monkey_bones", 200),
+            ("mm_small_ninja_monkey_bones", 160),
+            ("mm_medium_ninja_monkey_bones", 180),
+            ("mm_skeleton_bones", 30),
+        ] {
+            let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, obj, 1);
+            let before = player.stats.xp[PRAYER];
+            client.packets();
+            client.if_button(1, BACKPACK, 0, obj);
+            let mut said = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                said.extend(HarnessClient::game_messages(&client.packets()));
+            }
+            // The xp adds up over the bones, so some of them level Prayer up
+            // (levelup.rs2's "You've just advanced a Prayer level!").
+            said.retain(|(_, m)| !m.starts_with("You've just advanced"));
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.invs.get(&inv).unwrap().get(0).is_none(),
+                "{name} buried"
+            );
+            assert_eq!(player.stats.xp[PRAYER] - before, xp, "{name}");
+            assert_eq!(
+                said,
+                [
+                    (0, "You dig a hole in the ground...".to_string()),
+                    (0, "You bury the bones.".to_string()),
+                ],
+                "{name}"
+            );
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
