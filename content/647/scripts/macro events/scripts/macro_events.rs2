@@ -51,6 +51,7 @@ switch_int ($event) {
     case ^macro_drill_demon : ~macro_drill_demon_spawn;
     case ^macro_freaky_forester : ~macro_freaky_forester_spawn;
     case ^macro_evil_bob : ~macro_evil_bob_spawn;
+    case ^macro_pinball : ~macro_mysterious_old_man_spawn($event);
 }
 
 [proc,macro_event_area](coord $coord)(boolean)
@@ -106,6 +107,16 @@ if (~drill_demon_in_yard = true) {
     ~drill_demon_login;
     return;
 }
+// 2011's Pinball keeps its game over a log out (macro_event_pinball.rs2).
+if (%macro_pinball_started = 1) {
+    if (inzone(0_30_78_0_0, 3_30_78_63_63, coord) = true) {
+        ~pinball_login;
+        return;
+    }
+    // Saved (varp 727), but not in the arena (map square 30_78): a game
+    // left some other way, as by a staff teleport, is over.
+    %macro_pinball_var = 0;
+}
 def_int $macro_event = %macro_event;
 %macro_event = 0;
 // An event's step (the Mime's answers, the Sandwich lady's offer, the Drill
@@ -127,7 +138,7 @@ return(enum(int, npc, general_macro_events, $event));
 [proc,macro_event_set_random]()(int)
 // 2011: every random event is a teleport (2011 wiki, Random events), and of
 // 289's only the Maze and the Mime remain; 2011's Sandwich lady, Drill Demon,
-// Freaky Forester and Evil Bob are ported too
+// Freaky Forester, Evil Bob and Pinball are ported too
 // (others are not yet). 289 gave a rolled teleport event a quarter of the
 // time and none above level 20 of the Wilderness; that is kept for these,
 // with no 2011 source found for the odds or the Wilderness limit. No source
@@ -135,7 +146,7 @@ return(enum(int, npc, general_macro_events, $event));
 if (random(4) ! 0 | ~wilderness_level(coord) > 20) {
     return(^no_macro_event);
 }
-return(~random_range(^macro_mime, ^macro_evil_bob));
+return(~random_range(^macro_mime, ^macro_pinball));
 // def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
 
 // if ($random >= ^teleport_macro_start & (random(4) ! 0 | ~wilderness_level(coord) > 20)) {

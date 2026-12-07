@@ -27,6 +27,13 @@ switch_int ($random_old_man_event) {
     //     ~macro_events_varps_reset;
     //     ~give_strange_box;
     //     return;
+    // 2011's Pinball (macro_event_pinball.rs2): what he says or does where he
+    // finds the player, no source shows (jbvD7_HZBbQ starts in the arena).
+    case ^macro_pinball :
+        p_delay(1);
+        npc_del;
+        ~start_macro_pinball;
+        return;
     case ^macro_maze : // Maze
         npc_say("Aha, you'll do <displayname>!"); // No bowing for maze event, either according to https://youtu.be/A0V4NJn11ow?si=iVJ16Z7Yv4ueT4ao&t=11
         p_delay(1);

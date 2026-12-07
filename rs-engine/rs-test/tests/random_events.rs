@@ -1686,3 +1686,213 @@ fn evil_bob_wants_one_more_fish_for_each_wrong_one() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+/// 2011's Pinball (macro_event_pinball.rs2): `~macro_event 13`.
+#[cfg(rev = "647")]
+const PINBALL: &str = "~macro_event 13";
+
+/// The arena, map square 30_78's south-west corner, and its five posts.
+#[cfg(rev = "647")]
+const ARENA: (u16, u16) = (30 * 64, 78 * 64);
+
+#[cfg(rev = "647")]
+const POSTS: [(u16, u16); 5] = [(47, 54), (49, 57), (52, 58), (55, 57), (57, 54)];
+
+/// Varp 727's varbits: the post with rings (1-5), the score and complete.
+#[cfg(rev = "647")]
+fn pinball(engine: &Engine, pid: u16) -> (usize, i32, i32) {
+    let v = varp(engine, pid, "macro_pinball_var");
+    (((v >> 1) & 15) as usize, (v >> 9) & 1023, (v >> 19) & 1)
+}
+
+/// Every text the client was sent over `n` ticks.
+#[cfg(rev = "647")]
+fn texts(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    for _ in 0..n {
+        engine.cycle();
+        out.extend(
+            talk::settexts(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    out
+}
+
+/// Tags post `post` (1-5): the glowing loc if it has rings, else the plain.
+#[cfg(rev = "647")]
+fn tag(engine: &mut Engine, client: &mut HarnessClient, post: usize) -> Vec<String> {
+    let (current, _, _) = pinball(engine, client.pid);
+    let id = 15000 + 2 * (post as i32 - 1) + i32::from(post != current);
+    let (x, z) = POSTS[post - 1];
+    client.op_loc(1, ARENA.0 + x, ARENA.1 + z, TypeId::from_int(id));
+    texts(engine, client, 12)
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gift() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "wizard");
+        cheat(&mut client, PINBALL);
+        let arrival = talk::converse(engine, &mut client, &[], 20);
+        assert_eq!(
+            mapsquare(engine, client.pid),
+            (30, 78),
+            "{:?}",
+            arrival.texts
+        );
+        for line in [
+            "The rules of the game are quite simple.",
+            "Don't tag the ones that do not have rings around the",
+            "See you later!",
+            "Wait, I didn't ask to play this game!",
+        ] {
+            assert!(arrival.said(line), "{line}: {:?}", arrival.texts);
+        }
+        assert!(
+            arrival.said("Tag the post with the <col=0000ff>flashing rings</col>."),
+            "{:?}",
+            arrival.texts
+        );
+        // Its song, unlocked as the game starts.
+        assert!(
+            arrival
+                .messages
+                .iter()
+                .any(|m| m == "<col=ff0000>You have unlocked a new music track: Pinball Wizard."),
+            "{:?}",
+            arrival.messages
+        );
+        assert_eq!(pinball(engine, client.pid).1, 0);
+        for score in 1..=10 {
+            let (current, _, _) = pinball(engine, client.pid);
+            assert!((1..=5).contains(&current), "a post has rings");
+            let said = tag(engine, &mut client, current);
+            assert_eq!(pinball(engine, client.pid).1, score, "{said:?}");
+            if score < 10 {
+                assert!(
+                    said.iter()
+                        .any(|s| s == "Well done! Now tag the next post."),
+                    "{said:?}"
+                );
+            } else {
+                assert!(
+                    said.iter()
+                        .any(|s| s == "Congratulations - you can now leave the arena."),
+                    "{said:?}"
+                );
+            }
+        }
+        assert_eq!(pinball(engine, client.pid).2, 1);
+        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        ticks(engine, &mut client, 25);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert_eq!(varp(engine, client.pid, "macro_pinball_var"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "tilter");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        let (current, _, _) = pinball(engine, client.pid);
+        tag(engine, &mut client, current);
+        assert_eq!(pinball(engine, client.pid).1, 1);
+        let (current, _, _) = pinball(engine, client.pid);
+        let wrong = current % 5 + 1;
+        let said = tag(engine, &mut client, wrong);
+        assert_eq!(pinball(engine, client.pid).1, 0, "{said:?}");
+        let (current, _, _) = pinball(engine, client.pid);
+        tag(engine, &mut client, current);
+        assert_eq!(pinball(engine, client.pid).1, 1);
+        // Leaving before ten points: back among the posts, with none.
+        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        ticks(engine, &mut client, 25);
+        assert_eq!(mapsquare(engine, client.pid), (30, 78));
+        assert_eq!(pinball(engine, client.pid).1, 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn pinball_keeps_the_game_over_a_log_out() {
+    runner::on_loaded_engine(|engine| {
+        // Varp 727 is saved, as 2011 kept the game (jbvD7_HZBbQ @ 2:55-2:58).
+        let id = engine
+            .cache
+            .varps
+            .get_by_debugname("macro_pinball_var")
+            .unwrap()
+            .id;
+        assert_eq!(
+            engine.cache.varps.get_by_id(id).unwrap().scope,
+            rs_pack::cache::varp::VarPlayerScope::Perm
+        );
+        let mut client = developer(engine, "tilter");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        for _ in 0..2 {
+            let (current, _, _) = pinball(engine, client.pid);
+            tag(engine, &mut client, current);
+        }
+        assert_eq!(pinball(engine, client.pid).1, 2);
+        // Logged out and in again: the score, and the game, go on.
+        cheat(&mut client, "~macro_event_relog");
+        let said = texts(engine, &mut client, 5);
+        assert_eq!(pinball(engine, client.pid).1, 2, "{said:?}");
+        assert!(
+            said.iter()
+                .any(|t| t == "Well done! Now tag the next post."),
+            "{said:?}"
+        );
+        let (current, _, _) = pinball(engine, client.pid);
+        tag(engine, &mut client, current);
+        assert_eq!(pinball(engine, client.pid).1, 3);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_saved_pinball_game_ends_if_the_player_is_not_in_the_arena() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = developer(engine, "wanderer");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        // Out of the arena some other way (a staff teleport), then a relog.
+        engine.harness_telejump(client.pid, 3222, 0, 3218);
+        ticks(engine, &mut client, 3);
+        cheat(&mut client, "~macro_event_relog");
+        ticks(engine, &mut client, 5);
+        assert_eq!(varp(engine, client.pid, "macro_pinball_var"), 0);
+        assert_eq!(mapsquare(engine, client.pid), (50, 50));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
