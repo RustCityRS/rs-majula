@@ -8,8 +8,8 @@ use rs_db::{
 use rs_engine::social::{self, SocialClient, checked_chat_filters};
 use rs_engine::{
     AuthResult, DB_FENCE, EtherInbound, EtherOutbound, EtherSession, LoginRequest,
-    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, MAX_PLAYING_PER_IP, TAKEOVER_AFTER_SECS, authenticate,
-    finish_resync, mute_deadline, world_list,
+    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, TAKEOVER_AFTER_SECS, authenticate, finish_resync,
+    mute_deadline, world_list,
 };
 use rs_pack::startup::LobbyAssets;
 use rs_protocol::LoginResponse;
@@ -50,6 +50,9 @@ pub struct LobbyConfig {
     pub capacity: usize,
     pub auto_register: bool,
     pub block_multilog: bool,
+    /// Playing sessions one address may hold across all nodes, the world's
+    /// `max_playing_per_ip` (by default `rs_engine::MAX_PLAYING_PER_IP`).
+    pub max_playing_per_ip: u8,
     pub passwords: Arc<Passwords>,
     /// Where lobby links open (rs-engine's `link_origin` of
     /// `--site-origin`); `None` and they open nothing.
@@ -301,7 +304,7 @@ impl LobbyEngine {
                     pending.stage = Stage::Checking;
                     let _ = self.ether.send(EtherOutbound::LoginCheck {
                         user37: name,
-                        max_per_ip: MAX_PLAYING_PER_IP,
+                        max_per_ip: self.config.max_playing_per_ip,
                         ip: Some(pending.request.remote_addr.ip()),
                     });
                 }
@@ -450,7 +453,7 @@ impl LobbyEngine {
                         p.stage = Stage::Checking;
                         let _ = self.ether.send(EtherOutbound::LoginCheck {
                             user37: name,
-                            max_per_ip: MAX_PLAYING_PER_IP,
+                            max_per_ip: self.config.max_playing_per_ip,
                             ip: Some(p.request.remote_addr.ip()),
                         });
                     }
@@ -624,7 +627,7 @@ impl LobbyEngine {
                 let id = p.attempt;
                 let admission = LoginAdmission {
                     ip: p.request.remote_addr.ip(),
-                    max_per_ip: MAX_PLAYING_PER_IP,
+                    max_per_ip: self.config.max_playing_per_ip,
                     allow_direct: false,
                     lobby_instance: Some(self.config.instance),
                     visit: Some(LobbyVisit {
