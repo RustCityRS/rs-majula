@@ -27,6 +27,12 @@ switch_int ($random_old_man_event) {
     //     ~macro_events_varps_reset;
     //     ~give_strange_box;
     //     return;
+    // 2011's Pinball (macro_event_pinball.rs2): what he says or does where he
+    // finds the player, no source shows (jbvD7_HZBbQ starts in the arena).
+    case ^macro_pinball :
+        p_delay(1);
+        npc_del;
+        ~start_macro_pinball;
     // 2011's Quiz Master (macro_event_quiz_master.rs2): "players may be told
     // "It's your lucky day!" and be teleported" (2011 wiki, Quiz Master); the
     // Old Man takes them (Random events). How he says it, no source shows.
