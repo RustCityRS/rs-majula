@@ -14,3 +14,7 @@
 // The client lists what is worn and then what is carried as one run of
 // indexes starting at 1 (script750 and script1393): worn slot s is s + 1,
 // backpack slot s is the worn size + s + 1. 0 is none.
+
+// The most the screen's carried and risked wealth show (wiki, Items Kept on Death, revid
+// 538433: "a maximum of 2,000,000,000, even if you're carrying more").
+^deathkeep_wealth_cap = 2000000000

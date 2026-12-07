@@ -167,6 +167,75 @@ while ($slot < $keep) {
     $slot = calc($slot + 1);
 }
 
+// The right half of the Items kept on death screen is one text the server sends in varclient
+// 1871 (script4597 draws it centred, in the screens' orange; with nothing sent a client has
+// no text to draw, so every opening sends it). 2011's lines are the 2011-04-19 recording's
+// (nVCbvJsCTeI, the screen's first seconds): "The number of items kept on death is normally 3.",
+// then Gravestone, Initial duration, Carried wealth, Risked wealth and Current hub, each a line
+// of its own with the value under it (the hub's on the same line). The gravestone lines are
+// the "extra info about gravestones" of 9 November 2009 and the wealth lines of 3 March 2009
+// (wiki, Items Kept on Death, revid 538433). The recording's gravestone is the Memorial plaque
+// with the 5:00 of its npc's param gravestone_time (500 ticks), which the cache agrees with.
+// What no source gives is how 2011 priced the wealth: it is the store value, deathkeep_value.
+// Nothing said how the text changes in the Wilderness view or with Protect Item, so it does not.
+[proc,deathkeep_info_text](boolean $wilderness)
+def_int $carried = 0;
+def_int $kept = 0;
+def_int $last = calc(inv_size(worn) + inv_size(inv));
+def_int $index = 1;
+def_obj $obj;
+def_int $units;
+def_int $value;
+def_int $worth;
+while ($index <= $last) {
+    $obj = ~deathkeep_obj($index);
+    if ($obj ! null) {
+        $units = ~deathkeep_units($index);
+        $value = ~deathkeep_value($obj);
+        // a stack worth more than the screen can show counts as that much
+        $worth = ^deathkeep_wealth_cap;
+        if ($value < 1) {
+            $worth = 0;
+        } else if ($units <= divide(^deathkeep_wealth_cap, $value)) {
+            $worth = calc($units * $value);
+        }
+        $carried = min(calc($carried + $worth), ^deathkeep_wealth_cap);
+        if (~deathkeep_class($obj) = ^deathkeep_auto & $wilderness = false) {
+            $kept = min(calc($kept + $worth), ^deathkeep_wealth_cap);
+        } else if (~deathkeep_picked($index) > 0 & ~deathkeep_class($obj) ! ^deathkeep_lost) {
+            $kept = min(calc($kept + min(~deathkeep_picked($index), $units) * $value), ^deathkeep_wealth_cap);
+        }
+    }
+    $index = calc($index + 1);
+}
+def_int $risked = max(calc($carried - $kept), 0);
+def_int $seconds = divide(calc(nc_param(~gravestone_choice_npc(%gravestone_type), gravestone_time) * 3), 5);
+def_string $tail = tostring(modulo($seconds, 60));
+if (modulo($seconds, 60) < 10) {
+    $tail = "0<$tail>";
+}
+def_string $name = enum(int, string, enum_1099, %gravestone_type);
+def_string $hub = enum(int, string, enum_3792, %varplayerbit_9231);
+def_string $carried_text = ~deathkeep_commas($carried);
+def_string $risked_text = ~deathkeep_commas($risked);
+def_int $minutes = divide($seconds, 60);
+%varclient_1871 = "The number of items kept on death is normally 3.<br><br>Gravestone:<br><$name><br><br>Initial duration:<br><tostring($minutes)>:<$tail><br><br>Carried wealth:<br><$carried_text><br><br>Risked wealth:<br><$risked_text><br><br>Current hub: <$hub>";
+
+// A number with its thousands told apart by commas, as the screen writes its wealth.
+[proc,deathkeep_commas](int $number)(string)
+if ($number < 1000) {
+    return(tostring($number));
+}
+def_int $rest = modulo($number, 1000);
+def_string $tail = tostring($rest);
+if ($rest < 10) {
+    $tail = "00<$tail>";
+} else if ($rest < 100) {
+    $tail = "0<$tail>";
+}
+def_string $head = ~deathkeep_commas(divide($number, 1000));
+return("<$head>,<$tail>");
+
 // The worn tab's "Show Items Kept on Death" (387:45, op1): the usual screen,
 // with "What if I entered the Wilderness?" to toggle the other.
 [if_button,wornitems:deathkeep_container]
@@ -175,6 +244,7 @@ if_close;
 %varplayerbit_9226 = 0;
 %varplayerbit_9229 = 0;
 ~deathkeep_defaults(false);
+~deathkeep_info_text(false);
 if_openmain(deathkeep_info);
 
 // The toggle (17:28): the Wilderness's rule, which keeps the dearest objs
@@ -183,9 +253,11 @@ if_openmain(deathkeep_info);
 if (%varplayerbit_9226 = 1) {
     %varplayerbit_9226 = 0;
     ~deathkeep_defaults(false);
+    ~deathkeep_info_text(false);
 } else {
     %varplayerbit_9226 = 1;
     ~deathkeep_defaults(true);
+    ~deathkeep_info_text(true);
 }
 
 // A death's screen: what to keep, where to respawn (clientscripts

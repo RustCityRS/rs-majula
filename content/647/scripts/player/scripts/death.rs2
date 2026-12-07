@@ -22,6 +22,9 @@ p_delay(3);
 // comma (oldschool), and void-634 and the 2011 wiki (Death, 2011-05-02) have
 // the same.
 mes("Oh dear, you are dead!");
+// 2011's gravestone (gravestone/scripts/gravestone.rs2) appears now, while the screen of what to
+// keep is open: what the respawn drops goes under it.
+~gravestone_death;
 
 ~combat_clearqueue;
 clearqueue(player_death);
@@ -62,6 +65,8 @@ if (findhero = true) {
 // choice respawns where 289 did, Lumbridge.
 p_teleport(map_findsquare(0_50_50_21_18, 0, 2, ^map_findsquare_lineofwalk));
 buildappearance(worn);
+// 289's death.rs2: a player who dies as a monkey (Monkey Madness's greegrees) is themself again.
+p_transmogrify(null);
 ~prayer_deactivate_all;
 // The familiar goes and the special move bar fills (skill_animallore/scripts/lore_familiar.rs2).
 ~lore_death;
@@ -81,9 +86,10 @@ healenergy(10000);
 // todo: end poison timer ~player_end_poison
 
 [proc,player_death_lose_items]
-~death_lose_items(false);
+def_int $dropped = ~death_lose_items(false);
 obj_addall(coord, bones, 1, ^lootdrop_duration);
 ~death_return_kept;
+~gravestone_items($dropped);
 
 [proc,pvp_death_lose_items]
 ~pvp_death_message(.uid);
@@ -99,8 +105,10 @@ obj_addall(coord, bones, 1, ^lootdrop_duration);
 // whatever the player chose and nothing is kept automatically (wiki, Items
 // Kept on Death, revid 538433; the client's "If you die in the Wilderness..."
 // lists its automatic objs as dropped).
-[proc,death_lose_items](boolean $pvp)
-if (staffmodlevel > 1 & map_live = true) { return; }
+// Returns how many slots it dropped to the ground, for the gravestone (a death that drops
+// nothing leaves none).
+[proc,death_lose_items](boolean $pvp)(int)
+if (staffmodlevel > 1 & map_live = true) { return(0); }
 
 inv_clear(deathkeep);
 def_boolean $wilderness = ~deathkeep_in_wilderness;
@@ -118,11 +126,12 @@ def_obj $kept3 = ~death_kept_obj(3, $wilderness);
 ~death_keep_one($kept2);
 ~death_keep_one($kept3);
 
+def_int $dropped = 0;
 def_int $i = 0;
 def_int $size = inv_size(inv);
 while ($i < $size) {
     if (inv_getnum(inv, $i) > 0) {
-        ~death_lose_slot(inv, $i, $pvp, $wilderness);
+        $dropped = calc($dropped + ~death_lose_slot(inv, $i, $pvp, $wilderness));
     }
     $i = calc($i + 1);
 }
@@ -131,10 +140,11 @@ $i = 0;
 $size = inv_size(worn);
 while ($i < $size) {
     if (inv_getnum(worn, $i) > 0) {
-        ~death_lose_slot(worn, $i, $pvp, $wilderness);
+        $dropped = calc($dropped + ~death_lose_slot(worn, $i, $pvp, $wilderness));
     }
     $i = calc($i + 1);
 }
+return($dropped);
 
 
 [proc,death_return_kept]
@@ -171,12 +181,17 @@ if (inv_total(worn, $obj) > 0) {
 } else if (inv_total(inv, $obj) > 0) {
     inv_moveitem(inv, deathkeep, $obj, 1);
 }
+// Troll Romance: a kept sled is no longer stood on.
+if ($obj = trollromance_toboggon_waxed) {
+    %wearing_sled = ^false;
+}
 
 // What a death does with what is left in a slot: 289's destroy_drop and
 // destroy_death objs and 2011's always-lost ones are destroyed, an untradeable
 // obj is destroyed as 289's inv_dropall did, an automatic one stays put, the
-// rest is dropped, to the killer as well in a player's death.
-[proc,death_lose_slot](inv $inv, int $slot, boolean $pvp, boolean $wilderness)
+// rest is dropped, to the killer as well in a player's death. It returns 1 for an obj it
+// dropped and 0 for the rest.
+[proc,death_lose_slot](inv $inv, int $slot, boolean $pvp, boolean $wilderness)(int)
 def_obj $obj = inv_getobj($inv, $slot);
 if (oc_category($obj) = armour_godcape) {
     mes(oc_param($obj, lose_cape_message));
@@ -184,17 +199,18 @@ if (oc_category($obj) = armour_godcape) {
 def_int $class = ~deathkeep_class($obj);
 if (oc_param($obj, destroy_drop) = ^true | $class = ^deathkeep_lost) {
     inv_delslot($inv, $slot);
-    return;
+    return(0);
 }
 if ($class = ^deathkeep_auto & $wilderness = false) {
-    return;
+    return(0);
 }
 if (oc_tradeable(oc_uncert($obj)) = false) {
     inv_delslot($inv, $slot);
-    return;
+    return(0);
 }
 if ($pvp = true) {
     both_dropslot($inv, coord, $slot, ^lootdrop_duration);
 } else {
     inv_dropslot($inv, coord, $slot, ^lootdrop_duration);
 }
+return(1);

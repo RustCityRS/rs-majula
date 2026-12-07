@@ -267,3 +267,47 @@ assert_true(~deathkeep_obj(%varplayerbit_9224) = rune_scimitar)
 // The vial is kept automatically and is on no slot; in the Wilderness it could be
 // the next dearest, and is not (it is the cheapest).
 assert_eq(%varplayerbit_9225, 0)
+
+// A death by poison loses what a death by a hit does: the Taverley dungeon (level 0, 2875,
+// 9801) is no Wilderness, and poison is no killer, so the three dearest objs stay and the rest
+// drop where the player died (play-test on #171: a poisoned death there kept everything).
+[label,test_a_poison_death_keeps_three_and_drops_the_rest]
+setup_player("test_player")
+p_telejump(0_44_153_59_9)
+%life_points = 10
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, shark, 1)
+queue(poison_damage, 0, 3)
+test_tick(10)
+assert_called_with("mes", "Oh dear, you are dead!")
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, abyssal_whip), 1)
+assert_eq(inv_total(inv, rune_platebody), 1)
+assert_eq(inv_total(inv, rune_scimitar), 1)
+assert_eq(inv_total(inv, lobster), 0)
+assert_eq(inv_total(inv, shark), 0)
+assert_true(obj_find(0_44_153_59_9, shark))
+assert_true(obj_find(0_44_153_59_9, lobster))
+
+// With Protect Item the same death keeps a fourth obj, the shark.
+[label,test_a_poison_death_with_protect_item_keeps_four]
+setup_player("test_player")
+p_telejump(0_44_153_59_9)
+%life_points = 10
+%prayer8 = ^true
+inv_add(inv, abyssal_whip, 1)
+inv_add(inv, rune_platebody, 1)
+inv_add(inv, rune_scimitar, 1)
+inv_add(inv, lobster, 1)
+inv_add(inv, shark, 1)
+queue(poison_damage, 0, 3)
+test_tick(10)
+if_close;
+test_tick(4)
+assert_eq(inv_total(inv, shark), 1)
+assert_eq(inv_total(inv, lobster), 0)
+assert_true(obj_find(0_44_153_59_9, lobster))

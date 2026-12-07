@@ -551,6 +551,8 @@ recol1d=2114
 name=Black candle
 cursor1=3,cursor_take
 desc=A spooky candle.
+category=light_source_unlit
+param=product,lit_black_candle
 
 // 39
 [bronze_arrowheads]
@@ -6798,6 +6800,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's empty!
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 457
 [scorpioncagea]
@@ -6813,6 +6817,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 458
 [scorpioncageab]
@@ -6828,6 +6834,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 459
 [scorpioncageac]
@@ -6843,6 +6851,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 460
 [scorpioncageb]
@@ -6858,6 +6868,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 461
 [scorpioncagebc]
@@ -6873,6 +6885,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 462
 [scorpioncagec]
@@ -6888,6 +6902,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 463
 [scorpioncagefull]
@@ -6903,6 +6919,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 3 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 464
 [macro_triffidfruit]
@@ -7903,7 +7921,7 @@ cursor1=3,cursor_take
 desc=Ew, it's a pile of bones.
 category=bones
 weight=300g
-param=bone_exp,45
+param=bone_exp,53
 param=grindable_ingredient_refined,ground_bat_bones
 param=grindable_ingredient_message,You grind the bones to a powder.
 
@@ -8884,6 +8902,8 @@ name=Unlit torch
 certlink=cert_torch_unlit
 cursor1=3,cursor_take
 desc=An unlit home-made torch.
+category=light_source_unlit
+param=product,torch_lit
 
 // 597
 [cert_torch_unlit]
@@ -24813,6 +24833,8 @@ wearpos=righthand
 param=param_0,equip_axe
 param=woodcutting_anim,human_woodcutting_iron_hatchet
 desc=A woodcutter's hatchet.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1350
 [cert_iron_axe]
@@ -29405,6 +29427,8 @@ womanwearoff=3,-11,6
 certlink=cert_sapphire
 cursor1=3,cursor_take
 desc=This looks valuable.
+// 289's ground-spawn respawn time (skill_crafting cut_gems.obj); no 2011 source says otherwise.
+respawnrate=1000
 
 // 1608
 [cert_sapphire]
@@ -29614,6 +29638,8 @@ certtemplate=template_for_cert
 
 // 1623
 [uncut_sapphire]
+// 289's ground-spawn respawn time (skill_crafting uncut_gems.obj); no 2011 source says otherwise.
+respawnrate=500
 cost=25
 model=model_2528
 2dxof=-5
@@ -29859,6 +29885,8 @@ certlink=cert_ruby_ring
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A valuable ring.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1642
 [cert_ruby_ring]
@@ -49536,6 +49564,8 @@ cursor2=4,cursor_firemaking
 desc=These logs are longer than normal.
 category=category_22
 weight=3lb
+param=levelrequire,1
+param=productexp,400
 
 // 2863
 [cert_achey_tree_logs]
@@ -55241,6 +55271,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones.
+// 289's server keys (mm_small_ninja_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
+category=bones
+param=bone_exp,160
 
 // 3180
 [mm_medium_ninja_monkey_bones]
@@ -55255,6 +55290,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are medium sized monkey bones.
+// 289's server keys (mm_medium_ninja_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
+category=bones
+param=bone_exp,180
 
 // 3181
 [mm_normal_gorilla_monkey_bones]
@@ -55268,6 +55308,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+// 289's server keys (mm_normal_gorilla_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=800g
+tradeable=no
+category=bones
+param=bone_exp,180
 
 // 3182
 [mm_bearded_gorilla_monkey_bones]
@@ -55281,6 +55326,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+// 289's server keys (mm_bearded_gorilla_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=800g
+tradeable=no
+category=bones
+param=bone_exp,200
 
 // 3183
 [mm_normal_monkey_bones]
@@ -55296,6 +55346,10 @@ certlink=cert_mm_normal_monkey_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are small monkey bones.
+// 289's server keys (mm_normal_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+category=bones
+param=bone_exp,50
 
 // 3184
 [cert_mm_normal_monkey_bones]
@@ -55315,6 +55369,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones. They smell extremely nauseating.
+// 289's server keys (mm_small_zombie_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
+category=bones
+param=bone_exp,50
 
 // 3186
 [mm_large_zombie_monkey_bones]
@@ -55328,6 +55387,11 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are large monkey bones. They smell extremely nauseating.
+// 289's server keys (mm_large_zombie_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
+category=bones
+param=bone_exp,50
 
 // 3187
 [mm_skeleton_bones]
@@ -55343,6 +55407,11 @@ name=Bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=They seem to shake slightly... It might be a good idea to bury them.
+// 289's server keys (mm_skeleton_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
+category=bones
+param=bone_exp,30
 
 // 3188
 [tbwt_cleaning_cloth]
@@ -56548,6 +56617,8 @@ name=Troll thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's tough and spiky.
+// 289's (quest_eadgar.obj): dried over a fire by the cooking table's row for it.
+category=cooking_generic
 
 // 3263
 [eadgar_dried_troll_thistle]
@@ -56571,6 +56642,9 @@ name=Dried thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It'll be easier to grind now.
+// 289's (quest_eadgar.obj): ground with a pestle and mortar.
+param=grindable_ingredient_refined,eadgar_ground_troll_thistle
+param=grindable_ingredient_message,You grind the Troll Thistle.
 
 // 3264
 [eadgar_ground_troll_thistle]
@@ -56587,6 +56661,8 @@ name=Ground thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's ready for mixing.
+// 289's (quest_eadgar.obj): mixed into the troll potion.
+param=brew_potion_struct,eadgar_ground_troll_thistle_potion
 
 // 3265
 [eadgar_ground_troll_thistle_potion]
@@ -58542,6 +58618,11 @@ recol1d=1423
 name=Serum 207 (4)
 cursor1=3,cursor_take
 desc=4 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum3
+param=next_obj_stage_temple,mort_serum_perm4
+param=dose_count,4
+param=decant_potion_enum,potion_mortserum
 
 // 3409
 [cert_mort_serum4]
@@ -58565,6 +58646,11 @@ recol1d=1423
 name=Serum 207 (3)
 cursor1=3,cursor_take
 desc=3 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum2
+param=next_obj_stage_temple,mort_serum_perm3
+param=dose_count,3
+param=decant_potion_enum,potion_mortserum
 
 // 3411
 [cert_mort_serum3]
@@ -58588,6 +58674,11 @@ recol1d=1423
 name=Serum 207 (2)
 cursor1=3,cursor_take
 desc=2 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum1
+param=next_obj_stage_temple,mort_serum_perm2
+param=dose_count,2
+param=decant_potion_enum,potion_mortserum
 
 // 3413
 [cert_mort_serum2]
@@ -58611,6 +58702,11 @@ recol1d=1423
 name=Serum 207 (1)
 cursor1=3,cursor_take
 desc=1 dose serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,vial_empty
+param=next_obj_stage_temple,mort_serum_perm1
+param=dose_count,1
+param=decant_potion_enum,potion_mortserum
 
 // 3415
 [cert_mort_serum1]
@@ -58635,6 +58731,10 @@ name=Serum 208 (4)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=4 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm3
+param=dose_count,4
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3417
 [mort_serum_perm3]
@@ -58652,6 +58752,10 @@ name=Serum 208 (3)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=3 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm2
+param=dose_count,3
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3418
 [mort_serum_perm2]
@@ -58669,6 +58773,10 @@ name=Serum 208 (2)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=2 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm1
+param=dose_count,2
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3419
 [mort_serum_perm1]
@@ -58686,6 +58794,10 @@ name=Serum 208 (1)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=1 dose permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,vial_empty
+param=dose_count,1
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3420
 [limestonebrick]
@@ -58726,6 +58838,10 @@ name=Olive oil (4)
 certlink=cert_oliveoil4
 cursor1=3,cursor_take
 desc=4 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil4
+param=dose_count,4
+param=decant_potion_enum,potion_oliveoil
 
 // 3423
 [cert_oliveoil4]
@@ -58749,6 +58865,10 @@ name=Olive oil (3)
 certlink=cert_oliveoil3
 cursor1=3,cursor_take
 desc=3 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil3
+param=dose_count,3
+param=decant_potion_enum,potion_oliveoil
 
 // 3425
 [cert_oliveoil3]
@@ -58772,6 +58892,10 @@ name=Olive oil (2)
 certlink=cert_oliveoil2
 cursor1=3,cursor_take
 desc=2 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil2
+param=dose_count,2
+param=decant_potion_enum,potion_oliveoil
 
 // 3427
 [cert_oliveoil2]
@@ -58795,6 +58919,10 @@ name=Olive oil (1)
 certlink=cert_oliveoil1
 cursor1=3,cursor_take
 desc=1 dose of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil1
+param=dose_count,1
+param=decant_potion_enum,potion_oliveoil
 
 // 3429
 [cert_oliveoil1]
@@ -67620,6 +67748,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_01, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3905
 [cert_reinitialisation_01]
@@ -67647,6 +67777,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_02, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3907
 [cert_reinitialisation_02]
@@ -67674,6 +67806,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_03, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3909
 [cert_reinitialisation_03]
@@ -67701,6 +67835,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_04, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3911
 [cert_reinitialisation_04]
@@ -67728,6 +67864,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_05, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3913
 [cert_reinitialisation_05]
@@ -67755,6 +67893,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_06, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3915
 [cert_reinitialisation_06]
@@ -67782,6 +67922,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_07, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3917
 [cert_reinitialisation_07]
@@ -67809,6 +67951,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_08, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3919
 [cert_reinitialisation_08]
@@ -67836,6 +67980,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_09, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3921
 [cert_reinitialisation_09]
@@ -67863,6 +68009,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_10, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3923
 [cert_reinitialisation_10]
@@ -67890,6 +68038,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_11, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3925
 [cert_reinitialisation_11]
@@ -67917,6 +68067,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_12, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3927
 [cert_reinitialisation_12]
@@ -67944,6 +68096,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_13, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3929
 [cert_reinitialisation_13]
@@ -67971,6 +68125,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_14, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3931
 [cert_reinitialisation_14]
@@ -67998,6 +68154,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_15, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3933
 [cert_reinitialisation_15]
@@ -68025,6 +68183,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_16, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3935
 [cert_reinitialisation_16]
@@ -68052,6 +68212,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_17, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3937
 [cert_reinitialisation_17]
@@ -68079,6 +68241,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_18, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3939
 [cert_reinitialisation_18]
@@ -68106,6 +68270,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_19, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3941
 [cert_reinitialisation_19]
@@ -68133,6 +68299,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_20, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3943
 [cert_reinitialisation_20]
@@ -68160,6 +68328,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_21, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3945
 [cert_reinitialisation_21]
@@ -68187,6 +68357,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_22, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3947
 [cert_reinitialisation_22]
@@ -68214,6 +68386,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_23, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3949
 [cert_reinitialisation_23]
@@ -68241,6 +68415,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_24, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3951
 [cert_reinitialisation_24]
@@ -68268,6 +68444,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_01_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3953
 [cert_reinitialisation_01_inactive]
@@ -68295,6 +68473,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_02_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3955
 [cert_reinitialisation_02_inactive]
@@ -68322,6 +68502,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_03_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3957
 [cert_reinitialisation_03_inactive]
@@ -68349,6 +68531,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_04_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3959
 [cert_reinitialisation_04_inactive]
@@ -68376,6 +68560,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_05_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3961
 [cert_reinitialisation_05_inactive]
@@ -68403,6 +68589,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_06_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3963
 [cert_reinitialisation_06_inactive]
@@ -68430,6 +68618,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_07_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3965
 [cert_reinitialisation_07_inactive]
@@ -68457,6 +68647,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_08_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3967
 [cert_reinitialisation_08_inactive]
@@ -68484,6 +68676,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_09_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3969
 [cert_reinitialisation_09_inactive]
@@ -68511,6 +68705,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_10_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3971
 [cert_reinitialisation_10_inactive]
@@ -68538,6 +68734,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_11_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3973
 [cert_reinitialisation_11_inactive]
@@ -68565,6 +68763,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_12_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3975
 [cert_reinitialisation_12_inactive]
@@ -68592,6 +68792,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_13_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3977
 [cert_reinitialisation_13_inactive]
@@ -68619,6 +68821,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_14_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3979
 [cert_reinitialisation_14_inactive]
@@ -68646,6 +68850,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_15_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3981
 [cert_reinitialisation_15_inactive]
@@ -68673,6 +68879,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_16_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3983
 [cert_reinitialisation_16_inactive]
@@ -68700,6 +68908,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_17_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3985
 [cert_reinitialisation_17_inactive]
@@ -68727,6 +68937,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_18_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3987
 [cert_reinitialisation_18_inactive]
@@ -68754,6 +68966,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_19_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3989
 [cert_reinitialisation_19_inactive]
@@ -68781,6 +68995,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_20_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3991
 [cert_reinitialisation_20_inactive]
@@ -68808,6 +69024,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_21_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3993
 [cert_reinitialisation_21_inactive]
@@ -68835,6 +69053,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_22_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3995
 [cert_reinitialisation_22_inactive]
@@ -68862,6 +69082,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_23_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3997
 [cert_reinitialisation_23_inactive]
@@ -68889,6 +69111,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_24_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3999
 [cert_reinitialisation_24_inactive]
@@ -68958,6 +69182,9 @@ recol1d=5250
 name=Spare controls
 cursor1=3,cursor_take
 desc=It looks like some kind of control panel.
+// 289's server keys (mm_reinitialisation_hint, quests/quest_mm/configs/quest_mm.obj).
+weight=200g
+tradeable=no
 
 // 4003
 [cert_mm_reinitialisation_hint]
@@ -68980,6 +69207,9 @@ name=Gnome royal seal
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's the official Gnome Royal Seal, signed by King Narnode Shareen.
+// 289's server keys (mm_gnome_royal_seal, quests/quest_mm/configs/quest_mm.obj).
+weight=20g
+tradeable=no
 
 // 4005
 [mm_narnode_orders]
@@ -68996,6 +69226,9 @@ name=Narnode's orders
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Unreadable orders handwritten by King Narnode Shareen.
+// 289's server keys (mm_narnode_orders, quests/quest_mm/configs/quest_mm.obj).
+weight=20g
+tradeable=no
 
 // 4006
 [mm_monkey_dentures]
@@ -69012,6 +69245,9 @@ name=Monkey dentures
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Magical monkey talking dentures! What more can we say? Ook!
+// 289's server keys (mm_monkey_dentures, quests/quest_mm/configs/quest_mm.obj).
+weight=200g
+tradeable=no
 
 // 4007
 [mm_enchanted_gold_bar]
@@ -69030,6 +69266,9 @@ name=Enchanted bar
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A gold bar invested with a talkative monkey spirit.
+// 289's server keys (mm_enchanted_gold_bar, quests/quest_mm/configs/quest_mm.obj).
+weight=4lb
+tradeable=no
 
 // 4008
 [mm_eye_of_gnome]
@@ -69045,6 +69284,8 @@ name=Eye of gnome
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's ... the eye of a gnome! Now what on earth could one do with this?
+// 289's server keys (mm_eye_of_gnome, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4009
 [cert_mm_eye_of_gnome]
@@ -69075,6 +69316,8 @@ name=Monkey magic
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A small sample of monkey magic.
+// 289's server keys (mm_monkey_magic, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4011
 [cert_mm_monkey_magic]
@@ -69098,6 +69341,8 @@ param=param_1397,1
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=These are monkey nuts. Yummy.
+// 289's server keys (mm_monkey_nuts, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4013
 [cert_mm_monkey_nuts]
@@ -69121,6 +69366,8 @@ name=Monkey bar
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=It's a monkey bar. It looks highly nutritious.
+// 289's server keys (mm_monkey_bar, quests/quest_mm/configs/quest_mm.obj).
+weight=150g
 
 // 4015
 [cert_mm_monkey_bar]
@@ -69144,6 +69391,9 @@ name=Banana stew
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=It's a bowl full of mushy banana.
+// 289's server keys (mm_banana_stew, quests/quest_mm/configs/quest_mm.obj).
+weight=250g
+param=next_obj_stage,bowl_empty
 
 // 4017
 [cert_mm_banana_stew]
@@ -69166,6 +69416,8 @@ name=Monkey wrench
 param=param_1397,1
 cursor1=3,cursor_take
 desc=For wrenching monkeys I'd guess.
+// 289's server keys (mm_monkey_wrench, quests/quest_mm/configs/quest_mm.obj).
+weight=21lb
 
 // 4019
 [cert_mm_monkey_wrench]
@@ -69187,6 +69439,9 @@ model=model_4707
 name=M'amulet mould
 cursor1=3,cursor_take
 desc=It's an amulet mould shaped like a monkey head.
+// 289's server keys (mm_monkey_amulet_mould, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
+tradeable=no
 
 // 4021
 [mm_amulet_of_monkey_speak]
@@ -69205,6 +69460,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=It's an amulet of monkeyspeak. It makes vague chattering noises.
 wearpos=front
+// 289's server keys (mm_amulet_of_monkey_speak, quests/quest_mm/configs/quest_mm.obj).
+weight=3lb
+tradeable=no
 
 // 4022
 [mm_amulet_of_monkey_speak_without_string]
@@ -69217,6 +69475,9 @@ model=model_4708
 name=M'speak amulet
 cursor1=3,cursor_take
 desc=It's an unstrung amulet of monkeyspeak. It makes vague chattering noises.
+// 289's server keys (mm_amulet_of_monkey_speak_without_string, quests/quest_mm/configs/quest_mm.obj).
+weight=3lb
+tradeable=no
 
 // 4023
 [mm_monkey_talisman]
@@ -69231,6 +69492,10 @@ iop2=Hold
 name=Monkey talisman
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a monkey head.
+// 289's server keys (mm_monkey_talisman, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+tradeable=no
 
 // 4024
 [mm_monkey_greegree_for_small_ninja_monkey]
@@ -69251,6 +69516,12 @@ recol3d=31808
 name=Ninja monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a small ninja monkey head.
+// 289's server keys (mm_monkey_greegree_for_small_ninja_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_small_ninja_monkey
 
 // 4025
 [mm_monkey_greegree_for_medium_ninja_monkey]
@@ -69271,6 +69542,12 @@ recol3d=31808
 name=Ninja monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a medium ninja monkey head.
+// 289's server keys (mm_monkey_greegree_for_medium_ninja_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_medium_ninja_monkey
 
 // 4026
 [mm_monkey_greegree_for_normal_gorilla]
@@ -69291,6 +69568,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a gorilla head.
+// 289's server keys (mm_monkey_greegree_for_normal_gorilla, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_normal_gorilla
 
 // 4027
 [mm_monkey_greegree_for_bearded_gorilla]
@@ -69311,6 +69594,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a bearded gorilla head.
+// 289's server keys (mm_monkey_greegree_for_bearded_gorilla, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_bearded_gorilla
 
 // 4028
 [mm_monkey_greegree_for_ancient_monkey_skull]
@@ -69331,6 +69620,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a mysterious monkey head.
+// 289's server keys (mm_monkey_greegree_for_ancient_monkey_skull, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_ancient_monkey
 
 // 4029
 [mm_monkey_greegree_for_small_zombie_monkey]
@@ -69351,6 +69646,12 @@ recol3d=31808
 name=Zombie monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a small zombie monkey head.
+// 289's server keys (mm_monkey_greegree_for_small_zombie_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_small_zombie_monkey
 
 // 4030
 [mm_monkey_greegree_for_large_zombie_monkey]
@@ -69371,6 +69672,12 @@ recol3d=31808
 name=Zombie monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a big zombie monkey head.
+// 289's server keys (mm_monkey_greegree_for_large_zombie_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_large_zombie_monkey
 
 // 4031
 [mm_monkey_greegree_for_normal_monkey]
@@ -69391,6 +69698,12 @@ recol3d=31808
 name=Monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a Karamjan monkey head.
+// 289's server keys (mm_monkey_greegree_for_normal_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_normal_monkey
 
 // 4032
 [fade_to_black_inv]
@@ -69415,6 +69728,9 @@ param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's a monkey in your backpack. As you look it pokes you.
+// 289's server keys (mm_monkey_in_backpack, quests/quest_mm/configs/quest_mm.obj).
+weight=15kg
+tradeable=no
 
 // 4034
 [mm_ancient_monkey_skull]
@@ -69428,6 +69744,9 @@ model=model_4714
 name=Monkey skull
 cursor1=3,cursor_take
 desc=It's a very ancient skull from some kind of ape.
+// 289's server keys (mm_ancient_monkey_skull, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 
 // 4035
 [mm_sigil]
@@ -69446,6 +69765,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=It's the official sigil of the 10th squad of the Royal Guard.
 wearpos=front
+// 289's server keys (mm_sigil, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+tradeable=no
 
 // 4036
 [cert_fade_to_black_inv]
@@ -77109,6 +77431,8 @@ param=param_771,12
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Not the genie sort.
+category=light_source_unlit
+param=product,oil_lamp_lit
 
 // 4523
 [cert_oil_lamp_unlit]
@@ -77194,6 +77518,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_lit
 
 // 4530
 [cert_candle_lantern_unlit]
@@ -77234,6 +77560,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_black_lit
 
 // 4533
 [cert_candle_lantern_black_unlit]
@@ -77296,6 +77624,8 @@ param=param_771,26
 param=param_1397,1
 cursor1=3,cursor_take
 desc=An unlit oil lantern.
+category=light_source_unlit
+param=product,oil_lantern_lit
 
 // 4538
 [cert_oil_lantern_unlit]
@@ -77416,6 +77746,8 @@ param=param_771,49
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A sturdy steel lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit
 
 // 4549
 [cert_bullseye_lantern_unlit]
@@ -79766,6 +80098,8 @@ name=Sapphire lantern
 cursor1=3,cursor_take
 tradeable=no
 desc=A bullseye lantern with a sapphire for a lens.
+category=light_source_unlit
+param=product,tog_sapphire_lantern_lit
 
 // 4702
 [tog_sapphire_lantern_lit]
@@ -81834,6 +82168,8 @@ certlink=cert_zogre_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=A pile of Zombie Ogre bones.
+category=bones
+param=bone_exp,225
 
 // 4813
 [cert_zogre_bones]
@@ -82169,6 +82505,8 @@ certlink=cert_zogre_ancestral_bones_fayg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,840
 
 // 4831
 [cert_zogre_ancestral_bones_fayg]
@@ -82193,6 +82531,8 @@ certlink=cert_zogre_ancestral_bones_raurg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,960
 
 // 4833
 [cert_zogre_ancestral_bones_raurg]
@@ -82217,6 +82557,8 @@ certlink=cert_zogre_ancestral_bones_ourg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,1400
 
 // 4835
 [cert_zogre_ancestral_bones_ourg]
@@ -86065,6 +86407,8 @@ cursor1=3,cursor_take
 desc=A helmet with an unlit lamp on it.
 wearpos=hat
 param=param_0,equip_helmet
+category=light_source_unlit
+param=product,cave_goblin_mining_helmet_lit
 
 // 5015
 [cert_cave_goblin_mining_helmet_unlit]
@@ -101249,6 +101593,7 @@ name=Oak roots
 certlink=cert_oak_roots
 cursor1=3,cursor_take
 desc=The roots of the Oak tree.
+param=crafting_spinning_struct,oak_roots
 
 // 6044
 [cert_oak_roots]
@@ -101270,6 +101615,7 @@ name=Willow roots
 certlink=cert_willow_roots
 cursor1=3,cursor_take
 desc=The roots of the Willow tree.
+param=crafting_spinning_struct,willow_roots
 
 // 6046
 [cert_willow_roots]
@@ -101291,6 +101637,7 @@ name=Maple roots
 certlink=cert_maple_roots
 cursor1=3,cursor_take
 desc=The roots of the Maple tree.
+param=crafting_spinning_struct,maple_roots
 
 // 6048
 [cert_maple_roots]
@@ -101312,6 +101659,7 @@ name=Yew roots
 certlink=cert_yew_roots
 cursor1=3,cursor_take
 desc=The roots of the Yew tree.
+param=crafting_spinning_struct,yew_roots
 
 // 6050
 [cert_yew_roots]
@@ -101333,6 +101681,7 @@ name=Magic roots
 certlink=cert_magic_roots
 cursor1=3,cursor_take
 desc=The roots of the Magic tree.
+param=crafting_spinning_struct,magic_roots
 
 // 6052
 [cert_magic_roots]
@@ -105774,6 +106123,9 @@ certlink=cert_mahogany_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut mahogany logs.
+category=category_22
+param=levelrequire,50
+param=productexp,1575
 
 // 6333
 [teak_logs]
@@ -105798,6 +106150,9 @@ certlink=cert_teak_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut teak logs.
+category=category_22
+param=levelrequire,35
+param=productexp,1050
 
 // 6334
 [cert_teak_logs]
@@ -112168,6 +112523,8 @@ certlink=cert_dagannoth_king_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These would feed a dogfish for months!
+category=bones
+param=bone_exp,1250
 
 // 6730
 [cert_dagannoth_king_bones]
@@ -113636,6 +113993,8 @@ certlink=cert_wyvern_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Bones of a large flying creature.
+category=bones
+param=bone_exp,500
 
 // 6813
 [cert_granite_legs]
@@ -116835,6 +117194,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A lantern to aid attacking Harpie bugs.
 wearpos=lefthand
+category=light_source_unlit
+param=product,slayer_buglan_on
 
 // 7052
 [cert_slayer_buglan_off]
@@ -122029,6 +122390,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7405
 [green_logs]
@@ -122055,6 +122419,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7406
 [blue_logs]
@@ -122081,6 +122448,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7407
 [cert_dragon_2h_sword]
@@ -147524,6 +147894,8 @@ param=param_1397,1
 cursor1=3,cursor_take
 tradeable=no
 desc=A mystical lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit_lunar_quest
 
 // 9065
 [bullseye_lantern_lit_lunar_quest]
@@ -155557,6 +155929,7 @@ name=Sinew
 certlink=cert_xbows_sinew
 cursor1=3,cursor_take
 desc=I can use this to make a crossbow string.
+param=crafting_spinning_struct,xbows_sinew
 
 // 9437
 [cert_xbows_sinew]
@@ -170271,6 +170644,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical-covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10329
 [trail_logs_purple]
@@ -170292,6 +170668,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical- covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10330
 [trail_ranger_torso]
@@ -179144,6 +179523,9 @@ certlink=cert_arctic_pine_log
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Log cut from an arctic pine.
+category=category_22
+param=levelrequire,42
+param=productexp,1250
 
 // 10811
 [cert_arctic_pine_log]
@@ -179187,6 +179569,7 @@ name=Hair
 certlink=cert_yak_hair
 cursor1=3,cursor_take
 desc=I can spin this into rope.
+param=crafting_spinning_struct,yak_hair
 
 // 10815
 [cert_yak_hair]
@@ -181810,6 +182193,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10977
 [dorgesh_construction_bone_curved]
@@ -181825,6 +182210,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A curved Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10978
 [dorgesh_swamp_weed]
@@ -206798,6 +207185,9 @@ certlink=cert_eucalyptus_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Logs cut from a eucalyptus tree.
+category=category_22
+param=levelrequire,58
+param=productexp,1935
 
 // 12582
 [cert_eucalyptus_logs]
@@ -243438,6 +243828,8 @@ certlink=cert_ourg_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=The bones of a mighty ourg.
+category=bones
+param=bone_exp,1400
 
 // 14794
 [cert_ourg_bones]
@@ -253503,6 +253895,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=Bones are for burying.
+category=bones
+param=bone_exp,2000
 
 // 15411
 [cookrange_manual]
@@ -314442,6 +314836,8 @@ certlink=cert_frost_dragon_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Hmm. I doubt a dog would enjoy eating these.
+category=bones
+param=bone_exp,1800
 
 // 18833
 [cert_frost_dragon_bones]
