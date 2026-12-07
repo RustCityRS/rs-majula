@@ -15,6 +15,11 @@ settimer(health_regen, 10);
 // so the multiplier keeps decaying with cumulative game-time during the event —
 // relogging must NOT reset it back to 2.7x. The timer no-ops while the event is off.
 settimer(doublexp_elapsed, 100);
+// The account's first day, for the starting-area border's three-day rule
+// (general_use/starting_area_border.rs2). Accounts made before this was kept count from now.
+if (%starting_area_account_day = 0) {
+    %starting_area_account_day = date_runeday;
+}
 // Seed/clamp current life points (granular varbit life_points 7198; persists
 // via varplayer_1240). New players (and stale/invalid values) start full; a valid
 // persisted HP value is kept.

@@ -379,11 +379,13 @@ impl ServerTriggerType {
         matches!(self, Self::InvButtonD)
     }
 
-    /// Returns whether this trigger type provides `last_coord`, the tile a
-    /// ground target was aimed at.
+    /// Returns whether this trigger type provides `last_coord`: the tile a
+    /// ground target was aimed at (`ApCoordT`), or the tile the player last
+    /// clicked to walk to (`Timer`, for a script that carries a walk on after
+    /// moving the player itself).
     #[cfg(since_530)]
     pub(crate) fn allows_last_coord(self) -> bool {
-        matches!(self, Self::ApCoordT)
+        matches!(self, Self::ApCoordT | Self::Timer)
     }
 
     /// Returns whether this trigger type provides `last_useitem` (the item that was used).
@@ -618,6 +620,7 @@ mod tests {
         assert!(ServerTriggerType::try_from(194 + 7).is_err());
         assert!(ServerTriggerType::ApCoordT.allows_last_coord());
         assert!(!ServerTriggerType::ApLocT.allows_last_coord());
+        assert!(ServerTriggerType::Timer.allows_last_coord());
     }
 
     #[allow(clippy::clone_on_copy)]
