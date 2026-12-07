@@ -3116,7 +3116,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=2
 // osrs stats and Vislvl match 1:1
@@ -3154,7 +3154,7 @@ param=attack_sound,synth_397
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=3
 // osrs stats and Vislvl match 1:1
@@ -23751,7 +23751,7 @@ param=death_anim,imp_death
 param=attack_sound,imp_attack
 param=defend_sound,imp_hit
 param=death_sound,imp_death
-param=death_drop,ashes
+param=death_drop,impious_ashes
 param=retreat,40
 // https://oldschool.runescape.wiki/w/Demon_(attribute)
 // osrs stats and Vislvl match 1:1
@@ -24534,6 +24534,8 @@ multinpc=16,rustyanchor_blahman
 multinpc=18,rustyanchor_blahman
 unknown119=3
 desc=I could get a beer from him.
+// 289's (areas/area_port_sarim/configs/port_sarim.npc): he stays behind his bar.
+wanderrange=0
 
 // 735
 [deadmans_bartender]
@@ -121465,7 +121467,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=2
 
@@ -121513,7 +121515,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=2
 
@@ -121557,7 +121559,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=2
 
@@ -121593,7 +121595,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=2
 
@@ -121641,7 +121643,7 @@ param=attack_sound,synth_397
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=3
 
@@ -121689,7 +121691,7 @@ param=attack_sound,synth_397
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=3
 
@@ -121733,7 +121735,7 @@ param=attack_sound,synth_397
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=3
 
@@ -121769,7 +121771,7 @@ param=attack_sound,synth_397
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,accursed_ashes
 huntmode=cowardly
 huntrange=3
 
@@ -126434,6 +126436,9 @@ name=Earth elemental
 model1=model_18649
 unknown119=3
 cursorattack=cursor_attack
+// 289's earth_elemental_rock_version: what it leaves beside the elemental ore, and its style.
+param=death_drop,swamprocks1
+param=damagetype,^crush_style
 // Combat defaults from [elemental_earth].
 param=attack_anim,earth_elemental_rework_attack
 param=defend_anim,earth_elemental_rework_defend
@@ -155577,7 +155582,7 @@ param=death_anim,imp_death
 param=attack_sound,imp_attack
 param=defend_sound,imp_hit
 param=death_sound,imp_death
-param=death_drop,ashes
+param=death_drop,impious_ashes
 param=retreat,40
 
 // 6212
@@ -156492,6 +156497,9 @@ vislevel=0
 size=1
 minimap=no
 op1=Cage
+// The catch loop runs through a hidden op4, as on 289's rarefish and saltfish spots
+// (fishing_spots/crayfish.rs2). At 647 a hidden op is packed for the server only.
+op4=hidden
 name=Fishing spot
 model1=model_36844
 unknown119=5

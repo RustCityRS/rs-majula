@@ -267,3 +267,108 @@ fn the_knights_sword_as_2011_had_it() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// The id of loc `name`, by its name in the rev's `pack/loc.pack`.
+#[cfg(since_647)]
+fn loc_named(name: &str) -> u16 {
+    let pack = &format!(
+        "{}/../../{}/pack/loc.pack",
+        env!("CARGO_MANIFEST_DIR"),
+        rs_pack::CONTENT_DIR
+    );
+    std::fs::read_to_string(pack)
+        .expect("loc.pack")
+        .lines()
+        .find_map(|l| l.split_once('=').filter(|(_, n)| *n == name))
+        .and_then(|(id, _)| id.parse().ok())
+        .unwrap_or_else(|| panic!("no loc {name}"))
+}
+
+/// Whether loc `id` stands at `x`,`level`,`z`.
+#[cfg(since_647)]
+fn loc_here(engine: &Engine, id: u16, x: u16, level: u8, z: u16) -> bool {
+    engine
+        .zones
+        .zone(x, level, z)
+        .and_then(|zone| zone.get_loc(x, z, TypeId::from(id)))
+        .is_some()
+}
+
+/// Falador's castle doors open and close (cache 786's `fai_falador_poor_castle_door` and its open
+/// twin, on the tiles where 289 had its ordinary door pair), so the player can get into Sir
+/// Vyvin's room on level 2 for the portrait. Sir Vyvin's door (he spawns at 2983,3335 on level 2),
+/// a level-1 door and a ground-floor door each open and shut again; a door the map places open
+/// closes and opens again.
+#[cfg(since_647)]
+#[test]
+fn falador_castle_doors_open_and_close() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let shut = loc_named("fai_falador_poor_castle_door");
+        let open = loc_named("fai_falador_poor_castle_door_open");
+        let near = |engine: &Engine, id: u16, x: u16, level: u8, z: u16| {
+            (x - 1..=x + 1).any(|x| (z - 1..=z + 1).any(|z| loc_here(engine, id, x, level, z)))
+        };
+        // Sir Vyvin's (l46_52 2 38 9), level 1 (1 39 20), ground floor (0 34 18), and
+        // one placed open (0 34 2).
+        let mut report = Vec::new();
+        for (x, level, z, from, to) in [
+            (2982, 2, 3337, shut, open),
+            (2983, 1, 3348, shut, open),
+            (2978, 0, 3346, shut, open),
+            (2978, 0, 3330, open, shut),
+        ] {
+            assert!(
+                loc_here(engine, from, x, level, z),
+                "{x},{level},{z} placed"
+            );
+            engine.harness_reset();
+            let mut client = engine
+                .harness_login_returning("castle_visitor")
+                .expect("login");
+            engine.cycle();
+            engine.harness_telejump(client.pid, x, level, z);
+            for _ in 0..4 {
+                engine.cycle();
+            }
+            client.packets();
+            let _ = engine.script_errors.take();
+            let mut heard = Vec::new();
+            let mut tick = |engine: &mut Engine, client: &mut HarnessClient, n: usize| {
+                for _ in 0..n {
+                    engine.cycle();
+                    heard.extend(
+                        HarnessClient::game_messages(&client.packets())
+                            .into_iter()
+                            .map(|(_, t)| t),
+                    );
+                }
+            };
+
+            client.op_loc(1, x, z, TypeId::new(from));
+            tick(engine, &mut client, 10);
+            let swung = !loc_here(engine, from, x, level, z) && near(engine, to, x, level, z);
+            // And back.
+            let mut back = false;
+            if let Some((tx, tz)) = (x - 1..=x + 1)
+                .flat_map(|tx| (z - 1..=z + 1).map(move |tz| (tx, tz)))
+                .find(|&(tx, tz)| loc_here(engine, to, tx, level, tz))
+            {
+                client.op_loc(1, tx, tz, TypeId::new(to));
+                tick(engine, &mut client, 10);
+                back = loc_here(engine, from, x, level, z);
+            }
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            let errors = engine.script_errors.take();
+            if !swung || !back || !errors.is_empty() {
+                report.push(format!(
+                    "{x},{level},{z}: swung {swung}, back {back}, player at {},{},{}, heard {heard:?}, errors {errors:?}",
+                    c.x(),
+                    c.y(),
+                    c.z()
+                ));
+            }
+        }
+        assert!(report.is_empty(), "{report:#?}");
+    });
+}
