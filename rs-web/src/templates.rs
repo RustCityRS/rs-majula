@@ -601,6 +601,94 @@ mod tests {
         );
     }
 
+    /// The 2011 recovery questions pages: the lobby's words for each state,
+    /// the form's labels and button, and the cancel page.
+    #[test]
+    fn recovery_questions_pages_render_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "https://runescape.example",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let state = |set_on: Option<&str>, pending_on: Option<&str>| {
+            minijinja::context! { set_on, pending_on }
+        };
+        let set = |state: Value, typed: Value, error: Option<&str>| {
+            render(
+                "views/recovery_questions/add_recoveries.html",
+                minijinja::context! {
+                    user => "Zezima", state, questions => 5, days => 14, max_chars => 100,
+                    typed, message => (), error,
+                },
+            )
+        };
+        let fresh = set(state(None, None), Value::from(()), None);
+        assert!(
+            fresh.contains("<h1 class=\"plaque\"> Set Recovery Questions </h1>"),
+            "{fresh}"
+        );
+        assert!(fresh.contains("You do not have any recovery questions set."));
+        assert!(fresh.contains("action=\"/secure/m=recovery_questions/add_recoveries.ws\""));
+        assert!(fresh.contains("value=\"Submit Questions &amp; Answers\""));
+        for n in 1..=5 {
+            assert!(fresh.contains(&format!("name=\"q{n}\"")), "{fresh}");
+            assert!(fresh.contains(&format!("name=\"a{n}\" ")));
+        }
+        assert!(fresh.contains("name=\"password\""));
+        assert!(!fresh.contains("become active after"));
+        assert!(fresh.contains(">Log Out</span>"));
+
+        // After a mistake the questions stay filled in, the answers never.
+        let again = set(
+            state(Some("3 December 2026"), None),
+            Value::from(minijinja::value::Serde(serde_json::json!({
+                "questions": ["First pet?", "", "", "", ""]
+            }))),
+            Some("You cannot set the same answer for all of the questions."),
+        );
+        assert!(again.contains("Recovery questions last set: 3 December 2026."));
+        assert!(again.contains("name=\"q1\" size=\"50\" maxlength=\"100\" value=\"First pet?\""));
+        assert!(again.contains("<p class=\"error\">You cannot set the same answer"));
+        assert!(again.contains("become active after 14 days"));
+        assert!(!again.contains("name=\"a1\" size=\"30\" maxlength=\"100\" value"));
+
+        let cancel = |state: Value, message: Option<&str>, error: Option<&str>| {
+            render(
+                "views/recovery_questions/cancel_recoveries.html",
+                minijinja::context! {
+                    user => "Zezima", state, days => 14, message, error, typed => (),
+                },
+            )
+        };
+        let waiting = cancel(
+            state(Some("1 November 2026"), Some("17 December 2026")),
+            None,
+            None,
+        );
+        assert!(
+            waiting.contains("Your new recovery questions will become active on 17 December 2026. If you didn't request this, cancel it and change your password immediately."),
+            "{waiting}"
+        );
+        assert!(waiting.contains("within 14 days (and then change your password)"));
+        assert!(waiting.contains("value=\"Cancel Questions\""));
+        let none = cancel(
+            state(Some("1 November 2026"), None),
+            None,
+            Some("You have no pending recovery questions to cancel."),
+        );
+        assert!(!none.contains("value=\"Cancel Questions\""), "{none}");
+        assert!(none.contains("Set Recovery Questions</a>"));
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]

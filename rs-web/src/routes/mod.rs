@@ -13,6 +13,8 @@ mod pages;
 mod play;
 mod recover;
 mod recovery;
+#[cfg(since_647)]
+mod recovery_questions;
 #[cfg(since_289)]
 mod screenshots;
 mod sign_in;
@@ -146,6 +148,25 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
             .route(
                 &format!("{EMAIL}change_settings.ws"),
                 get(email_register::change_settings_form).layer(no_store()),
+            );
+    }
+    // The May 2011 recovery questions pages (m=recovery_questions), which the
+    // 647 lobby links from its Player Info tab.
+    #[cfg(since_647)]
+    {
+        const QUESTIONS: &str = "/secure/m=recovery_questions/";
+        router = router
+            .route(
+                &format!("{QUESTIONS}add_recoveries.ws"),
+                get(recovery_questions::set_form)
+                    .post(recovery_questions::set)
+                    .layer(no_store()),
+            )
+            .route(
+                &format!("{QUESTIONS}cancel_recoveries.ws"),
+                get(recovery_questions::cancel_form)
+                    .post(recovery_questions::cancel)
+                    .layer(no_store()),
             );
     }
     #[cfg(before_647)]
