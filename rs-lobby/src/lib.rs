@@ -2,6 +2,7 @@
 
 mod engine;
 mod interface;
+mod links;
 mod player;
 mod script;
 mod vars;
