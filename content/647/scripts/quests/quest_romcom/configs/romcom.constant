@@ -1,0 +1,37 @@
+// Gunnar's Ground (cache 786 quest 179, romcom), released 21 September 2010 in place of Romeo &
+// Juliet. %romcom_quest (varbit 5730, romcom_main bits 0-7) holds the stage.
+// The cache's quest config starts it at 5 and completes it at 100
+// (masterquestvarpbit=romcom_quest,5,100); the client's quest list reads 1-99 as started and 100
+// as complete (clientscript ql4_getprogress, case 17). The values between are the server's own:
+// no 2011 source shows them. Their order is void-634's (gunnars_ground.varbits.toml), which
+// numbers them 1-16, below the cache's start; here they start at 5.
+^romcom_not_started = 0
+// Accepted in the quest-start window; Dororan hasn't handed over the love poem yet.
+^romcom_started = 5
+^romcom_love_poem = 10
+^romcom_jeffery_ring = 15
+^romcom_engrave = 20
+^romcom_engraved_ring = 25
+^romcom_show_gudrun = 30
+^romcom_meet_chieftain = 35
+^romcom_tell_gudrun = 40
+^romcom_tell_dororan = 45
+// Dororan writes the poem: one missing word or phrase a stage (romcom_poem.rs2).
+^romcom_write_poem = 50
+^romcom_more_poem = 55
+^romcom_one_more_poem = 60
+^romcom_poem_done = 65
+// The poem is the player's, to take to Gudrun.
+^romcom_poem = 70
+^romcom_complete = 100
+
+// Quest points: the cache gives Gunnar's Ground and Romeo & Juliet 0 (both quest configs), so
+// the server counts them. Jagex's release news (21 September 2010, wiki "Update:Gunnar's Ground"
+// rev 596809): "Players who have completed Romeo & Juliet won't receive any more Quest Points
+// from Gunnar's Ground ... Players who had not completed Romeo & Juliet will receive five".
+^romcom_questpoints = 5
+
+// Crafting XP for engraving Dororan's ring: void-634's 125 (Dororan.kt). The 2011-02-27
+// recording (YouTube 4X24Nol3c70, 172.4-174.3s) shows the engraving take its level-5 player to
+// level 6 at once, which takes at least 124 (388 to 512 XP).
+^romcom_engrave_xp = 1250

@@ -1,0 +1,94 @@
+// Chieftain Gunthor in the longhall (cache npc 2876 romcom_gunthor_multi, shown as
+// romcom_gunthor_quest by %romcom_village_name 0; map n48_53 spawns it at 6,52). Haakon the
+// Champion (romcom_haakon, 9,52) speaks up in his talk.
+//
+// Sources (see romcom_dororan.rs2): recordings kkoN7TlJQuI (2010-12-25), rVgY9o9ndbI and
+// rn9P1l1a_iM (2010-09-22), 0Znx_CUB3VM (2010-09-21), g6Z_9M3a_ig (2011-02-22), QX0kVzHjE2s
+// (2010-11-13), KmadRfHhUMs (2011-05-04), E17hy3J1uk8 (2010-09-24), Uvdsd59xq1s (2011-02-13),
+// dP7PUwska_o (2011-03-02); void-634's ChieftainGunthor.kt where none shows a line.
+// In his talk the box's title is his name, "Chieftain Gunthor", and Haakon's is "Haakon" (blind
+// reads of 0Znx_CUB3VM @287.6s, rVgY9o9ndbI @481.1s, rn9P1l1a_iM @648.5s), not the npc's name
+// "Haakon the Champion".
+
+[opnpc1,romcom_gunthor_multi]
+if (%romcom_quest = ^romcom_meet_chieftain) {
+    @romcom_gunthor_meet;
+}
+if (%romcom_quest >= ^romcom_tell_gudrun & %romcom_quest < ^romcom_complete) {
+    // Talked to again: void-634's, unconfirmed (no recording goes back to him). Its lines are
+    // 2011's from the first talk (rVgY9o9ndbI @506.9s, 0Znx_CUB3VM @303.1s).
+    ~chatnpc("<p,angry>Run back to Gudrun and tell her to remember her forefathers!");
+    @romcom_gunthor_dismember;
+}
+// rVgY9o9ndbI @431.4s, kkoN7TlJQuI @432.9s. Before the quest reaches him: void-634's, which
+// says the same line.
+~chatnpc("<p,angry>Begone, outerlander! Your kind are not welcome here!");
+
+[label,romcom_gunthor_meet]
+~chatnpc("<p,angry>Begone, outerlander! Your kind are not welcome here!");
+// kkoN7TlJQuI @433.8-436.9s, 0Znx_CUB3VM @262.4-263.6s.
+if (~p_choice2("I need to speak with you, chieftain.", 1, "Be quiet and listen.", 2) = 1) {
+    ~chatplayer("<p,neutral>I need to speak with you, chieftain.");
+} else {
+    ~chatplayer("<p,neutral>Be quiet and listen.");
+}
+~chatnpc("<p,angry>Make it short.");
+// The player says it unasked, then "WHAT?" (one question mark; void-634: "WHAT??"):
+// kkoN7TlJQuI @438.1-439.9s, 0Znx_CUB3VM @264.2-264.8s.
+~chatplayer("<p,neutral>Your daughter seeks permission to court an outerlander.");
+~chatnpc("<p,angry>WHAT?");
+// 0Znx_CUB3VM @265.4-269.8s.
+if (~p_choice2("Your daughter seeks permission to court an outerlander.", 1, "Are you deaf?", 2) = 1) {
+    ~chatplayer("<p,neutral>Your daughter seeks permission to court an outerlander.");
+} else {
+    ~chatplayer("<p,neutral>Are you deaf?");
+}
+~chatnpc("<p,angry>Do you have ANY idea who we are?");
+// rVgY9o9ndbI @465.1-471.0s.
+if (~p_choice2("You're barbarians.", 1, "You're a tribe of primitives.", 2) = 1) {
+    ~chatplayer("<p,neutral>You're barbarians.");
+} else {
+    ~chatplayer("<p,neutral>You're a tribe of primitives.");
+}
+// rVgY9o9ndbI @476.5s, kkoN7TlJQuI @449.5s (void-634: "We are storm").
+~chatnpc("<p,angry>We are the storm that sweeps from the mountains! We are the scourge of these soft lands!");
+// The menu in 5 recordings (E17hy3J1uk8 @536.6s, g6Z_9M3a_ig @394.0s, ...).
+if (~p_choice2("Please wait a moment.", 1, "Are you finished?", 2) = 1) {
+    ~chatplayer("<p,neutral>Please wait a moment.");
+} else {
+    ~chatplayer("<p,neutral>Are you finished?");
+}
+// kkoN7TlJQuI @454.3-475.7s, 0Znx_CUB3VM @276.1-287.6s, rn9P1l1a_iM @646.1-658.9s.
+~chatnpc("<p,angry>We are the freemen of the ice. You think this a settlement, but it is a camp of war!");
+~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Chieftain! May I interrupt?");
+~chatnpc("<p,angry>What is it, Haakon?");
+~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>We have lived here since before the time of my father. Perhaps we are no longer a camp.");
+~chatnpc("<p,quiz>Your father? Do you honour him, Haakon?");
+~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Of course!");
+// rn9P1l1a_iM @646.1s (void-634: "Warloard").
+~chatnpc("<p,quiz>And do you honour Warlord Gunnar?");
+~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Of course, Chieftain!");
+~chatnpc("<p,angry>Then why do you dishonour his name by abandoning what he fought for?");
+~chatnpc("<p,angry>We will honour our fathers and we will honour Gunnar!");
+~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Yes, Chieftain. You are wise. I am sorry.");
+~chatnpc("<p,angry>You! Outerlander!");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,angry>We are not friends, you and I! We are not allies!");
+~chatnpc("<p,angry>Run back to Gudrun and tell her to remember her forefathers!");
+%romcom_quest = ^romcom_tell_gudrun;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+@romcom_gunthor_dismember;
+
+// 0Znx_CUB3VM @303.1s, WyN5AP9LpWY @334.1s (void-634: "Now go before"); the menu: 8 recordings
+// (kkoN7TlJQuI @482.3s, ...); Haakon's answer: rVgY9o9ndbI @526.6s, kkoN7TlJQuI @484.5s.
+[label,romcom_gunthor_dismember]
+~chatnpc("<p,angry>Tell her to think of Gunnar and what he would think of this insult! Now go, before I have Haakon dismember you.");
+switch_int (~p_choice3("I'm going!", 1, "I'd like to see him try.", 2, "I'm going to challenge him right now!", 3)) {
+    case 1 : ~chatplayer("<p,neutral>I'm going!");
+    case 2 :
+        ~chatplayer("<p,neutral>I'd like to see him try.");
+        ~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Come here and say that to my face, outerlander!");
+    case 3 :
+        ~chatplayer("<p,neutral>I'm going to challenge him right now!");
+        ~chatnpc_specific("Haakon", romcom_haakon, "<p,angry>Come here and say that to my face, outerlander!");
+}
