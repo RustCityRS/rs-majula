@@ -461,6 +461,53 @@ fn scattering_impious_and_accursed_ashes_gives_prayer_xp() {
     });
 }
 
+/// Falador's only prayer altar, on the White Knights' Castle's second floor ("White Knights' Castle"
+/// rev 561196: "Prayer altar ... on the second floor of the castle ... the only altar in Falador").
+/// It is `falador_altar`, a multiloc on `atfal_altar_rededicated` that shows `altar` (category
+/// `prayer_altar`) until the quest rededicates it, so Pray-at reaches `[oploc1,_prayer_altar]`
+/// through the loc it shows.
+#[cfg(since_647)]
+#[test]
+fn falador_castle_s_altar_recharges_prayer() {
+    runner::on_loaded_engine(|engine| {
+        let altar = engine
+            .cache
+            .locs
+            .get_by_debugname("falador_altar")
+            .unwrap()
+            .id;
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("whiteknight")
+            .expect("login");
+        engine.cycle();
+        // On the rug in front of the altar (2x1 at 2982,3345, level 2).
+        engine.harness_telejump(client.pid, 2982, 2, 3344);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.base_levels[PRAYER] = 20;
+        player.stats.levels[PRAYER] = 3;
+        engine.cycle();
+        client.packets();
+
+        client.op_loc(1, 2982, 3345, altar);
+        let mut said = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            if !said.is_empty() {
+                break;
+            }
+        }
+        assert_eq!(said, ["You recharge your Prayer points."]);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.stats.levels[PRAYER], 20, "back to the base level");
+    });
+}
+
 /// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
 /// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
 /// 547940's table, and each bone's page: Bat bones 521026, Wyvern bones
