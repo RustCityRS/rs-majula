@@ -142,6 +142,8 @@ def _val(v):
         return "true" if v else "false"
     if isinstance(v, (int, float)):
         return str(v)
+    if isinstance(v, dict):  # inline table
+        return "{ " + ", ".join(f"{k} = {_val(x)}" for k, x in v.items()) + " }"
     if isinstance(v, (list, tuple)):
         return "[" + ", ".join(_val(x) for x in v) + "]"
     return toml_str(v)
@@ -202,6 +204,8 @@ class SpecWriter:
         used = set()
         for e in self.facts + self.interactions:
             used.update(e.get("sources", []))
+            for a in e.get("alternatives", []):  # a conflict's sides keep their sources
+                used.update(a.get("sources", []))
         for s in self.sources:
             if s["id"] not in used:
                 continue
@@ -209,8 +213,8 @@ class SpecWriter:
         for table, rows in (("facts", self.facts), ("interactions", self.interactions)):
             for e in rows:
                 out += ["", f"[[{table}]]"] + [f"{k} = {_val(v)}" for k, v in e.items() if k != "alternatives"]
-                for a in e.get("alternatives", []):  # a conflict's sides
-                    out += [f"[[{table}.alternatives]]", f"claim = {_val(a['claim'])}", f"sources = {_val(a['sources'])}"]
+                for a in e.get("alternatives", []):  # a conflict's sides: claim, sources, ...
+                    out += ["", f"[[{table}.alternatives]]"] + [f"{k} = {_val(v)}" for k, v in a.items()]
         return "\n".join(out) + "\n"
 
     def write(self, path, force=True):

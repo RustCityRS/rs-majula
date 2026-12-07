@@ -31,7 +31,7 @@ SECTIONS = {"requirements", "steps", "dialogue", "varps", "items", "npcs", "locs
 CACHE_FILES = {"obj", "npc", "loc", "varp", "varbit", "varpbit", "quest", "enum", "struct", "param",
                "inv", "seq", "spotanim", "dbrow", "dbtable", "area", "bas", "hunt", "mel", "idk",
                "varc", "vars", "varclan", "varclansetting", "controller", "cursor", "hitmark",
-               "if3", "mesanim", "quickchatphrase", "quickchatcat", "flo", "flu", "msi", "wma"}
+               "if3", "mesanim", "quickchatphrase", "quickchatcat", "flo", "flu", "msi", "wma", "cs2"}
 # Categories a spec may have ([feature] category). See docs/spec/647/PLAN.md.
 CATEGORIES = {"quest", "item", "npc", "loc", "spell", "skill", "interface", "shop", "system",
               "minigame", "area", "world", "music", "emote", "prayer", "combat", "transport", "random_event",
@@ -71,6 +71,8 @@ def check_cache_ref(ref):
     if ":" not in ref:
         return f"cache ref '{ref}' is not '<file>:<key>'"
     f, key = ref.split(":", 1)
+    if f == "interface":  # content/647/interfaces/<name>.if3
+        return None if (ROOT / "content/647/interfaces" / f"{key}.if3").exists() else f"cache ref '{ref}': no content/647/interfaces/{key}.if3"
     if f not in CACHE_FILES:
         return f"cache ref '{ref}': unknown cache file '{f}'"
     if f == "if3":  # if3:<interface>:<component>, checked against content/647/interfaces/<interface>.if3
