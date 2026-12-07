@@ -884,6 +884,188 @@ fn all_but_one_of_one_says_it_does_nothing() {
     });
 }
 
+/// Falador's east bank deposit box: cache 786's bank_deposit_box (loc 9398),
+/// which 647's map places at 0_47_52_9_30.
+#[cfg(rev = "647")]
+const DEPOSIT_BOX: (u16, u16, u16) = (9398, 47 * 64 + 9, 52 * 64 + 30);
+
+/// The deposit box window (interface 11) and its backpack grid (11:17).
+#[cfg(rev = "647")]
+const DEPOSIT_WINDOW: u16 = 11;
+
+#[cfg(rev = "647")]
+fn box_grid() -> i32 {
+    com("bank_deposit_box:icons")
+}
+
+/// Puts `items` in the backpack, slot by slot from 0.
+#[cfg(rev = "647")]
+fn fill_backpack(engine: &mut Engine, client: &mut HarnessClient, items: &[(&str, u32)]) {
+    for (slot, &(name, n)) in items.iter().enumerate() {
+        let o = obj(engine, name).g2();
+        give(engine, client, "inv", slot as u16, o, n);
+    }
+    ticks(engine, client, 1);
+}
+
+/// Stands beside the box, on each of its sides in turn, and does `act` there
+/// until `done` holds; what the client was sent.
+#[cfg(rev = "647")]
+fn at_box(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    act: impl Fn(&mut HarnessClient),
+    done: impl Fn(&Engine, u16, &[(u16, Vec<u8>)]) -> bool,
+) -> Vec<(u16, Vec<u8>)> {
+    let (_, x, z) = DEPOSIT_BOX;
+    let mut packets = Vec::new();
+    for (dx, dz) in [(0i32, -1i32), (0, 1), (-1, 0), (1, 0)] {
+        engine.harness_telejump(
+            client.pid,
+            (x as i32 + dx) as u16,
+            0,
+            (z as i32 + dz) as u16,
+        );
+        ticks(engine, client, 2);
+        act(client);
+        packets = ticks(engine, client, 4);
+        if done(engine, client.pid, &packets) {
+            break;
+        }
+    }
+    packets
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_deposit_box_shows_the_backpack_and_deposits_from_it() {
+    runner::on_loaded_engine(|engine| {
+        let (coins, logs, bar) = (
+            obj(engine, "coins").g2(),
+            obj(engine, "logs").g2(),
+            obj(engine, "bronze_bar").g2(),
+        );
+        let mut client = banker(engine, "boxer");
+        let mut items = vec![("coins", 100)];
+        items.extend([("logs", 1); 12]);
+        items.extend([("bronze_bar", 1); 2]);
+        fill_backpack(engine, &mut client, &items);
+        let pid = client.pid;
+        // The box's Deposit opens 2011's window (interface 11), its grid the
+        // backpack seven across, four down (clientscript 150).
+        let (loc, x, z) = DEPOSIT_BOX;
+        let opened = at_box(
+            engine,
+            &mut client,
+            |c| c.op_loc(1, x, z, TypeId::from_int(loc as i32)),
+            |e, pid, _| {
+                e.harness_player(pid)
+                    .unwrap()
+                    .is_interface_open(DEPOSIT_WINDOW)
+            },
+        );
+        let grid = server::scripts(&opened)
+            .into_iter()
+            .find(|(s, _)| *s == 150)
+            .expect("the grid built (clientscript 150)");
+        assert!(
+            grid.1.contains(&server::Arg::Int(box_grid()))
+                && grid.1.contains(&server::Arg::Int(7))
+                && grid.1.contains(&server::Arg::Int(4))
+                && grid.1.contains(&server::Arg::Str("Deposit-1".into()))
+                && grid.1.contains(&server::Arg::Str("Deposit-All".into())),
+            "{:?}",
+            grid.1
+        );
+        // Deposit-1, -5 and -10 of the logs (12): 10 left, then 6 to take.
+        for (op, inv, bank) in [(1, 11, 1), (2, 6, 6), (3, 0, 12)] {
+            let slot = slot_of(engine, pid, logs);
+            button(&mut client, op, box_grid(), logs, slot);
+            ticks(engine, &mut client, 1);
+            assert_eq!(count(engine, pid, "inv", logs), inv, "op {op}");
+            assert_eq!(count(engine, pid, "bank", logs), bank, "op {op}");
+        }
+        // Deposit-X asks how many (clientscript 108).
+        button(&mut client, 5, box_grid(), coins, 0);
+        let asked = ticks(engine, &mut client, 1);
+        assert!(scripts(&asked).contains(&108), "Deposit-X asks");
+        client.resume_p_countdialog(40);
+        ticks(engine, &mut client, 2);
+        assert_eq!(count(engine, pid, "inv", coins), 60, "Deposit-X: 40");
+        // Deposit-All.
+        button(&mut client, 6, box_grid(), coins, 0);
+        ticks(engine, &mut client, 1);
+        assert_eq!(count(engine, pid, "inv", coins), 0, "Deposit-All");
+        assert_eq!(count(engine, pid, "bank", coins), 100);
+        // "Deposit carried items": the rest; then nothing to deposit.
+        button(
+            &mut client,
+            1,
+            com("bank_deposit_box:deposit_inv"),
+            0xFFFF,
+            0xFFFF,
+        );
+        ticks(engine, &mut client, 1);
+        assert_eq!(count(engine, pid, "inv", bar), 0, "carried items");
+        assert_eq!(count(engine, pid, "bank", bar), 2);
+        button(
+            &mut client,
+            1,
+            com("bank_deposit_box:deposit_inv"),
+            0xFFFF,
+            0xFFFF,
+        );
+        let said = ticks(engine, &mut client, 1);
+        assert!(
+            game_messages(&said)
+                .iter()
+                .any(|m| m == "You have no items in your inventory to deposit."),
+            "{:?}",
+            game_messages(&said)
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn an_item_used_on_a_deposit_box_asks_how_many() {
+    runner::on_loaded_engine(|engine| {
+        let logs = obj(engine, "logs").g2();
+        let mut client = banker(engine, "user");
+        fill_backpack(
+            engine,
+            &mut client,
+            &[("logs", 1), ("logs", 1), ("logs", 1)],
+        );
+        let pid = client.pid;
+        let (loc, x, z) = DEPOSIT_BOX;
+        // "A window will open in the player's chat screen, asking the number
+        // of items" (2011 wiki, Deposit Box).
+        let asked = at_box(
+            engine,
+            &mut client,
+            |c| {
+                c.op_loc_t(
+                    x,
+                    z,
+                    TypeId::from_int(loc as i32),
+                    rs_test::names::BACKPACK,
+                    0,
+                    TypeId::new(logs),
+                )
+            },
+            |_, _, packets| scripts(packets).contains(&108),
+        );
+        assert!(scripts(&asked).contains(&108), "asks how many");
+        client.resume_p_countdialog(2);
+        ticks(engine, &mut client, 2);
+        assert_eq!(count(engine, pid, "inv", logs), 1, "two of three");
+        assert_eq!(count(engine, pid, "bank", logs), 2);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 /// 2011's bank chests open the bank with one click ("Bank chest" rev 520682, 19 April 2011:
 /// "one click is all you need to open your bank"). One placement of each of the five chests with
 /// a bank op in cache 786; the Duel Arena's op is Bank, its second.
