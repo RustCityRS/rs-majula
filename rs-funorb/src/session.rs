@@ -152,14 +152,15 @@ impl Session {
         }
         match b[0] {
             // 1 is urgent and 0 prefetch; both are answered in order.
-            0 | 1 => {
+            kind @ (0 | 1) => {
                 let archive = b[1];
                 let group = u32::from_be_bytes([b[2], b[3], b[4], b[5]]);
                 let game = self.game.and_then(|g| games.get(g));
                 match game.and_then(|g| g.get(archive, group)) {
-                    Some(container) => {
-                        Step::Took(6, Some(Event::Send(response(archive, group, container))))
-                    }
+                    Some(container) => Step::Took(
+                        6,
+                        Some(Event::Send(response(archive, kind == 0, group, container))),
+                    ),
                     // AlterOrb's server leaves a missing group unanswered and keeps the stream open.
                     None => {
                         tracing::debug!(archive, group, "funorb: no such group");
@@ -188,11 +189,20 @@ impl Step {
 
 /// Frames one group: archive, group, then the container, split into 512-byte
 /// blocks of which every one after the first begins with `0xff`.
-pub(crate) fn response(archive: u8, group: u32, container: &[u8]) -> Vec<u8> {
+///
+/// A reply to a prefetch request has `0x80` set on its compression byte (the
+/// container's first byte): the client (Geoblox `class_146.method_226`) reads
+/// a 10-byte header (archive, group, compression, length), looks the reply up
+/// in its prefetch queue when that bit is set and in its urgent queue
+/// otherwise, and drops the connection when it finds no match.
+pub(crate) fn response(archive: u8, prefetch: bool, group: u32, container: &[u8]) -> Vec<u8> {
     let mut body = Vec::with_capacity(5 + container.len());
     body.push(archive);
     body.extend_from_slice(&group.to_be_bytes());
     body.extend_from_slice(container);
+    if prefetch && !container.is_empty() {
+        body[5] |= 0x80;
+    }
     let mut out = Vec::with_capacity(body.len() + body.len() / (BLOCK - 1) + 1);
     let (first, mut rest) = body.split_at(body.len().min(BLOCK));
     out.extend_from_slice(first);
@@ -290,7 +300,7 @@ mod tests {
     fn large_group_framing() {
         let games = games();
         let container = games.get(POOL).unwrap().get(9, 0).unwrap();
-        let out = response(9, 0, container);
+        let out = response(9, false, 0, container);
         assert_eq!(out.len(), 5 + 2000 + 3);
         assert_eq!(out[512], 0xff);
         assert_eq!(out[1024], 0xff);
@@ -300,5 +310,19 @@ mod tests {
             back.extend_from_slice(if i == 0 { chunk } else { &chunk[1..] });
         }
         assert_eq!(&back[5..], &container[..]);
+    }
+
+    /// Prefetch (type 0) replies carry 0x80 on the compression byte; urgent (type 1) ones do not.
+    #[test]
+    fn prefetch_reply_flag() {
+        let games = games();
+        let container = games.get(POOL).unwrap().get(9, 0).unwrap();
+        let pre = response(9, true, 0, container);
+        let urgent = response(9, false, 0, container);
+        assert_eq!(pre[0], 9);
+        assert_eq!(pre[5], container[0] | 0x80);
+        assert_eq!(urgent[5], container[0]);
+        assert_eq!(pre[512], 0xff);
+        assert_eq!(&pre[6..], &urgent[6..]);
     }
 }
