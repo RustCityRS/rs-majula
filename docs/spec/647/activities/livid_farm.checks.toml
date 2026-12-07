@@ -1,0 +1,87 @@
+[[checks]]
+fact = "list-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22): the Livid Farm row (line 224) reads 'Livid Farm (m)', and the legend at line 20 says '(m) members only'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "list-desc"
+claim_hash = "0da8dee8c0"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22), line 227: 'Help Pauline out on her farm and unlock extra Lunar spells.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "f4f2b91ad5"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18): line 2 gives Northern Lunar Isle, the Agility/Construction/Crafting/Farming/Magic experience, and Produce points unlocking Lunar spells and wishes. Line 4: 'Players do not need the Seal of Passage to talk to Pauline Polaris in the Livid Farm.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "50c2194594"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Requirements== lines 7-12: Completed Lunar Diplomacy; 70 Magic; 60 Agility; 60 Crafting; 60 Farming; 50 Construction."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-earning_produce_points"
+claim_hash = "13f04b265e"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Earning Produce Points== lines 35-39: fertile soil 20; cure plant 20; fence beams from lunar lumber with Plank make 20; bundle of 5 livid wrapped with String jewellery 120; Energise Pauline with Energy Transfer 100."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-maximum_produce_points"
+claim_hash = "26049dbadc"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), section ==Maximum Produce Points==: per-cycle lines 114-118 match exactly (cure 300/150 at 66 Magic; bundle 480/240 at 80; fertile 300/150 at 83; fence 200/100 at 86; energise 300/150 at 91). Per-rune lines 124-128 match exactly (20, 60, 4, 6.6, 16.6)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-rewards"
+claim_hash = "310cf2fc43"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), line 264: 'The Livid Farm offers a variety of new spells for the Lunar spellbook and temporary boosts known as wishes.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia"
+claim_hash = "b03709d79d"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18), Trivia section, lines 448-449: '*While it requires 5 livid plants to make a bundle, the bundles of livids in the deposit cart are in bundles of 6.' and '*The costs of the livid farm spells were decreased by 20% in an update on 19 April 2011.' Both match the claim. The source predates the build date of 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "list-class"
+claim_hash = "03b6f1d7f1"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22, before build 2011-05-23). The 'not recognised as official' table starts at line 206. Its Livid Farm (m) row (line 224) has activity classification Safe (line 225)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-earning_experience"
+claim_hash = "a95d464703"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18, before build 2011-05-23). Section 'Earning Experience' (lines 130-228) matches the claim. Table rows: Cure Plant 66/60/91.8 (lines 141-146); String Jewellery 80/83/270 (148-153); Fertile Soil 83/87/91.8 (155-160); Plank Make 86/90/54.6 (162-167); Energy Transfer 91/100/169.7 (169-174), with the notes. Prose matches lines 177, 179, 181 and 206 (91 Magic, 663,920 Production Points). Exp Chart matches lines 189-204: 33048, 6552, 12960, 6109, 44844, 103513. Overall Exp matches lines 214-227: 1,570,000 / 1,150,000 / 450,000 / 230,000 / 210,000."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-experience_costs"
+claim_hash = "9e949c86e0"
+result = "ok"
+detail = "wiki Livid Farm revid 540880 (2011-05-18, before build 2011-05-23). Section 'Experience costs' (lines 376-442). Both prose paragraphs match word for word (lines 378 and 380). Table rows match on level, magic xp and skill xp: Fertile Soil 83/87/91.8 (lines 395-399); Cure Plant 66/60/91.8 (405-409); String Jewellery 80/83/270 (415-419); Plank make 86/90/54.6 (425-429); Energy transfer 91/100/169.7 (435-439). The cost and loss columns are #expr/Coins/formatnum templates over live rune prices, which the [GE price] placeholder covers, so they are not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"

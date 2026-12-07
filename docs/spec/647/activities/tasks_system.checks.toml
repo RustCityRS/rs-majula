@@ -1,0 +1,200 @@
+[[checks]]
+fact = "task-count"
+claim_hash = "af8ccd93aa"
+result = "unresolved"
+detail = "Two sources disagree and nothing else settles it. wiki-tasks (revid 556761, 2011-05-21, line 3) says 'As of 4 April 2011, there are a total of 428 tasks.' cache enum_3483 (content/647/scripts/_unpack/all.enum, header at line 46759, val= entries at lines 46762-47287 = 526 entries, default= at line 47288) has 526 entries. The enum file carries no date, and it does not say 'all areas, including no-area-set tasks'. The wiki figure is time-stamped to 4 April, so it is not a direct contradiction of a May count, but no third source gives the 2011 total."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-history"
+claim_hash = "70aad8d75c"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), section History, line 7: the whole claim text matches, including the 8 May 2007 start, the 20 October 2009 Ardougne Elite tier, the 7 September 2010 Elite addition, and the 24 November 2010 change."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-the_task_system"
+claim_hash = "1ccfef00ab"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), section The Task system, lines 11 and 13: the displayed claim text matches (sidebar icon, six tasks, Open Task List, four colour-coded levels, drop-down area selection, filter, hover name, pin behaviour, one pinned task). The displayed claim is cut off at 'Tasks side ...', so the tail of the claim was not in the prompt and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-list_of_area_tasks"
+claim_hash = "b225f287fc"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), section List of area Tasks, lines 29-72: 'seven Task Areas', and all seven table rows match (Karamja 8 May 2007 / 95 Summoning; Varrock 10 September 2007 / 95 Cooking; Lumbridge and Draynor 14 July 2008 / 68 Smithing; Falador 9 December 2008 / 95 Prayer; Fremennik 9 December 2008 / 96 Fishing; Seers' Village 20 January 2009 / 92 Herblore; Ardougne 20 October 2009 / 93 Summoning)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirement_table"
+claim_hash = "83f24cdad0"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), section Requirement table, lines 107-110: the table-shows-skill-levels bullet, the temporary boosts bullet, the Assist system bullet, and the 90,921,673 XP figure (about 5 times the quest XP) all match. The User stats template (lines 77-105) is the table the text refers to."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-quest_requirements"
+claim_hash = "15061c2f89"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), section Quest requirements, line 114: 'The list below shows the quests required to complete all Tasks. The quests are listed by location.' matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lumbridge_draynor"
+claim_hash = "5a2b24ce4f"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), Lumbridge/Draynor list, lines 118-125: Cook's Assistant, Rune Mysteries, The Restless Ghost, The Blood Pact, Swept Away (linked as Swept away), the Dragon Slayer note with 33 quest points (line 123), and the skeleton note (line 125). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-ardougne"
+claim_hash = "daa2eaf280"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), Ardougne list, lines 130-147: all 18 quests match in order (Back to my Roots, Biohazard, Catapult Construction, Enlightened Journey, A Fairy Tale Part II - Cure a Queen, Hand in the Sand, Kennith's Concerns, Legends' Quest, Lunar Diplomacy, Meeting History, Monk's Friend, Monkey Madness, Plague City, Rune Mysteries, Sea Slug, Tower of Life, Watchtower, Wolf Whistle). The note on the 500 song requirement is at line 149 and matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-falador"
+claim_hash = "547066cc3c"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), Falador list, lines 151-161: all 11 quests match in order (A Fairy Tale Part II, A Soul's Bane, Elemental Workshop I, Garden of Tranquility, Hand in the Sand, Rat Catchers, Recruitment Drive, Rune Mysteries, Slug Menace, The Knight's Sword, Temple at Senntisten)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-fremennik"
+claim_hash = "c85a2d81bb"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), Fremennik list, lines 164-170: all 7 quests match in order (A Fairy Tale Part II, Garden of Tranquility, Lunar Diplomacy, Royal Trouble, The Fremennik Isles, Wolf Whistle, Blood Runs Deep (For Balmung))."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-karamja"
+claim_hash = "0f382f698f"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21, before build 2011-05-23). Full text lines 172-180, Karamja section: Dragon Slayer (173), Jungle Potion (174), Legends Quest (175), Monkey Madness (176), Shilo Village (177), Tai Bwo Wannai Trio (178), The Grand Tree (179), While Guthix Sleeps (180). Line 123 note: Dragon Slayer requires 33 quest points. Claim list matches exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-seers_village"
+claim_hash = "5cd807a4e5"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 182-191, Seers' Village section: A Fairy Tale Part II - Cure a Queen (183), Elemental Workshop I (184), Family Crest (185), King's Ransom (186), Knight Waves Training Grounds (Miniquest) (187), Murder Mystery (188), One Small Favour (189), Scorpion Catcher (190), Wolf Whistle (191). All nine match the claim. The best-match lines (134, 151, 164) did not settle it; the full text did."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-varrock"
+claim_hash = "804466af21"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 193-219, Varrock section, 27 entries: A Fairy Tale Part II (194), A Soul's Bane (195), A Tail of Two Cats (196), All fired up (197), Desert Treasure (198), Digsite Quest/The Dig Site (199), Dragon Slayer (200), Enlightened Journey (201), Family Crest (202), Garden of Tranquillity (203), Gertrude's Cat (204), Ghostly robes (Miniquest) (205), Hazeel Cult (206), In Aid of the Myreque (207), Making History (208), Meeting History (209), Merlin's Crystal (210), Nomad's Requiem (211), Observatory Quest (212), Priest in Peril (213), Rat Catchers (214), Rune Mysteries (215), Shield of Arrav (216), Temple of Ikov (217), The Grand Tree (218), What Lies Below (219). All match the claim. The best-match lines did not settle it; the full text did."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-ardougne_cloak_4"
+claim_hash = "b2ba8360ef"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 224-245. When worn (226-237) and At all times (239-245) lists match the claim item for item, including the Watchtower teleport item (237) under When worn, and Bert's 120 buckets of sand (243) and Cromperty's 150 Pure essence (245) under At all times."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-karamja_gloves_4"
+claim_hash = "699f33c1bb"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 247-262. When worn (249-253) and At all times (256-262) match the claim item for item: 25% double tickets, gem mine teleport, Red dragons shortcut, wild dog damage, Agility XP; 40 pineapples from Dell Monti, free Brimhaven Dungeon entry, half-price boats, Agility ticket XP, Lapalok Slayer points, Fight Caves/Pits resurrection, 8,000 TokKul."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-varrock_armour_4"
+claim_hash = "e477589f11"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 264-278. When worn (266-270) and At all times (272-278) match the claim item for item, including the Skull sceptre 10 vs 5 charges (270), Naff's 80 Battlestaves (274), the Cook's Guild bank (278), and the log storage boxes near All Fired Up beacons (277)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-explorer_s_ring_4"
+claim_hash = "b18a777516"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 280-289. All nine items match: Cabbage Patch teleport (281), 30 Low Alch at 21 Magic (282), 27 Superheat at 43 Magic (283), 15 High Alch at 55 Magic (284), 10% extra rune (285), 50% run energy 3x (286), 50% Bones to Bananas up to ten times (287), daily food hamper not bankable (288), Explore emote (289)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-falador_shield_4"
+claim_hash = "a686289be2"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 291-301. When worn (293-296) and At all times (298-301) match the claim item for item, including Prayer restore 2x per day (293), giant mole location (294), mole nose drop traded by Wyson (295), Farming XP north of Port Sarim (296), Mole skins for White lily seeds (299), +2 Prayer at Falador altar (300), Zaros altar conversion with ancient hymnal (301)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-seers_headband_4"
+claim_hash = "05c26ab480"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 303-317. When worn (305-309) and At all times (311-317) match the claim item for item, including 200 Flax from Geoffrey (311), Coal trucks holding 200 Coal (312), Thormac's Mystic staff enchant (314), Excalibur special healing twice as much over twice the time (316), and the Camelot teleport option (317)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-fremennik_sea_boots_4"
+claim_hash = "65a72f963f"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21). Full text lines 319-334. When worn (321-327) and At all times (329-334) match the claim item for item, including the Miscellania-Etceteria pier shortcut (321), Fossegrimen lyre recharge (322), Rellekka-only free lyre teleport (324), noted Dagannoth King drops (325), Jatizso mine area with Hallvar (327), seal of passage toggle via Chieftain Brundt (329), lyre destinations via Olaf the Bard (331), Flatpack to Advisor Ghrim (332), Peer the Seer bank depositing (333), Fossegrimen charges (334)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-experience_lamps"
+claim_hash = "974012a414"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), wikitext lines 337-348 match the claim item for item and in order (6x50,000; 1x40,000; 6x30,000; 1x28,000; 1x15,000; 4x10,000; 1x9,000; 1x7,500; 4x5,000; 1x1,500; 4x1,000; 1x500). Full text line 350 gives 'Total experience = 645,500', which matches the claim and my own sum of the list."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia"
+claim_hash = "84e8e53943"
+result = "ok"
+detail = "wiki-tasks revid 556761 (2011-05-21), wikitext lines 353-361 match the claim: congratulations after the Tasks and Skill Targets update; 418th task 'Urning a Living' added 15 Feb 2011 with the Urns update, not shown in the task menu, Taskmaster emote unusable until the fix on 29 March 2011 with 9 new generic tasks; 350-achievement music track message error; Falador northern walls showing the Burthorpe/Taverley diary; free users can do some Falador and Varrock tasks; Oziach shop replacing tasks with NO TASK; 'must be funny in a rich man's world' ABBA reference; task-name references; pinned task behaviour with 'hide all tasks completed'. The recorded claim ends at '*In ...', so its tail is not judged."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-the_task_list"
+claim_hash = "bdc16a19d2"
+result = "ok"
+detail = "Wayback capture 20110104001742 (2011-01-04) of kbase the_achievement_diary, line 45 matches the claim word for word: 'Open Task List' button, filtering by set and completion via the two top-right buttons, clicking for details, pinning, and the bottom-left notification checkbox. Heading 'The Task List' is at line 44."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "kbase-tasks"
+claim_hash = "beeb8497b6"
+result = "ok"
+detail = "wayback capture 20110104001742 (2011-01-04, before build 2011-05-23). Full text file lines 34-42 match the claim in order: heading 'Tasks', intro paragraph (line 38), 'The Tasks side interface' (line 40), up-to-six random Tasks / name, set, difficulty, description, hint and rewards text (line 41), 'pin' and the right-click / pinned-task text (line 42). Every sentence of the claim is present."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-task_sets"
+claim_hash = "503f84bdfd"
+result = "ok"
+detail = "wayback capture 20110104001742 (2011-01-04, before build 2011-05-23). Full text file lines 47-75 and 79-107 match the claim in order: set description (line 47), symbol list Ardougne..Varrock (lines 49-55), five difficulty levels (line 56), Beginner/Easy/Medium/Hard/Elite descriptions (lines 57-61), Lumbridge/Draynor Beginner-to-Hard note (line 62), difficulty colours (lines 63-68), 'Rewards' heading (line 69), reward, upgrade, lamp-level and 350-task music/emote text (lines 70-74), closing line (line 75), and the navigation and copyright footer (lines 79-107). The claim's copyright symbol is rendered as a replacement character; the source has the same wording with a copyright sign."
+checked = "2026-12-07"
+by = "haiku-5.5"

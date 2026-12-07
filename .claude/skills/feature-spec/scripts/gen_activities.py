@@ -221,7 +221,11 @@ def kbase_facts(w, slug_, key, members_hint=None):
     crumb = re.match(r"Location: Home > Game Guide > ([^>]*) > (.*?) (?=[A-Z])", text)
     body = text
     m = re.search(r"(only accessible to RuneScape Members|free to play|Free to play)", body)
-    if re.search(r"only accessible to RuneScape Members", body):
+    mm = re.search(r"[^.]*only accessible to RuneScape Members[^.]*\.?", body)
+    if mm and re.search(r"\bsome\b[^.]*rewards?|rewards?[^.]*\bsome\b", mm.group(0), re.I):
+        w.fact("kbase-members", "requirements", "Available to all players; some rewards are members-only (Knowledge Base guide: '" + re.sub(r"^.*(?:Development Team|\|[^|]*?[a-z] )\s*", "", mm.group(0)).strip().replace(" .", ".") + "')", [sid], "single",
+               needs="A second dated source (wiki mirror 'Activities' table, recording on a free world).")
+    elif mm:
         w.fact("kbase-members", "requirements", "Members only (the Knowledge Base guide says the activity is only accessible to RuneScape Members).", [sid], "single",
                needs="A second dated source (wiki mirror 'Activities' table, recording on a free world).")
     sm = re.search(r"this is a '([A-Za-z ]+)' activity\. ([^.]*\.)", body)
@@ -245,8 +249,13 @@ def kbase_facts(w, slug_, key, members_hint=None):
         if len(txt) < 20:
             continue
         sec = {"requirements": "requirements", "rewards": "rewards", "location": "areas", "reward": "rewards"}.get(hd.lower().split()[0], "other")
-        w.fact(f"kbase-{slug(hd)[:40]}", sec, f"Knowledge Base guide, section '{hd}': {txt[:1100]}", [sid], "single",
+        inner = re.split(r"\s(?=(?:Recommended [Ii]tems|Recommended [Ss]kills|Items [Nn]eeded|Useful [Ii]tems)\b)", txt)
+        w.fact(f"kbase-{slug(hd)[:40]}", sec, f"Knowledge Base guide, section '{hd}': {inner[0].strip()}", [sid], "single",
                needs="A second dated source (wiki mirror page, RuneHQ, recording).")
+        for part in inner[1:]:
+            sub = re.match(r"(Recommended [Ii]tems|Recommended [Ss]kills|Items [Nn]eeded|Useful [Ii]tems)", part).group(1)
+            w.fact(f"kbase-{slug(hd)[:24]}-{slug(sub)[:16]}", sec, f"Knowledge Base guide, section '{hd}', '{sub}': {part[len(sub):].strip()}", [sid], "single",
+                   needs="A second dated source (wiki mirror page, RuneHQ, recording).")
     if not spans:
         w.fact("kbase-text", "other", f"Knowledge Base guide text: {body[:1300]}", [sid], "single", needs="A second dated source.")
     return sid
@@ -283,21 +292,50 @@ def wiki_facts(w, titles, key, take_sections=True):
     sid = wiki_src(w, f"wiki-{key}", page)
     text = page[3]
     body = re.split(r"^==", text, maxsplit=1, flags=re.M)[0]
-    body = G.drop_template(G.drop_files(body), "infobox") if False else G.drop_files(body)
+    body = G.drop_files(body)
+    for name in sorted(set(re.findall(r"\{\{\s*((?:Infobox|Cite)[^|}\n]*)", body, re.I)), key=len, reverse=True):
+        body = G.drop_template(body, name.strip())  # "Infobox Event", "Infobox kingdom", ...
+    body = re.sub(r"(?ms)^\{\|.*?^\|\}", "", body)  # wiki tables (danger banners)
+    body = re.sub(r"(?m)^\s*\|\s*[\w ]+=.*$", "", body)  # stray infobox rows
+    body = re.sub(r"(?m)^:.*$", "", body)  # hatnotes (":For the music track, see ...")
     intro = G.strip_wiki(re.sub(r"^\s*\{\{[^\n]*\}\}\s*$", "", body, flags=re.M))
     if intro:
-        w.fact("wiki-intro", "identity", clip(intro, 900), [sid], "single", needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
+        w.fact("wiki-intro", "identity", clip(intro, 6000), [sid], "single", needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
     for lv, title, sbody in G.sections(text):
         low = title.lower()
         sec = next((s for k, s in SEC_MAP if k in low), None)
         if not sec or not take_sections:
             continue
-        items = G.bullets(sbody)
-        txt = "; ".join(items) if len(items) >= 2 else G.strip_wiki(sbody)
+        def flat(b):
+            items = G.bullets(b)
+            return "; ".join(items) if len(items) >= 2 else G.strip_wiki(b)
+        opt = ""
+        if sec == "requirements":
+            # "Not needed, but ..." is often a plain line between bullet lists; split the raw text so it is not lost
+            parts = re.split(r"(?m)^(?=(?:Not needed|Optional|Recommended)\b)", sbody, maxsplit=1)
+            if len(parts) == 2:
+                head = parts[1].split("\n", 1)
+                opt = (G.strip_wiki(head[0]).strip(" :") + ": " + flat(head[1] if len(head) > 1 else "")).strip(" :;")
+                sbody = parts[0]
+        txt = flat(sbody)
+        if sec == "requirements" and not opt:
+            parts = re.split(r"(?:^|;\s*|\n)(?=(?:Not needed|Optional|Recommended)\b)", txt, maxsplit=1)
+            if len(parts) == 2:
+                txt, opt = parts[0].strip(" ;"), parts[1].strip(" ;")
         if len(txt) < 15 or low in ("references", "see also", "external links", "gallery"):
             continue
-        w.fact(f"wiki-{slug(title)[:36]}", sec, f"Wiki section '{title}': {clip(txt)}", [sid], "single",
-               needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
+        items = G.bullets(sbody)
+        if len(items) > 8 and ("trivia" in low or "notes" in low):
+            # long trivia/notes lists: one fact per bullet, so each is checked on its own
+            for i, it in enumerate(items, 1):
+                w.fact(f"wiki-{slug(title)[:30]}-{i:02d}", sec, f"Wiki section '{title}', bullet {i}: {clip(it, 3000)}", [sid], "single",
+                       needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
+        else:
+            w.fact(f"wiki-{slug(title)[:36]}", sec, f"Wiki section '{title}': {clip(txt, 6000)}", [sid], "single",
+                   needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
+        if opt:
+            w.fact(f"wiki-{slug(title)[:27]}-optional", sec, f"Wiki section '{title}', not required: {clip(opt, 6000)}", [sid], "single",
+                   needs="A second dated source (Knowledge Base guide on Wayback, RuneHQ, or a recording).")
     return page
 
 
@@ -435,14 +473,19 @@ def cache_misc(w, prefixes, kinds=("varp", "varbit", "varpbit", "inv", "enum", "
 def parse_activities():
     pg = G.wiki_page("Activities")
     text = pg[3]
-    rows, section = [], ""
+    rows, section, next_section = [], "", None
     for chunk in re.split(r"^\|-\s*$|^(?===[^=])", text, flags=re.M):
+        if next_section:  # the note follows the last row of the table above it, in the same chunk
+            section, next_section = next_section, None
         m = re.match(r"==\s*([^=]+?)\s*==", chunk)
         if m:
             section = m.group(1)
+        if "not recognised as official" in chunk:
+            next_section = "Unofficial (not recognised as official activities by Jagex)"
         cells = [c.strip() for c in re.split(r"\n\|", "\n" + chunk) if c.strip()]
         cells = [c for c in cells if not c.startswith(("!", "{|", "|}", "==", ":{|"))]
         cells = [c for c in cells if not re.match(r"^\[\[(File|Image):[^\]]*\]\]$", c)]
+        cells = [c for c in cells if not c.startswith("}")]
         if len(cells) < 3 or "wikitable" in chunk[:40]:
             continue
         name_cell = cells[0]
@@ -522,12 +565,21 @@ def gen_activity(row, apage):
     asid = wiki_src(w, "wiki-activities-list", apage)
     w.fact("list-members", "requirements", "Members only." if row["members"] else "Free-to-play: marked without '(m)' on the Activities list.", [asid], "single",
            needs="A second dated source (Knowledge Base guide, wiki page of the activity, recording on a free world).")
-    w.fact("list-class", "identity", f"Listed under '{row['section']}' as '{row['cls']}'.", [asid], "single", needs="A second dated source.")
+    w.fact("list-class", "identity", f"In the '{row['section']}' section, activity classification '{row['cls']}'.", [asid], "single", needs="A second dated source.")
     w.fact("list-desc", "identity", row["desc"], [asid], "single", needs="A second dated source.")
     if row["skills"]:
         w.fact("list-skills", "xp", f"Skills used (Activities list): {row['skills']}", [asid], "single", needs="A second dated source.")
     wiki_facts(w, [row["target"], name], key)
     kbase_facts(w, kbslug, key)
+    if name == "Clan Wars":
+        loc = next((f for f in w.facts if f["id"] == "kbase-location"), None)
+        wl = next((f for f in w.facts if f["id"].startswith("wiki-location")), None)
+        if loc and wl:
+            w.facts.remove(loc)
+            w.fact("location-2011", "areas", "Where Clan Wars was on 2011-05-23.", [], "conflict",
+                   alternatives=[dict(claim="In the eastern Wilderness, north-east of the Chaos Temple (Knowledge Base guide, Wayback capture before the move).", sources=loc["sources"]),
+                                 dict(claim="In the Gamer's Grotto, north of Falador, since the 1 February 2011 update (wiki Clan Wars).", sources=wl["sources"])],
+                   note="The Knowledge Base capture predates 1 February 2011; the wiki revision is from May 2011.")
     tally = collections.Counter()
     emitted = set()
     add_entities(w, ("npc", "loc", "obj"), prefixes, tally, extra_keys=())
@@ -685,7 +737,7 @@ def gen_random_events():
             STATS["random event with no entities or scripts"] += 1
         if key == "jekyll_and_hyde":
             pg = G.wiki_page("Jekyll and Hyde")
-            w.fact("not-live", "timing", "Not live as a random event on 2011-05-23: it was retired by the 25 February 2009 random event rework; Dr Jekyll only wanders Varrock square afterwards.",
+            w.fact("not-live", "timing", "Not live as a random event on 2011-05-23: it was retired by the 25 February 2009 random event rework. Afterwards Dr Jekyll will occasionally appear in Varrock square and run to the Apothecary.",
                    [wiki_src(w, "wiki-jekyll-status", pg)], "single", needs="A second dated source (Update: Random Event Update and More, Wayback).")
         write(w, f"random_event_{key}")
     # overview
@@ -1040,6 +1092,29 @@ def main():
              "Values taken from Void, OSRS or anything not from May 2011 (element, value, source, why). The activities generator takes none from Void/OSRS/289; the lines below are generator choices to confirm.", ""]
     for t in ("Dominion Tower", "Flash Powder Factory", "Fight Kiln", "Sinkholes"):
         REVIEW.append((t, "no spec file written", "wiki mirror has no page of this title on or before 2011-05-23", "not shown to exist by 2011-05-23; add a file if a 2011 source proves it did"))
+    # 2011 sources that disagree with each other; found by the check_specs pass, Tyler picks
+    REVIEW.extend([
+        ("ape_atoll_agility_course", "can you fail at Agility 75+?", "wiki Ape Atoll Agility Course revid 519165 line 3 vs line 85",
+         "line 3: at 75 failure no longer occurs; trivia line 85: possible to fail, extremely rare, over 75"),
+        ("mage_arena", "is the arena safe from player killers?", "wiki Mage Arena revid 541573 line 14 vs line 30",
+         "line 14: not safe, only the bank is; line 30: after the lever other players cannot attack you"),
+        ("tasks_system", "number of tasks: 428 or 526", "wiki Tasks revid 556761 line 3 vs cache enum_3483",
+         "wiki: 428 as of 4 April 2011; the 647 cache task enum has 526 entries"),
+        ("clan_wars", "location: Wilderness or Gamers Grotto", "KB Wayback 2011-01-04 vs wiki Clan Wars revid 525640 lines 15, 18",
+         "KB (January) says Wilderness; wiki says moved to Gamers Grotto on 1 February 2011; spec takes the wiki as the later source"),
+        ("blast_furnace", "heat pump damage scales with Strength or Hitpoints", "wiki Blast Furnace revid 522193 line 7 vs line 119",
+         "intro says Strength level; Heat Pump section says up to 160 life points by Hitpoints level"),
+        ("champions_challenge", "Leon d'Cour's rule", "wiki Champions' Challenge revid 525049 line 173 vs lines 101, 151",
+         "line 173 says same as Ghoul Champion (weapons only); the table says worn items only, no inventory"),
+        ("random_event_swarm", "east or west of the banana trees", "wiki Swarm revid 556500 line 5 vs line 10",
+         "the same revision says east (line 5) and west (line 10); no other source checked settles it"),
+        ("tzhaar_fight_cave", "Tokkul for a full run: 16,064 or 16,000", "wiki TzHaar Fight Cave revid 559408 lines 351, 357, 361 vs KB Wayback 20110104002454 line 118",
+         "wiki gives 16,064, the January 2011 KB guide 16,000"),
+        ("warriors_guild", "points or tokens open the Cyclops room", "wiki Warriors' Guild revid 560813 line 10 vs lines 47, 60",
+         "intro says Warrior Guild Points; the Cyclops section says 200 tokens of one type or 30 of all five"),
+        ("tai_bwo_wannai_cleanup", "ways to get trading sticks", "wiki revid 556608 line 250 vs lines 77, 179-201, 220; KB Wayback 20110104010451 line 145",
+         "trivia says cleanup, Jogres/Hobgoblins and GE only; the same page and the KB also give villagers and Gabooty"),
+    ])
     lines += [f"- {e}: {v} ({s}) - {why}" for e, v, s, why in REVIEW] or ["- none"]
     (rev / "activities.md").write_text("\n".join(lines) + "\n")
     print("impl_gap kinds:", file=sys.stderr)

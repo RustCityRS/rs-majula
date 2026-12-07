@@ -1,0 +1,15 @@
+[[checks]]
+fact = "list-entry"
+claim_hash = "f0e29bc22f"
+result = "ok"
+detail = "wiki-holiday-events, Holiday events revid 537213 (2011-04-24), line 7: '*[[April Fools]]' in the list of holiday events. The claim is only the list entry, and the source matches it. Build date 2011-05-23 is after the revid date, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "1b45ead678"
+result = "ok"
+detail = "wiki-april_fools, April Fools' revid 519248 (2011-04-30). Lines 3-10 of the full text match each claim item in order: line 3 '*No event 2001 - 2003'; line 4 '2004 April Fools, an event that involved horses'; line 5 '2005 April Fools, an event that involved Dragon plate'; line 6 '2007 April Fools, an event that involved a Behind the Scenes update'; line 7 '2008 April Fools, an event that involved Dragon kites'; line 8 '2009 April Fools, an event that involved cabbages'; line 9 '2010 April Fools, an event that involved a new RuneScape theme park'; line 10 '2011 April Fools, was just a BTS with a warning at the bottom of it.' Revid date 2011-04-30 is before build date 2011-05-23, so not source-late."
+checked = "2026-12-07"
+by = "haiku-5.5"

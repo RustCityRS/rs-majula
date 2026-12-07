@@ -1,0 +1,263 @@
+[[checks]]
+fact = "list-members"
+claim_hash = "76973aa415"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22, before build 2011-05-23). Line 122 lists 'Blast Furnace (m)' under the Skill section. Line 107 says '(m) stands for members only'. Line 237 says 'all here are members only' for Combat skilling. Line 20 is the same (m) legend for the PvP section."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "list-desc"
+claim_hash = "3746a8e2de"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22). Line 125: 'Players work together to keep the furnace running. The furnace halves the amount of coal needed to produce a bar when smelting.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "list-skills"
+claim_hash = "9c4abcc46d"
+result = "ok"
+detail = "wiki Activities revid 517517 (2011-05-22). Line 124: 'Smithing, Strength,Agility, Crafting'. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-skills_requirements"
+claim_hash = "6d0c48b42c"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18). Line 32: Smithing level of 60*. Line 33: fee of 2,500 coins for 10 minutes under 60 Smithing, Ring of charos (a) halves it, level 60 for the north-west anvils, temporary boosts allow the forging area but not skipping the fee. Line 34: multiple uses in 10 minutes, time expires on logout. Lines 35-38: Firemaking 30 (fuelling stove), Strength 30 (pumping), Agility 30 (pedalling conveyor), Crafting 30 (fixing pipes)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-experience"
+claim_hash = "f8dbd4f329"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18). Line 143: minor experience in other skills. Table lines 150-172: Agility 2 xp/sec pedalling (line 152); Crafting 50 xp per pipe/belt fix, 100 with sacred clay hammer, 0.28% charge (line 156); Strength 4 xp/sec pumping (line 160); Firemaking 5 xp per coal load (line 164); Smithing 1 xp per another person's bar load (line 168); Magic 65 xp High Alchemy (line 172)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-single_player_strategy"
+claim_hash = "73a2cabd13"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18). Line 193: heating the stove to red plus one spadeful of coke lets a player pump and repair without checking the gauge or refilling until the load is done. Line 197: 'The player will receive all of the smelting experience.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-under_60_strategy"
+claim_hash = "7d379d25ce"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18). Lines 199-209 match each step: world 58 (199); Varrock teleports, coins, ores, mithril example (200); 2500gp or 1250gp with ring of charos(a) (201); 20 coal and 10 mithril on the belt (202-203); help out during smelting, teleport to Varrock anvils, make item, minecart back, repeat (204-208); normal method at level 60 (209). Lines 33-34 support the fee and the 10-minute limit."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-location"
+claim_hash = "7754d31660"
+result = "ok"
+detail = "wayback capture 20110104011525 (2011-01-04, before build 2011-05-23), lines 43-44: 'The Blast Furnace is located in the eastern area of Keldagrim - the underground dwarven city, uncovered during The Giant Dwarf quest. It is situated underneath the factory.' and 'One of the ways to travel there is for free via the mine carts in the Dwarven Mines.' Both match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-traders"
+claim_hash = "bb4d431bb1"
+result = "ok"
+detail = "wayback capture 20110104011525 (2011-01-04, before build 2011-05-23), lines 76-78: 'There are two dwarf traders that can be found near the furnace. They are:'; line 77 'Ordan the ore salesman - sells every ore up to mithril, as well as un-noting the same ores.'; line 78 'Jorzik the armour salesman - sells all types of armour from mithril up to rune. However, these items are only supplied by players.' All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-smelting_ore"
+claim_hash = "a9301e8dff"
+result = "ok"
+detail = "wayback capture 20110104011525 (2011-01-04, before build 2011-05-23), lines 80-84: 'The bar store interface'; line 81 conveyor/bar dispenser, 2,500 coin fee under level 60 Smithing, half the coal, steel example, 'greatly reduces the amount of coal'; line 82 ore on conveyor, no loss on logout, other players cannot pick it up; line 83 bar mould glows orange, bucket of water to cool; line 84 anvils north-west of furnace, level 60 Smithing or higher. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "list-class"
+claim_hash = "7f20a47908"
+result = "ok"
+detail = "wiki-activities-list revid 517517 (2011-05-22, before build 2011-05-23). The Blast Furnace row sits under the '==Skill==' heading (line 105) and reads 'Low danger from heat pump damage if done incorrectly.' in the Activity classification column (lines 121-123)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-intro"
+claim_hash = "fcb2a2e978"
+result = "unresolved"
+detail = "wiki-blast_furnace revid 522193 (2011-05-18, before build). Lines 5, 9 and 11 support the members-only/Keldagrim, half-coal/cheap Smithing, World 58, team-roles/quick-XP/solo, and Goldsmithing gauntlets claims. The sub-claim that damage 'depends on the player's Strength level' (line 7) conflicts with the same revid's Heat Pump section (line 119), which says damage of up to 160 life points depends on the player's Hitpoints level. The wayback kbase capture (2011-01-04) has no damage-scaling statement, so no third source settles it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-requirements"
+claim_hash = "1c5313362d"
+result = "ok"
+detail = "wayback-blast_furnace capture 20110104011525 (2011-01-04, before build). Kbase 'Requirements' section, lines 46-58: Giant Dwarf quest start (46); roles needed, group of at least five recommended, swap roles (47); level 30 Firemaking, spade with coke holder, 'Refuel Stove' (48-49); level 30 Strength pumping superheated air, communication, small amount of food (50-51); level 30 Agility pedal conveyor, energy restore potions (52-53); level 30 Crafting, hammer for broken parts (54-55); temperature gauge watcher with no skill requirement, white/green/red meanings, gauge alerts broken parts (56-57); all workers gain their skill XP plus Smithing (58)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-recommended_items"
+claim_hash = "0777246dce"
+result = "ok"
+detail = "wayback-blast_furnace capture 20110104011525 (2011-01-04, before build). Kbase 'Recommended Items' section, line 60: 'This furnace is the most efficient ore-processing machine in RuneScape, but it requires a lot of attention and hard work in order for it to refine the ores.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kbase-recommended_items-recommended_item"
+claim_hash = "8ff5cf5705"
+result = "ok"
+detail = "wayback-blast_furnace capture 20110104011525 (2011-01-04, before build). Kbase 'Recommended Items' section, lines 61-74: Food, small amount for damage from the air pump (61-62); Hammer, spawns at back of room (63-64); Spade, spawns by coke bin (65-66); Bucket, spawns next to sink (67-68); Gold pieces, for anvils and buying ores (69-70); Ores (noted), Ordan un-notes ores he normally sells (71-72); Pickaxe, to mine your own ores nearby (73-74)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-01"
+claim_hash = "90ab194851"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 377: '*On the 9 November 2009, the gate leading to the anvils was removed, and appropriate changes made to the anvils, so that only players with 60+ smithing can use them.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-02"
+claim_hash = "c705c297d8"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 378: 'Since the update of 2 September 2009, Ordan's shop is personalised to all players, so everyone can buy up to 100 of each coal and ore. The ores are cheaper now, starting with a minimum price which increases, the more you buy. The dwarves who bring the ore do not add to the player's stock anymore.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-03"
+claim_hash = "e5d834bffc"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 380: 'After the Grand Exchange update, Ordan was first selling ore at the maximum market price, which was much more expensive than previously. After complaints from players over this, he has been selling them at the normal market price. Ever since this update, Ordan's ore prices were the same whatever the number of ores in stock. Since the update of 2 September 2009 the prices sank, and they are not fix anymore, depending on stock amount.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-04"
+claim_hash = "d666d25e24"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 382: 'Before the update of 2 September 2009, every 15 seconds Ordan's shop had been restocked by a dwarf that entered the room and gave a large number (around 30) of one random type of ore to Ordan. Once there was 100 ore of a kind in stock, the surplus has been sent to an unknown storage area. It is thought that the ore he un-notes comes from this unknown storage area.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-05"
+claim_hash = "ee5e5f5e85"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 384: 'The conveyor belt that moves the ores into the furnace has 3 separate sections turning independently. However, only the outer two are connected to the pedal mechanism; the inner one turns by itself.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-06"
+claim_hash = "022159f8dc"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 386: 'If you examine the Melting Pot it says the foreman refers to it as 'Bertha'.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-07"
+claim_hash = "460bf9a9f6"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 388: 'There is a glitch where when summoning familiars go against the ramp up towards the conveyor belt, then float sideways.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-08"
+claim_hash = "65bb15cc7b"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 390: 'When the ores are put on the conveyor belt, they appear as a yellow dot on the minimap. It has not been confirmed by Jagex whether or not this is a glitch.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-09"
+claim_hash = "19b612175b"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 392: 'Many players complained about the gate to the anvils, as it was very difficult for many players to use as it only let one player through at a time.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-10"
+claim_hash = "e9ed6237ca"
+result = "ok"
+detail = "wiki-522193 (revid 522193, 2011-05-18 per source listing), full text line 394: 'The Blast furnace to many players is an 'Unofficial Smithing Guild', as it requires a smithing level to access, and allows players to level the same skill inside at a faster rate than anywhere else, much the same as other guilds do.' Matches the claim exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-11"
+claim_hash = "1e769d59c8"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 396: verbatim match, Q&A on 11 February 2010, Paul Gower, Smithing Guild attempt."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-12"
+claim_hash = "cb8145aa44"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 398: verbatim match. Bar dispenser does not cool over time; a bucket of water cools bars for every player whose bars completed at the same time; pedaling and pumping help everyone."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-13"
+claim_hash = "d5daee5de4"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 400: verbatim match. Pedaling player who runs out of energy dismounts one square east; cannot rest until moved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-14"
+claim_hash = "607c637f8e"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 401: verbatim match. Glitch blocks adding coal or ore and does not smelt ore inside; not fixed; max 28 bars equals inventory; bars usually smelted after several hours."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-15"
+claim_hash = "b7342c26ae"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 402: verbatim match. Marker Plants in front of conveyor belt and cannon on Ordan to slow other players."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-16"
+claim_hash = "d96bad2de9"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 403: verbatim match. Lumbridge home teleport while operating pump; character keeps pumping; floating book appears."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-17"
+claim_hash = "ecc0943250"
+result = "ok"
+detail = "wiki Blast Furnace revid 522193 (2011-05-18), line 404: verbatim match. Two players repairing a broken pipe simultaneously create a glitched broken pipe that cannot be repaired; no effect on furnace temperature; not fixed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-trivia-18"
+claim_hash = "568a3f2a6a"
+result = "ok"
+detail = "wiki-blast_furnace, revid 522193 (2011-05-18, before build date 2011-05-23), wikitext line 406 reads: '*If a player examines coal while its on the conveyor belt it will say \"some ore going into the furnace\" but it is stated many times that coal is not ore.' This matches the claim exactly. Lines shown settle it; full text not opened."
+checked = "2026-12-07"
+by = "haiku-5.5"
