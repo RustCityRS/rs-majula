@@ -1106,6 +1106,11 @@ async fn bootstrap(
                 "allowed"
             }
         );
+        // Rev-647: the coins obj, which Grand Exchange refunds pay in, known
+        // before the database task's first connect applies any leftover
+        // save's steps.
+        #[cfg(all(since_647, before_742))]
+        rs_engine::stockmarket::set_coins(cache);
         spawn(db_client_task(config, req_rx, resp_tx));
         (Some(req_tx), resp_rx)
     };
