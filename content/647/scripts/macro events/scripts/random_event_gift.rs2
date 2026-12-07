@@ -16,14 +16,33 @@
 if (inv_freespace(inv) = 0) {
     mes("A random event gift has been placed on the ground for you to take!");
 }
-inv_add(inv, macro_frog_token, 1);
+// 2011's new gift is obj 14664 (ame_reward_item), not 6183: cache 786 names
+// both "Random event gift", but only 14664 has the 2011 wiki's value (high
+// alch 60, low 40: cost 100; 6183 costs 0), and 6183 is the frog token that
+// the update of 25 February 2009 turned into a gift (2011 wiki, Frog token,
+// revid 533426, 2 April 2011: "all player-owned frog tokens ... were
+// automatically converted to Random event gifts"; Random event gift, revid
+// 549060, 20 April 2011: "The converted gifts can be withdrawn and restored at
+// will, though attempting to bank newly gotten gifts will simply result in: A
+// magical force prevents you from banking this item."). RSBot's 2011 gift
+// solver opens 14664 too.
+inv_add(inv, ame_reward_item, 1);
+// 2011's: recording vt02eG04yIM (uploaded 20 December 2010) @ 1:32, back from
+// the Mime: "You've received a random event gift!"
+mes("You've received a random event gift!");
 
-[opheld1,macro_frog_token]
+[opheld1,ame_reward_item] @random_event_gift_open;
+// A converted frog token (6183) opens the same way.
+[opheld1,macro_frog_token] @random_event_gift_open;
+
+[label,random_event_gift_open]
 if (add(%lastcombat, 8) > map_clock) {
     mes("You won't be able to choose a reward during combat.");
     return;
 }
 ~random_event_gift_fill;
+// 2011's: recording vt02eG04yIM @ 1:32, on opening it: "The box slowly opens..."
+mes("The box slowly opens...");
 // The client draws the choices from the inv's id, seven components a choice, and the one
 // clicked carries no obj: the click's slot is a component, not a slot of the inv. So the
 // inv is not bound to ame_rewards:menu, where the engine would read the click as one on a
@@ -153,17 +172,22 @@ if_close;
 if (p_finduid(uid) = false) {
     return;
 }
-if (inv_total(inv, macro_frog_token) = 0) {
+if (inv_total(inv, ame_reward_item) > 0) {
+    inv_del(inv, ame_reward_item, 1);
+} else if (inv_total(inv, macro_frog_token) > 0) {
+    inv_del(inv, macro_frog_token, 1);
+} else {
     return;
 }
-inv_del(inv, macro_frog_token, 1);
-// "When players have confirmed their selection a message in the chatbox
-// says: Enjoy your gift."
-mes("Enjoy your gift.");
+// 2011's: recording vt02eG04yIM @ 1:32: choosing the emote says only "You
+// can now use the Glass Wall emote!", no "Enjoy your gift.".
 if ($choice = 26) {
     ~unlock_mime_emote;
     return;
 }
+// "When players have confirmed their selection a message in the chatbox
+// says: Enjoy your gift."
+mes("Enjoy your gift.");
 if ($choice = 27) {
     %macro_mime_costume_points = add(%macro_mime_costume_points, 1);
     // "Players who choose the Costume point award will receive a message
