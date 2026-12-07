@@ -749,39 +749,6 @@ impl_gap = "no [if_button1,lobbyscreen_pane_friendslist:ignore_delete_button] or
 sources = []
 
 [[interactions]]
-id = "if-lobbyscreen_pane_worldselect-refresh-op1"
-element = "interface:lobbyscreen_pane_worldselect:refresh"
-action = "click \"Refresh\" (op1) on lobbyscreen_pane_worldselect:refresh [910:4]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/lobbyscreen_pane_worldselect.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl_gap = "no [if_button1,lobbyscreen_pane_worldselect:refresh] or [if_button,lobbyscreen_pane_worldselect:refresh] handler; the client shows the op and the server does nothing"
-sources = []
-
-[[interactions]]
-id = "if-lobbyscreen_pane_worldselect-type_info-op1"
-element = "interface:lobbyscreen_pane_worldselect:type_info"
-action = "click \"More\" (op1) on lobbyscreen_pane_worldselect:type_info [910:50]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/lobbyscreen_pane_worldselect.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl_gap = "no [if_button1,lobbyscreen_pane_worldselect:type_info] or [if_button,lobbyscreen_pane_worldselect:type_info] handler; the client shows the op and the server does nothing"
-sources = []
-
-[[interactions]]
-id = "if-lobbyscreen_pane_worldselect-location_info-op1"
-element = "interface:lobbyscreen_pane_worldselect:location_info"
-action = "click \"More\" (op1) on lobbyscreen_pane_worldselect:location_info [910:53]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/lobbyscreen_pane_worldselect.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl_gap = "no [if_button1,lobbyscreen_pane_worldselect:location_info] or [if_button,lobbyscreen_pane_worldselect:location_info] handler; the client shows the op and the server does nothing"
-sources = []
-
-[[interactions]]
 id = "engine-world-list-fetch"
 element = "engine:world list fetch"
 action = "world list fetch"

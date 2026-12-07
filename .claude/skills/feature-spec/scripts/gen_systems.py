@@ -61,7 +61,7 @@ SYSTEMS = {
     "trade": dict(
         name="Player trading (trade, confirm screen, price checker)", members=False,
         files=["interface_trade/scripts/*.rs2"],
-        ifaces=["trademain", "tradeside", "tradeconfirm", "trade_pricechecker", "trade_pricechecker_side"],
+        ifaces=["trademain", "tradeside", "tradeconfirm"],
         varp_re=r"^(trade|price)", invs=["tradeoffer"],
         kb=["controls_trading"], wiki=["Trading"],
         kw=r"trade|offer|accept|decline|wealth|coins|slot|inventory",
@@ -167,7 +167,7 @@ SYSTEMS = {
         name="Logout (including the combat logout timer)", members=False,
         files=["login_logout/scripts/logout.rs2", "login_logout/combat_preventlogout.rs2",
                "login_logout/scripts/combat_preventlogout.rs2"],
-        ifaces=["logout"], varp_re=r"^(logout|lastcombat)", invs=[],
+        ifaces=[], varp_re=r"^(logout|lastcombat)", invs=[],
         kb=["health_amp_safety", "death_in_runescape"], wiki=["Combat"],
         kw=r"log out|logout|combat|ten seconds|seconds|idle|disconnect|lobby|wait",
         engine=[("logout", "active_player.rs", r"pub fn logout"),
@@ -178,7 +178,7 @@ SYSTEMS = {
         name="Lobby", members=False,
         files=[], ifaces=["lobbyscreen", "lobbyscreen_pane_clanchat", "lobbyscreen_pane_friendschat",
                           "lobbyscreen_pane_friendslist", "lobbyscreen_pane_options",
-                          "lobbyscreen_pane_playerinfo", "lobbyscreen_pane_worldselect",
+                          "lobbyscreen_pane_playerinfo",
                           "lobby_message_of_the_week"],
         varp_re=r"^lobby", invs=[], kb=[], wiki=["RuneScape Lobby"],
         kw=r"lobby|world|play|message|option|select|log in|membership",
@@ -217,8 +217,7 @@ SYSTEMS = {
         locs=None, npcs=None),
     "equipment": dict(
         name="Equipment (worn items, equipment screen, price checker)", members=False,
-        files=["player/scripts/equip.rs2"], ifaces=["equip_screen2", "wornitems", "inventory_wear2",
-                                                     "trade_pricechecker", "trade_pricechecker_side"],
+        files=["player/scripts/equip.rs2"], ifaces=["equip_screen2", "wornitems", "inventory_wear2"],
         varp_re=r"^(equip|worn|pricechecker)", invs=["worn"],
         kb=["controls_inventory"], wiki=["Equipment"],
         kw=r"equip|wear|wield|worn|remove|slot|requirement|level|bonus|weight|two-handed|shield",
@@ -238,6 +237,72 @@ SYSTEMS = {
         files=[], ifaces=["notes"], varp_re=r"^note", invs=[],
         kb=["controls_notes_and_objectives"], wiki=[],
         kw=r"note|text|write|colour|delete|sticky",
+        engine=[], locs=None, npcs=None),
+    "assist": dict(
+        name="Assist system (request assist, accept aid, 3-hour xp cap)", members=False,
+        files=["assist/scripts/*.rs2"], ifaces=["assister_interface"],
+        varp_re=r"assist|^option_.*aid|^aid", invs=[],
+        kb=["controls_assist"], wiki=["Assist System", "Assist"],
+        kw=r"assist|aid|xp|experience|three hours|3 hours|cap|request|accept|skill|trade",
+        engine=[], locs=None, npcs=None),
+    "world_switcher": dict(
+        name="World switcher (world list, themed and PvP worlds, world map view)", members=False,
+        files=[], ifaces=["logout", "lobbyscreen_pane_worldselect"], varp_re=r"^(world|logout)", invs=[],
+        kb=["themed_worlds", "pvp_worlds", "controls_world_map_view"], wiki=["World", "Worlds"],
+        kw=r"world|switch|themed|pvp|members|free|population|activity|language|flag|map|log out",
+        engine=[("world list fetch", "handlers/worldlist_fetch.rs", r"impl ClientGameHandler for")],
+        locs=None, npcs=None),
+    "xp_counter": dict(
+        name="XP counter (minimap xp orb, stats tab ops and targets)", members=False,
+        files=["player/scripts/xp.rs2"], ifaces=["stats", "toplevel", "toplevel_fullscreen"],
+        varp_re=r"^(xp_counter|xpx2|xp_|stats_|target)", invs=[],
+        kb=["controls_statistics"], wiki=["XP Counter", "Experience", "Statistics"],
+        kw=r"xp|experience|counter|orb|total|target|level|reset|toggle|skill|stat",
+        engine=[], locs=None, npcs=None),
+    "minimap_orbs": dict(
+        name="Minimap orbs (hitpoints, prayer, run, summoning)", members=False,
+        files=["skill_prayer/scripts/prayer.rs2"],
+        ifaces=["topstat_hitpoints", "topstat_prayer", "summoning_side", "topstat_lore"],
+        varp_re=r"^(quickprayer|prayer_quick|option_run|lore_|summoning_|familiar_leftclick|topstat)", invs=[],
+        kb=["controls_minimap", "controls_prayer", "controls_summoning"], wiki=["Quick-prayers", "Quick Prayers", "Summoning", "Minimap"],
+        kw=r"orb|quick|prayer|cure|poison|run|rest|summon|familiar|call|dismiss|left-click|hitpoints",
+        engine=[], locs=None, npcs=None),
+    "wilderness_pvp": dict(
+        name="Wilderness and PvP (skulls, items kept, PvP worlds)", members=False,
+        files=["player/scripts/death.rs2", "player/scripts/drop.rs2", "skill_combat/scripts/pvp/pk_skull.rs2"],
+        ifaces=[], varp_re=r"^(pk_skull|skull|wilderness|pvp)", invs=[],
+        kb=["pvp_wilderness", "wilderness", "wilderness_getting_started", "pvp_worlds"],
+        wiki=["Skull", "Items Kept on Death", "Wilderness"],
+        kw=r"skull|wilderness|pvp|protect item|kept|keep|lose|drop|killer|attack|level|combat|three|1 item|items",
+        perms=[("skulled-no-protect", "Items kept on death when skulled without Protect Item"),
+               ("skulled-protect", "Items kept on death when skulled with Protect Item"),
+               ("unskulled-no-protect", "Items kept on death when not skulled and without Protect Item"),
+               ("unskulled-protect", "Items kept on death when not skulled and with Protect Item")],
+        engine=[], locs=None, npcs=None),
+    "quest_journal": dict(
+        name="Quest journal (quest list, filters, hide completed)", members=False,
+        files=["general/scripts/quest_list.rs2", "general/scripts/quests.rs2", "player/scripts/quest_journal.rs2"],
+        ifaces=["questlist_v4"], varp_re=r"^(quest_list|questlist|quest_filter|quest_hide|qp)", invs=[],
+        kb=["quests0", "the_questhelp_system", "controls_quests"], wiki=["Quest", "Quests", "Quest Journal"],
+        kw=r"quest|journal|filter|hide|completed|started|not started|points|colour|red|yellow|green",
+        engine=[], locs=None, npcs=None),
+    "poh_options": dict(
+        name="Player-owned house options", members=True,
+        files=[], ifaces=["poh_house_options"], varp_re=r"^(poh|house)", invs=[],
+        kb=["controls_house_options"], wiki=["Player-owned house", "House Options"],
+        kw=r"house|poh|option|portal|build|mode|door|teleport|expel|renderer|viewer",
+        engine=[], locs=None, npcs=None),
+    "price_checker": dict(
+        name="Price checker", members=False,
+        files=[], ifaces=["trade_pricechecker", "trade_pricechecker_side"], varp_re=r"^price", invs=[],
+        kb=[], wiki=["Price checker", "Price Checker", "Trading"],
+        kw=r"price|check|total|value|item|add|remove|coins|worth",
+        engine=[], locs=r"^Price-check$", npcs=None),
+    "skill_guide": dict(
+        name="Skill guide (stats tab skill guides)", members=False,
+        files=["player/scripts/skill_guide.rs2"], ifaces=["skill_guide_v2"], varp_re=r"^skill_guide", invs=[],
+        kb=["controls_statistics"], wiki=["Skills", "Skill Guide"],
+        kw=r"guide|skill|level|unlock|menu|tab|subsection|members",
         engine=[], locs=None, npcs=None),
 }
 
@@ -550,6 +615,10 @@ def gen(sysid, cfg, review):
         else:
             w.fact(f"rule-{n}", "other", first, ids[:1], "single",
                    needs="a second dated source (recording, RuneHQ, or the cache) to settle it")
+
+    for pid, ptxt in cfg.get("perms", []):
+        w.fact(f"perm-{pid}", "other", ptxt + ".", [], "unknown",
+               needs="a dated 2011 page or recording stating this case; the pages found give the rule only in general terms")
 
     # ---- interactions: rs2 handlers and mes branches
     h = S.handlers()

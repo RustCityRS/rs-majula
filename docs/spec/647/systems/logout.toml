@@ -75,34 +75,34 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[interactions]]
-id = "if-logout-button1-op1"
-element = "interface:logout:button1"
-action = "click \"*\" (op1) on logout:button1 [182:5]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/logout.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl = "content/647/scripts/login_logout/scripts/logout.rs2:13"
-sources = []
-
-[[interactions]]
-id = "if-logout-button2-op1"
-element = "interface:logout:button2"
-action = "click \"*\" (op1) on logout:button2 [182:10]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/logout.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl = "content/647/scripts/login_logout/scripts/logout.rs2:21"
-sources = []
-
-[[interactions]]
 id = "h-logout-"
 element = "handler:_"
 action = "[logout,_]"
 outcome = "unknown"
 status = "unknown"
 impl = "content/647/scripts/login_logout/scripts/logout.rs2:1"
+note = "our handler; the 2011 behaviour is not yet sourced"
+needs = "a 2011 source or recording showing this action"
+sources = []
+
+[[interactions]]
+id = "h-if_button-logout-button1"
+element = "handler:logout:button1"
+action = "[if_button,logout:button1]"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/login_logout/scripts/logout.rs2:13"
+note = "our handler; the 2011 behaviour is not yet sourced"
+needs = "a 2011 source or recording showing this action"
+sources = []
+
+[[interactions]]
+id = "h-if_button-logout-button2"
+element = "handler:logout:button2"
+action = "[if_button,logout:button2]"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/login_logout/scripts/logout.rs2:21"
 note = "our handler; the 2011 behaviour is not yet sourced"
 needs = "a 2011 source or recording showing this action"
 sources = []

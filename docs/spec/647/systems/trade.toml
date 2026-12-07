@@ -1093,17 +1093,6 @@ needs = "a second dated source (recording or the cache) to settle the outcome"
 impl = "content/647/scripts/interface_trade/scripts/trade.rs2:426"
 
 [[interactions]]
-id = "if-trade_pricechecker-com_13-op1"
-element = "interface:trade_pricechecker:com_13"
-action = "click \"Close\" (op1) on trade_pricechecker:com_13 [206:13]"
-outcome = "unknown"
-status = "unknown"
-note = "interfaces/trade_pricechecker.toml owns the component"
-needs = "a 2011 recording or page showing what this click did"
-impl_gap = "no [if_button1,trade_pricechecker:com_13] or [if_button,trade_pricechecker:com_13] handler; the client shows the op and the server does nothing"
-sources = []
-
-[[interactions]]
 id = "h-opplayer4-"
 element = "handler:_"
 action = "[opplayer4,_]"
