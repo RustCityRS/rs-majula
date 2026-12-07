@@ -40,10 +40,14 @@ def wiki_text(revid):
     if not _wiki:
         for f in WIKI_CACHE.glob("wiki-*.json"):
             try:
-                for pg in json.loads(f.read_text())["query"]["pages"]:
+                pages = json.loads(f.read_text())["query"]["pages"]
+                # formatversion 1 keys pages by id (a dict); formatversion 2 gives a list
+                for pg in (pages.values() if isinstance(pages, dict) else pages):
                     for r in pg.get("revisions", []):
-                        _wiki[str(r["revid"])] = r["slots"]["main"]["content"]
-            except (KeyError, ValueError):
+                        text = r.get("slots", {}).get("main", {}).get("content") or r.get("*")
+                        if text is not None:
+                            _wiki[str(r["revid"])] = text
+            except (KeyError, ValueError, TypeError, AttributeError):
                 continue
     if str(revid) not in _wiki:  # cited by hand, never fetched by gen_spec: fetch that exact revision
         q = urllib.parse.urlencode({"action": "query", "revids": revid, "prop": "revisions",
@@ -121,7 +125,7 @@ def excerpt(text, claim, k=3, width=300):
 
 
 def claim_hash(e):
-    text = e.get("claim") or e.get("text", "")
+    text = e.get("claim") or e.get("outcome") or e.get("text", "")
     return hashlib.sha1(text.encode()).hexdigest()[:10]
 
 
@@ -158,7 +162,8 @@ def main():
             return False  # nothing to check, or the cache itself is the source
         return ("recording" in k) == (model == "sonnet")
 
-    pool = sorted((f for f in d.get("facts", []) if f["status"] in order and wanted(f)), key=lambda f: order[f["status"]])
+    entries = d.get("facts", []) + [i for i in d.get("interactions", []) if i.get("outcome") not in (None, "unknown")]
+    pool = sorted((f for f in entries if f.get("status") in order and wanted(f)), key=lambda f: order[f["status"]])
     if model == "sonnet":
         pool += [x for x in d.get("dialogue", []) if wanted(x)]
     pick = [e for e in pool if (e["id"], claim_hash(e)) not in done][:n]
@@ -187,7 +192,10 @@ def main():
           " answer 'unsupported' and say which part of the claim is not in the lines shown.\n")
     for e in pick:
         print(f"## {e['id']}  [{e['status']}]  hash {claim_hash(e)}")
-        print(e.get("claim") or f"{e.get('speaker')}: {e.get('text')}")
+        if "outcome" in e and "claim" not in e:
+            print(f"interaction: {e.get('trigger', '')} {e.get('subject', '')}".rstrip() + f" -> {e['outcome']}")
+        else:
+            print(e.get("claim") or f"{e.get('speaker')}: {e.get('text')}")
         for a in e.get("alternatives", []):
             print(f"  - alternative: {a['claim']}  ({', '.join(a['sources'])})")
         for sid in e.get("sources", []) + [s for a in e.get("alternatives", []) for s in a["sources"]]:
