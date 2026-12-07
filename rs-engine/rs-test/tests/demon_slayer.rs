@@ -17,9 +17,13 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::talk::explore;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
+
+/// Wally's story and Delrith's summoning are 2011's cutscenes where 647's content plays them
+/// (gypsy.rs2, delrith.rs2); 742's port and 530 have main's plain versions.
+const CUTSCENES: bool = cfg!(all(since_647, before_742));
 use std::sync::Mutex;
 
 /// Every engine in this binary shares rs-pathfinder's process-static
@@ -318,19 +322,79 @@ fn gypsy_aris_deals_the_incantation_and_starts_the_quest() {
             0,
             &[("coins", 10)],
         );
-        let talk = converse(
-            engine,
-            &mut client,
-            &[
-                "Okay, here you go.",
-                "How am I meant to fight",
-                "So, how did Wally kill Delrith?",
-                "What is the magical incantation?",
-                "Okay, thanks.",
-            ],
-            600,
-        );
-        assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
+        // Wally's story is a cutscene only where 647's gypsy plays it (the 742 port is
+        // still main's, and 530 has no 2011 content): there, main's plain talk.
+        let talk = if CUTSCENES {
+            let tent = engine.harness_player(client.pid).unwrap().pathing.coord;
+            let mut talk = converse(
+                engine,
+                &mut client,
+                &[
+                    "Okay, here you go.",
+                    "How am I meant to fight",
+                    "So, how did Wally kill Delrith?",
+                ],
+                600,
+            );
+            // 2011 (2011-04-20 recording, bHxrbaUN3AI, 103s-135s): Wally's story is a cutscene in
+            // a copy of the stone circle, with fades and a line under which he runs in: the talk
+            // picks up again after each gap; her menu, when it is back, is answered in the round
+            // that meets it (its options are read as the box opens).
+            let after = ["What is the magical incantation?", "Okay, thanks."];
+            let mut unanswered = None;
+            let mut away = false;
+            for round in 0..8 {
+                let Some(player) = engine.harness_player(client.pid) else {
+                    panic!(
+                        "the player left the game in round {round}: {:?} {:?}",
+                        &talk.texts[talk.texts.len().saturating_sub(10)..],
+                        engine.script_errors.take()
+                    );
+                };
+                let at = player.pathing.coord;
+                away |= at.x().abs_diff(tent.x()) > 200 || at.z().abs_diff(tent.z()) > 200;
+                let more = converse(engine, &mut client, &after, 40);
+                unanswered = more.unanswered;
+                talk.texts.extend(more.texts);
+                if unanswered.is_some() || talk.said("Okay, thanks.") {
+                    break;
+                }
+            }
+            assert!(away, "the story is told in a copy of the circle");
+            for line in [
+                "Wally managed to arrive at the stone circle",
+                "Die, foul demon!",
+                "Now, what was that incantation again?",
+                "I am the greatest demon slayer EVER!",
+                "By reciting the correct magical incantation",
+                "Delrith will come forth from the stone circle again.",
+            ] {
+                assert!(talk.said(line), "2011 has {line:?}; {:?}", talk.texts);
+            }
+            let back = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert_eq!(
+                (back.x(), back.z()),
+                (tent.x(), tent.z()),
+                "back in the tent"
+            );
+            assert_eq!(unanswered, None, "{:?}", talk.texts);
+            talk
+        } else {
+            let talk = converse(
+                engine,
+                &mut client,
+                &[
+                    "Okay, here you go.",
+                    "How am I meant to fight",
+                    "So, how did Wally kill Delrith?",
+                    "What is the magical incantation?",
+                    "Okay, thanks.",
+                ],
+                600,
+            );
+            assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
+            talk
+        };
         no_script_errors(engine, "the gypsy");
         let at = demon(engine, &client);
         assert_eq!(at.stage, 1, "the quest is started");
@@ -603,9 +667,90 @@ fn delrith_is_banished_with_the_player_s_incantation() {
             "no Delrith before the circle"
         );
         engine.harness_telejump(client.pid, CIRCLE.0, 0, CIRCLE.1);
-        ticks(engine, &mut client, 6);
+        // The summoning is a cutscene, with the wizards to fight first, only where 647's
+        // delrith.rs2 plays it; elsewhere main's: Delrith rises in the world's circle.
+        let copy = if CUTSCENES {
+            // 2011 (2011-04-20 recording, bHxrbaUN3AI, 516s-536s): a fade, the player's own copy
+            // of the circle, and the summoning played out before the fight.
+            let mut cut = converse(engine, &mut client, &[], 150);
+            // The spell's box has no continue and Delrith takes ten ticks to rise: the talk
+            // picks up again after it.
+            let rest = converse(engine, &mut client, &[], 60);
+            cut.texts.extend(rest.texts);
+            no_script_errors(engine, "the summoning");
+            assert_eq!(cut.unanswered, None, "{:?}", cut.texts);
+            for line in [
+                "Arise, O Mighty Delrith! Bring destruction to this soft, weak city!",
+                "Arise, Delrith!",
+                "The wizards cast an evil spell.",
+                "Ha ha ha! At last you are free, my demonic brother!",
+                "Who's that?",
+                "Noo! Not Silverlight! Delrith is not ready yet!",
+                "I've got to get out of here.",
+            ] {
+                assert!(cut.said(line), "2011 has {line:?}; {:?}", cut.texts);
+            }
+            let copy = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert!(
+                copy.x().abs_diff(CIRCLE.0) > 200 || copy.z().abs_diff(CIRCLE.1) > 200,
+                "the player is in a copy of the circle, not at {},{}",
+                copy.x(),
+                copy.z()
+            );
+            for name in [
+                "denath_4663",
+                "dark_wizard_8871",
+                "dark_wizard_8872",
+                "dark_wizard_8873",
+            ] {
+                let ty = npc_type(engine, name);
+                let near = engine.npc_list.npcs.iter().flatten().any(|n| {
+                    let c = n.npc.pathing.coord;
+                    n.npc.uid.id() == ty
+                        && c.x().abs_diff(copy.x()) < 20
+                        && c.z().abs_diff(copy.z()) < 20
+                });
+                assert!(near, "{name} stands in the copy");
+            }
+            Some(copy)
+        } else {
+            ticks(engine, &mut client, 6);
+            None
+        };
         let nid = find(engine, delrith.g2()).expect("Delrith rises");
         assert_eq!(demon(engine, &client).summoned, 1, "the table is shattered");
+        if let Some(copy) = copy {
+            // The wizards fight first (the recording, 537s on). This case is Delrith's: each
+            // wizard falls to one swing (1 life point, defence 1).
+            for name in ["dark_wizard_8871", "dark_wizard_8872", "dark_wizard_8873"] {
+                let ty = npc_type(engine, name);
+                let near = |engine: &Engine| {
+                    engine.npc_list.npcs.iter().flatten().find_map(|n| {
+                        let c = n.npc.pathing.coord;
+                        (n.npc.uid.id() == ty
+                            && c.x().abs_diff(copy.x()) < 20
+                            && c.z().abs_diff(copy.z()) < 20)
+                            .then(|| n.npc.uid.nid())
+                    })
+                };
+                for tick in 0..120 {
+                    let Some(wizard) = near(engine) else {
+                        break;
+                    };
+                    let stats = &mut engine.get_npc_mut(wizard).unwrap().npc.stats.levels;
+                    stats[NpcStat::Hitpoints as usize] = 1;
+                    stats[NpcStat::Defence as usize] = 1;
+                    if tick % 6 == 0 {
+                        client.op_npc(2, wizard);
+                    }
+                    engine.cycle();
+                    client.packets();
+                }
+                assert_eq!(near(engine), None, "{name} is beaten");
+            }
+            // Past the "under attack" window the wizards left.
+            ticks(engine, &mut client, 12);
+        }
 
         // 1 life point and defence 1, so the first swing that lands weakens him: the test is the
         // weakening's trigger, not the fight's dice (a full run once died to him first, "Oh
@@ -642,6 +787,24 @@ fn delrith_is_banished_with_the_player_s_incantation() {
         fight(engine, &mut client, nid, "the first fight");
         no_script_errors(engine, "the fight");
 
+        if CUTSCENES {
+            // No 2011 source gives Weakened Delrith a time limit (289's 100 ticks is OSRS's, per
+            // its script), and in the player's copy an npc added to it despawns when the
+            // morph's time is up: a Banish dialogue running past it lost Delrith and the answer
+            // (the play-test of 2026-12-03). He stays weakened until he is banished or revived.
+            for tick in 0..130 {
+                if tick % 20 == 0 {
+                    client.send(ClientProt::NoTimeout, &[]);
+                }
+                engine.cycle();
+                client.packets();
+            }
+            no_script_errors(engine, "waiting on Weakened Delrith");
+            assert!(
+                find(engine, weakened.g2()).is_some(),
+                "Weakened Delrith is still there after 130 ticks"
+            );
+        }
         talk_to(&mut client, find(engine, weakened.g2()).unwrap());
         let wrong = ["Aber", "Carlem", "Purchai", "Gabindo", "Camerinthum"];
         let talk = converse(engine, &mut client, &wrong, 200);
@@ -675,14 +838,175 @@ fn delrith_is_banished_with_the_player_s_incantation() {
             "{:?}",
             talk.texts
         );
+        if CUTSCENES {
+            // The 2011-04-20 recording (bHxrbaUN3AI, 556s-585s; frames at 30 fps).
+            let sets = settexts(&talk.packets);
+            let on = |iface: u32, text: &str| {
+                sets.iter()
+                    .any(|(com, t)| com >> 16 == iface && t.as_str() == text)
+            };
+            // 556s: the question, with a comma, in a player's box with its continue (chat1: 64).
+            assert!(
+                on(64, "Now, what was that incantation again?"),
+                "{:?}",
+                talk.texts
+            );
+            // 559s: the list's header is "Select a word:", not "Select an Option" (multi5: 234).
+            assert!(on(234, "Select a word:"), "{:?}", talk.texts);
+            assert!(!on(234, "Select an Option"), "{:?}", talk.texts);
+            // 569s-575s: each word is a player's box with no continue (chat_np1: 68) under the
+            // list, which comes back by itself; none of them waits for a click (chat1: 64).
+            for word in [
+                "Carlem...",
+                "Aber...",
+                "Purchai...",
+                "Gabindo...",
+                "Camerinthum!",
+            ] {
+                assert!(
+                    on(68, word),
+                    "{word} is a timed player box: {:?}",
+                    talk.texts
+                );
+                assert!(!on(64, word), "{word} has no continue: {:?}", talk.texts);
+            }
+            // 569s-575s: each word's box stays about two seconds (1.9 s measured at 10 fps over
+            // "Aber...": 3 ticks), the vortex box through his banishing (9 s, seq 4624: 15 ticks).
+            let words: Vec<usize> = talk
+                .timed
+                .iter()
+                .filter(|(i, _)| *i == 68)
+                .map(|&(_, n)| n)
+                .collect();
+            assert_eq!(words, [3; 5], "ticks each word's box stayed open");
+            let vortex: Vec<usize> = talk
+                .timed
+                .iter()
+                .filter(|(i, _)| *i == 215)
+                .map(|&(_, n)| n)
+                .collect();
+            assert_eq!(vortex, [15], "ticks the vortex box stayed open");
+            // 575s-585s: the vortex box has no continue either (message_np1: 215), over
+            // Delrith's 9 s of banishing, and the second box is "whence", with "and back".
+            assert!(
+                on(215, "Delrith is sucked into the vortex..."),
+                "{:?}",
+                talk.texts
+            );
+            assert!(
+                talk.said("...and back into the dark dimension from whence he came."),
+                "{:?}",
+                talk.texts
+            );
+        }
         let after = demon(engine, &client);
         assert_eq!(after.stage, 3, "the quest is complete");
         assert_eq!(after.words, [0; 5], "the incantation is forgotten");
         assert_eq!(find(engine, weakened.g2()), None, "Delrith is gone");
+        let back = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(
+            !CUTSCENES || (3221..=3234).contains(&back.x()) && (3363..=3376).contains(&back.z()),
+            "banished, the player is back in the world's circle: {},{}",
+            back.x(),
+            back.z()
+        );
         assert_eq!(
             total(engine, &client, "worn", "silverlight"),
             1,
             "Silverlight is kept"
         );
+    });
+}
+
+/// Whether `(x, z)` is in the world's stone circle country, not in a copy of it.
+#[cfg(all(since_647, before_742))]
+fn in_world(x: u16, z: u16) -> bool {
+    x.abs_diff(CIRCLE.0) < 100 && z.abs_diff(CIRCLE.1) < 100
+}
+
+/// Walks a player with Silverlight from the circle's west edge in at (to_x, to_z) and returns how
+/// many times he crossed between the world and a copy in `ticks` ticks, the tick he first stood in
+/// a copy, and where he ended.
+#[cfg(all(since_647, before_742))]
+fn walk_into_circle(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    to: (u16, u16),
+    ticks: usize,
+) -> (usize, Option<usize>, (u16, u16)) {
+    client.move_gameclick(to.0, to.1);
+    let mut crossings = 0;
+    let mut first = None;
+    let mut was = true;
+    for tick in 0..ticks {
+        if tick % 20 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.cycle();
+        client.packets();
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        let world = in_world(at.x(), at.z());
+        if world != was {
+            crossings += 1;
+            was = world;
+            if !world && first.is_none() {
+                first = Some(tick);
+            }
+        }
+    }
+    let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (crossings, first, (at.x(), at.z()))
+}
+
+/// 2011 builds the player's own copy of the circle once, when he walks in. A later visit (the
+/// summoning already seen) built a new copy every 1.3 s and threw him back out, over and over
+/// (the play-test of 2026-12-03): his walk's waypoints, the world tile he clicked, outlived the
+/// teleport into the copy, so he walked on out of the ring, and the world's timer took him in
+/// again.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn walking_into_the_circle_builds_one_copy() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let silverlight = obj(engine, "silverlight");
+        for (visit, seen) in [("first", 0), ("later", 1)] {
+            let at = Demon {
+                stage: 2,
+                words: [2, 5, 1, 4, 3],
+                silverlight: 1,
+                summoned: seen,
+                ..Default::default()
+            };
+            // The ring spans x 3221-3234, z 3363-3376; the walk starts 8 tiles west of it.
+            let mut client = login(engine, "demon_slayer", (3213, 0, 3366), at, -1, &[]);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&worn).unwrap().set(3, silverlight, 1);
+            for skill in [0, 1, 2, 3] {
+                player.stats.levels[skill] = 99;
+                player.stats.base_levels[skill] = 99;
+                player.stats.xp[skill] = 130_344_310;
+            }
+            life::set(player, 99 * life::SCALE);
+            ticks(engine, &mut client, 12);
+            let (crossings, first, end) = walk_into_circle(engine, &mut client, (3228, 3368), 90);
+            no_script_errors(engine, &format!("the {visit} visit"));
+            assert_eq!(
+                crossings, 1,
+                "the {visit} visit crosses into the copy once and stays (ended at {end:?})"
+            );
+            let first = first.expect("he reaches the copy");
+            // The 2011 recording has the fade 2-3 s after he steps in (8:32-8:36): the ring is 8
+            // tiles on, so about 4 ticks of walking and the timer's next tick.
+            assert!(
+                first <= 12,
+                "the {visit} visit reaches the copy in {first} ticks"
+            );
+            assert!(
+                !in_world(end.0, end.1),
+                "the {visit} visit ends in the copy, at {end:?}"
+            );
+        }
     });
 }
