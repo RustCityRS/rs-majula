@@ -3246,6 +3246,85 @@ fn walking_off_the_plans_last_line_still_opens_the_quest_list() {
     });
 }
 
+/// The Task System panel's advice ("This bar shows you six Tasks you can do nearby...",
+/// task_side:advice_layer 1056:171) closes. The client shows it (cs2 3973, each time varc 1428
+/// arrives, while varc 1421 is 0), and it sat over the panel at "Check your Quest Journal" (step
+/// 50) with its Close doing nothing (majula-bot on world1). Cache 786's Close (1056:174) has no
+/// client script, only a transmitted op 1, so the server hides it; "Do not show this again"
+/// (1056:173) is the client's (cs2 4011 flips varc 1421) and changes nothing on the server. With
+/// the advice gone the quest tab still opens the journal. 742's panel has no such advice.
+#[cfg(before_742)]
+#[test]
+fn the_task_panels_advice_closes() {
+    runner::on_loaded_engine(|engine| {
+        // Step 50 as play reaches it: Sir Vant's plan, its last line walked off.
+        let mut client = at_stage(engine, "uf_advice", 45);
+        talk_to(
+            &mut client,
+            npc_nid(engine, "tutorial3_knight_waitingforbattle"),
+        );
+        converse_until(
+            engine,
+            &mut client,
+            "Once you've got the drugged meat you'll need to climb over the wall next to me.",
+            300,
+        );
+        walk_near(engine, &mut client);
+        cycles(engine, &mut client, 4);
+        assert_eq!(progress(engine, &client), 50, "Check your Quest Journal");
+        assert_eq!(
+            varpbit(engine, &client, FLASH_SIDE),
+            4,
+            "the quest tab's arrow"
+        );
+        assert!(is_open(engine, &client, TASK_SIDE), "the Task System panel");
+        let _ = engine.script_errors.take();
+        let advice = com("task_side:advice_layer");
+        let button = |client: &mut HarnessClient, name: &str, slot: i32| {
+            client.if_button(1, com(name), slot as u16, TypeId::NULL);
+        };
+
+        button(&mut client, "task_side:advice_toggle", NONE);
+        let toggled = cycles(engine, &mut client, 2);
+        assert_eq!(
+            server::hides(&toggled)
+                .into_iter()
+                .find(|(c, _)| *c == advice),
+            None,
+            "the tick alone leaves the advice up"
+        );
+
+        button(&mut client, "task_side:advice_close", NONE);
+        let closed = cycles(engine, &mut client, 2);
+        assert!(
+            !sent_text(&closed, "No trigger"),
+            "Close has a server trigger"
+        );
+        assert_eq!(
+            server::hides(&closed)
+                .into_iter()
+                .rfind(|(c, _)| *c == advice),
+            Some((advice, true)),
+            "Close hides the advice"
+        );
+        let errors: Vec<String> = engine
+            .script_errors
+            .take()
+            .into_iter()
+            .map(|e| format!("{e:?}"))
+            .collect();
+        assert!(errors.is_empty(), "{errors:?}");
+
+        // The tutorial's step: the quest tab at its arrow, then Unstable Foundations' row.
+        button(&mut client, "toplevel:stone3", NONE);
+        cycles(engine, &mut client, 2);
+        assert_eq!(progress(engine, &client), 55, "the quest list opened");
+        button(&mut client, "questlist_v4:quests", 147);
+        cycles(engine, &mut client, 3);
+        assert_eq!(progress(engine, &client), 60, "the journal opened");
+    });
+}
+
 /// The level's box (s068) comes once: a click on the floor at it still brings Roddeck's word and
 /// the Task tab on Breaking Through. And a wielded pickaxe goes back to Roddeck as one in the pack
 /// does.

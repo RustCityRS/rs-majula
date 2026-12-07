@@ -1,11 +1,11 @@
 use rs_db::{
     ACTIVITY_STEP_MS, AccountDeleted, AppealFiled, CROWDED_ADDRESS, CROWDED_BROWSER, ChatLog,
-    Claim, Db, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS, ModAction, NewAppeal,
-    NewPlayer, NewRecovery, NewReplay, NewSnapshot, PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS,
-    RECOVERIES_WAITING, RESET_LOCKED, Reconciled, RecoveryAnswers, RecoveryDecided, RecoveryFiled,
-    ReplayChunk, ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog,
-    SessionLog, TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal,
-    transfer,
+    Claim, ClanFounded, ClanVar, Db, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS,
+    ModAction, NewAppeal, NewPlayer, NewRecovery, NewReplay, NewSnapshot, PlayerName, PlayerSave,
+    RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING, RESET_LOCKED, Reconciled, RecoveryAnswers,
+    RecoveryDecided, RecoveryFiled, ReplayChunk, ReplayReport, ReplayStore, Sanctions, SavePoint,
+    SaveResult, ScriptErrorLog, SessionLog, TimelineCursor, Turns, WealthEvent, WorldEndpoint,
+    WorldStatus, log_type, refusal, transfer,
 };
 use rs_util::base37::to_userhash;
 use sqlx::postgres::PgPoolOptions;
@@ -4553,4 +4553,80 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
         .unwrap();
     assert!(!db.name_taken(&held).await.unwrap());
     assert!(db.claim_display_name(43, &held).await.unwrap());
+}
+
+/// A clan is founded by one player, who owns it; no two share a name (whatever
+/// its case) and a player is in one at most. Its members, ban list and
+/// settings read back in the order the client lists them.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn clans_are_founded_and_read_with_their_members(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for hash in [61, 62, 63, 64] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    assert_eq!(db.clan_of(61).await.unwrap(), None);
+    assert_eq!(
+        db.found_clan(99, "Nobody").await.unwrap(),
+        ClanFounded::Unregistered
+    );
+
+    let ClanFounded::Founded(clan) = db.found_clan(61, "The Spoons").await.unwrap() else {
+        panic!("founded");
+    };
+    assert_eq!(
+        db.found_clan(62, "the spoons").await.unwrap(),
+        ClanFounded::NameTaken
+    );
+    assert_eq!(
+        db.found_clan(61, "Forks").await.unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+
+    assert!(db.add_clan_member(clan, 62, 0).await.unwrap());
+    assert!(db.add_clan_member(clan, 63, 100).await.unwrap());
+    assert!(
+        !db.add_clan_member(clan, 62, 5).await.unwrap(),
+        "one clan each"
+    );
+    db.set_clan_var(clan, 1, &ClanVar::Text("Eat soup".into()))
+        .await
+        .unwrap();
+    db.set_clan_var(clan, 3, &ClanVar::Int(0x10)).await.unwrap();
+    db.set_clan_var(clan, 3, &ClanVar::Int(0x12)).await.unwrap();
+    sqlx::query(
+        "INSERT INTO clan_bans (clan_id, player_id)
+         SELECT $1, id FROM players WHERE name_hash = 64",
+    )
+    .bind(clan)
+    .execute(&pool)
+    .await
+    .unwrap();
+
+    let record = db.clan_of(62).await.unwrap().unwrap();
+    assert_eq!(record.name, "The Spoons");
+    assert!(!record.allow_guests);
+    assert_eq!((record.rank_talk, record.rank_kick), (0, 0));
+    let members: Vec<_> = record
+        .members
+        .iter()
+        .map(|m| (m.name_hash, m.display_name.as_str(), m.rank))
+        .collect();
+    assert_eq!(
+        members,
+        [
+            (61, "Test 61", 126),
+            (62, "Test 62", 0),
+            (63, "Test 63", 100)
+        ]
+    );
+    assert_eq!(record.banned, ["Test 64"]);
+    assert_eq!(
+        record.vars,
+        [
+            (1, ClanVar::Text("Eat soup".into())),
+            (3, ClanVar::Int(0x12))
+        ]
+    );
+    assert_eq!(db.clan_of(64).await.unwrap(), None);
 }
