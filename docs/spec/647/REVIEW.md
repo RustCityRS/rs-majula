@@ -25,7 +25,7 @@ Each category PR has its own list. They are kept per category so the PRs merge i
 - npc:romcom_haakon | life points 350, attack speed 5 | wiki "Haakon the Champion" oldid 536339 (2011-05-22) only | one source, no cache value; in #142 as `hitpoints=350`, `param=attackrate,5`. Max hit 42 is not set anywhere yet.
 - interfaces | 10,407 options with a blank label | if3 | treated as no-ops (frames, borders, click blockers), not build tasks. Say if a 2011 source shows one doing something.
 - shops | 174 stock conflicts | cache inv vs wiki revision | both sides are in each conflict's `alternatives`; decide which wins, or keep the cache.
-- systems | bank size | cache 516 slots vs the wiki "Bank" page | conflict in systems/bank.toml.
+- systems | bank size | cache 516 slots vs the wiki "Bank" page vs the Jan 2011 Knowledge Base (Wayback, controls_banks, 2011-01-03): 506 for members, 68 free + 438 members | conflict in systems/bank.toml. The KB is the dated 2011 source; pick 506 or keep the cache.
 - activities | Dominion Tower, Flash Powder Factory, Fight Kiln, Sinkholes | no wiki page before 2011-05-23, no cache keys or names | left out as not in May 2011. Add them back only with a 2011 source.
 - activities | Bounty Hunter | only historical wiki pages, single source | its May 2011 state (rules, rewards) is not settled.
 - world | npc spawns | 289 and Void are gap sources only | the 647 maps are the cache and win; the world list is for squares where the old trees disagree.
