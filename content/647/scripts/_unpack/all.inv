@@ -6,7 +6,7 @@ size=40
 [axeshop]
 // https://classic.runescape.wiki/w/Bob%27s_Axes
 // https://storage.googleapis.com/tannerdino/images/lumby6.jpg (full stocks)
-scope=shared
+scope=temp
 size=7
 restock=yes
 stackall=yes
@@ -23,7 +23,8 @@ stock7=mithril_battleaxe,1,3000
 [armourshop]
 // https://classic.runescape.wiki/w/Horvik%27s_Armour_Shop
 // https://storage.googleapis.com/tannerdino/images/varrock10.png
-scope=shared
+// 2011's: base stock from the wiki's "Horvik's Armour Shop" rev 537357 (2011-04-29).
+scope=temp
 size=15
 // 2011's shop holds 15 (the cache's inventory 2; void-634's list):
 // it adds bronze_med_helm, iron_med_helm, bronze_sq_shield, iron_sq_shield, bronze_platelegs, bronze_plateskirt, iron_plateskirt
@@ -31,131 +32,146 @@ size=15
 restock=yes
 stackall=yes
 allstock=no
-stock1=bronze_chainbody,5,100
-stock2=iron_chainbody,3,200
+stock1=bronze_chainbody,10,100
+stock2=iron_chainbody,10,200
 stock3=bronze_med_helm,10,100
 stock4=iron_med_helm,10,100
-stock5=bronze_platebody,3,100
-stock6=iron_platebody,1,200
+stock5=bronze_platebody,10,100
+stock6=iron_platebody,10,200
 stock7=bronze_sq_shield,10,100
 stock8=iron_sq_shield,10,100
 stock9=bronze_platelegs,10,100
-stock10=iron_platelegs,1,100
+stock10=iron_platelegs,10,100
 stock11=bronze_plateskirt,10,100
 stock12=iron_plateskirt,10,100
-stock13=steel_platebody,1,400
-stock14=black_platebody,1,3000
-stock15=mithril_platebody,1,3000
+stock13=steel_platebody,10,400
+stock14=black_platebody,10,3000
+stock15=mithril_platebody,10,3000
 
 // 3
 [generalshop1]
 // https://classic.runescape.wiki/w/Lumbridge_General_Store
 // https://web.archive.org/web/20050313104939/http://server6.uploadit.org/files/Nishkid64-lumbridgegeneralstore.JPG  (full stocks) 2004
 // https://web.archive.org/web/20060117095525/http://runehq.com/images/cityguides/Lumbridge/lumbridgegeneralstorestock.png (late 2005 or early 2006)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
-stock8=newcomer_map,5,100
+// 2011 stock: wiki Lumbridge General Store rev 541251 (2011-04-14); staples list, General store rev 533954 (2011-04-17)
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 4
 [generalshop2]
 // https://classic.runescape.wiki/w/Varrock_General_Store
 // https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock10.gif
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki Varrock General Store rev 560010 (2011-02-27); slot order as 742's cache, the wiki table lists the bucket, bowl and cake tin after the map
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 5
 [runeshop]
 // https://storage.googleapis.com/tannerdino/images/varrock12.png
 // change per 1.25%. Unsure on deathrunes
-scope=shared
+// 2011's: base stock from the wiki's "Aubury's Rune Shop" rev 520084 (2011-04-11); its Sell=0 air and mind rune lines are free samples, not stock.
+scope=temp
 size=8
+// 2011's counts: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), its stock table's Stock
+// column (300 of each of fire, water, air and earth; 100 mind and body; 30 chaos; 10 death). 289's were 2000 and 1000
 restock=yes
 stackall=yes
 allstock=no
-stock1=firerune,2000,10
-stock2=waterrune,2000,10
-stock3=airrune,2000,10
-stock4=earthrune,2000,10
-stock5=mindrune,1000,10
-stock6=bodyrune,1000,10
-stock7=chaosrune,1000,100
-stock8=deathrune,1000,150
+stock1=firerune,300,10
+stock2=waterrune,300,10
+stock3=airrune,300,10
+stock4=earthrune,300,10
+stock5=mindrune,100,10
+stock6=bodyrune,100,10
+stock7=chaosrune,30,100
+stock8=deathrune,10,150
 
 // 6
 [swordshop]
 // https://classic.runescape.wiki/w/Varrock_Swords
 // https://storage.googleapis.com/tannerdino/images/varrock2.png
-scope=shared
+// 2011's: base stock from the wiki's "Varrock Sword Shop" rev 560035 (2011-04-08); its Sell=Free bronze sword line is a free sample, not stock.
+scope=temp
 size=18
 restock=yes
 stackall=yes
 allstock=no
-stock1=bronze_sword,5,100
-stock2=iron_sword,4,200
-stock3=steel_sword,4,400
-stock4=black_sword,3,1000
-stock5=mithril_sword,3,3000
-stock6=adamant_sword,2,12000
-stock7=bronze_longsword,4,100
-stock8=iron_longsword,3,200
-stock9=steel_longsword,3,400
-stock10=black_longsword,2,1000
-stock11=mithril_longsword,2,3000
-stock12=adamant_longsword,1,12000
+stock1=bronze_sword,10,100
+stock2=iron_sword,10,200
+stock3=steel_sword,10,400
+stock4=black_sword,10,1000
+stock5=mithril_sword,10,3000
+stock6=adamant_sword,10,12000
+stock7=bronze_longsword,10,100
+stock8=iron_longsword,10,200
+stock9=steel_longsword,10,400
+stock10=black_longsword,10,1000
+stock11=mithril_longsword,10,3000
+stock12=adamant_longsword,10,12000
 stock13=bronze_dagger,10,100
-stock14=iron_dagger,6,200
-stock15=steel_dagger,5,400
-stock16=black_dagger,4,1000
-stock17=mithril_dagger,3,3000
-stock18=adamant_dagger,2,12000
+stock14=iron_dagger,10,200
+stock15=steel_dagger,10,400
+stock16=black_dagger,10,1000
+stock17=mithril_dagger,10,3000
+stock18=adamant_dagger,10,12000
 
 // 7
 [archeryshop]
 // https://oldschool.runescape.wiki/w/Lowe%27s_Archery_Emporium
 // https://storage.googleapis.com/tannerdino/images/varrock8.png
 // https://www.spookspring.com/noobsquad/imagegif/spookart/lowes.GIF
-scope=shared
+// 2011's: base stock from the wiki's "Lowe's Archery Emporium" rev 541186 (2011-05-11).
+// The page doesn't list the other 7 lines here, so they stay unchanged.
+scope=temp
 size=22
 // 2011's shop holds 22 (the cache's inventory 7; void-634's list):
 // it adds mithril_arrow, adamant_arrow, willow_shortbow, willow_longbow, maple_shortbow, maple_longbow, leather_body, leather_gloves, leather_boots, leather_chaps, studded_body, studded_chaps, hardleather_body
 restock=yes
 stackall=yes
 allstock=no
-stock1=bronze_arrow,2000,10
-stock2=iron_arrow,1500,15
-stock3=steel_arrow,1000,20
+stock1=bronze_arrow,1000,10
+stock2=iron_arrow,100,15
+stock3=steel_arrow,100,20
 stock4=mithril_arrow,100,100
 stock5=adamant_arrow,30,100
-stock6=bolt,1500,10
-stock7=shortbow,4,100
-stock8=longbow,4,100
-stock9=oak_shortbow,2,200
-stock10=oak_longbow,2,200
+stock6=bolt,300,10
+stock7=shortbow,10,100
+stock8=longbow,10,100
+stock9=oak_shortbow,10,200
+stock10=oak_longbow,10,200
 stock11=willow_shortbow,10,100
 stock12=willow_longbow,10,100
 stock13=maple_shortbow,10,100
 stock14=maple_longbow,10,100
-stock15=crossbow,2,400
+stock15=crossbow,10,400
 stock16=leather_armour,10,100
 stock17=leather_gloves,10,100
 stock18=leather_boots,10,100
@@ -168,71 +184,75 @@ stock22=hardleather_body,10,100
 [clotheshop]
 // https://classic.runescape.wiki/w/The_Clothes_Shop
 // https://web.archive.org/web/20060912044934im_/http://img34.imageshack.us/img34/5558/WhiteApron.jpg (full stocks)
-scope=shared
+// 2011's: base stock from the wiki's "Thessalia's Fine Clothes" rev 557595 (2011-05-11).
+// The page doesn't list the other 2 lines here, so they stay unchanged.
+scope=temp
 size=14
 // 2011's shop holds 14 (the cache's inventory 8; void-634's list):
 // it adds needle, thread
 restock=yes
 stackall=yes
 allstock=no
-stock1=white_apron,3,100
-stock2=leather_armour,12,100
+stock1=white_apron,10,100
+stock2=leather_armour,10,100
 stock3=leather_gloves,10,100
 stock4=leather_boots,10,100
-stock5=brown_apron,1,100
-stock6=pink_skirt,5,100
-stock7=black_skirt,3,100
-stock8=blue_skirt,2,100
-stock9=red_cape,4,100
-stock10=silk,5,500
-stock11=priest_robe,3,100
-stock12=priest_gown,3,100
+stock5=brown_apron,10,100
+stock6=pink_skirt,10,100
+stock7=black_skirt,10,100
+stock8=blue_skirt,10,100
+stock9=red_cape,10,100
+stock10=silk,10,500
+stock11=priest_robe,10,100
+stock12=priest_gown,10,100
 stock13=needle,10,100
 stock14=thread,1000,100
 
 // 9
 [staffshop]
 // https://classic.runescape.wiki/w/Zaff%27s_staff_shop (differences no battlestaves.)
-scope=shared
+// 2011's: base stock from the wiki's "Zaff's Superior Staves" rev 562514 (2011-03-19).
+scope=temp
 size=6
 restock=yes
 stackall=yes
 allstock=no
-stock1=plainstaff,5,100
-stock2=magic_staff,5,200
-stock3=staff_of_air,2,1000
-stock4=staff_of_water,2,1000
-stock5=staff_of_earth,2,1000
-stock6=staff_of_fire,2,1000
+stock1=plainstaff,10,100
+stock2=magic_staff,10,200
+stock3=staff_of_air,10,1000
+stock4=staff_of_water,10,1000
+stock5=staff_of_earth,10,1000
+stock6=staff_of_fire,10,1000
 
 // 10
 [helmetshop]
 // https://classic.runescape.wiki/w/Peksa%27s_Helmet_Shop
 // https://web.archive.org/web/20110929202655im_/http://runehq.com/images/cityguides/rs2/barbarianvillage/PeksasHelmetShop.png
-scope=shared
+// 2011's: base stock from the wiki's "Peksa's Helmet Shop" rev 546793 (2011-04-20).
+scope=temp
 size=11
 // 2011's shop holds 11 (the cache's inventory 10; void-634's list):
 // it adds black_full_helm
 restock=yes
 stackall=yes
 allstock=no
-stock1=bronze_med_helm,5,100
-stock2=iron_med_helm,3,200
-stock3=steel_med_helm,3,400
-stock4=mithril_med_helm,1,3000
-stock5=adamant_med_helm,1,12000
-stock6=bronze_full_helm,4,100
-stock7=iron_full_helm,3,200
-stock8=steel_full_helm,2,400
+stock1=bronze_med_helm,10,100
+stock2=iron_med_helm,10,200
+stock3=steel_med_helm,10,400
+stock4=mithril_med_helm,10,3000
+stock5=adamant_med_helm,10,12000
+stock6=bronze_full_helm,10,100
+stock7=iron_full_helm,10,200
+stock8=steel_full_helm,10,400
 stock9=black_full_helm,10,100
-stock10=mithril_full_helm,1,3000
-stock11=adamant_full_helm,1,12000
+stock10=mithril_full_helm,10,3000
+stock11=adamant_full_helm,10,12000
 
 // 11
 [scimitarshop]
 // https://classic.runescape.wiki/w/Zeke%27s_Scimitar_Shop
 // https://web.archive.org/web/20040928001706im_/http://runevillage.com/images/rsal2.gif
-scope=shared
+scope=temp
 size=4
 restock=yes
 stackall=yes
@@ -246,7 +266,7 @@ stock4=mithril_scimitar,1,4000
 [legsshop]
 // https://classic.runescape.wiki/w/Louie%27s_Legs
 // https://storage.googleapis.com/tannerdino/images/AlKharid8.png (full stocks)
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -261,29 +281,35 @@ stock6=adamant_platelegs,1,13000
 // 13
 [generalshop3]
 // https://classic.runescape.wiki/w/Al_Kharid_General_Store
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki General store rev 533954 (2011-04-17) lists Al Kharid with a newcomer map and a security book; its page rev 518434 (2011-04-20) shows the stock as an image only; counts as 742's cache
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 14
 [miningstore]
 // https://classic.runescape.wiki/w/Drogo%27s_Mining_Emporium
-scope=shared
+// 2011's: base stock from the wiki's "Drogo's Mining Emporium" rev 529494 (2010-12-11).
+scope=temp
 size=9
 restock=yes
 stackall=yes
 allstock=no
-stock1=hammer,4,100
-stock2=bronze_pickaxe,4,100
+stock1=hammer,10,100
+stock2=bronze_pickaxe,10,100
 stock3=copper_ore,0,15000
 stock4=tin_ore,0,15000
 stock5=iron_ore,0,5000
@@ -296,25 +322,26 @@ stock9=gold_bar,0,3000
 [shieldshop]
 // https://classic.runescape.wiki/w/Cassie%27s_Shields
 // https://web.archive.org/web/20050702140809im_/http://www.runehq.com/images/otherguides/Falador6.png
-scope=shared
+// 2011's: base stock from the wiki's "Cassie's Shield Shop" rev 524659 (2011-05-07).
+scope=temp
 size=8
 restock=yes
 stackall=yes
 allstock=no
-stock1=wooden_shield,5,100
-stock2=bronze_sq_shield,3,100
-stock3=bronze_kiteshield,3,300
-stock4=iron_sq_shield,2,400
-stock5=iron_kiteshield,0,1500
-stock6=steel_sq_shield,0,1500
-stock7=steel_kiteshield,0,1500
-stock8=mithril_sq_shield,0,1500
+stock1=wooden_shield,10,100
+stock2=bronze_sq_shield,10,100
+stock3=bronze_kiteshield,10,300
+stock4=iron_sq_shield,10,400
+stock5=iron_kiteshield,10,1500
+stock6=steel_sq_shield,10,1500
+stock7=steel_kiteshield,10,1500
+stock8=mithril_sq_shield,10,1500
 
 // 16
 [skirtshop]
 // https://classic.runescape.wiki/w/Ranael%27s_Plateskirt_Shop
 // https://storage.googleapis.com/tannerdino/images/rsal5.gif (full stocks)
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -329,24 +356,29 @@ stock6=adamant_plateskirt,1,13000
 // 17
 [generalshop4]
 // https://classic.runescape.wiki/w/Falador_General_Store
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki Falador General Store rev 531736 (2010-12-11) lists the 11 items without counts; counts and slot order as 742's cache
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 18
 [championshop]
 // https://classic.runescape.wiki/w/Champion%27s_Store
 // https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock16.gif (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -361,7 +393,7 @@ stock4=adamant_platebody,1,8000
 // https://classic.runescape.wiki/w/Flynn%27s_mace_shop
 // https://storage.googleapis.com/tannerdino/images/rsfally2.gif
 // https://web.archive.org/web/20071108191237im_/http://runehq.com/image/cityguides/falador/maceshop.png (full stocks)
-scope=shared
+scope=temp
 size=5
 restock=yes
 stackall=yes
@@ -383,7 +415,7 @@ size=1
 
 // https://classic.runescape.wiki/w/Brian%27s_Great_Axes
 // https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/axes.jpg
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -400,7 +432,7 @@ stock6=adamant_battleaxe,1,15000
 // https://classic.runescape.wiki/w/Wayne%27s_Chains
 // https://web.archive.org/web/20050702140813im_/http://www.runehq.com/images/otherguides/Falador8.png
 // https://web.archive.org/web/20071108191823im_/http://runehq.com/image/cityguides/falador/chainmailshop.png (full stocks)
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -416,40 +448,48 @@ stock6=adamant_chainbody,1,9000
 [generaldwarf]
 // https://oldschool.runescape.wiki/w/Dwarven_shopping_store
 // https://storage.googleapis.com/tannerdino/images/ShopsgeneralDwarf.png (date 2006-11-06)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki General store rev 533954 (2011-04-17) staples and Cake tin rev 524295 (2011-05-18) (a cake tin in any general store); page rev 530003 (2011-02-02) shows the stock as an image only; counts as 742's cache. No source puts a newcomer map or a security book here
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
 
 // 24
 [generalshop5]
 // https://classic.runescape.wiki/w/Edgeville_General_Store
 // https://web.archive.org/web/20110920235334im_/http://runehq.com/images/cityguides/edgevillegeneral.jpg (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki Edgeville General Store rev 530376 (2011-04-24) lists the 11 items without counts; counts and slot order as 742's cache
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 25
 [magicshop]
 // https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/sarimrunes.jpg
-scope=shared
+scope=temp
 size=11
 restock=yes
 stackall=yes
@@ -470,16 +510,18 @@ stock11=blackwizhat,1,100
 [gemshop]
 // https://classic.runescape.wiki/w/Herquin%27s_Jewel_Shop
 // https://web.archive.org/web/20050702140802im_/http://www.runehq.com/images/otherguides/Falador2.png
-scope=shared
+scope=temp
 size=8
+// 2011's shop stocks nothing of its own: wiki Herquin's Gems rev 537028 (mirror timestamp 2010-12-12) gives every gem a
+// Default Stock of 0 ("The shop doesn't actually sell gems: it only has a player stock"). 289 held one uncut sapphire and one sapphire
 restock=yes
 stackall=yes
 allstock=no
-stock1=uncut_sapphire,1,25000
+stock1=uncut_sapphire,0,25000
 stock2=uncut_emerald,0,2000
 stock3=uncut_ruby,0,2000
 stock4=uncut_diamond,0,4000
-stock5=sapphire,1,15000
+stock5=sapphire,0,15000
 stock6=emerald,0,1000
 stock7=ruby,0,2000
 stock8=diamond,0,4000
@@ -488,7 +530,7 @@ stock8=diamond,0,4000
 [craftingshop]
 // https://classic.runescape.wiki/w/Rommik%27s_Crafting_Equipment_Shop
 // https://web.archive.org/web/20070824001708im_/http://runehq.com/images/cityguides/Rimmington/rommik.png (full stocks)
-scope=shared
+scope=temp
 size=11
 // 2011's shop holds 11 (the cache's inventory 27; void-634's list):
 // it adds tiara_mould, bolt_mould, bracelet_mould
@@ -511,10 +553,11 @@ stock11=jewl_bracelet_mould,10,100
 [goldshop]
 // https://classic.runescape.wiki/w/Grum%27s_Jewellers
 // https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/jewels.jpg
-scope=shared
+scope=temp
 size=20
 // 2011's shop holds 20 (the cache's inventory 28; void-634's list):
 // it adds gold_bracelet, emerald_bracelet, ruby_bracelet, sapphire_bracelet, diamond_bracelet
+// Every count is 0 at 2011 too: wiki Grum's Gold Exchange rev 535813 (mirror timestamp 2011-02-27), Default Stock 0 for all 20 items
 restock=yes
 stackall=yes
 allstock=no
@@ -543,37 +586,39 @@ stock20=jewl_diamond_bracelet,0,100
 [boozeshop]
 // https://oldschool.runescape.wiki/w/Karamja_Wines,_Spirits,_and_Beers.
 // https://storage.googleapis.com/tannerdino/images/KaramjaRum.jpg (full stocks)
-scope=shared
+// 2011's: base stock from the wiki's "Karamja Wines, Spirits, and Beers" rev 539186 (2010-12-12).
+scope=temp
 size=3
 restock=yes
 stackall=yes
 allstock=no
-stock1=beer,3,100
-stock2=karamja_rum,3,100
-stock3=jug_wine,1,15000
+stock1=beer,10,100
+stock2=karamja_rum,10,100
+stock3=jug_wine,10,15000
 
 // 30
 [fishingshop]
 // https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/fishyshop.jpg
 // https://classic.runescape.wiki/w/Gerrant%27s_Fishing_Supplies
 // https://web.archive.org/web/20130122003100im_/http://www.runehq.com/image/cityguides/portsarim/fishshop.png
-scope=shared
+// 2011's: base stock from the wiki's "Gerrant's Fishy Business" rev 533979 (2011-04-10); the page is tagged Obsolete; 742's cache agrees on all but the harpoon (1000 there).
+scope=temp
 size=18
 // 2011's shop holds 18 (the cache's inventory 30; void-634's list):
 // it adds crayfish_cage
 restock=yes
 stackall=yes
 allstock=no
-stock1=net,5,100
-stock2=fishing_rod,5,100
-stock3=fly_fishing_rod,5,100
-stock4=harpoon,2,400
-stock5=lobster_pot,2,400
+stock1=net,10,100
+stock2=fishing_rod,10,100
+stock3=fly_fishing_rod,10,100
+stock4=harpoon,30,400
+stock5=lobster_pot,10,400
 stock6=crayfish_cage,10,100
-stock7=fishing_bait,1500,1
+stock7=fishing_bait,1000,1
 stock8=feather,1000,1
 stock9=raw_shrimp,0,300
-stock10=raw_sardine,200,1
+stock10=raw_sardine,10,1
 stock11=raw_herring,0,900
 stock12=raw_anchovies,0,1200
 stock13=raw_trout,0,1500
@@ -587,24 +632,29 @@ stock18=raw_swordfish,0,2900
 [generalshop6]
 // https://classic.runescape.wiki/w/Rimmington_General_Store
 // https://web.archive.org/web/20070824001708im_/http://runehq.com/images/cityguides/Rimmington/r6.jpg (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki Rimmington General Store rev 550084 (2011-04-14)
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
+stock10=newcomer_map,10,100
+stock11=sos_security_book,10,100
 
 // 32
 [craftingshop2]
 // https://classic.runescape.wiki/w/Dommik%27s_Crafting_Equipment_Shop
 // https://storage.googleapis.com/tannerdino/images/AlKharid4.png (full stocks)
-scope=shared
+scope=temp
 size=11
 // 2011's shop holds 11 (the cache's inventory 32; void-634's list):
 // it adds tiara_mould, bolt_mould, bracelet_mould
@@ -627,55 +677,60 @@ stock11=jewl_bracelet_mould,10,100
 [runiteshop]
 // https://oldschool.runescape.wiki/w/Scavvo%27s_Rune_Store.
 // https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock15.gif
-scope=shared
+// 2011's: base stock from the wiki's "Scavvo's Rune Store" rev 552495 (2011-02-26).
+scope=temp
 size=9
 restock=yes
 stackall=yes
 allstock=no
-stock1=rune_plateskirt,1,12000
-stock2=rune_platelegs,1,11500
-stock3=rune_mace,1,7000
-stock4=rune_chainbody,1,15000
-stock5=rune_longsword,1,14000
-stock6=rune_sword,1,10000
-stock7=dragonhide_chaps,1,500
-stock8=dragon_vambraces,1,500
-stock9=coif,2,1000
+stock1=rune_plateskirt,10,12000
+stock2=rune_platelegs,10,11500
+stock3=rune_mace,10,7000
+stock4=rune_chainbody,10,15000
+stock5=rune_longsword,10,14000
+stock6=rune_sword,10,10000
+stock7=dragonhide_chaps,10,500
+stock8=dragon_vambraces,10,500
+stock9=coif,10,1000
 
 // 34
 [generalshop7]
 // https://web.archive.org/web/20120411154205im_/http://www.runehq.com/images/cityguides/karamjacity/karamjageneralstock.gif
 // https://storage.googleapis.com/tannerdino/images/karamja7.jpg (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
 allstock=yes
-stock1=pot_empty,3,100
-stock2=jug_empty,2,100
-stock3=shears,2,100
-stock4=bucket_empty,2,100
-stock5=tinderbox,2,100
-stock6=chisel,2,100
-stock7=hammer,5,100
+// 2011 stock: wiki General store rev 533954 (2011-04-17) staples and Cake tin rev 524295 (2011-05-18) (a cake tin in any general store); page rev 539168 (2011-03-27) shows the stock as an image only; counts as 742's cache. No source puts a newcomer map or a security book here
+stock1=pot_empty,30,100
+stock2=jug_empty,10,100
+stock3=shears,10,100
+stock4=bucket_empty,30,100
+stock5=bowl_empty,10,100
+stock6=cake_tin,10,100
+stock7=tinderbox,10,100
+stock8=chisel,10,100
+stock9=hammer,10,100
 
 // 35
 [runeplateshop]
 // https://oldschool.runescape.wiki/w/Oziach_(shop)
 // https://storage.googleapis.com/tannerdino/images/oziach.gif (full stocks)
-scope=shared
+scope=temp
 size=2
+// 2011's counts: wiki Oziach's Body Armour Shop rev 546322 (mirror timestamp 2011-04-24), its stock table's Stock column (10 of each). 289's were 2
 restock=yes
 stackall=yes
 allstock=no
-stock1=rune_platebody,2,500
-stock2=dragonhide_body,2,500
+stock1=rune_platebody,10,500
+stock2=dragonhide_body,10,500
 
 // 36
 [dragonswordshop]
 // https://oldschool.runescape.wiki/w/Jukat_(shop)
 // http://web.archive.org/web/20060523095020im_/http://www.runehq.com/images/cityguides/jakutsdragsale.png (full stocks)
-scope=shared
+scope=temp
 size=2
 restock=yes
 stackall=yes
@@ -687,7 +742,7 @@ stock2=dragon_dagger,2,500
 [cheapringshop]
 // https://classic.runescape.wiki/w/Ruby_Ring_Shop
 // http://web.archive.org/web/20060523095208im_/http://www.runehq.com/images/cityguides/irksolrubyrings.png (full stocks)
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -699,7 +754,7 @@ stock1=ruby_ring,5,500
 // https://classic.runescape.wiki/w/Zanaris_General_Store
 // http://web.archive.org/web/20060523095122im_/http://www.runehq.com/images/cityguides/generalstore.png (full stocks)
 // https://web.archive.org/web/20071108025714im_/http://runehq.com/image/cityguides/Zanaris/generalstore.png 28,june,2006
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -716,7 +771,7 @@ stock7=hammer,5,100
 [2handedshop]
 // https://classic.runescape.wiki/w/Gaius%27_Two_Handed_Sword_Shop
 // https://web.archive.org/web/20111226165420im_/http://www.runehq.com/images/cityguides/Taverley/taverley_sword.png
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -734,7 +789,7 @@ stock6=adamant_2h_sword,1,15000
 // https://web.archive.org/web/20111226165417im_/http://www.runehq.com/images/cityguides/Taverley/taverley_herb.png 
 // Should this store have 800 empty vial and 800 eye of newt in its selection?
 // It's hard to tell based on the picture. The picture is dated September 11, 2005.
-scope=shared
+scope=temp
 size=5
 // 2011's shop holds 5 (the cache's inventory 40; void-634's list):
 // it adds vial_pack, eye_of_newt_pack
@@ -751,7 +806,7 @@ stock5=shop_pack_eye_of_newt,20,100
 [taxfree]
 // https://classic.runescape.wiki/w/Bandit_Camp_General_Store
 // https://storage.googleapis.com/tannerdino/images/rsbandit4.gif
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -768,7 +823,7 @@ stock7=bronze_axe,10,100
 [pizzabaseshop]
 // https://classic.runescape.wiki/w/Pizza_Base_Shop
 // https://storage.googleapis.com/tannerdino/images/rsbandit5.gif
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -779,7 +834,7 @@ stock1=pizza_base,30,100
 [fishingshop2]
 // https://oldschool.runescape.wiki/w/Harry%27s_Fishing_Shop.
 // https://web.archive.org/web/20110713112002im_/http://runehq.com/images/cityguides/catherby4.jpg
-scope=shared
+scope=temp
 size=17
 restock=yes
 stackall=yes
@@ -808,7 +863,7 @@ size=1
 
 // 45
 [dragonaxeshop]
-scope=shared
+scope=temp
 size=2
 restock=yes
 stackall=yes
@@ -829,7 +884,7 @@ stock2=dragon_mace,2,500
 
 // https://oldschool.runescape.wiki/w/Davon%27s_Amulet_Store.#Default
 // https://storage.googleapis.com/tannerdino/images/brimhaven6.jpg
-scope=shared
+scope=temp
 size=5
 restock=yes
 stackall=yes
@@ -846,7 +901,7 @@ stock5=amulet_of_power,0,200
 [arheinstore]
 // https://oldschool.runescape.wiki/w/Arhein_Store
 // https://web.archive.org/web/20050209223727/http://www.runehq.com/images/cityguides/catherby12.jpg (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -865,7 +920,7 @@ stock9=pot_empty,2,100
 [candleshop]
 // https://classic.runescape.wiki/w/Candle_Shop
 // https://storage.googleapis.com/tannerdino/images/catherby11.jpg (full stocks)
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -877,7 +932,7 @@ stock1=unlit_candle,10,100
 // https://oldschool.runescape.wiki/w/Hickton%27s_Archery_Emporium.
 // https://web.archive.org/web/20110713112002im_/http://runehq.com/images/cityguides/catherby5.jpg
 // https://www.spookspring.com/noobsquad/imagegif/spookart/catherby.GIF
-scope=shared
+scope=temp
 size=28
 // 2011's shop holds 28 (the cache's inventory 49; void-634's list):
 // it adds bronze_brutal, iron_brutal, steel_brutal, black_brutal, mithril_brutal, adamant_brutal, rune_brutal, comp_ogre_bow
@@ -917,7 +972,7 @@ stock28=studded_chaps,2,1000
 [herbloreshop2]
 // https://oldschool.runescape.wiki/w/Frincos%27_Fabulous_Herb_Store.
 // https://web.archive.org/web/20110722130514im_/http://www.runevillage.com/images/rs2Cities/rsentrana3.gif (full stocks)
-scope=shared
+scope=temp
 size=5
 // 2011's shop holds 5 (the cache's inventory 50; void-634's list):
 // it adds vial_pack, eye_of_newt_pack
@@ -935,7 +990,7 @@ stock5=shop_pack_eye_of_newt,20,100
 // https://classic.runescape.wiki/w/Zaff%27s_staff_shop
 // https://storage.googleapis.com/tannerdino/images/varrock6.png
 // https://storage.googleapis.com/tannerdino/images/rsMagicVARROCKstaffs.gif (full stocks)
-scope=shared
+scope=temp
 size=6
 // 2011's shop holds 6 (the cache's inventory 51; void-634's list):
 // and no longer stocks 289's battlestaff.
@@ -953,17 +1008,19 @@ stock6=staff_of_fire,2,1000
 [gemshop2]
 // https://classic.runescape.wiki/w/Al_Kharid_gem_stall
 // https://storage.googleapis.com/tannerdino/images/AlKharid2.png
-scope=shared
+scope=temp
 size=8
+// 2011's stall stocks nothing of its own: wiki Gem Trader (stall) rev 533907 (mirror timestamp 2011-04-20) gives every gem a
+// Default Stock of 0 ("The Gem Trader shop doesn't stock any items"). 289 held one each of the four cheaper gems
 restock=yes
 stackall=yes
 allstock=no
-stock1=uncut_sapphire,1,25000
-stock2=uncut_emerald,1,40000
+stock1=uncut_sapphire,0,25000
+stock2=uncut_emerald,0,40000
 stock3=uncut_ruby,0,2000
 stock4=uncut_diamond,0,4000
-stock5=sapphire,1,15000
-stock6=emerald,1,35000
+stock5=sapphire,0,15000
+stock6=emerald,0,35000
 stock7=ruby,0,2000
 stock8=diamond,0,4000
 
@@ -971,7 +1028,7 @@ stock8=diamond,0,4000
 [topshop]
 // https://classic.runescape.wiki/w/Zenesha%27s_Plate_Mail_Top_Shop
 // https://web.archive.org/web/20120207054639im_/http://runehq.com/images/cityguides/Ardougne_East/platebodyshop.png (full stocks)
-scope=shared
+scope=temp
 size=5
 restock=yes
 stackall=yes
@@ -987,7 +1044,7 @@ stock5=mithril_platebody,1,3000
 // https://classic.runescape.wiki/w/Bakers_Stall
 // https://oldschool.runescape.wiki/w/Ardougne_Baker%27s_Stall.
 // https://web.archive.org/web/20120207054637im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne6.jpg
-scope=shared
+scope=temp
 size=4
 // 2011's shop holds 4 (the cache's inventory 54; void-634's list):
 // it adds chocolate_bar
@@ -1011,7 +1068,7 @@ size=1
 // 56
 [gemshop3]
 // https://oldschool.runescape.wiki/w/Unused_shops
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -1024,7 +1081,7 @@ allstock=no
 // There is no information about the original stack size for empty vials, but in 2006 the stack size was 500 and it is very possible that this information has unchanged.
 // https://classic.runescape.wiki/w/East_Ardougne_Adventurers%27_Store
 // https://web.archive.org/web/20120207054639im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne12.jpg
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1042,7 +1099,7 @@ stock9=papyrus,50,1000
 // 58
 [spiceshop]
 // https://oldschool.runescape.wiki/w/Unused_shops
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -1054,7 +1111,7 @@ stock1=spicespot,1,100
 [furshop]
 // https://classic.runescape.wiki/w/Fur_Stall
 // https://web.archive.org/web/20120207054637im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne3.jpg
-scope=shared
+scope=temp
 size=12
 // 2011's shop holds 12 (the cache's inventory 59; void-634's list):
 // it adds polar_kebbit_fur, common_kebbit_fur, feldip_weasel_fur, desert_devil_fur, tatty_larupia_fur, larupia_fur, tatty_graahk_fur, graahk_fur, tatty_kyatt_fur, kyatt_fur
@@ -1079,7 +1136,7 @@ stock12=hunting_fur_tiger_perfect,0,100
 // https://classic.runescape.wiki/w/Fishing_Guild_Shop
 // https://storage.googleapis.com/tannerdino/images/fishingguild3.gif
 // https://storage.googleapis.com/tannerdino/images/rsfishingguild5.gif (full stocks)
-scope=shared
+scope=temp
 size=14
 restock=yes
 stackall=yes
@@ -1104,7 +1161,7 @@ stock14=swordfish,0,2900
 // dated sep 11, 2005
 // https://classic.runescape.wiki/w/Fishing_Trawler_General_Store
 // https://storage.googleapis.com/tannerdino/images/portkazardgeneralstorestock.png (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1129,7 +1186,7 @@ stock12=swamppaste,500,20
 // dated July 05, 2005
 // https://classic.runescape.wiki/w/Tree_Gnome_Village_General_Store
 // http://web.archive.org/web/20120213031926im_/http://runehq.com/images/cityguides/treegnomevillage/shop.png (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1149,7 +1206,7 @@ stock10=cooked_meat,2,100
 [fancyclothesstore]
 // https://classic.runescape.wiki/w/Tailor%27s_fancy_dress
 // https://storage.googleapis.com/tannerdino/images/varrock14.png
-scope=shared
+scope=temp
 size=23
 // 2011's shop holds 23 (the cache's inventory 63; void-634's list):
 // it adds red_feather, yellow_feather, orange_feather, blue_feather, stripy_feather, wimpy_feather
@@ -1190,7 +1247,7 @@ stock23=hunting_wimpy_feather,0,100
 // https://web.archive.org/web/20051130120706/http://runehq.com/RHQGuildGuidesView.php?id=00507 // May 23, 2005 - Sep 08, 2005 early 2005 slayer release or little earlier?
 // https://web.archive.org/web/20060508233149/http://www.tip.it/runescape/index.php?page=magic_guild.htm // after 13 June 2005
 // https://oldschool.runescape.wiki/w/Wizards%27_Guild
-scope=shared
+scope=temp
 size=16
 // 2011's shop holds 16 (the cache's inventory 64; void-634's list):
 // and no longer stocks 289's battlestaff.
@@ -1218,7 +1275,7 @@ stock16=staff_of_earth,2,1000
 [junglestore]
 // https://oldschool.runescape.wiki/w/Jiminua%27s_Jungle_Store.
 // https://web.archive.org/web/20060525181155im_/http://www.runehq.com/images/cityguides/Tai_Bwo_Wannai/taibwowannaigeneralstore.png
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1254,7 +1311,7 @@ stock25=bronze_bar,10,500
 // https://oldschool.runescape.wiki/w/Armoury
 // https://web.archive.org/web/20051231052027im_/http://runehq.com/images/cityguides/kinglath3.jpg (full stock)
 // https://www.spookspring.com/noobsquad/imagegif/spookart/lythas.GIF
-scope=shared
+scope=temp
 size=20
 restock=yes
 stackall=yes
@@ -1286,7 +1343,7 @@ stock20=adamant_2h_sword,1,15000
 // On this site, the store's goods are listed as a text list and empty cup is not mentioned in the list.
 // https://web.archive.org/web/20060518195608/http://runevillage.com/rs2Cities/city2Yanille.php
 // https://web.archive.org/web/20110713111125im_/http://runehq.com/images/cityguides/Yanille/yanilleshop.png (full stocks xx.september.2005)
-scope=shared
+scope=temp
 size=11
 // 2011's shop holds 11 (the cache's inventory 67; void-634's list):
 // it adds empty_cup
@@ -1310,22 +1367,23 @@ stock11=cup_empty,10,100
 [pickaxeshop]
 // https://classic.runescape.wiki/w/Nurmof%27s_Pickaxe_Shop
 // https://storage.googleapis.com/tannerdino/images/nurmof1.jpg (full stocks)
-scope=shared
+// 2011's: base stock from the wiki's "Nurmof's Pickaxe Shop" rev 545542 (2011-05-12); "usually carries at least 10 of every type of free-to-play pickaxe".
+scope=temp
 size=6
 restock=yes
 stackall=yes
 allstock=no
-stock1=bronze_pickaxe,6,50
-stock2=iron_pickaxe,5,100
-stock3=steel_pickaxe,4,200
-stock4=mithril_pickaxe,3,300
-stock5=adamant_pickaxe,2,500
-stock6=rune_pickaxe,1,700
+stock1=bronze_pickaxe,10,50
+stock2=iron_pickaxe,10,100
+stock3=steel_pickaxe,10,200
+stock4=mithril_pickaxe,10,300
+stock5=adamant_pickaxe,10,500
+stock6=rune_pickaxe,10,700
 
 // 69
 [teashop]
 // https://oldschool.runescape.wiki/w/Tea_Seller
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
@@ -1337,7 +1395,7 @@ stock1=cup_of_tea,20,50
 // https://oldschool.runescape.wiki/w/Dal%27s_General_Ogre_Supplies
 // https://classic.runescape.wiki/w/Ogre_trader_General_Store
 // https://web.archive.org/web/20120521193813im_/http://www.runehq.com/images/cityguides/OrgerArea/dalsstore1.png (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1355,7 +1413,7 @@ stock7=hammer,5,100
 // https://oldschool.runescape.wiki/w/Grud%27s_Herblore_Stall. (Trivia)
 // https://classic.runescape.wiki/w/Grud%27s_herblaw_stall
 // https://web.archive.org/web/20120521193813im_/http://www.runehq.com/images/cityguides/OrgerArea/grudsstore.png (full stocks)
-scope=shared
+scope=temp
 size=5
 // 2011's shop holds 5 (the cache's inventory 71; void-634's list):
 // it adds vial_pack, eye_of_newt_pack
@@ -1371,7 +1429,7 @@ stock5=shop_pack_eye_of_newt,20,100
 // 72
 [silverstall]
 // https://oldschool.runescape.wiki/w/Unused_shops
-scope=shared
+scope=temp
 size=3
 restock=yes
 stackall=yes
@@ -1388,7 +1446,7 @@ stock3=silver_bar,1,1000
 [ardougnegemstall]
 // https://classic.runescape.wiki/w/Gems_Stall
 // https://web.archive.org/web/20120207054638im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne7.jpg
-scope=shared
+scope=temp
 size=4
 restock=yes
 stackall=yes
@@ -1403,7 +1461,7 @@ stock4=diamond,0,4000
 [spicestall]
 // https://classic.runescape.wiki/w/Spices_Stall
 // https://web.archive.org/web/20120207054637im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne4.jpg (full stocks)
-scope=shared
+scope=temp
 size=3
 // 2011's shop holds 3 (the cache's inventory 74; void-634's list):
 // it adds knife, garlic
@@ -1427,31 +1485,32 @@ size=1
 [wydinstore]
 // https://oldschool.runescape.wiki/w/Food_Store
 // https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/food.jpg
-scope=shared
+// 2011's: base stock from the wiki's "Wydin's Food Store" rev 562173 (2011-04-21).
+scope=temp
 size=12
 // 2011's shop holds 12 (the cache's inventory 76; void-634's list):
 // it adds garlic
 restock=yes
 stackall=yes
 allstock=no
-stock1=pot_flour,3,100
-stock2=raw_beef,1,100
-stock3=raw_chicken,1,100
-stock4=cabbage,3,100
-stock5=banana,3,100
-stock6=redberries,1,100
-stock7=bread,0,100
-stock8=chocolate_bar,1,100
-stock9=cheese,3,100
-stock10=tomato,3,100
-stock11=potato,1,100
+stock1=pot_flour,500,100
+stock2=raw_beef,10,100
+stock3=raw_chicken,10,100
+stock4=cabbage,10,100
+stock5=banana,0,100
+stock6=redberries,0,100
+stock7=bread,10,100
+stock8=chocolate_bar,10,100
+stock9=cheese,10,100
+stock10=tomato,10,100
+stock11=potato,10,100
 stock12=garlic,10,100
 
 // 77
 [bedabincampshop]
 // https://web.archive.org/web/20120215022601im_/http://runehq.com/images/cityguides/Bedabin_Camp/bedabincampshop.png
 // https://oldschool.runescape.wiki/w/Bedabin_Nomad (full stock)
-scope=shared
+scope=temp
 size=7
 // 2011's shop holds 7 (the cache's inventory 77; void-634's list):
 // it adds hammer
@@ -1472,7 +1531,7 @@ stock7=hammer,10,100
 // this has the same layout as osrs, and this page was before the tourist trap rewrite.
 // so the shop probably isnt identical to rsc? Unless they remade the shop for spirit of elid (rope)
 // which i find unlikely. Ill make it the same as osrs for now, without the rope.
-scope=shared
+scope=temp
 size=17
 // 2011's shop holds 17 (the cache's inventory 78; void-634's list):
 // it adds rope
@@ -1501,7 +1560,7 @@ stock17=rope,100,100
 [mcannonshop]
 // https://oldschool.runescape.wiki/w/Nulodion
 // https://storage.googleapis.com/tannerdino/images/storeandplace.png (full stocks)
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -1518,7 +1577,7 @@ stock6=ammo_mould,5,100
 // https://oldschool.runescape.wiki/w/Dargaud%27s_Bow_and_Arrows.
 // https://storage.googleapis.com/tannerdino/images/dargaudsbowandarrows.png (2006)
 // https://www.spookspring.com/noobsquad/imagegif/spookart/arch.GIF
-scope=shared
+scope=temp
 size=27
 // 2011's shop holds 27 (the cache's inventory 80; void-634's list):
 // it adds bronze_brutal, iron_brutal, steel_brutal, black_brutal, mithril_brutal, adamant_brutal, rune_brutal, comp_ogre_bow
@@ -1558,7 +1617,7 @@ stock27=zogre_bow,10,100
 // https://oldschool.runescape.wiki/w/Aaron%27s_Archery_Appendages.
 // https://storage.googleapis.com/tannerdino/images/rangearmourshop.gif (full stocks)
 // https://www.spookspring.com/noobsquad/imagegif/spookart/aarons.GIF
-scope=shared
+scope=temp
 size=8
 restock=yes
 stackall=yes
@@ -1577,7 +1636,7 @@ stock8=leather_vambraces,10,150
 // https://oldschool.runescape.wiki/w/Authentic_Throwing_Weapons.
 // https://storage.googleapis.com/tannerdino/images/Throwing_weapons.jpg (full stocks)
 // https://www.spookspring.com/noobsquad/imagegif/spookart/jungle.GIF
-scope=shared
+scope=temp
 size=12
 restock=yes
 stackall=yes
@@ -1599,7 +1658,7 @@ stock12=rune_thrownaxe,400,100
 [generallegends]
 // https://classic.runescape.wiki/w/Legends%27_Guild_General_Store
 // https://storage.googleapis.com/tannerdino/images/legends4.png (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -1614,7 +1673,7 @@ stock4=steel_arrow,500,100
 // https://classic.runescape.wiki/w/Legends%27_Guild_Shop
 // https://storage.googleapis.com/tannerdino/images/rslegendguild9.gif (full stocks)
 // https://web.archive.org/web/20041217081814/http://www.runehq.com/cacheguides/viewguildguide00242.htm (legend guild guide 2004)
-scope=shared
+scope=temp
 size=5
 // 2011's shop holds 5 (the cache's inventory 84; void-634's list):
 // and no longer stocks 289's silverlight.
@@ -1631,7 +1690,7 @@ stock5=cape_of_legends,3,500
 [shilofishingshop]
 // https://web.archive.org/web/20051215235633im_/http://runevillage.com/images/rsshilovillagetown5.gif
 // https://oldschool.runescape.wiki/w/Fernahei%27s_Fishing_Hut.
-scope=shared
+scope=temp
 size=7
 restock=yes
 stackall=yes
@@ -1648,7 +1707,7 @@ stock7=raw_salmon,0,2100
 [gnomeshop_rometti]
 // https://classic.runescape.wiki/w/Rometti%27s_fashion_outlet
 // https://storage.googleapis.com/tannerdino/images/rsgnome13.gif (full stocks)
-scope=shared
+scope=temp
 size=20
 restock=yes
 stackall=yes
@@ -1680,7 +1739,7 @@ stock20=gnome_boots_turquoise,5,200
 // https://web.archive.org/web/20110722115315im_/http://www.runevillage.com/images/rs2Cities/rsgnome17.gif (full stocks)
 // https://web.archive.org/web/20111216182054im_/http://www.runehq.com/images/cityguides/Sggulluck.jpg
 // https://www.spookspring.com/noobsquad/imagegif/spookart/gnome.GIF
-scope=shared
+scope=temp
 size=21
 restock=yes
 stackall=yes
@@ -1711,7 +1770,7 @@ stock21=adamant_2h_sword,1,15000
 [gnomeshop_heck]
 // https://classic.runescape.wiki/w/Heckel_funch%27s_grocery_store
 // https://storage.googleapis.com/tannerdino/images/rsgnome16.gif (full stocks)
-scope=shared
+scope=temp
 size=18
 // 2011's shop holds 18 (the cache's inventory 88; void-634's list):
 // it adds cocktail_glass
@@ -1741,7 +1800,7 @@ stock18=cocktail_glass_empty,10,100
 [gnomeshop_hudo]
 // https://classic.runescape.wiki/w/Hudo_glenfad%27s_grocery_store
 // https://storage.googleapis.com/tannerdino/images/rsgnome12.gif (full stocks)
-scope=shared
+scope=temp
 size=26
 // 2011's shop holds 26 (the cache's inventory 89; void-634's list):
 // it adds spider_on_stick_6297, spider_on_shaft_6299, batta_tin, crunchy_tray, gnomebowl_mould
@@ -1831,7 +1890,7 @@ size=1
 [blurberrybar]
 // https://oldschool.runescape.wiki/w/Blurberry_Bar
 // https://storage.googleapis.com/tannerdino/images/rsgnome14.gif (full stocks)
-scope=shared
+scope=temp
 size=7
 restock=yes
 stackall=yes
@@ -1848,7 +1907,7 @@ stock7=premade_wizard_blizzard,10,100
 [giannerestaurant]
 // https://oldschool.runescape.wiki/w/Gianne%27s_Restaurant
 // https://storage.googleapis.com/tannerdino/images/rsgnome10.gif (full stocks)
-scope=shared
+scope=temp
 size=13
 // 2011's shop holds 13 (the cache's inventory 100; void-634's list):
 // it adds premade_c_t_batta
@@ -1994,7 +2053,7 @@ size=5
 // https://oldschool.runescape.wiki/w/Lundail%27s_Arena-side_Rune_Shop.
 // https://storage.googleapis.com/tannerdino/images/runestore.jpg
 // This shop has a weird and inconsistent history of changes. Hard to say if this is 100% accurate, but this is from the oldest screenshot we have. Before: Nov 12, 2004
-scope=shared
+scope=temp
 size=11
 restock=yes
 stackall=yes
@@ -2016,7 +2075,7 @@ stock11=deathrune,250,150
 // https://storage.googleapis.com/tannerdino/images/magearena6.jpg
 // https://classic.runescape.wiki/w/Mage_Arena_Staves
 // https://storage.googleapis.com/tannerdino/images/staffshop.png
-scope=shared
+scope=temp
 size=3
 restock=yes
 stackall=yes
@@ -2040,7 +2099,7 @@ protect=no
 // https://oldschool.runescape.wiki/w/Shop_of_Distaste
 // https://storage.googleapis.com/tannerdino/images/rsduel6.gif (full stocks)
 size=1
-scope=shared
+scope=temp
 restock=yes
 stackall=yes
 allstock=no
@@ -2054,21 +2113,36 @@ protect=no
 // 137
 [aprilfoolshorseshop]
 // https://storage.googleapis.com/tannerdino/images/draynordiangoshop.png // date 2006-05-24 (full stock)
-scope=shared
+// 2011's: base stock from the wiki's "Diango's Toy Store" rev 528487 (2011-05-11).
+scope=temp
 size=13
+// 2011's stock: wiki Diango's Toy Store rev 528487 (mirror timestamp 2011-05-11), its table's Default Stock column, in the table's order after the
+// toy horseys: 10 of each toy, 100 candles, 400 firecrackers. The table's firework row reads min price 50, stock 150; the cache's price for the
+// 2011 firework (rowed_firework) is 150, as the Firework item page's store price (rev 532347), so that row has its two numbers the wrong way round and
+// its stock is 50. The table's bouquet is members-only (cache obj rowed_bouquet) and the inventory's size, 13, is the four toy horseys and these nine.
+// No source gives a restock rate for the new items, so they have none
 restock=yes
 stackall=yes
 allstock=no
-stock1=horsey_brown,5,20
-stock2=horsey_white,5,20
-stock3=horsey_black,5,20
-stock4=horsey_grey,5,20
+stock1=horsey_brown,10,20
+stock2=horsey_white,10,20
+stock3=horsey_black,10,20
+stock4=horsey_grey,10,20
+stock5=spinning_plate,10
+stock6=apr08_dragon_kite,10
+stock7=celebration_cake,10
+stock8=celebration_candles,100
+stock9=rowed_firework,50
+stock10=rowed_firecracker,400
+stock11=rowed_bubble_maker,10
+stock12=rowed_confetti,10
+stock13=rowed_souvenir_mug,10
 
 // 138
 [shilojunglestore]
 // https://oldschool.runescape.wiki/w/Obli%27s_General_Store.
 // https://web.archive.org/web/20051215235727im_/http://runevillage.com/images/rsshilovillagetown8.gif
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2101,7 +2175,7 @@ stock23=rope,10,200
 [upassgeneralshop]
 // https://oldschool.runescape.wiki/w/West_Ardougne_General_Store
 // https://web.archive.org/web/20071108152955im_/http://runehq.com/images/cityguides/rs2/West_Ardougne/shopstockWA.gif (full stocks)
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2138,7 +2212,7 @@ protect=no
 // 143
 [werewolfstore1]
 // https://web.archive.org/web/20050204072034im_/http://www.runehq.com/images/cityguides/canifismeat.jpg
-scope=shared
+scope=temp
 size=8
 restock=yes
 stackall=yes
@@ -2156,7 +2230,7 @@ stock8=raw_shark,1,1000
 
 // 144
 [werewolfstore2]
-scope=shared
+scope=temp
 size=30
 restock=yes
 stackall=yes
@@ -2196,7 +2270,7 @@ stock30=green_cape,5,500
 
 // 145
 [werewolfgeneralstore]
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2215,7 +2289,7 @@ stock9=empty_dye_bottle,10,100
 [craftingshop_free]
 // https://classic.runescape.wiki/w/Rommik%27s_Crafting_Equipment_Shop
 // https://web.archive.org/web/20070824001708im_/http://runehq.com/images/cityguides/Rimmington/rommik.png (full stocks)
-scope=shared
+scope=temp
 size=8
 restock=yes
 stackall=yes
@@ -2232,7 +2306,7 @@ stock7=holy_symbol_mould,3,100
 [craftingshop2_free]
 // https://classic.runescape.wiki/w/Dommik%27s_Crafting_Equipment_Shop
 // https://storage.googleapis.com/tannerdino/images/AlKharid4.png (full stocks)
-scope=shared
+scope=temp
 size=8
 restock=yes
 stackall=yes
@@ -2248,7 +2322,7 @@ stock7=holy_symbol_mould,3,100
 // 148
 [death_generalshop]
 // https://web.archive.org/web/20060518195311/http://runevillage.com/rs2Cities/city2Burthorpe.php
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2267,7 +2341,7 @@ stock7=hammer,5,100
 
 // 149
 [death_pub]
-scope=shared
+scope=temp
 size=3
 restock=yes
 stackall=yes
@@ -2306,7 +2380,7 @@ size=1
 // https://youtu.be/tkP77q1a9fo?si=Ul68v9d2noxfAFOT&t=1629
 // https://web.archive.org/web/20130809085935/http://2007rshelp.com/cities.php?id=36
 // https://oldschool.runescape.wiki/w/Tiadeche%27s_Karambwan_Stall
-scope=shared
+scope=temp
 size=2
 restock=yes
 stackall=yes
@@ -2318,7 +2392,7 @@ stock2=tbwt_karambwan_vessel,2,100
 [karamja_fishrestaurant]
 // https://classic.runescape.wiki/w/The_Shrimp_and_Parrot
 // https://storage.googleapis.com/tannerdino/images/brimhaven7.jpg
-scope=shared
+scope=temp
 size=6
 restock=yes
 stackall=yes
@@ -2334,7 +2408,7 @@ stock6=tbwt_cooked_karambwan,3,900
 [tbwt_tamayu_final_inventory]
 // https://web.archive.org/web/20130809085935/http://2007rshelp.com/cities.php?id=36
 // https://oldschool.runescape.wiki/w/Tamayu%27s_Spear_Stall
-scope=shared
+scope=temp
 size=7
 restock=yes
 stackall=yes
@@ -2349,7 +2423,7 @@ stock7=tbwt_cleaning_cloth,10,5
 
 // 159
 [regicide_general_shop]
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2369,7 +2443,7 @@ stock12=rune_halberd,7,100
 
 // 160
 [regicide_general_shop_2]
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2582,7 +2656,7 @@ dummyinv=yes
 // 208
 [viking_clothes_shop]
 // https://web.archive.org/web/20060518195603/http://runevillage.com/rs2Cities/city2Rellekka.php
-scope=shared
+scope=temp
 size=21
 restock=yes
 stackall=yes
@@ -2611,7 +2685,7 @@ stock21=viking_cloak_black,5,100
 
 // 209
 [viking_bar]
-scope=shared
+scope=temp
 size=3
 restock=yes
 stackall=yes
@@ -2622,7 +2696,7 @@ stock3=keg_of_beer,20,10
 
 // 210
 [viking_weapons_shop]
-scope=shared
+scope=temp
 size=11
 restock=yes
 stackall=yes
@@ -2641,7 +2715,7 @@ stock11=viking_helmet_magic,5,100
 
 // 211
 [viking_general_store]
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -2666,7 +2740,7 @@ stock17=cabbage,10,200
 
 // 212
 [viking_fishmonger]
-scope=shared
+scope=temp
 size=22
 restock=yes
 stackall=yes
@@ -2696,7 +2770,7 @@ stock22=raw_shark,0,3500
 
 // 213
 [viking_furshop]
-scope=shared
+scope=temp
 size=12
 // 2011's shop holds 12 (the cache's inventory 213; void-634's list):
 // it adds polar_kebbit_fur, common_kebbit_fur, feldip_weasel_fur, desert_devil_fur, tatty_larupia_fur, larupia_fur, tatty_graahk_fur, graahk_fur, tatty_kyatt_fur, kyatt_fur
@@ -2718,7 +2792,7 @@ stock12=hunting_fur_tiger_perfect,0,100
 
 // 214
 [lighthouseshop]
-scope=shared
+scope=temp
 size=40
 restock=yes
 stackall=yes
@@ -4404,7 +4478,7 @@ size=2
 // (2011 wiki, Imp Catcher, 2011-05-16). Whether that is per player or per world
 // has no source. Here the world's shop holds 30 and restocks one every 4800
 // ticks, a day's worth spread over the 30.
-scope=shared
+scope=temp
 size=1
 restock=yes
 stackall=yes
