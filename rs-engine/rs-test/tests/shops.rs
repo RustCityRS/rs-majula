@@ -605,3 +605,66 @@ fn grum_pays_60_percent() {
         }
     });
 }
+
+/// Kofi's assistant at Musa Point (npc 11677) is a multi-npc: varbit 7451
+/// (`vkq2_quest`) shows him as the assistant, or, from quest step 15 on, as
+/// a sick one, and the client offers the shown npc's Trade. Trade on him
+/// opens the same shop as Kofi's.
+#[cfg(since_647)]
+#[test]
+fn kofi_s_assistant_trades_the_karamja_general_store() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = customer_of(engine, "vkq2_assistant", "musaassist", &[]);
+        let packets = trade(engine, &mut client, nid);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(SHOP),
+            "the assistant's Trade opens the shop"
+        );
+        let store = id(engine, "inv", "generalshop7");
+        assert!(
+            invs_sent(&packets).contains(&store.g2()),
+            "the Karamja general store's stock"
+        );
+
+        // Whichever he shows as (the assistant by default, the sick one from
+        // quest step 15), the shown npc has Trade.
+        let assistant = engine
+            .cache
+            .npcs
+            .get_by_debugname("vkq2_assistant")
+            .expect("npc vkq2_assistant");
+        for (step, shown) in [(0, "vkq2_assistant_npc"), (15, "vkq2_assistant_sick")] {
+            let shown_id = assistant.multi_npc(step).expect("shows as an npc");
+            assert_eq!(shown_id, id(engine, "npc", shown), "step {step}");
+            let ops = engine.cache.npcs.get_by_id(shown_id).unwrap().op.as_deref();
+            assert!(
+                ops.is_some_and(|o| o.get(2).is_some_and(|op| op.is_some())),
+                "{shown} has Trade"
+            );
+        }
+    });
+}
+
+/// Talk-to on the assistant is the trigger on his own npc (a multi-npc's is
+/// its own): the store's greeting.
+#[cfg(since_647)]
+#[test]
+fn kofi_s_assistant_greets_with_the_shopkeepers_line() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = customer_of(engine, "vkq2_assistant", "musatalk", &[]);
+        client.op_npc(1, nid);
+        let mut texts = Vec::new();
+        for _ in 0..15 {
+            engine.cycle();
+            let packets = client.packets();
+            texts.extend(server::settexts(&packets).into_iter().map(|(_, t)| t));
+        }
+        assert!(
+            texts.iter().any(|t| t == "Can I help you at all?"),
+            "Talk-to greets: {texts:?}"
+        );
+    });
+}

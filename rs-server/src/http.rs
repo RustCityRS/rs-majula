@@ -348,8 +348,17 @@ pub static LOBBY_HTTP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 #[cfg(since_647)]
 const JAV_CONFIG: &str = include_str!(concat!("../../public/", env!("REV"), "/jav_config.ws"));
 
+/// `worldflags` for a world, as May 2011's world pages gave it: world1, a free world, `0`; the
+/// members worlds 66 and 42 `1`; world39, members with LootShare, `9`. Members is bit 1. No world
+/// here runs LootShare, so World 2 (members) is `1`: an inference from those four worlds, not a
+/// capture of World 2.
 #[cfg(since_647)]
-pub fn client_config(world: &str, id: u16, lobby: &str, lobby_id: u16) -> String {
+fn world_flags(members: bool) -> u8 {
+    u8::from(members)
+}
+
+#[cfg(since_647)]
+pub fn client_config(world: &str, id: u16, lobby: &str, lobby_id: u16, members: bool) -> String {
     let mut config = String::new();
     for line in JAV_CONFIG.lines() {
         let (prefix, value) = match line.split_once('=') {
@@ -366,6 +375,9 @@ pub fn client_config(world: &str, id: u16, lobby: &str, lobby_id: u16) -> String
             }
             _ if line.starts_with("param=10=") => ("param=10=", lobby.to_owned()),
             _ if line.starts_with("param=gameaddress=") => ("param=gameaddress=", world.to_owned()),
+            _ if line.starts_with("param=worldflags=") => {
+                ("param=worldflags=", world_flags(members).to_string())
+            }
             _ => {
                 config.push_str(line);
                 config.push('\n');
@@ -1126,6 +1138,30 @@ fn parse_query(query: &str) -> HashMap<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// May 2011's world pages: world1 (free) `worldflags` 0, the members worlds 1; the main
+    /// site's `affid` 0 and `sitesettings_member` 0. 647's jav_config shipped Miniclip's affid 13,
+    /// member 1 and LootShare (8) on every world.
+    #[cfg(rev = "647")]
+    #[test]
+    fn each_world_s_config_has_2011_s_flags() {
+        let param = |config: &str, name: &str| {
+            config
+                .lines()
+                .find_map(|l| l.strip_prefix(&format!("param={name}=")).map(str::to_owned))
+                .unwrap_or_else(|| panic!("no {name}"))
+        };
+        let world1 = client_config("world1.example", 1, "world1.example", 1001, false);
+        let world2 = client_config("world2.example", 2, "world1.example", 1001, true);
+        assert_eq!(param(&world1, "worldflags"), "0", "World 1 is free");
+        assert_eq!(param(&world2, "worldflags"), "1", "World 2 is members");
+        for config in [&world1, &world2] {
+            assert_eq!(param(config, "affid"), "0");
+            assert_eq!(param(config, "sitesettings_member"), "0");
+        }
+        assert_eq!(param(&world2, "worldid"), "2");
+        assert_eq!(param(&world2, "gameaddress"), "world2.example");
+    }
     use crate::device::tests::query;
     use rs_db::DeviceCheck;
 

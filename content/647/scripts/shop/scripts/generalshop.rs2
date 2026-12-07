@@ -13,8 +13,9 @@
 // Karamja: 289's 532 and 533 are 2011's gravecreepers. 2011's Musa Point
 // store is kept by Shopkeeper Kofi (wiki, Shopkeeper Kofi, 2011-05-02; no
 // source found for a rebuild) and an assistant whose npc (11677) shows one
-// of two others by a varbit (7451); its ops are theirs, which the server
-// does not resolve yet, so only Kofi answers.
+// of two others by a varbit (7451). A multi-npc's trigger is its own (as
+// Osman's and Sir Prysin's are), and the server takes the ops and the name of
+// the npc it shows as (shown_npc), so the assistant answers as Kofi does.
 // [opnpc1,generalshopkeeper7]
 // [opnpc1,generalassistant7]
 [opnpc1,vkq2_kofi] @generalshop_help; //Karamja
