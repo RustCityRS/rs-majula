@@ -149,6 +149,116 @@ fn the_mimes_emotes_stay_locked_until_given() {
     });
 }
 
+/// Clicks `com` with `op`, and returns the player-info packets of the next
+/// two ticks (the animation block sits in them).
+#[cfg(all(since_647, before_742))]
+fn emote_blocks(engine: &mut Engine, client: &mut HarnessClient, com: i32, op: u8) -> Vec<Vec<u8>> {
+    client.packets();
+    client.if_button(op, com, 0xFFFF, TypeId::NULL);
+    let mut infos = Vec::new();
+    for _ in 0..2 {
+        engine.cycle();
+        infos.extend(
+            client
+                .packets()
+                .into_iter()
+                .filter(|(op, _)| *op == ServerProt::PlayerInfo as u16)
+                .map(|(_, body)| body),
+        );
+    }
+    infos
+}
+
+/// True when a player-info packet carries animation `seq`: its anim block
+/// holds the seq four times, as two bytes each.
+#[cfg(all(since_647, before_742))]
+fn plays(infos: &[Vec<u8>], seq: u16) -> bool {
+    let four = seq.to_be_bytes().repeat(4);
+    infos
+        .iter()
+        .any(|body| body.windows(four.len()).any(|w| w == four))
+}
+
+// 289's emotes on 2011's buttons keep their animations; 2011's other free
+// emotes play theirs (sequences 2105-2113, from the same animation archive as
+// 289's emotes).
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_tab_s_free_emotes_play_their_animations() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player(engine, "emoter");
+        let cases = [
+            ("emote_yes", 855),
+            ("emote_wave", 863),
+            ("emote_shrug", 2113),
+            ("emote_jump_with_joy", 2109),
+            ("emote_yawn", 2111),
+            ("emote_dance_scottish", 2106),
+            ("emote_dance_spin", 2107),
+            ("emote_dance_headbang", 2108),
+            ("emote_panic", 2105),
+            ("emote_ya_boo_sucks", 2110),
+            ("emote_fremmenik_salute", 2112),
+        ];
+        for (name, seq) in cases {
+            // Each emote waits out the last one's animation.
+            for _ in 0..12 {
+                engine.cycle();
+            }
+            let blocks = emote_blocks(engine, &mut client, com(&format!("emotes:{name}")), 1);
+            assert!(plays(&blocks, seq), "{name} plays {seq}; {blocks:?}");
+        }
+    });
+}
+
+// Bow and Curtsy are one button: cache 786's clientscript 1626 puts Bow on op1
+// for a male character and on op2 for a female one.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn bow_and_curtsy_share_a_button_by_gender() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player(engine, "curtsier");
+        for (gender, op, seq) in [(0, 1, 858), (0, 2, 12418), (1, 1, 12418), (1, 2, 858)] {
+            engine.harness_player_mut(client.pid).unwrap().gender = gender;
+            for _ in 0..12 {
+                engine.cycle();
+            }
+            let blocks = emote_blocks(engine, &mut client, com("emotes:emote_bow"), op);
+            assert!(
+                plays(&blocks, seq),
+                "gender {gender} op {op} plays {seq}; {blocks:?}"
+            );
+        }
+    });
+}
+
+// The goblin pair wait for Lost Tribe: cache 786's clientscript emote_unlock
+// lights them at lost_tribe_quest >= 7 (varp 465's bits 0-10).
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_goblin_emotes_wait_for_lost_tribe() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player(engine, "goblinfan");
+        let blocks = emote_blocks(engine, &mut client, com("emotes:emote_goblin_bow"), 1);
+        assert!(!plays(&blocks, 2127), "locked: {blocks:?}");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(465, VarValue::Int(7));
+        for _ in 0..12 {
+            engine.cycle();
+        }
+        let blocks = emote_blocks(engine, &mut client, com("emotes:emote_goblin_bow"), 1);
+        assert!(plays(&blocks, 2127), "Goblin Bow: {blocks:?}");
+        for _ in 0..12 {
+            engine.cycle();
+        }
+        let blocks = emote_blocks(engine, &mut client, com("emotes:emote_goblin_salute"), 1);
+        assert!(plays(&blocks, 2128), "Goblin Salute: {blocks:?}");
+    });
+}
+
 fn cheat(client: &mut HarnessClient, input: &str) {
     client.client_cheat(input);
 }
