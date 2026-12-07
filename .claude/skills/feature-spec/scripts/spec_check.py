@@ -7,6 +7,7 @@ usage: spec_check.py [spec.toml ...]     check the named specs (default: every s
 Exit 0 = pass, 2 = rule broken (the hook shows stderr to the agent), 1 = bad usage.
 """
 import hashlib
+import re
 import json
 import pathlib
 import sys
@@ -22,9 +23,20 @@ DATED = {"recording", "wiki", "wayback", "runehq", "devblog", "forum"}  # must b
 UNDATED = {"cache", "void", "289"}
 STATUSES = {"settled", "single", "gap", "conflict", "unknown"}
 SECTIONS = {"requirements", "steps", "dialogue", "varps", "items", "npcs", "locs", "spawns",
-            "messages", "interfaces", "rewards", "journal", "other"}
+            "messages", "interfaces", "rewards", "journal", "other",
+            # added for the all-features programme (docs/spec/647/PLAN.md)
+            "identity", "stats", "bonuses", "combat", "animations", "graphics", "sounds", "timing",
+            "drops", "stock", "spells", "runes", "xp", "levels", "areas", "music", "edge_cases",
+            "persistence", "links", "options", "chat", "world"}
 CACHE_FILES = {"obj", "npc", "loc", "varp", "varbit", "varpbit", "quest", "enum", "struct", "param",
-               "inv", "seq", "spotanim", "dbrow", "dbtable"}
+               "inv", "seq", "spotanim", "dbrow", "dbtable", "area", "bas", "hunt", "mel", "idk",
+               "varc", "vars", "varclan", "varclansetting", "controller", "cursor", "hitmark",
+               "mesanim", "quickchatphrase", "quickchatcat", "flo", "flu", "msi", "wma"}
+# Categories a spec may have ([feature] category). See docs/spec/647/PLAN.md.
+CATEGORIES = {"quest", "item", "npc", "loc", "spell", "skill", "interface", "shop", "system",
+              "minigame", "area", "world", "music", "emote", "prayer", "combat", "transport", "random_event",
+              "activity", "task", "holiday"}
+_CACHE_TEXT = {}
 
 
 def source_weight(src):
@@ -64,7 +76,9 @@ def check_cache_ref(ref):
     path = UNPACK / f"all.{f}"
     if not path.exists():
         return None  # the file isn't unpacked in this tree; nothing to check against
-    if f"[{key}]" not in path.read_text(errors="replace"):
+    if f not in _CACHE_TEXT:
+        _CACHE_TEXT[f] = set(re.findall(r"^\[([^\]]+)\]", path.read_text(errors="replace"), re.M))
+    if key not in _CACHE_TEXT[f]:
         return f"cache ref '{ref}': [{key}] not in {path.relative_to(ROOT)}"
     return None
 
@@ -94,6 +108,8 @@ def check(path):
         if k not in feat:
             errs.append(f"[feature] missing '{k}'")
     cutoff = feat.get("build_date", CUTOFF)
+    if feat.get("category") and feat["category"] not in CATEGORIES:
+        errs.append(f"[feature] category '{feat['category']}' not one of {sorted(CATEGORIES)}")
 
     sources = {}
     for s in spec.get("sources", []):
@@ -149,7 +165,7 @@ def check(path):
                 errs.append(f"{where} '{eid}': source '{sid}' not in [[sources]]")
             else:
                 srcs.append(sources[sid])
-        if e.get("impl"):
+        if e.get("impl") and not str(e["impl"]).startswith("IMPL"):
             err = check_impl(e["impl"])
             if err:
                 errs.append(f"{where} '{eid}': {err}")
@@ -189,6 +205,20 @@ def check(path):
                 errs.append(f"dialogue '{d.get('id')}': missing '{k}'")
         check_entry("dialogue", d)
 
+    # [[interactions]]: one entry per thing a player can do (a click, an op, a use-on pair, a
+    # command, a chat option) and per condition branch: what 2011 did, and where our code does it.
+    for i in spec.get("interactions", []):
+        for k in ("element", "action", "outcome"):
+            if not i.get(k):
+                errs.append(f"interaction '{i.get('id')}': missing '{k}'")
+        if not i.get("impl") and not i.get("impl_gap"):
+            errs.append(f"interaction '{i.get('id')}': give impl (path:line of the handler) or impl_gap (why none)")
+        check_entry("interaction", i)
+    counts["interactions"] = len(spec.get("interactions", []))
+    counts["impl_gap"] = sum(1 for i in spec.get("interactions", []) if i.get("impl_gap")) + \
+        sum(1 for f in spec.get("facts", []) if "IMPL GAP" in str(f.get("note", "")) + str(f.get("impl", "")))
+    counts["impl_bug"] = sum(1 for e in spec.get("facts", []) + spec.get("interactions", []) if "IMPL BUG" in str(e.get("note", "")))
+
     for sid in sources:
         if sid not in used:
             warns.append(f"source '{sid}' is not used by any entry")
@@ -196,7 +226,7 @@ def check(path):
     # verification sidecar: <name>.checks.toml, written by verifier agents (verify_brief.py)
     cp = path.with_name(path.stem + ".checks.toml")
     if cp.exists():
-        entries = {e["id"]: e for e in spec.get("facts", []) + spec.get("dialogue", []) if e.get("id")}
+        entries = {e["id"]: e for e in spec.get("facts", []) + spec.get("dialogue", []) + spec.get("interactions", []) if e.get("id")}
         try:
             checks = tomllib.loads(cp.read_text()).get("checks", [])
         except tomllib.TOMLDecodeError as e:
@@ -211,7 +241,7 @@ def check(path):
             for k in ("claim_hash", "result", "checked", "by"):
                 if not c.get(k):
                     errs.append(f"{cp.name}: check '{c.get('fact')}' missing '{k}'")
-            text = e.get("claim") or e.get("text", "")
+            text = e.get("claim") or e.get("text") or e.get("outcome", "")
             if c.get("claim_hash") != hashlib.sha1(text.encode()).hexdigest()[:10]:
                 res["stale"] += 1
             elif c.get("result") == "ok" or str(c.get("result", "")).startswith("alt-"):
@@ -250,9 +280,9 @@ def main():
     failed = False
     for p in paths:
         errs, warns, counts = check(p)
-        total = sum(v for v in counts.values() if isinstance(v, int))
+        total = sum(counts.get(k, 0) for k in STATUSES)
         shown = p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else p
-        summary = " ".join(f"{k}={counts[k]}" for k in ("settled", "single", "gap", "conflict", "unknown", "checked") if k in counts)
+        summary = " ".join(f"{k}={counts[k]}" for k in ("settled", "single", "gap", "conflict", "unknown", "interactions", "impl_gap", "impl_bug", "checked") if k in counts and counts[k] != 0)
         print(f"{shown}: {total} entries  {summary}  errors={len(errs)} warnings={len(warns)}",
               file=sys.stderr if errs else sys.stdout)
         for w in warns:
