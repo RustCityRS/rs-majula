@@ -1,0 +1,84 @@
+// Enchant Crossbow Bolt, 2011's ten spells in one spellbook entry (cache 786,
+// magic interface component 192:27, level 4). Its click opens interface 432,
+// whose rows give each gem's level, runes and bolts (the cache's own
+// xbows_level, xbows_init and xbows_bolts calls; the wiki's Enchant Crossbow
+// Bolt, rev 530840, 2011-05-22, agrees on every level and rune). A row's
+// Enchant 1, 5 or 10 stacks (ops 1-3) casts that gem's spell once, five times
+// or ten times, and "each spell enchants a set of 10 bolts" (the same page).
+// Experience is each spell page's, and the standard spells page's (rev
+// 555182): 9, 17, 19, 29, 37, 33, 59, 67, 78, 97.
+//
+// The cast uses the cache's xbows names: human_xbow_enchant_arrowtip,
+// xbows_enchanting_tips_spot and enchanted_tipping (a synth between the bolt
+// effect sounds). The cast animation lasts about five game ticks (148 client
+// ticks of 20 ms), so each further stack waits five ticks.
+[if_button,magic:xbows_enchant] @xbows_enchant_open;
+
+[label,xbows_enchant_open]
+if (p_finduid(uid) = true) {
+    if_openmain(xbows_enchant_bolt);
+}
+
+[if_button1,xbows_enchant_bolt:layera] @xbows_enchant_bolts(^enchant_bolt_opal, 1);
+[if_button2,xbows_enchant_bolt:layera] @xbows_enchant_bolts(^enchant_bolt_opal, 5);
+[if_button3,xbows_enchant_bolt:layera] @xbows_enchant_bolts(^enchant_bolt_opal, 10);
+[if_button1,xbows_enchant_bolt:layerb] @xbows_enchant_bolts(^enchant_bolt_jade, 1);
+[if_button2,xbows_enchant_bolt:layerb] @xbows_enchant_bolts(^enchant_bolt_jade, 5);
+[if_button3,xbows_enchant_bolt:layerb] @xbows_enchant_bolts(^enchant_bolt_jade, 10);
+[if_button1,xbows_enchant_bolt:layerc] @xbows_enchant_bolts(^enchant_bolt_pearl, 1);
+[if_button2,xbows_enchant_bolt:layerc] @xbows_enchant_bolts(^enchant_bolt_pearl, 5);
+[if_button3,xbows_enchant_bolt:layerc] @xbows_enchant_bolts(^enchant_bolt_pearl, 10);
+[if_button1,xbows_enchant_bolt:layerd] @xbows_enchant_bolts(^enchant_bolt_red_topaz, 1);
+[if_button2,xbows_enchant_bolt:layerd] @xbows_enchant_bolts(^enchant_bolt_red_topaz, 5);
+[if_button3,xbows_enchant_bolt:layerd] @xbows_enchant_bolts(^enchant_bolt_red_topaz, 10);
+[if_button1,xbows_enchant_bolt:layere] @xbows_enchant_bolts(^enchant_bolt_sapphire, 1);
+[if_button2,xbows_enchant_bolt:layere] @xbows_enchant_bolts(^enchant_bolt_sapphire, 5);
+[if_button3,xbows_enchant_bolt:layere] @xbows_enchant_bolts(^enchant_bolt_sapphire, 10);
+[if_button1,xbows_enchant_bolt:layerf] @xbows_enchant_bolts(^enchant_bolt_emerald, 1);
+[if_button2,xbows_enchant_bolt:layerf] @xbows_enchant_bolts(^enchant_bolt_emerald, 5);
+[if_button3,xbows_enchant_bolt:layerf] @xbows_enchant_bolts(^enchant_bolt_emerald, 10);
+[if_button1,xbows_enchant_bolt:layerg] @xbows_enchant_bolts(^enchant_bolt_ruby, 1);
+[if_button2,xbows_enchant_bolt:layerg] @xbows_enchant_bolts(^enchant_bolt_ruby, 5);
+[if_button3,xbows_enchant_bolt:layerg] @xbows_enchant_bolts(^enchant_bolt_ruby, 10);
+[if_button1,xbows_enchant_bolt:layerh] @xbows_enchant_bolts(^enchant_bolt_diamond, 1);
+[if_button2,xbows_enchant_bolt:layerh] @xbows_enchant_bolts(^enchant_bolt_diamond, 5);
+[if_button3,xbows_enchant_bolt:layerh] @xbows_enchant_bolts(^enchant_bolt_diamond, 10);
+[if_button1,xbows_enchant_bolt:layeri] @xbows_enchant_bolts(^enchant_bolt_dragonstone, 1);
+[if_button2,xbows_enchant_bolt:layeri] @xbows_enchant_bolts(^enchant_bolt_dragonstone, 5);
+[if_button3,xbows_enchant_bolt:layeri] @xbows_enchant_bolts(^enchant_bolt_dragonstone, 10);
+[if_button1,xbows_enchant_bolt:layerj] @xbows_enchant_bolts(^enchant_bolt_onyx, 1);
+[if_button2,xbows_enchant_bolt:layerj] @xbows_enchant_bolts(^enchant_bolt_onyx, 5);
+[if_button3,xbows_enchant_bolt:layerj] @xbows_enchant_bolts(^enchant_bolt_onyx, 10);
+
+// Each stack checks the level and the runes as every spell does, then turns
+// ten bolts into their enchanted pair. A cast with fewer than ten bolts, or
+// the runes gone, ends the run; no source gives 2011's words for a short
+// stack, so it says nothing.
+[label,xbows_enchant_bolts](int $spell, int $stacks)
+def_dbrow $spell_data = ~get_spell_data($spell);
+def_obj $bolt;
+def_namedobj $enchanted;
+def_seq $anim;
+def_spotanim $spotanim;
+def_synth $sound;
+$bolt, $enchanted, $anim, $spotanim, $sound = db_getfield($spell_data, magic_spell_table:convertobj, 0);
+def_int $cast = 0;
+while ($cast < $stacks) {
+    if (inv_total(inv, $bolt) < 10) {
+        return;
+    }
+    if (~check_spell_requirements($spell_data) = false) {
+        return;
+    }
+    inv_del(inv, $bolt, 10);
+    inv_add(inv, $enchanted, 10);
+    ~delete_spell_runes($spell_data);
+    ~give_spell_xp($spell_data);
+    anim($anim, 0);
+    spotanim_pl($spotanim, 92, 0);
+    sound_synth($sound, 1, 0);
+    $cast = calc($cast + 1);
+    if ($cast < $stacks) {
+        p_delay(5);
+    }
+}

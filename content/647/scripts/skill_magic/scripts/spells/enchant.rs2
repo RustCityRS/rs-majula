@@ -8,6 +8,11 @@
 [opheldt,magic:sb30]@magic_spell_enchant(^enchant_lvl4, last_slot);
 // [opheldt,magic:enchant_lvl5]@magic_spell_enchant(^enchant_lvl5, last_slot);
 [opheldt,magic:sb39]@magic_spell_enchant(^enchant_lvl5, last_slot);
+// 2011's Lvl-6 Enchant (cache 786 magic interface component 192:88, level 87,
+// 20 earth, 20 fire, 1 cosmic): onyx jewellery. The wiki's Enchant Level 6
+// Jewellery (rev 530861, 2011-05-05) lists the four conversions and 97 xp.
+// [opheldt,magic:enchant_lvl6]@magic_spell_enchant(^enchant_lvl6, last_slot);
+[opheldt,magic:com_88]@magic_spell_enchant(^enchant_lvl6, last_slot);
 
 [label,magic_spell_enchant](int $spell, int $slot)
 if_settabactive(^tab_magic);
