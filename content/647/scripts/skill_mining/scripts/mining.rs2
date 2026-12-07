@@ -321,7 +321,7 @@ p_telejump(0_51_51_28_36);
 stat_add(mining, 98, 0);
 inv_add(inv, bronze_pickaxe, 1);
 assert_eq(%mining_alkharid_silver_exhausted, 0)
-assert_eq(%varplayerbit_5001, 0)
+assert_eq(%task_lumbridge_hi_ho_silver, 0)
 test_op(oploc1, loc_2311, 0_51_51_28_35);
 wait_for("mes", 10);
 assert_called_with("mes", "You swing your pick at the rock.");
@@ -329,4 +329,4 @@ wait_for("mes", 100);
 assert_called_with("mes", "You manage to mine some silver.");
 assert_eq(inv_total(inv, silver_ore), 1)
 assert_eq(%mining_alkharid_silver_exhausted, 1)
-assert_eq(%varplayerbit_5001, 1)
+assert_eq(%task_lumbridge_hi_ho_silver, 1)
