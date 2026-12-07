@@ -1,0 +1,135 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "3311c5d3b0"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15, before build 2011-05-23) line 180: '*2 Quest points'. Cache content/647/scripts/_unpack/all.quest line 879 in [eyes_glouphrie]: 'questpoints=2'. Both agree."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 7 '| members = Yes' and line 30 '|members=Yes' in the Quest details block."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "Wiki revid 557257 (2011-05-15) line 31 '|requirements=' is blank, but lines 32-34 under it list '{{Questreq|The Eyes of Glouphrie}}', '{{Skillreq|Construction|5}}' and '{{Skillreq|Magic|46}}'. The claim says requirements are empty."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "75d48b236f"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) lines 36-43 list: 1 mud rune, 1 maple logs, 1 oak logs, A hammer, A saw, A pestle and mortar, A knife, A bucket of sap."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "e8b1570bcc"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 45: '* [[Evil creature]]s - 1 LP (x6)' inside the kills field of the Quest details block."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "96f6f8038e"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 26: '|start= [[Brimstail]] in a cave to the South-west side of the [[Gnome Stronghold]], directly west of the bank.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "229bc20d2c"
+result = "wrong"
+detail = "Wiki revid 557257 (2011-05-15) full text matches the claimed walkthrough body and description (lines 23, 53-175), but the claimed infobox has '|requirements=' followed directly by '|items='. Source lines 31-34 have '|requirements=' followed by '{{Questreq|The Eyes of Glouphrie}}', '{{Skillreq|Construction|5}}' and '{{Skillreq|Magic|46}}'. Only this part differs."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "37ed7cd5eb"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 181: '*12,000 {{Skill clickpic|Magic}} experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "e8ee405d21"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 182: '*2,500 {{Skill clickpic|Woodcutting}} experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "8a4cf35a5b"
+result = "ok"
+detail = "Wiki revid 557257 (2011-05-15) line 183: '*6,000 {{Skill clickpic|Runecrafting}} experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "de2f4d002e"
+result = "ok"
+detail = "wiki-quest revid 557257 (2011-05-15, before build 2011-05-23): line 184 reads '*250 Construction experience' in the Rewards section."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "7b97806d91"
+result = "ok"
+detail = "wiki-quest revid 557257 (2011-05-15): line 185 says the small crystal seed goes to Ilfeen the Elf or the singing bowl in Brimstail's cave to become a crystal saw, allows items needing a saw to be made 3 levels above Construction, and has 28 charges with a free recharge. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "fd55556082"
+result = "ok"
+detail = "wiki-quest revid 557257 (2011-05-15): lines 190-191 under the heading 'Required for Completing' list '*The Path of Glouphrie'. The heading wording differs slightly from 'Required for:' but the fact is the same."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "e48770052e"
+result = "ok"
+detail = "wiki-quest revid 557257 (2011-05-15): line 163 reads 'The once \"cute\" creatures are now \"evil\" creatures.' The quoted string 'creatures are now' appears verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "64295c725b"
+result = "ok"
+detail = "wiki-quest revid 557257 (2011-05-15, before build 2011-05-23): lines 32-34 have {{Questreq|The Eyes of Glouphrie}}, {{Skillreq|Construction|5}}, {{Skillreq|Magic|46}}. wiki-questreq revid 592591 (2011-04-30): line 254 '|The Eyes of Glouphrie=:*The Grand Tree' maps the quest requirement to The Grand Tree. Both sources are before the build date."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "ce13d149f9"
+result = "wrong"
+detail = "wiki-quest revid 557257 (2011-05-15, before build 2011-05-23). Description, start, difficulty, length, members, items, kills, the walkthrough body, colour/value table, token exchanger, puzzle sections, forum note and the six evil creatures all match the full text. One mismatch: the claim's requirements field reads '5 Construction 46 Magic' only, but the source's requirements field (lines 31-34, wikitext lines 32-34 of the full text) also includes {{Questreq|The Eyes of Glouphrie}}, which Template:Questreq (revid 592591) maps to The Grand Tree. The claim omits the quest requirement."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "348adf6ea5"
+result = "ok"
+detail = "Single source, wiki The Eyes of Glouphrie revid 557257, dated 2011-05-15 (before the 2011-05-23 build, so not source-late). Read the full wikitext, not just the lines shown. Every step matches: the route and CLS ring, Hazelmere's cut scene and Violet Pentagon, the repair items and magic glue, the colour/side value table (all 28 cells) and examples, the token exchanger and two-, three- and six-token puzzle rules, the Brimstail disk advice, and the six evil creatures with their locations, plus the notes. Lines 53, 55, 57-59, 61-67, 72, 74, 76-89, 91-147, 149, 153, 155, 157, 161, 163-175 of the wiki text."
+checked = "2026-12-04"
+by = "haiku-5.5"
