@@ -68,12 +68,14 @@ const KNOWN: &[Known] = &[
     Known {
         archive: archive::MAPS,
         // The 29 landscape squares whose 274 keys nobody has (OpenRS2 lists
-        // none), rebuilt from donor caches and re-encrypted with the committed
-        // key, plus the terrain of 4 of them: m51_53, m33_76, m48_50, m42_58.
+        // none), rebuilt and re-encrypted with the committed key, plus the
+        // terrain of 3 of them: m51_53, m33_76, m42_58. Most come from donor
+        // caches; l48_50 (617) is build 645's (cache 273) with 647's one
+        // world-map change, on 647's own terrain (616 matches 274).
         groups: &[
-            80, 81, 198, 199, 616, 617, 978, 979, 1493, 1575, 1907, 1909, 1943, 1953, 2145, 3444,
-            3592, 3812, 3816, 3818, 3822, 3826, 3835, 3865, 3890, 4005, 4037, 4041, 4045, 4074,
-            5040, 5158, 5206,
+            80, 81, 198, 199, 617, 978, 979, 1493, 1575, 1907, 1909, 1943, 1953, 2145, 3444, 3592,
+            3812, 3816, 3818, 3822, 3826, 3835, 3865, 3890, 4005, 4037, 4041, 4045, 4074, 5040,
+            5158, 5206,
         ],
         why: "donor-restored landscapes: 274's copies are unreadable without keys",
     },
@@ -103,7 +105,7 @@ const KNOWN: &[Known] = &[
     },
     Known {
         archive: archive::CONFIG_LOC,
-        groups: &[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21, 35],
+        groups: &[3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21],
         why: "loc config groups restored from donor caches, plus the woodcutting tree overlays",
     },
 ];
