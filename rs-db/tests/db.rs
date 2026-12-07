@@ -5142,6 +5142,7 @@ async fn email_registration_moves_through_2011s_statuses(pool: PgPool) {
     );
 }
 
+<<<<<<< HEAD
 /// 2011's recovery questions: a new account has none ("Not Set" in the
 /// lobby), the first set is in force at once, a change waits 14 days with the
 /// old set still in force and can be cancelled, and what the lobby reads is
@@ -5289,6 +5290,8 @@ async fn recovery_questions_are_not_set_until_the_player_sets_them(pool: PgPool)
     assert_eq!(sets().await, 0);
 }
 
+=======
+>>>>>>> origin/fix/647-bankpin-fourth-digit
 /// A clan is founded by one player, who owns it; no two share a name (whatever
 /// its case) and a player is in one at most. Its members, ban list and
 /// settings read back in the order the client lists them.
