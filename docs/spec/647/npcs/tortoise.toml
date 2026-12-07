@@ -180,6 +180,14 @@ sources = ["c-battle_tortoise_war2"]
 status = "settled"
 
 [[facts]]
+id = "battle_tortoise_war2-anims"
+section = "animations"
+claim = "bas bas_504"
+sources = ["c-battle_tortoise_war2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3093; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3093; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3093 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "battle_tortoise_war2-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2410,3528; L0 2510,3203; L0 2519,3204"
@@ -192,6 +200,14 @@ section = "identity"
 claim = "name 'Tortoise'; examine 'A large tortoise.'; ops: 2=Attack; size 3"
 sources = ["c-battle_tortoise"]
 status = "settled"
+
+[[facts]]
+id = "battle_tortoise-anims"
+section = "animations"
+claim = "bas bas_504"
+sources = ["c-battle_tortoise"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3093; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3093; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3093 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "battle_tortoise-spawns"

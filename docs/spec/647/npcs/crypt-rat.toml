@@ -179,6 +179,7 @@ section = "animations"
 claim = "bas bas_132; attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
 sources = ["c-barrows_rat"]
 status = "settled"
+note = "IMPL BUG: attack_anim seq_2705 is on skeleton base 326; the npc model is base 331; defend_anim seq_2706 is on skeleton base 326; the npc model is base 331; death_anim seq_2707 is on skeleton base 326; the npc model is base 331 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "barrows_rat-spawns"

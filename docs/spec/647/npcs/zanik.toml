@@ -272,6 +272,14 @@ sources = ["c-chosen_zanik_74_crossbow"]
 status = "settled"
 
 [[facts]]
+id = "chosen_zanik_74_crossbow-anims"
+section = "animations"
+claim = "bas bas_1449"
+sources = ["c-chosen_zanik_74_crossbow"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "chosen_zanik_74_crossbow-spawns"
 section = "spawns"
 claim = "no spawn of chosen_zanik_74_crossbow in maps/n*.jm2 (placed by script or not at all)"
@@ -284,6 +292,14 @@ section = "identity"
 claim = "name 'Zanik'; ops: 2=Attack; size 1"
 sources = ["c-chosen_zanik_74_dagger"]
 status = "settled"
+
+[[facts]]
+id = "chosen_zanik_74_dagger-anims"
+section = "animations"
+claim = "bas bas_1448"
+sources = ["c-chosen_zanik_74_dagger"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "chosen_zanik_74_dagger-spawns"

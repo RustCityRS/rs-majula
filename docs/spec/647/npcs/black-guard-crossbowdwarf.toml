@@ -172,6 +172,14 @@ sources = ["c-black_guard_crossbowdwarf"]
 status = "settled"
 
 [[facts]]
+id = "black_guard_crossbowdwarf-anims"
+section = "animations"
+claim = "bas bas_2"
+sources = ["c-black_guard_crossbowdwarf"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "black_guard_crossbowdwarf-spawns"
 section = "spawns"
 claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 1509,4702; L0 1510,4698; L0 1510,4706; L0 1511,4710"
@@ -184,6 +192,14 @@ section = "identity"
 claim = "name 'Black Guard crossbowdwarf'; examine 'A member of the Black Guard with a crossbow.'; ops: 2=Attack; size 1"
 sources = ["c-black_guard_crossbowdwarf_8782"]
 status = "settled"
+
+[[facts]]
+id = "black_guard_crossbowdwarf_8782-anims"
+section = "animations"
+claim = "bas bas_2"
+sources = ["c-black_guard_crossbowdwarf_8782"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "black_guard_crossbowdwarf_8782-spawns"

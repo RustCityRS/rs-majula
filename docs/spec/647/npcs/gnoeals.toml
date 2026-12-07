@@ -192,6 +192,14 @@ sources = ["c-glomem_gnoeals_small_nvn"]
 status = "settled"
 
 [[facts]]
+id = "glomem_gnoeals_small_nvn-anims"
+section = "animations"
+claim = "bas bas_401"
+sources = ["c-glomem_gnoeals_small_nvn"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1982; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1982; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1982 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "glomem_gnoeals_small_nvn-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3421,4394; L0 3425,4406; L0 3433,4386; L0 3435,4399; L0 3444,4380"
@@ -204,6 +212,14 @@ section = "identity"
 claim = "name 'Gnoeals'; ops: 2=Attack; size 1"
 sources = ["c-glomem_gnoeals_small_nvp"]
 status = "settled"
+
+[[facts]]
+id = "glomem_gnoeals_small_nvp-anims"
+section = "animations"
+claim = "bas bas_401"
+sources = ["c-glomem_gnoeals_small_nvp"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1982; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1982; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1982 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "glomem_gnoeals_small_nvp-spawns"

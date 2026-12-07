@@ -185,6 +185,14 @@ sources = ["c-lrc_rock_creature_ranged"]
 status = "settled"
 
 [[facts]]
+id = "lrc_rock_creature_ranged-anims"
+section = "animations"
+claim = "bas bas_1608"
+sources = ["c-lrc_rock_creature_ranged"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2614; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2614; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2614 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "lrc_rock_creature_ranged-spawns"
 section = "spawns"
 claim = "22 spawn(s) in maps/n*.jm2 (level x,z): L0 3621,5092; L0 3628,5122; L0 3629,5088; L0 3629,5096; L0 3631,5108; L0 3633,5116; L0 3641,5126; L0 3643,5087; L0 3645,5138; L0 3650,5090; L0 3654,5127; L0 3656,5093; L0 3667,5146; L0 3668,5122; L0 3671,5094; L0 3672,5105; L0 3673,5138; L0 3676,5100; L0 3678,5124; L0 3678,5133; L0 3678,5148; L0 3684,5130"

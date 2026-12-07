@@ -191,6 +191,14 @@ sources = ["c-grim_giant_mouse"]
 status = "settled"
 
 [[facts]]
+id = "grim_giant_mouse-anims"
+section = "animations"
+claim = "bas bas_184"
+sources = ["c-grim_giant_mouse"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "grim_giant_mouse-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2278,5549; L1 2267,5516; L1 2278,5545; L2 2277,5526; L2 2279,5554; L3 2278,5523; L3 2278,5544"
@@ -203,6 +211,14 @@ section = "identity"
 claim = "name 'Mouse'; ops: 2=Attack; size 4"
 sources = ["c-grim_giant_mouse2"]
 status = "settled"
+
+[[facts]]
+id = "grim_giant_mouse2-anims"
+section = "animations"
+claim = "bas bas_184"
+sources = ["c-grim_giant_mouse2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "grim_giant_mouse2-spawns"

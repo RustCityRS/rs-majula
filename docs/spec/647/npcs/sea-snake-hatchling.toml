@@ -175,6 +175,14 @@ sources = ["c-royal_sea_snake_baby"]
 status = "settled"
 
 [[facts]]
+id = "royal_sea_snake_baby-anims"
+section = "animations"
+claim = "bas bas_268"
+sources = ["c-royal_sea_snake_baby"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 641; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 641; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 641 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "royal_sea_snake_baby-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2577,10295; L0 2581,10297; L0 2583,10294; L0 2587,10294; L0 2589,10287; L0 2589,10291; L0 2592,10288"

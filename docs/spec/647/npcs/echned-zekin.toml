@@ -58,6 +58,7 @@ section = "animations"
 claim = "bas bas_73; death_anim ghost_death; death_sound ghost_death"
 sources = ["c-echned_zekin"]
 status = "settled"
+note = "IMPL BUG: death_anim ghost_death is on skeleton base 301; the npc model is base 1290; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "echned_zekin-spawns"

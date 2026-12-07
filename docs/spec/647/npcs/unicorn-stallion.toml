@@ -79,6 +79,14 @@ sources = ["c-unicorn_stallion_6823"]
 status = "settled"
 
 [[facts]]
+id = "unicorn_stallion_6823-anims"
+section = "animations"
+claim = "bas bas_1295"
+sources = ["c-unicorn_stallion_6823"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1472; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1472; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1472 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "unicorn_stallion_6823-spawns"
 section = "spawns"
 claim = "no spawn of unicorn_stallion_6823 in maps/n*.jm2 (placed by script or not at all)"

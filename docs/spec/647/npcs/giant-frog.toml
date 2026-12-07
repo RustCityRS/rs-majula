@@ -188,6 +188,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "giant_frog-anims"
+section = "animations"
+claim = "bas bas_37"
+sources = ["c-giant_frog"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 36; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 36; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 36 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "giant_frog-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2731,5192; L0 2731,5205; L0 2745,5206; L0 3221,9549; L0 3224,9544; L0 3231,9547"

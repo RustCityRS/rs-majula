@@ -177,6 +177,14 @@ sources = ["c-brut_green_dragon"]
 status = "settled"
 
 [[facts]]
+id = "brut_green_dragon-anims"
+section = "animations"
+claim = "bas bas_1852"
+sources = ["c-brut_green_dragon"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "brut_green_dragon-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 1756,5334; L0 1763,5326; L0 1765,5332; L0 1771,5340; L0 1773,5358; L0 1774,5352; L0 1778,5332"

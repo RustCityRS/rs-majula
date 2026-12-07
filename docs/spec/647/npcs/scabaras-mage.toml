@@ -169,6 +169,14 @@ sources = ["c-scab_insectoid_mage"]
 status = "settled"
 
 [[facts]]
+id = "scab_insectoid_mage-anims"
+section = "animations"
+claim = "bas bas_245"
+sources = ["c-scab_insectoid_mage"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "scab_insectoid_mage-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L1 3366,9254; L1 3398,9232; L1 3409,9230"
@@ -181,6 +189,14 @@ section = "identity"
 claim = "name 'Scabaras mage'; ops: 2=Attack; size 1"
 sources = ["c-scab_insectoid_mage_b"]
 status = "settled"
+
+[[facts]]
+id = "scab_insectoid_mage_b-anims"
+section = "animations"
+claim = "bas bas_245"
+sources = ["c-scab_insectoid_mage_b"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "scab_insectoid_mage_b-spawns"

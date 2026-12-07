@@ -164,6 +164,14 @@ sources = ["c-scab_insectoid_lancer"]
 status = "settled"
 
 [[facts]]
+id = "scab_insectoid_lancer-anims"
+section = "animations"
+claim = "bas bas_243"
+sources = ["c-scab_insectoid_lancer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "scab_insectoid_lancer-spawns"
 section = "spawns"
 claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 3435,2808; L1 3361,9238; L1 3363,9241; L1 3373,9241; L1 3374,9225; L1 3379,9230; L1 3383,9232; L1 3387,9229; L1 3389,9236"

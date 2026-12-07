@@ -175,6 +175,14 @@ sources = ["c-roots_giant_ant_worker"]
 status = "settled"
 
 [[facts]]
+id = "roots_giant_ant_worker-anims"
+section = "animations"
+claim = "bas bas_803"
+sources = ["c-roots_giant_ant_worker"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1638; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1638; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1638 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "roots_giant_ant_worker-spawns"
 section = "spawns"
 claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L0 2885,2991; L0 2887,2980; L0 2893,2984; L0 2898,2991; L0 2900,2974; L0 2903,2973; L0 2903,2978; L0 2903,2984; L0 2906,2970; L0 2906,2976; L0 2907,2979; L0 2909,2969; L0 3301,5484; L0 3305,5485; L0 3309,5481; L0 3315,5489; L0 3315,5492; L0 3319,5495; L0 3320,5475; L0 3320,5491; L0 3322,5472; L0 3323,5478; L1 2894,2978; L1 2896,2976"

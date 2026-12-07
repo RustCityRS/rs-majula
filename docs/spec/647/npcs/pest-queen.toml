@@ -186,6 +186,14 @@ sources = ["c-vkq3_pest_queen"]
 status = "settled"
 
 [[facts]]
+id = "vkq3_pest_queen-anims"
+section = "animations"
+claim = "bas bas_1887"
+sources = ["c-vkq3_pest_queen"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3003; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3003; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3003 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "vkq3_pest_queen-spawns"
 section = "spawns"
 claim = "no spawn of vkq3_pest_queen in maps/n*.jm2 (placed by script or not at all)"

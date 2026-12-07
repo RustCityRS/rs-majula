@@ -193,6 +193,14 @@ sources = ["c-scab_zombie"]
 status = "settled"
 
 [[facts]]
+id = "scab_zombie-anims"
+section = "animations"
+claim = "bas bas_67"
+sources = ["c-scab_zombie"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "scab_zombie-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L1 3424,2828; L1 3430,2835; L1 3436,2830"
@@ -207,6 +215,14 @@ sources = ["c-scab_zombie_2"]
 status = "settled"
 
 [[facts]]
+id = "scab_zombie_2-anims"
+section = "animations"
+claim = "bas bas_67"
+sources = ["c-scab_zombie_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "scab_zombie_2-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L1 3420,2829; L1 3429,2827; L1 3432,2832"
@@ -219,6 +235,14 @@ section = "identity"
 claim = "name 'Dried zombie'; examine 'I bet it's parched.'; ops: 2=Attack; size 1"
 sources = ["c-scab_zombie_3"]
 status = "settled"
+
+[[facts]]
+id = "scab_zombie_3-anims"
+section = "animations"
+claim = "bas bas_67"
+sources = ["c-scab_zombie_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "scab_zombie_3-spawns"

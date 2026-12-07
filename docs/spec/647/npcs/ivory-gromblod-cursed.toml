@@ -170,6 +170,14 @@ sources = ["c-ft3_tooth_gromblod_enemy"]
 status = "settled"
 
 [[facts]]
+id = "ft3_tooth_gromblod_enemy-anims"
+section = "animations"
+claim = "bas bas_1814"
+sources = ["c-ft3_tooth_gromblod_enemy"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2862; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2862; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2862 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "ft3_tooth_gromblod_enemy-spawns"
 section = "spawns"
 claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 1611,4199; L0 1611,4213; L0 1618,4186; L0 1625,4199; L0 1625,4213; L0 1631,4189; L0 1639,4213; L0 1640,4199; L0 1641,4185; L0 1651,4213; L0 1656,4186; L0 1656,4199"

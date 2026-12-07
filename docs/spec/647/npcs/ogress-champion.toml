@@ -175,6 +175,14 @@ sources = ["c-afr_ogress_champion_final_graphics"]
 status = "settled"
 
 [[facts]]
+id = "afr_ogress_champion_final_graphics-anims"
+section = "animations"
+claim = "bas bas_1146"
+sources = ["c-afr_ogress_champion_final_graphics"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "afr_ogress_champion_final_graphics-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2451,2857; L0 2453,2874; L0 2475,2868; L0 2475,2896; L0 2476,2883; L0 2477,2832; L0 2502,2838"

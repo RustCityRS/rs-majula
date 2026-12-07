@@ -247,6 +247,14 @@ sources = ["c-glomem_yeti_small_nvn"]
 status = "settled"
 
 [[facts]]
+id = "glomem_yeti_small_nvn-anims"
+section = "animations"
+claim = "bas bas_402"
+sources = ["c-glomem_yeti_small_nvn"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2416; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2416; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2416 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "glomem_yeti_small_nvn-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3419,4398; L0 3425,4382; L0 3432,4391; L0 3434,4402; L0 3441,4387"

@@ -363,6 +363,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dungeon_dagganoth_mainroom"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dungeon_dagganoth_mainroom-spawns"
@@ -384,6 +385,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dungeon_dagganoth_lighter"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dungeon_dagganoth_lighter-spawns"
@@ -405,6 +407,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dungeon_dagganoth_lighter_deeper"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dungeon_dagganoth_lighter_deeper-spawns"
@@ -426,6 +429,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dungeon_dagganoth_mainroom_deeper"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dungeon_dagganoth_mainroom_deeper-spawns"
@@ -440,6 +444,14 @@ section = "identity"
 claim = "name 'Dagannoth'; ops: 2=Attack; size 3"
 sources = ["c-poh_dagganoth"]
 status = "settled"
+
+[[facts]]
+id = "poh_dagganoth-anims"
+section = "animations"
+claim = "bas bas_196"
+sources = ["c-poh_dagganoth"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "poh_dagganoth-spawns"
@@ -461,6 +473,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9097"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9097-spawns"
@@ -482,6 +495,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9098"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9098-spawns"
@@ -496,6 +510,14 @@ section = "identity"
 claim = "name 'Dagannoth'; ops: 2=Attack; size 1"
 sources = ["c-evq_escort_hunter_melee"]
 status = "settled"
+
+[[facts]]
+id = "evq_escort_hunter_melee-anims"
+section = "animations"
+claim = "bas bas_196"
+sources = ["c-evq_escort_hunter_melee"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "evq_escort_hunter_melee-spawns"
@@ -517,6 +539,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9128"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9128-spawns"
@@ -538,6 +561,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9129"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9129-spawns"
@@ -559,6 +583,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9132"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9132-spawns"
@@ -580,6 +605,7 @@ section = "animations"
 claim = "bas bas_196; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; defend_sound null; death_sound null"
 sources = ["c-dagannoth_9133"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dagannoth_9133-spawns"

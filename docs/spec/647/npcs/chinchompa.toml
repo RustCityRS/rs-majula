@@ -60,6 +60,14 @@ sources = ["c-hunting_chinchompa"]
 status = "settled"
 
 [[facts]]
+id = "hunting_chinchompa-anims"
+section = "animations"
+claim = "bas bas_1278"
+sources = ["c-hunting_chinchompa"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1203; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1203; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1203 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "hunting_chinchompa-spawns"
 section = "spawns"
 claim = "22 spawn(s) in maps/n*.jm2 (level x,z): L0 2314,3596; L0 2315,3545; L0 2315,3549; L0 2316,3606; L0 2317,3539; L0 2320,3599; L0 2321,3611; L0 2322,3545; L0 2330,3622; L0 2332,3626; L0 2334,3591; L0 2339,3593; L0 2339,3615; L0 2341,3618; L0 2342,3590; L0 2350,3540; L0 2351,3534; L0 2354,3536; L0 2356,3540; L0 2360,3569; L0 2361,3561; L0 2364,3565"

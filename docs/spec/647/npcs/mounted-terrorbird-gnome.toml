@@ -224,6 +224,7 @@ section = "animations"
 claim = "bas bas_1963; attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
 sources = ["c-terrorbird_mounted"]
 status = "settled"
+note = "IMPL BUG: attack_anim pog_terror_bird_attack is on skeleton base 1533; the npc model is base 1040; defend_anim pog_terror_bird_defend is on skeleton base 1533; the npc model is base 1040; death_anim pog_terror_bird_death is on skeleton base 1533; the npc model is base 1040 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "terrorbird_mounted-spawns"

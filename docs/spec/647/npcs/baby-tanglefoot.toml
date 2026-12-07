@@ -180,6 +180,14 @@ sources = ["c-fairy_tanglefoot_sml1"]
 status = "settled"
 
 [[facts]]
+id = "fairy_tanglefoot_sml1-anims"
+section = "animations"
+claim = "bas bas_1824"
+sources = ["c-fairy_tanglefoot_sml1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2866; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2866; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2866 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "fairy_tanglefoot_sml1-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2325,4394; L0 2325,4398; L0 2329,4383; L0 2329,4393; L0 2344,4386"
@@ -192,6 +200,14 @@ section = "identity"
 claim = "name 'Baby tanglefoot'; examine 'An aggressive bush.'; ops: 2=Attack; size 1"
 sources = ["c-fairy_tanglefoot_sml2"]
 status = "settled"
+
+[[facts]]
+id = "fairy_tanglefoot_sml2-anims"
+section = "animations"
+claim = "bas bas_1825"
+sources = ["c-fairy_tanglefoot_sml2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2866; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2866; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2866 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "fairy_tanglefoot_sml2-spawns"

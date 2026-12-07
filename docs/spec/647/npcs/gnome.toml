@@ -332,6 +332,14 @@ sources = ["c-battlefield_gnome_troop"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_gnome_troop-anims"
+section = "animations"
+claim = "bas bas_108"
+sources = ["c-battlefield_gnome_troop"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "battlefield_gnome_troop-spawns"
 section = "spawns"
 claim = "29 spawn(s) in maps/n*.jm2 (level x,z): L0 2506,3229; L0 2519,3210; L0 2522,3215; L0 2526,3218; L0 2526,3226; L0 2531,3209; L0 2531,3210; L0 2532,3209; L0 2532,3210; L0 2532,3220; L0 2533,3209; L0 2533,3210; L0 2534,3209; L0 2534,3210; L0 2536,3209; L0 2536,3210; L0 2536,3215; L0 2536,3234; L0 2537,3209; L0 2537,3210; L0 2538,3209; L0 2538,3210; L0 2539,3209; L0 2539,3210; L0 2542,3222; L0 2543,3217; L0 2545,3228; L0 2546,3211; L0 2553,3220"
@@ -346,6 +354,14 @@ sources = ["c-battlefield_darkskinned_gnome_archer"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_darkskinned_gnome_archer-anims"
+section = "animations"
+claim = "bas bas_108"
+sources = ["c-battlefield_darkskinned_gnome_archer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "battlefield_darkskinned_gnome_archer-spawns"
 section = "spawns"
 claim = "14 spawn(s) in maps/n*.jm2 (level x,z): L0 2511,3210; L0 2515,3216; L0 2515,3230; L0 2519,3212; L0 2521,3218; L0 2524,3214; L0 2527,3203; L0 2529,3218; L0 2534,3220; L0 2540,3224; L0 2544,3225; L0 2547,3221; L0 2554,3233; L0 2555,3225"
@@ -358,6 +374,14 @@ section = "identity"
 claim = "name 'Gnome'; ops: 2=Attack; size 1"
 sources = ["c-battlefield_gnome_archer"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_gnome_archer-anims"
+section = "animations"
+claim = "bas bas_108"
+sources = ["c-battlefield_gnome_archer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "battlefield_gnome_archer-spawns"

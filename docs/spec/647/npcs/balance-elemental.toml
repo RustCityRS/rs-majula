@@ -191,6 +191,14 @@ sources = ["c-luc2_eob_magic"]
 status = "settled"
 
 [[facts]]
+id = "luc2_eob_magic-anims"
+section = "animations"
+claim = "bas bas_894"
+sources = ["c-luc2_eob_magic"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2397; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2397; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2397 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "luc2_eob_magic-spawns"
 section = "spawns"
 claim = "no spawn of luc2_eob_magic in maps/n*.jm2 (placed by script or not at all)"
@@ -205,6 +213,14 @@ sources = ["c-luc2_eob_melee"]
 status = "settled"
 
 [[facts]]
+id = "luc2_eob_melee-anims"
+section = "animations"
+claim = "bas bas_893"
+sources = ["c-luc2_eob_melee"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2397; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2397; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2397 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "luc2_eob_melee-spawns"
 section = "spawns"
 claim = "no spawn of luc2_eob_melee in maps/n*.jm2 (placed by script or not at all)"
@@ -217,6 +233,14 @@ section = "identity"
 claim = "name 'Balance Elemental'; ops: 2=Attack; size 3"
 sources = ["c-luc2_eob_range"]
 status = "settled"
+
+[[facts]]
+id = "luc2_eob_range-anims"
+section = "animations"
+claim = "bas bas_892"
+sources = ["c-luc2_eob_range"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2397; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2397; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2397 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "luc2_eob_range-spawns"

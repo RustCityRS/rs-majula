@@ -180,6 +180,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "blood_reaver-anims"
+section = "animations"
+claim = "bas bas_1953"
+sources = ["c-blood_reaver"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1592; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1592; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1592 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "blood_reaver-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2869,5204; L0 2873,5206; L0 2876,5201; L0 2878,5209; L0 2882,5198; L0 2896,5206"

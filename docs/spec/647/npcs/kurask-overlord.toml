@@ -164,6 +164,14 @@ sources = ["c-kurask_overlord"]
 status = "settled"
 
 [[facts]]
+id = "kurask_overlord-anims"
+section = "animations"
+claim = "bas bas_296"
+sources = ["c-kurask_overlord"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "kurask_overlord-spawns"
 section = "spawns"
 claim = "no spawn of kurask_overlord in maps/n*.jm2 (placed by script or not at all)"

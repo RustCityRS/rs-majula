@@ -84,6 +84,14 @@ sources = ["c-vampire_bat_6836"]
 status = "settled"
 
 [[facts]]
+id = "vampire_bat_6836-anims"
+section = "animations"
+claim = "bas bas_7"
+sources = ["c-vampire_bat_6836"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "vampire_bat_6836-spawns"
 section = "spawns"
 claim = "no spawn of vampire_bat_6836 in maps/n*.jm2 (placed by script or not at all)"

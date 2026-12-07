@@ -181,6 +181,14 @@ sources = ["c-templetrek_tentacle_arm"]
 status = "settled"
 
 [[facts]]
+id = "templetrek_tentacle_arm-anims"
+section = "animations"
+claim = "bas bas_171"
+sources = ["c-templetrek_tentacle_arm"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 416; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 416; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 416 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "templetrek_tentacle_arm-spawns"
 section = "spawns"
 claim = "no spawn of templetrek_tentacle_arm in maps/n*.jm2 (placed by script or not at all)"
@@ -193,6 +201,14 @@ section = "identity"
 claim = "name 'Tentacle'; ops: 2=Attack; size 1"
 sources = ["c-templetrek_tentacle_arm_spawning"]
 status = "settled"
+
+[[facts]]
+id = "templetrek_tentacle_arm_spawning-anims"
+section = "animations"
+claim = "bas bas_349"
+sources = ["c-templetrek_tentacle_arm_spawning"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 416; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 416; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 416 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "templetrek_tentacle_arm_spawning-spawns"

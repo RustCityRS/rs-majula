@@ -183,6 +183,14 @@ sources = ["c-slayer_aquanite"]
 status = "settled"
 
 [[facts]]
+id = "slayer_aquanite-anims"
+section = "animations"
+claim = "bas bas_1583"
+sources = ["c-slayer_aquanite"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2575; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2575; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2575 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slayer_aquanite-spawns"
 section = "spawns"
 claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2710,9971; L0 2717,9967; L0 2717,9974; L0 2724,9966; L0 2724,9973; L0 2727,9979; L0 2731,9971; L0 2735,9978; L0 2741,9982"

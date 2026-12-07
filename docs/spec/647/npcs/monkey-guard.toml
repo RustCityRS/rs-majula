@@ -199,6 +199,14 @@ sources = ["c-mm_monkey_guard"]
 status = "settled"
 
 [[facts]]
+id = "mm_monkey_guard-anims"
+section = "animations"
+claim = "bas bas_177"
+sources = ["c-mm_monkey_guard"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_monkey_guard-spawns"
 section = "spawns"
 claim = "no spawn of mm_monkey_guard in maps/n*.jm2 (placed by script or not at all)"
@@ -213,6 +221,14 @@ sources = ["c-mm_religious_guard"]
 status = "settled"
 
 [[facts]]
+id = "mm_religious_guard-anims"
+section = "animations"
+claim = "bas bas_281"
+sources = ["c-mm_religious_guard"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_religious_guard-spawns"
 section = "spawns"
 claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2788,2778; L0 2793,2782; L0 2793,2789; L0 2795,2775; L0 2801,2782; L0 2801,2789; L1 2790,2790; L1 2797,2780; L1 2797,2791"
@@ -225,6 +241,14 @@ section = "identity"
 claim = "name 'Monkey Guard'; examine 'A huge brutish gorilla armoured with dangerous looking vambraces.'; ops: 2=Attack; size 2; wander 1"
 sources = ["c-mm_religious_trapdoor_guard"]
 status = "settled"
+
+[[facts]]
+id = "mm_religious_trapdoor_guard-anims"
+section = "animations"
+claim = "bas bas_281"
+sources = ["c-mm_religious_trapdoor_guard"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "mm_religious_trapdoor_guard-spawns"

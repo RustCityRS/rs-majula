@@ -191,6 +191,14 @@ sources = ["c-abyssal_leech"]
 status = "settled"
 
 [[facts]]
+id = "abyssal_leech-anims"
+section = "animations"
+claim = "bas bas_457"
+sources = ["c-abyssal_leech"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 9; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 9; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 9 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "abyssal_leech-spawns"
 section = "spawns"
 claim = "45 spawn(s) in maps/n*.jm2 (level x,z): L0 3014,4838; L0 3015,4828; L0 3015,4837; L0 3016,4824; L0 3016,4830; L0 3016,4834; L0 3016,4838; L0 3017,4813; L0 3017,4816; L0 3017,4825; L0 3017,4903; L0 3017,4910; L0 3018,4841; L0 3018,4844; L0 3019,4816; L0 3020,4847; L0 3020,4877; L0 3021,4813; L0 3021,4918; L0 3023,4851; L0 3025,4851; L0 3028,4854; L0 3029,4810; L0 3029,4917; L0 3030,4876; L0 3033,4854; L0 3036,4909; L0 3038,4855; L0 3040,4870; L0 3042,4808; L0 3043,4809; L0 3044,4854; L0 3045,4916; L0 3047,4853; L0 3050,4873; L0 3051,4852; L0 3055,4811; L0 3055,4849; L0 3056,4912; L0 3059,4817; L0 3060,4838; L0 3061,4880; L0 3062,4837; L0 3064,4901; L0 3066,4822"

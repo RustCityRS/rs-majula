@@ -159,6 +159,14 @@ sources = ["c-lotr_possessed_spade"]
 status = "settled"
 
 [[facts]]
+id = "lotr_possessed_spade-anims"
+section = "animations"
+claim = "bas bas_487"
+sources = ["c-lotr_possessed_spade"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1300; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1300; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1300 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "lotr_possessed_spade-spawns"
 section = "spawns"
 claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 3176,5454; L0 3176,5457; L0 3179,5448; L0 3183,5447; L0 3185,5448; L0 3187,5452; L0 3187,5458; L0 3308,5565; L0 3420,9657; L0 3429,9648"

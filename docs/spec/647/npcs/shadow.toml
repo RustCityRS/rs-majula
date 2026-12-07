@@ -184,6 +184,14 @@ sources = ["c-mourning_shadow_beast"]
 status = "settled"
 
 [[facts]]
+id = "mourning_shadow_beast-anims"
+section = "animations"
+claim = "bas bas_836"
+sources = ["c-mourning_shadow_beast"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 599; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 599; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 599 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mourning_shadow_beast-spawns"
 section = "spawns"
 claim = "94 spawn(s) in maps/n*.jm2 (level x,z): L0 1859,4659; L0 1859,4664; L0 1860,4612; L0 1861,4624; L0 1862,4651; L0 1865,4656; L0 1866,4664; L0 1869,4626; L0 1869,4652; L0 1871,4614; L0 1877,4660; L0 1878,4622; L0 1884,4638; L0 1886,4611; L0 1886,4621; L0 1887,4648; L0 1890,4666; L0 1892,4621; L0 1895,4651; L0 1897,4632; L0 1899,4620; L0 1899,4626; L0 1899,4638; L0 1900,4666; L0 1905,4614; L0 1906,4612; L0 1906,4615; L0 1906,4638; L0 1906,4664; L0 1907,4616; L0 1908,4612; L0 1908,4615; L0 1909,4614; L0 1909,4626; L0 1910,4657; L0 1911,4621; L0 1912,4638; L0 1914,4664; L0 1917,4614; L0 1919,4638; L0 1919,4640; L1 1859,4653; L1 1860,4664; L1 1861,4611; L1 1861,4627; L1 1861,4637; L1 1865,4649; L1 1866,4623; L1 1872,4655; L1 1872,4664; L1 1873,4645; L1 1876,4632; L1 1877,4644; L1 1877,4659; L1 1879,4657; L1 1881,4630; L1 1885,4612; L1 1886,4648; L1 1886,4667; L1 1889,4629; L1 1895,4651; L1 1896,4612; L1 1897,4626; L1 1897,4633; L1 1909,4630; L1 1910,4656; L1 1912,4619; L1 1916,4612; L2 1859,4665; L2 1860,4612; L2 1862,4621; L2 1862,4640; L2 1863,4657; L2 1869,4627; L2 1869,4651; L2 1881,4646; L2 1886,4612; L2 1886,4623; L2 1886,4647; L2 1886,4660; L2 1888,4629; L2 1892,4633; L2 1894,4640; L2 1896,4637; L2 1897,4629; L2 1897,4641; L2 1899,4614; L2 1899,4664; L2 1900,4649; L2 1909,4641; L2 1910,4653; L2 1911,4626; L2 1916,4613; L2 1916,4666"

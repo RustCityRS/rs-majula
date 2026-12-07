@@ -144,6 +144,7 @@ section = "animations"
 claim = "bas bas_321; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; spawn_anim giant_teleport_reverse; magicattack_anim giant_casting; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-kologre"]
 status = "settled"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1905; defend_anim giant_block is on skeleton base 302; the npc model is base 1905; death_anim giant_death is on skeleton base 302; the npc model is base 1905 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "kologre-spawns"
@@ -228,6 +229,7 @@ section = "animations"
 claim = "bas bas_833; attack_anim human_trans_axe_chop; defend_anim human_sword_transdef; death_anim human_transdeath; spawn_anim human_castteleport_reverse; magicattack_anim human_trans_casting; attack_sound otherworld_attack; defend_sound screech2; death_sound otherworld_death"
 sources = ["c-koldarkbeast"]
 status = "settled"
+note = "IMPL BUG: attack_anim human_trans_axe_chop is on skeleton base 0; the npc model is base 1503; death_anim human_transdeath is on skeleton base 0; the npc model is base 1503 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "koldarkbeast-spawns"

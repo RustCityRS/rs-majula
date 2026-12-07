@@ -68,6 +68,7 @@ section = "animations"
 claim = "bas bas_674; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-pattern_giant_desk"]
 status = "settled"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1542; defend_anim giant_block is on skeleton base 302; the npc model is base 1542; death_anim giant_death is on skeleton base 302; the npc model is base 1542 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "pattern_giant_desk-spawns"

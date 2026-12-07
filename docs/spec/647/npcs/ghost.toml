@@ -565,6 +565,7 @@ section = "animations"
 claim = "bas bas_73; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
 sources = ["c-zamorakghost"]
 status = "settled"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "zamorakghost-spawns"
@@ -586,6 +587,7 @@ section = "animations"
 claim = "bas bas_73; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
 sources = ["c-hauntedmine_suprise_ghost"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "hauntedmine_suprise_ghost-spawns"
@@ -607,6 +609,7 @@ section = "animations"
 claim = "bas bas_73; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
 sources = ["c-sos_death_ghost"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "sos_death_ghost-spawns"
@@ -1041,6 +1044,7 @@ section = "animations"
 claim = "bas bas_73; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
 sources = ["c-dragonslayer_ghost_1_key"]
 status = "settled"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dragonslayer_ghost_1_key-spawns"
@@ -1225,6 +1229,14 @@ sources = ["c-rand_ghost_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_1-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_ghost_1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_ghost_1-spawns"
 section = "spawns"
 claim = "no spawn of rand_ghost_1 in maps/n*.jm2 (placed by script or not at all)"
@@ -1237,6 +1249,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_ghost_2"]
 status = "settled"
+
+[[facts]]
+id = "rand_ghost_2-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_ghost_2-spawns"
@@ -1253,6 +1273,14 @@ sources = ["c-rand_ghost_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_3-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_ghost_3-spawns"
 section = "spawns"
 claim = "no spawn of rand_ghost_3 in maps/n*.jm2 (placed by script or not at all)"
@@ -1265,6 +1293,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_ghost_4"]
 status = "settled"
+
+[[facts]]
+id = "rand_ghost_4-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_4"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_ghost_4-spawns"
@@ -1281,6 +1317,14 @@ sources = ["c-rand_ghost_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_5-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_5"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_ghost_5-spawns"
 section = "spawns"
 claim = "no spawn of rand_ghost_5 in maps/n*.jm2 (placed by script or not at all)"
@@ -1293,6 +1337,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_ghost_6"]
 status = "settled"
+
+[[facts]]
+id = "rand_ghost_6-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_6"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_ghost_6-spawns"
@@ -1309,6 +1361,14 @@ sources = ["c-rand_ghost_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_7-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_7"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_ghost_7-spawns"
 section = "spawns"
 claim = "no spawn of rand_ghost_7 in maps/n*.jm2 (placed by script or not at all)"
@@ -1321,6 +1381,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_ghost_8"]
 status = "settled"
+
+[[facts]]
+id = "rand_ghost_8-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_8"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_ghost_8-spawns"
@@ -1337,6 +1405,14 @@ sources = ["c-rand_ghost_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_9-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_ghost_9"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_ghost_9-spawns"
 section = "spawns"
 claim = "no spawn of rand_ghost_9 in maps/n*.jm2 (placed by script or not at all)"
@@ -1349,6 +1425,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_ghost_10"]
 status = "settled"
+
+[[facts]]
+id = "rand_ghost_10-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-rand_ghost_10"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_ghost_10-spawns"
@@ -1365,6 +1449,14 @@ sources = ["c-rand_runt_weak_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_1-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_1-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_1 in maps/n*.jm2 (placed by script or not at all)"
@@ -1377,6 +1469,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_1"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_1-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_1-spawns"
@@ -1393,6 +1493,14 @@ sources = ["c-rand_runt_weak_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_2-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_2-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_2 in maps/n*.jm2 (placed by script or not at all)"
@@ -1405,6 +1513,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_2"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_2-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_2-spawns"
@@ -1421,6 +1537,14 @@ sources = ["c-rand_runt_weak_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_3-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_3-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_3 in maps/n*.jm2 (placed by script or not at all)"
@@ -1433,6 +1557,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_3"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_3-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_3-spawns"
@@ -1449,6 +1581,14 @@ sources = ["c-rand_runt_weak_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_4-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_4"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_4-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_4 in maps/n*.jm2 (placed by script or not at all)"
@@ -1461,6 +1601,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_4"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_4-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_4"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_4-spawns"
@@ -1477,6 +1625,14 @@ sources = ["c-rand_runt_weak_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_5-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_5"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_5-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_5 in maps/n*.jm2 (placed by script or not at all)"
@@ -1489,6 +1645,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_5"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_5-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_5"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_5-spawns"
@@ -1505,6 +1669,14 @@ sources = ["c-rand_runt_weak_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_6-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_6"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_6-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_6 in maps/n*.jm2 (placed by script or not at all)"
@@ -1517,6 +1689,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_6"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_6-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_6"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_6-spawns"
@@ -1533,6 +1713,14 @@ sources = ["c-rand_runt_weak_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_7-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_7"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_7-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_7 in maps/n*.jm2 (placed by script or not at all)"
@@ -1545,6 +1733,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_7"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_7-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_7"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_7-spawns"
@@ -1561,6 +1757,14 @@ sources = ["c-rand_runt_weak_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_8-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_8"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_8-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_8 in maps/n*.jm2 (placed by script or not at all)"
@@ -1573,6 +1777,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_8"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_8-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_8"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_8-spawns"
@@ -1589,6 +1801,14 @@ sources = ["c-rand_runt_weak_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_9-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_9"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_9-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_9 in maps/n*.jm2 (placed by script or not at all)"
@@ -1601,6 +1821,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_9"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_9-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_9"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_9-spawns"
@@ -1617,6 +1845,14 @@ sources = ["c-rand_runt_weak_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_10-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_weak_10"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rand_runt_weak_10-spawns"
 section = "spawns"
 claim = "no spawn of rand_runt_weak_10 in maps/n*.jm2 (placed by script or not at all)"
@@ -1629,6 +1865,14 @@ section = "identity"
 claim = "name 'Ghost'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_runt_strong_10"]
 status = "settled"
+
+[[facts]]
+id = "rand_runt_strong_10-anims"
+section = "animations"
+claim = "bas bas_73"
+sources = ["c-rand_runt_strong_10"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_runt_strong_10-spawns"

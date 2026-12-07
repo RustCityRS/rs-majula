@@ -188,6 +188,14 @@ sources = ["c-pog_mutated_tortoise_invulnerable"]
 status = "settled"
 
 [[facts]]
+id = "pog_mutated_tortoise_invulnerable-anims"
+section = "animations"
+claim = "bas bas_1227"
+sources = ["c-pog_mutated_tortoise_invulnerable"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "pog_mutated_tortoise_invulnerable-spawns"
 section = "spawns"
 claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 2039,4178; L1 1936,4167; L1 1936,4174; L1 1996,4169; L1 1996,4176; L1 2000,4198; L1 2002,4188; L1 2006,4259; L1 2011,4188; L1 2011,4254; L1 2015,4199; L1 2017,4168; L1 2018,4216; L1 2021,4165; L1 2026,4189; L1 2031,4198"
@@ -200,6 +208,14 @@ section = "identity"
 claim = "name 'Warped tortoise'; ops: 2=Attack; size 3"
 sources = ["c-pog_mutated_tortoise_vulnerable"]
 status = "settled"
+
+[[facts]]
+id = "pog_mutated_tortoise_vulnerable-anims"
+section = "animations"
+claim = "bas bas_1227"
+sources = ["c-pog_mutated_tortoise_vulnerable"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "pog_mutated_tortoise_vulnerable-spawns"

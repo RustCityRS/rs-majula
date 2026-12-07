@@ -175,6 +175,14 @@ sources = ["c-tol_unicow"]
 status = "settled"
 
 [[facts]]
+id = "tol_unicow-anims"
+section = "animations"
+claim = "bas bas_66"
+sources = ["c-tol_unicow"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1338 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "tol_unicow-spawns"
 section = "spawns"
 claim = "no spawn of tol_unicow in maps/n*.jm2 (placed by script or not at all)"

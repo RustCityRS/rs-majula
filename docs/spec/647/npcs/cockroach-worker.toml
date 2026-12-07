@@ -183,6 +183,14 @@ sources = ["c-sops_cockroach_medium"]
 status = "settled"
 
 [[facts]]
+id = "sops_cockroach_medium-anims"
+section = "animations"
+claim = "bas bas_548"
+sources = ["c-sops_cockroach_medium"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1955; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1955; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1955 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "sops_cockroach_medium-spawns"
 section = "spawns"
 claim = "32 spawn(s) in maps/n*.jm2 (level x,z): L1 3143,4246; L1 3144,4259; L1 3144,4264; L1 3144,4270; L1 3145,4275; L1 3150,4271; L1 3151,4230; L1 3151,4245; L1 3151,4257; L1 3152,4265; L1 3154,4236; L1 3154,4251; L1 3159,4264; L1 3160,4259; L1 3162,4246; L2 3173,4234; L2 3176,4240; L2 3189,4231; L3 3137,4247; L3 3138,4271; L3 3141,4265; L3 3142,4241; L3 3144,4253; L3 3145,4233; L3 3146,4259; L3 3152,4225; L3 3159,4253; L3 3159,4261; L3 3160,4232; L3 3163,4241; L3 3165,4271; L3 3167,4249"

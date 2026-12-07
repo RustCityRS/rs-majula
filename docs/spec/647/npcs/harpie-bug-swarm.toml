@@ -175,6 +175,14 @@ sources = ["c-slayer_harpiebugswarm"]
 status = "settled"
 
 [[facts]]
+id = "slayer_harpiebugswarm-anims"
+section = "animations"
+claim = "bas bas_638"
+sources = ["c-slayer_harpiebugswarm"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 813; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 813; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 813 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slayer_harpiebugswarm-spawns"
 section = "spawns"
 claim = "13 spawn(s) in maps/n*.jm2 (level x,z): L0 2854,3106; L0 2859,3106; L0 2863,3109; L0 2863,3115; L0 2867,3105; L0 2870,3112; L0 2872,3117; L0 2873,3108; L0 2878,3114; L0 2880,3112; L0 2882,3115; L0 2886,3116; L0 2889,3113"

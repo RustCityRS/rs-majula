@@ -169,6 +169,14 @@ sources = ["c-smki_boss_banshee"]
 status = "settled"
 
 [[facts]]
+id = "smki_boss_banshee-anims"
+section = "animations"
+claim = "bas bas_34"
+sources = ["c-smki_boss_banshee"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2099; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2099; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2099 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "smki_boss_banshee-spawns"
 section = "spawns"
 claim = "no spawn of smki_boss_banshee in maps/n*.jm2 (placed by script or not at all)"
@@ -181,6 +189,14 @@ section = "identity"
 claim = "name 'Banshee mistress'; ops: 2=Attack; size 2"
 sources = ["c-smki_boss_banshee_passive"]
 status = "settled"
+
+[[facts]]
+id = "smki_boss_banshee_passive-anims"
+section = "animations"
+claim = "bas bas_34"
+sources = ["c-smki_boss_banshee_passive"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2099; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2099; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2099 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "smki_boss_banshee_passive-spawns"

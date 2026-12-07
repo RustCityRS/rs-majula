@@ -242,6 +242,7 @@ section = "animations"
 claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
 sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 status = "settled"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-spawns"
@@ -258,6 +259,14 @@ sources = ["c-qip_watchtower_ogre_shaman_01_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_01_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_01_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_01_normal-spawns"
 section = "spawns"
 claim = "no spawn of qip_watchtower_ogre_shaman_01_normal in maps/n*.jm2 (placed by script or not at all)"
@@ -270,6 +279,14 @@ section = "identity"
 claim = "name 'Ogre shaman'; ops: 1=Talk-to, 2=Attack; size 2"
 sources = ["c-qip_watchtower_ogre_shaman_02_normal"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_02_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_02_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_02_normal-spawns"
@@ -286,6 +303,14 @@ sources = ["c-qip_watchtower_ogre_shaman_03_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_03_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_03_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_03_normal-spawns"
 section = "spawns"
 claim = "no spawn of qip_watchtower_ogre_shaman_03_normal in maps/n*.jm2 (placed by script or not at all)"
@@ -298,6 +323,14 @@ section = "identity"
 claim = "name 'Ogre shaman'; ops: 1=Talk-to, 2=Attack; size 2"
 sources = ["c-qip_watchtower_ogre_shaman_04_normal"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_04_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_04_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_04_normal-spawns"
@@ -314,6 +347,14 @@ sources = ["c-qip_watchtower_ogre_shaman_05_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_05_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_05_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_05_normal-spawns"
 section = "spawns"
 claim = "no spawn of qip_watchtower_ogre_shaman_05_normal in maps/n*.jm2 (placed by script or not at all)"
@@ -326,6 +367,14 @@ section = "identity"
 claim = "name 'Ogre shaman'; ops: 1=Talk-to, 2=Attack; size 2"
 sources = ["c-qip_watchtower_ogre_shaman_06_normal"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_06_normal-anims"
+section = "animations"
+claim = "bas bas_1474"
+sources = ["c-qip_watchtower_ogre_shaman_06_normal"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_06_normal-spawns"

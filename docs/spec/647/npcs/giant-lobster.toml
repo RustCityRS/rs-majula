@@ -205,6 +205,14 @@ sources = ["c-giant_lobster"]
 status = "settled"
 
 [[facts]]
+id = "giant_lobster-anims"
+section = "animations"
+claim = "bas bas_278"
+sources = ["c-giant_lobster"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "giant_lobster-spawns"
 section = "spawns"
 claim = "no spawn of giant_lobster in maps/n*.jm2 (placed by script or not at all)"
@@ -219,6 +227,14 @@ sources = ["c-slug2_giant_lobster"]
 status = "settled"
 
 [[facts]]
+id = "slug2_giant_lobster-anims"
+section = "animations"
+claim = "bas bas_278"
+sources = ["c-slug2_giant_lobster"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slug2_giant_lobster-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2312,5086; L0 2314,5068; L0 2327,5065; L0 2327,5093; L0 2334,5086; L0 2340,5076; L0 2340,5108"
@@ -231,6 +247,14 @@ section = "identity"
 claim = "name 'Giant lobster'; examine 'An extremely vicious lobster.'; ops: 2=Attack; size 2"
 sources = ["c-rocko_giant_lobster"]
 status = "settled"
+
+[[facts]]
+id = "rocko_giant_lobster-anims"
+section = "animations"
+claim = "bas bas_1130"
+sources = ["c-rocko_giant_lobster"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rocko_giant_lobster-spawns"

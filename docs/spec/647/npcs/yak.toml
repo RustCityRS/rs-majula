@@ -190,6 +190,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "yak-anims"
+section = "animations"
+claim = "bas bas_11"
+sources = ["c-yak"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1338 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "yak-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2318,3794; L0 2321,3793; L0 2321,3797; L0 2322,3789; L0 2325,3791; L0 2325,3796"

@@ -174,6 +174,14 @@ sources = ["c-mm_monkey_archer"]
 status = "settled"
 
 [[facts]]
+id = "mm_monkey_archer-anims"
+section = "animations"
+claim = "bas bas_177"
+sources = ["c-mm_monkey_archer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_monkey_archer-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L1 2768,2794; L1 2774,2799; L2 2774,2768; L2 2774,2777; L2 2780,2791; L2 2787,2793"
@@ -188,6 +196,14 @@ sources = ["c-mm_ravine_archer"]
 status = "settled"
 
 [[facts]]
+id = "mm_ravine_archer-anims"
+section = "animations"
+claim = "bas bas_177"
+sources = ["c-mm_ravine_archer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_ravine_archer-spawns"
 section = "spawns"
 claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 2713,2753; L0 2713,2755; L0 2713,2757; L0 2713,2759; L0 2713,2761; L0 2715,2763; L0 2727,2763; L0 2729,2753; L0 2729,2755; L0 2729,2757; L0 2729,2759; L0 2729,2761"
@@ -200,6 +216,14 @@ section = "identity"
 claim = "name 'Monkey Archer'; examine 'A bow wielding ninja monkey.'; ops: 2=Attack; size 1; wander 0"
 sources = ["c-mm_posted_archer"]
 status = "settled"
+
+[[facts]]
+id = "mm_posted_archer-anims"
+section = "animations"
+claim = "bas bas_177"
+sources = ["c-mm_posted_archer"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "mm_posted_archer-spawns"

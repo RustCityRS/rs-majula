@@ -230,6 +230,14 @@ sources = ["c-mm_jungle_snake"]
 status = "settled"
 
 [[facts]]
+id = "mm_jungle_snake-anims"
+section = "animations"
+claim = "bas bas_727"
+sources = ["c-mm_jungle_snake"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 340; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 340; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 340 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_jungle_snake-spawns"
 section = "spawns"
 claim = "22 spawn(s) in maps/n*.jm2 (level x,z): L0 2701,2762; L0 2702,2780; L0 2703,2769; L0 2715,2782; L0 2716,2719; L0 2724,2787; L0 2726,2712; L0 2727,2791; L0 2731,2724; L0 2740,2721; L0 2742,2707; L0 2755,2708; L0 2766,2715; L0 2774,2702; L0 2784,2714; L0 2789,2758; L0 2809,2754; L0 2911,2718; L0 2913,2726; L0 2921,2713; L0 2921,2727; L0 2927,2719"

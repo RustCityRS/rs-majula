@@ -70,6 +70,14 @@ sources = ["c-dwarf_rock_avatar_mage"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_rock_avatar_mage-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_mage"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dwarf_rock_avatar_mage-spawns"
 section = "spawns"
 claim = "no spawn of dwarf_rock_avatar_mage in maps/n*.jm2 (placed by script or not at all)"
@@ -84,6 +92,14 @@ sources = ["c-dwarf_rock_avatar_mage_green"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_rock_avatar_mage_green-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_mage_green"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dwarf_rock_avatar_mage_green-spawns"
 section = "spawns"
 claim = "no spawn of dwarf_rock_avatar_mage_green in maps/n*.jm2 (placed by script or not at all)"
@@ -96,6 +112,14 @@ section = "identity"
 claim = "name 'Arzinian Avatar of Magic'; examine 'It is the avatar of the Arzinian Being of Bordanzan, representing magic.'; ops: 2=Attack; size 1"
 sources = ["c-dwarf_rock_avatar_mage_yellow"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_rock_avatar_mage_yellow-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_mage_yellow"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dwarf_rock_avatar_mage_yellow-spawns"

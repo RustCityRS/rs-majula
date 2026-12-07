@@ -177,6 +177,14 @@ sources = ["c-contact_insectoid_mage"]
 status = "settled"
 
 [[facts]]
+id = "contact_insectoid_mage-anims"
+section = "animations"
+claim = "bas bas_245"
+sources = ["c-contact_insectoid_mage"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "contact_insectoid_mage-spawns"
 section = "spawns"
 claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 3273,9263; L0 3275,9226; L0 3276,9248; L0 3279,9222; L0 3282,9244; L0 3282,9273; L0 3286,9227; L0 3288,9265; L0 3296,9248; L0 3297,9232; L0 3298,9225; L0 3300,9241; L0 3301,9252; L0 3303,9235; L0 3309,9224; L0 3309,9265; L0 3316,9255; L0 3317,9240; L2 3276,9268; L2 3277,9252; L2 3277,9275; L2 3279,9234; L2 3289,9236; L2 3296,9256; L2 3301,9275; L2 3305,9256; L2 3308,9221; L2 3311,9226"
@@ -189,6 +197,14 @@ section = "identity"
 claim = "name 'Scarab mage'; examine 'Part scarab, part human.'; ops: 2=Attack; size 1"
 sources = ["c-contact_insectoid_mage_b"]
 status = "settled"
+
+[[facts]]
+id = "contact_insectoid_mage_b-anims"
+section = "animations"
+claim = "bas bas_245"
+sources = ["c-contact_insectoid_mage_b"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "contact_insectoid_mage_b-spawns"

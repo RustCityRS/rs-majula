@@ -175,6 +175,14 @@ sources = ["c-nom_spectral_worshipper"]
 status = "settled"
 
 [[facts]]
+id = "nom_spectral_worshipper-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-nom_spectral_worshipper"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "nom_spectral_worshipper-spawns"
 section = "spawns"
 claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 3270,5938; L0 3273,5910; L0 3273,5919; L0 3275,5929; L0 3278,5902; L0 3283,5890; L0 3286,5940; L0 3295,5901; L0 3295,5944; L0 3305,5940; L0 3307,5890; L0 3312,5902; L0 3315,5929; L0 3317,5911; L0 3317,5919; L0 3321,5937"

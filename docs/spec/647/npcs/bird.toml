@@ -65,6 +65,14 @@ sources = ["c-mm_jungle_bird_green"]
 status = "settled"
 
 [[facts]]
+id = "mm_jungle_bird_green-anims"
+section = "animations"
+claim = "bas bas_85"
+sources = ["c-mm_jungle_bird_green"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_jungle_bird_green-spawns"
 section = "spawns"
 claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 2380,4839; L0 2392,4856; L0 2409,4853; L0 2718,2726; L0 2741,2712; L0 2760,2711; L0 2773,2704; L0 2783,2709"
@@ -77,6 +85,14 @@ section = "identity"
 claim = "name 'Bird'; examine 'It's a brightly coloured bird of the jungle. It flies very quickly.'; ops: 2=Attack; size 1; wander 64"
 sources = ["c-mm_jungle_bird_blue"]
 status = "settled"
+
+[[facts]]
+id = "mm_jungle_bird_blue-anims"
+section = "animations"
+claim = "bas bas_83"
+sources = ["c-mm_jungle_bird_blue"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1538 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "mm_jungle_bird_blue-spawns"

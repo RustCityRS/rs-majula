@@ -175,6 +175,14 @@ sources = ["c-evq_guardian"]
 status = "settled"
 
 [[facts]]
+id = "evq_guardian-anims"
+section = "animations"
+claim = "bas bas_196"
+sources = ["c-evq_guardian"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "evq_guardian-spawns"
 section = "spawns"
 claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 4422,5742; L0 4426,5713; L0 4431,5722; L0 4433,5734; L0 4434,5745; L0 4441,5716; L0 4449,5731; L0 4451,5704; L0 4451,5743; L0 4466,5710; L0 4468,5728; L0 4470,5744"

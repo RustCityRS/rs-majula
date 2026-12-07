@@ -204,6 +204,14 @@ sources = ["c-spiritual_ranger_6230"]
 status = "settled"
 
 [[facts]]
+id = "spiritual_ranger_6230-anims"
+section = "animations"
+claim = "bas bas_539"
+sources = ["c-spiritual_ranger_6230"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1590; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1590; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1590 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "spiritual_ranger_6230-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L2 2845,5260; L2 2848,5274"
@@ -230,6 +238,14 @@ section = "identity"
 claim = "name 'Spiritual ranger'; examine 'The spirit of a ranger, serving Bandos beyond death.'; ops: 2=Attack; size 1"
 sources = ["c-spiritual_ranger_6276"]
 status = "settled"
+
+[[facts]]
+id = "spiritual_ranger_6276-anims"
+section = "animations"
+claim = "bas bas_104"
+sources = ["c-spiritual_ranger_6276"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1003; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1003; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1003 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "spiritual_ranger_6276-spawns"

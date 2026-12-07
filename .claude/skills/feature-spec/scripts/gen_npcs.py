@@ -375,7 +375,7 @@ def load_skel():
     import subprocess
     import tempfile
     rows = collections.defaultdict(list)
-    tool = pathlib.Path.home() / "src/rs-majula-refs/tools/skeleton-match/skelmatch.py"
+    tool = pathlib.Path(__file__).with_name("skelmatch.py")
     if not tool.exists():
         return rows
     with tempfile.TemporaryDirectory() as d:
@@ -659,12 +659,15 @@ def main():
             an = [f"{pn} {pr[pn]}" for pn in ANIM_PARAMS + SOUND_PARAMS if pn in pr]
             if b.get("bas"):
                 an.insert(0, f"bas {b.get('bas')}")
-            if len(an) > 1 or (an and not an[0].startswith("bas ")):
+            bugs = skel.get(k)
+            if len(an) > 1 or (an and not an[0].startswith("bas ")) or bugs:
                 note = None
-                bugs = skel.get(k)
                 if bugs:
-                    note = "IMPL BUG: " + "; ".join(f"{r['param']} {r['seq']} is on skeleton base {r['seq_base']}, the npc model is base {r['model_base']}" for r in bugs) + " (skelmatch.py)"
-                w.fact(f"{k}-anims", "animations", "; ".join(an), [cs], "settled", note=note)
+                    note = "IMPL BUG: " + "; ".join(
+                        (f"no {r['param'].split()[0]} param, so the scripts play the default {r['seq']}, which is on skeleton base {r['seq_base']}"
+                         if r["param"].endswith("(default)") else f"{r['param']} {r['seq']} is on skeleton base {r['seq_base']}")
+                        + f"; the npc model is base {r['model_base']}" for r in bugs) + " (skelmatch.py, spec rule 2)"
+                w.fact(f"{k}-anims", "animations", "; ".join(an) or "no animation params", [cs], "settled", note=note)
                 add(300 + len("; ".join(an)))
 
             # spawns

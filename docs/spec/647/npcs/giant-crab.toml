@@ -284,6 +284,14 @@ sources = ["c-rocko_giant_crab"]
 status = "settled"
 
 [[facts]]
+id = "rocko_giant_crab-anims"
+section = "animations"
+claim = "bas bas_202"
+sources = ["c-rocko_giant_crab"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 559; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 559; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 559 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rocko_giant_crab-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3801,9956; L0 3803,9950; L0 3803,9953; L0 3804,9950; L0 3811,9954; L1 3807,9953; L1 3811,9953"

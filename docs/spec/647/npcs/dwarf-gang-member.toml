@@ -193,6 +193,14 @@ sources = ["c-favour_gangster_dwarf"]
 status = "settled"
 
 [[facts]]
+id = "favour_gangster_dwarf-anims"
+section = "animations"
+claim = "bas bas_2"
+sources = ["c-favour_gangster_dwarf"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "favour_gangster_dwarf-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2966,9813"
@@ -207,6 +215,14 @@ sources = ["c-favour_gangster_dwarf_2"]
 status = "settled"
 
 [[facts]]
+id = "favour_gangster_dwarf_2-anims"
+section = "animations"
+claim = "bas bas_2"
+sources = ["c-favour_gangster_dwarf_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "favour_gangster_dwarf_2-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2967,9813"
@@ -219,6 +235,14 @@ section = "identity"
 claim = "name 'Dwarf gang member'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-favour_gangster_dwarf_3"]
 status = "settled"
+
+[[facts]]
+id = "favour_gangster_dwarf_3-anims"
+section = "animations"
+claim = "bas bas_2"
+sources = ["c-favour_gangster_dwarf_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "favour_gangster_dwarf_3-spawns"

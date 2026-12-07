@@ -189,6 +189,7 @@ section = "animations"
 claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
 sources = ["c-duckling"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "duckling-spawns"

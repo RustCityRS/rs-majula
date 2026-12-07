@@ -177,6 +177,14 @@ sources = ["c-lrc_rock_creature_melee"]
 status = "settled"
 
 [[facts]]
+id = "lrc_rock_creature_melee-anims"
+section = "animations"
+claim = "bas bas_1606"
+sources = ["c-lrc_rock_creature_melee"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2614; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2614; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2614 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "lrc_rock_creature_melee-spawns"
 section = "spawns"
 claim = "27 spawn(s) in maps/n*.jm2 (level x,z): L0 3610,5111; L0 3613,5103; L0 3613,5121; L0 3615,5131; L0 3623,5122; L0 3628,5127; L0 3630,5103; L0 3635,5093; L0 3637,5106; L0 3637,5111; L0 3638,5148; L0 3640,5100; L0 3642,5143; L0 3645,5094; L0 3652,5136; L0 3658,5100; L0 3660,5087; L0 3662,5126; L0 3669,5082; L0 3671,5111; L0 3671,5129; L0 3671,5151; L0 3677,5154; L0 3679,5105; L0 3680,5142; L0 3681,5097; L0 3688,5141"

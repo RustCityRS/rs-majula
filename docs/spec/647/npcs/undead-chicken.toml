@@ -175,6 +175,14 @@ sources = ["c-ahoy_undead_chicken"]
 status = "settled"
 
 [[facts]]
+id = "ahoy_undead_chicken-anims"
+section = "animations"
+claim = "bas bas_62"
+sources = ["c-ahoy_undead_chicken"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1255; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1255; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1255 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "ahoy_undead_chicken-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3627,3531; L0 3629,3530; L0 3631,3529; L0 3631,3531; L0 3632,3526; L0 3633,3525"

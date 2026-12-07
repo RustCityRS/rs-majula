@@ -181,6 +181,14 @@ sources = ["c-pit_iron_dragon"]
 status = "settled"
 
 [[facts]]
+id = "pit_iron_dragon-anims"
+section = "animations"
+claim = "bas bas_1851"
+sources = ["c-pit_iron_dragon"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2928; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2928; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2928 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "pit_iron_dragon-spawns"
 section = "spawns"
 claim = "no spawn of pit_iron_dragon in maps/n*.jm2 (placed by script or not at all)"
@@ -193,6 +201,14 @@ section = "identity"
 claim = "name 'Pit iron dragon'; ops: 2=Attack; size 4"
 sources = ["c-love_dungeon_dragon"]
 status = "settled"
+
+[[facts]]
+id = "love_dungeon_dragon-anims"
+section = "animations"
+claim = "bas bas_1851"
+sources = ["c-love_dungeon_dragon"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2928; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2928; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2928 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "love_dungeon_dragon-spawns"

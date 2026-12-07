@@ -164,6 +164,14 @@ sources = ["c-shadow_dog_wild"]
 status = "settled"
 
 [[facts]]
+id = "shadow_dog_wild-anims"
+section = "animations"
+claim = "bas bas_98"
+sources = ["c-shadow_dog_wild"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "shadow_dog_wild-spawns"
 section = "spawns"
 claim = "50 spawn(s) in maps/n*.jm2 (level x,z): L0 2694,5067; L0 2717,5081; L0 2718,5108; L0 2721,5104; L0 2726,5091; L0 2731,5060; L0 2732,5073; L0 2740,5083; L0 2742,5103; L0 2747,5094; L0 3283,5510; L0 3286,5527; L0 3287,5513; L0 3287,5524; L0 3288,5511; L0 3289,5514; L0 3290,5530; L0 3292,5530; L0 3293,5523; L0 3295,5517; L0 3297,5521; L0 3298,5517; L0 3300,5509; L0 3300,5517; L0 3302,5510; L0 3302,5526; L0 3303,5534; L0 3305,5508; L0 3308,5525; L0 3308,5544; L0 3309,5521; L0 3309,5534; L0 3309,5541; L0 3310,5510; L0 3313,5519; L0 3313,5525; L0 3313,5528; L0 3315,5510; L0 3315,5521; L0 3318,5514; L0 3318,5540; L0 3318,5548; L0 3321,5508; L0 3321,5518; L0 3321,5535; L0 3322,5532; L0 3322,5536; L0 3322,5552; L0 3324,5510; L0 3324,5516"

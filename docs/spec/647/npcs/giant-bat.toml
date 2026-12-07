@@ -311,6 +311,7 @@ section = "animations"
 claim = "bas bas_707; attack_anim bat_attack; defend_anim bat_parry; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
 sources = ["c-olaf2_giant_bat"]
 status = "settled"
+note = "IMPL BUG: death_anim bat_rework_death is on skeleton base 1153; the npc model is base 160 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "olaf2_giant_bat-spawns"

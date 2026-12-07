@@ -187,6 +187,14 @@ sources = ["c-slayer_nechryael_spawn"]
 status = "settled"
 
 [[facts]]
+id = "slayer_nechryael_spawn-anims"
+section = "animations"
+claim = "bas bas_627"
+sources = ["c-slayer_nechryael_spawn"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2096; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2096; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2096 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slayer_nechryael_spawn-spawns"
 section = "spawns"
 claim = "no spawn of slayer_nechryael_spawn in maps/n*.jm2 (placed by script or not at all)"
@@ -199,6 +207,14 @@ section = "identity"
 claim = "name 'Death spawn'; ops: 2=Attack, 3=Mark; size 1"
 sources = ["c-rand_death_spawn"]
 status = "settled"
+
+[[facts]]
+id = "rand_death_spawn-anims"
+section = "animations"
+claim = "bas bas_627"
+sources = ["c-rand_death_spawn"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2096; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2096; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2096 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rand_death_spawn-spawns"

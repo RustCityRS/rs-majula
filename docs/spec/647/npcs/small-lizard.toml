@@ -180,6 +180,14 @@ sources = ["c-slayer_lizard_small1_green"]
 status = "settled"
 
 [[facts]]
+id = "slayer_lizard_small1_green-anims"
+section = "animations"
+claim = "bas bas_641"
+sources = ["c-slayer_lizard_small1_green"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slayer_lizard_small1_green-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3384,3013; L0 3387,3014; L0 3441,3059; L0 3443,3033; L0 3443,3059"
@@ -192,6 +200,14 @@ section = "identity"
 claim = "name 'Small Lizard'; ops: 2=Attack; size 1"
 sources = ["c-slayer_lizard_small2_sandy"]
 status = "settled"
+
+[[facts]]
+id = "slayer_lizard_small2_sandy-anims"
+section = "animations"
+claim = "bas bas_641"
+sources = ["c-slayer_lizard_small2_sandy"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "slayer_lizard_small2_sandy-spawns"

@@ -180,6 +180,14 @@ sources = ["c-crocodile"]
 status = "settled"
 
 [[facts]]
+id = "crocodile-anims"
+section = "animations"
+claim = "bas bas_247"
+sources = ["c-crocodile"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "crocodile-spawns"
 section = "spawns"
 claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 3251,2837; L0 3252,2831; L0 3253,2843; L0 3253,2885; L0 3254,2870; L0 3255,2851; L0 3255,2859; L0 3257,2892; L0 3276,2828; L0 3276,2835; L0 3276,2870; L0 3276,2876; L0 3279,2839; L0 3279,2881; L0 3280,2824; L0 3284,2837; L0 3284,2866; L0 3284,2884; L0 3292,2845; L0 3296,2920; L0 3300,2922; L0 3300,2930; L0 3301,2899; L0 3305,2926; L0 3308,2898; L0 3311,2929; L0 3322,2905; L0 3325,2904"
@@ -192,6 +200,14 @@ section = "identity"
 claim = "name 'Crocodile'; ops: 2=Attack; size 2"
 sources = ["c-crocodile_6779"]
 status = "settled"
+
+[[facts]]
+id = "crocodile_6779-anims"
+section = "animations"
+claim = "bas bas_247"
+sources = ["c-crocodile_6779"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "crocodile_6779-spawns"

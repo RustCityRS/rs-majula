@@ -229,6 +229,7 @@ section = "animations"
 claim = "bas bas_1403; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
 sources = ["c-king_dragon"]
 status = "settled"
+note = "IMPL BUG: attack_anim dragon_attack is on skeleton base 290; the npc model is base 1080; defend_anim dragon_block is on skeleton base 290; the npc model is base 1080; death_anim dragon_death is on skeleton base 290; the npc model is base 1080 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "king_dragon-spawns"

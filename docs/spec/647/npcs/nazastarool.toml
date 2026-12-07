@@ -308,6 +308,7 @@ section = "animations"
 claim = "bas bas_74; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
 sources = ["c-zq_mainzombie3"]
 status = "settled"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1289; defend_anim ghost_block is on skeleton base 301; the npc model is base 1289; death_anim ghost_death is on skeleton base 301; the npc model is base 1289 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "zq_mainzombie3-spawns"

@@ -177,6 +177,14 @@ sources = ["c-swamp_wallbeast_combat"]
 status = "settled"
 
 [[facts]]
+id = "swamp_wallbeast_combat-anims"
+section = "animations"
+claim = "bas bas_654"
+sources = ["c-swamp_wallbeast_combat"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 37; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 37; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 37 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "swamp_wallbeast_combat-spawns"
 section = "spawns"
 claim = "no spawn of swamp_wallbeast_combat in maps/n*.jm2 (placed by script or not at all)"

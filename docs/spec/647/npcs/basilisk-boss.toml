@@ -177,6 +177,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "basilisk_boss-anims"
+section = "animations"
+claim = "bas bas_298"
+sources = ["c-basilisk_boss"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "basilisk_boss-spawns"
 section = "spawns"
 claim = "no spawn of basilisk_boss in maps/n*.jm2 (placed by script or not at all)"

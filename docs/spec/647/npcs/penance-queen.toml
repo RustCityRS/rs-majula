@@ -166,6 +166,14 @@ sources = ["c-penance_queen"]
 status = "settled"
 
 [[facts]]
+id = "penance_queen-anims"
+section = "animations"
+claim = "bas bas_310"
+sources = ["c-penance_queen"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1265; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1265; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1265 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "penance_queen-spawns"
 section = "spawns"
 claim = "no spawn of penance_queen in maps/n*.jm2 (placed by script or not at all)"

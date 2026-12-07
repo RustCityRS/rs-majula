@@ -279,6 +279,14 @@ sources = ["c-battlefield_gnomeknight"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_gnomeknight-anims"
+section = "animations"
+claim = "bas bas_108"
+sources = ["c-battlefield_gnomeknight"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "battlefield_gnomeknight-spawns"
 section = "spawns"
 claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2529,3225; L0 2529,3227; L0 2531,3212; L0 2532,3225; L0 2532,3226; L0 2533,3212; L0 2534,3212; L0 2537,3212; L0 2538,3212"
@@ -291,6 +299,14 @@ section = "identity"
 claim = "name 'Gnome troop'; ops: 2=Attack; size 1"
 sources = ["c-battlefield_d_skingnomeknight"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_d_skingnomeknight-anims"
+section = "animations"
+claim = "bas bas_108"
+sources = ["c-battlefield_d_skingnomeknight"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "battlefield_d_skingnomeknight-spawns"

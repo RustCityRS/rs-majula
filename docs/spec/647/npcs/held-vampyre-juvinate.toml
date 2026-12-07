@@ -141,6 +141,14 @@ sources = ["c-held_vampyre_juvinate_4780"]
 status = "settled"
 
 [[facts]]
+id = "held_vampyre_juvinate_4780-anims"
+section = "animations"
+claim = "bas bas_1010"
+sources = ["c-held_vampyre_juvinate_4780"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "held_vampyre_juvinate_4780-spawns"
 section = "spawns"
 claim = "no spawn of held_vampyre_juvinate_4780 in maps/n*.jm2 (placed by script or not at all)"
@@ -153,6 +161,14 @@ section = "identity"
 claim = "name 'Held vampyre juvinate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-held_vampyre_juvinate_4781"]
 status = "settled"
+
+[[facts]]
+id = "held_vampyre_juvinate_4781-anims"
+section = "animations"
+claim = "bas bas_1010"
+sources = ["c-held_vampyre_juvinate_4781"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "held_vampyre_juvinate_4781-spawns"

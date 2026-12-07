@@ -171,6 +171,14 @@ sources = ["c-toktz_ket_dill"]
 status = "settled"
 
 [[facts]]
+id = "toktz_ket_dill-anims"
+section = "animations"
+claim = "bas bas_1230"
+sources = ["c-toktz_ket_dill"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2059; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2059; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2059 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "toktz_ket_dill-spawns"
 section = "spawns"
 claim = "no spawn of toktz_ket_dill in maps/n*.jm2 (placed by script or not at all)"
@@ -183,6 +191,14 @@ section = "identity"
 claim = "name 'TokTz-Ket-Dill'; ops: 2=Attack; size 3"
 sources = ["c-dillo_armadillo_cracked_armour"]
 status = "settled"
+
+[[facts]]
+id = "dillo_armadillo_cracked_armour-anims"
+section = "animations"
+claim = "bas bas_1230"
+sources = ["c-dillo_armadillo_cracked_armour"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2059; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2059; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2059 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dillo_armadillo_cracked_armour-spawns"

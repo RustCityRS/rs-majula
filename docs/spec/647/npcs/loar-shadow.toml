@@ -72,6 +72,7 @@ section = "animations"
 claim = "bas bas_880; attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
 sources = ["c-shadeshadow_level1"]
 status = "settled"
+note = "IMPL BUG: attack_anim shade_attack is on skeleton base 649; the npc model is base 651; defend_anim shade_block is on skeleton base 649; the npc model is base 651; death_anim shade_sink is on skeleton base 649; the npc model is base 651 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "shadeshadow_level1-spawns"

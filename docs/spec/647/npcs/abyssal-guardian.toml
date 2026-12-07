@@ -183,6 +183,14 @@ sources = ["c-abyssal_pyramid"]
 status = "settled"
 
 [[facts]]
+id = "abyssal_pyramid-anims"
+section = "animations"
+claim = "bas bas_458"
+sources = ["c-abyssal_pyramid"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 10; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 10; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 10 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "abyssal_pyramid-spawns"
 section = "spawns"
 claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L0 3014,4826; L0 3017,4847; L0 3020,4896; L0 3027,4808; L0 3027,4914; L0 3038,4906; L0 3040,4857; L0 3044,4884; L0 3050,4855; L0 3052,4898; L0 3056,4851; L0 3057,4817; L0 3057,4846; L0 3057,4908; L0 3058,4848; L0 3059,4812; L0 3060,4810; L0 3060,4819; L0 3060,4824; L0 3060,4836; L0 3061,4841; L0 3063,4823; L0 3064,4830; L0 3064,4840"

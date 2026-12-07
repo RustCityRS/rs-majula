@@ -191,6 +191,14 @@ sources = ["c-mourning_dark_beast"]
 status = "settled"
 
 [[facts]]
+id = "mourning_dark_beast-anims"
+section = "animations"
+claim = "bas bas_833"
+sources = ["c-mourning_dark_beast"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1503; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1503; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1503 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mourning_dark_beast-spawns"
 section = "spawns"
 claim = "25 spawn(s) in maps/n*.jm2 (level x,z): L0 1648,5288; L0 1651,5296; L0 1653,5290; L0 1655,5284; L0 1656,5296; L0 1657,5289; L0 1988,4659; L0 1988,4664; L0 1990,4651; L0 1992,4656; L0 1993,4632; L0 1994,4647; L0 1994,4660; L0 1995,4650; L0 1996,4664; L0 1999,4638; L0 2000,4645; L0 2020,4659; L0 2021,4664; L0 2023,4655; L0 2024,4661; L0 2028,4660; L0 2029,4664; L0 2032,4657; L0 2033,4662"

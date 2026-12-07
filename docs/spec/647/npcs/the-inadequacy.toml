@@ -166,6 +166,14 @@ sources = ["c-dream_inadequacy"]
 status = "settled"
 
 [[facts]]
+id = "dream_inadequacy-anims"
+section = "animations"
+claim = "bas bas_1191"
+sources = ["c-dream_inadequacy"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1442; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1442; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1442 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dream_inadequacy-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 1823,5149"

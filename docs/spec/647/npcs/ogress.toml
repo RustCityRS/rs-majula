@@ -188,6 +188,14 @@ sources = ["c-afr_ogress_warrior1"]
 status = "settled"
 
 [[facts]]
+id = "afr_ogress_warrior1-anims"
+section = "animations"
+claim = "bas bas_1154"
+sources = ["c-afr_ogress_warrior1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "afr_ogress_warrior1-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2446,2869; L0 2451,2828; L0 2467,2860; L0 2480,2892; L0 2484,2917; L0 2487,2844; L0 2499,2860"
@@ -200,6 +208,14 @@ section = "identity"
 claim = "name 'Ogress'; examine 'A large and contentious lady ogre.'; ops: 2=Attack; size 2"
 sources = ["c-afr_ogress_warrior2"]
 status = "settled"
+
+[[facts]]
+id = "afr_ogress_warrior2-anims"
+section = "animations"
+claim = "bas bas_1148"
+sources = ["c-afr_ogress_warrior2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "afr_ogress_warrior2-spawns"

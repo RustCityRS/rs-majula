@@ -186,6 +186,14 @@ sources = ["c-apmeken_ayuni"]
 status = "settled"
 
 [[facts]]
+id = "apmeken_ayuni-anims"
+section = "animations"
+claim = "bas bas_1924"
+sources = ["c-apmeken_ayuni"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3060; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3060; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3060 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "apmeken_ayuni-spawns"
 section = "spawns"
 claim = "no spawn of apmeken_ayuni in maps/n*.jm2 (placed by script or not at all)"

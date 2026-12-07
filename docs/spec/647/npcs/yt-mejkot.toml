@@ -169,6 +169,14 @@ sources = ["c-tzhaar_fightcave_swarm_4a"]
 status = "settled"
 
 [[facts]]
+id = "tzhaar_fightcave_swarm_4a-anims"
+section = "animations"
+claim = "bas bas_478"
+sources = ["c-tzhaar_fightcave_swarm_4a"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2041; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2041; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2041 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "tzhaar_fightcave_swarm_4a-spawns"
 section = "spawns"
 claim = "no spawn of tzhaar_fightcave_swarm_4a in maps/n*.jm2 (placed by script or not at all)"
@@ -181,6 +189,14 @@ section = "identity"
 claim = "name 'Yt-MejKot'; ops: 2=Attack; size 4"
 sources = ["c-tzhaar_fightcave_swarm_4b"]
 status = "settled"
+
+[[facts]]
+id = "tzhaar_fightcave_swarm_4b-anims"
+section = "animations"
+claim = "bas bas_478"
+sources = ["c-tzhaar_fightcave_swarm_4b"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2041; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2041; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2041 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_4b-spawns"

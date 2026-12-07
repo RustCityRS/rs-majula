@@ -77,6 +77,7 @@ section = "animations"
 claim = "bas bas_880; attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
 sources = ["c-shadeshadow_level4"]
 status = "settled"
+note = "IMPL BUG: attack_anim shade_attack is on skeleton base 649; the npc model is base 651; defend_anim shade_block is on skeleton base 649; the npc model is base 651; death_anim shade_sink is on skeleton base 649; the npc model is base 651 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "shadeshadow_level4-spawns"
@@ -91,6 +92,14 @@ section = "identity"
 claim = "name 'Asyn shadow'; ops: 2=Attack; size 1"
 sources = ["c-asyn_shadow_3616"]
 status = "settled"
+
+[[facts]]
+id = "asyn_shadow_3616-anims"
+section = "animations"
+claim = "bas bas_169"
+sources = ["c-asyn_shadow_3616"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 649 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "asyn_shadow_3616-spawns"

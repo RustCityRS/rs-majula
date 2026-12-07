@@ -193,6 +193,14 @@ sources = ["c-fenk_experiment_1"]
 status = "settled"
 
 [[facts]]
+id = "fenk_experiment_1-anims"
+section = "animations"
+claim = "bas bas_838"
+sources = ["c-fenk_experiment_1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 515; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 515; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 515 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "fenk_experiment_1-spawns"
 section = "spawns"
 claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3481,9943; L0 3493,9925; L0 3525,9932; L0 3529,9968; L0 3554,9928; L0 3554,9948"
@@ -207,6 +215,14 @@ sources = ["c-fenk_experiment_2"]
 status = "settled"
 
 [[facts]]
+id = "fenk_experiment_2-anims"
+section = "animations"
+claim = "bas bas_839"
+sources = ["c-fenk_experiment_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 181; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 181; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 181 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "fenk_experiment_2-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3474,9933; L0 3487,9935; L0 3539,9958; L0 3547,9933; L0 3565,9960"
@@ -219,6 +235,14 @@ section = "identity"
 claim = "name 'Experiment'; examine 'One of Fenkenstrain's failed experiments.'; ops: 2=Attack; size 1"
 sources = ["c-fenk_experiment_3"]
 status = "settled"
+
+[[facts]]
+id = "fenk_experiment_3-anims"
+section = "animations"
+claim = "bas bas_840"
+sources = ["c-fenk_experiment_3"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 182; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 182; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 182 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "fenk_experiment_3-spawns"

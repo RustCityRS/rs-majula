@@ -190,6 +190,7 @@ section = "animations"
 claim = "bas bas_1717; defend_anim seq_13787; death_anim seq_13785"
 sources = ["c-fris_trollf_lowxp"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "fris_trollf_lowxp-spawns"
@@ -211,6 +212,7 @@ section = "animations"
 claim = "bas bas_1787; defend_anim seq_13787; death_anim seq_13785"
 sources = ["c-fris_trollf"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "fris_trollf-spawns"
@@ -232,6 +234,7 @@ section = "animations"
 claim = "bas bas_1787; defend_anim seq_13787; death_anim seq_13785"
 sources = ["c-fris_trollf_pc"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "fris_trollf_pc-spawns"

@@ -187,6 +187,7 @@ section = "animations"
 claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound mace_stab; defend_sound blade3_mail; death_sound giant_death"
 sources = ["c-enclave_guard"]
 status = "settled"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "enclave_guard-spawns"

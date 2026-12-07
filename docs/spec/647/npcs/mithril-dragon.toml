@@ -197,6 +197,14 @@ sources = ["c-brut_mithril_dragon"]
 status = "settled"
 
 [[facts]]
+id = "brut_mithril_dragon-anims"
+section = "animations"
+claim = "bas bas_1851"
+sources = ["c-brut_mithril_dragon"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2928; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2928; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2928 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "brut_mithril_dragon-spawns"
 section = "spawns"
 claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1091,4528; L0 1093,4537; L0 1103,4530; L0 1103,4541; L1 1755,5326; L1 1762,5338; L1 1766,5331; L1 1767,5343; L1 1780,5339; L1 1781,5356; L1 1783,5328"

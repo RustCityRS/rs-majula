@@ -37,7 +37,7 @@ Fields: `element` (`obj:x`, `npc:x`, `loc:x`, `if:<interface>:<component>`), `ac
 ## 3. Data rules (`spec_rules.py`)
 Cache/code checks that catch what a PR test misses. Each failing element becomes an `IMPL GAP` or `IMPL BUG` fact in its spec. The first rules:
 1. Every weapon with an attack bonus has an attack animation (otherwise it punches: 119 on 2026-12-07).
-2. Every npc with combat stats has attack, block and death animations that belong to its skeleton.
+2. Every npc with combat stats has attack, block and death animations that belong to its skeleton. Done by `gen_npcs.py` with `skelmatch.py`: an npc that fights (hitpoints set, or an Attack op) and lacks an anim param plays the default seq, and that seq's skeleton base must match the model's.
 3. Every op shown in the cache has a handler (script or engine), or the default handler is the 2011 behaviour.
 4. Every shop inv has a shopkeeper whose op opens it.
 5. Every spell has its runes, level, xp, animation and graphic set.

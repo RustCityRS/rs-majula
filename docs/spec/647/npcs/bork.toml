@@ -190,6 +190,14 @@ sources = ["c-dsd_bork_cutscene_only"]
 status = "settled"
 
 [[facts]]
+id = "dsd_bork_cutscene_only-anims"
+section = "animations"
+claim = "bas bas_476"
+sources = ["c-dsd_bork_cutscene_only"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1941; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1941; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1941 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dsd_bork_cutscene_only-spawns"
 section = "spawns"
 claim = "no spawn of dsd_bork_cutscene_only in maps/n*.jm2 (placed by script or not at all)"
@@ -202,6 +210,14 @@ section = "identity"
 claim = "name 'Bork'; ops: 2=Attack; size 3"
 sources = ["c-dsd_bork"]
 status = "settled"
+
+[[facts]]
+id = "dsd_bork-anims"
+section = "animations"
+claim = "bas bas_476"
+sources = ["c-dsd_bork"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1941; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1941; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1941 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dsd_bork-spawns"

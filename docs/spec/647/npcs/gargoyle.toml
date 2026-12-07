@@ -221,6 +221,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "gargoyle-anims"
+section = "animations"
+claim = "bas bas_629"
+sources = ["c-gargoyle"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2092; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2092; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2092 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "gargoyle-spawns"
 section = "spawns"
 claim = "19 spawn(s) in maps/n*.jm2 (level x,z): L0 1606,5299; L0 1607,5293; L0 1608,5306; L0 1613,5301; L0 1614,5294; L0 1618,5303; L0 1620,5299; L0 3173,5476; L0 3178,5468; L0 3179,5479; L0 3182,5470; L2 3432,3540; L2 3435,3548; L2 3437,3537; L2 3439,3542; L2 3439,3548; L2 3443,3548; L2 3445,3541; L2 3446,3535"

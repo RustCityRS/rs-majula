@@ -213,6 +213,7 @@ section = "animations"
 claim = "bas bas_1222; defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
 sources = ["c-kalphite_lord"]
 status = "settled"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "kalphite_lord-spawns"
@@ -263,6 +264,7 @@ section = "animations"
 claim = "bas bas_1222; defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
 sources = ["c-kalphite_lord_chamber"]
 status = "settled"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "kalphite_lord_chamber-spawns"

@@ -218,6 +218,14 @@ sources = ["c-baby_red_dragon_3588"]
 status = "settled"
 
 [[facts]]
+id = "baby_red_dragon_3588-anims"
+section = "animations"
+claim = "bas bas_194"
+sources = ["c-baby_red_dragon_3588"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1080; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1080; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1080 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "baby_red_dragon_3588-spawns"
 section = "spawns"
 claim = "no spawn of baby_red_dragon_3588 in maps/n*.jm2 (placed by script or not at all)"

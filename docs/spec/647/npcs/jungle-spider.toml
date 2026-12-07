@@ -212,6 +212,7 @@ section = "animations"
 claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
 sources = ["c-jungle_spider"]
 status = "settled"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "jungle_spider-spawns"
@@ -226,6 +227,14 @@ section = "identity"
 claim = "name 'Jungle spider'; examine 'A very dangerous looking spider, with its fangs unsheathed.'; ops: 2=Attack; size 1; wander 5"
 sources = ["c-mm_jungle_spider"]
 status = "settled"
+
+[[facts]]
+id = "mm_jungle_spider-anims"
+section = "animations"
+claim = "bas bas_186"
+sources = ["c-mm_jungle_spider"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "mm_jungle_spider-spawns"
@@ -254,6 +263,7 @@ section = "animations"
 claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
 sources = ["c-tbwcu_jungle_spider"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "tbwcu_jungle_spider-spawns"
@@ -268,6 +278,14 @@ section = "identity"
 claim = "name 'Jungle spider'; ops: 2=Attack; size 1"
 sources = ["c-tbwcu_spider_appear"]
 status = "settled"
+
+[[facts]]
+id = "tbwcu_spider_appear-anims"
+section = "animations"
+claim = "bas bas_581"
+sources = ["c-tbwcu_spider_appear"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "tbwcu_spider_appear-spawns"
@@ -289,6 +307,7 @@ section = "animations"
 claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
 sources = ["c-roots_spider_01"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "roots_spider_01-spawns"
@@ -310,6 +329,7 @@ section = "animations"
 claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
 sources = ["c-roots_spider_02"]
 status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "roots_spider_02-spawns"

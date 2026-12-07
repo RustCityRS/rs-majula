@@ -221,6 +221,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "basilisk-anims"
+section = "animations"
+claim = "bas bas_621"
+sources = ["c-basilisk"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "basilisk-spawns"
 section = "spawns"
 claim = "20 spawn(s) in maps/n*.jm2 (level x,z): L0 2738,10008; L0 2740,10003; L0 2740,10014; L0 2742,10008; L0 2743,10018; L0 2745,10002; L0 2745,10006; L0 2746,10015; L0 3295,4293; L0 3299,4295; L0 3306,4296; L0 3306,4302; L0 3308,4307; L0 3310,4291; L0 3312,4330; L0 3314,4321; L0 3318,4305; L0 3319,4295; L0 3322,4292; L0 3324,4302"
@@ -233,6 +241,14 @@ section = "identity"
 claim = "name 'Basilisk'; examine 'The eyes of evil.'; ops: 2=Attack; size 2"
 sources = ["c-basilisk_1617"]
 status = "settled"
+
+[[facts]]
+id = "basilisk_1617-anims"
+section = "animations"
+claim = "bas bas_622"
+sources = ["c-basilisk_1617"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "basilisk_1617-spawns"

@@ -175,6 +175,14 @@ sources = ["c-zakl_n_gritch"]
 status = "settled"
 
 [[facts]]
+id = "zakl_n_gritch-anims"
+section = "animations"
+claim = "bas bas_75"
+sources = ["c-zakl_n_gritch"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1078; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1078; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1078 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "zakl_n_gritch-spawns"
 section = "spawns"
 claim = "no spawn of zakl_n_gritch in maps/n*.jm2 (placed by script or not at all)"

@@ -172,6 +172,14 @@ sources = ["c-brain_sawbones_1"]
 status = "settled"
 
 [[facts]]
+id = "brain_sawbones_1-anims"
+section = "animations"
+claim = "bas bas_992"
+sources = ["c-brain_sawbones_1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "brain_sawbones_1-spawns"
 section = "spawns"
 claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 3808,2845; L0 3812,2846; L0 3815,2844; L0 3819,2839; L0 3819,2851; L1 3819,2838; L1 3823,2836; L1 3823,2846"
@@ -184,6 +192,14 @@ section = "identity"
 claim = "name 'Sorebones'; ops: 2=Attack; size 1"
 sources = ["c-brain_sawbones_2"]
 status = "settled"
+
+[[facts]]
+id = "brain_sawbones_2-anims"
+section = "animations"
+claim = "bas bas_992"
+sources = ["c-brain_sawbones_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "brain_sawbones_2-spawns"

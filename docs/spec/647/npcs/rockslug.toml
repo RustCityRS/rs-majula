@@ -201,6 +201,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "rockslug-anims"
+section = "animations"
+claim = "bas bas_636"
+sources = ["c-rockslug"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 378; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 378; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 378 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rockslug-spawns"
 section = "spawns"
 claim = "13 spawn(s) in maps/n*.jm2 (level x,z): L0 2727,5223; L0 2729,5221; L0 2731,5222; L0 2793,10016; L0 2795,10017; L0 2798,10018; L0 2800,10020; L0 2801,10015; L0 2803,10017; L0 2804,10019; L0 3222,9571; L0 3225,9583; L0 3226,9577"
@@ -213,6 +221,14 @@ section = "identity"
 claim = "name 'Rockslug'; ops: 2=Attack; size 1"
 sources = ["c-rockslug_1632"]
 status = "settled"
+
+[[facts]]
+id = "rockslug_1632-anims"
+section = "animations"
+claim = "bas bas_637"
+sources = ["c-rockslug_1632"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 378; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 378; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 378 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "rockslug_1632-spawns"

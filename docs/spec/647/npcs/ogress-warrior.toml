@@ -180,6 +180,14 @@ sources = ["c-afr_ogress_warrior_fierce1"]
 status = "settled"
 
 [[facts]]
+id = "afr_ogress_warrior_fierce1-anims"
+section = "animations"
+claim = "bas bas_1154"
+sources = ["c-afr_ogress_warrior_fierce1"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "afr_ogress_warrior_fierce1-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2451,2849; L0 2463,2872; L0 2470,2853; L0 2477,2903; L0 2478,2907; L0 2487,2837; L0 2501,2851"
@@ -192,6 +200,14 @@ section = "identity"
 claim = "name 'Ogress warrior'; examine 'Irascible, belligerent and stupefyingly impolite.'; ops: 2=Attack; size 2"
 sources = ["c-afr_ogress_warrior_fierce2"]
 status = "settled"
+
+[[facts]]
+id = "afr_ogress_warrior_fierce2-anims"
+section = "animations"
+claim = "bas bas_1147"
+sources = ["c-afr_ogress_warrior_fierce2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "afr_ogress_warrior_fierce2-spawns"

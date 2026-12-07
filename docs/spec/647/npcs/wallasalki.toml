@@ -193,6 +193,14 @@ sources = ["c-dungeon_dagganoth_magic_monster"]
 status = "settled"
 
 [[facts]]
+id = "dungeon_dagganoth_magic_monster-anims"
+section = "animations"
+claim = "bas bas_225"
+sources = ["c-dungeon_dagganoth_magic_monster"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dungeon_dagganoth_magic_monster-spawns"
 section = "spawns"
 claim = "43 spawn(s) in maps/n*.jm2 (level x,z): L0 1891,4361; L0 1892,4373; L0 2496,10148; L0 2498,10146; L0 2500,10148; L0 2502,10143; L0 2503,10145; L0 2504,10143; L0 2504,10147; L0 2506,10150; L0 2508,10145; L0 2508,10149; L0 2509,10142; L0 2512,10144; L0 2512,10147; L0 2513,10142; L0 2514,10148; L0 2517,10144; L0 2517,10150; L0 2518,10141; L0 2520,10144; L0 2520,10148; L0 2522,10142; L0 2522,10149; L0 2523,10145; L0 2525,10147; L0 2526,10142; L0 2529,10144; L0 2530,10141; L0 2533,10142; L0 2536,10142; L1 1797,4376; L1 1799,4372; L1 1799,4382; L1 1802,4395; L1 1804,4372; L1 1805,4390; L1 1810,4392; L2 1802,4383; L3 1800,4409; L3 1802,4403; L3 1803,4405; L3 1806,4406"
@@ -207,6 +215,14 @@ sources = ["c-dungeon_dagganoth_magic_monster_deeper"]
 status = "settled"
 
 [[facts]]
+id = "dungeon_dagganoth_magic_monster_deeper-anims"
+section = "animations"
+claim = "bas bas_225"
+sources = ["c-dungeon_dagganoth_magic_monster_deeper"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dungeon_dagganoth_magic_monster_deeper-spawns"
 section = "spawns"
 claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 1882,4370; L0 1884,4386; L0 1891,4369; L0 1904,4374; L0 1908,4365; L1 1797,4377; L1 1799,4371; L1 1799,4376; L1 1801,4372; L1 1801,4391; L1 1803,4372; L1 1803,4393; L1 1804,4392; L1 1808,4393; L2 1796,4383; L3 1799,4403; L3 1801,4408; L3 1804,4403"
@@ -219,6 +235,14 @@ section = "identity"
 claim = "name 'Wallasalki'; ops: 2=Attack; size 1"
 sources = ["c-evq_dream_fight_magic"]
 status = "settled"
+
+[[facts]]
+id = "evq_dream_fight_magic-anims"
+section = "animations"
+claim = "bas bas_225"
+sources = ["c-evq_dream_fight_magic"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "evq_dream_fight_magic-spawns"

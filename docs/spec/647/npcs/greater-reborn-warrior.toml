@@ -192,6 +192,14 @@ sources = ["c-phoenix_greater_reborn_warrior"]
 status = "settled"
 
 [[facts]]
+id = "phoenix_greater_reborn_warrior-anims"
+section = "animations"
+claim = "bas bas_1039"
+sources = ["c-phoenix_greater_reborn_warrior"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2432; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2432; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2432 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "phoenix_greater_reborn_warrior-spawns"
 section = "spawns"
 claim = "no spawn of phoenix_greater_reborn_warrior in maps/n*.jm2 (placed by script or not at all)"
@@ -204,6 +212,14 @@ section = "identity"
 claim = "name 'Greater reborn warrior'; ops: 2=Attack; size 2"
 sources = ["c-phoenix_greater_reborn_warrior_block"]
 status = "settled"
+
+[[facts]]
+id = "phoenix_greater_reborn_warrior_block-anims"
+section = "animations"
+claim = "bas bas_1040"
+sources = ["c-phoenix_greater_reborn_warrior_block"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2432; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2432; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2432 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "phoenix_greater_reborn_warrior_block-spawns"

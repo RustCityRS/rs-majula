@@ -344,6 +344,14 @@ sources = ["c-vc_rat"]
 status = "settled"
 
 [[facts]]
+id = "vc_rat-anims"
+section = "animations"
+claim = "bas bas_1628"
+sources = ["c-vc_rat"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 326; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 326; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 326 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "vc_rat-spawns"
 section = "spawns"
 claim = "no spawn of vc_rat in maps/n*.jm2 (placed by script or not at all)"

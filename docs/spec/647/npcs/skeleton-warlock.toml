@@ -176,6 +176,7 @@ section = "animations"
 claim = "bas bas_1; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
 sources = ["c-skull_skeleton"]
 status = "settled"
+note = "IMPL BUG: attack_anim skeleton_attack is on skeleton base 1291; the npc model is base 0; defend_anim skeleton_update_defend is on skeleton base 1291; the npc model is base 0; death_anim skeleton_update_death is on skeleton base 1291; the npc model is base 0 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "skull_skeleton-spawns"

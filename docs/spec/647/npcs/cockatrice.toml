@@ -203,6 +203,14 @@ sources = ["c-slayer_cockatrice"]
 status = "settled"
 
 [[facts]]
+id = "slayer_cockatrice-anims"
+section = "animations"
+claim = "bas bas_18"
+sources = ["c-slayer_cockatrice"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1755; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1755; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1755 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "slayer_cockatrice-spawns"
 section = "spawns"
 claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2785,10035; L0 2786,10038; L0 2789,10032; L0 2791,10036; L0 2795,10033; L0 2797,10036; L0 2799,10031"

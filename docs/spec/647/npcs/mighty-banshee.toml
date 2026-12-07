@@ -183,6 +183,14 @@ sources = ["c-smki_new_banshee"]
 status = "settled"
 
 [[facts]]
+id = "smki_new_banshee-anims"
+section = "animations"
+claim = "bas bas_34"
+sources = ["c-smki_new_banshee"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2099; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2099; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2099 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "smki_new_banshee-spawns"
 section = "spawns"
 claim = "20 spawn(s) in maps/n*.jm2 (level x,z): L0 3348,9388; L0 3350,9393; L0 3350,9400; L0 3350,9406; L0 3350,9412; L0 3351,9380; L0 3351,9420; L0 3352,9374; L0 3354,9387; L0 3356,9414; L0 3358,9378; L0 3358,9396; L0 3358,9406; L0 3358,9421; L0 3364,9424; L0 3365,9381; L0 3365,9387; L0 3365,9402; L0 3365,9416; L0 3369,9390"

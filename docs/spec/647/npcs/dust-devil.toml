@@ -191,6 +191,14 @@ sources = ["c-dust_devil"]
 status = "settled"
 
 [[facts]]
+id = "dust_devil-anims"
+section = "animations"
+claim = "bas bas_628"
+sources = ["c-dust_devil"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 804; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 804; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 804 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dust_devil-spawns"
 section = "spawns"
 claim = "27 spawn(s) in maps/n*.jm2 (level x,z): L0 3166,5513; L0 3167,5517; L0 3170,5512; L0 3175,5514; L0 3177,5523; L0 3178,5521; L0 3179,5528; L0 3180,5517; L0 3213,9361; L0 3215,9355; L0 3217,9400; L0 3218,9365; L0 3218,9373; L0 3220,9347; L0 3221,9383; L0 3224,9396; L0 3226,9352; L0 3233,9398; L0 3234,9364; L0 3236,9402; L0 3237,9377; L0 3243,9383; L0 3245,9349; L0 3245,9400; L0 3250,9349; L0 3259,9372; L0 3261,9399"

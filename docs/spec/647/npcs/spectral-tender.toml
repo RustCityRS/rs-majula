@@ -164,6 +164,14 @@ sources = ["c-nom_spectral_tender"]
 status = "settled"
 
 [[facts]]
+id = "nom_spectral_tender-anims"
+section = "animations"
+claim = "bas bas_74"
+sources = ["c-nom_spectral_tender"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "nom_spectral_tender-spawns"
 section = "spawns"
 claim = "no spawn of nom_spectral_tender in maps/n*.jm2 (placed by script or not at all)"

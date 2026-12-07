@@ -145,6 +145,14 @@ sources = ["c-poh_troll"]
 status = "settled"
 
 [[facts]]
+id = "poh_troll-anims"
+section = "animations"
+claim = "bas bas_1717"
+sources = ["c-poh_troll"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2400; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "poh_troll-spawns"
 section = "spawns"
 claim = "no spawn of poh_troll in maps/n*.jm2 (placed by script or not at all)"

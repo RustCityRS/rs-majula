@@ -166,6 +166,14 @@ sources = ["c-mah4_ice_demon"]
 status = "settled"
 
 [[facts]]
+id = "mah4_ice_demon-anims"
+section = "animations"
+claim = "bas bas_1649"
+sources = ["c-mah4_ice_demon"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2661; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2661; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2661 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mah4_ice_demon-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 2896,10319"

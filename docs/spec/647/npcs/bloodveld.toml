@@ -214,6 +214,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "bloodveld-anims"
+section = "animations"
+claim = "bas bas_623"
+sources = ["c-bloodveld"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2017; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2017; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2017 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "bloodveld-spawns"
 section = "spawns"
 claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 3563,9739; L0 3566,9736; L0 3570,9741; L0 3576,9738; L1 3417,3565; L1 3419,3559; L1 3422,3567; L1 3424,3560; L1 3424,3564; L1 3426,3557"
@@ -228,6 +236,14 @@ sources = ["c-bloodveld_1619"]
 status = "settled"
 
 [[facts]]
+id = "bloodveld_1619-anims"
+section = "animations"
+claim = "bas bas_624"
+sources = ["c-bloodveld_1619"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2017; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2017; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2017 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "bloodveld_1619-spawns"
 section = "spawns"
 claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L1 3409,3571; L1 3411,3567; L1 3411,3576; L1 3412,3560; L1 3416,3557; L1 3416,3561; L1 3416,3573; L1 3421,3574; L1 3426,3573"
@@ -240,6 +256,14 @@ section = "identity"
 claim = "name 'Bloodveld'; examine 'The tongue of evil.'; ops: 2=Attack; size 2"
 sources = ["c-godwars_bloodveld"]
 status = "settled"
+
+[[facts]]
+id = "godwars_bloodveld-anims"
+section = "animations"
+claim = "bas bas_538"
+sources = ["c-godwars_bloodveld"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2017; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2017; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2017 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "godwars_bloodveld-spawns"

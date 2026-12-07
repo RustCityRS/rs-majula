@@ -239,6 +239,14 @@ sources = ["c-mm_jungle_scorpion"]
 status = "settled"
 
 [[facts]]
+id = "mm_jungle_scorpion-anims"
+section = "animations"
+claim = "bas bas_722"
+sources = ["c-mm_jungle_scorpion"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "mm_jungle_scorpion-spawns"
 section = "spawns"
 claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 2752,2762; L0 2761,2803; L0 2762,2749; L0 2766,2761; L0 2768,2739; L0 2769,2734; L0 2769,2806; L0 2772,2740; L0 2776,2764; L0 2781,2743; L0 2792,2796; L0 2793,2778; L0 2804,2797; L0 2894,2715; L0 2899,2734; L0 2901,2721; L0 2902,2727"

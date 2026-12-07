@@ -164,6 +164,14 @@ sources = ["c-rc_zmi_lizard"]
 status = "settled"
 
 [[facts]]
+id = "rc_zmi_lizard-anims"
+section = "animations"
+claim = "bas bas_656"
+sources = ["c-rc_zmi_lizard"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1629; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1629; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1629 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "rc_zmi_lizard-spawns"
 section = "spawns"
 claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 3266,4806; L0 3266,4836; L0 3269,4806; L0 3270,4804; L0 3270,4824; L0 3271,4804; L0 3284,4803; L0 3288,4802; L0 3289,4805; L0 3301,4811"

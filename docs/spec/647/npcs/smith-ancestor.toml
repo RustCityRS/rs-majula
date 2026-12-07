@@ -177,6 +177,14 @@ sources = ["c-smith_ancestor"]
 status = "settled"
 
 [[facts]]
+id = "smith_ancestor-anims"
+section = "animations"
+claim = "bas bas_1184"
+sources = ["c-smith_ancestor"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3119; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3119; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3119 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "smith_ancestor-spawns"
 section = "spawns"
 claim = "no spawn of smith_ancestor in maps/n*.jm2 (placed by script or not at all)"
@@ -189,6 +197,14 @@ section = "identity"
 claim = "name 'Smith ancestor'; ops: 2=Attack; size 1"
 sources = ["c-smith_ancestor_6661"]
 status = "settled"
+
+[[facts]]
+id = "smith_ancestor_6661-anims"
+section = "animations"
+claim = "bas bas_1184"
+sources = ["c-smith_ancestor_6661"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3119; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3119; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3119 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "smith_ancestor_6661-spawns"

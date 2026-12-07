@@ -204,6 +204,14 @@ sources = ["c-hundred_pirate_giant_crab_2"]
 status = "settled"
 
 [[facts]]
+id = "hundred_pirate_giant_crab_2-anims"
+section = "animations"
+claim = "bas bas_202"
+sources = ["c-hundred_pirate_giant_crab_2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 559; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 559; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 559 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "hundred_pirate_giant_crab_2-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 2972,9516; L1 2978,9518"
@@ -216,6 +224,14 @@ section = "identity"
 claim = "name 'Crab'; examine 'Nice claw!'; ops: 2=Attack; size 1"
 sources = ["c-hundred_pirate_giant_crab"]
 status = "settled"
+
+[[facts]]
+id = "hundred_pirate_giant_crab-anims"
+section = "animations"
+claim = "bas bas_202"
+sources = ["c-hundred_pirate_giant_crab"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 559; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 559; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 559 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "hundred_pirate_giant_crab-spawns"

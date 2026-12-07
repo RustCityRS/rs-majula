@@ -177,6 +177,14 @@ sources = ["c-dillo_fire_monster2"]
 status = "settled"
 
 [[facts]]
+id = "dillo_fire_monster2-anims"
+section = "animations"
+claim = "bas bas_1231"
+sources = ["c-dillo_fire_monster2"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2060; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2060; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2060 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dillo_fire_monster2-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 2074,5670; L2 2084,5671"

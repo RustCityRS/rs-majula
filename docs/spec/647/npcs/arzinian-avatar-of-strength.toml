@@ -70,6 +70,14 @@ sources = ["c-dwarf_rock_avatar_warrior"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_rock_avatar_warrior-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_warrior"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dwarf_rock_avatar_warrior-spawns"
 section = "spawns"
 claim = "no spawn of dwarf_rock_avatar_warrior in maps/n*.jm2 (placed by script or not at all)"
@@ -84,6 +92,14 @@ sources = ["c-dwarf_rock_avatar_warrior_green"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_rock_avatar_warrior_green-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_warrior_green"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "dwarf_rock_avatar_warrior_green-spawns"
 section = "spawns"
 claim = "no spawn of dwarf_rock_avatar_warrior_green in maps/n*.jm2 (placed by script or not at all)"
@@ -96,6 +112,14 @@ section = "identity"
 claim = "name 'Arzinian Avatar of Strength'; examine 'It is the avatar of the Arzinian Being of Bordanzan, representing strength.'; ops: 2=Attack; size 1"
 sources = ["c-dwarf_rock_avatar_warrior_yellow"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_rock_avatar_warrior_yellow-anims"
+section = "animations"
+claim = "bas bas_928"
+sources = ["c-dwarf_rock_avatar_warrior_yellow"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 481; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 481; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 481 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "dwarf_rock_avatar_warrior_yellow-spawns"

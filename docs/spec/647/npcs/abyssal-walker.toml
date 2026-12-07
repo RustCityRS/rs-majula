@@ -191,6 +191,14 @@ sources = ["c-abyssal_walker"]
 status = "settled"
 
 [[facts]]
+id = "abyssal_walker-anims"
+section = "animations"
+claim = "bas bas_459"
+sources = ["c-abyssal_walker"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 11; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 11; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 11 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "abyssal_walker-spawns"
 section = "spawns"
 claim = "41 spawn(s) in maps/n*.jm2 (level x,z): L0 3016,4832; L0 3017,4823; L0 3020,4817; L0 3020,4914; L0 3022,4849; L0 3023,4813; L0 3025,4811; L0 3026,4809; L0 3028,4807; L0 3028,4811; L0 3030,4808; L0 3030,4856; L0 3031,4811; L0 3031,4872; L0 3031,4902; L0 3032,4808; L0 3033,4886; L0 3034,4809; L0 3036,4808; L0 3037,4810; L0 3038,4807; L0 3040,4810; L0 3043,4902; L0 3045,4811; L0 3047,4808; L0 3050,4811; L0 3052,4811; L0 3052,4855; L0 3053,4809; L0 3054,4813; L0 3058,4810; L0 3058,4813; L0 3058,4816; L0 3059,4844; L0 3060,4820; L0 3061,4811; L0 3061,4819; L0 3061,4828; L0 3061,4915; L0 3062,4820; L0 3063,4885"

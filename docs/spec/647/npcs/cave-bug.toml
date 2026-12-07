@@ -177,6 +177,14 @@ sources = ["c-swamp_cave_bug"]
 status = "settled"
 
 [[facts]]
+id = "swamp_cave_bug-anims"
+section = "animations"
+claim = "bas bas_651"
+sources = ["c-swamp_cave_bug"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "swamp_cave_bug-spawns"
 section = "spawns"
 claim = "45 spawn(s) in maps/n*.jm2 (level x,z): L0 2712,5233; L0 2713,5237; L0 2715,5240; L0 2715,5241; L0 2716,5227; L0 2716,5235; L0 2721,5224; L0 2745,5220; L0 2747,5217; L0 3148,9578; L0 3150,9571; L0 3150,9575; L0 3157,9558; L0 3164,9542; L0 3169,9546; L0 3172,9558; L0 3178,9558; L0 3181,9585; L0 3182,9556; L0 3184,9549; L0 3187,9561; L0 3187,9577; L0 3189,9550; L0 3191,9571; L0 3191,9582; L0 3207,9589; L0 3209,9585; L0 3220,9575; L0 3227,9583; L0 3229,9575; L0 3268,5553; L0 3270,5550; L0 3271,5546; L0 3272,5555; L0 3277,5546; L0 3278,5558; L0 3280,5556; L0 3283,5544; L0 3283,5558; L0 3284,5554; L0 3285,5551; L0 3287,5538; L0 3288,5545; L0 3289,5547; L0 3290,5540"
@@ -189,6 +197,14 @@ section = "identity"
 claim = "name 'Cave bug'; examine 'A big, smelly cave dweller.'; ops: 2=Attack; size 2"
 sources = ["c-molanisk_giant_cave_bug"]
 status = "settled"
+
+[[facts]]
+id = "molanisk_giant_cave_bug-anims"
+section = "animations"
+claim = "bas bas_652"
+sources = ["c-molanisk_giant_cave_bug"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "molanisk_giant_cave_bug-spawns"

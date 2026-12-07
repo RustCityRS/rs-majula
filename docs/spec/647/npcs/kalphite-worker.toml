@@ -253,6 +253,7 @@ section = "animations"
 claim = "bas bas_195; attack_anim kalphite_update_jaws_attack; defend_anim kalphite_block; death_anim kalphite_death; attack_sound kalthite_worker_attack; defend_sound kalthite_worker_hit; death_sound kalthite_worker_death"
 sources = ["c-kalphite_worker_chamber"]
 status = "settled"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; death_anim kalphite_death is on skeleton base 575; the npc model is base 1422 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "kalphite_worker_chamber-spawns"

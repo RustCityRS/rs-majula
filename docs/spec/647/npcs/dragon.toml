@@ -73,6 +73,14 @@ sources = ["c-tutorial3_dragon_initial"]
 status = "settled"
 
 [[facts]]
+id = "tutorial3_dragon_initial-anims"
+section = "animations"
+claim = "bas bas_1618"
+sources = ["c-tutorial3_dragon_initial"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "tutorial3_dragon_initial-spawns"
 section = "spawns"
 claim = "no spawn of tutorial3_dragon_initial in maps/n*.jm2 (placed by script or not at all)"
@@ -85,6 +93,14 @@ section = "identity"
 claim = "name 'Dragon'; ops: 1=Attack; size 5"
 sources = ["c-tutorial3_dragon_hurt"]
 status = "settled"
+
+[[facts]]
+id = "tutorial3_dragon_hurt-anims"
+section = "animations"
+claim = "bas bas_1618"
+sources = ["c-tutorial3_dragon_hurt"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "tutorial3_dragon_hurt-spawns"
@@ -101,6 +117,14 @@ sources = ["c-tutorial3_dragon_reverse"]
 status = "settled"
 
 [[facts]]
+id = "tutorial3_dragon_reverse-anims"
+section = "animations"
+claim = "bas bas_1619"
+sources = ["c-tutorial3_dragon_reverse"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "tutorial3_dragon_reverse-spawns"
 section = "spawns"
 claim = "no spawn of tutorial3_dragon_reverse in maps/n*.jm2 (placed by script or not at all)"
@@ -113,6 +137,14 @@ section = "identity"
 claim = "name 'Dragon'; ops: 1=Attack; size 5"
 sources = ["c-tutorial3_dragon_sleeping"]
 status = "settled"
+
+[[facts]]
+id = "tutorial3_dragon_sleeping-anims"
+section = "animations"
+claim = "bas bas_1620"
+sources = ["c-tutorial3_dragon_sleeping"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 290 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "tutorial3_dragon_sleeping-spawns"

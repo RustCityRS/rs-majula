@@ -171,6 +171,14 @@ sources = ["c-ft3_tooth_breegth_enemy"]
 status = "settled"
 
 [[facts]]
+id = "ft3_tooth_breegth_enemy-anims"
+section = "animations"
+claim = "bas bas_1815"
+sources = ["c-ft3_tooth_breegth_enemy"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2862; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2862; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2862 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "ft3_tooth_breegth_enemy-spawns"
 section = "spawns"
 claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 1609,4199; L0 1609,4213; L0 1616,4186; L0 1623,4199; L0 1623,4213; L0 1629,4189; L0 1637,4213; L0 1638,4199; L0 1639,4185; L0 1649,4213; L0 1654,4185; L0 1654,4199"

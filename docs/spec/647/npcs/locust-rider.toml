@@ -198,6 +198,14 @@ sources = ["c-contact_locust_lance"]
 status = "settled"
 
 [[facts]]
+id = "contact_locust_lance-anims"
+section = "animations"
+claim = "bas bas_246"
+sources = ["c-contact_locust_lance"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1278; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1278; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1278 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "contact_locust_lance-spawns"
 section = "spawns"
 claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 3270,9264; L0 3272,9246; L0 3276,9235; L0 3283,9243; L0 3284,9252; L0 3287,9268; L0 3294,9233; L0 3296,9261; L0 3299,9254; L0 3303,9266; L0 3305,9234"
@@ -210,6 +218,14 @@ section = "identity"
 claim = "name 'Locust rider'; examine 'A mounted archer.'; ops: 2=Attack; size 2"
 sources = ["c-contact_locust_bow"]
 status = "settled"
+
+[[facts]]
+id = "contact_locust_bow-anims"
+section = "animations"
+claim = "bas bas_246"
+sources = ["c-contact_locust_bow"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1278; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1278; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1278 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "contact_locust_bow-spawns"
@@ -226,6 +242,14 @@ sources = ["c-contact_locust_lance_b"]
 status = "settled"
 
 [[facts]]
+id = "contact_locust_lance_b-anims"
+section = "animations"
+claim = "bas bas_246"
+sources = ["c-contact_locust_lance_b"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1278; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1278; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1278 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "contact_locust_lance_b-spawns"
 section = "spawns"
 claim = "no spawn of contact_locust_lance_b in maps/n*.jm2 (placed by script or not at all)"
@@ -238,6 +262,14 @@ section = "identity"
 claim = "name 'Locust rider'; ops: 2=Attack; size 2"
 sources = ["c-contact_locust_bow_b"]
 status = "settled"
+
+[[facts]]
+id = "contact_locust_bow_b-anims"
+section = "animations"
+claim = "bas bas_246"
+sources = ["c-contact_locust_bow_b"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1278; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1278; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1278 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "contact_locust_bow_b-spawns"

@@ -190,6 +190,14 @@ sources = ["c-npc_842"]
 status = "settled"
 
 [[facts]]
+id = "npc_842-anims"
+section = "animations"
+claim = "bas bas_112"
+sources = ["c-npc_842"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "npc_842-spawns"
 section = "spawns"
 claim = "no spawn of npc_842 in maps/n*.jm2 (placed by script or not at all)"
@@ -212,6 +220,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "possessed_pickaxe-anims"
+section = "animations"
+claim = "bas bas_112"
+sources = ["c-possessed_pickaxe"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "possessed_pickaxe-spawns"
 section = "spawns"
 claim = "no spawn of possessed_pickaxe in maps/n*.jm2 (placed by script or not at all)"
@@ -224,6 +240,14 @@ section = "identity"
 claim = "name 'Possessed pickaxe'; examine 'How does it move of its own accord?'; ops: 2=Attack; size 1"
 sources = ["c-lotr_possessed_pickaxe"]
 status = "settled"
+
+[[facts]]
+id = "lotr_possessed_pickaxe-anims"
+section = "animations"
+claim = "bas bas_486"
+sources = ["c-lotr_possessed_pickaxe"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1300; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1300; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1300 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "lotr_possessed_pickaxe-spawns"

@@ -223,6 +223,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "kurask-anims"
+section = "animations"
+claim = "bas bas_634"
+sources = ["c-kurask"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "kurask-spawns"
 section = "spawns"
 claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 2694,9995; L0 2698,9992; L0 2699,10001; L0 2701,9996; L0 3266,4382; L0 3270,4405; L0 3273,4390; L0 3279,4403; L0 3281,4384; L0 3282,4410; L0 3285,4394; L0 3294,4401"
@@ -235,6 +243,14 @@ section = "identity"
 claim = "name 'Kurask'; ops: 2=Attack; size 3"
 sources = ["c-kurask_1609"]
 status = "settled"
+
+[[facts]]
+id = "kurask_1609-anims"
+section = "animations"
+claim = "bas bas_634"
+sources = ["c-kurask_1609"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2098 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "kurask_1609-spawns"

@@ -175,6 +175,14 @@ sources = ["c-lumbcat_warped_rat"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_warped_rat-anims"
+section = "animations"
+claim = "bas bas_1900"
+sources = ["c-lumbcat_warped_rat"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "lumbcat_warped_rat-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 4019,5546; L0 4022,5541; L0 4023,5545; L0 4026,5541; L0 4028,5544"

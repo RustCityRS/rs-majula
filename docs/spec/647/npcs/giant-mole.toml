@@ -196,6 +196,14 @@ status = "gap"
 needs = "a May 2011 source; Void is 634"
 
 [[facts]]
+id = "giant_mole-anims"
+section = "animations"
+claim = "bas bas_316"
+sources = ["c-giant_mole"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 121; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 121; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 121 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "giant_mole-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1759,5189"

@@ -719,6 +719,14 @@ sources = ["c-npc_7521"]
 status = "settled"
 
 [[facts]]
+id = "npc_7521-anims"
+section = "animations"
+claim = "bas bas_229"
+sources = ["c-npc_7521"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "npc_7521-spawns"
 section = "spawns"
 claim = "no spawn of npc_7521 in maps/n*.jm2 (placed by script or not at all)"
@@ -733,6 +741,14 @@ sources = ["c-npc_7522"]
 status = "settled"
 
 [[facts]]
+id = "npc_7522-anims"
+section = "animations"
+claim = "bas bas_1477"
+sources = ["c-npc_7522"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
 id = "npc_7522-spawns"
 section = "spawns"
 claim = "no spawn of npc_7522 in maps/n*.jm2 (placed by script or not at all)"
@@ -745,6 +761,14 @@ section = "identity"
 claim = "unnamed (debugname npc_7523); ops: 2=Attack; size 3; multinpc 0,arena_scorpion; multivar arena_scorpion_state"
 sources = ["c-npc_7523"]
 status = "settled"
+
+[[facts]]
+id = "npc_7523-anims"
+section = "animations"
+claim = "bas bas_929"
+sources = ["c-npc_7523"]
+status = "settled"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
 
 [[facts]]
 id = "npc_7523-spawns"
