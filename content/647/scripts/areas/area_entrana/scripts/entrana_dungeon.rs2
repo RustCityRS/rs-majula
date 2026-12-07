@@ -1,0 +1,53 @@
+// The Entrana Dungeon's way in and way out, 289's areas/area_entrana (cave_monk.rs2 and
+// entrana_dungeon.rs2), with 2011's changes. Sources:
+// - R: YouTube gd264oVjcV8 (uploaded 2011-04-17; quest_zanaris.rs2), 268-277s: the cave monk.
+// - D: YouTube oAQD2q4O86A, "Entrana Dungeon Guide", uploaded 2011-01-08 and recorded after the
+//   Task System ("You have completed a Task in the Easy Falador set!"): the monk's last line
+//   (23s) and the magic door (57-70s).
+// - W: the 2011 wiki mirror: Entrana Dungeon rev 531053 (2011-03-15): "The only exit available
+//   is a magical door, which leads to Draynor Village"; "The dungeon's exit used to lead to the
+//   Wilderness"; "they will appear south of draynor village". Lost City rev 541138: "a door that
+//   takes you to Draynor Village, behind the bank near the obelisk".
+// Ids are cache 786's: npc 656 cave_monk at 2822,3374 (maps/n44_52), loc 2408 entranaladdertop
+// at 2820,3374 (maps/l44_52), loc 2407 zanarismagicdoor at 2874,9750 (maps/l44_152).
+
+// The ladder's Climb-down goes through the cave monk beside it, as in 289. This replaces the
+// ladder's loc_tele_2011 row (ladders+stairs), whose destination is not a square of the dungeon.
+[oploc1,entranaladdertop]
+if (npc_findexact(movecoord(loc_coord, 2, 0, 0), cave_monk) = true) {
+    @cave_monk_chat;
+}
+
+[opnpc1,cave_monk] @cave_monk_chat;
+
+[label,cave_monk_chat]
+// R 268-271s; the first two lines are 289's word for word, and R joins "way - This" with one space.
+~chatnpc("<p,confused>Be careful going in there! You are unarmed, and there is much evilness lurking down there! The evilness seems to block off our contact with our gods,");
+~chatnpc("<p,confused>so our prayers seem to have less effect down there. Oh, also, you won't be able to come back this way - This ladder only goes one way!");
+// R 270s and D 23s: 289's "...a portal which leads only to the deepest wilderness!" is gone
+// with the Wilderness exit (W).
+~chatnpc("<p,confused>The only exit from the caves below is a portal which is guarded by greater demons!");
+// R 272-274s: the second option has a comma 289's lacks.
+def_int $option = ~p_choice2("I don't think I'm strong enough to enter then.", 1, "Well, that is a risk I will have to take.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,sad>I don't think I'm strong enough to enter then.");
+    return;
+}
+~chatplayer("<p,neutral>Well, that is a risk I will have to take.");
+@cave_monk_climb_down;
+
+[label,cave_monk_climb_down]
+// R 277s: "You climb down the ladder." W: entering drains Prayer to almost nothing. Both are 289's.
+mes("You climb down the ladder.");
+p_telejump(0_44_152_6_46);
+stat_sub(prayer, 0, 95);
+
+// The magic door, the only way out. D 57-59s: "You feel the world around you dissolve..." (289's
+// line), then the player stands south of Draynor Village. 289's door led to the Wilderness
+// (0_50_58_50_60), which W says it no longer does. The square is read off D: its world map's
+// "You are here" south of Draynor's bank, its minimap's fishing spot (cache 786's
+// fishing_point_icon at 3085,3228) eight squares west of the player, and W's "near the obelisk"
+// (cache 786's mini_obelisk_icon at 3094,3221). It may be up to two squares off.
+[oploc1,zanarismagicdoor]
+mes("You feel the world around you dissolve...");
+p_telejump(0_48_50_21_26);
