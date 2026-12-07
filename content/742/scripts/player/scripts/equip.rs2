@@ -60,6 +60,17 @@ if (p_finduid(uid) = true) {
     if ($obj = null) {
         return;
     }
+    // 742's wear requirements, from the obj's cache params
+    // (levelrequire/scripts/wear_requirements.rs2).
+    if (~obj_wear_skill_requirements_met($obj) = false) {
+        return;
+    }
+    if (~obj_wear_quest_requirements_met($obj) = false) {
+        return;
+    }
+    if (~obj_wear_special_requirements_met($obj) = false) {
+        return;
+    }
     // 289's Duel Arena rules wait for the Duel Arena port
     // (game_duelarena/scripts/duel_arena_settings.rs2).
     // if (~duel_arena_equip_check($obj) = false) {
