@@ -25,7 +25,6 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::server;
 use rs_ver::TypeId;
-#[cfg(since_647)]
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
 const SHOP: u16 = 620;
@@ -97,7 +96,26 @@ fn customer_of(
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.cycle();
-    engine.harness_telejump(client.pid, x + 1, 0, z);
+    // Beside the keeper, on a tile he can step to: a counter or a wall is no place to stand.
+    let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .find(|&(dx, dz)| {
+            rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal)
+                && !rsmod::is_flagged(
+                    x.wrapping_add_signed(dx as i16),
+                    z.wrapping_add_signed(dz as i16),
+                    0,
+                    0x100 | 0x200000,
+                )
+        })
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
+        .unwrap_or((x + 1, z));
+    engine.harness_telejump(client.pid, sx, 0, sz);
     let inv = id(engine, "inv", "inv");
     let objs: Vec<(TypeId, u32)> = items
         .iter()
@@ -119,7 +137,17 @@ fn customer_of(
 
 /// Trade on Bob; the packets until his shop is open.
 fn trade(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> Vec<(u16, Vec<u8>)> {
-    client.op_npc(3, nid);
+    trade_op(engine, client, nid, 3)
+}
+
+/// The keeper's op that opens his shop, and the packets until it is open.
+fn trade_op(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: u16,
+    op: u8,
+) -> Vec<(u16, Vec<u8>)> {
+    client.op_npc(op, nid);
     let mut packets = Vec::new();
     for _ in 0..10 {
         engine.cycle();
@@ -237,6 +265,96 @@ fn trade_on_bob_opens_his_axes_on_2011_s_shop() {
             server::scripts(&packets).iter().any(|(s, _)| *s == 150),
             "the backpack grid (clientscript 150)"
         );
+    });
+}
+
+/// 2011's personalised shops (2011 wiki "Shop" rev 553252: "Every store's stock is unique to each
+/// player. When a player buys or sells items to a shop, the quantity available to other players
+/// remains unchanged"; "Update:Personalised Shops", 2 September 2009: "the stock (and price) goes up
+/// and down as you buy and sell"). Two players at Bob's: one buying his only mithril battleaxe leaves
+/// the other's, and a bronze axe one of them buys comes back in their own shop only.
+#[cfg(since_647)]
+#[test]
+fn each_player_has_their_own_stock_at_bob_s() {
+    runner::on_loaded_engine(|engine| {
+        let coins = 100_000;
+        let keeper = id(engine, "npc", "bob");
+        let (nid, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == keeper)
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
+            .expect("Bob spawned");
+        engine.harness_reset();
+        let inv = id(engine, "inv", "inv");
+        let coin = id(engine, "obj", "coins");
+        let login = |engine: &mut Engine, name: &str| {
+            let mut client = engine.harness_login_returning(name).expect("login");
+            engine.cycle();
+            engine.harness_telejump(client.pid, x + 1, 0, z);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, coin, coins);
+            engine.cycle();
+            client.packets();
+            client
+        };
+        let mut first = login(engine, "firstshopper");
+        let mut second = login(engine, "secondshopper");
+        // Slot 6 is Bob's one mithril battleaxe; slot 1 his ten bronze axes (restocking every 100 ticks).
+        let mithril = 6 * SLOT_COMPONENTS;
+        let bronze = SLOT_COMPONENTS;
+
+        // The first buys the mithril battleaxe: their shop has none left.
+        trade(engine, &mut first, nid);
+        button(&mut first, ClientProt::IfButton2, STOCK, mithril);
+        said(engine, &mut first, 1);
+        assert_eq!(count(engine, first.pid, "inv", "mithril_battleaxe"), 1);
+        assert_eq!(count(engine, first.pid, "axeshop", "mithril_battleaxe"), 0);
+
+        // The second's shop still has it, and their buying it leaves the first's as it was.
+        trade(engine, &mut second, nid);
+        assert_eq!(
+            count(engine, second.pid, "axeshop", "mithril_battleaxe"),
+            1,
+            "the second player's own stock"
+        );
+        button(&mut second, ClientProt::IfButton2, STOCK, mithril);
+        said(engine, &mut second, 1);
+        assert_eq!(count(engine, second.pid, "inv", "mithril_battleaxe"), 1);
+        assert_eq!(count(engine, second.pid, "axeshop", "mithril_battleaxe"), 0);
+        assert_eq!(count(engine, first.pid, "axeshop", "mithril_battleaxe"), 0);
+
+        // A bronze axe the first buys comes back in their shop within 100 ticks; the second's stays whole.
+        button(&mut first, ClientProt::IfButton2, STOCK, bronze);
+        said(engine, &mut first, 1);
+        assert_eq!(count(engine, first.pid, "axeshop", "bronze_axe"), 9);
+        assert_eq!(count(engine, second.pid, "axeshop", "bronze_axe"), 10);
+        let mut back = false;
+        for tick in 0..101 {
+            // The client's keep-alive, as the 2011 client sends it: over 100 silent ticks would log
+            // both players out (TIMEOUT_NO_RESPONSE, phases/logout.rs).
+            if tick % 20 == 19 {
+                first.send(ClientProt::NoTimeout, &[]);
+                second.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.cycle();
+            first.packets();
+            second.packets();
+            if count(engine, first.pid, "axeshop", "bronze_axe") == 10 {
+                back = true;
+                break;
+            }
+        }
+        assert!(back, "the first player's bronze axe restocks");
+        assert_eq!(count(engine, second.pid, "axeshop", "bronze_axe"), 10);
     });
 }
 
@@ -395,7 +513,7 @@ fn kofi_keeps_289_s_karamja_general_store() {
 
 /// A shop's base stock of `obj`, from its inventory type.
 #[cfg(since_647)]
-fn base_stock(engine: &Engine, inv: &str, obj: &str) -> u16 {
+fn base_stock_of(engine: &Engine, inv: &str, obj: &str) -> u16 {
     let ty = engine
         .cache
         .invs
@@ -439,7 +557,7 @@ fn shops_hold_2011_s_base_stock() {
             ("fishingshop", "harpoon", 30),
             ("fishingshop", "raw_sardine", 10),
         ] {
-            assert_eq!(base_stock(engine, inv, obj), stock, "{inv}'s {obj}");
+            assert_eq!(base_stock_of(engine, inv, obj), stock, "{inv}'s {obj}");
         }
     });
 }
@@ -522,6 +640,191 @@ fn cassie_sells_an_iron_kiteshield() {
             count(engine, client.pid, "shieldshop", "iron_kiteshield"),
             9
         );
+    });
+}
+
+/// A shop's base stock, in slot order, from its inventory type.
+#[cfg(since_647)]
+fn base_stock(engine: &Engine, inv: &str) -> Vec<(String, u16)> {
+    let ty = engine
+        .cache
+        .invs
+        .get_by_debugname(inv)
+        .unwrap_or_else(|| panic!("inv {inv}"));
+    let objs = ty.stockobj.as_deref().unwrap_or_default();
+    let counts = ty.stockcount.as_deref().unwrap_or_default();
+    objs.iter()
+        .zip(counts)
+        .map(|(o, c)| {
+            let name = &engine.cache.objs.get_by_id(*o).unwrap().debugname;
+            (name.to_string(), *c)
+        })
+        .collect()
+}
+
+#[cfg(since_647)]
+fn stock(items: &[(&str, u16)]) -> Vec<(String, u16)> {
+    items.iter().map(|(o, c)| (o.to_string(), *c)).collect()
+}
+
+/// Each shop's base stock at 2011, from the 2011 wiki mirror: Aubury's Rune Shop
+/// rev 520084 and Oziach's Body Armour Shop rev 546322 (their Stock columns),
+/// Diango's Toy Store rev 528487 (Default Stock; its firework row reads 50 and
+/// 150 for a price of 150), and Herquin's Gems rev 537028, Gem Trader (stall)
+/// rev 533907 and Grum's Gold Exchange rev 535813 (Default Stock 0: they hold only
+/// what players sell them).
+#[cfg(since_647)]
+#[test]
+fn the_f2p_shops_hold_2011_s_base_stock() {
+    runner::on_loaded_engine(|engine| {
+        assert_eq!(
+            base_stock(engine, "runeshop"),
+            stock(&[
+                ("firerune", 300),
+                ("waterrune", 300),
+                ("airrune", 300),
+                ("earthrune", 300),
+                ("mindrune", 100),
+                ("bodyrune", 100),
+                ("chaosrune", 30),
+                ("deathrune", 10),
+            ]),
+            "Aubury's"
+        );
+        assert_eq!(
+            base_stock(engine, "runeplateshop"),
+            stock(&[("rune_platebody", 10), ("dragonhide_body", 10)]),
+            "Oziach's"
+        );
+        assert_eq!(
+            base_stock(engine, "aprilfoolshorseshop"),
+            stock(&[
+                ("horsey_brown", 10),
+                ("horsey_white", 10),
+                ("horsey_black", 10),
+                ("horsey_grey", 10),
+                ("spinning_plate", 10),
+                ("apr08_dragon_kite", 10),
+                ("celebration_cake", 10),
+                ("celebration_candles", 100),
+                ("rowed_firework", 50),
+                ("rowed_firecracker", 400),
+                ("rowed_bubble_maker", 10),
+                ("rowed_confetti", 10),
+                ("rowed_souvenir_mug", 10),
+            ]),
+            "Diango's"
+        );
+        for (inv, shop) in [
+            ("gemshop", "Herquin's"),
+            ("gemshop2", "the Gem Trader's"),
+            ("goldshop", "Grum's"),
+        ] {
+            let held: Vec<u16> = base_stock(engine, inv)
+                .into_iter()
+                .map(|(_, n)| n)
+                .collect();
+            assert!(
+                held.iter().all(|n| *n == 0),
+                "{shop} stocks nothing of its own"
+            );
+        }
+    });
+}
+
+/// Diango's new toys are on his shelf: Trade, then Buy 1 on the celebration
+/// cake (its price at the base stock is its value, 150).
+#[cfg(since_647)]
+#[test]
+fn diango_sells_the_celebration_cake() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = customer_of(
+            engine,
+            "aprilfoolshorsesalesman",
+            "toybuyer",
+            &[("coins", 500)],
+        );
+        trade(engine, &mut client, nid);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(SHOP),
+            "Trade opens Diango's shop"
+        );
+        // Slot 6 (0-based): the celebration cake, after four toy horseys, a spinning plate and a kite.
+        button(
+            &mut client,
+            ClientProt::IfButton2,
+            STOCK,
+            6 * SLOT_COMPONENTS,
+        );
+        said(engine, &mut client, 1);
+        assert_eq!(count(engine, client.pid, "inv", "celebration_cake"), 1);
+        assert_eq!(count(engine, client.pid, "inv", "coins"), 350);
+        assert_eq!(
+            count(
+                engine,
+                client.pid,
+                "aprilfoolshorseshop",
+                "celebration_cake"
+            ),
+            9
+        );
+    });
+}
+
+/// What a shop pays for `obj` at its base stock, from the sale panel's Value.
+#[cfg(since_647)]
+fn pays(
+    engine: &mut Engine,
+    (keeper, op): (&str, u8),
+    name: &str,
+    obj: &str,
+    shown: &str,
+) -> String {
+    let (mut client, nid) = customer_of(engine, keeper, name, &[(obj, 1)]);
+    trade_op(engine, &mut client, nid, op);
+    side_button(engine, &mut client, ClientProt::IfButton1, 0, obj);
+    let said = said(engine, &mut client, 1);
+    assert_eq!(said.len(), 1, "{keeper} values the {obj}: {said:?}");
+    assert!(said[0].starts_with(shown), "{}", said[0]);
+    said[0].clone()
+}
+
+/// Aubury pays 60% of the value at his base stock: the wiki's Buy column
+/// (rev 520084) is 10 for a fire rune (17), 84 for a chaos rune (140) and 186
+/// for a death rune (310). 289 paid 55%.
+#[cfg(since_647)]
+#[test]
+fn aubury_pays_60_percent() {
+    runner::on_loaded_engine(|engine| {
+        for (obj, shown, gp) in [
+            ("firerune", "Fire rune", 10),
+            ("chaosrune", "Chaos rune", 84),
+            ("deathrune", "Death rune", 186),
+        ] {
+            let said = pays(engine, ("varrock_rune_seller", 4), "runesell", obj, shown);
+            assert_eq!(said, format!("{shown}: shop will buy for {gp}gp."));
+        }
+    });
+}
+
+/// Grum pays 60% of the value: the wiki's Max Buy Price (rev 535813) is 210
+/// for a gold ring (350), 540 for a sapphire ring (900) and 330 for a gold
+/// bracelet (550). 289 paid 70%.
+#[cfg(since_647)]
+#[test]
+fn grum_pays_60_percent() {
+    runner::on_loaded_engine(|engine| {
+        for (obj, shown, gp) in [
+            ("gold_ring", "Gold ring", 210),
+            ("sapphire_ring", "Sapphire ring", 540),
+            ("jewl_gold_bracelet", "Gold bracelet", 330),
+        ] {
+            let said = pays(engine, ("grum", 3), "goldsell", obj, shown);
+            assert_eq!(said, format!("{shown}: shop will buy for {gp}gp."));
+        }
     });
 }
 

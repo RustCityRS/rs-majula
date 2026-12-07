@@ -1,8 +1,19 @@
+// 2011's pickaxes, best first: bronze to rune as 289 has them, and the two 2011 adds (2011 wiki,
+// Pickaxe, rev 547123): the dragon pickaxe, Mining 61, the fastest; and the Inferno adze, Mining
+// 41 and Firemaking 92 (Inferno adze, rev 537911), which mines as a rune pickaxe and so comes
+// just after it. The adze is a members' tool; the wiki says it was usable on a free world only
+// for a short time (Inferno adze, Trivia, rev 537911), so on one it is passed over.
 [proc,pickaxe_checker]()(obj)
 def_int $lvl0 = stat(mining);
 def_obj $obj1 = inv_getobj(worn, ^wearpos_rhand);
+if ($lvl0 >= oc_param(dragon_pickaxe, levelrequire) & ($obj1 = dragon_pickaxe | inv_total(inv, dragon_pickaxe) > 0)) {
+    return(dragon_pickaxe);
+}
 if ($lvl0 >= oc_param(rune_pickaxe, levelrequire) & ($obj1 = rune_pickaxe | inv_total(inv, rune_pickaxe) > 0)) {
     return(rune_pickaxe);
+}
+if ($lvl0 >= oc_param(firedup_adze, levelrequire) & stat(firemaking) >= 92 & map_members = ^true & ($obj1 = firedup_adze | inv_total(inv, firedup_adze) > 0)) {
+    return(firedup_adze);
 }
 if ($lvl0 >= oc_param(adamant_pickaxe, levelrequire) & ($obj1 = adamant_pickaxe | inv_total(inv, adamant_pickaxe) > 0)) {
     return(adamant_pickaxe);
@@ -20,3 +31,96 @@ if ($lvl0 >= oc_param(bronze_pickaxe, levelrequire) & ($obj1 = bronze_pickaxe | 
     return(bronze_pickaxe);
 }
 return(null);
+
+// The ticks between a pickaxe's rolls: its mining_rate, and for the dragon pickaxe one tick less
+// on one swing in six. 2011's wiki gives only that it is the fastest pickaxe (Dragon pickaxe, rev
+// 529227); the one in six is void-634's (Mining.kt: `random.nextInt(6) == 0` takes 2 for rune's 3).
+[proc,mining_pickaxe_rate](obj $pickaxe)(int)
+def_int $rate = oc_param($pickaxe, mining_rate);
+if ($pickaxe = dragon_pickaxe) {
+    if (random(6) = 0) {
+        return(calc($rate - 1));
+    }
+}
+return($rate);
+
+#testscript
+
+// ── Pickaxe finder: the dragon pickaxe and the Inferno adze ─────────────────
+[label,test_pickaxe_checker_dragon_requires_61]
+setup_player("test_player")
+inv_add(inv, dragon_pickaxe, 1)
+inv_add(inv, rune_pickaxe, 1)
+stat_add(mining, 40, 0)
+def_obj $found = ~pickaxe_checker
+assert_eq($found, rune_pickaxe)
+stat_add(mining, 20, 0)
+$found = ~pickaxe_checker
+assert_eq($found, dragon_pickaxe)
+
+[label,test_pickaxe_checker_dragon_alone_needs_61]
+setup_player("test_player")
+inv_add(inv, dragon_pickaxe, 1)
+stat_add(mining, 59, 0)
+def_obj $found = ~pickaxe_checker
+assert_eq($found, null)
+stat_add(mining, 1, 0)
+$found = ~pickaxe_checker
+assert_eq($found, dragon_pickaxe)
+
+[label,test_pickaxe_checker_adze_needs_mining_41_and_firemaking_92]
+setup_player("test_player")
+inv_add(inv, firedup_adze, 1)
+stat_add(mining, 39, 0)
+stat_add(firemaking, 90, 0)
+def_obj $found = ~pickaxe_checker
+assert_eq($found, null)
+stat_add(mining, 1, 0)
+$found = ~pickaxe_checker
+assert_eq($found, null)
+stat_add(firemaking, 1, 0)
+$found = ~pickaxe_checker
+assert_eq($found, firedup_adze)
+
+[label,test_pickaxe_checker_adze_mines_as_rune_not_better]
+setup_player("test_player")
+inv_add(inv, firedup_adze, 1)
+inv_add(inv, rune_pickaxe, 1)
+stat_add(mining, 40, 0)
+stat_add(firemaking, 91, 0)
+def_obj $found = ~pickaxe_checker
+assert_eq($found, rune_pickaxe)
+
+[label,test_pickaxe_checker_adze_beats_adamant]
+setup_player("test_player")
+inv_add(inv, firedup_adze, 1)
+inv_add(inv, adamant_pickaxe, 1)
+stat_add(mining, 40, 0)
+stat_add(firemaking, 91, 0)
+def_obj $found = ~pickaxe_checker
+assert_eq($found, firedup_adze)
+
+// ── Rates ─────────────────────────────────────────────────────────────────
+[label,test_pickaxe_rates_rune_two_adze_two]
+setup_player("test_player")
+assert_eq(~mining_pickaxe_rate(rune_pickaxe), 2)
+assert_eq(~mining_pickaxe_rate(firedup_adze), 2)
+assert_eq(~mining_pickaxe_rate(bronze_pickaxe), 7)
+
+// The dragon pickaxe takes a tick off one swing in six: of 1000 swings about 167.
+[label,test_pickaxe_rate_dragon_one_swing_in_six_is_a_tick_faster]
+setup_player("test_player")
+def_int $i = 0
+def_int $fast = 0
+def_int $rate = 0
+while ($i < 1000) {
+    $rate = ~mining_pickaxe_rate(dragon_pickaxe)
+    if ($rate = 1) {
+        $fast = calc($fast + 1);
+    } else {
+        assert_eq($rate, 2)
+    }
+    $i = calc($i + 1);
+}
+assert_gt($fast, 100)
+assert_lt($fast, 240)
