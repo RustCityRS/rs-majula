@@ -234,6 +234,22 @@ pub fn collect_invs(cache: &CacheStore) -> &'static [Option<(TypeId, usize)>; SL
     })
 }
 
+/// Adds `n` of `obj` to collection box `collect`: onto its stack of `obj`,
+/// else into an empty space. Returns `false` if it has no room.
+fn put(collect: &mut [Option<(u16, i32)>; COLLECT], obj: u16, n: i32) -> bool {
+    if let Some((_, count)) = collect.iter_mut().flatten().find(|(o, _)| *o == obj) {
+        *count = count.saturating_add(n);
+        return true;
+    }
+    match collect.iter_mut().find(|space| space.is_none()) {
+        Some(space) => {
+            *space = Some((obj, n));
+            true
+        }
+        None => false,
+    }
+}
+
 /// Fills `inv` with collection box `collect`.
 fn fill(inv: &mut Inventory, collect: &[Option<(u16, i32)>; COLLECT]) {
     for (i, space) in collect.iter().enumerate() {
@@ -285,6 +301,93 @@ impl ActivePlayer {
         }
     }
 
+    /// Places an offer in slot `slot`, `count` of `obj` at `price` gp each,
+    /// to buy or to `sell`, placed at `seq` (the world's clock in ms: the
+    /// earlier offer trades first). The slot must be empty: no offer and
+    /// nothing to collect. It shows as being submitted (status 1, "Submitting..."
+    /// in 2011's window) until the next tick, when it trades (see
+    /// [`Engine::stockmarket_submit`]). Returns whether it was placed.
+    pub(crate) fn stockmarket_place_offer(
+        &mut self,
+        slot: usize,
+        sell: bool,
+        obj: u16,
+        count: i32,
+        price: i32,
+        seq: i64,
+    ) -> bool {
+        let invs = collect_invs(crate::core::engine().cache);
+        let Some(now) = self.stockmarket_now(invs).get(slot).copied() else {
+            return false;
+        };
+        if !now.is_empty() {
+            return false;
+        }
+        let value = StockSlot {
+            offer: Some(StockOffer {
+                state: status::ADDING | if sell { SELL } else { 0 },
+                obj,
+                price,
+                count,
+                completed_count: 0,
+                completed_gold: 0,
+                seq: seq.max(0) as u64,
+            }),
+            collect: [None; COLLECT],
+        };
+        self.stockmarket_set(slot, value, invs);
+        true
+    }
+
+    /// Aborts the offer in slot `slot`: it is finished, and what it has not
+    /// traded goes to its collection box. A sell gets back its unsold objs;
+    /// a buy the coins held for the objs it has not bought, `price` each
+    /// (the change on a trade at a lower price is returned when the trade
+    /// is made). Returns `false` if the slot has no offer still trading.
+    pub(crate) fn stockmarket_abort_offer(&mut self, slot: usize) -> bool {
+        let cache = crate::core::engine().cache;
+        let invs = collect_invs(cache);
+        let Some(mut value) = self.stockmarket_now(invs).get(slot).copied() else {
+            return false;
+        };
+        let Some(mut offer) = value.offer else {
+            return false;
+        };
+        if offer.state & 7 == status::FINISHED {
+            return false;
+        }
+        let left = (offer.count - offer.completed_count).max(0);
+        let back = if offer.state & SELL == SELL {
+            Some((offer.obj, left))
+        } else {
+            let coins = cache.objs.get_by_debugname("coins").map(|o| o.id.g2());
+            let gold = (left as i64 * offer.price as i64).min(i32::MAX as i64) as i32;
+            coins.map(|coins| (coins, gold))
+        };
+        if let Some((obj, n)) = back.filter(|&(_, n)| n > 0)
+            && !put(&mut value.collect, obj, n)
+        {
+            return false;
+        }
+        offer.state = status::FINISHED | (offer.state & SELL);
+        value.offer = Some(offer);
+        self.stockmarket_set(slot, value, invs);
+        true
+    }
+
+    /// Sets slot `slot` to `value`: shows it, and saves the player on the
+    /// next tick.
+    fn stockmarket_set(
+        &mut self,
+        slot: usize,
+        value: StockSlot,
+        invs: &[Option<(TypeId, usize)>; SLOTS],
+    ) {
+        self.stockmarket[slot] = value;
+        self.stockmarket_save = true;
+        self.stockmarket_show_slot(slot, &value, invs[slot]);
+    }
+
     /// The player's slots, with each collection box as its inv holds it now.
     pub(crate) fn stockmarket_now(
         &self,
@@ -301,8 +404,58 @@ impl ActivePlayer {
 }
 
 impl Engine {
+    /// Takes the guide prices the database sent, (obj, price), in place of
+    /// any it sent before.
+    pub(crate) fn stockmarket_prices_read(&mut self, prices: Vec<(u16, i32)>) {
+        tracing::info!("{} Grand Exchange guide prices read", prices.len());
+        self.stockmarket_prices = prices.into_iter().collect();
+    }
+
+    /// The Grand Exchange's guide price of `obj`: its price on 2011-05-12, the
+    /// 647 client's build (the database's `stockmarket_prices`). A note's is
+    /// its obj's (`certlink`, as `oc_uncert`). `None` for an obj not on the exchange, or before the world
+    /// has read the prices.
+    pub fn guide_price(&self, obj: TypeId) -> Option<i32> {
+        let obj = match self.cache.objs.get_by_id(obj) {
+            Some(o) if o.certtemplate.is_some() => o.certlink.unwrap_or(obj),
+            _ => obj,
+        };
+        self.stockmarket_prices.get(&obj.g2()).copied()
+    }
+
+    /// Offers placed last tick start trading (status 2): 2011's box showed
+    /// "Submitting..." for about a second, then its bar (recordings
+    /// 3ussM7P1j00 @ 310 and 576, 2011-05-13; -Gn-5jo_nAI @ 120, 2011-05-22).
+    /// Each is saved to the database, the one shared book, this tick. Runs
+    /// before the tick's input, so an offer placed this tick waits for the
+    /// next.
+    pub(crate) fn stockmarket_submit(&mut self) {
+        let invs = collect_invs(self.cache);
+        for &pid in self.player_list.processing.iter() {
+            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+                continue;
+            };
+            for slot in 0..SLOTS {
+                let mut value = active.stockmarket[slot];
+                let Some(offer) = value
+                    .offer
+                    .as_mut()
+                    .filter(|o| o.state & 7 == status::ADDING)
+                else {
+                    continue;
+                };
+                offer.state = status::IN_PROGRESS | (offer.state & SELL);
+                active.stockmarket[slot] = value;
+                active.stockmarket_save = true;
+                active.stockmarket_show_slot(slot, &value, invs[slot]);
+            }
+        }
+    }
+
     /// Copies this tick's changes to the collection boxes of the player in
-    /// slot `pid` back to their slots, to be saved on the next tick.
+    /// slot `pid` back to their slots, to be saved on the next tick. A
+    /// finished offer whose box is now empty is cleared, and its slot sent
+    /// empty.
     pub(crate) fn stockmarket_sync(&mut self, pid: u16) {
         let invs = collect_invs(self.cache);
         let Some(active) = self.player_list.get_mut(pid) else {
@@ -315,7 +468,16 @@ impl Engine {
         if active.player.bot || !changed {
             return;
         }
-        let now = active.stockmarket_now(invs);
+        let mut now = active.stockmarket_now(invs);
+        for (i, slot) in now.iter_mut().enumerate() {
+            // A finished offer whose box has been emptied is gone: the box
+            // shows "Empty" again (2011: 2uLy7NXh9aU @ 17-22, 2011-02-24).
+            let finished = slot.offer.is_some_and(|o| o.state & 7 == status::FINISHED);
+            if finished && slot.collect.iter().all(Option::is_none) {
+                *slot = StockSlot::default();
+                active.write(slot.packet(i as u8));
+            }
+        }
         if now != active.stockmarket {
             active.stockmarket = now;
             active.stockmarket_save = true;

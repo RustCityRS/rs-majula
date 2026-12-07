@@ -292,6 +292,10 @@ pub enum DbResponse {
         user37: u64,
         suggestions: Vec<String>,
     },
+    /// The Grand Exchange's guide prices, (obj, price), read on each connect
+    /// before [`DbResponse::DbReady`].
+    #[cfg(all(since_647, before_742))]
+    StockmarketPrices(Vec<(u16, i32)>),
     /// Rev-647: the clan a [`DbRequest::LoadClan`] found, if any.
     #[cfg(all(since_647, before_742))]
     Clan {
@@ -694,6 +698,19 @@ async fn serve(
         return Served::Lost(e);
     }
     let _ = response_tx.send(DbResponse::Lease { at });
+    // The guide prices are the one book's too: every world reads the same
+    // table, so they agree.
+    #[cfg(all(since_647, before_742))]
+    match db.stockmarket_prices().await {
+        Ok(prices) => {
+            let prices = prices
+                .into_iter()
+                .filter_map(|(obj, price)| Some((u16::try_from(obj).ok()?, price)))
+                .collect();
+            let _ = response_tx.send(DbResponse::StockmarketPrices(prices));
+        }
+        Err(e) => return Served::Lost(e),
+    }
     if lease.is_none() {
         *lease = Some(AbortOnDrop(tokio::spawn(lease_task(
             config.db.clone(),
@@ -1909,6 +1926,9 @@ mod tests {
         tx: UnboundedSender<DbRequest>,
         rx: UnboundedReceiver<DbResponse>,
         leases: u32,
+        /// The Grand Exchange's guide prices, as the task last sent them.
+        #[cfg(all(since_647, before_742))]
+        prices: Vec<(u16, i32)>,
     }
 
     const HOPPER: &str = "hopper";
@@ -1930,24 +1950,33 @@ mod tests {
                 block_multilog: false,
             };
             tokio::spawn(db_client_task(config, req_rx, resp_tx));
-            let mut world = World { tx, rx, leases: 0 };
+            let mut world = World {
+                tx,
+                rx,
+                leases: 0,
+                #[cfg(all(since_647, before_742))]
+                prices: Vec::new(),
+            };
             assert!(matches!(world.next().await, DbResponse::DbReady));
             // The world holds a lease before it accepts any login.
             assert_eq!(world.leases, 1);
             world
         }
 
-        /// The next response, skipping lease renewals (but counting them).
+        /// The next response, skipping lease renewals (but counting them) and
+        /// guide prices (but keeping them).
         async fn next(&mut self) -> DbResponse {
             loop {
                 let response = timeout(Duration::from_secs(10), self.rx.recv())
                     .await
                     .expect("db task stalled")
                     .expect("db task stopped");
-                if !matches!(response, DbResponse::Lease { .. }) {
-                    return response;
+                match response {
+                    DbResponse::Lease { .. } => self.leases += 1,
+                    #[cfg(all(since_647, before_742))]
+                    DbResponse::StockmarketPrices(prices) => self.prices = prices,
+                    response => return response,
                 }
-                self.leases += 1;
             }
         }
 
@@ -2165,6 +2194,19 @@ mod tests {
                 .any(|w| w.node_id == 2)
         );
         assert_eq!(loaded_x(one.load().await), Some(3200));
+    }
+
+    /// A world reads the Grand Exchange's guide prices, 2011-05-12's
+    /// (migration 0053), each time it connects and before it takes logins,
+    /// so the exchange has them from its first offer.
+    #[cfg(all(since_647, before_742))]
+    #[sqlx::test(migrator = "rs_db::MIGRATOR")]
+    #[ignore = "needs DATABASE_URL"]
+    async fn a_world_reads_the_guide_prices_when_it_connects(pool: sqlx::PgPool) {
+        let world = World::start(&pool, 1).await;
+        let prices: std::collections::HashMap<u16, i32> = world.prices.iter().copied().collect();
+        assert_eq!(prices.len(), 3415, "one for each obj on the exchange");
+        assert_eq!(prices.get(&453), Some(&214), "coal");
     }
 
     /// Rev-647: two worlds on one database never overwrite each other's Grand

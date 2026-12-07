@@ -1180,6 +1180,40 @@ impl ScriptPlayer for ActivePlayer {
         }
     }
 
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_offer(&self, slot: usize) -> Option<rs_vm::engine::StockmarketOffer> {
+        let slot = self.stockmarket.get(slot)?;
+        Some(
+            slot.offer
+                .map_or_else(Default::default, |o| rs_vm::engine::StockmarketOffer {
+                    state: o.state,
+                    obj: o.obj,
+                    price: o.price,
+                    count: o.count,
+                    completed_count: o.completed_count,
+                    completed_gold: o.completed_gold,
+                }),
+        )
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_place(
+        &mut self,
+        slot: usize,
+        sell: bool,
+        obj: TypeId,
+        count: i32,
+        price: i32,
+    ) -> bool {
+        let seq = engine().date_millis();
+        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price, seq)
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_abort(&mut self, slot: usize) -> bool {
+        self.stockmarket_abort_offer(slot)
+    }
+
     /// Sends a game message to the player's chatbox with automatic line wrapping.
     ///
     /// # Call Stack
