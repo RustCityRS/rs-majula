@@ -8,6 +8,7 @@
 
 [opheld1,romcom_reward_lamp]
 %if1 = ^xplamp_none;
+%if2 = 0;
 %temp = ^xplamp_lamp_romcom;
 if_openmain(interface_134);
 
@@ -20,6 +21,7 @@ if (stat_base($stat) <= 5) {
 if_close;
 inv_del(inv, romcom_reward_lamp, 1);
 %if1 = ^xplamp_none;
+%if2 = 0;
 %temp = ^xplamp_lamp_genie;
 stat_advance($stat, 2000);
 sound_synth(found_gem, 1, 0);
