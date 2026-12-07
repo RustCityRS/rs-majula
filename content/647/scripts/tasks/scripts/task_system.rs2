@@ -60,6 +60,15 @@ while ($slot <= 6) {
 %varclient_1423 = $total;
 %varclient_1424 = $done;
 
+// The panel's advice ("This bar shows you six Tasks you can do nearby...", task_side:advice_layer,
+// 1056:171, hidden in the cache) is shown by the client: cs2 3973 unhides it each time the panel
+// is drawn (varc 1428 arrives) while varc 1421 is 0. Cache 786's Close (1056:174) transmits op 1
+// with no client script, unlike the Stats panel's advice Close (320:205, cs2 4103 hides it in the
+// client): the server hides it. "Do not show this again" (1056:173) is the client's own: cs2 4011
+// flips varc 1421 (scope=perm) and its tick, and cs2 3973 then leaves the advice hidden.
+[if_button,task_side:advice_close]
+if_sethide(task_side:advice_layer, true);
+
 [proc,task_set_slot](int $slot, int $index)
 switch_int ($slot) {
     case 1 : %varplayerbit_8587 = $index;
