@@ -1,0 +1,400 @@
+# REVIEW: npcs
+
+Values taken from Void (634), or kept only because our scripts have them, that are not backed by a
+May 2011 source. One line each: element | value | source | why. Tyler decides.
+
+- Air wizard (air_wizard) | drop_table=air_wizard | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Al-Kharid warrior (al_kharid_warrior) | max_hit_melee=20, drop_table=citizen | data/area/kharidian_desert/al_kharid/al_kharid.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Animated Adamant Armour (animated_adamant_armour) | immune_poison=True, max_hit_melee=120, drop_table=animated_adamant_armour | data/minigame/warriors_guild/warriors_guild.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Anja (rimmington_anja) | drops Fire rune | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Balfrug Kreeyath (balfrug_kreeyath) | drop_table=zamorak_bodyguard | data/area/troll_country/god_wars_dungeon/zamorak/zamorak.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Bandit (bandit) | drops Air rune, Blood rune, Mind rune, Water rune | our script content/647/scripts/drop tables/scripts/bandit.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Basilisk (basilisk) | drop_table=basilisk | data/area/fremennik_province/rellekka/fremennik_dungeon/basilisk/basilisk.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Basilisk boss (basilisk_boss) | drop_table=bones | data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black Guard (fai_black_guard_01) | drops Bronze bar, Coal, Coins, Copper ore, Hammer, Iron bar, Iron ore, Tin ore | our script content/647/scripts/drop tables/scripts/dwarf.rs2:15 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Black Heather (black_heather) | drops Mind rune, Steel longsword, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Black Heather (black_heather) | max_hit_melee=40, drop_table=wilderness_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black Knight (black_knight) | drop_table=black_knight | data/entity/npc/monster/knights/black_knights/black_knights.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black Knight (black_knight) | drops Bones | our script content/647/scripts/drop tables/scripts/black_knight.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Black demon (black_demon) | drop_table=black_demon | data/entity/npc/monster/demon/demons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black demon (black_demon) | drops Ashes | our script content/647/scripts/drop tables/scripts/black_demon.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Black dragon (black_dragon) | drop_table=black_dragon | data/entity/npc/monster/draconic/dragons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black unicorn (black_unicorn) | max_hit_melee=30, drop_table=black_unicorn | data/area/fremennik_province/rellekka/rellekka.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Black unicorn Foal (black_unicorn_foal) | max_hit_melee=30, drop_table=bones | data/area/fremennik_province/rellekka/rellekka.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Blood Blamish Snail (blood_blamish_snail) | drop_table=blood_blamish_snail | data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Blood reaver (blood_reaver) | drop_table=blood_reaver | data/area/troll_country/god_wars_dungeon/god_wars.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Bloodveld (bloodveld) | drop_table=bloodveld | data/entity/npc/monster/undead/bloodveld/bloodveld.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Blue dragon (blue_dragon) | drop_table=blue_dragon | data/entity/npc/monster/draconic/dragons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Bree (bree) | drop_table=saradomin_bodyguard | data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Bronze dragon (bronze_dragon) | drops bolts | our script content/647/scripts/drop tables/scripts/bronze_dragon.rs2:3 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Cave crawler (cave_crawler) | drop_table=cave_crawler | data/entity/npc/monster/cave/cave_crawler/cave_crawler.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Cave goblin miner (cave_goblin_miner) | max_hit_melee=20, drop_table=cave_goblin_miner | data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Cave horror (cave_horror) | drop_table=cave_horror | data/area/morytania/mos_le_harmless/caves/mos_le_harmless_caves.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ceolburg (death_woman_outdoors2) | drops Bones, Bronze med helm, Cabbage, Chaos rune, Copper ore, Earth rune, Mind rune | our script content/647/scripts/drop tables/scripts/man.rs2:6 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Chaos druid (chaos_druid) | max_hit_melee=20, drop_table=chaos_druid | data/entity/npc/humanoid/chaos_druid/chaos_druid.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Chaos druid warrior (chaos_druid_warrior) | drops Bones, Super defence (1) | our script content/647/scripts/drop tables/scripts/chaos_druid_warrior.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Chaos druid warrior (chaos_druid_warrior) | max_hit_melee=50 | data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Chicken (chicken) | immune_poison=True, drop_table=chicken | data/entity/npc/animal/chicken/chicken.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Chronozon (chronozon) | max_hit_melee=180 | data/quest/members/family_crest/family_crest.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Colonel Radick (colonel_radick) | drops Earth rune, Steel sword | our script content/647/scripts/drop tables/scripts/yanille_soldier_tower_guard.rs2:3 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Colonel Radick (colonel_radick) | max_hit_melee=40, drop_table=soldier_yanille | data/area/kandarin/yanille/yanille.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Commander Zilyana (commander_zilyana) | immune_poison=True | data/area/troll_country/god_wars_dungeon/saradomin/saradomin.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Cow (cow) | drops $weapon | our script content/647/scripts/drop tables/scripts/cow.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Cow calf (calf) | drops $weapon | our script content/647/scripts/drop tables/scripts/cow.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Cuffs (falador_doric_area_man1) | drops Bones, Bronze med helm, Earth talisman | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Customs officer (customs_officer) | drop_table=bones | data/area/kharidian_desert/rock_island_prison/rock_island_prison.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Dark warrior (dark_warrior) | max_hit_melee=20, drop_table=dark_warrior | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Deadly red spider (deadly_red_spider) | drop_table=deadly_red_spider | data/entity/npc/monster/reptile/spider/spider.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Desert Wolf (desert_wolf) | max_hit_melee=30, drop_table=wolf_bones | data/area/kharidian_desert/kharidian_desert.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Donny the Lad (donny_the_lad) | drops Body rune, Mind rune, Nature rune, Silver ore, Steel full helm, Steel longsword, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Donny the Lad (donny_the_lad) | max_hit_melee=40, drop_table=wilderness_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Druid (wolf_druid_male1) | drops Bones | our script content/647/scripts/drop tables/scripts/druid.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Drunken man (falador_man1) | drops Bronze arrow, Bronze bolts, Bronze med helm, Cabbage, Chaos rune, Coins, Copper ore, Earth rune, Earth talisman, Fire rune, Fishing bait, Iron dagger | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Duckling (duckling) | drop_table=bones | data/entity/npc/animal/birds/birds.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Dwarf (dwarf) | drop_table=dwarf | data/entity/npc/humanoid/dwarf/dwarf.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Earth wizard (earth_wizard) | drop_table=earth_wizard | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Elvarg (elvarg) | max_hit_melee=80, drop_table=elvarg | data/area/karamja/crandor/crandor.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Farmer (farmer1) | drops Earth rune | our script content/647/scripts/drop tables/scripts/farmer.rs2:7 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Fire wizard (fire_wizard) | drop_table=fire_wizard | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Flight Kilisa (flight_kilisa) | drop_table=armadyl_bodyguard | data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Flockleader Geerin (flockleader_geerin) | drop_table=armadyl_bodyguard | data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Flying female vampire (flying_female_vampire) | drop_table=empty | data/area/morytania/meiyerditch/meiyerditch.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl10_1) | drop_table=forgotten_mage_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl10_2) | drop_table=forgotten_mage_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl10_3) | drop_table=forgotten_mage_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl10_4) | drop_table=forgotten_mage_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl1_1) | drop_table=forgotten_mage_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl1_2) | drop_table=forgotten_mage_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl1_3) | drop_table=forgotten_mage_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl1_4) | drop_table=forgotten_mage_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl2_1) | drop_table=forgotten_mage_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl2_2) | drop_table=forgotten_mage_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl2_3) | drop_table=forgotten_mage_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl2_4) | drop_table=forgotten_mage_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl3_1) | drop_table=forgotten_mage_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl3_2) | drop_table=forgotten_mage_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl3_3) | drop_table=forgotten_mage_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl3_4) | drop_table=forgotten_mage_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl4_1) | drop_table=forgotten_mage_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl4_2) | drop_table=forgotten_mage_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl4_3) | drop_table=forgotten_mage_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl4_4) | drop_table=forgotten_mage_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl5_1) | drop_table=forgotten_mage_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl5_2) | drop_table=forgotten_mage_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl5_3) | drop_table=forgotten_mage_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl5_4) | drop_table=forgotten_mage_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl6_1) | drop_table=forgotten_mage_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl6_2) | drop_table=forgotten_mage_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl6_3) | drop_table=forgotten_mage_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl6_4) | drop_table=forgotten_mage_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl7_1) | drop_table=forgotten_mage_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl7_2) | drop_table=forgotten_mage_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl7_3) | drop_table=forgotten_mage_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl7_4) | drop_table=forgotten_mage_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl8_1) | drop_table=forgotten_mage_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl8_2) | drop_table=forgotten_mage_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl8_3) | drop_table=forgotten_mage_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl8_4) | drop_table=forgotten_mage_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl9_1) | drop_table=forgotten_mage_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl9_2) | drop_table=forgotten_mage_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl9_3) | drop_table=forgotten_mage_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten mage (rand_human_magic_lvl9_4) | drop_table=forgotten_mage_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl10_1) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl10_2) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl10_3) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl10_4) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl11_1) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl11_2) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl11_3) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl11_4) | drop_table=forgotten_ranger_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl1_1) | drop_table=forgotten_ranger_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl1_2) | drop_table=forgotten_ranger_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl1_3) | drop_table=forgotten_ranger_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl1_4) | drop_table=forgotten_ranger_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl2_1) | drop_table=forgotten_ranger_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl2_2) | drop_table=forgotten_ranger_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl2_3) | drop_table=forgotten_ranger_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl2_4) | drop_table=forgotten_ranger_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl3_1) | drop_table=forgotten_ranger_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl3_2) | drop_table=forgotten_ranger_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl3_3) | drop_table=forgotten_ranger_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl3_4) | drop_table=forgotten_ranger_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl4_1) | drop_table=forgotten_ranger_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl4_2) | drop_table=forgotten_ranger_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl4_3) | drop_table=forgotten_ranger_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl4_4) | drop_table=forgotten_ranger_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl5_1) | drop_table=forgotten_ranger_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl5_2) | drop_table=forgotten_ranger_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl5_3) | drop_table=forgotten_ranger_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl5_4) | drop_table=forgotten_ranger_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl6_1) | drop_table=forgotten_ranger_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl6_2) | drop_table=forgotten_ranger_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl6_3) | drop_table=forgotten_ranger_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl6_4) | drop_table=forgotten_ranger_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl7_1) | drop_table=forgotten_ranger_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl7_2) | drop_table=forgotten_ranger_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl7_3) | drop_table=forgotten_ranger_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl7_4) | drop_table=forgotten_ranger_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl8_1) | drop_table=forgotten_ranger_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl8_2) | drop_table=forgotten_ranger_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl8_3) | drop_table=forgotten_ranger_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl8_4) | drop_table=forgotten_ranger_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl9_1) | drop_table=forgotten_ranger_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl9_2) | drop_table=forgotten_ranger_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl9_3) | drop_table=forgotten_ranger_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten ranger (rand_human_ranged_lvl9_4) | drop_table=forgotten_ranger_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_11) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_13) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_15) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_16) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_17) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_2) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_7) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl10_8) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_1) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_11) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_15) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_18) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_2) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_20) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_3) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl11_9) | drop_table=forgotten_warrior_lvl10 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_13) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_14) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_18) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_19) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_2) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_20) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_7) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl1_8) | drop_table=forgotten_warrior_lvl1 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_1) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_10) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_11) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_15) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_19) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_3) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_7) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl2_8) | drop_table=forgotten_warrior_lvl2 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_11) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_12) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_15) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_16) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_17) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_2) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_6) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl3_7) | drop_table=forgotten_warrior_lvl3 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_10) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_12) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_15) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_2) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_20) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_21) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_4) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl4_8) | drop_table=forgotten_warrior_lvl4 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_1) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_11) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_13) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_15) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_18) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_3) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_5) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl5_9) | drop_table=forgotten_warrior_lvl5 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_10) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_12) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_17) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_18) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_19) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_2) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_4) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_6) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_7) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl6_8) | drop_table=forgotten_warrior_lvl6 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_1) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_11) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_13) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_17) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_18) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_7) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl7_9) | drop_table=forgotten_warrior_lvl7 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_12) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_15) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_16) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_17) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_5) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_6) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_7) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl8_8) | drop_table=forgotten_warrior_lvl8 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_14) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_17) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_19) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_2) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_21) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_4) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_6) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Forgotten warrior (rand_human_melee_lvl9_8) | drop_table=forgotten_warrior_lvl9 | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Fortress guard (fortress_guard) | drop_table=bones | data/area/asgarnia/black_knights_fortress/black_knight.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Gargoyle (gargoyle) | drop_table=gargoyle | data/area/morytania/slayer_tower/gargoyle/gargoyle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- General Graardor (general_graardor) | immune_poison=True | data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml (Void 634) | not May 2011; decide whether to use
+- General Khazard (general_khazard) | max_hit_melee=90 | data/quest/members/fight_arena/fight_arena.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ghoul (ghoul) | drop_table=ghoul | data/area/morytania/canifis/canifis.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ghoul Champion (ghoul_champion) | max_hit_melee=90 | data/minigame/champions_challenge/champions_challenge.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant Mole (giant_mole) | max_hit_melee=210 | data/entity/npc/boss/giant_mole/giant_mole.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant bat (bat) | drop_table=bat | data/entity/npc/animal/bat/bat.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant frog (giant_frog) | max_hit_melee=90, drop_table=giant_frog | data/area/misthalin/dorgesh_kaan/agility/dorgesh_kaan_agility_course.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_1) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_2) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_3) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_4) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_5) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_6) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Giant rat (rand_giant_rat_7) | drop_table=dungeoneering_bones | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Gnome (gnome) | drop_table=bones | data/area/kandarin/arandar/arandar.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Gnome Archer (gnome_archer) | drop_table=bones | data/area/kandarin/battlefield/battlefield.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Gnome Driver (gnome_driver) | max_hit_melee=10 | data/area/kandarin/battlefield/battlefield.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Goblin guard (goblin_guard) | max_hit_melee=50, drop_table=goblin | data/area/misthalin/lumbridge/cellar/goblin_mines/goblin_mines.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Grave scorpion (grave_scorpion) | drop_table=scorpion | data/entity/npc/monster/reptile/scorpion/scorpion.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Greater demon (greater_demon) | drop_table=greater_demon | data/entity/npc/monster/demon/demons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Greater demon (greater_demon) | drops Ashes | our script content/647/scripts/drop tables/scripts/drop_reissues_2011.rs2:60 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Grizzly bear cub (regicide_darkbear_cub1) | drops Bear fur | our script content/647/scripts/drop tables/scripts/bear.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Guard Bandit (guard_bandit) | max_hit_melee=30, drop_table=guard_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Hellhound (hellhound) | drop_table=hellhound | data/entity/npc/monster/demon/hellhound/hellhound.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Hengel (rimmington_hengel) | drops Bronze med helm | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Hero (hero) | max_hit_melee=90, drop_table=hero | data/area/kandarin/ardougne/east_ardougne.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Hobgoblin (hobgoblin) | drops Iron spear | our script content/647/scripts/drop tables/scripts/hobgoblin.rs2:13 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Hobgoblin (hobgoblin_armed) | drop_table=hobgoblin | data/entity/npc/monster/goblin/hobgoblin/hobgoblin.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Hygd (death_woman_outdoors1) | drops Bronze arrow, Bronze med helm, Cabbage, Chaos rune, Copper ore, Earth rune, Iron dagger, Mind rune | our script content/647/scripts/drop tables/scripts/man.rs2:6 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Ice Queen (ice_queen) | max_hit_melee=100, drop_table=ice_queen | data/area/asgarnia/white_wolf_mountain/ice_queens_lair/ice_queens_lair.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (ice_spider) | drop_table=ice_spider | data/area/kandarin/temple_of_ikov/temple_of_ikov.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_0) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_1) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_10) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_2) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_3) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_4) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_5) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_6) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_7) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_8) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice spider (rand_ice_spider_9) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ice warrior (icewarrior) | drops Bones | our script content/647/scripts/drop tables/scripts/ice_warrior.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Icefiend (icefiend) | drop_table=icefiend | data/entity/npc/monster/fiend/icefiend/icefiend.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Imp (imp) | drop_table=imp | data/entity/npc/monster/imp/imp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Imp (imp) | drops Clay | our script content/647/scripts/drop tables/scripts/imp.rs2:7 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Invrigar the Necromancer (invrigar_the_necromancer) | drop_table=invrigar_the_necromancer | data/area/kandarin/tower_of_life/tower_of_life.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Iron dragon (iron_dragon) | drops bolts | our script content/647/scripts/drop tables/scripts/iron_dragon.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Jeff (falador_doric_area_man4) | drops Bones | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Jelly (jelly) | drop_table=jelly | data/entity/npc/monster/jelly/jelly.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Jogre Champion (jogre_champion) | max_hit_melee=100 | data/minigame/champions_challenge/champions_challenge.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Jonny the beard (jonny_the_beard) | drop_table=jonny_the_beard | data/area/misthalin/varrock/varrock.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kalphite Queen (kalphite_flyingqueen) | drops cert wine of zamorak | our script content/647/scripts/drop tables/scripts/kalphite_queen.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Kalphite Queen (kalphite_queen) | drop_table=kalphite_queen | data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kalphite Soldier (kalphite_soldier) | drop_table=kalphite_soldier | data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kalphite Worker (kalphite_worker) | drop_table=kalphite_worker | data/area/kharidian_desert/kalphite_hive/kalphite_hive.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Knight of Ardougne (knight_of_ardougne) | max_hit_melee=60, drop_table=knight_of_ardougne | data/area/kandarin/ardougne/east_ardougne.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kraka (death_troll_guard2) | drops Prison key | our script content/647/scripts/drop tables/scripts/troll_commander.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Kree'arra (kree_arra) | immune_poison=True | data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kurask (kurask) | drop_table=kurask | data/entity/npc/monster/kurask/kurask.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Kurask minion (kurask_minion) | drop_table=bones | data/area/kharidian_desert/pollnivneach/dungeon/pollninveach_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Lesser Demon Champion (lesser_demon_champion) | max_hit_melee=150 | data/minigame/champions_challenge/champions_challenge.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Lesser demon (dragonslayer_demon) | drops Ashes, Key | our script content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:139 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Lesser demon (lesser_demon) | drop_table=lesser_demon | data/entity/npc/monster/demon/demons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Lesser demon (lesser_demon) | drops Ashes | our script content/647/scripts/drop tables/scripts/drop_reissues_2011.rs2:56 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Locust (locust) | drop_table=locust | data/area/kharidian_desert/sophanem/sophanem.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Man (man) | drop_table=human | data/entity/npc/humanoid/human/humans.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Melee dummy (melee_dummy) | immune_poison=True, drop_table=empty | data/area/misthalin/lumbridge/combat_hall/combat_hall.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Molanisk (molanisk) | max_hit_melee=50, drop_table=molanisk | data/area/misthalin/dorgesh_kaan/dorgesh_kaan.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Monk of Zamorak (priestperilevilmonk1) | drop_table=evil_monk | data/quest/members/priest_in_peril/priest_in_peril.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Monk of Zamorak (priestperilevilmonk2) | drop_table=bones | data/quest/members/priest_in_peril/priest_in_peril.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Monk of Zamorak (priestperilevilmonk3) | max_hit_melee=30, drop_table=bones | data/quest/members/priest_in_peril/priest_in_peril.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mountain troll (death_troll_melee1) | drops Cell key 1, Cell key 2 | our script content/647/scripts/drop tables/scripts/mountain_troll.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Mourner (mourner) | max_hit_melee=100 | data/area/kandarin/ardougne/west/west_ardougne.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mugger (mugger) | drop_table=mugger | data/entity/npc/humanoid/mugger/mugger.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mugger (mugger_2697) | drops Bronze arrow, Chaos rune, Earth talisman, Fire rune, Iron dagger | our script content/647/scripts/drop tables/scripts/man.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Mysterious shade (rand_mysterious_shade_0) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_1) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_10) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_11) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_2) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_3) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_4) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_5) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_6) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_7) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_8) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Mysterious shade (rand_mysterious_shade_9) | drop_table=dungeoneering | data/skill/dungeoneering/monster/dungeon_monster.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Necromancer (necromancer) | max_hit_melee=30, drop_table=necromancer | data/area/kandarin/tower_of_life/tower_of_life.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Nezikchened (nezikchened) | max_hit_melee=180 | data/quest/members/legends_quest/legends_quest.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Otherworldly being (otherworldly_being) | drop_table=otherworldly_being | data/area/misthalin/zanaris/zanaris.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Otherworldly being (otherworldly_being) | drops null | our script content/647/scripts/drop tables/scripts/otherworldly_being.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Paladin (paladin) | max_hit_melee=80, drop_table=paladin | data/area/kandarin/ardougne/east_ardougne.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Pee Hat (death_troll_guard1) | drops Prison key | our script content/647/scripts/drop tables/scripts/troll_commander.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Plague frog (plague_frog) | max_hit_melee=20, drop_table=bones | data/area/kharidian_desert/sophanem/sophanem.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Poison Scorpion (poison_scorpion) | drop_table=scorpion | data/entity/npc/monster/reptile/scorpion/scorpion.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Possessed pickaxe (possessed_pickaxe) | drop_table=possessed_pickaxe | data/area/wilderness/chaos_tunnels/chaos_tunnels.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Rat (rat) | drop_table=rat | data/entity/npc/animal/rat/rat.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ravenous ghoul (ravenous_ghoul) | drop_table=ravenous_ghoul | data/skill/slayer/slayer_challenge.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ravenous vampire (ravenous_vampire) | drop_table=ravenous_vampire | data/skill/slayer/slayer_challenge.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Red dragon (red_dragon) | drop_table=red_dragon | data/entity/npc/monster/draconic/dragons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Rockslug (rockslug) | drop_table=rockslug | data/entity/npc/monster/rock/rockslug/rockslug.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Rogue (rogue) | drops Bones | our script content/647/scripts/drop tables/scripts/rogue.rs2:4 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Salarin the Twisted (salarin_the_twisted) | max_hit_melee=70, drop_table=salarin_the_twisted | data/area/kandarin/yanille/agility_dungeon/yanille_agility_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Saradomin wizard (trail_hard2) | drops Air battlestaff | our script content/647/scripts/minigames/game_trail/scripts/hard/saradomin_wizard.rs2:59 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Scorpion (scorpion) | drop_table=scorpion | data/entity/npc/monster/reptile/scorpion/scorpion.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sergeant Grimspike (sergeant_grimspike) | drop_table=bandos_bodyguard | data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sergeant Steelwill (sergeant_steelwill) | drop_table=bandos_bodyguard | data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sergeant Strongstack (sergeant_strongstack) | drop_table=bandos_bodyguard | data/area/troll_country/god_wars_dungeon/bandos/bandos.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Shadow spider (shadow_spider) | drop_table=empty | data/area/kandarin/baxtorian_falls/waterfall_dungeon/waterfall_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Shadow warrior (shadow_warrior) | drop_table=shadow_warrior | data/area/kandarin/legends_guild/dungeon/legends_guild_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Shadow warrior (shadow_warrior) | drops Bones | our script content/647/scripts/drop tables/scripts/shadow_warrior.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Shantay Guard (shantay_guard) | max_hit_melee=30, drop_table=bones | data/area/kharidian_desert/al_kharid/shantay_pass/shantay_pass.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Bedivere (sir_bedivere) | max_hit_melee=140 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Gawain (sir_gawain) | max_hit_melee=190 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Kay (sir_kay) | max_hit_melee=220 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Lancelot (sir_lancelot) | max_hit_melee=230 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Lucan (sir_lucan) | max_hit_melee=190 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Palomedes (sir_palomedes) | max_hit_melee=180 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Pelleas (sir_pelleas) | max_hit_melee=150 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Sir Tristram (sir_tristram) | max_hit_melee=150 | data/area/kandarin/camelot/castle/camelot_castle.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Skeletal miner (skeletal_miner) | max_hit_melee=60, drop_table=skeletal_miner | data/quest/members/haunted_mine/abandoned_mine.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Skeleton (skeleton_unarmed) | drop_table=skeleton_unarmed | data/entity/npc/monster/undead/skeleton/skeletons.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Skeleton Hellhound (skeleton_hellhound) | max_hit_melee=120, drop_table=skeleton_hellhound | data/quest/members/in_search_of_the_myreque/in_search_of_the_myreque.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Snake (snake) | drop_table=bones | data/entity/npc/monster/reptile/snake/snake.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Speedy Keith (speedy_keith) | drops Body rune, Bones, Chaos rune, Mind rune, Steel full helm, Steel longsword, Water rune, cert swordfish | our script content/647/scripts/drop tables/scripts/bandit_camp_leaders.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Speedy Keith (speedy_keith) | max_hit_melee=40, drop_table=wilderness_bandit | data/area/wilderness/bandit_camp/wilderness_bandit_camp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Spider (spider) | drop_table=spider | data/entity/npc/monster/reptile/spider/spider.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Steel dragon (steel_dragon) | drops bolts | our script content/647/scripts/drop tables/scripts/steel_dragon.rs2:2 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Stick (death_troll_leuitanant) | drops Prison key | our script content/647/scripts/drop tables/scripts/troll_commander.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Suit of armour (suit_of_armour) | drop_table=human | data/area/asgarnia/taverley/dungeon/taverley_dungeon.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Temple guardian (priestperilguarddog) | max_hit_melee=30, drop_table=temple_guardian | data/quest/members/priest_in_peril/priest_in_peril.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Terrorbird (terrorbird) | drop_table=terrorbird | data/area/kandarin/tree_gnome_stronghold/tree_gnome_stronghold.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Thug (thug) | drop_table=thug | data/entity/npc/humanoid/thug/thug.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Tower guard (tower_guard) | max_hit_melee=40, drop_table=soldier_yanille | data/area/kandarin/yanille/yanille.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Tribesman (tribesman) | drops Bread, Coins | our script content/647/scripts/drop tables/scripts/tribesman.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Tribesman (tribesman) | max_hit_melee=40, drop_table=tribesman | data/area/karamja/karamja.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Troll general (troll_general) | drops Prison key | our script content/647/scripts/drop tables/scripts/troll_commander.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Tstanon Karlak (tstanon_karlak) | drop_table=zamorak_bodyguard | data/area/troll_country/god_wars_dungeon/zamorak/zamorak.npcs.toml (Void 634) | not May 2011; decide whether to use
+- TzHaar-Ket (tzhaar_ket) | drop_table=tzhaar_ket | data/area/karamja/tzhaar_city/tzhaar_city.npcs.toml (Void 634) | not May 2011; decide whether to use
+- TzHaar-Mej (tzhaar_mej) | drop_table=tzhaar_mej | data/area/karamja/tzhaar_city/tzhaar_city.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Ugthanki (ugthanki) | drops Raw ugthanki meat | our script content/647/scripts/drop tables/scripts/ugthanki.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Unicorn (unicorn) | drop_table=unicorn | data/area/misthalin/barbarian_village/barbarian_village.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Unicorn (unicorn) | drops Bones, Unicorn horn | our script content/647/scripts/drop tables/scripts/unicorn.rs2:1 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Vampire (vampire) | drop_table=vampyre | data/area/morytania/mort_myre_swamp/mort_myre_swamp.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Vampyre Juvenile (vampyre_juvenile) | drop_table=empty | data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Viyeldi (viyeldi) | max_hit_melee=80 | data/quest/members/legends_quest/legends_quest.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Vyrewatch (vyrewatch) | drop_table=vyrewatch | data/area/morytania/burgh_de_rott/burgh_de_rott.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Warped bat (warped_bat) | drop_table=warped_bat | data/entity/npc/monster/undead/warped/warped.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Warped cockroach (warped_cockroach) | drop_table=warped_cockroach | data/entity/npc/monster/undead/warped/warped.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Warrior woman (warrior_woman) | drop_table=warrior_woman | data/area/kandarin/ardougne/east_ardougne.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Water wizard (water_wizard) | drop_table=water_wizard | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Weaponsmaster (weaponsmaster) | drop_table=bones | data/area/misthalin/varrock/varrock.npcs.toml (Void 634) | not May 2011; decide whether to use
+- White Knight (white_knight) | drop_table=white_knight | data/area/asgarnia/falador/falador.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Wingman Skree (wingman_skree) | drop_table=armadyl_bodyguard | data/area/troll_country/god_wars_dungeon/armadyl/armadyl.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Wizard (wizard) | drop_table=wizard | data/area/misthalin/wizards_tower/wizards_tower.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Wolf (wolf) | drop_table=wolf | data/entity/npc/animal/wolf/wolf.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Woman (woman) | drop_table=human | data/entity/npc/humanoid/human/humans.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Wormbrain (wormbrain) | drops Map part | our script content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:12 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Yak (yak) | immune_poison=True, drop_table=yak | data/area/fremennik_province/fremennik_isles/neitiznot/neitiznot.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Zombie (dragonslayer_zombie_1_key) | drops Key | our script content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:116 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Zombie (zogre_human_brentle_vahn) | max_hit_melee=40, drop_table=zogre_human_brentle_vahn | data/quest/members/zogre_flesh_eaters/zogre_flesh_eaters.npcs.toml (Void 634) | not May 2011; decide whether to use
+- Zombie (zombie_entranan) | drops Bronze arrow | our script content/647/scripts/drop tables/scripts/drop_reissues_2011.rs2:83 | in our table, not in the 2011 wiki drop list; keep, remove or source
+- Zombie rat (dragonslayer_giantrat_1_key) | drops Key, Raw rat meat | our script content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:77 | in our table, not in the 2011 wiki drop list; keep, remove or source
