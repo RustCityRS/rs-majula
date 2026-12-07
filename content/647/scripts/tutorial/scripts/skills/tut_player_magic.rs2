@@ -59,6 +59,6 @@ if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
 // freezes, and stat reductions dont continue ever, even if you have autocast enabled.
 // crumble undead continues autocast for some reason
 if (~player_autocast_enabled = true & db_getfield($spell_data, magic_spell_table:continue_by_autocast, 0) = true) {
-    p_opnpct(db_getfield(~get_spell_data(%varplayer_59), magic_spell_table:spellcom, 0));
+    p_opnpct(db_getfield(~get_spell_data(~player_autocast_spell), magic_spell_table:spellcom, 0));
 }
 return($duration);
