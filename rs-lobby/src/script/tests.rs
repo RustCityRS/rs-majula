@@ -35,7 +35,7 @@ use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::mpsc::{Sender, unbounded_channel};
 
-fn assets(source: &str) -> LobbyAssets {
+pub(crate) fn assets(source: &str) -> LobbyAssets {
     let mut symbols = SymbolRegistry::new();
     for (name, opcode, arity) in [
         ("if_setcolour", IF_SETCOLOUR, 2),
@@ -128,7 +128,7 @@ fn huffman() -> Huffman {
     Huffman::new(&lengths)
 }
 
-fn connection() -> ClientIO {
+pub(crate) fn connection() -> ClientIO {
     create_io(IsaacPair::new(&[0; 4], &[0; 4]))
 }
 

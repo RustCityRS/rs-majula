@@ -12,7 +12,7 @@ use std::sync::Arc;
 use tracing::error;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 pub(crate) struct LobbyVm {
     ops: OpsRegistry<LobbyHost>,
