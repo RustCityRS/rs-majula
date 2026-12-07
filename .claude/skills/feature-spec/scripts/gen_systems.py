@@ -15,6 +15,7 @@ Network: the wiki mirror and web.archive.org, one request at a time, cached in ~
 import importlib.util
 import json
 import pathlib
+import hashlib
 import re
 import sys
 import time
@@ -386,7 +387,7 @@ def corpus(cfg):
         title, revid, date, text = p
         sid = "wiki-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         srcs[sid] = dict(kind="wiki", ref=f"{title}, revid {revid}", date=date, url=WIKI_URL + str(revid))
-        for s in sentences(G.strip_wiki(text) if False else _strip_keep_lines(text)):
+        for s in sentences(_current_sections(_strip_keep_lines(text))):
             sents.append((sid, s))
     for slug in cfg["kb"]:
         d = kbase(slug)
@@ -398,6 +399,31 @@ def corpus(cfg):
         for s in sentences(re.sub(r"\s+", " ", d["text"]).replace(". ", ".\n")):
             sents.append((sid, s))
     return srcs, sents
+
+
+# Wiki sections that describe the past, bugs or other games, not how the game works in May 2011.
+OLD_SECTION = re.compile(r"\b(trivia|bugs?|glitch(es)?|updates?|history|origins?|overhauls?|classic|removed|see also|"
+                         r"references?|external links|gallery|changes|old|previous|known issues)\b", re.I)
+
+
+def _current_sections(text):
+    """Drop lines under OLD_SECTION headings and lists introduced by 'have been fixed'."""
+    out, skip, depth, fixed = [], False, 0, False
+    for line in text.split("\n"):
+        m = re.match(r"^(=+)\s*(.*?)\s*=+\s*$", line)
+        if m:
+            d = len(m.group(1))
+            if skip and d > depth:
+                continue
+            skip, depth, fixed = bool(OLD_SECTION.search(m.group(2))), d, False
+            out.append(line)
+            continue
+        if re.search(r"(have|has) been fixed|were fixed|following (have|has) been", line, re.I):
+            fixed = True
+        if skip or fixed:
+            continue
+        out.append(line)
+    return "\n".join(out)
 
 
 def _strip_keep_lines(text):
@@ -488,7 +514,23 @@ def parse_if3(name):
 STOP = {"the", "a", "an", "of", "to", "and", "is", "in", "on", "your", "all", "this", "that", "for", "with", "it"}
 
 
-def find_outcome(op, sents):
+# A component whose name says which list or chat it belongs to only takes a sentence that says the same
+# (in the sentence or the source page title). Without this, "Report abuse" on the clan chat pane took the
+# Friends section's sentence, and the ignore list's Delete took the friends list's.
+CTX = [(r"friendschat|friends_chat", r"friends? chat"), (r"clanchat|clan_|^clan", r"clan"),
+       (r"ignore", r"ignore"), (r"friendslist|friends_list", r"friends? list|friend"),
+       (r"opt_talk|_talk", r"talk"), (r"opt_enter|_enter", r"enter|join"), (r"opt_kick|_kick", r"kick")]
+
+
+def ctx_ok(name, sid, s):
+    hay = (sid.replace("-", " ") + " " + s).lower()
+    for pat, need in CTX:
+        if re.search(pat, name) and not re.search(need, hay):
+            return False
+    return True
+
+
+def find_outcome(op, sents, ctx=None):
     """A sentence naming this op: the op text quoted, or (multi-word) all its content words."""
     low = op.lower()
     words = [w for w in re.findall(r"[a-z0-9]+", low) if w not in STOP]
@@ -496,6 +538,8 @@ def find_outcome(op, sents):
         return None
     best = None
     for sid, s in sents:
+        if ctx and not ctx_ok(ctx, sid, s):
+            continue
         sl = s.lower()
         if re.search(r"(?<![a-z])" + re.escape(low) + r"(?![a-z])", sl) and (len(words) > 1 or f'"{low}' in sl or f"'{low}" in sl or f"{low}'" in sl or f"{low}\"" in sl):
             return sid, s
@@ -598,22 +642,24 @@ def gen(sysid, cfg, review):
                     break
 
     # ---- facts: rule sentences from 2011 pages
-    for n, items in enumerate(rule_facts(cfg, sents), 1):
+    for items in rule_facts(cfg, sents):
         bysrc = {}
         for sid, s in items:
             bysrc.setdefault(sid, s)
         ids = list(bysrc)
         first = bysrc[ids[0]]
+        # id from the sentence text, not its position, so dropping one rule does not orphan the checks of the rest
+        rid = "rule-" + hashlib.sha1(first.encode()).hexdigest()[:8]
         kinds = {w_k["kind"] for w_k in w.sources if w_k["id"] in ids}
         if len(ids) >= 2 and len({tuple(sorted(numbers(s))) for s in bysrc.values()}) > 1 and any(numbers(s) for s in bysrc.values()):
             alts = [(f"{s}", [sid]) for sid, s in bysrc.items()]
-            w.conflict(f"rule-{n}", "other", f"Sources disagree on: {first}", alts,
+            w.conflict(rid, "other", f"Sources disagree on: {first}", alts,
                        needs="a dated recording or the cache to say which number 2011 used")
         elif len(kinds) >= 2:
-            w.fact(f"rule-{n}", "other", first, ids, "settled",
+            w.fact(rid, "other", first, ids, "settled",
                    note="; ".join(f"{sid}: {s}" for sid, s in list(bysrc.items())[1:]))
         else:
-            w.fact(f"rule-{n}", "other", first, ids[:1], "single",
+            w.fact(rid, "other", first, ids[:1], "single",
                    needs="a second dated source (recording, RuneHQ, or the cache) to settle it")
 
     for pid, ptxt in cfg.get("perms", []):
@@ -639,7 +685,7 @@ def gen(sysid, cfg, review):
             if impl:
                 covered.add((trig, subj))
                 break
-        out = find_outcome(opt, sents)
+        out = find_outcome(opt, sents, ctx=f"{iface}:{c['name']}".lower())
         eid = f"if-{iface}-{c['name']}-op{opn}"
         elem = f"interface:{iface}:{c['name']}"
         action = f'click "{opt}" (op{opn}) on {iface}:{c["name"]}' + (f' [{c["id"]}]' if c["id"] else "")

@@ -934,10 +934,10 @@ status = "settled"
 impl = "content/647/scripts/_unpack/all.inv:1869"
 
 [[facts]]
-id = "inv-bank-size-vs-wiki-bank"
+id = "inv-bank-size-vs-kb-controls-banks"
 section = "stats"
-claim = "Slot count of 'bank': cache says 516, wiki-bank says: 10 additional bank spaces were added on 12 April 2010 but were not announced in the news post for the Dungeoneering skill on its initial posting."
-sources = ["cache-inv-bank", "wiki-bank"]
+claim = "Slot count of 'bank': cache says 516, kb-controls-banks says: Members have hundreds of spaces in their bank, while non-members have 68."
+sources = ["cache-inv-bank", "kb-controls-banks"]
 status = "conflict"
 needs = "which count 2011 used; the cache is the client's own data, a dated recording would settle it"
 
@@ -946,8 +946,8 @@ claim = "Inventory 'bank' holds 516 slots (cache size=516)."
 sources = ["cache-inv-bank"]
 
 [[facts.alternatives]]
-claim = "10 additional bank spaces were added on 12 April 2010 but were not announced in the news post for the Dungeoneering skill on its initial posting."
-sources = ["wiki-bank"]
+claim = "Members have hundreds of spaces in their bank, while non-members have 68."
+sources = ["kb-controls-banks"]
 
 [[facts]]
 id = "var-varp-bankcert"
@@ -1078,7 +1078,7 @@ status = "settled"
 impl = "content/647/scripts/_unpack/all.varc:6955"
 
 [[facts]]
-id = "rule-1"
+id = "rule-0adaf25f"
 section = "other"
 claim = "Items in note form cannot be wielded, equipped, or used in most skills."
 sources = ["wiki-bank", "kb-controls-banks"]
@@ -1086,7 +1086,7 @@ status = "settled"
 note = "kb-controls-banks: Items stored in note form cannot be wielded or equipped, and cannot be used in most skills."
 
 [[facts]]
-id = "rule-2"
+id = "rule-c45b39cb"
 section = "other"
 claim = "Players can stack up to 2,147,483,647 (231 minus 1) items of the same type (this includes money, since each coin is considered an individual item), as long as at least one item of that type is already in the bank account."
 sources = ["wiki-bank"]
@@ -1094,7 +1094,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-3"
+id = "rule-d8a3509d"
 section = "other"
 claim = "Pins such as 4,4,4,4 (4 same digits), 3,4,5,6 (4 digits in sequence) and 8,7,6,5 (in reverse sequence) cannot be used."
 sources = ["wiki-bank-pin"]
@@ -1102,7 +1102,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-4"
+id = "rule-1de47110"
 section = "other"
 claim = "The maximum number of items the bank could hold would be 1,108,101,561,852."
 sources = ["wiki-bank"]
@@ -1110,7 +1110,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-5"
+id = "rule-67661ca0"
 section = "other"
 claim = "Should they happen, a player would need to have 2,147,483,647 of every item in their \"full\" bank account."
 sources = ["wiki-bank"]
@@ -1118,15 +1118,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-6"
-section = "other"
-claim = "10 additional bank spaces were added on 12 April 2010 but were not announced in the news post for the Dungeoneering skill on its initial posting."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-7"
+id = "rule-7a4d0c38"
 section = "other"
 claim = "Players can deposit 1, 5, 10, a custom amount (n), \"All\", or \"X\" items in one menu."
 sources = ["wiki-bank"]
@@ -1134,7 +1126,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-8"
+id = "rule-11c92ca0"
 section = "other"
 claim = "Members can freely use the full 506 bank slots (68 non-member + 438 member)."
 sources = ["kb-controls-banks"]
@@ -1142,55 +1134,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-9"
-section = "other"
-claim = "The RuneScape bank was added on 23 January 2001."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-10"
-section = "other"
-claim = "With the Bank Update and Item Lending update on 14 July 2008, the bank interface was improved to include tabs to organise items, a search function to find any item by name, and a counter to show the available bank space."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-11"
-section = "other"
-claim = "On 29 July 2008, the Item Lending update introduced the Withdraw-All but one option for withdrawals from the bank."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-12"
-section = "other"
-claim = "On 3 March 2009, the deposit-all feature was introduced."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-13"
-section = "other"
-claim = "On 9 November 2010, the bank system was updated to let players \"equip weapons and armour, eat food, fill essence pouches, drink antipoison and energy potions, and much more\" without actually having to close the bank interface."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-14"
-section = "other"
-claim = "The introduction of the Grand Exchange (on 26 November 2007) led to a major downfall of popularity of trading in banks."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-15"
+id = "rule-165c3bd1"
 section = "other"
 claim = "The tabbed feature was introduced by Jagex on 14 July 2008, as players found it hard to organise items within the bank."
 sources = ["wiki-bank"]
@@ -1198,7 +1142,15 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-16"
+id = "rule-ffabcccc"
+section = "other"
+claim = "With the Deposit-all feature and more update on 3 March 2009, the Dump backpack button was introduced."
+sources = ["wiki-bank"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-2fbd98aa"
 section = "other"
 claim = "After an update on February 15 2011, the bank pin will no longer have a delay randomizing the numbers after clicking on a digit, making it slightly faster to get into your bank."
 sources = ["wiki-bank"]
@@ -1206,7 +1158,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-17"
+id = "rule-52fed3f9"
 section = "other"
 claim = "It was introduced in the Bank PIN update on 19 September 2005."
 sources = ["wiki-bank-pin"]
@@ -1214,7 +1166,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-18"
+id = "rule-31ff6c07"
 section = "other"
 claim = "A small update on 15 February 2011 removed the delay when randomizing the numbers after each entry, which made entering your PIN slightly faster."
 sources = ["wiki-bank-pin"]
@@ -1222,7 +1174,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-19"
+id = "rule-46691d3c"
 section = "other"
 claim = "Their bank will then have a bank PIN in either 3 or 7 days, at the player's discretion."
 sources = ["wiki-bank-pin"]
@@ -1230,7 +1182,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-20"
+id = "rule-bb656af8"
 section = "other"
 claim = "The reason for a 3 (or 7) day delay is that if a person hacks the player's account before the PIN is set, the player can cancel the PIN the next time he/she logs back on."
 sources = ["wiki-bank-pin"]
@@ -1238,7 +1190,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-21"
+id = "rule-b88a1a2f"
 section = "other"
 claim = "This could take 3 or 7 days to remove depending on your bank pin settings."
 sources = ["wiki-bank-pin"]
@@ -1246,7 +1198,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-22"
+id = "rule-9d704088"
 section = "other"
 claim = "A player who has forgotten their PIN can cancel it and use a deposit box to store items during the 3 to 7 day cancellation period."
 sources = ["wiki-deposit-box"]
@@ -1254,7 +1206,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-23"
+id = "rule-a07df5a0"
 section = "other"
 claim = "Beefy Bill, north of Lumbridge in the cow patch, banks cowhides and raw meat for a 10% commission (0% if wearing Ring of charos (a))"
 sources = ["wiki-deposit-box"]
@@ -1262,7 +1214,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-24"
+id = "rule-09ee6484"
 section = "other"
 claim = "Dwarven Ferryman, near the Arzinian Mine in Keldagrim, banks gold ore for a 20% commission (10% if wearing Ring of charos (a))"
 sources = ["wiki-deposit-box"]
@@ -1270,15 +1222,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-25"
-section = "other"
-claim = "Beefy Bill replaced a bank deposit box at Gnomecopter Tours on 25 March 2009."
-sources = ["wiki-deposit-box"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-26"
+id = "rule-2f228129"
 section = "other"
 claim = "In this instance, the player has only used 45 of their available 438 member bank slots."
 sources = ["kb-controls-banks"]
@@ -1286,7 +1230,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-27"
+id = "rule-29de0e11"
 section = "other"
 claim = "Finally, everyone who has their email address registered with us, be they free-player or member, will receive an additional ten 'free' bank spaces, making for a maximum possible total of 78 bank spaces for free-players or 516 bank spaces for members."
 sources = ["kb-controls-banks"]
@@ -1294,7 +1238,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-28"
+id = "rule-cbf9a89a"
 section = "other"
 claim = "There are currently 74 banks, deposit boxes and other banking facilities throughout RuneScape."
 sources = ["wiki-bank"]
@@ -1302,15 +1246,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-29"
-section = "other"
-claim = "Before May 2001, banks in RuneScape were only able to store coins."
-sources = ["wiki-bank"]
-status = "single"
-needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
-
-[[facts]]
-id = "rule-30"
+id = "rule-1057ca99"
 section = "other"
 claim = "It may be a percentage of what's being deposited, or coins; An example of this is Beefy Bill, who will store players' cowhides and/or raw beef for 10 percent commission."
 sources = ["wiki-bank"]
@@ -1318,7 +1254,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-31"
+id = "rule-8c66f4e7"
 section = "other"
 claim = "It is to be recognized that not having multiples of 10 cowhides/raw beef banked at a time will result in the commission costing more than 10 percent."
 sources = ["wiki-bank"]
@@ -1326,7 +1262,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-32"
+id = "rule-6316b577"
 section = "other"
 claim = "For members, it is recommended to make at least a \"Quest\" tab, a \"Tool\" tab and an \"Armour & Weapons\" tab, as there are lots of items that fall within these 3 categories."
 sources = ["wiki-bank"]
@@ -1334,7 +1270,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-33"
+id = "rule-04cb4a46"
 section = "other"
 claim = "The use of a 4-digit Bank PIN (Personal Identification Number) adds a significant extra layer of security to an account."
 sources = ["wiki-bank"]
@@ -1342,7 +1278,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-34"
+id = "rule-b7b118c5"
 section = "other"
 claim = "However, it is essential that the PIN is hard to guess, as the 4-digit PIN may be known if it is based on common numbers, such as birth dates or numbers within the RuneScape username."
 sources = ["wiki-bank"]
@@ -1350,7 +1286,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-35"
+id = "rule-3da71103"
 section = "other"
 claim = "NOTE: If a player's membership has expired, some F2P items may take up space on his/her member bank space."
 sources = ["wiki-bank"]
@@ -1358,7 +1294,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-36"
+id = "rule-5130df84"
 section = "other"
 claim = "Therefore he/she will be able to take F2P items out, but not replace them (however he/she can deposit and withdraw member items, provided he/she has enough member space)."
 sources = ["wiki-bank"]
@@ -1366,7 +1302,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-37"
+id = "rule-f9fbece8"
 section = "other"
 claim = "When F2P items are taken out, they are taken out from member bank space."
 sources = ["wiki-bank"]
@@ -1374,7 +1310,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-38"
+id = "rule-33f5286c"
 section = "other"
 claim = "He/she must clear out his/her bank until the F2P bank spaces are under the limit."
 sources = ["wiki-bank"]
@@ -1382,7 +1318,7 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-39"
+id = "rule-efc11163"
 section = "other"
 claim = "Member's items are placed into a different category, and do not take up f2p bank space."
 sources = ["wiki-bank"]
@@ -1390,10 +1326,74 @@ status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-40"
+id = "rule-168bacd9"
 section = "other"
 claim = "Trying to find out someone's bank PIN goes against Rule 3 - Password Scamming (see Rules of RuneScape)."
 sources = ["wiki-bank-pin"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-adccf5cb"
+section = "other"
+claim = "Once they have done this, they may then set a 4-digit PIN."
+sources = ["wiki-bank-pin"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-6c83f3d3"
+section = "other"
+claim = "When a player has a bank PIN, they must then click on the 4 numbers they set it to."
+sources = ["wiki-bank-pin"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-f1cb399d"
+section = "other"
+claim = "After two failed attempts to enter the bank PIN, the system locks the player out for 10 seconds and tells him or her to use the \"cancel\" option if he or she has made a mistake in entering their PIN."
+sources = ["wiki-bank-pin"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-e59f2e5d"
+section = "other"
+claim = "The last 4 digits of a Social Security Number (SSN) - If anyone finds the PIN to be a SSN, the player may be in trouble in real life."
+sources = ["wiki-bank-pin"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-bd161461"
+section = "other"
+claim = "They were added at the same time as bank PINs, in September 2005."
+sources = ["wiki-deposit-box"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-cdb040ff"
+section = "other"
+claim = "Members have hundreds of spaces in their bank, while non-members have 68."
+sources = ["kb-controls-banks"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-4d58caa9"
+section = "other"
+claim = "At the top of the interface, you will see two main tabs; the first of these is the 'All' tab, and is marked with the 'infinity' symbol (which looks like a sideways 8)."
+sources = ["kb-controls-banks"]
+status = "single"
+needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
+
+[[facts]]
+id = "rule-63d5c663"
+section = "other"
+claim = "Up to 8 tabs can be created at any one time."
+sources = ["kb-controls-banks"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 

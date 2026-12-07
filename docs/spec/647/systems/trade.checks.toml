@@ -1,0 +1,48 @@
+
+[[checks]]
+fact = "if-trademain-accept_button-op1"
+claim_hash = "65c7dc8f02"
+result = "ok"
+detail = "wayback controls_trading 2011-01-03, line 102: 'Once you are happy with the proposed exchange, press the green 'Accept' button.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-trademain-decline_button-op1"
+claim_hash = "8a9bfead2e"
+result = "ok"
+detail = "wayback controls_trading 2011-01-03, line 102: 'If you aren't happy for any reason, press the red 'Decline' button to cancel the trade.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-tradeconfirm-trade2accept-op1"
+claim_hash = "65c7dc8f02"
+result = "ok"
+detail = "wayback controls_trading 2011-01-03, line 102 has the claim wording for the trade window. Line 104 places the green 'Accept' button on the final confirmation screen: 'when you are sure you are happy with the trade, press the green 'Accept' button.' The confirm-screen accept is supported by line 104."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-tradeconfirm-trade2decline-op1"
+claim_hash = "8a9bfead2e"
+result = "unsupported"
+detail = "wayback controls_trading 2011-01-03, line 102 gives the red 'Decline' button only for the first trade window ('If you aren't happy for any reason, press the red 'Decline' button to cancel the trade.'). Line 104 covers only the confirmation screen's green 'Accept'. wiki Trading revid 558882 (cited 2011-05-05), line 41, says the second window 'can be declined without any problems' but names no red button. The confirm-window red Decline button is not in the lines shown."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mes-trade-45"
+claim_hash = "70220cfe50"
+result = "ok"
+detail = "wiki Trading revid 558882 (cited 2011-05-05, before build 2011-05-23), line 11: 'However, if one of the traders has a certain interface up, such as [[bank]], [[equipment stats]] or trading interface with another player, ''The other player is busy at the moment'' message will show up in the chat.' The dump has no timestamp, so the date is taken from the citation."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mes-trade-50"
+claim_hash = "e7662c6ef3"
+result = "ok"
+detail = "wiki Trading revid 558882 (cited 2011-05-05, before build 2011-05-23), line 9: 'The message ''Sending trade offer...'' will appear in the chat box, and ''[player name] wishes to trade with you'' will appear in the other player's chat box.' The dump has no timestamp, so the date is taken from the citation."
+checked = "2026-12-07"
+by = "haiku-5.5"

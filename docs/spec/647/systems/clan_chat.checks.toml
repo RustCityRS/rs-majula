@@ -1,0 +1,221 @@
+
+[[checks]]
+fact = "if-friendschat-loot_button-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, 2011-04-25 (before build 2011-05-23), line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschat-kick_button_graphic-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, 2011-04-25 (before build 2011-05-23), line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschat-joinleave_button_active_layer-op1"
+claim_hash = "83c75ad605"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, 2011-04-25 (before build 2011-05-23), line 103: 'On 12 April 2011, a new clan chat was introduced and the old clan chat was renamed to friends chat. The interface was redesigned so that clan setup and join chat/leave chat buttons were moved to the top-left corner of the interface, the kick/ban user and the toggle-lootshare buttons were placed in the bottom-right corner of the interface and the rank symbols were made smaller.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_enter-op1"
+claim_hash = "1cfff07a1a"
+result = "unsupported"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21 (before build 2011-05-23), line 51 has the exact sentence: 'In order to allow non-ranked guest players to enter the chat, an administrator must change this setting to Anyone.' But that page describes the new Clan Chat (added 12 April 2011), not Friends Chat. The Friends Chat page, revid 533390 (2011-04-25), has no guests and no 'Anyone' requirement; its only related line is 39, 'The owner can limit the accessibility of the Friends chat by adjusting the Who can enter chat? or Who can talk on chat? options.' So the guest rule is not shown for the friendschatsetup component. If friendschatsetup is the Clan Chat settings UI, the claim would be ok; the sources do not settle which."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_enter-op2"
+claim_hash = "831b358cf5"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, 2011-04-25 (before build 2011-05-23), line 5: 'The Friends chat feature allows any player to create their own chat channel and assign ranks to other players in their channel.' Matches the claim exactly. The claim is general and not specific to the enter option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_enter-op3"
+claim_hash = "7464e23be8"
+result = "unsupported"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21 (before build 2011-05-23), line 48 has the exact sentence: 'All options are set to Recruit+ by default; clan members with Administrator ranking and above can adjust the settings{{fact}}.' The {{fact}} tag means the wiki itself flags the sentence as uncited. This is the Clan Chat page, not Friends Chat. The Friends Chat page, revid 533390, has no default-rank or Administrator statement. So the claim is not shown for the friendschatsetup component."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_talk-op1"
+claim_hash = "1cfff07a1a"
+result = "wrong"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21 (before build 2011-05-23), line 51: the guest rule is attached to the 'Who can enter chat?' setting: 'The settings range from Anyone to Owner only. In order to allow non-ranked guest players to enter the chat, an administrator must change this setting to Anyone.' Line 49 gives the talk setting as 'Who can talk on chat?' - 'Determines who can send messages to the channel. The settings range from Anyone (including guests) up to Owner only.' It does not contain the enter-chat rule. The claim is about entering, but it is attached to the talk option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_talk-op2"
+claim_hash = "831b358cf5"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, 2011-04-25 (before build 2011-05-23), line 5: 'The Friends chat feature allows any player to create their own chat channel and assign ranks to other players in their channel.' Matches the claim exactly. The claim is general and not specific to the talk option."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_talk-op3"
+claim_hash = "7464e23be8"
+result = "unsupported"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21 (before build 2011-05-23), line 48 has the exact sentence: 'All options are set to Recruit+ by default; clan members with Administrator ranking and above can adjust the settings{{fact}}.' The {{fact}} tag means the wiki itself flags the sentence as uncited. This is the Clan Chat page, not Friends Chat. The Friends Chat page, revid 533390, has no default-rank or Administrator statement. So the claim is not shown for the friendschatsetup component."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_loot-op2"
+claim_hash = "831b358cf5"
+result = "ok"
+detail = "wiki-friends-chat revid 533390 (2011-04-25), line 5: 'The Friends chat feature allows any player to create their own chat channel and assign ranks to other players in their channel.' Exact match, and the revid is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-friendschatsetup-opt_loot-op3"
+claim_hash = "7464e23be8"
+result = "ok"
+detail = "wiki-clan-chat revid 525625 (2011-05-21), line 48: 'All options are set to \"Recruit+\" by default; clan members with Administrator ranking and above can adjust the settings{{fact}}.' Exact match, and the revid is before the build. Caveats: the sentence describes Clan Chat settings (clan officials), not the Friends Chat setup, and the wiki marks it with a {{fact}} citation-needed tag. wiki-friends-chat 533390 does not state the default options."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clan_chat-clan_button-op1"
+claim_hash = "8d416f855c"
+result = "ok"
+detail = "wiki-friends-chat revid 533390 (2011-04-25), line 130: 'On the Day of the \"Fish Flinger\" update, several worlds would not allow friends chat to function properly. In World 100 , for instance, you could type something to the clan, but nothing would show up on your screen.' Exact match, past-tense glitch report, before the build. The glitch concerns Friends Chat, not the Clan Chat button component."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clan_chat-clan_settings_button_active_layer-op1"
+claim_hash = "f3b6cafff4"
+result = "ok"
+detail = "wiki-clan-chat revid 525625 (2011-05-21), line 30: 'Guest members of a clan chat can be kicked by anyone with the Who can kick from the chat permission as set in the clan settings.' Exact match, before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clan_chat-kick_button_active_layer-op1"
+claim_hash = "a780b8f0d7"
+result = "ok"
+detail = "wiki-clan-chat revid 525625 (2011-05-21), line 30: 'The kicks can be performed by either clicking the arrow beside the guest's name in the clan chat interface and then clicking the 'temporary kick/ban' button or right clicking any chat sent by the guest.' Exact match, before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clan_chat-leave_clan_button_active_layer-op1"
+claim_hash = "2f2c8404d1"
+result = "ok"
+detail = "wiki-clan-chat revid 525625 (2011-05-21), line 16: 'They clan also leave the clan chat by pressing the 'leave Clan Chat channel' button on the bottom of the clan chat interface to be dropped out of the chat temporarily.' Exact match, including the source's typo 'They clan', before the build. Line 37 places the button at the bottom-left, which does not contradict 'bottom'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clan_chat-perm_ban_button_active_layer-op1"
+claim_hash = "df837adeee"
+result = "ok"
+detail = "wiki-clan-chat revid 525625 (2011-05-21), line 34: 'Guests can be permanently banned from a clan chat by adding their name to the Clan ban list, which is the red tab beside the visited clan chat.' Exact match, before the build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_21-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki-friends-chat revid 533390 (2011-04-25), line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Exact match. The revid is before the build; the 10 January 2011 date refers to the update, not the revision."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_25-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat revid 533390 (2011-04-25, before build 2011-05-23), wikitext line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_51-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat revid 533390 (2011-04-25, before build 2011-05-23), wikitext line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_52-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat revid 533390 (2011-04-25, before build 2011-05-23), wikitext line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_53-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat revid 533390 (2011-04-25, before build 2011-05-23), wikitext line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "if-clansettings-com_315-op1"
+claim_hash = "eca5d0c209"
+result = "ok"
+detail = "wiki Friends Chat revid 533390 (2011-04-25, before build 2011-05-23), wikitext line 86: 'On 10 January 2011 an update was added which introduced a manual \"kick/ban\" button beside the \"toggle-lootshare\" button, in addition a new ability to kick players from the chat, using the chat window.' Matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-friendschatsetup-opt_loot-op1"
+claim_hash = "db2ff5b927"
+result = "ok"
+detail = "kb-controls-clan-chat, Wayback snapshot 2011-01-03 22:32:50 (20110103223250), full text line 60: 'No one will be able to use the channel until it has a name.' Line 51 also says 'Your chat channel will not work until you assign it a name.' Snapshot predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-clan_chat-clan_join_affinedchat_button-op1"
+claim_hash = "48befb3e8f"
+result = "ok"
+detail = "kb-controls-clan-chat, Wayback snapshot 2011-01-03 22:32:50 (20110103223250), full text lines 38-40: heading 'Setting Up', then 'Clan chat interface' and 'To start chatting, you'll need to either set up your own channel or join one that someone else has made. You can do this by clicking on one of these buttons:'. Snapshot predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-clan_chat-guest_joinleave_button_active_layer-op1"
+claim_hash = "48befb3e8f"
+result = "ok"
+detail = "kb-controls-clan-chat, Wayback snapshot 2011-01-03 22:32:50 (20110103223250), full text lines 38-40: 'To start chatting, you'll need to either set up your own channel or join one that someone else has made. You can do this by clicking on one of these buttons:'. Lines 80-82 describe the 'Join chat' and 'Leave chat' buttons. Snapshot predates build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"

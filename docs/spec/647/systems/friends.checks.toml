@@ -1,0 +1,72 @@
+
+[[checks]]
+fact = "if-friends2-add_friend_button_active_layer-op1"
+claim_hash = "453bd173f3"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 8: click the yellow 'Add friend' button in the Friends List interface, type the name, press enter, or right-click the name in the chat box and select 'Add friend'. The page carries an 'Obsolete: Interface Updated, May 3 2011' banner (line 1), which is before the build date and does not change the wording. The component mapping is not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-friends2-remove_friend_button_active_layer-op1"
+claim_hash = "eba5ae7de8"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 10: right-click the name and click 'Delete', or click the red 'Remove friend' button, type the name, and press enter."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-friends2-add_ignore_button_active_layer-op1"
+claim_hash = "b45916575f"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), Trivia line 39 (8 July 2009 update): glitch letting players add themselves to both friends and ignore lists by typing their username with an added space. Line 39 also says it has since been fixed. The source does not name an add-ignore button, so the component attribution is not supported by the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-friends2-friends_button-op1"
+claim_hash = "63a7cabcca"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 23: after the 12 Nov 2009 update the divider between usernames/friends and status is movable; if the divider was over the names it showed like 'CutOffName...'. The component attribution is not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-friend_add_button-op1"
+claim_hash = "453bd173f3"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 8: same text as the add-friend interaction (yellow 'Add friend' button, type name and press enter, or right-click name in chat and select 'Add friend'). The component attribution is not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-friend_delete_button-op1"
+claim_hash = "eba5ae7de8"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 10: 'To delete a player from the Friends List, either right-click their name on the Friends List and click Delete, or click the red Remove friend button, type their name and press enter.' Matches the claim word for word."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-pm_button-op3"
+claim_hash = "be4d06eb0f"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), line 33: 'Such accounts, until such time their user chooses one, has no name to display on the Friends' List.' Matches the claim word for word."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-ignore_add_button-op1"
+claim_hash = "b9cbbed1ee"
+result = "ok"
+detail = "wayback Controls - Friends snapshot 20110103214431 (2011-01-03), Ignore List section, line 48: 'To do this, click on the button at the bottom marked 'Add Name' and enter the name of the person that you wish to block.' Matches the claim. Caveat: this snapshot shows the Ignore List as a separate tab. The wiki (revid 533391, 2011-05-18) says the Friends and Ignore lists were merged on 12 April 2011, and it does not describe the Add Name button, so the wording is confirmed only for the pre-merge layout."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-ignore_delete_button-op1"
+claim_hash = "eba5ae7de8"
+result = "wrong"
+detail = "The cited wiki text (revid 533391, 2011-05-18, line 10) describes deleting a Friends List entry via right-click Delete or the red Remove friend button. It does not describe the Ignore List. The wayback Controls - Friends snapshot (20110103214431, 2011-01-03), line 50, says for the Ignore List: 'To remove someone from the list, click on the \"Del Name\" button and type in the name of the person that you want to remove.' The claim is about the Friends List but is attached to ignore_delete_button, and the Ignore List control is 'Del Name'."
+checked = "2026-12-07"
+by = "haiku-5.5"

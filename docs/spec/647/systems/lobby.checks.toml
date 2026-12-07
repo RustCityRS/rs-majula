@@ -1,0 +1,80 @@
+
+[[checks]]
+fact = "if-lobbyscreen-com_91-op1"
+claim_hash = "443c77e1b1"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), wikitext line 54 (Trivia): 'There was a glitch where-by if you log out of RuneScape, instead of going to the lobby, you go back to the RuneScape menu.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen-worldselect_tab-op1"
+claim_hash = "2b7ce4675a"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), wikitext line 18 (World Select): 'The World Select is similar to the previous World select, however you can change worlds without leaving the game.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen-com_191-op1"
+claim_hash = "38228939bd"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends Chat section, line 26: 'This is almost exactly the same as the [[Friends Chat]] in-game.' Matches the claim wording. Component ownership (interfaces/lobbyscreen.toml) not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen-clanchat_tab-op1"
+claim_hash = "608e1989bb"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), intro line 4: 'The lobby allows you to see what world friends are online, as well as join a [[Clan Chat|clan chat]].' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_clanchat-report_abuse_button-op1"
+claim_hash = "df2c239f37"
+result = "unsupported"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21): the only report abuse sentence is in the Friends section, line 22: 'The report abuse button is also present on this interface...' The Clan Chat section (lines 30-32) does not mention a report abuse button, so the claim that it is on the clan chat pane is not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_clanchat-kick_button_layer-op1"
+claim_hash = "835bd6c590"
+result = "wrong"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Clan Chat section, line 32: 'those who are able to kick users from the clan chat can do so.' No temporary ban is mentioned. The temporary-ban sentence (line 28: 'may ban users temporarily from the friends chat channel') is in the Friends Chat section and is about friends chat, not clan chat."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendschat-report_abuse_button-op1"
+claim_hash = "df2c239f37"
+result = "unsupported"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21): the report abuse sentence (line 22) is in the Friends section, not the Friends Chat section (lines 24-28). The Friends Chat section does not mention a report abuse button, so the claim for the friends chat pane is not in the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendschat-clan_join_button-op1"
+claim_hash = "608e1989bb"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), intro line 4: 'The lobby allows you to see what world friends are online, as well as join a [[Clan Chat|clan chat]].' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendschat-kick_button_layer-op1"
+claim_hash = "835bd6c590"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends Chat section, line 28: 'Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-report_abuse_button-op1"
+claim_hash = "df2c239f37"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), Friends section, line 22: 'The report abuse button is also present on this interface allowing users to still report abusive users should any arise.' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
