@@ -1627,6 +1627,8 @@ mod client_decode_tests {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_647)]
+            email_status: 0,
             #[cfg(since_530)]
             last_login_ip: None,
             last_report: None,
@@ -1644,6 +1646,14 @@ mod client_decode_tests {
             last_link: None,
             #[cfg(since_647)]
             client_session: 0,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_save: false,
+            #[cfg(all(since_647, before_742))]
+            stockmarket_book: Default::default(),
+            #[cfg(since_647)]
+            count_prompt_tick: None,
         }
     }
 

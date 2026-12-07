@@ -43,6 +43,8 @@
 ^questlist_legends = 67 // 289: Legends Quest
 ^questlist_zanaris = 68
 ^questlist_arthur = 72
+// Monkey Madness: the client's quest table (ql4_getprogress) reads %mm_main for quest 73.
+^questlist_mm = 73
 ^questlist_drunkmonk = 74
 ^questlist_murder = 78
 ^questlist_druidspirit = 80
@@ -61,8 +63,14 @@
 ^questlist_ball = 109
 ^questlist_tree = 110
 ^questlist_totem = 111
+// Troll Romance is quest 112 (void-634's quests.toml; between Tribal Totem, 111, and Troll Stronghold,
+// 113, which rs-pack's quest_varps_647.tsv pins from the client's table). 289's questlist.if of the
+// time the list was generated had no troll_love.
+^questlist_troll_love = 112
 ^questlist_troll = 113
 ^questlist_upass = 114
+// 2011's: cache 786, struct_642 param_847 (Wolf Whistle's row; not one of 289's quests).
+^questlist_wolf = 131
 ^questlist_itwatchtower = 116 // 289: Watch Tower
 ^questlist_fortress = 159 // 289: Black Knight's Fortress
 ^questlist_sheep = 263 // 289: Sheep Shearer

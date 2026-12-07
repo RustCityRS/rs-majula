@@ -119,6 +119,15 @@
 // 289 keeps this square's trigger in minigames/game_gamesroom/general/scripts/boardgames.rs2.
 @music_playbyregion(coord);
 
+// 2011's: the obelisk cave under Pikkupstix's house is this whole square (cache 786, map l34_83), and
+// its musicregion table has no row for it. Arriving there for the first time unlocks Animal
+// Apogee: "You have unlocked a new music track: Animal Apogee." as the player climbs down
+// (oqiSERsUHZU 2010-08-25 @2:44; HemCMqn3Y3E 2009-11-20 @164; JQZnlZk0KqE 2011-05-24 @324; 2011
+// wiki, Animal Apogee, revid 518957, 29 Mar 2011: "unlocked at the summoning obelisk under
+// Pikkupstix's house in Taverley during the quest").
+// No source found: the other Summoning obelisks' squares, which the same page says unlock it too.
+[mapzone,0_34_83] ~music_unlock_area(music_Animal_Apogee);
+
 [mapzone,0_34_88] @music_playbyregion(coord);
 [mapzone,0_34_151] @music_playbyregion(coord);
 [mapzone,0_35_48] @music_playbyregion(coord);
@@ -350,14 +359,8 @@
 [mapzone,0_42_86] @music_playbyregion(coord);
 [mapzone,0_42_87] @music_playbyregion(coord);
 [mapzone,0_42_89] @music_playbyregion(coord);
-[mapzone,0_42_142]
-// 289 keeps this square's trigger in quests/quest_mm/scripts/ape_atoll_dungeon.rs2.
-@music_playbyregion(coord);
-
-[mapzone,0_42_143]
-// 289 keeps this square's trigger in quests/quest_mm/scripts/mm_temple.rs2.
-@music_playbyregion(coord);
-
+// [mapzone,0_42_142] is 289's in quests/quest_mm/scripts/ape_atoll_dungeon.rs2, which plays its music too.
+// [mapzone,0_42_143] is 289's in quests/quest_mm/scripts/mm_temple.rs2, which plays its music too.
 [mapzone,0_42_147] @music_playbyregion(coord);
 [mapzone,0_42_148] @music_playbyregion(coord);
 [mapzone,0_42_149] @music_playbyregion(coord);
@@ -394,14 +397,8 @@
 [mapzone,0_43_75] @music_playbyregion(coord);
 [mapzone,0_43_77] @music_playbyregion(coord);
 [mapzone,0_43_90] @music_playbyregion(coord);
-[mapzone,0_43_142]
-// 289 keeps this square's trigger in quests/quest_mm/scripts/ape_atoll_dungeon.rs2.
-@music_playbyregion(coord);
-
-[mapzone,0_43_143]
-// 289 keeps this square's trigger in quests/quest_mm/scripts/mm_temple.rs2.
-@music_playbyregion(coord);
-
+// [mapzone,0_43_142] is 289's in quests/quest_mm/scripts/ape_atoll_dungeon.rs2, which plays its music too.
+// [mapzone,0_43_143] is 289's in quests/quest_mm/scripts/mm_temple.rs2, which plays its music too.
 [mapzone,0_43_145] @music_playbyregion(coord);
 [mapzone,0_43_146] @music_playbyregion(coord);
 [mapzone,0_43_149]

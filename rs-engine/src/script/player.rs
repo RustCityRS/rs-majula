@@ -105,6 +105,12 @@ impl ScriptInterface for ActivePlayer {
 
     #[cfg(since_530)]
     fn if_opensub(&mut self, sub_id: u16, parent_hash: i32) {
+        #[cfg(all(since_647, before_742))]
+        if self.player.modal_pending(parent_hash) {
+            self.player.pending_subs.retain(|&(_, p)| p != parent_hash);
+            self.player.pending_subs.push((sub_id, parent_hash));
+            return;
+        }
         let kind = self.player.sub_kind(parent_hash);
         self.if_open_sub(sub_id, parent_hash, kind);
     }
@@ -745,7 +751,14 @@ impl ScriptPlayer for ActivePlayer {
     fn add_xp(&mut self, stat: usize, xp: i32) {
         #[cfg(since_530)]
         let before = self.player.stats.base_level(stat);
-        if !self.player.stats.add_xp(stat, xp) {
+        #[cfg(since_647)]
+        let before_xp = self.player.stats.xp[stat];
+        let levelled = self.player.stats.add_xp(stat, xp);
+        // 2011's XP counter orb (varp `xp_counter`) counts every xp a stat is paid, whichever
+        // script paid it (wiki "XP Counter", rev 562201), so it is kept here, with the stat.
+        #[cfg(since_647)]
+        self.count_xp(self.player.stats.xp[stat] - before_xp);
+        if !levelled {
             return;
         }
         self.change_stat(stat);
@@ -1171,6 +1184,39 @@ impl ScriptPlayer for ActivePlayer {
         if self.player.name_suggestion_page > 0 {
             self.player.name_suggestion_page -= 1;
         }
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_offer(&self, slot: usize) -> Option<rs_vm::engine::StockmarketOffer> {
+        let slot = self.stockmarket.get(slot)?;
+        Some(
+            slot.offer
+                .map_or_else(Default::default, |o| rs_vm::engine::StockmarketOffer {
+                    state: o.state,
+                    obj: o.obj,
+                    price: o.price,
+                    count: o.count,
+                    completed_count: o.completed_count,
+                    completed_gold: o.completed_gold,
+                }),
+        )
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_place(
+        &mut self,
+        slot: usize,
+        sell: bool,
+        obj: TypeId,
+        count: i32,
+        price: i32,
+    ) -> bool {
+        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price)
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_abort(&mut self, slot: usize) -> bool {
+        self.stockmarket_abort_offer(slot)
     }
 
     /// Sends a game message to the player's chatbox with automatic line wrapping.

@@ -415,6 +415,9 @@ pub struct ActivePlayer {
     pub remote_ip: Option<IpAddr>,
     pub muted_until: Option<Instant>,
     pub unread_messages: u16,
+    /// The account's email status at login (the lobby's 0-4), sent as varclient 1324.
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub last_report: Option<u32>,
@@ -432,6 +435,24 @@ pub struct ActivePlayer {
     pub(crate) last_link: Option<u32>,
     #[cfg(since_647)]
     pub client_session: i64,
+    /// Rev-647: the Grand Exchange slots, loaded with the save and kept
+    /// since (see [`crate::stockmarket`]).
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS],
+    /// Rev-647: the slots changed since the last save.
+    #[cfg(all(since_647, before_742))]
+    pub(crate) stockmarket_save: bool,
+    /// Rev-647: the book's copy of the slots, and the player's steps it has
+    /// not applied ([`crate::stockmarket::StockBook`]); `stockmarket` is
+    /// what they show.
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_book: crate::stockmarket::StockBook,
+    /// Rev-647: the tick a script last opened the count dialog itself, with
+    /// its own prompt (`runclientscript(meslayer_mode7(...))`). A
+    /// `p_countdialog` that tick only waits for the number, as
+    /// `p_stringdialog` does, and does not reopen the box as "Enter amount:".
+    #[cfg(since_647)]
+    pub(crate) count_prompt_tick: Option<u32>,
     #[cfg(all(since_530, before_647))]
     verify: Cell<u16>,
 }
@@ -563,6 +584,8 @@ impl ActivePlayer {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_647)]
+            email_status: 0,
             #[cfg(since_530)]
             last_login_ip: None,
             last_report: None,
@@ -580,6 +603,14 @@ impl ActivePlayer {
             last_link: None,
             #[cfg(since_647)]
             client_session: 0,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
+            #[cfg(all(since_647, before_742))]
+            stockmarket_save: false,
+            #[cfg(all(since_647, before_742))]
+            stockmarket_book: Default::default(),
+            #[cfg(since_647)]
+            count_prompt_tick: None,
             #[cfg(all(since_530, before_647))]
             verify: Cell::new(0),
         }
@@ -848,6 +879,16 @@ impl ActivePlayer {
                 }
             }
             self.player.refresh_modal = false;
+        }
+
+        // Subs a script mounted inside a modal go out after the modal.
+        #[cfg(all(since_647, before_742))]
+        for (sub, parent) in take(&mut self.player.pending_subs) {
+            let iface = (parent as u32 >> 16) as u16;
+            if self.player.modal_main == Some(iface) || self.player.modal_chat == Some(iface) {
+                let kind = self.player.sub_kind(parent);
+                self.if_open_sub(sub, parent, kind);
+            }
         }
 
         // A full-screen toplevel lasts as long as its interface: once the
@@ -2465,6 +2506,8 @@ impl ActivePlayer {
     /// component hash.
     #[cfg(since_530)]
     pub fn if_close_sub(&mut self, com: i32) {
+        #[cfg(all(since_647, before_742))]
+        self.player.pending_subs.retain(|&(_, p)| p != com);
         self.player.subs.closed(com);
         self.write(IfClosesub {
             com,
@@ -2500,6 +2543,18 @@ impl ActivePlayer {
             #[cfg(all(since_530, before_647))]
             verify: self.next_verify(),
         });
+    }
+
+    /// Rev-647: tells the client the account's email status (the lobby's 0-4)
+    /// in the varc 2011's bank reads. The client shows 78 free slots (516 for
+    /// members) when it is above 2 (registered, or no longer registered), else 68
+    /// (506): cache 786 procs `bank_v2_get_size` and `script3287`. The bank's
+    /// scripts read the same varc back from the player.
+    #[cfg(since_647)]
+    fn send_email_status(&mut self) {
+        if let Some(id) = engine().layout.email_status {
+            self.varc_transmit(id, i32::from(self.email_status));
+        }
     }
 
     /// Rev-647: transmits a client variable, picking the small or large
@@ -2565,6 +2620,10 @@ impl ActivePlayer {
     /// parameters.
     #[cfg(since_530)]
     pub fn run_client_script_with_params(&mut self, script_id: i32, args: Vec<ScriptArgument>) {
+        #[cfg(since_647)]
+        if script_id == engine().layout.count_dialog {
+            self.count_prompt_tick = Some(engine().clock);
+        }
         self.write(RunClientScript {
             script_id,
             params: script_params(args),
@@ -2654,6 +2713,10 @@ impl ActivePlayer {
     pub fn p_countdialog(&mut self) {
         #[cfg(before_530)]
         self.write(PCountDialog);
+        #[cfg(since_647)]
+        if self.count_prompt_tick.take() == Some(engine().clock) {
+            return;
+        }
         #[cfg(since_530)]
         self.write(RunClientScript {
             script_id: engine().layout.count_dialog,
@@ -3790,6 +3853,22 @@ impl ActivePlayer {
             static SCRATCH: RefCell<Packet> = RefCell::new(Packet::new(256));
         }
 
+        // 2011 shows the Wilderness's own combat level and range, which
+        // `refresh_pvp_appearance` works out each tick (see
+        // `Player::appearance_levels`); 742 has none of it here.
+        #[cfg(all(since_647, before_742))]
+        let (combat_level, combat_level_total) = match self.player.pvp_built {
+            Some((_, shown, total)) => (shown, total),
+            None => (self.player.combat_level, 0),
+        };
+        #[cfg(not(all(since_647, before_742)))]
+        let combat_level = self.player.combat_level;
+        #[cfg(since_742)]
+        let combat_level_total = 0;
+        #[cfg(all(since_647, before_742))]
+        let pvp_range = self.player.pvp_range;
+        #[cfg(since_742)]
+        let pvp_range = u8::MAX;
         let appearance: Box<[u8]> = SCRATCH.with_borrow_mut(|buf| {
             buf.pos = 0;
             let info = &self.player.info;
@@ -3814,7 +3893,11 @@ impl ActivePlayer {
                 bas: info.readyanim.unwrap_or(TypeId::new(DEFAULT_BAS)),
                 #[cfg(since_647)]
                 name: &self.player.shown_name(),
-                combat_level: self.player.combat_level,
+                combat_level,
+                #[cfg(since_647)]
+                combat_level_total,
+                #[cfg(since_647)]
+                pvp_range,
                 #[cfg(since_274)]
                 skill_level: self.player.skill_level,
             }
@@ -3824,6 +3907,35 @@ impl ActivePlayer {
 
         self.player.info.last_appearance = Some(clock);
         self.player.info.last_appearance_info = Some(appearance);
+    }
+
+    /// Rev-647: follows the player's Wilderness level, once a tick before the
+    /// appearance block is built. Crossing the Wilderness's edge runs
+    /// `[queue,wilderness_enter]` or `[queue,wilderness_exit]` (the level
+    /// overlay and the Attack option are content's), and a change of level
+    /// rebuilds the appearance, which carries the PvP range and the combat
+    /// level shown with or without Summoning (see
+    /// `Player::appearance_levels`).
+    #[cfg(all(since_647, before_742))]
+    pub fn refresh_pvp_appearance(&mut self) {
+        let level = self.player.pathing.coord.wilderness_level();
+        let range = if level == 0 { NO_PVP_RANGE } else { level };
+        let was_in = self.player.pvp_range != NO_PVP_RANGE;
+        self.player.pvp_range = range;
+        if was_in != (range != NO_PVP_RANGE) {
+            self.enqueue_zone_trigger(format_args!(
+                "[queue,wilderness_{}]",
+                if was_in { "exit" } else { "enter" }
+            ));
+        }
+        let (shown, total) = self.player.appearance_levels(engine().members);
+        if self.player.pvp_built == Some((range, shown, total)) {
+            return;
+        }
+        self.player.pvp_built = Some((range, shown, total));
+        if let Some(appearance) = self.player.info.appearance {
+            self.buildappearance(appearance);
+        }
     }
 
     /// What the player looks like: what they wear, or the npc they turned
@@ -3984,6 +4096,29 @@ impl ActivePlayer {
         let value = VarValue::from_int(varp.var_type, value);
         self.set_varp(id.g2(), value, transmit);
         true
+    }
+
+    /// Adds experience a stat was just paid to the XP counter orb (varp `xp_counter`).
+    ///
+    /// The counter holds tenths of xp, as the engine's stat xp does, and the client shows it
+    /// divided by ten (clientscript 517), so the amount is added as it is. It stops at the
+    /// largest int, past which the orb reads "Lots!". A cache with no such varp has no
+    /// counter, and nothing is counted.
+    #[cfg(since_647)]
+    pub fn count_xp(&mut self, xp: i32) {
+        if xp <= 0 {
+            return;
+        }
+        let Some(varp) = engine().varps().get_by_debugname("xp_counter") else {
+            return;
+        };
+        let id = varp.id.g2();
+        let counted = self.player.vars.get(id).as_int().saturating_add(xp);
+        self.set_varp(
+            id,
+            VarValue::from_int(varp.var_type, counted),
+            varp.transmit,
+        );
     }
 
     /// Reads a varpbit: its bit range out of the base varp.
@@ -4511,11 +4646,16 @@ impl EnginePlayer for ActivePlayer {
         self.update_pid(self.player.uid.pid());
         self.reset_client_varcache();
         self.sync_varps();
+        #[cfg(since_647)]
+        self.send_email_status();
         for i in 0..self.player.stats.len() {
             self.update_stat(i);
         }
         self.update_runenergy(self.player.runenergy);
         self.reset_anims();
+        // Rev-647: the Grand Exchange slots, and their collection boxes.
+        #[cfg(all(since_647, before_742))]
+        self.stockmarket_show(crate::stockmarket::collect_invs(engine().cache));
         // The client's own input report, for the replay and the checks.
         #[cfg(before_274)]
         self.write(EnableTracking);
@@ -4559,6 +4699,8 @@ impl EnginePlayer for ActivePlayer {
         self.reset_client_varcache();
         self.sync_varps();
         #[cfg(since_647)]
+        self.send_email_status();
+        #[cfg(since_647)]
         {
             self.player.client_move_speed = None;
         }
@@ -4574,6 +4716,9 @@ impl EnginePlayer for ActivePlayer {
         }
         self.update_runenergy(self.player.runenergy);
         self.reset_anims();
+        // Rev-647: the slots again, for the client's fresh state.
+        #[cfg(all(since_647, before_742))]
+        self.stockmarket_show(crate::stockmarket::collect_invs(engine().cache));
         self.player.pathing.tele = true;
         self.player.jump();
         Ok(())

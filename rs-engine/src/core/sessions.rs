@@ -82,6 +82,8 @@ pub struct PendingLogin {
     pub member: bool,
     #[cfg(since_647)]
     pub jcoins: i32,
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub claim_sent: bool,
@@ -98,6 +100,8 @@ pub struct LoginAccount {
     pub member: bool,
     #[cfg(since_647)]
     pub jcoins: i32,
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub chat_filters: Option<[u8; 3]>,
@@ -127,6 +131,18 @@ impl Engine {
         {
             profile.exit = self.saved_exit(active.player.pathing.coord, active.player.region_entry);
         }
+        // Rev-647: the player's Grand Exchange book, with what scripts took
+        // from the boxes this tick as steps (so a logout save has them).
+        #[cfg(all(since_647, before_742))]
+        {
+            let mut book = active.stockmarket_book.clone();
+            book.ops = active.stockmarket_ops_now(crate::stockmarket::collect_invs(self.cache));
+            book.last_op = book
+                .ops
+                .last()
+                .map_or(book.last_op, |(n, _)| (*n).max(book.last_op));
+            profile.stockmarket = book;
+        }
         profile
     }
 
@@ -154,6 +170,10 @@ impl Engine {
         }
         let user37 = active.uid().username37();
         if self.db_tx.is_none() {
+            // Rev-647: a world without a database keeps the player's offers
+            // in its own book, trading while they are away.
+            #[cfg(all(since_647, before_742))]
+            self.stockmarket_apply_local(pid);
             self.release_logout(user37);
             return;
         }
@@ -337,6 +357,23 @@ impl Engine {
 
         if let Some(profile) = &profile {
             apply_profile(profile, &mut active.player, self.cache);
+            #[cfg(all(since_647, before_742))]
+            {
+                let mut book = profile.stockmarket.clone();
+                if self.db_tx.is_none() {
+                    // A world without a database: its own book has them.
+                    let user37 = active.uid().username37();
+                    let state = self.stockmarket_local.login(user37, &book.state);
+                    book = crate::stockmarket::StockBook {
+                        state,
+                        ops: book.ops,
+                        last_op: book.last_op,
+                    };
+                }
+                active.stockmarket = book.shown();
+                active.stockmarket_save = !book.ops.is_empty();
+                active.stockmarket_book = book;
+            }
         }
         if active.player.stats.xp.iter().all(|&s| s == 0) {
             apply_new_player_defaults(&mut active.player);
@@ -348,6 +385,10 @@ impl Engine {
         active.player.staff_mod_level = account.staff_mod_level;
         active.muted_until = account.muted_until;
         active.unread_messages = account.unread_messages;
+        #[cfg(since_647)]
+        {
+            active.email_status = account.email_status;
+        }
         active.player.is_member = account.member || self.members;
         #[cfg(since_530)]
         {
@@ -483,6 +524,12 @@ impl Engine {
 
         if let (Some(session), Some(tx)) = (session, &self.ether_tx) {
             session.login(tx);
+        }
+        #[cfg(all(since_647, before_742))]
+        if let Some(db) = &self.db_tx {
+            let _ = db.send(DbRequest::LoadClan {
+                user37: uid.username37(),
+            });
         }
 
         let result = self.run_script_by_trigger(
@@ -883,6 +930,8 @@ impl Engine {
                 member: pending.member,
                 #[cfg(since_647)]
                 jcoins: pending.jcoins,
+                #[cfg(since_647)]
+                email_status: pending.email_status,
                 #[cfg(since_530)]
                 last_login_ip: pending.last_login_ip,
                 chat_filters: pending.chat_filters,
