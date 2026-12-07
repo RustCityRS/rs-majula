@@ -1,0 +1,52 @@
+// Kjell by the village gate (cache npc romcom_kjell_multi: romcom_kjell with his sword by
+// %romcom_village_name 0, romcom_kjell_guitar once the recital has settled the village, by 1; map
+// n48_53 spawns him at 7,22).
+//
+// Before then: 4X24Nol3c70 (2011-02-27) @522.8-524.3s shows his greeting and the menu; his
+// answers are void-634's (Kjell.kt), unconfirmed. void-634 has him say nothing at its "started"
+// stage alone; here he greets everyone the same until the village settles.
+// With his guitar: void-634's, unconfirmed (no recording talks to him then).
+
+[opnpc1,romcom_kjell_multi]
+if (%romcom_village_name = 1) {
+    @romcom_kjell_guitar;
+}
+~chatnpc("<p,angry>Get out of here, outerlander!");
+switch_int (~p_choice4("What is this place?", 1, "Who are you?", 2, "What's in this hut you're guarding?", 3, "Goodbye then.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What is this place?");
+        ~chatnpc("<p,angry>The barbarian village. Go away.");
+    case 2 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,angry>My name is Kjell. Go away.");
+    case 3 :
+        ~chatplayer("<p,quiz>What's in this hut you're guarding?");
+        ~chatnpc("<p,angry>Nothing yet. Once there is, no one will get in or out! Now, Go away!");
+    case 4 : ~chatplayer("<p,neutral>Goodbye then.");
+}
+
+// void-634's: a line of a song, nine to pick from (one of them twice), then "Blast!".
+[label,romcom_kjell_guitar]
+switch_int (random(9)) {
+    case 0, 5 : ~chatnpc("<p,neutral>...there's a place for us...");
+    case 1 : ~chatnpc("<p,neutral>...but I'd do anything for you...");
+    case 2 : ~chatnpc("<p,neutral>...you exploded into my heart...");
+    case 3 : ~chatnpc("<p,neutral>...love you like the stars above...");
+    case 4 : ~chatnpc("<p,neutral>...I dreamed your dream for you...");
+    case 6 : ~chatnpc("<p,neutral>...fall for chains of gold...");
+    case 7 : ~chatnpc("<p,neutral>...when you gonna realise...");
+    case default : ~chatnpc("<p,neutral>...fall for pretty strangers...");
+}
+~chatnpc("<p,angry>Blast!");
+if (~p_choice2("Having trouble there?", 1, "I'll leave you in peace.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'll leave you in peace.");
+    return;
+}
+~chatplayer("<p,quiz>Having trouble there?");
+~chatnpc("<p,angry>I don't need the advice of an outerlander.");
+switch_int (~p_choice3("This music isn't very restful.", 1, "Maybe you should take some lessons.", 2, "I'll leave you in peace.", 3)) {
+    case 1 : ~chatplayer("<p,neutral>This music isn't very restful.");
+    case 2 : ~chatplayer("<p,neutral>Maybe you should take some lessons.");
+    case 3 : ~chatplayer("<p,neutral>I'll leave you in peace.");
+}
+~chatnpc("<p,angry>Get out of here!");

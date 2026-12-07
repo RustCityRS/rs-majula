@@ -15,6 +15,8 @@ switch_int (%romcom_quest) {
         ~chatnpc("<p,neutral>If there's anything you can do to make papa see sense, please do it.");
         @romcom_gudrun_where_father;
     case ^romcom_tell_gudrun : @romcom_gudrun_what_did_he_say;
+    case ^romcom_poem : @romcom_gudrun_poem;
+    case ^romcom_recital : @romcom_recital_retalk;
     case ^romcom_tell_dororan, ^romcom_write_poem, ^romcom_more_poem, ^romcom_one_more_poem, ^romcom_poem_done :
         // Void's, unconfirmed.
         ~chatnpc("<p,neutral>If there's anything you can do to make papa see sense, please do it.");

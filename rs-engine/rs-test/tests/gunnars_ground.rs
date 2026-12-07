@@ -7,11 +7,15 @@
 //! "Update:Gunnar's Ground" rev 596809): 5, or none more for a player who did Romeo & Juliet.
 //! Dororan's poem: the player says each word with "!", the word that fits is blue, the screen
 //! fades as he starts writing, and the poem reads as the 2011 wiki has it (rev 535979).
+//! The recital: Gudrun's "'Gunnar's Ground.'", the boxes titled "Gunthor" and "Haakon", Haakon's
+//! "FOR GUNTHOR!", the camera's steps in a copy of the village, and the quest-complete scroll with
+//! a full stop on every reward line, as 2010-2011 recordings show them.
 
 #![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_entity::InteractionTarget;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
@@ -42,6 +46,8 @@ const TELL_DORORAN: i32 = 45;
 const WRITE_POEM: i32 = 50;
 const MORE_POEM: i32 = 55;
 const POEM: i32 = 70;
+const RECITAL: i32 = 75;
+const GUNNARS_GROUND: i32 = 80;
 const COMPLETE: i32 = 100;
 
 /// interface 178, quest_intro, and its Yes button (startyes_layer).
@@ -52,6 +58,22 @@ const START_YES: i32 = (178 << 16) | 73;
 const FADE_TO_BLACK: u16 = 120;
 const FADE_FROM_BLACK: u16 = 170;
 const LETTER_LJ: u16 = 156;
+/// Overlay 203 romcom_recital2_overlay, the recital's camera (clientscript romcom_recital2).
+const RECITAL_OVERLAY: u16 = 203;
+/// Varc 1007 tutorial3_cutscene_tracker, the camera's step.
+const SHOT: u16 = 1007;
+
+/// romcom_main's bits after the recital (romcom_main's varbits): %romcom_village_name 10,
+/// %romcom_dororan_village 11, %romcom_gudrun_village 12, %romcom_dororan_house 13,
+/// %romcom_gudrun_house 14, %romcom_dororan_village2 18, %romcom_gudrun_village2 19.
+const VILLAGE_NAME: i32 = 1 << 10;
+const VILLAGE_GONE: i32 = (1 << 11) | (1 << 12);
+const HOUSE: i32 = (1 << 13) | (1 << 14);
+const VILLAGE2: i32 = (1 << 18) | (1 << 19);
+/// %romcom_postquest, romcom_main's bits 15-17: Dororan's engraving jobs done.
+const POSTQUEST_SHIFT: i32 = 15;
+/// romcom_main after the quest, as the recital leaves it.
+const AFTER: i32 = COMPLETE | VILLAGE_NAME | VILLAGE_GONE | HOUSE;
 
 /// The quest's row on the quest list (enum_2252 val 17, struct_1137).
 const ROMCOM_ROW: u16 = 17;
@@ -1186,16 +1208,6 @@ fn gudrun_and_the_journal_wait_on_the_poem() {
         );
         assert_eq!(stage(engine, &client), WRITE_POEM);
         // void-634's journal, unconfirmed.
-        let journal = |engine: &mut Engine, client: &mut HarnessClient| {
-            client.if_button(1, com("questlist_v4:quests"), ROMCOM_ROW, TypeId::NULL);
-            let mut texts = Vec::new();
-            for _ in 0..3 {
-                engine.cycle();
-                texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
-            }
-            engine.harness_close_modal(client.pid);
-            texts.join(" ")
-        };
         let writing = journal(engine, &mut client);
         assert!(
             writing.contains("a poem to convince Gunthor. I should check how he's getting on."),
@@ -1213,6 +1225,770 @@ fn gudrun_and_the_journal_wait_on_the_poem() {
             written.contains("and ask her to read it to her father."),
             "{written}"
         );
+        no_script_errors(engine);
+    });
+}
+
+/// Sets romcom_main (the stage in bits 0-7, the npcs' bits above).
+fn set_main(engine: &mut Engine, client: &mut HarnessClient, value: i32) {
+    let main = id(engine, "varp", "romcom_main");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(main.g2(), VarValue::Int(value));
+    engine.cycle();
+    client.packets();
+}
+
+fn main_bits(engine: &Engine, client: &HarnessClient) -> i32 {
+    let main = id(engine, "varp", "romcom_main");
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(main.g2())
+        .as_int()
+}
+
+/// The journal's text, opened from the quest list.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    client.if_button(1, com("questlist_v4:quests"), ROMCOM_ROW, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    engine.harness_close_modal(client.pid);
+    texts.join(" ")
+}
+
+/// The player's tile within its 64x64 square: the recital's copy has its corner on a square's.
+fn local(engine: &Engine, client: &HarnessClient) -> (u16, u16, bool) {
+    let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (at.x() % 64, at.z() % 64, at.x() >= 6400)
+}
+
+#[test]
+fn gudrun_recites_the_poem_and_the_quest_completes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_recital",
+            "romcom_gudrun_village_multi",
+            POEM,
+            &[("romcom_poem", 1)],
+        );
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        // Gudrun takes the poem, and the screen fades to the longhouse door.
+        let mut recital = talk(engine, &mut client, nid, &[]);
+        assert_eq!(recital.unanswered, None, "{:?}", recital.texts);
+        assert_eq!(stage(engine, &client), RECITAL);
+        assert_eq!(carried(engine, &client, "romcom_poem"), 0);
+        // At the door, in the copy: square 48_53's (6,43) moved 24 tiles east.
+        assert_eq!(local(engine, &client), (30, 43, true));
+        talk_on(
+            engine,
+            &mut client,
+            &mut recital,
+            &[
+                "They're just starting.",
+                "Why's that?",
+                "Okay, I will.",
+                "Why would he do that?",
+                "Now's your chance to find out.",
+            ],
+        );
+        assert_eq!(recital.unanswered, None, "{:?}", recital.texts);
+        // In the longhouse: square 48_53's (11,34), moved.
+        assert_eq!(local(engine, &client), (35, 34, true));
+        // The recital, then Gudrun finds her poet.
+        talk_on(engine, &mut client, &mut recital, &[]);
+        talk_on(engine, &mut client, &mut recital, &[]);
+        // Back in the village, the goodbye, and the end.
+        talk_on(engine, &mut client, &mut recital, &["I'll see you soon."]);
+        assert_eq!(recital.unanswered, None, "{:?}", recital.texts);
+        for _ in 0..6 {
+            engine.cycle();
+            let packets = client.packets();
+            recital
+                .texts
+                .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            recital.packets.extend(packets);
+        }
+        says(
+            &recital,
+            &[
+                "What have you got there?",
+                "Another gift from your mysterious suitor.",
+                "You show Gudrun the poem.",
+                "'Gunnar's Ground.'",
+                "Yes! I think this could work. I'll go to the longhouse right away!",
+                "How long have they been in there?",
+                "This isn't going to work.",
+                "No! Wait, stay here, it's too late now. We'll just have to see how it turns out.",
+                "He's probably considering the various tortures he has planned for me.",
+                "The poem says you can honour your ancestors by settling peacefully on the land they conquered.",
+                "Now's your chance to find out.",
+                "I hope they at least give me a decent burial.",
+                "Freemen! Freemen! I have an announcement!",
+                "And though we honour them still, the time of our ancestors is past. This is the time of Gunthor!",
+                "FOR GUNTHOR!",
+                "FOR GUNNAR!",
+                "Gunthor says: This is Gunnar's ground, bought with blood! Let it remain Gunnar's ground forever! Here we settle!",
+                "GUNNAR'S GROUND!",
+                "That was brilliant! I must know who wrote that poem.",
+                "Um, that would be me. Hello.",
+                "Uh, yes.",
+                "I had no idea dwarves could be so romantic! Come here!",
+                "Papa was so impressed by Dororan's poem, he's made him the village poet!",
+                "I'm more than a little surprised! He even gave me a house to live in!",
+                "Underneath them all was this magic lamp. You should have it as well!",
+                "We're going to the new house. You should come and visit!",
+                "Goodbye!",
+            ],
+        );
+        // The recital's boxes are titled "Gunthor" and "Haakon" (lqenNO3FvnM @412.5s,
+        // @445.5s), and both shout "GUNNAR'S GROUND!" (0Znx_CUB3VM @601.5s, ZMMTaQDWxX8 @396.0s).
+        assert!(titled(&recital, "Gunthor"), "{:?}", recital.texts);
+        assert!(titled(&recital, "Haakon"), "{:?}", recital.texts);
+        assert_eq!(
+            times(&recital, "GUNNAR'S GROUND!"),
+            2,
+            "{:?}",
+            recital.texts
+        );
+        assert!(!recital.said("more then"), "void-634's typo is not 2011's");
+        assert!(!recital.said("magic lamb"), "void-634's typo is not 2011's");
+        assert!(
+            !recital.said("Uh, Yes."),
+            "void-634's capital is not 2011's"
+        );
+        // The camera: overlay 203 and its steps, fades between the shots; step 50 is not seen.
+        let opened: Vec<u16> = subs(&recital.packets).into_iter().map(|(i, _)| i).collect();
+        assert!(opened.contains(&RECITAL_OVERLAY), "{opened:?}");
+        let shots: Vec<i32> = rs_test::server::varcs(&recital.packets)
+            .into_iter()
+            .filter(|&(v, _)| v == SHOT)
+            .map(|(_, n)| n)
+            .collect();
+        assert_eq!(shots, [1, 2, 1, 3, 1, 40, 99, 100, 0], "{shots:?}");
+        let minimap = rs_test::server::minimap_states(&recital.packets);
+        assert_eq!(
+            minimap,
+            [2, 0],
+            "black in the cutscene (0Znx_CUB3VM @601.5s)"
+        );
+        // Back by Gudrun and Dororan's spot: square 48_53's (9,24).
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((at.x(), at.y(), at.z()), (3081, 0, 3416));
+        // The end: the track unlocks before the scroll's message (g6Z_9M3a_ig @781.5s,
+        // 0Znx_CUB3VM @649.5s).
+        let messages: Vec<String> = HarnessClient::game_messages(&recital.packets)
+            .into_iter()
+            .map(|(_, m)| m)
+            .collect();
+        let unlocked = messages
+            .iter()
+            .position(|m| m.contains("You have unlocked a new music track: Gunnarsgrunn."));
+        let done = messages
+            .iter()
+            .position(|m| m == "Congratulations! Quest complete!");
+        assert!(
+            matches!((unlocked, done), (Some(a), Some(b)) if a < b),
+            "{messages:?}"
+        );
+        for line in [
+            "Quest complete: Gunnar's Ground",
+            "5 Quest Points.",
+            "300 Crafting XP.",
+            "Antique lamp.",
+            "Swanky boots.",
+            "Talk to Dororan for more",
+            "Crafting tasks.",
+        ] {
+            assert!(
+                titled(&recital, line),
+                "the scroll's {line:?} (0Znx_CUB3VM @649.5s); {:?}",
+                recital.texts
+            );
+        }
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 1);
+        assert_eq!(carried(engine, &client, "romcom_reward_boots"), 1);
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING],
+            xp + 3000
+        );
+        // Kjell takes up his guitar, the village npcs go, and the house's come.
+        assert_eq!(
+            main_bits(engine, &client),
+            COMPLETE | VILLAGE_NAME | VILLAGE_GONE | HOUSE
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gudrun_asks_again_before_the_recital() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_recital_again",
+            "romcom_gudrun_village_multi",
+            RECITAL,
+            &[],
+        );
+        // void-634's, unconfirmed.
+        let later = talk(engine, &mut client, nid, &["Not right now."]);
+        assert_eq!(later.unanswered, None, "{:?}", later.texts);
+        says(
+            &later,
+            &["Are you ready for the recital?", "Not right now."],
+        );
+        let opened: Vec<u16> = subs(&later.packets).into_iter().map(|(i, _)| i).collect();
+        assert!(!opened.contains(&RECITAL_OVERLAY), "{opened:?}");
+        assert_eq!(stage(engine, &client), RECITAL);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gudrun_waits_for_a_mislaid_poem() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_recital_nopoem",
+            "romcom_gudrun_village_multi",
+            POEM,
+            &[],
+        );
+        // void-634's, unconfirmed.
+        let empty = talk(engine, &mut client, nid, &[]);
+        says(
+            &empty,
+            &[
+                "What is it?",
+                "I was meant to bring you a poem, but I seem to have mislaid it.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), POEM);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn a_full_backpack_keeps_dororan_waiting_in_the_village() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_recital_full",
+            "romcom_dororan_village2_multi",
+            GUNNARS_GROUND,
+            &[("chisel", 27)],
+        );
+        set_main(
+            engine,
+            &mut client,
+            GUNNARS_GROUND | VILLAGE_NAME | VILLAGE_GONE | VILLAGE2,
+        );
+        let full = talk(engine, &mut client, nid, &["I'll consider dropping in."]);
+        assert_eq!(full.unanswered, None, "{:?}", full.texts);
+        says(
+            &full,
+            &[
+                "Papa was so impressed by Dororan's poem, he's made him the village poet!",
+                "I'll consider dropping in.",
+                "Goodbye!",
+                // void-634's, unconfirmed.
+                "You don't have room for the two reward items. Speak to Gudrun or Dororan again when you have room.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), GUNNARS_GROUND);
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 0);
+        assert_eq!(
+            main_bits(engine, &client),
+            GUNNARS_GROUND | VILLAGE_NAME | VILLAGE_GONE | VILLAGE2
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn the_journal_follows_the_recital_to_the_end() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(
+            engine,
+            "gg_recital_journal",
+            "romcom_gudrun_village_multi",
+            RECITAL,
+            &[],
+        );
+        // void-634's, unconfirmed.
+        let waiting = journal(engine, &mut client);
+        assert!(
+            waiting.contains("once I'm ready for her to read the poem to her father."),
+            "{waiting}"
+        );
+        set_main(
+            engine,
+            &mut client,
+            GUNNARS_GROUND | VILLAGE_NAME | VILLAGE_GONE | VILLAGE2,
+        );
+        let after = journal(engine, &mut client);
+        assert!(after.contains("about how the recital went."), "{after}");
+        // The end, as ZMMTaQDWxX8 @618.0s shows it.
+        set_main(
+            engine,
+            &mut client,
+            COMPLETE | VILLAGE_NAME | VILLAGE_GONE | HOUSE,
+        );
+        let done = journal(engine, &mut client);
+        for line in [
+            "QUEST COMPLETE",
+            "For completing this quest I received:",
+            "5 Quest Points, 300 Crafting XP,",
+            "1 pair of swanky boots, 1 antique lamp,",
+            "Talk to Dororan for more Crafting tasks.",
+            "Dororan has moved into a large house, east of the",
+            "barbarian village and across the river. The house is north",
+            "of the road and has roses outside.",
+        ] {
+            assert!(done.contains(line), "{line:?} in {done}");
+        }
+        no_script_errors(engine);
+    });
+}
+
+/// Sets Crafting to level 90, its XP (in tenths) too: an XP gain recounts the level from it.
+fn crafting_level_90(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.xp[CRAFTING] = 53_463_320;
+    player.stats.levels[CRAFTING] = 90;
+    player.stats.base_levels[CRAFTING] = 90;
+}
+
+fn crafting_xp(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING]
+}
+
+fn game_messages(talk: &Conversation) -> Vec<String> {
+    HarnessClient::game_messages(&talk.packets)
+        .into_iter()
+        .map(|(_, m)| m)
+        .collect()
+}
+
+#[test]
+fn haakon_takes_up_the_challenge_and_attacks() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_haakon", "romcom_haakon", TELL_GUDRUN, &[]);
+        let fight = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "You argued with Gunthor.",
+                "Don't you want to settle permanently?",
+                "I'll take your challenge!",
+            ],
+        );
+        assert_eq!(fight.unanswered, None, "{:?}", fight.texts);
+        says(
+            &fight,
+            &[
+                "I am Haakon, champion of this village. Do you seek to challenge me?",
+                "There is no argument. I honour my father and my ancestors.",
+                "You test my patience by questioning my loyalty to my chieftain. Take up my challenge, outerlander, that I might honourably split your skull open.",
+                "Make peace with your god, outerlander!",
+            ],
+        );
+        // His own talk is titled with his name (rn9P1l1a_iM @691.0s), its first menu "Choose an
+        // option:" (@687.2s).
+        assert!(titled(&fight, "Haakon the Champion"), "{:?}", fight.texts);
+        assert!(titled(&fight, "Choose an option:"), "{:?}", fight.texts);
+        let mut attacks = false;
+        for _ in 0..5 {
+            engine.cycle();
+            client.packets();
+            let npc = &engine.npc_list.npcs[nid as usize].as_ref().unwrap().npc;
+            attacks |= matches!(npc.interaction.target,
+                Some(InteractionTarget::Player { pid }) if pid == client.pid);
+        }
+        assert!(attacks, "Haakon attacks the player");
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn haakon_respects_the_chieftain_after_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_haakon_after", "romcom_haakon", COMPLETE, &[]);
+        set_main(engine, &mut client, AFTER);
+        let settled = talk(
+            engine,
+            &mut client,
+            nid,
+            &["Are you glad the village has settled finally?"],
+        );
+        assert_eq!(settled.unanswered, None, "{:?}", settled.texts);
+        says(
+            &settled,
+            &["I do as my chieftain commands. I respect his wisdom."],
+        );
+        assert!(!settled.said("You argued with Gunthor."));
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn kjell_sends_outerlanders_away_until_he_plays_guitar() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "gg_kjell", "romcom_kjell_multi", NOT_STARTED, &[]);
+        let away = talk(engine, &mut client, nid, &["Who are you?"]);
+        assert_eq!(away.unanswered, None, "{:?}", away.texts);
+        // 4X24Nol3c70 @522.8-524.3s; his answer is void-634's, unconfirmed.
+        says(
+            &away,
+            &[
+                "Get out of here, outerlander!",
+                "What's in this hut you're guarding?",
+                "My name is Kjell. Go away.",
+            ],
+        );
+        set_main(engine, &mut client, AFTER);
+        // void-634's, unconfirmed.
+        let guitar = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "Having trouble there?",
+                "Maybe you should take some lessons.",
+            ],
+        );
+        assert_eq!(guitar.unanswered, None, "{:?}", guitar.texts);
+        says(
+            &guitar,
+            &[
+                "Blast!",
+                "I don't need the advice of an outerlander.",
+                "Get out of here!",
+            ],
+        );
+        assert!(
+            guitar.texts.iter().any(|t| t.starts_with("...")),
+            "a line of his song; {:?}",
+            guitar.texts
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gunthor_welcomes_the_player_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_gunthor_after",
+            "romcom_gunthor_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let back = talk(engine, &mut client, nid, &[]);
+        // ZMMTaQDWxX8 @533.1s.
+        says(
+            &back,
+            &["Welcome back, outerlander. Eat, drink, but do not trouble me with questions."],
+        );
+        assert!(!back.said("Begone"), "{:?}", back.texts);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_has_three_pieces_to_engrave() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_engrave_jobs",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        crafting_level_90(engine, &client);
+        let jobs: [(&[&str], &[&str], &str, i32); 3] = [
+            (
+                &[
+                    "What is it?",
+                    "What's the first piece?",
+                    "Engrave the bracelet.",
+                ],
+                &[
+                    "Come in, my friend, come in! There is another matter I could use your assistance with.",
+                    "I have some more jewellery for Gudrun and I need your help to engrave them.",
+                    "A magnificent ruby bracelet.",
+                    "What do you want engraved on it?",
+                    "'With beauty blessed.'",
+                    "You carefully engrave 'With beauty blessed' onto the ruby bracelet.",
+                    "Magnificent! Outstanding! I will give this to her immediately. Please, come back when you have time.",
+                ],
+                "You gained 2000 Crafting XP.",
+                20_000,
+            ),
+            (
+                &["What's this one?", "Engrave the necklace."],
+                &[
+                    "I have another piece of jewellery to engrave.",
+                    "A fine dragonstone necklace.",
+                    "There's not much room...how about just 'Gudrun'?",
+                    "You skilfully engrave 'Gudrun' onto the dragonstone necklace.",
+                    "Another astonishing piece of work! Please, come back later to see if I have other crafting tasks.",
+                ],
+                "You gained 10,000 Crafting XP.",
+                100_000,
+            ),
+            (
+                &["What is it?", "Engrave the amulet."],
+                &[
+                    "I have one last piece of jewellery to engrave.",
+                    "An onyx amulet!",
+                    "'The most beautiful girl in the room.'",
+                    "You expertly engrave 'The most beautiful girl in the room' onto the onyx amulet.",
+                    "That's fantastic! Excellent work.",
+                ],
+                "You gained 20,000 Crafting XP.",
+                200_000,
+            ),
+        ];
+        for (n, (choices, lines, message, xp)) in jobs.into_iter().enumerate() {
+            let before = crafting_xp(engine, &client);
+            let job = talk(engine, &mut client, nid, choices);
+            assert_eq!(job.unanswered, None, "{:?}", job.texts);
+            says(&job, lines);
+            assert!(
+                game_messages(&job).iter().any(|m| m == message),
+                "{message:?}; {:?}",
+                game_messages(&job)
+            );
+            assert_eq!(crafting_xp(engine, &client) - before, xp);
+            assert_eq!(
+                (main_bits(engine, &client) >> POSTQUEST_SHIFT) & 7,
+                n as i32 + 1
+            );
+        }
+        // All done (Uvdsd59xq1s @376.8-381.0s).
+        let done = talk(engine, &mut client, nid, &["Goodbye."]);
+        assert_eq!(done.unanswered, None, "{:?}", done.texts);
+        says(
+            &done,
+            &[
+                "Thanks so much for everything you've done for us!",
+                "What can I do for you?",
+                "How are things?",
+                "This is a very large house.",
+                "I'd like to see the poem you wrote for Gunthor.",
+                "Goodbye!",
+            ],
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_waits_for_crafting_level_42() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_engrave_low",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let before = crafting_xp(engine, &client);
+        let low = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "What is it?",
+                "What's the first piece?",
+                "Engrave the bracelet.",
+            ],
+        );
+        assert_eq!(low.unanswered, None, "{:?}", low.texts);
+        // void-634's, unconfirmed.
+        says(
+            &low,
+            &[
+                "You need a Crafting level of at least 42 to engrave the ruby bracelet.",
+                "That's a shame. Maybe you can try again another time.",
+            ],
+        );
+        assert_eq!(crafting_xp(engine, &client), before);
+        assert_eq!((main_bits(engine, &client) >> POSTQUEST_SHIFT) & 7, 0);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn dororan_replaces_lost_boots_and_copies_the_poem() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_house_boots",
+            "romcom_dororan_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER | (3 << POSTQUEST_SHIFT));
+        // void-634's, unconfirmed.
+        let boots = talk(
+            engine,
+            &mut client,
+            nid,
+            &["I seem to have mislaid my swanky boots."],
+        );
+        assert_eq!(boots.unanswered, None, "{:?}", boots.texts);
+        says(
+            &boots,
+            &[
+                "Not to worry! There are some left. Here you go.",
+                "Dororan gives you some more boots.",
+                "Be more careful with these ones! I don't have an infinite supply.",
+            ],
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_boots"), 1);
+        let poem = talk(
+            engine,
+            &mut client,
+            nid,
+            &["I'd like to see the poem you wrote for Gunthor."],
+        );
+        assert_eq!(poem.unanswered, None, "{:?}", poem.texts);
+        says(
+            &poem,
+            &["Dororan gives you a copy of the poem.", "There you go!"],
+        );
+        assert!(
+            !poem.said("I seem to have mislaid my swanky boots."),
+            "no boots' option with a pair carried"
+        );
+        assert_eq!(carried(engine, &client, "romcom_poem"), 1);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn gudrun_talks_about_dororan_in_the_house() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "gg_house_gudrun",
+            "romcom_gudrun_house_multi",
+            COMPLETE,
+            &[],
+        );
+        set_main(engine, &mut client, AFTER);
+        let house = talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "I want to ask you something.",
+                "How are things with Dororan?",
+                "Goodbye.",
+            ],
+        );
+        assert_eq!(house.unanswered, None, "{:?}", house.texts);
+        // ZMMTaQDWxX8 @680.0-692.0s, dOSxFnj6hzs @437.5s.
+        says(
+            &house,
+            &[
+                "Hello!",
+                "Of course, what is it?",
+                "Where did this house come from?",
+                "I really like him. He's funny, vulnerable and nothing like my people.",
+                "You're going to stay together then?",
+                "Oh, goodbye!",
+            ],
+        );
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn the_antique_lamp_gives_200_xp_above_level_5() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(
+            engine,
+            "gg_lamp",
+            "romcom_gudrun_village_multi",
+            COMPLETE,
+            &[("romcom_reward_lamp", 1)],
+        );
+        const SMITHING: usize = 13;
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[SMITHING] = 10;
+            player.stats.base_levels[SMITHING] = 10;
+        }
+        let lamp = id(engine, "obj", "romcom_reward_lamp");
+        let none = TypeId::from_int(0xFFFF);
+        let rub = |engine: &mut Engine, client: &mut HarnessClient, stat: &str| {
+            client.if_button(1, BACKPACK, 0, lamp);
+            for _ in 0..2 {
+                engine.cycle();
+            }
+            let opened: Vec<u16> = subs(&client.packets())
+                .into_iter()
+                .map(|(i, _)| i)
+                .collect();
+            assert!(opened.contains(&134), "2011's lamp; {opened:?}");
+            client.if_button(1, com(&format!("interface_134:{stat}")), 0xFFFF, none);
+            engine.cycle();
+            client.if_button(1, com("interface_134:confirm"), 0xFFFF, none);
+            converse(engine, client, &[], 20)
+        };
+        // Crafting is at 5: not above it (void-634's words, unconfirmed).
+        let low = rub(engine, &mut client, "crafting");
+        says(
+            &low,
+            &["This skill is not high enough to gain experience from this lamp."],
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 1);
+        // ZMMTaQDWxX8 @729.0s.
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[SMITHING];
+        let granted = rub(engine, &mut client, "smithing");
+        says(
+            &granted,
+            &[
+                "Your wish has been granted!",
+                "You have been awarded 200 Smithing experience!",
+            ],
+        );
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().stats.xp[SMITHING] - xp,
+            2000
+        );
+        assert_eq!(carried(engine, &client, "romcom_reward_lamp"), 0);
         no_script_errors(engine);
     });
 }
