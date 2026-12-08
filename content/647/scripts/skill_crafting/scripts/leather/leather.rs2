@@ -22,6 +22,8 @@ switch_obj (last_useitem)
     case leather : @craft_leather_interface;
     case hard_leather : @craft_leather(hardleather_body, 1);
     case dragon_leather, dragon_leather_blue, dragon_leather_red, dragon_leather_black : @craft_dhide_interface(last_useslot);
+    case village_snake_skin : @craft_snakeskin_interface;
+    case yak_hide_cured : @craft_yakhide_interface;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -49,6 +51,14 @@ if (last_useitem = needle) @craft_dhide_interface(last_slot);
 
 [opheldu,dragon_leather_black]
 if (last_useitem = needle) @craft_dhide_interface(last_slot);
+~displaymessage(^dm_default);
+
+[opheldu,village_snake_skin]
+if (last_useitem = needle) @craft_snakeskin_interface;
+~displaymessage(^dm_default);
+
+[opheldu,yak_hide_cured]
+if (last_useitem = needle) @craft_yakhide_interface;
 ~displaymessage(^dm_default);
 
 [opheldu,thread]
@@ -83,7 +93,7 @@ def_namedobj $leather;
 def_int $leather_count;
 $leather, $leather_count = db_getfield($product_data, craft_leather_table:leather, 0);
 def_string $color = oc_param($leather, color);
-if ($leather_count > 1 & inv_total(inv, $leather) < $leather_count) {
+if ($leather_count > 1 & string_length($color) > 0 & inv_total(inv, $leather) < $leather_count) {
     def_string $a_dragonhide_x = db_getfield($product_data, craft_leather_table:name, 0);
     def_string $end = substring($a_dragonhide_x, string_indexof_string("Dragonhide", $a_dragonhide_x), string_length($a_dragonhide_x));
     // assumption based on queue message
@@ -181,6 +191,50 @@ if (inv_total(inv, thread) < 1) {
 def_namedobj $product;
 def_int $process_count;
 $product, $process_count = ~skill_make10(^skill_make_text, ^skill_make_make, inv_total(inv, leather), leather_armour, leather_gloves, leather_boots, leather_vambraces, leather_chaps, coif, leather_cowl, null, null, null);
+if ($product = null) {
+    return;
+}
+if ($process_count <= 0) {
+    return;
+}
+@craft_leather($product, $process_count);
+
+//--- snakeskin and yak-hide interfaces
+// Members' armour (2011 wiki, Crafting rev 526889): the make-X dialogue, like the leather's
+// (no 2011 source for the dialogue), in the wiki's order: snakeskin boots, vambraces, bandana,
+// chaps and body; yak-hide legs and body.
+[label,craft_snakeskin_interface]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (inv_total(inv, thread) < 1) {
+    ~objbox(thread, "You need some thread to make anything out of leather.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+def_namedobj $product;
+def_int $process_count;
+$product, $process_count = ~skill_make(^skill_make_text, ^skill_make_make, inv_total(inv, village_snake_skin), snakeskin_boots, snakeskin_vambraces, snakeskin_bandana, snakeskin_chaps, snakeskin_body);
+if ($product = null) {
+    return;
+}
+if ($process_count <= 0) {
+    return;
+}
+@craft_leather($product, $process_count);
+
+[label,craft_yakhide_interface]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (inv_total(inv, thread) < 1) {
+    ~objbox(thread, "You need some thread to make anything out of leather.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+def_namedobj $product;
+def_int $process_count;
+$product, $process_count = ~skill_make(^skill_make_text, ^skill_make_make, inv_total(inv, yak_hide_cured), yak_hide_armour_greaves, yak_hide_armour_body, null, null, null);
 if ($product = null) {
     return;
 }
