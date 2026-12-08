@@ -247,6 +247,18 @@ fn report_error<E: ScriptEngine + 'static>(state: &mut ScriptState, msg: &str) {
         error!("{line}");
     }
 
+    // Under the #testscript runner a script error fails the test, as a
+    // failed assertion would: the script stops there, so the assertions
+    // after it never run, and the ones before it passing proves nothing.
+    #[cfg(since_530)]
+    if crate::ops::test::recording() {
+        crate::ops::test::record(
+            state.pc,
+            false,
+            format!("script error in {name} ({file_name}:{line}): {msg}"),
+        );
+    }
+
     engine_mut::<E>().script_error(ScriptFault {
         script: name.into(),
         file: file_name,
