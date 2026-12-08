@@ -1,0 +1,208 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "dc8e92103f"
+result = "ok"
+detail = "cache quest:cabinfever (content/647/scripts/_unpack/all.quest line 3) questpoints=2; wiki revid 524234 (2011-05-15) line 170 '*2 quest points'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) line 10 '| members = Yes' and line 34 '|members=Yes'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "63c6109d44"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) line 41 '*115 combat or higher is optional'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "62c4a965fd"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) line 42 '|items=A couple pieces of food (or able to use Protect from Melee), ectotokens and amulet of ghostspeak'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "20a4747867"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) line 43 '|kills=None. (You will be attacked by several Level 57 pirates (multicombat) when you board the pirate ship to complete the tasks set by Bill Teach, unless your combat level is 115 or higher.)'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "83362b3bee"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) line 30 '|start=Talk to Bill Teach in the Port Phasmatys Inn.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-help-a-pirate-down-on-his-luck"
+claim_hash = "0303d3a0ce"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) lines 47, 49, 51, 53, 55, 57, 59, 61 match each step and note in order"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-fight-like-a-pirate"
+claim_hash = "8f49b69c10"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) lines 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87 match each step and note in order"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-repair-the-adventurous"
+claim_hash = "5ab46073ae"
+result = "ok"
+detail = "wiki revid 524234 (2011-05-15) lines 90, 92, 94, 96, 98, 100 match each step and note"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-plunder-the-pirates-booty"
+claim_hash = "ad92850310"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump lines: 103-105 talk to Teach, he asks you to plunder; 107 take two more ropes; 109 climb net, rope on Hoisted sail, swing to enemy ship; 111 plunder chest, loot crate, ransack barrel; 113 wait for plunder to respawn; 115 need 10 plunder, all three give 6 (3 chest, 2 crate, 1 barrel), respawn up to 5 min, log out/in respawns it; 116 barrel respawns fastest, barrel can be looted and respawned 3 times before chest; 118 hold pirates aggressive regardless of combat level, single combat area; 120 return to main deck with 10 plunder and rope on Hoisting sail back to The Adventurous; 122 climb down and use plunder on Plunder Storage; 124 leaving ship or random event loses plunder, store max ten, excess confiscated on next talk."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-fire-the-cannon"
+claim_hash = "07b4207b88"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump lines: 127-129 speak with Teach, blast the enemy pirates; 134 take Cannon barrel from Gun Locker; 135 Repair Broken Cannon; 136 Teach, then fuses, ramrod, cannon canister from Gun Locker, tinderbox if dropped; 137 take gunpowder from Powder Barrel; 138-141 use gunpowder, ramrod, canister, fuse on cannon; 142 click cannon, Fire!, needs tinderbox; 143 ramrod to clean out; 145 if miss, ramrod clean and repeat steps 5-9 until hit; 147 clean after each shot or it explodes, replace barrel from Gun Locker; 149-151 after hit talk to Teach, sink ship with three holes; 153 take three cannonballs from Gun Locker below; 155 clean with ramrod, repeat steps 5-9 with cannonball until three hits, may take failures; 157 killing a rat gives 'you hit a pirate' message."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-on-mos-le-harmless"
+claim_hash = "d76f11cb79"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 161: failures before three hits are normal and random; after third hit, cutscene with Bill Teach and Mama Le'Fiette in The Other Inn, Bill gives Book o' piracy. Line 163: quest complete when cutscene ends. Line 165: talk to Bill Teach in The Other Inn for 10,000 coins; he will bring you to Mos Le'Harmless any time."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "c5aeec90b8"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 171: '7000 Smithing experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "3b6642d0f5"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 172: '7000 Crafting experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "d9a4904c37"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 173: '7000 Agility experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "32e448af86"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 174: '10,000 coins'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "d69c302bb0"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 175: 'Access to Mos Le'Harmless'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "968f99ec47"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 176: 'Book o' piracy'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-7"
+claim_hash = "487a472c4e"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234, 2011-05-15 (before build 2011-05-23). Dump line 177: 'Charter Ship prices are halved'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "a1360bdb07"
+result = "ok"
+detail = "wiki-quest revid 524234 (2011-05-15, before build 2011-05-23). Line 183 '==Required for Completing==' and line 184 '*[[Fur 'n' Seek/Wish list|Fur 'n' Seek/Wish list' match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for-2"
+claim_hash = "49d36f6f9e"
+result = "ok"
+detail = "wiki-quest revid 524234 (2011-05-15, before build 2011-05-23). Line 183 '==Required for Completing==' and line 186 '*[[The Great Brain Robbery]]' match the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "ae38903804"
+result = "ok"
+detail = "wiki-quest revid 524234 (2011-05-15, before build 2011-05-23). The string \"The Adventurous\" is quoted at line 79: 'Use your rope on your Hoisted sail of \"The Adventurous\" to swing over to the enemy ship.' Caveat: this is the ship's name inside a step instruction, not a chat message or game line; lines 57 and 65 use the name in italics only."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-2"
+claim_hash = "da52e76711"
+result = "ok"
+detail = "wiki-quest revid 524234 (2011-05-15, before build 2011-05-23). Line 51: 'Tell him, \"Yes, I've always wanted to be a pirate!\" and then respond to his questions.' Exact match. This is the player's dialogue option as quoted by the wiki."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "216f009b4b"
+result = "ok"
+detail = "wiki-quest revid 524234 (2011-05-15) lines 35-41: |requirements= has {{Questreq|Cabin Fever}}, 42 Agility (May not be boosted), 45 Crafting (no boost note), 50 Smithing (May not be boosted), 40 Ranged (May not be boosted), '*115 combat or higher is optional'. Quest list from wiki-questreq Template:Questreq revid 592591 (2011-04-30), Cabin Fever block lines 79-85: Pirate's Treasure, Rum Deal, Priest in Peril, Zogre Flesh Eaters, Druidic Ritual, Big Chompy Bird Hunting, Jungle Potion. The block is nested (Rum Deal -> Priest in Peril and Zogre Flesh Eaters; Zogre -> Druidic Ritual, Big Chompy, Jungle Potion), so the claim's flat list is the full set. Cited lines 18, 28 and 830 belong to other quests' blocks and were not relied on. Both revids predate build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "step-repair-the-adventurous"
+claim_hash = "6e3d7c0c1a"
+result = "ok"
+detail = "wiki Cabin Fever revid 524234 (2011-05-15, before build 2011-05-23). Full wikitext, Repair The Adventurous section: lines 90-92 'Talk to Bill Teach again' and 'He tells you to fix the holes in the hull'; line 94 'Climb down the Ship's ladder to the bottom deck, search the Repair Locker, and take 6 repair planks, 30 tacks, 3 swamp paste, and a hammer'; line 96 'Each hole takes two planks, ten tacks, and one swamp paste to fix', 'click on these icons 3 times for enough for all 3 holes', and the chat message when you have enough; line 98 'For each hole, use a repair plank and then a swamp paste on the ship hull'; line 100 'Climb back up the Ship's ladder.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "14d395c38f"
+result = "ok"
+detail = "wiki-quest (revid 524234, 2011-05-15, before build 2011-05-23): line 37 '42 Agility May not be boosted.', line 38 '45 Crafting', line 39 '50 Smithing May not be boosted.', line 40 '40 Ranged May not be boosted.', line 41 '*115 combat or higher is optional'. wiki-questreq (Template:Questreq revid 592591, 2011-04-30, before build): line 79 '|Cabin Fever=:*[[Pirate's Treasure]]', line 80 ':*[[Rum Deal]]', line 81 ':**[[Priest in Peril]]', line 82 ':**[[Zogre Flesh Eaters]]', line 83 ':***[[Druidic Ritual]]', line 84 ':***[[Big Chompy Bird Hunting]]', line 85 ':***[[Jungle Potion]]'. Priest in Peril and Zogre Flesh Eaters are both children of Rum Deal; Druidic Ritual, Big Chompy Bird Hunting and Jungle Potion are children of Zogre Flesh Eaters, so the nesting matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
