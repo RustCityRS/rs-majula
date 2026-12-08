@@ -171,6 +171,10 @@ pub struct Social {
     /// The invitation to a clan the player is shown.
     #[cfg(all(since_647, before_742))]
     pub invitation: Option<crate::clan_settings::Invitation>,
+    /// The clan the player is helping to found at the Clan Camp: the founders
+    /// who signed their charter, and the invitation or name they are on.
+    #[cfg(all(since_647, before_742))]
+    pub founding: crate::clan_founding::Founding,
     pending: VecDeque<(u16, String)>,
     next_seq: u16,
 }
@@ -236,6 +240,10 @@ pub trait SocialClient {
     fn tier(&self) -> u8;
     /// The name the player shows as in channels.
     fn shown_name(&self) -> String;
+
+    /// The player belongs to a clan now, or to none.
+    #[cfg(all(since_647, before_742))]
+    fn clan_changed(&mut self, _in_clan: bool) {}
 
     /// The public and trade filters, then the private one in its own packet.
     fn send_chat_filters(&mut self, public: u8, private: u8, trade: u8) {
@@ -710,6 +718,7 @@ pub fn set_clan_settings<C: SocialClient>(client: &mut C, clan: Option<&rs_db::C
     if clan.is_none() {
         social.clan_selected = None;
     }
+    client.clan_changed(clan.is_some());
     client.write(message);
 }
 

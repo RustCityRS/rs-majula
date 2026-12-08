@@ -135,7 +135,10 @@ fn handle(
     }
 
     #[cfg(all(since_647, before_742))]
-    if if3 && crate::clan_settings::button(active, op, com, slot) {
+    if if3
+        && (crate::clan_settings::button(active, op, com, slot)
+            || crate::clan_founding::button(active, op, com))
+    {
         return Ok(());
     }
 

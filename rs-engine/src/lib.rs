@@ -11,6 +11,8 @@ mod build;
 #[cfg(all(since_647, before_742))]
 mod clan;
 #[cfg(all(since_647, before_742))]
+mod clan_founding;
+#[cfg(all(since_647, before_742))]
 mod clan_settings;
 mod clients;
 pub mod console;
@@ -57,7 +59,7 @@ pub use pathfinding::PathStats;
 pub use phases::login::MAX_PLAYING_PER_IP;
 pub use rs_db::DbConfig;
 #[cfg(all(since_647, before_742))]
-pub use rs_db::{ClanEdit, ClanEdited, ClanMember, ClanRecord, ClanSetting, ClanVar};
+pub use rs_db::{ClanEdit, ClanEdited, ClanFounded, ClanMember, ClanRecord, ClanSetting, ClanVar};
 pub use rs_entity::build::{MAX_NPCS, MAX_PLAYERS};
 #[cfg(since_530)]
 pub use rs_entity::subs::SubTable;
