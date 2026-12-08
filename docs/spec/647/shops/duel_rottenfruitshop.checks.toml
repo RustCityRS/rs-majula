@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), full text line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Same text under the 'Personalised shops' heading (history, line 237). cache inv:duel_rottenfruitshop (all.inv:2098) has scope=temp, restock=yes, stock1=rotten_tomato,2000,10; its block does not itself state per-player semantics, so the wiki carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "duel_fadli-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -15,10 +7,19 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This gives the per-player stock and the 2 September 2009 date. Cache content/647/scripts/_unpack/all.inv:2098-2106 [duel_rottenfruitshop] has scope=temp and restock=yes, which is consistent with a per-player copy but does not state it on its own. Numbers in claim: 2 (day), 2009 (year), both found in line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "cc4f614cba"
 result = "ok"
-detail = "wiki-shopofdistaste-553256 (revid 553256, 2011-01-29), full wikitext infobox lines 1-12: name = Shop of Distaste; members = No; location = [[Duel Arena]]; owner = [[Fadli]]; general = No; special = [[Rotten tomato]]es (renders as 'Rotten tomatoes'). All six infobox values match the claim."
+detail = "wiki Shop of Distaste revid 553256 (2011-01-29), full text infobox: name = Shop of Distaste; members = No; location = Duel Arena; owner = Fadli; general = No; special = Rotten tomatoes (linked as Rotten tomato plus 'es'). Claim numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

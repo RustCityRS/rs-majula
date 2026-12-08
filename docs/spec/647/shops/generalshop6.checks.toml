@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop rev 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Matches the per-player copy and the 2 Sept 2009 date. Cache inv:generalshop6 (all.inv:635) has scope=temp, consistent with a per-player copy. Wiki line 16 (shops of the same type sometimes linked) concerns shop-to-shop linking, not player copies, so it does not contradict the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "generalshopkeeper6-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,105 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "stock-pot_empty"
-claim_hash = "2991e23ffa"
-result = "ok"
-detail = "cache all.inv:641 'stock1=pot_empty,30,100' (base 30, third field 100). wiki Rimmington General Store revid 550084 (2011-04-14, before build 2011-05-23) line 23: '{{StoreLine|Name=Empty pot|Stock=30|Sell=1|Buy=0}}'. The wiki 'Stock' field is read as base stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-jug_empty"
-claim_hash = "3bb0870743"
-result = "ok"
-detail = "cache all.inv:642 'stock2=jug_empty,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 24: '{{StoreLine|Name=Jug|Stock=10|Sell=1|Buy=0}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-shears"
-claim_hash = "9ad08a95b7"
-result = "ok"
-detail = "cache all.inv:643 'stock3=shears,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 25: '{{StoreLine|Name=Shears|Stock=10|Sell=1|Buy=0}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bucket_empty"
-claim_hash = "73002a6643"
-result = "ok"
-detail = "cache all.inv:644 'stock4=bucket_empty,30,100' (base 30, third field 100). wiki revid 550084 (2011-04-14) line 26: '{{StoreLine|Name=Bucket|Stock=30|Sell=2|Buy=0}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bowl_empty"
-claim_hash = "9493053531"
-result = "ok"
-detail = "cache all.inv:645 'stock5=bowl_empty,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 27: '{{StoreLine|Name=Bowl|Stock=10|Sell=4|Buy=1}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-cake_tin"
-claim_hash = "ae85bde438"
-result = "ok"
-detail = "cache all.inv:646 'stock6=cake_tin,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 28: '{{StoreLine|Name=Cake tin|Stock=10|Sell=10|Buy=4}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-tinderbox"
-claim_hash = "d5e7c6b210"
-result = "ok"
-detail = "cache all.inv:647 'stock7=tinderbox,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 29: '{{StoreLine|Name=Tinderbox|Stock=10|Sell=1|Buy=0}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-chisel"
-claim_hash = "0bd2cb6280"
-result = "ok"
-detail = "cache all.inv:648 'stock8=chisel,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 30: '{{StoreLine|Name=Chisel|Stock=10|Sell=14|Buy=5}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-hammer"
-claim_hash = "c45f154a83"
-result = "ok"
-detail = "cache all.inv:649 'stock9=hammer,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 31: '{{StoreLine|Name=Hammer|Stock=10|Sell=13|Buy=5}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-newcomer_map"
-claim_hash = "a113144509"
-result = "ok"
-detail = "cache all.inv:650 'stock10=newcomer_map,10,100' (base 10, third field 100). wiki revid 550084 (2011-04-14) line 32: '{{StoreLine|Name=Newcomer map|Stock=10|Sell=1|Buy=0}}'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-sos_security_book"
-claim_hash = "55d3302adc"
-result = "ok"
-detail = "Cache all.inv:651 [generalshop6] 'stock11=sos_security_book,10,100' (base 10, third field 100). Wiki Rimmington General Store revid 550084 (2011-04-14) line 33: '{{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}'. Both match the claim; the wiki revid predates the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-identity"
-claim_hash = "fb13081f77"
-result = "ok"
-detail = "Wiki Rimmington General Store revid 550084 (2011-04-14), infobox lines 3-11: name = Rimmington General Store; members = No; location = [[Rimmington]]; owner = Shopkeeper; general = Yes; special = Nothing. Every field in the claim matches. Dated before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "generalshopkeeper6-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
@@ -134,5 +27,109 @@ fact = "generalassistant6-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops, Wayback 2011-01-04 (page text line 39): multiple-button mouse users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache all.npc lines 17651-17656 [generalassistant6]: op1=Talk-to, op3=Trade. The note's handler [opnpc3,_shop_keeper] was not found by grep in content/647/scripts/_unpack; the verdict rests on the KB and wiki lines, not on the handler."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop rev 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged.' Same line: 'This feature was changed as of an update on 2 September 2009.' Cache inv:generalshop6 (all.inv:635) has scope=temp, consistent with per-player stock. Numbers in claim: 2 September 2009, matches source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_empty"
+claim_hash = "2991e23ffa"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:641 'stock1=pot_empty,30,100'. Wiki Rimmington General Store rev 550084 (2011-04-14), line 23: '{{StoreLine|Name=Empty pot|Stock=30|Sell=1|Buy=0}}'. Numbers in claim: slot 1, 30, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-jug_empty"
+claim_hash = "3bb0870743"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:642 'stock2=jug_empty,10,100'. Wiki rev 550084 (2011-04-14), line 24: '{{StoreLine|Name=Jug|Stock=10|Sell=1|Buy=0}}'. Numbers in claim: slot 2, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-shears"
+claim_hash = "9ad08a95b7"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:643 'stock3=shears,10,100'. Wiki rev 550084 (2011-04-14), line 25: '{{StoreLine|Name=Shears|Stock=10|Sell=1|Buy=0}}'. Numbers in claim: slot 3, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_empty"
+claim_hash = "73002a6643"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:644 'stock4=bucket_empty,30,100'. Wiki rev 550084 (2011-04-14), line 26: '{{StoreLine|Name=Bucket|Stock=30|Sell=2|Buy=0}}'. Numbers in claim: slot 4, 30, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bowl_empty"
+claim_hash = "9493053531"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:645 'stock5=bowl_empty,10,100'. Wiki rev 550084 (2011-04-14), line 27: '{{StoreLine|Name=Bowl|Stock=10|Sell=4|Buy=1}}'. Numbers in claim: slot 5, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cake_tin"
+claim_hash = "ae85bde438"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:646 'stock6=cake_tin,10,100'. Wiki rev 550084 (2011-04-14), line 28: '{{StoreLine|Name=Cake tin|Stock=10|Sell=10|Buy=4}}'. Numbers in claim: slot 6, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "d5e7c6b210"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:647 'stock7=tinderbox,10,100'. Wiki rev 550084 (2011-04-14), line 29: '{{StoreLine|Name=Tinderbox|Stock=10|Sell=1|Buy=0}}'. Numbers in claim: slot 7, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chisel"
+claim_hash = "0bd2cb6280"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:648 'stock8=chisel,10,100'. Wiki rev 550084 (2011-04-14), line 30: '{{StoreLine|Name=Chisel|Stock=10|Sell=14|Buy=5}}'. Numbers in claim: slot 8, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "c45f154a83"
+result = "ok"
+detail = "Cache inv:generalshop6 all.inv:649 'stock9=hammer,10,100'. Wiki rev 550084 (2011-04-14), line 31: '{{StoreLine|Name=Hammer|Stock=10|Sell=13|Buy=5}}'. Numbers in claim: slot 9, 10, 100; all match (100 from cache only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-newcomer_map"
+claim_hash = "a113144509"
+result = "ok"
+detail = "Cache all.inv [generalshop6] line 650: stock10=newcomer_map,10,100 (slot 10, base stock 10, third field 100). Wiki Rimmington General Store revid 550084 (2011-04-14) line 32: {{StoreLine|Name=Newcomer map|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 10 (stock10 line), stock 10 (cache and wiki), 100 (cache). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-sos_security_book"
+claim_hash = "55d3302adc"
+result = "ok"
+detail = "Cache all.inv [generalshop6] line 651: stock11=sos_security_book,10,100 (slot 11, base stock 10, third field 100). Wiki Rimmington General Store revid 550084 (2011-04-14) line 33: {{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}. Numbers checked: slot 11 (stock11 line), stock 10 (cache and wiki), 100 (cache). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "fb13081f77"
+result = "ok"
+detail = "Wiki Rimmington General Store revid 550084 (2011-04-14) infobox, full text read: line 3 name = Rimmington General Store; line 7 members = No; line 8 location = [[Rimmington]]; line 9 owner = Shopkeeper; line 10 general = Yes; line 11 special = Nothing. All claim fields match. No numbers in the claim beyond none."
 checked = "2026-12-07"
 by = "haiku-5.5"

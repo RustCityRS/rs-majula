@@ -1,29 +1,4 @@
 [[checks]]
-fact = "ignatiusshotdeals-stock-tinderbox"
-claim_hash = "a083be2f3f"
-result = "ok"
-detail = "wiki Ignatius's Hot Deals revid 537751 (2011-04-17) line 19: {{StoreLine|Name=Tinderbox|Stock=60000|Sell=1|Buy=}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ignatiusshotdeals-stock-unlittorch"
-claim_hash = "7435fa27ea"
-result = "ok"
-detail = "wiki Ignatius's Hot Deals revid 537751 (2011-04-17) line 20: {{StoreLine|Name=Unlit torch|Stock=10|Sell=4|Buy=}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ignatiusshotdeals-stock-bronzehatchet"
-claim_hash = "0b17e31634"
-result = "ok"
-detail = "wiki Ignatius's Hot Deals revid 537751 (2011-04-17) line 21: {{StoreLine|Name=Bronze hatchet|Stock=10|Sell=16|Buy=}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "ignatiusshotdeals-identity"
 claim_hash = "48b5b273e1"
 result = "ok"
@@ -38,5 +13,29 @@ fact = "ignatiusshotdeals-skillcapes_firemaster-op3"
 claim_hash = "4454124103"
 result = "ok"
 detail = "Trade option: KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.\" Wiki Shop (revid 553252, 2011-04-18): merchants can be traded with directly by right-clicking and selecting the appropriate option. Cache npc:skillcapes_firemaster (all.npc line 127428) has op3=Trade. Owner: wiki Ignatius's Hot Deals (revid 537751, 2011-04-17) infobox owner = Ignatius Vulcan; cache npc name=Ignatius Vulcan (all.npc line 127447). All sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ignatiusshotdeals-stock-tinderbox"
+claim_hash = "a083be2f3f"
+result = "ok"
+detail = "wiki Ignatius's Hot Deals, revid 537751, 2011-04-17 (before build 2011-05-23). Line 19: {{StoreLine|Name=Tinderbox|Stock=60000|Sell=1|Buy=}}. Numbers checked: 60000 (Stock) and 1 (Sell) both match; Buy is empty in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ignatiusshotdeals-stock-unlittorch"
+claim_hash = "7435fa27ea"
+result = "ok"
+detail = "wiki Ignatius's Hot Deals, revid 537751, 2011-04-17 (before build 2011-05-23). Line 20: {{StoreLine|Name=Unlit torch|Stock=10|Sell=4|Buy=}}. Numbers checked: 10 (Stock) and 4 (Sell) both match; Buy is empty in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ignatiusshotdeals-stock-bronzehatchet"
+claim_hash = "0b17e31634"
+result = "ok"
+detail = "wiki Ignatius's Hot Deals, revid 537751, 2011-04-17 (before build 2011-05-23). Line 21: {{StoreLine|Name=Bronze hatchet|Stock=10|Sell=16|Buy=}}. Numbers checked: 10 (Stock) and 16 (Sell) both match; Buy is empty in both."
 checked = "2026-12-07"
 by = "haiku-5.5"

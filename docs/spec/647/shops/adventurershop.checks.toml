@@ -23,14 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:adventurershop shows scope=temp and restock=yes, which is consistent but does not by itself state per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "aemad-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -120,16 +112,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "f676fef77c"
-result = "ok"
-detail = "Wiki Aemad's Adventuring Supplies revid 518157 (2011-04-20) infobox, full text read: name = Aemad's Adventuring Supplies (line 2); members = Yes (line 6); location = East Ardougne (line 7); owner = Aemad (line 8); general = Yes (line 9); special = - (line 10). All six infobox fields match the claim. Revid date 2011-04-20 is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "aemad-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
@@ -142,5 +124,21 @@ fact = "kortan-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache npc:kortan (all.npc:19889-19931) has op3=Trade, category=shop_keeper, param=owned_shop,adventurershop. KB Controls - Shops (wayback 2011-01-04): right-click 'Trade' goes 'straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate build 2011-05-23. The handler [opnpc3,_shop_keeper] is not in the cache lines I read; the claim does not depend on it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), section 'Personalised shops' line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache content/647/scripts/_unpack/all.inv:1079 [adventurershop] has scope=temp, which is consistent with per-player stock but does not say 'personalised' by itself. Numbers in claim: 2 September 2009 (matches wiki line 7)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "f676fef77c"
+result = "ok"
+detail = "wiki Aemad's Adventuring Supplies revid 518157 (2011-04-20, before build 2011-05-23), infobox lines 2 and 6-10: name = Aemad's Adventuring Supplies; members = Yes; location = East Ardougne; owner = Aemad; general = Yes; special = -. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

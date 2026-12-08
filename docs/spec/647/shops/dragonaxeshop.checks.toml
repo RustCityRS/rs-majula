@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:dragonaxeshop (content/647/scripts/_unpack/all.inv:865-866) has scope=temp, which is consistent but does not state the per-player rule by itself."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "helemos-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "a7c762d5fe"
-result = "ok"
-detail = "wiki Happy Heroes' H'Emporium revid 536548 (2011-04-26) infobox: name = Happy Heroes 'H'Emporium (line 2); members = Yes (line 6); location = Second floor of the Heroes' Guild (line 7); owner = Helemos (line 8); general = No (line 9); special = Dragon (line 10). Body line 13 also says it is on the second floor of the Heroes' Guild and run by Helemos. Single dated wiki source, as the fact's status says."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "helemos-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache all.npc:26512-26549 ([helemos]): op3=Trade, category=shop_keeper, param=owned_shop,dragonaxeshop. The _shop_keeper handler is not in the unpacked cache (grep finds no script of that name), so the cache shows the Trade option and shop category but not the code that opens the shop. KB Controls - Shops, wayback 2011-01-04: 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), section 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged.' The same section gives the update date as 2 September 2009, matching the claim. Cache all.inv:865-872 [dragonaxeshop] shows scope=temp, restock=yes, allstock=no, stock1=dragon_battleaxe,2,500, stock2=dragon_mace,2,500; this supports a temp/per-copy stock but does not state per-player ownership itself. The wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a7c762d5fe"
+result = "ok"
+detail = "wiki Happy Heroes' H'Emporium revid 536548 (2011-04-26), infobox: name = Happy Heroes 'H'Emporium (line 2); location = Second floor of the [[Heroes' Guild]] (line 7); members = Yes (line 6); owner = [[Helemos]] (line 8); general = No (line 9); special = Dragon (line 10). Body line 13: 'run by Helemos'. The claim contains no numeric values beyond those matched here."
 checked = "2026-12-07"
 by = "haiku-5.5"

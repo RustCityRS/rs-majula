@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:legendsguildshop [legendsguildshop] (all.inv:1672) has scope=temp, restock=yes, consistent with per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "siegfried_erkle-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -24,5 +16,13 @@ fact = "siegfried_erkle-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321), line 39: 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18), line 4: merchants can 'usually be traded with directly by right-clicking and selecting the appropriate option from the context menu'; it does not name Trade. Cache npc:siegfried_erkle, all.npc lines 31104-31109: op3=Trade, which confirms the option exists on this NPC. The handler that opens the shop was not a cited source, so it was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (Shop, revid 553252, 2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Numbers in claim: 2 September 2009 (found on line 7). Cache inv:legendsguildshop (all.inv:1672-1684) has scope=temp and restock=yes, which is consistent with a per-player copy; the cache block does not state 'per-player' in words, so the per-player rule rests on the wiki line."
 checked = "2026-12-07"
 by = "haiku-5.5"

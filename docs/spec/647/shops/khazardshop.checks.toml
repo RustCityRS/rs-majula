@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "cache inv:khazardshop (content/647/scripts/_unpack/all.inv:1164) has scope=temp, which gives each player their own copy. wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "khazard_shopkeeper-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "khazard_shopkeeper-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache npc:khazard_shopkeeper (content/647/scripts/_unpack/all.npc:18528-18533) has op3=Trade. KB Controls - Shops (wayback 2011-01-04 01:13:21, line 39): multi-button mouse users 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18, line 4): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'; this supports the right-click path but does not name 'Trade' or 'straight to the shop screen'. Both wiki revid and wayback dates are before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18, before build 2011-05-23), full text line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" This matches both clauses: per-player stock, and a buy or sell changes only that player's copy. Numbers: '2 September 2009' in the claim; line 7 and line 237 both give 2 September 2009. Cache content/647/scripts/_unpack/all.inv:1160 [khazardshop] has scope=temp, which is consistent with the per-player copy but does not state it in words, so the wiki carries the claim. Wiki line 16 (shops of the same type sometimes share linked inventory) does not contradict the claim for this shop."
 checked = "2026-12-07"
 by = "haiku-5.5"

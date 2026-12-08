@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:werewolfstore1 (content/647/scripts/_unpack/all.inv:2213-2219) has scope=temp and allstock=no, which is consistent but does not name the per-player behaviour itself."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "werewolfshopkeeper1-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "8f422b9e79"
-result = "ok"
-detail = "Wiki Rufus's Meat Emporium revid 550756 (2011-04-21, before build date). Infobox: name = Rufus's Meat Emporium (line 2), members = Yes (line 6), location = Canifis (line 7), owner = Rufus (line 8), general = No (line 9), special = Food (line 10). Lead text (line 14): 'a food shop in Canifis on Morytania and run by Rufus'. All five infobox fields match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "werewolfshopkeeper1-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache npc:werewolfshopkeeper1 (content/647/scripts/_unpack/all.npc, line 34359-34364, '// 1038') has op3=Trade. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build. The handler [opnpc3,_shop_keeper] named in the note was not found by grep in content/647/scripts/_unpack, so the shop-opening step is supported by the KB text, not by the handler."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), section 'Personalised shops', line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237 repeats 2 September 2009. Cache inv:werewolfstore1, content/647/scripts/_unpack/all.inv:2213, shows only 'scope=temp' and does not state the per-player meaning itself. Numbers in claim: 2 and 2009, both match the wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "8f422b9e79"
+result = "ok"
+detail = "Wiki Rufus's Meat Emporium revid 550756 (2011-04-21, before build 2011-05-23). Infobox: name = Rufus's Meat Emporium; members = Yes; location = [[Canifis]]; owner = [[Rufus]]; general = No; special = Food. Lead text: 'a food shop in Canifis on Morytania and run by Rufus.' Numbers in claim: none beyond the label year 2011, which is the page's date. This is the only source cited, so the spec's 'single' status still stands even though the claim matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

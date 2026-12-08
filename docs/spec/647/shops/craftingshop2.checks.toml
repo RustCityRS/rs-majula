@@ -7,14 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki-shop-553252 (revid 553252, 2011-04-18, before build): line 7 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:craftingshop2 (all.inv:657) has scope=temp; the per-player meaning comes from the wiki line, not the cache line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dommik-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,13 +15,19 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (Shop, revid 553252, 2011-04-18), line 7 under 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This says the whole claim, including the date 2 September 2009. cache-inv-craftingshop2 (content/647/scripts/_unpack/all.inv:654-657, [craftingshop2], scope=temp) is consistent with a per-player copy but does not state personalisation itself. Numbers in claim: 2 September 2009; both found in wiki line 7. Source revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "7e440a964d"
 result = "ok"
-detail = "wiki Dommik's Crafting Store revid 528741 (2011-04-20) infobox: line 4 name= Dommik's Crafting Store; line 8 members= No; line 9 location= Al Kharid; line 10 owner= Dommik; line 11 general= No; line 12 special= Crafting items. All six fields match the claim. The spec's 'single' status is about needing a second source, not about this claim's accuracy."
+detail = "wiki-dommikscraftingstore-528741 (Dommik's Crafting Store, revid 528741, 2011-04-20), infobox: line 4 name= Dommik's Crafting Store; line 8 members= No; line 9 location= Al Kharid; line 10 owner= [[Dommik]]; line 11 general= No; line 12 special= [[Crafting]] items. All six fields match the claim. Numbers in claim: none beyond the label 2011, which matches the revid date 2011-04-20, before build date 2011-05-23. Single source only; the members conflict is a separate fact and is not judged here."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-
-

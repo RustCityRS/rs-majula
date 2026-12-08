@@ -7,14 +7,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki-shop-553252 (revid 553252, 2011-04-18): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:staffshop (all.inv:215) scope=temp; the cache does not gloss scope, the wiki carries the per-player statement."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zaff-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,10 +15,26 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "zaff-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:zaff (all.npc:18158-18164): op1=Talk-to, op3=Trade, so right-click Trade is the third option. KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Handler [opnpc3,zaff] in area_varrock/scripts/zaff.rs2:11-12 calls ~openshop_zaff directly. The wiki file header does not show the revid date; the 2011-04-18 date comes from the source listing."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache content/647/scripts/_unpack/all.inv:215 [staffshop] has scope=temp. Numbers: 2 September 2009 found in line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "stock-plainstaff"
 claim_hash = "07116697a1"
 result = "ok"
-detail = "cache inv:staffshop (content/647/scripts/_unpack/all.inv, stock1=plainstaff,10,100): stock 10, third field 100. wiki Zaff's Superior Staves revid 562514 (2011-03-19), line 34: StoreLine Name=Staff Stock=10 Sell=15 Buy=8. Stock matches. Caveat: the cache block's comment says its base stock was taken from that wiki revision, so the two sources may not be independent."
+detail = "Cache all.inv:220 [staffshop] stock1=plainstaff,10,100 (base stock 10, third field 100). Wiki 'Zaff's Superior Staves' revid 562514 (2011-03-19), line 34: {{StoreLine|Name=Staff|Stock=10|Sell=15|Buy=8}}. Numbers: 10 and 100 (cache), 10 (wiki). The name 'Staff' to obj id plainstaff is matched by name, not stated in either source."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -34,7 +42,7 @@ by = "haiku-5.5"
 fact = "stock-magic_staff"
 claim_hash = "75d5d8b83e"
 result = "ok"
-detail = "cache inv:staffshop (all.inv, stock2=magic_staff,10,200): stock 10, third field 200. wiki revid 562514 (2011-03-19), line 35: StoreLine Name=Magic staff Stock=10 Sell=200 Buy=120. Stock matches. Same caveat as stock-plainstaff: the cache block cites this wiki revision as its source."
+detail = "Cache all.inv:221 [staffshop] stock2=magic_staff,10,200 (base stock 10, third field 200). Wiki revid 562514 (2011-03-19), line 35: {{StoreLine|Name=Magic staff|Stock=10|Sell=200|Buy=120}}. Numbers: 10 and 200 (cache), 10 (wiki)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -42,7 +50,7 @@ by = "haiku-5.5"
 fact = "stock-staff_of_air"
 claim_hash = "396fdce40e"
 result = "ok"
-detail = "cache inv:staffshop (all.inv, stock3=staff_of_air,10,1000): stock 10, third field 1000. wiki revid 562514 (2011-03-19), line 36: StoreLine Name=Staff of air Stock=10 Sell=1500 Buy=825. Stock matches. Same caveat as stock-plainstaff."
+detail = "Cache all.inv:222 [staffshop] stock3=staff_of_air,10,1000 (base stock 10, third field 1000). Wiki revid 562514 (2011-03-19), line 36: {{StoreLine|Name=Staff of air|Stock=10|Sell=1500|Buy=825}}. Numbers: 10 and 1000 (cache), 10 (wiki). Sell/buy prices in the wiki line are not part of this claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -50,7 +58,7 @@ by = "haiku-5.5"
 fact = "stock-staff_of_water"
 claim_hash = "b049cd1397"
 result = "ok"
-detail = "cache inv:staffshop (all.inv, stock4=staff_of_water,10,1000): stock 10, third field 1000. wiki revid 562514 (2011-03-19), line 37: StoreLine Name=Staff of water Stock=10 Sell=1500 Buy=825. Stock matches. Same caveat as stock-plainstaff."
+detail = "Cache all.inv:223 [staffshop] stock4=staff_of_water,10,1000 (base stock 10, third field 1000). Wiki revid 562514 (2011-03-19), line 37: {{StoreLine|Name=Staff of water|Stock=10|Sell=1500|Buy=825}}. Numbers: 10 and 1000 (cache), 10 (wiki)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -58,7 +66,7 @@ by = "haiku-5.5"
 fact = "stock-staff_of_earth"
 claim_hash = "0053fc5c6a"
 result = "ok"
-detail = "cache inv:staffshop (all.inv, stock5=staff_of_earth,10,1000): stock 10, third field 1000. wiki revid 562514 (2011-03-19), line 38: StoreLine Name=Staff of earth Stock=10 Sell=1500 Buy=825. Stock matches. Same caveat as stock-plainstaff."
+detail = "Cache all.inv:224 [staffshop] stock5=staff_of_earth,10,1000 (base stock 10, third field 1000). Wiki revid 562514 (2011-03-19), line 38: {{StoreLine|Name=Staff of earth|Stock=10|Sell=1500|Buy=825}}. Numbers: 10 and 1000 (cache), 10 (wiki)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -66,24 +74,14 @@ by = "haiku-5.5"
 fact = "stock-staff_of_fire"
 claim_hash = "289398543b"
 result = "ok"
-detail = "cache inv:staffshop (all.inv, stock6=staff_of_fire,10,1000): stock 10, third field 1000. wiki revid 562514 (2011-03-19), line 39: StoreLine Name=Staff of fire Stock=10 Sell=1500 Buy=825. Stock matches. Same caveat as stock-plainstaff."
+detail = "Cache all.inv:225 [staffshop] stock6=staff_of_fire,10,1000 (base stock 10, third field 1000). Wiki revid 562514 (2011-03-19), line 39: {{StoreLine|Name=Staff of fire|Stock=10|Sell=1500|Buy=825}}. Numbers: 10 and 1000 (cache), 10 (wiki)."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "37b54768f6"
 result = "ok"
-detail = "wiki Zaff's Superior Staves revid 562514 (2011-03-19, before build 2011-05-23): infobox line 2 name= Zaff's Superior Staves; line 6 members= No; line 7 location= Varrock; line 8 owner= Zaff; line 9 general= No; line 10 special= Magical staves. Line 14 also says the shop is run by Zaff near central Varrock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "zaff-op3"
-claim_hash = "99bf2fb595"
-result = "ok"
-detail = "cache npc:zaff (all.npc:18158-18164): op1=Talk-to, op3=Trade, so right-click Trade is the third option. KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Handler [opnpc3,zaff] in area_varrock/scripts/zaff.rs2:11-12 calls ~openshop_zaff directly. The wiki file header does not show the revid date; the 2011-04-18 date comes from the source listing."
+detail = "Wiki 'Zaff's Superior Staves' revid 562514 (2011-03-19). Infobox: line 2 'name= Zaff's Superior Staves'; line 6 'members= No'; line 7 'location= Varrock'; line 8 'owner= [[Zaff]]'; line 9 'general= No'; line 10 'special= [[Magical staves]]'. Line 14 text: 'a shop located near central Varrock that is run by Zaff.' No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

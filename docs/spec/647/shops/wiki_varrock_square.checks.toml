@@ -1,20 +1,4 @@
 [[checks]]
-fact = "varrockfurstall-stock-bearfur"
-claim_hash = "78ca718349"
-result = "ok"
-detail = "wiki Varrock fur stall revid 560075 (2011-02-11): line 27 is {{StoreLine|Name=Bear fur|Stock=N/A|Sell=18|Buy=12}}. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "varrockfurstall-stock-greywolffur"
-claim_hash = "d790bab0c2"
-result = "ok"
-detail = "wiki Varrock fur stall revid 560075 (2011-02-11): line 28 is {{StoreLine|Name=Grey wolf fur|Stock=N/A|Sell=N/A|Buy=120}}. Revid date is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "uristscraftingsupplies-identity"
 claim_hash = "829b747f30"
 result = "ok"
@@ -27,5 +11,21 @@ fact = "varrockfurstall-identity"
 claim_hash = "65234c61f2"
 result = "ok"
 detail = "wiki-varrockfurstall-560075, revid 560075, 2011-02-11 (before build 2011-05-23). Infobox lines match the claim: line 6 members = No, line 7 location = [[Varrock Square]], line 8 owner = [[Baraek]], line 9 general = No, line 10 special = [[Fur]]s (Furs). Full text checked. Line 14 names the fur trader Baraek Brigson. The IMPL GAP note (no matching shop inv in all.inv) is outside this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrockfurstall-stock-bearfur"
+claim_hash = "78ca718349"
+result = "ok"
+detail = "wiki Varrock fur stall revid 560075 (2011-02-11), line 27: {{StoreLine|Name=Bear fur|Stock=N/A|Sell=18|Buy=12}}. Numbers checked: 18 (Sell) and 12 (Buy) match, Stock N/A matches. Line 14 prose says he buys bear fur for 12 and sells for 20 normally, and 18 when bargained, which is consistent with the StoreLine Sell=18. Revid date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "varrockfurstall-stock-greywolffur"
+claim_hash = "d790bab0c2"
+result = "ok"
+detail = "wiki Varrock fur stall revid 560075 (2011-02-11), line 28: {{StoreLine|Name=Grey wolf fur|Stock=N/A|Sell=N/A|Buy=120}}. Numbers checked: 120 (Buy) matches, Stock N/A and Sell N/A match. Line 16 prose agrees: members' grey wolf furs bought for 120 coins each. Revid date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

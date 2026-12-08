@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:topshop (all.inv:1031) has scope=temp, which is consistent but does not state personalisation itself. Line 16 says same-type shops sometimes have linked inventories; it does not concern this shop."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "zenesha-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -56,19 +48,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "56ecca4873"
-result = "ok"
-detail = "wiki Zenesha's Platebody Shop revid 562803 (2011-04-20, before build 2011-05-23) infobox, full text: name = Zenesha's Platebody Shop (line 2); members = Yes (line 6); location = East Ardougne (line 7); owner = Zenesha (line 8); general = No (line 9); special = No (line 10). The 2011 wiki has no conflicting value. The infobox 'update' field (30 April 2002) is not part of the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "zenesha-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen', which matches the claim. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu', which supports the right-click Trade path but does not say 'straight to the shop screen'. Cache: content/647/scripts/_unpack/all.npc:19812-19817 [zenesha] has op3=Trade; content/647/scripts/shop/scripts/shop.rs2:12 `[opnpc3,_shop_keeper] ~openshop_activenpc;` opens the shop on op3. Both wiki and KB predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:topshop at content/647/scripts/_unpack/all.inv:1028 has scope=temp, which is consistent with a per-player copy but does not state it. Numbers: 2 September 2009 matches wiki line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "56ecca4873"
+result = "ok"
+detail = "wiki Zenesha's Platebody Shop revid 562803 (2011-04-20), infobox: line 2 name = Zenesha's Platebody Shop; line 6 members = Yes; line 7 location = East Ardougne; line 8 owner = Zenesha; line 9 general = No; line 10 special = No. Numbers: none in the claim beyond the year 2011 in 'wiki infobox', which is the source label and not a shop fact."
 checked = "2026-12-07"
 by = "haiku-5.5"

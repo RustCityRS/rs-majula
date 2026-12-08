@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:1737-1744 [gnomeshop_gulluck] has scope=temp, restock=yes, which is the per-player inventory."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnome_gulluck-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -17,18 +9,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "b11563f3b3"
-result = "ok"
-detail = "Wiki Gulluck and Sons revid 535970 (2010-12-12): infobox has no name field (lines 2-12 list image, release, update, members, location, owner, general, special, icon); members = Yes (line 6); location = Grand Tree (line 7); owner = Gulluck and his sons (line 8); general = No (line 9); special = Weapons (line 10). The page title is the one named in the source ref. Single source: the claim's 'needs' note for a second dated source stays open, but this source says exactly the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "gnome_gulluck-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (Wayback 2011-01-04, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:gnome_gulluck (content/647/scripts/_unpack/all.npc:20323-20326): op1=Talk-to, op3=Trade. The KB limits the Trade shortcut to multi-button mouse users; the claim does not restrict it, and the wiki line does not name 'Trade' or the shop screen, so the KB carries the claim and the wiki and cache support it. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Claim date 2 September 2009 matches. Cache inv:gnomeshop_gulluck (all.inv:1737) has scope=temp, which is consistent but does not state the rule itself."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "b11563f3b3"
+result = "ok"
+detail = "wiki Gulluck and Sons revid 535970 (2010-12-12, before build 2011-05-23). Infobox: no name field; members = Yes; location = Grand Tree; owner = Gulluck and his sons; general = No; special = Weapons. Lead text: 'Gulluck and Sons is a weapons shop...'. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

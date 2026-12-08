@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki-shop-553252 (Shop, revid 553252, 2011-04-18, before build 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This supports per-player stock, the buy/sell effect on that player only, and the 2 September 2009 date. cache-inv-dragonswordshop (all.inv:730-739) shows only scope=temp, which does not itself state per-player stock; the verdict rests on the wiki line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "jakut-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "jakut-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache all.npc:18877-18908 [jakut] has op3=Trade, category=shop_keeper, owned_shop=dragonswordshop. KB Controls - Shops (wayback 2011-01-04 00:13:21): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252 (2011-04-18): merchants can \"usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu\". Both sources predate build 2011-05-23. The KB line matches the claim's wording; the wiki line is softer (\"usually\") but supports the same right-click trade."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before the 2011-05-23 build) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Line 237 gives the same date: \"This update eventually came out on 2 September 2009 and is the current system for trading with shops called 'personalised shops'.\" Cache content/647/scripts/_unpack/all.inv:730 [dragonswordshop] has scope=temp and restock=yes, which fits a per-player copy that restocks. Numbers in claim: 2 September 2009 (found at revid 553252 lines 7 and 237). No other numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

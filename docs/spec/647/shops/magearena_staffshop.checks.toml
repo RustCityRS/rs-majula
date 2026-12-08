@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop rev 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:magearena_staffshop (content/647/scripts/_unpack/all.inv:2078) has only scope=temp, which does not itself state personalisation; the per-player claim rests on the wiki lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "magearena_guardian-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "magearena_guardian-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321) says players with a multiple-button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18) says players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:magearena_guardian (content/647/scripts/_unpack/all.npc, [magearena_guardian]) has op3=Trade, so the Trade option is the third right-click option. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18), line 7 under '==Personalised shops==': \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" This settles the claim, including the date. Cache content/647/scripts/_unpack/all.inv:2074-2078 [magearena_staffshop] has scope=temp, which is consistent with a per-player copy but does not state it in words. Wiki line 16 says same-type shops are 'sometimes' linked (archery example); it does not name this shop, so it does not contradict the claim. Numbers: 2 and 2009 (claim: '2 September 2009') both found in wiki line 7. The rs-engine cleanup.rs restock_invs comment was not used as evidence."
 checked = "2026-12-07"
 by = "haiku-5.5"

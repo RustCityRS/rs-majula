@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:gnomeshop, content/647/scripts/_unpack/all.inv:1189 has scope=temp, which is consistent with per-player stock but does not itself say 'personalised'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "treevillage_shopkeeper1-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -24,5 +16,13 @@ fact = "treevillage_shopkeeper1-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache npc:treevillage_shopkeeper1 (content/647/scripts/_unpack/all.npc:15574-15581) has op3=Trade, so the right-click option is the shop's Trade entry. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. All dated sources precede the 2011-05-23 build. Handler [opnpc3,_shop_keeper] is at content/647/scripts/shop/scripts/shop.rs2:12; it was not a cited source and was not used for this result."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before the 2011-05-23 build date), section 'Personalised shops', line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This settles the per-player stock, the buy/sell effect on only that player's stock, and the 2 September 2009 date. Supporting: content/647/scripts/_unpack/all.inv:1185 [gnomeshop] has scope=temp, but that block does not spell out 'personalised'. Numbers in claim: 2, 2009; both match line 7. Wiki line 16 (shared stock between shops of the same type) is about linking across shops, not across players, so it does not conflict. Wiki line 209 describes earlier shared stock and was not needed to settle the post-2009 claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

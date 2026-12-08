@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:runeplateshop (all.inv:717-727) has scope=temp, consistent with per-player stock but not stating the rule."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "oziach-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -14,11 +6,20 @@ detail = "cache npc:oziach (all.npc:24935) op1=Talk-to. wiki Shop revid 553252 (
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache content/647/scripts/_unpack/all.inv:720 [runeplateshop] has scope=temp (per-player stock; the cache itself does not spell out 'per player'). wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Numbers: 2 September 2009 found in line 7. Revid date 2011-04-18 is before build 2011-05-23. Line 16 (shops of the same type sometimes having linked inventory) concerns linking between shops, not between players, so it does not contradict the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "stock-rune_platebody"
 claim_hash = "fce596cdb0"
 result = "ok"
-detail = "cache inv:runeplateshop (content/647/scripts/_unpack/all.inv:726) reads stock1=rune_platebody,10,500, so base stock 10 and third field 500. wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) StoreLine line 22: Name=Rune platebody, Stock=10."
+detail = "cache all.inv:726 'stock1=rune_platebody,10,500' (slot 1, obj rune_platebody, base stock 10, third field 500). wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) line 22: '{{StoreLine|Name=Rune platebody|Stock=10|Sell=65000|Buy=}}'. Numbers in claim: slot 1, 10, 500 all found in the sources. Revid date 2011-04-24 is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -26,16 +27,14 @@ by = "haiku-5.5"
 fact = "stock-dragonhide_body"
 claim_hash = "8c310179ac"
 result = "ok"
-detail = "cache inv:runeplateshop (content/647/scripts/_unpack/all.inv:727) reads stock2=dragonhide_body,10,500, so base stock 10 and third field 500. wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) StoreLine line 23: Name=Green d'hide body, Stock=10."
+detail = "cache all.inv:727 'stock2=dragonhide_body,10,500' (slot 2, obj dragonhide_body, base stock 10, third field 500). wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) line 23: '{{StoreLine|Name=Green d'hide body|Stock=10|Sell=7800|Buy=}}'. Numbers in claim: slot 2, 10, 500 all found in the sources. Revid date 2011-04-24 is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "469a3dca5f"
 result = "ok"
-detail = "wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) infobox: line 2 name = Oziach's Body Armour Shop; line 6 members = No; line 7 location = Edgeville; line 8 owner = Oziach; line 9 general = No; line 10 special = Armour. Lead text line 14 also gives Edgeville."
+detail = "wiki Oziach's Body Armour Shop revid 546322 (2011-04-24) infobox: line 2 'name = Oziach's Body Armour Shop'; line 6 'members = No'; line 7 'location = [[Edgeville]]'; line 8 'owner = [[Oziach]]'; line 9 'general = No'; line 10 'special = Armour'. Line 14 confirms the shop is located in Edgeville. Revid date 2011-04-24 is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
-

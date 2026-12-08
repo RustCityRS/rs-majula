@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This matches the per-player copy and the 2 September 2009 date. Cache inv:skirtshop (all.inv:341-354) has scope=temp, which is consistent but does not itself say per-player. Line 16 of the same revid says some same-type shops have linked inventories; that concerns shops sharing stock, not this shop's per-player copy, so no conflict is recorded."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ranael-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "3859fd42b5"
-result = "ok"
-detail = "wiki Ranael's Super Skirt Store revid 549032 (2011-04-20), full text infobox lines 2-10: name= Ranael's Super Skirt Store; members= No; location= Al Kharid; owner= [[Ranael]]; general= No; special= [[Plateskirt]]s (renders as 'Plateskirts'). Line 14: 'is located in south-eastern Al Kharid'. Every element of the claim is in the full text, dated before the build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "ranael-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops, wayback 2011-01-04 (20110104001321), line 39: 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen'. Cache npc:ranael (all.npc:18069-18090) has op3=Trade, which shows the option exists but not that it opens the shop. Wiki Shop revid 553252 (2011-04-18), line 4: merchants can usually be traded with directly by right-clicking and selecting the appropriate option. The [opnpc3,_shop_keeper] handler named in the note is not in the unpacked cache (zero matches in _unpack), so it was not used to decide this fact."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Numbers in claim: 2 and 2009, both found in '2 September 2009' (line 7). Cache inv:skirtshop (content/647/scripts/_unpack/all.inv:344) shows scope=temp, which is consistent with per-player stock but does not state the claim in words; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "3859fd42b5"
+result = "ok"
+detail = "wiki Ranael's Super Skirt Store revid 549032 (2011-04-20, before build 2011-05-23). Infobox: line 2 'name= Ranael's Super Skirt Store'; line 6 'members= No'; line 7 'location= [[Al Kharid]]'; line 8 'owner= [[Ranael]]'; line 9 'general= No'; line 10 'special= [[Plateskirt]]s' (renders 'Plateskirts'). Line 14 also states the shop is in south-eastern Al Kharid. Numbers in claim: none (the '2011' is the source-date label, matching revid 2011-04-20). Single dated source only: the fact file's 'needs' (a second dated source) is not met by this check."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18): 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:furshop (content/647/scripts/_unpack/all.inv:1111-1114) carries only scope=temp; the block does not spell out per-player, so the claim rests on the wiki lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "fur_merchant-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "fur_merchant-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache all.npc:19183-19188 [fur_merchant] (name=Fur trader) has op3=Trade, so the right-click Trade option exists. KB Controls - Shops, Wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. All three are dated before the 2011-05-23 build. The handler [opnpc3,_shop_keeper] named in the note is not a cited source and was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252, dated 2011-04-18 (before the 2011-05-23 build), section 'Personalised shops': \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Covers each-player copy, the buy/sell effect on only that player's stock, and the 2 September 2009 date. Cache content/647/scripts/_unpack/all.inv:1111 [furshop] has scope=temp, which is consistent with a per-player copy but does not state it, so the wiki carries the claim. Numbers: 2 September 2009 is found in the wiki line; no other numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

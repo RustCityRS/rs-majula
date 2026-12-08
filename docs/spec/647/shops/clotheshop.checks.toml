@@ -1,121 +1,8 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player... This feature was changed as of an update on 2 September 2009.' cache all.inv:189 scope=temp is consistent but does not itself state per-player meaning."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "thessalia-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.npc [thessalia] has op1=Talk-to. Wiki 'Shop' rev 553252 (2011-04-18) says players 'can left-click to talk to the character and ask to buy/sell items'. Neither source says left-click is op1 or names the talk handler's script, so the dialogue-starts part rests on the 'Talk-to' label and the general wiki statement."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-white_apron"
-claim_hash = "1d41befc14"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 41: {{StoreLine|Name=White apron|Stock=10|Sell=2|Buy=1}}. Cache all.inv [clotheshop] line 196: stock1=white_apron,10,100 (base 10, third field 100)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-leather_armour"
-claim_hash = "3f11c2e65b"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 42: {{StoreLine|Name=Leather body|Stock=10|Sell=21|Buy=11}}. Cache all.inv [clotheshop] line 197: stock2=leather_armour,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-leather_gloves"
-claim_hash = "61332abb7d"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 43: {{StoreLine|Name=Leather gloves|Stock=10|Sell=6|Buy=3}}. Cache all.inv [clotheshop] line 198: stock3=leather_gloves,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-leather_boots"
-claim_hash = "060949511b"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 44: {{StoreLine|Name=Leather boots|Stock=10|Sell=6|Buy=3}}. Cache all.inv [clotheshop] line 199: stock4=leather_boots,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-brown_apron"
-claim_hash = "bc47ada5e7"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 45: {{StoreLine|Name=Brown apron|Stock=10|Sell=2|Buy=1}}. Cache all.inv [clotheshop] line 200: stock5=brown_apron,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-pink_skirt"
-claim_hash = "f4cfa61f75"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 46: {{StoreLine|Name=Pink skirt|Stock=10|Sell=2|Buy=1}}. Cache all.inv [clotheshop] line 201: stock6=pink_skirt,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-black_skirt"
-claim_hash = "bc5fbcf330"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 47: {{StoreLine|Name=Black skirt|Stock=10|Sell=2|Buy=1}}. Cache all.inv [clotheshop] line 202: stock7=black_skirt,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-blue_skirt"
-claim_hash = "d13b5f7447"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 48: {{StoreLine|Name=Blue skirt|Stock=10|Sell=2|Buy=1}}. Cache all.inv [clotheshop] line 203: stock8=blue_skirt,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-red_cape"
-claim_hash = "f011e579e0"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 49: {{StoreLine|Name=Cape (red)|Stock=10|Sell=20|Buy=11}}. Cache all.inv [clotheshop] line 204: stock9=red_cape,10,100."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-silk"
-claim_hash = "12b9e07417"
-result = "ok"
-detail = "Wiki revid 557595 (2011-05-11) line 50: {{StoreLine|Name=Silk|Stock=10|Sell=55|Buy=30}}. Cache all.inv [clotheshop] line 205: stock10=silk,10,500 (base 10, third field 500)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-priest_robe"
-claim_hash = "f796f58167"
-result = "ok"
-detail = "cache all.inv:206 (clotheshop block starts all.inv:184) has stock11=priest_robe,10,100: base stock 10, third field 100. Wiki Thessalia's Fine Clothes revid 557595 (2011-05-11, before build) line 51 'Priest gown (top)' has Stock=10. Caveat: the cache names both priest_robe (all.obj:6401) and priest_gown (all.obj:6375) 'Priest gown', and no cited source ties the wiki '(top)' label to priest_robe. Both wiki priest gown rows are Stock=10, so the stock value holds either way."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-priest_gown"
-claim_hash = "8585aa1982"
-result = "ok"
-detail = "cache all.inv:207 (clotheshop block starts all.inv:184) has stock12=priest_gown,10,100: base stock 10, third field 100. Wiki Thessalia's Fine Clothes revid 557595 (2011-05-11, before build) line 52 'Priest gown (bottom)' has Stock=10. Caveat: as for stock-priest_robe, the wiki '(bottom)' label is not tied to priest_gown by any cited source; both wiki priest gown rows are Stock=10, so the stock value holds either way."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-identity"
-claim_hash = "0fdef9b415"
-result = "ok"
-detail = "wiki Thessalia's Fine Clothes revid 557595 (2011-05-11, before build 2011-05-23) infobox: name= Thessalia's Fine Clothes; members= No; location= [[Varrock]]; owner= [[Thessalia]]; general= No; special= [[Clothes]]. Lead text line 15: located in central Varrock square."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -134,5 +21,117 @@ fact = "thessalia-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04 01:13:21, controls_shops): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:thessalia (content/647/scripts/_unpack/all.npc, [thessalia], line 18233): op3=Trade. Both web sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache inv:clotheshop at content/647/scripts/_unpack/all.inv:184 has scope=temp (no text on personalisation in the block). Wiki Shop rev 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237: the update 'eventually came out on 2 September 2009'. Numbers: 2 September 2009 matches the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-white_apron"
+claim_hash = "1d41befc14"
+result = "ok"
+detail = "cache all.inv:196 stock1=white_apron,10,100 (third field 100). Wiki Thessalia's Fine Clothes rev 557595 (2011-05-11) line 41: {{StoreLine|Name=White apron|Stock=10|Sell=2|Buy=1}}. Numbers: slot 1, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_armour"
+claim_hash = "3f11c2e65b"
+result = "ok"
+detail = "cache all.inv:197 stock2=leather_armour,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 42: {{StoreLine|Name=Leather body|Stock=10|Sell=21|Buy=11}}. Numbers: slot 2, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_gloves"
+claim_hash = "61332abb7d"
+result = "ok"
+detail = "cache all.inv:198 stock3=leather_gloves,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 43: {{StoreLine|Name=Leather gloves|Stock=10|Sell=6|Buy=3}}. Numbers: slot 3, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-leather_boots"
+claim_hash = "060949511b"
+result = "ok"
+detail = "cache all.inv:199 stock4=leather_boots,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 44: {{StoreLine|Name=Leather boots|Stock=10|Sell=6|Buy=3}}. Numbers: slot 4, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-brown_apron"
+claim_hash = "bc47ada5e7"
+result = "ok"
+detail = "cache all.inv:200 stock5=brown_apron,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 45: {{StoreLine|Name=Brown apron|Stock=10|Sell=2|Buy=1}}. Numbers: slot 5, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pink_skirt"
+claim_hash = "f4cfa61f75"
+result = "ok"
+detail = "cache all.inv:201 stock6=pink_skirt,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 46: {{StoreLine|Name=Pink skirt|Stock=10|Sell=2|Buy=1}}. Numbers: slot 6, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-black_skirt"
+claim_hash = "bc5fbcf330"
+result = "ok"
+detail = "cache all.inv:202 stock7=black_skirt,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 47: {{StoreLine|Name=Black skirt|Stock=10|Sell=2|Buy=1}}. Numbers: slot 7, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-blue_skirt"
+claim_hash = "d13b5f7447"
+result = "ok"
+detail = "cache all.inv:203 stock8=blue_skirt,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 48: {{StoreLine|Name=Blue skirt|Stock=10|Sell=2|Buy=1}}. Numbers: slot 8, stock 10, third field 100 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-red_cape"
+claim_hash = "f011e579e0"
+result = "ok"
+detail = "cache all.inv:204 stock9=red_cape,10,100 (third field 100). Wiki rev 557595 (2011-05-11) line 49: {{StoreLine|Name=Cape (red)|Stock=10|Sell=20|Buy=11}}. Numbers: slot 9, stock 10, third field 100 all match. The wiki gives the display name 'Cape (red)', mapped to obj red_cape by name."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-silk"
+claim_hash = "12b9e07417"
+result = "ok"
+detail = "Cache all.inv [clotheshop] line 'stock10=silk,10,500': slot 10 is silk, base stock 10, third field 500. Wiki 'Thessalia's Fine Clothes' revid 557595 (2011-05-11) StoreLine 'Name=Silk|Stock=10|Sell=55|Buy=30' gives stock 10. Numbers checked: slot 10, stock 10, 500 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-priest_robe"
+claim_hash = "f796f58167"
+result = "ok"
+detail = "Cache all.inv [clotheshop] line 'stock11=priest_robe,10,100': slot 11, base stock 10, third field 100. Wiki revid 557595 (2011-05-11) 'Priest gown (top)|Stock=10|Sell=5|Buy=2' gives stock 10. Numbers checked: slot 11, stock 10, 100 all match. The wiki line is matched by item name only; it has no object id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-priest_gown"
+claim_hash = "8585aa1982"
+result = "ok"
+detail = "Cache all.inv [clotheshop] line 'stock12=priest_gown,10,100': slot 12, base stock 10, third field 100. Wiki revid 557595 (2011-05-11) 'Priest gown (bottom)|Stock=10|Sell=5|Buy=2' gives stock 10. Numbers checked: slot 12, stock 10, 100 all match. The wiki line is matched by item name only; it has no object id."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "0fdef9b415"
+result = "ok"
+detail = "Wiki revid 557595 (2011-05-11) infobox: name='Thessalia's Fine Clothes', members=No, location=Varrock, owner=Thessalia, general=No, special=Clothes. Body text: 'located in central Varrock square'. Numbers: none in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

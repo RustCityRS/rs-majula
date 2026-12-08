@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Cache inv:blurberrybar (content/647/scripts/_unpack/all.inv:1890-1893) has scope=temp, which matches a per-player copy. Wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\""
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "blurberrybarmen-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -24,5 +16,13 @@ fact = "blurberrybarmen-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache npc:blurberrybarmen (content/647/scripts/_unpack/all.npc:28286-28291 in worktree): [blurberrybarmen] op1=Talk-to, op3=Trade, so the right-click option is 'Trade'. KB Controls - Shops, wayback 2011-01-04 (20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252, 2011-04-18: merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. All three sources predate the build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:blurberrybar at content/647/scripts/_unpack/all.inv:1890 has scope=temp, restock=yes, allstock=no; these fields are consistent with per-player stock but do not state it. Numbers in claim: 2 and 2009 (\"2 September 2009\" in source) match. No other numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

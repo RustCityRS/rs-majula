@@ -1,45 +1,4 @@
 [[checks]]
-fact = "razmirebuildersmerchants-stock-limestone"
-claim_hash = "fb2758515c"
-result = "ok"
-detail = "revid 549402, 2010-12-12. Line 19: {{StoreLine|Name=Limestone|Stock=|Sell=10|Buy=}}. Stock and Buy blank, Sell 10, as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "razmirebuildersmerchants-stock-limestonebrick"
-claim_hash = "61f1f5cf56"
-result = "ok"
-detail = "revid 549402, 2010-12-12. Line 20: {{StoreLine|Name=Limestone brick|Stock=|Sell=21|Buy=}}. Stock and Buy blank, Sell 21, as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "razmirebuildersmerchants-stock-timberbeam"
-claim_hash = "a4acdcd565"
-result = "ok"
-detail = "revid 549402, 2010-12-12. Line 21: {{StoreLine|Name=Timber beam|Stock=|Sell=1|Buy=}}. Stock and Buy blank, Sell 1, as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "razmirebuildersmerchants-stock-swamppaste"
-claim_hash = "5d71fef8d3"
-result = "ok"
-detail = "revid 549402, 2010-12-12. Lines 22-27: Name = Swamp paste, Stock = 1000, Sell = 31, Buy = 18, as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "razmirebuildersmerchants-stock-plank"
-claim_hash = "c777eb3e5e"
-result = "ok"
-detail = "revid 549402, 2010-12-12. Line 28: {{StoreLine|Name=Plank|Stock=|Sell=100|Buy=}}. Stock and Buy blank, Sell 100, as claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "razmirebuildersmerchants-identity"
 claim_hash = "0bff19e060"
 result = "ok"
@@ -52,5 +11,45 @@ fact = "razmiregeneralstore-identity"
 claim_hash = "07c1ffd892"
 result = "ok"
 detail = "wiki-razmiregeneralstore-549403 (revid 549403, 2011-02-14, before build 2011-05-23). Infobox lines: name = Mort'ton General Store (line 2); members = Yes (line 6); location = Mort'ton (line 7); owner = Razmire Keelgan (line 8); general = Yes (line 9); special = No (line 10). All six infobox values match the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "razmirebuildersmerchants-stock-limestone"
+claim_hash = "fb2758515c"
+result = "ok"
+detail = "wiki Razmire Builders' Merchants revid 549402 (2010-12-12), line 19: {{StoreLine|Name=Limestone|Stock=|Sell=10|Buy=}}. Numbers: Sell 10 matches; Stock and Buy empty in source and claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "razmirebuildersmerchants-stock-limestonebrick"
+claim_hash = "61f1f5cf56"
+result = "ok"
+detail = "wiki Razmire Builders' Merchants revid 549402 (2010-12-12), line 20: {{StoreLine|Name=Limestone brick|Stock=|Sell=21|Buy=}}. Numbers: Sell 21 matches; Stock and Buy empty in source and claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "razmirebuildersmerchants-stock-timberbeam"
+claim_hash = "a4acdcd565"
+result = "ok"
+detail = "wiki Razmire Builders' Merchants revid 549402 (2010-12-12), line 21: {{StoreLine|Name=Timber beam|Stock=|Sell=1|Buy=}}. Numbers: Sell 1 matches; Stock and Buy empty in source and claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "razmirebuildersmerchants-stock-swamppaste"
+claim_hash = "5d71fef8d3"
+result = "ok"
+detail = "wiki Razmire Builders' Merchants revid 549402 (2010-12-12), lines 22-27 (multi-line StoreLine, not in the best-matching lines shown; found in full text): Name = Swamp paste, Stock = 1000, Sell = 31, Buy = 18. Numbers: Stock 1000, Sell 31, Buy 18 all match. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "razmirebuildersmerchants-stock-plank"
+claim_hash = "c777eb3e5e"
+result = "ok"
+detail = "wiki Razmire Builders' Merchants revid 549402 (2010-12-12), line 28: {{StoreLine|Name=Plank|Stock=|Sell=100|Buy=}}. Numbers: Sell 100 matches; Stock and Buy empty in source and claim. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

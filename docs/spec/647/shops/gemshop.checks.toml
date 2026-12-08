@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:gemshop (content/647/scripts/_unpack/all.inv, [gemshop] at line 510) has scope=temp, which is consistent but does not itself state personalisation; the wiki source carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "herquin-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "c3b735d004"
-result = "ok"
-detail = "wiki Herquin's Gems revid 537028 (2010-12-12, before build 2011-05-23), infobox lines 2, 6, 7 and full text lines 8-10: name= Herquin's Gems; members= No; location= Falador; owner= Herquin; general= No; special= Gems."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "herquin-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:herquin (content/647/scripts/_unpack/all.npc:19613-19617): op3=Trade. The cache line shows the Trade option exists; the shop-screen behaviour comes from the KB and wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Numbers in claim (2, September, 2009) all match. Cache content/647/scripts/_unpack/all.inv:513 [gemshop] has scope=temp, which is consistent with a per-player copy but does not state it on its own; the wiki carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "c3b735d004"
+result = "ok"
+detail = "wiki Herquin's Gems revid 537028 (2010-12-12): line 2 '|name= Herquin's Gems', line 6 '|members= No', line 7 '|location= Falador'. Full text also gives line 8 '|owner= Herquin', line 9 '|general= No', line 10 '|special= Gems'. Claim contains no other numbers; source date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

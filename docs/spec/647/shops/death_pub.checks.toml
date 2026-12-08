@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Also line 237 gives the same 2 September 2009 date. Cache inv:death_pub (all.inv:2343-2344) has scope=temp, which is consistent with per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "death_barman-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -56,5 +48,13 @@ fact = "boardgames_barmaid2-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache all.npc [boardgames_barmaid2] (line 46333): op3=Trade, owned_shop death_pub via shared shop_keeper entry pattern (lines 46333-46345 show op3=Trade, name Rachael). KB Controls - Shops (wayback 2011-01-04): 'Trade' option goes straight to the shop screen. Wiki Shop revid 553252 (2011-04-18): trade directly by right-clicking the merchant. Handler shop/scripts/shop.rs2:12 '[opnpc3,_shop_keeper]' opens the shop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop-553252 (Shop, revid 553252, 2011-04-18, before build 2011-05-23): line 7 says 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237 says the update 'came out on 2 September 2009'. Cache cache-inv-death_pub (content/647/scripts/_unpack/all.inv:2343, [death_pub]) has scope=temp, size=3, restock=yes, which is consistent with a per-player copy. Numbers in claim: 2 September 2009, matched in source line 7. No other numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

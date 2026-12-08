@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:fancyclothesstore line 1209 shows only 'scope=temp', which does not itself state personalisation; the wiki carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tailorp-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -142,11 +134,20 @@ detail = "cache all.inv [fancyclothesstore] stock17=eye_patch,3,2000 gives base 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop rev 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:fancyclothesstore has scope=temp at content/647/scripts/_unpack/all.inv:1209. Numbers: 2 and 2009 both match the source. Revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "stock-leather_boots"
 claim_hash = "4b4609e9d6"
 result = "ok"
-detail = "cache all.inv [fancyclothesstore] stock9=leather_boots,10,100 gives base stock 10 with third field 100. Wiki revid 531833 (2011-04-11) line 33 gives Leather boots Stock=10. Both sources match the claim."
+detail = "Cache all.inv:1224 'stock9=leather_boots,10,100' (slot 9, stock 10, third field 100). Wiki Fancy Clothes Store rev 531833 (2011-04-11), line 33: '{{StoreLine|Name=Leather boots|Stock=10|Sell=6|Buy=?}}'. Numbers: 9, 10, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -154,7 +155,7 @@ by = "haiku-5.5"
 fact = "stock-hunting_jungle_feather"
 claim_hash = "687c49f3f2"
 result = "ok"
-detail = "cache all.inv [fancyclothesstore] stock18=hunting_jungle_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) lines 42-47 give Red feather Stock=0. Both sources match the claim."
+detail = "Cache all.inv:1233 'stock18=hunting_jungle_feather,0,100' (slot 18, stock 0, third field 100). Wiki rev 531833 (2011-04-11), lines 42-47: Name = Red feather, Stock = 0, Sell = 10, Buy = 6. Numbers: 18, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -162,7 +163,7 @@ by = "haiku-5.5"
 fact = "stock-hunting_desert_feather"
 claim_hash = "46c7c923aa"
 result = "ok"
-detail = "cache all.inv [fancyclothesstore] stock19=hunting_desert_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) line 48 gives Yellow feather Stock=0. Both sources match the claim."
+detail = "Cache all.inv:1234 'stock19=hunting_desert_feather,0,100' (slot 19, stock 0, third field 100). Wiki rev 531833 (2011-04-11), line 48: '{{StoreLine|Name=Yellow feather|Stock=0|Sell=13|Buy=?}}'. Numbers: 19, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -170,7 +171,7 @@ by = "haiku-5.5"
 fact = "stock-hunting_woodland_feather"
 claim_hash = "33661254c6"
 result = "ok"
-detail = "cache all.inv [fancyclothesstore] stock20=hunting_woodland_feather,0,100 gives base stock 0 with third field 100. Wiki revid 531833 (2011-04-11) line 49 gives Orange feather Stock=0. Both sources match the claim."
+detail = "Cache all.inv:1235 'stock20=hunting_woodland_feather,0,100' (slot 20, stock 0, third field 100). Wiki rev 531833 (2011-04-11), line 49: '{{StoreLine|Name=Orange feather|Stock=0|Sell=15|Buy=?}}'. Numbers: 20, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -178,7 +179,7 @@ by = "haiku-5.5"
 fact = "stock-hunting_polar_feather"
 claim_hash = "04e5a4f8fd"
 result = "ok"
-detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 50: {{StoreLine|Name=Blue feather|Stock=0|Sell=16|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1236: stock21=hunting_polar_feather,0,100 (base stock 0, third field 100)."
+detail = "Cache all.inv:1236 'stock21=hunting_polar_feather,0,100' (slot 21, stock 0, third field 100). Wiki rev 531833 (2011-04-11), line 50: '{{StoreLine|Name=Blue feather|Stock=0|Sell=16|Buy=?}}'. Numbers: 21, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -186,7 +187,7 @@ by = "haiku-5.5"
 fact = "stock-hunting_stripy_bird_feather"
 claim_hash = "0469e1480e"
 result = "ok"
-detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 51: {{StoreLine|Name=Stripy feather|Stock=0|Sell=20|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1237: stock22=hunting_stripy_bird_feather,0,100 (base stock 0, third field 100)."
+detail = "Cache all.inv:1237 'stock22=hunting_stripy_bird_feather,0,100' (slot 22, stock 0, third field 100). Wiki rev 531833 (2011-04-11), line 51: '{{StoreLine|Name=Stripy feather|Stock=0|Sell=20|Buy=?}}'. Numbers: 22, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -194,18 +195,14 @@ by = "haiku-5.5"
 fact = "stock-hunting_wimpy_feather"
 claim_hash = "00f55642bf"
 result = "ok"
-detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), line 52: {{StoreLine|Name=Wimpy feather|Stock=0|Sell=25|Buy=?}}. Cache content/647/scripts/_unpack/all.inv [fancyclothesstore] line 1238: stock23=hunting_wimpy_feather,0,100 (base stock 0, third field 100)."
+detail = "Cache all.inv:1238 'stock23=hunting_wimpy_feather,0,100' (slot 23, stock 0, third field 100). Wiki rev 531833 (2011-04-11), line 52: '{{StoreLine|Name=Wimpy feather|Stock=0|Sell=25|Buy=?}}'. Numbers: 23, 0, 100 all match. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "79fd241492"
 result = "ok"
-detail = "wiki Fancy Clothes Store revid 531833 (2011-04-11), infobox lines: 2 name=Fancy Clothes Store; 6 members=Yes; 7 location=Varrock; 8 owner=Fancy Dress Shop Owner; 9 general=No; 10 special=Clothes. All six infobox fields match the claim, and the revid date is before the 2011-05-23 build date."
+detail = "Wiki Fancy Clothes Store rev 531833 (2011-04-11) infobox: line 2 'name= Fancy Clothes Store', line 6 'members= Yes', line 7 'location= Varrock', line 8 'owner= Fancy Dress Shop Owner', line 9 'general= No', line 10 'special= Clothes'. No numbers beyond the date. Revid date is before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-
-

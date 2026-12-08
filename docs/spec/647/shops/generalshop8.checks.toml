@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "all.inv:753-757 [generalshop8] has scope=temp (per-player stock copy). wiki Shop revid 553252 (2011-04-18, before build date 2011-05-23), section 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Wiki line 16 notes some same-type shops are linked, but that does not concern this shop, whose cache scope is temp."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "generalshopkeeper8-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -40,5 +32,13 @@ fact = "generalassistant8-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "content/647/scripts/_unpack/all.npc [generalassistant8] (block 535): op3=Trade, category=shop_keeper, param=owned_shop,generalshop8, shop_title=Zanaris General Store. KB Controls - Shops (wayback 2011-01-04): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18, before the 2011-05-23 build) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" This matches the claim, including the date 2 September 2009. Cache inv:generalshop8 (content/647/scripts/_unpack/all.inv:753-757) has scope=temp, which is consistent with a per-player copy, but the block does not state the per-player behaviour itself. Numbers in claim: 2, 2009 (2 September 2009); both match the wiki line."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop rev 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:generalshop5 (all.inv:468-487) has scope=temp, which is consistent with a per-player copy but does not itself define it. Line 16 of the same revision says some same-type shops have linked inventories; it concerns shop-to-shop linkage, not this claim, so it is not a conflict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "generalshopkeeper5-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -24,16 +16,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "eedee77c0b"
-result = "ok"
-detail = "wiki Edgeville General Store revid 530376 (2011-04-24, before build 2011-05-23). Infobox lines: name = Edgeville General Store (line 2); members = No (line 6); location = Edgeville (line 7); owner = Shopkeeper, general = Yes, special = Nothing (lines 8-10). All five infobox fields match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "generalshopkeeper5-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
@@ -46,5 +28,21 @@ fact = "generalassistant5-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache content/647/scripts/_unpack/all.npc:17561-17566 [generalassistant5] has op3=Trade. KB Controls - Shops, wayback capture 20110104001321 (2011-01-04): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. The wiki line is vaguer ('usually'), but the KB line states the claim directly. All sources are dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop rev 553252 (2011-04-18), 'Personalised shops' section, line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Numbers in claim: 2, 2009; both match '2 September 2009'. Cache all.inv:468 [generalshop5] has scope=temp and restock=yes; the cache does not state 'per player' in words, so the wiki line carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "eedee77c0b"
+result = "ok"
+detail = "wiki Edgeville General Store rev 530376 (2011-04-24), infobox lines 2-10: name = Edgeville General Store; members = No; location = Edgeville; owner = Shopkeeper; general = Yes; special = Nothing. Claim has no numeric values to compare."
 checked = "2026-12-07"
 by = "haiku-5.5"

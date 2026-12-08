@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged.\" It dates the change to 2 September 2009. Cache all.inv [impc_mizgog_amulet_shop] (line 4415) has scope=temp, which is consistent with a per-player copy but does not state personalisation itself. The wiki line is the source for the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wizard_mizgog-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -17,3 +9,11 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Matches the claim's per-player stock and the 2 September 2009 date. Line 237 of the same revid also gives 2 September 2009 as the date the personalised-shop system came out. Numbers in claim: 2 September 2009 (found in both lines). Cache block content/647/scripts/_unpack/all.inv:4415-4423 ([impc_mizgog_amulet_shop], scope=temp, size=1, restock=yes) does not say per-player stock by itself; it only sets scope=temp, and the block's own comment says whether it is per player or per world has no source. The cache block therefore does not independently support the claim; the wiki revid 553252 does."
+checked = "2026-12-07"
+by = "haiku-5.5"

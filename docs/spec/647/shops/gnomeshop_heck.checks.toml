@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki Shop revid 553252 (2011-04-18, before build) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache line 1773 'scope=temp' does not itself state per-player stock, so the claim rests on the wiki line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnome_heckelfunch-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -143,28 +135,33 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "stock-cocktail_glass_empty"
-claim_hash = "ee0685676d"
+fact = "gnome_heckelfunch-op3"
+claim_hash = "99bf2fb595"
 result = "ok"
-detail = "cache all.inv:1797 stock18=cocktail_glass_empty,10,100 gives base 10 with third field 100. Wiki Funch's Fine Groceries revid 533581 (2010-12-12) line 33 Stock=10, Sell=1. Both sources match the claim; revid is before the 2011-05-23 build."
+detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:gnome_heckelfunch (content/647/scripts/_unpack/all.npc:20354-20357): op3=Trade. Both wiki sources predate the 2011-05-23 build date. The note's handler [opnpc3,_shop_keeper] was not found in the unpacked scripts (grep for opnpc3 hits only all.hunt:72 find_newmode=opnpc3; no _shop_keeper script match), but the claim does not depend on it."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23): section 'Personalised shops' says 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache content/647/scripts/_unpack/all.inv:1773 [gnomeshop_heck] shows scope=temp, which is consistent but does not itself state personalisation or the 2009 date; the wiki carries those."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
+[[checks]]
+fact = "stock-cocktail_glass_empty"
+claim_hash = "ee0685676d"
+result = "ok"
+detail = "cache all.inv:1797 [gnomeshop_heck]: stock18=cocktail_glass_empty,10,100 (slot 18, base stock 10, third field 100). Wiki Funch's Fine Groceries revid 533581 (2010-12-12, before build): {{StoreLine|Name=Cocktail glass|Stock=10|Sell=1|Buy=|...}}. Numbers in claim 18, 10, 100 all found: 18 and 10 in the cache line and wiki, 100 in the cache line."
+checked = "2026-12-07"
+by = "haiku-5.5"
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "0ee676b0e1"
 result = "ok"
-detail = "wiki Funch's Fine Groceries revid 533581 (2010-12-12, before build 2011-05-23). Infobox lines: location = [[Grand Tree]] (line 6), owner = [[Heckel Funch]] (line 7), members = Yes, general = No, special = [[Gnome cooking]], and no name field. Line 12 gives the title 'Funch's Fine Groceries'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "gnome_heckelfunch-op3"
-claim_hash = "99bf2fb595"
-result = "ok"
-detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.' Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:gnome_heckelfunch (content/647/scripts/_unpack/all.npc:20354-20357): op3=Trade. Both wiki sources predate the 2011-05-23 build date. The note's handler [opnpc3,_shop_keeper] was not found in the unpacked scripts (grep for opnpc3 hits only all.hunt:72 find_newmode=opnpc3; no _shop_keeper script match), but the claim does not depend on it."
+detail = "wiki Funch's Fine Groceries revid 533581 (2010-12-12, before build). Infobox lines 1-11: fields are image, release, update, members = Yes, location = [[Grand Tree]], owner = [[Heckel Funch]], general = No, special = [[Gnome cooking]], icon; there is no name field. Line 12: '''Funch's Fine Groceries''' is a shop owned by [[Heckel Funch]] in the [[Grand Tree]]. Page title is Funch's Fine Groceries per the source's title."
 checked = "2026-12-07"
 by = "haiku-5.5"

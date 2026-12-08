@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 237: the 2 September 2009 update 'is the current system for trading with shops called personalised shops'. Cache inv:generalshop1 at content/647/scripts/_unpack/all.inv:56 has scope=temp. Void Shop.kt:22-25 gives non-general_store shops a per-player inventory (generalshop1 does not end in general_store)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "generalshopkeeper1-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,105 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "stock-pot_empty"
-claim_hash = "2991e23ffa"
-result = "ok"
-detail = "all.inv:62 [generalshop1] stock1=pot_empty,30,100 (third field 100). Wiki revid 541251 (2011-04-14) line 27: Empty pot, Stock=30. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-jug_empty"
-claim_hash = "3bb0870743"
-result = "ok"
-detail = "all.inv:63 stock2=jug_empty,10,100. Wiki revid 541251 (2011-04-14) line 28: Jug, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-shears"
-claim_hash = "9ad08a95b7"
-result = "ok"
-detail = "all.inv:64 stock3=shears,10,100. Wiki revid 541251 (2011-04-14) line 29: Shears, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bucket_empty"
-claim_hash = "73002a6643"
-result = "ok"
-detail = "all.inv:65 stock4=bucket_empty,30,100. Wiki revid 541251 (2011-04-14) line 30: Bucket, Stock=30. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bowl_empty"
-claim_hash = "9493053531"
-result = "ok"
-detail = "all.inv:66 stock5=bowl_empty,10,100. Wiki revid 541251 (2011-04-14) line 31: Bowl, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-cake_tin"
-claim_hash = "ae85bde438"
-result = "ok"
-detail = "all.inv:67 stock6=cake_tin,10,100. Wiki revid 541251 (2011-04-14) line 32: Cake tin, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-tinderbox"
-claim_hash = "d5e7c6b210"
-result = "ok"
-detail = "all.inv:68 stock7=tinderbox,10,100. Wiki revid 541251 (2011-04-14) line 33: Tinderbox, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-chisel"
-claim_hash = "0bd2cb6280"
-result = "ok"
-detail = "all.inv:69 stock8=chisel,10,100. Wiki revid 541251 (2011-04-14) line 34: Chisel, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-hammer"
-claim_hash = "c45f154a83"
-result = "ok"
-detail = "all.inv:70 stock9=hammer,10,100. Wiki revid 541251 (2011-04-14) line 35: Hammer, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-newcomer_map"
-claim_hash = "a113144509"
-result = "ok"
-detail = "all.inv:71 stock10=newcomer_map,10,100. Wiki revid 541251 (2011-04-14) line 36: Newcomer map, Stock=10. Both match; revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-sos_security_book"
-claim_hash = "55d3302adc"
-result = "ok"
-detail = "cache inv:generalshop1 all.inv line 72: stock11=sos_security_book,10,100 (base stock 10, third field 100). Wiki Lumbridge General Store revid 541251 (2011-04-14, before build 2011-05-23), line 37: {{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-identity"
-claim_hash = "a485b8145c"
-result = "ok"
-detail = "Wiki Lumbridge General Store revid 541251 (2011-04-14, before build 2011-05-23). Lines 3, 7, 8 show name = Lumbridge General Store, members = No, location = Lumbridge. Full text lines 9-11 show owner = Shopkeeper, general = Yes, special = Nothing. All infobox fields in the claim match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "generalshopkeeper1-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
@@ -134,5 +27,109 @@ fact = "generalassistant1-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache all.npc:17268-17275 [generalassistant1] has op3=Trade, so the option exists. KB Controls - Shops (wayback 2011-01-04, controls_shops text line 39): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. The KB limits this to multiple-button mouse users; single-button users click the shopkeeper and select Trade. The claim does not state that qualifier. Wiki Shop revid 553252 (2011-04-18, line 4): players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop rev 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:56 scope=temp for [generalshop1] supports per-player stock. Numbers: 2 September 2009 in source; match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_empty"
+claim_hash = "2991e23ffa"
+result = "ok"
+detail = "Cache all.inv:62 stock1=pot_empty,30,100. Wiki Lumbridge General Store rev 541251 (2011-04-14) line 27: StoreLine Name=Empty pot, Stock=30. Numbers: slot 1, base 30, third field 100; source shows 30 and cache shows 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-jug_empty"
+claim_hash = "3bb0870743"
+result = "ok"
+detail = "Cache all.inv:63 stock2=jug_empty,10,100. Wiki rev 541251 (2011-04-14) line 28: Name=Jug, Stock=10. Numbers: slot 2, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-shears"
+claim_hash = "9ad08a95b7"
+result = "ok"
+detail = "Cache all.inv:64 stock3=shears,10,100. Wiki rev 541251 (2011-04-14) line 29: Name=Shears, Stock=10. Numbers: slot 3, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_empty"
+claim_hash = "73002a6643"
+result = "ok"
+detail = "Cache all.inv:65 stock4=bucket_empty,30,100. Wiki rev 541251 (2011-04-14) line 30: Name=Bucket, Stock=30, Sell=2, Buy=0. Numbers: slot 4, base 30, third field 100; source 30; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bowl_empty"
+claim_hash = "9493053531"
+result = "ok"
+detail = "Cache all.inv:66 stock5=bowl_empty,10,100. Wiki rev 541251 (2011-04-14) line 31: Name=Bowl, Stock=10. Numbers: slot 5, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cake_tin"
+claim_hash = "ae85bde438"
+result = "ok"
+detail = "Cache all.inv:67 stock6=cake_tin,10,100. Wiki rev 541251 (2011-04-14) line 32: Name=Cake tin, Stock=10. Numbers: slot 6, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "d5e7c6b210"
+result = "ok"
+detail = "Cache all.inv:68 stock7=tinderbox,10,100. Wiki rev 541251 (2011-04-14) line 33: Name=Tinderbox, Stock=10. Numbers: slot 7, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chisel"
+claim_hash = "0bd2cb6280"
+result = "ok"
+detail = "Cache all.inv:69 stock8=chisel,10,100. Wiki rev 541251 (2011-04-14) line 34: Name=Chisel, Stock=10. Numbers: slot 8, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "c45f154a83"
+result = "ok"
+detail = "Cache all.inv:70 stock9=hammer,10,100. Wiki rev 541251 (2011-04-14) line 35: Name=Hammer, Stock=10. Numbers: slot 9, base 10, third field 100; source 10; cache 100. All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-newcomer_map"
+claim_hash = "a113144509"
+result = "ok"
+detail = "cache all.inv [generalshop1] line 71: stock10=newcomer_map,10,100 (slot 10, base stock 10, third field 100). Wiki Lumbridge General Store revid 541251 (2011-04-14) line 36: {{StoreLine|Name=Newcomer map|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 10, stock 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-sos_security_book"
+claim_hash = "55d3302adc"
+result = "ok"
+detail = "cache all.inv [generalshop1] line 72: stock11=sos_security_book,10,100 (slot 11, base stock 10, third field 100). Wiki Lumbridge General Store revid 541251 (2011-04-14) line 37: {{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}. Numbers checked: slot 11, stock 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "a485b8145c"
+result = "ok"
+detail = "Wiki Lumbridge General Store revid 541251 (2011-04-14), full text lines 3-11 infobox: name = Lumbridge General Store; members = No; location = [[Lumbridge]]; owner = Shopkeeper; general = Yes; special = Nothing. No numbers in claim beyond the revid-dated page itself (none in the claim)."
 checked = "2026-12-07"
 by = "haiku-5.5"

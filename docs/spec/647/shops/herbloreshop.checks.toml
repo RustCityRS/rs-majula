@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "cache inv:herbloreshop (content/647/scripts/_unpack/all.inv:792) has scope=temp, the per-player inv scope. wiki Shop revid 553252 (2011-04-18, before build date 2011-05-23), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The claim matches both parts: per-player copy, and the bought or sold change applies only to that player, since 2 September 2009."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "jatix-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "d034676802"
-result = "ok"
-detail = "wiki Jatix's Herblore Shop revid 538666 (2011-04-23) infobox: name = Jatix's Herblore Shop (line 2), members = Yes (line 6), location = Taverley (line 7), owner = Jatix (line 8), general = No (line 9), special = Herblore equipment (line 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "jatix-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (Wayback 2011-01-04, before build 2011-05-23): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop (revid 553252, 2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:jatix (content/647/scripts/_unpack/all.npc, [jatix] block, line 19733): op3=Trade. Handler [opnpc3,_shop_keeper] opening the shop is noted in the task but not cited to a source, so it was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), section 'Personalised shops': 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache content/647/scripts/_unpack/all.inv:787 [herbloreshop] has scope=temp (line 792). Numbers in claim: 2, 2009; both in the wiki text (line 7). Wiki date 2011-04-18 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "d034676802"
+result = "ok"
+detail = "wiki Jatix's Herblore Shop revid 538666 (2011-04-23) infobox: '|name = Jatix's Herblore Shop' (line 2), '|members = Yes' (line 6), '|location = [[Taverley]]' (line 7), '|owner = [[Jatix]]' (line 8), '|general = No' (line 9), '|special = Herblore equipment' (line 10). Claim contains no numeric values. Wiki date 2011-04-23 is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "cache inv:viking_weapons_shop (content/647/scripts/_unpack/all.inv:2698) has scope=temp and restock=yes. wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_weapons_salesman-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,18 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "ec69bd8ddd"
-result = "ok"
-detail = "wiki Skulgrimen's Battle Gear revid 553790 (2011-03-18, before build 2011-05-23) infobox: name = Skulgrimen's Battle Gear; members = Yes; location = [[Rellekka]]; owner = [[Skulgrimen]]; general = No; special = [[Warhammer]]s, [[Fremennik helmets]]. Full text confirms every field; body line 14 places the shop in Rellekka with Skulgrimen as store owner."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "viking_weapons_salesman-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "kb-controls-shops: Wayback RuneScape Knowledge Base 'Controls - Shops', 2011-01-04, full text line 39: \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". wiki-shop-553252: revid 553252, 2011-04-18, full text line 4: players \"can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu\". cache-npc-viking_weapons_salesman: content/647/scripts/_unpack/all.npc:44142-44146 shows op3=Trade (the label only; the straight-to-shop behaviour comes from the KB and wiki lines, not the cache)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki-shop revid 553252 (2011-04-18), full text line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Line 209 describes the same per-player behaviour. Cache content/647/scripts/_unpack/all.inv:2698 [viking_weapons_shop] has scope=temp; the block does not spell out 'personalised', so the wiki lines carry the claim. Numbers in claim: 2 September 2009 -> found in wiki line 7 (same date)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "ec69bd8ddd"
+result = "ok"
+detail = "wiki Skulgrimen's Battle Gear revid 553790 (2011-03-18), full text infobox: name = Skulgrimen's Battle Gear; members = Yes; location = Rellekka; owner = Skulgrimen; general = No; special = Warhammer, Fremennik helmets. Claim numbers: none to match beyond the infobox fields, all of which match."
 checked = "2026-12-07"
 by = "haiku-5.5"

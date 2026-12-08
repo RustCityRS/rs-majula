@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki-shop-553252 (revid 553252, 2011-04-18) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" This matches the claim. cache inv:silverstall (all.inv:1433) has scope=temp, which is consistent. wiki line 16 says some same-type shops are linked to each other, but that concerns linking across shops, not the per-player copy of this shop, so it does not contradict the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "silver_merchant-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -40,18 +32,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "6cb0575b36"
-result = "ok"
-detail = "Wiki Ardougne Silver Stall revid 519399 (2011-04-21), before build 2011-05-23. Infobox: name = Ardougne Silver Stall; members = Yes; location = East Ardougne; owner = Silver merchant; general = No; special = Silver."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "silver_merchant-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops, wayback 2011-01-04 (web.archive.org/web/20110104001321): line 39 says players with a multiple-button mouse 'can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): players 'can usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache content/647/scripts/_unpack/all.npc, [silver_merchant] at line 19016: line 19021 is 'op3=Trade' (op1=Talk-to at 19020). The cache block alone shows only the menu label; the handler [opnpc3,_shop_keeper] named in the note was not in the cited sources, so the shop-opening part rests on the two wiki/KB sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "cache-inv-silverstall: content/647/scripts/_unpack/all.inv:1430 [silverstall] has scope=temp (per-player temporary inventory). wiki-shop-553252 (revid 553252, 2011-04-18), lines 7 and 209: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Numbers checked: 2 and 2009 (2 September 2009) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "6cb0575b36"
+result = "ok"
+detail = "wiki-ardougnesilverstall-519399 (revid 519399, 2011-04-21), infobox lines 2, 7 and 8-10: name = Ardougne Silver Stall; members = Yes; location = East Ardougne; owner = Silver merchant; general = No; special = Silver. No numbers in the claim beyond none; all fields match."
 checked = "2026-12-07"
 by = "haiku-5.5"

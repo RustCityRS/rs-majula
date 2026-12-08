@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki-shop-553252 (revid 553252, 2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache content/647/scripts/_unpack/all.inv:837 gives [fishingshop2] scope=temp; it supports a per-player copy but does not state the 2 September 2009 date. Wiki line 16 says same-type shops sometimes share stock with each other, which is a cross-shop link and does not contradict a per-player copy for this shop."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "harry-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "1093bf85b2"
-result = "ok"
-detail = "wiki Harry's Fishing Shop revid 536635 (2011-04-24, before the 2011-05-23 build), full text opened: name = Harry's Fishing Shop (line 2); members = Yes (line 6); location = Catherby (line 8); owner = Harry (line 9); general = No (line 10); special = Fish and Fishing supplies (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "harry-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, web.archive.org/web/20110104001321): players with a multiple button mouse 'can right-click and choose the Trade option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Cache npc:harry (content/647/scripts/_unpack/all.npc:19294-19330): op3=Trade, owned_shop=fishingshop2, category=shop_keeper. Both 2011 sources predate the 2011-05-23 build. The cache shows the Trade label only; the straight-to-shop behaviour comes from the KB and wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "unresolved"
+detail = "Conflict. Cache inv:fishingshop2 (content/647/scripts/_unpack/all.inv:779-782) says scope=shared, which is the opposite of per-player stock. Wiki Shop revid 553252 (2011-04-18) says every store's stock is unique to each player (lines 7 and 237), and that this changed on 2 September 2009. No third cited source settles it. The note's cite 'all.inv:834 block scope=temp' does not match: line 834 is restock=yes in the [amuletshop] block (826-841), and no scope=temp appears there. Numbers in claim: 2 September 2009; source matches (2 September 2009, lines 7 and 237)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "1093bf85b2"
+result = "ok"
+detail = "Wiki Harry's Fishing Shop revid 536635 (2011-04-24), infobox: |name = Harry's Fishing Shop (line 2), |members = Yes (line 6), |location = [[Catherby]] (line 8), |owner = [[Harry]] (line 9), |general = No (line 10), |special = [[Fish]] and [[Fishing]] supplies (line 11). Lines 13 and 20 also place the shop in eastern Catherby. Numbers in claim: none; no numeric value to compare."
 checked = "2026-12-07"
 by = "haiku-5.5"

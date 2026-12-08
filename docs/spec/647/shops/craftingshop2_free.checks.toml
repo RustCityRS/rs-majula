@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (source record date 2011-04-18; the dump file has no header), section 'Personalised shops', line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:craftingshop2_free, content/647/scripts/_unpack/all.inv:2309, shows only scope=temp, which does not by itself state per-player stock; the claim rests on the wiki."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dommik-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -19,3 +11,11 @@ by = "haiku-5.5"
 
 
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (dated 2011-04-18, before build 2011-05-23) line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Same revid, 'Personalised shops' section: \"This update eventually came out on 2 September 2009 and is the current system for trading with shops called 'personalised shops'.\" Cache content/647/scripts/_unpack/all.inv:2309 ([craftingshop2_free]) has scope=temp, which is consistent with a per-player copy but does not state it by itself. Numbers in claim: 2 September 2009 (found in revid 553252). The 'since 2 September 2009' date is the wiki's, not the cache's."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -15,14 +15,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' The cache inv:upassgeneralshop block (all.inv:2175-2178) has scope=temp, which alone does not state per-player behaviour; the wiki carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chadwell-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -103,10 +95,26 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "chadwell-op3"
+claim_hash = "99bf2fb595"
+result = "unsupported"
+detail = "Cache npc:chadwell (all.npc:32497-32513) has op3=Trade, so the option exists, but the block has no category=shop_keeper line. The handler the note cites, [opnpc3,_shop_keeper] at content/647/scripts/shop/scripts/shop.rs2:12, applies to NPCs in that category, so the cache does not show that Chadwell opens the shop screen. KB Controls - Shops (wayback 2011-01-04, lines 39): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen' is stated for shops generally, not for Chadwell. Wiki Shop revid 553252 (2011-04-18, line 4): merchants can 'usually' be traded with by right-clicking, which is not specific to Chadwell. Unsupported part: that Chadwell's Trade opens the shop screen; the cited sources do not show Chadwell is a shop_keeper-category NPC."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:upassgeneralshop (all.inv:2175-2195) has scope=temp at line 2178 but does not itself state personalisation; the wiki settles the claim. Numbers: 2 September 2009 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "stock-salmon"
 claim_hash = "b3122fc240"
 result = "ok"
-detail = "Cache all.inv [upassgeneralshop] line 2192 'stock10=salmon,10,100' gives base 10 (the third field 100 is not part of this claim). Wiki revid 561105 (2011-04-20) line 30 'Salmon|Stock=10' gives base 10. Both sources agree and the wiki date is before the 2011-05-23 build."
+detail = "cache content/647/scripts/_unpack/all.inv:2192 'stock10=salmon,10,100' (slot 10 = salmon, base stock 10, third field 100). Wiki West Ardougne General Store revid 561105 (2011-04-20), line 30: '{{StoreLine|Name=Salmon|Stock=10|Sell=88|Buy=35}}'. Numbers checked: slot 10, base 10, third field 100 (cache), stock 10 (wiki): all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -114,7 +122,7 @@ by = "haiku-5.5"
 fact = "stock-meat_pie"
 claim_hash = "1e71e2b608"
 result = "ok"
-detail = "cache [upassgeneralshop] (all.inv:2193) has stock11=meat_pie,10,100, so slot 11, base stock 10, third field 100. wiki West Ardougne General Store revid 561105 (2011-04-20, before build 2011-05-23) line 31 has Stock=10 for Meat pie."
+detail = "cache content/647/scripts/_unpack/all.inv:2193 'stock11=meat_pie,10,100' (slot 11 = meat pie, base stock 10, third field 100). Wiki West Ardougne General Store revid 561105 (2011-04-20), line 31: '{{StoreLine|Name=Meat pie|Stock=10|Sell=160|Buy=64}}'. Numbers checked: slot 11, base 10, third field 100 (cache), stock 10 (wiki): all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -122,24 +130,14 @@ by = "haiku-5.5"
 fact = "stock-cooked_meat"
 claim_hash = "671ee22581"
 result = "ok"
-detail = "cache [upassgeneralshop] (all.inv:2195) has stock13=cooked_meat,10,100, so slot 13, base stock 10, third field 100. wiki West Ardougne General Store revid 561105 (2011-04-20, before build 2011-05-23) line 33 has Stock=10 for Cooked meat."
+detail = "cache content/647/scripts/_unpack/all.inv:2195 'stock13=cooked_meat,10,100' (slot 13 = cooked meat, base stock 10, third field 100). Wiki West Ardougne General Store revid 561105 (2011-04-20), line 33: '{{StoreLine|Name=Cooked meat|Stock=10|Sell=30|Buy=12}}'. Numbers checked: slot 13, base 10, third field 100 (cache), stock 10 (wiki): all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "cd023b6669"
 result = "ok"
-detail = "Wiki West Ardougne General Store revid 561105 (2011-04-20, before build date 2011-05-23), full text infobox lines 1-12: name = West Ardougne General Store (line 2); members = Yes (line 6); location = West Ardougne (line 8); owner = Chadwell (line 9); general = Yes (line 10); special = Sells food also (line 11)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "chadwell-op3"
-claim_hash = "99bf2fb595"
-result = "unsupported"
-detail = "Cache npc:chadwell (all.npc:32497-32513) has op3=Trade, so the option exists, but the block has no category=shop_keeper line. The handler the note cites, [opnpc3,_shop_keeper] at content/647/scripts/shop/scripts/shop.rs2:12, applies to NPCs in that category, so the cache does not show that Chadwell opens the shop screen. KB Controls - Shops (wayback 2011-01-04, lines 39): 'players using a multiple button mouse can right-click and choose the Trade option to go straight to the shop screen' is stated for shops generally, not for Chadwell. Wiki Shop revid 553252 (2011-04-18, line 4): merchants can 'usually' be traded with by right-clicking, which is not specific to Chadwell. Unsupported part: that Chadwell's Trade opens the shop screen; the cited sources do not show Chadwell is a shop_keeper-category NPC."
+detail = "Wiki West Ardougne General Store revid 561105 (2011-04-20) infobox: line 2 'name = West Ardougne General Store', line 6 'members = Yes', line 8 'location = West Ardougne', line 9 'owner = Chadwell', line 10 'general = Yes', line 11 'special = Sells food also'. Line 14 text: 'run by Chadwell in West Ardougne'. No numeric claims beyond none; all fields match."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -47,14 +47,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18, before build 2011-05-23) says 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' cache inv:gnomeshop_hudo (all.inv:1803) has scope=temp, which is consistent with per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gnome_hudo-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -231,10 +223,26 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
+fact = "gnome_hudo-op3"
+claim_hash = "99bf2fb595"
+result = "ok"
+detail = "cache npc:gnome_hudo: op3=Trade (content/647/scripts/_unpack/all.npc, [gnome_hudo] block, line 20248). KB Controls - Shops, wayback 2011-01-04 (20110104001321): for multiple button mouse users, right-click and choose the 'Trade' option to go straight to the shop screen. Wiki Shop revid 553252, 2011-04-18: players can right-click the merchant and select the appropriate option from the context menu; it says 'usually' and does not name 'Trade'. Code: content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc opens the shop. All source dates precede the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:1803 gives scope=temp for [gnomeshop_hudo]. Both dates are before 2011-05-23. The claim's numbers (2 September 2009) are in the wiki text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
 fact = "stock-batta_tin"
 claim_hash = "a8b056c294"
 result = "ok"
-detail = "cache inv:gnomeshop_hudo (all.inv:1833) stock24=batta_tin,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 38 Stock=10, Sell=12."
+detail = "cache all.inv:1833 'stock24=batta_tin,10,100' (slot 24, base stock 10, third field 100). Wiki Grand Tree Groceries revid 535149 (2010-10-06) line 38: 'StoreLine|Name=Batta tin|Stock=10|Sell=12'. Numbers in claim 24, 10, 100 all found in sources. Wiki gives no slot number or third field; those come from the cache line."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -242,7 +250,7 @@ by = "haiku-5.5"
 fact = "stock-crunchy_tray"
 claim_hash = "487e2ccca5"
 result = "ok"
-detail = "cache inv:gnomeshop_hudo (all.inv:1834) stock25=crunchy_tray,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 39 Stock=10, Sell=12."
+detail = "cache all.inv:1834 'stock25=crunchy_tray,10,100' (slot 25, base stock 10, third field 100). Wiki Grand Tree Groceries revid 535149 (2010-10-06) line 39: 'StoreLine|Name=Crunchy tray|Stock=10|Sell=12'. Numbers in claim 25, 10, 100 all found in sources. Wiki gives no slot number or third field; those come from the cache line."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -250,25 +258,14 @@ by = "haiku-5.5"
 fact = "stock-gnomebowl_mould"
 claim_hash = "19da83912b"
 result = "ok"
-detail = "cache inv:gnomeshop_hudo (all.inv:1835) stock26=gnomebowl_mould,10,100 gives base 10 and third field 100. wiki revid 535149 (2010-10-06, before build date) line 40 Stock=10, Sell=12."
+detail = "cache all.inv:1835 'stock26=gnomebowl_mould,10,100' (slot 26, base stock 10, third field 100). Wiki Grand Tree Groceries revid 535149 (2010-10-06) line 40: 'StoreLine|Name=Gnomebowl mould|Stock=10|Sell=12'. Numbers in claim 26, 10, 100 all found in sources. Wiki gives no slot number or third field; those come from the cache line."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-
 
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "11ac4a04a1"
 result = "ok"
-detail = "Wiki Grand Tree Groceries revid 535149 (2010-10-06, before build). Infobox lines 1-11 have no name field and show members = Yes (line 5), location = Grand Tree (line 6), owner = Hudo (line 7), general = No (line 8), special = Gnome Restaurant supplies (line 9). Line 12 opens with the bolded '''Grand Tree Groceries''', so the title matches. Single source, as the spec already notes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "gnome_hudo-op3"
-claim_hash = "99bf2fb595"
-result = "ok"
-detail = "cache npc:gnome_hudo: op3=Trade (content/647/scripts/_unpack/all.npc, [gnome_hudo] block, line 20248). KB Controls - Shops, wayback 2011-01-04 (20110104001321): for multiple button mouse users, right-click and choose the 'Trade' option to go straight to the shop screen. Wiki Shop revid 553252, 2011-04-18: players can right-click the merchant and select the appropriate option from the context menu; it says 'usually' and does not name 'Trade'. Code: content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc opens the shop. All source dates precede the 2011-05-23 build."
+detail = "wiki Grand Tree Groceries revid 535149 (2010-10-06). Infobox: no name field (fields are image, release, update, members, location, owner, general, special, icon); members = Yes (line 5); location = Grand Tree (line 6); owner = Hudo (line 7); general = No (line 8); special = Gnome Restaurant supplies (line 9). Lead line 12 reads 'Grand Tree Groceries is a shop owned by Hudo'. The page title is not in the dump file, but the source header names the page 'Grand Tree Groceries'. No numbers in the claim beyond the revid, which is dated before 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

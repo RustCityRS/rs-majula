@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki 'Shop' revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:craftingshop (all.inv:533) has scope=temp, consistent with per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rommik-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -24,10 +16,19 @@ detail = "Wiki revid 550548 (2011-04-17) infobox line 8: 'members= No'. Cache in
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Full text line 237: 'This update eventually came out on 2 September 2009 and is the current system for trading with shops called \"personalised shops\".' Numbers: 2 September 2009 in claim, matches source. Cache inv:craftingshop (all.inv:530-533) has scope=temp and restock=yes; the cache file does not define 'temp', so it is consistent with the claim but does not state per-player stock by itself. Wiki line 16 (same-type shops sometimes share inventory) is about shop-to-shop restocking, not player copies, so it is not a conflict. Source revid date 2011-04-18 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "wiki-identity"
 claim_hash = "3dc7267ace"
 result = "ok"
-detail = "Wiki revid 550548 (2011-04-17) infobox: line 4 name 'Rommik's Crafty Supplies', line 8 members= No, line 9 location Rimmington, line 10 owner Rommik, line 11 general= No, line 12 special Crafting items. Line 16: 'located in Rimmington'."
+detail = "Wiki 'Rommik's Crafty Supplies' revid 550548 (2011-04-17), infobox lines 4-12: name= Rommik's Crafty Supplies; members= No; location= Rimmington; owner= [[Rommik]]; general= No; special= [[Crafting]] items. Line 16: 'Rommik's Crafty Supplies is located in Rimmington.' All six infobox values match the claim. The claim contains no numeric values. Source revid date 2011-04-17 is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

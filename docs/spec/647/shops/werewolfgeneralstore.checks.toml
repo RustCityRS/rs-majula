@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki 'Shop' revid 553252 (2011-04-18, before build 2011-05-23), section 'Personalised shops' line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Cache inv:werewolfgeneralstore (content/647/scripts/_unpack/all.inv:2272-2273) has scope=temp, which is consistent with a per-player copy but does not itself state personalisation. Wiki line 7 settles the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "werewolfshopkeeper3-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "werewolfshopkeeper3-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache all.npc:34419-34424 [werewolfshopkeeper3] has op3=Trade (op1=Talk-to), so the Trade option exists on this NPC. content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc opens the shop. KB Controls - Shops (wayback 2011-01-04, 20110104001321): \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen\". Wiki Shop revid 553252 (2011-04-18): merchants can 'usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Source dates (2011-01-04, 2011-04-18) are both before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop revid 553252 (2011-04-18), line 7: \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Line 237 repeats \"2 September 2009\" as the launch date of personalised shops. Cache content/647/scripts/_unpack/all.inv:2272-2273 [werewolfgeneralstore] has scope=temp, which matches a per-player copy. Numbers checked: 2 and 2009 (2 September 2009) both appear in the source. The source revid date (2011-04-18) is before the build date 2011-05-23. The engine note (rs-engine restock_invs) was not checked and is not part of the result."
 checked = "2026-12-07"
 by = "haiku-5.5"

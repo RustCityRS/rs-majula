@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:aprilfoolshorseshop (content/647/scripts/_unpack/all.inv:2114-2117) has scope=temp; the cache line itself does not state per-player stock."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "aprilfoolshorsesalesman-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "631d31e8de"
-result = "ok"
-detail = "Wiki Diango's Toy Store revid 528487 (2011-05-11, before build 2011-05-23) infobox: line 2 name= Diango's Toy Store; line 6 members= No; line 7 location= Draynor Village; line 8 owner= Diango; line 9 general= No; line 10 special= Toys."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "aprilfoolshorsesalesman-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "cache npc:aprilfoolshorsesalesman (content/647/scripts/_unpack/all.npc:32451-32456): op1=Talk-to, op3=Trade. KB Controls - Shops, wayback 2011-01-04 (web/20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'; single-button users click the shopkeeper and select 'Trade'. Wiki Shop revid 553252 (2011-04-18): players 'can also usually trade with the merchant directly by right-clicking and selecting the appropriate option from the context menu'. Both sources are dated before build 2011-05-23. Code note only, not a 2011 source: content/647/scripts/shop/scripts/shop.rs2:12 [opnpc3,_shop_keeper] ~openshop_activenpc."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Matches the claim, including the date 2 September 2009. Cache content/647/scripts/_unpack/all.inv:2114 [aprilfoolshorseshop] has scope=temp, which is consistent with per-player stock but does not state the rule itself; the wiki source carries the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "631d31e8de"
+result = "ok"
+detail = "wiki Diango's Toy Store revid 528487 (2011-05-11), full text infobox: name= Diango's Toy Store (line 2); members= No (line 6); location= Draynor Village (line 7); owner= Diango (line 8); general= No (line 9); special= Toys (line 10). All fields match the claim. Revid date 2011-05-11 is before the build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

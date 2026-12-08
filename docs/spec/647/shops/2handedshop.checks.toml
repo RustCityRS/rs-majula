@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:2handedshop (all.inv:774) has scope=temp, which is consistent but does not state per-player stock by itself; the wiki line carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "gaius-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -16,19 +8,25 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "wiki-identity"
-claim_hash = "3700f75e8d"
-result = "ok"
-detail = "Wiki Gaius' Two Handed Shop revid 533724 (2011-04-23) infobox: name = Gaius' Two Handed Shop; members = Yes; location = [[Taverley]]; owner = [[Gaius]]; general = No; special = Two-handed swords. Lead text confirms: 'a shop in Taverley that has a variety of two-handed swords'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "gaius-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "KB Controls - Shops (wayback 2011-01-04, 20110104001321), body para 3: \"players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen.\" Wiki Shop revid 553252 (2011-04-18): merchant can be traded with \"directly by right-clicking and selecting the appropriate option from the context menu\" (usually; no 'straight to the shop screen' wording). Cache npc:gaius (all.npc, [gaius] block ~line 19688): op3=Trade, category=shop_keeper, param owned_shop=2handedshop. The cache gives the label only; the 'opens the shop screen' part rests on the KB line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' This matches the claim, including the date 2 September 2009. cache all.inv:771-774 [2handedshop] has scope=temp (per-player stock) and restock=yes, which supports the per-player copy but gives no date. Numbers in claim: 2, 2009; both found in wiki line 7."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "3700f75e8d"
+result = "ok"
+detail = "wiki Gaius' Two Handed Shop revid 533724 (2011-04-23), infobox: line 2 name = Gaius' Two Handed Shop; line 6 members = Yes; line 7 location = [[Taverley]]; line 8 owner = [[Gaius]]; line 9 general = No; line 10 special = Two-handed swords. Line 14 also says the shop is in Taverley. Revid date 2011-04-23 is before the build date 2011-05-23. The claim has no numeric values."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -1,12 +1,4 @@
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "wiki Shop revid 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv [axeshop] (line 9) has scope=temp, which is the per-player copy the claim describes; the cache does not name 'personalised' itself. Source date 2011-04-18 is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bob-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -23,5 +15,13 @@ fact = "bob-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache npc:bob (content/647/scripts/_unpack/all.npc, [bob] at line 17218): op3=Trade, category=shop_keeper, param=owned_shop,axeshop, shop_title=Bob's Brilliant Axes. KB Controls - Shops, wayback 2011-01-04 (20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop, revid 553252, 2011-04-18: merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu' (says 'usually'). Both sources predate build 2011-05-23. The handler [opnpc3,_shop_keeper] named in the note is not in content/647/scripts/_unpack (no match for _shop_keeper), so the shop-opening step is supported by the KB source, not the handler."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki 'Shop' revid 553252, 2011-04-18 (before the 2011-05-23 build date), section 'Personalised shops': \"Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.\" Covers each-player copy, per-player change on buy/sell, and the 2 September 2009 date. Cache content/647/scripts/_unpack/all.inv:6 [axeshop] has scope=temp and restock=yes, which fits a per-player copy but does not say 'each player' in words. Numbers checked: 2 and 2009 (both match '2 September 2009'). Wiki line 16 says same-type shops sometimes share inventory across locations; this is a different dimension from per-player stock and does not contradict the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

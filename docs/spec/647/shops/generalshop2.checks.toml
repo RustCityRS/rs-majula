@@ -23,14 +23,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "personalised"
-claim_hash = "b10618d754"
-result = "ok"
-detail = "Wiki Shop revid 553252 (2011-04-18) line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache inv:generalshop2 has scope=temp (all.inv:78)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "generalshopkeeper2-op1"
 claim_hash = "fb2cc15447"
 result = "ok"
@@ -47,105 +39,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "stock-pot_empty"
-claim_hash = "2991e23ffa"
-result = "ok"
-detail = "cache all.inv:84 stock1=pot_empty,30,100 (base 30, third field 100). wiki Varrock General Store revid 560010 (2011-02-27) line 30: {{StoreLine|Name=Empty pot|Stock=30|Sell=1|Buy=0}} (Stock 30). Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-jug_empty"
-claim_hash = "3bb0870743"
-result = "ok"
-detail = "cache all.inv:85 stock2=jug_empty,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 31: {{StoreLine|Name=Jug|Stock=10|Sell=1|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-shears"
-claim_hash = "9ad08a95b7"
-result = "ok"
-detail = "cache all.inv:86 stock3=shears,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 32: {{StoreLine|Name=Shears|Stock=10|Sell=1|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bucket_empty"
-claim_hash = "73002a6643"
-result = "ok"
-detail = "cache all.inv:87 stock4=bucket_empty,30,100 (base 30, third field 100). wiki revid 560010 (2011-02-27) line 37: {{StoreLine|Name=Bucket|Stock=30|Sell=2|Buy=0}} (Stock 30)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-bowl_empty"
-claim_hash = "9493053531"
-result = "ok"
-detail = "cache all.inv:88 stock5=bowl_empty,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 38: {{StoreLine|Name=Bowl|Stock=10|Sell=4|Buy=1}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-cake_tin"
-claim_hash = "ae85bde438"
-result = "ok"
-detail = "cache all.inv:89 stock6=cake_tin,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 39: {{StoreLine|Name=Cake tin|Stock=10|Sell=10|Buy=4}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-tinderbox"
-claim_hash = "d5e7c6b210"
-result = "ok"
-detail = "cache all.inv:90 stock7=tinderbox,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 33: {{StoreLine|Name=Tinderbox|Stock=10|Sell=1|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-chisel"
-claim_hash = "0bd2cb6280"
-result = "ok"
-detail = "cache all.inv:91 stock8=chisel,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 34: {{StoreLine|Name=Chisel|Stock=10|Sell=1|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-hammer"
-claim_hash = "c45f154a83"
-result = "ok"
-detail = "cache all.inv:92 stock9=hammer,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 35: {{StoreLine|Name=Hammer|Stock=10|Sell=1|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-newcomer_map"
-claim_hash = "a113144509"
-result = "ok"
-detail = "cache all.inv:93 stock10=newcomer_map,10,100 (base 10, third field 100). wiki revid 560010 (2011-02-27) line 36: {{StoreLine|Name=Newcomer map|Stock=10|Sell=2|Buy=0}} (Stock 10)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "stock-sos_security_book"
-claim_hash = "55d3302adc"
-result = "ok"
-detail = "cache inv:generalshop2 (content/647/scripts/_unpack/all.inv:94 in the worktree): 'stock11=sos_security_book,10,100', so slot 11, base stock 10, third field 100. Wiki Varrock General Store revid 560010 (2011-02-27): '{{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}' (Stock=10). Revid date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "wiki-identity"
-claim_hash = "04fd588bf3"
-result = "ok"
-detail = "Wiki Varrock General Store revid 560010 (2011-02-27, before build) infobox: line 2 name = Varrock General Store; line 6 members = No; line 7 location = [[Varrock]]; line 8 owner = [[Shopkeeper]]; line 9 general = Yes; line 10 special = Nothing. Every field in the claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
 fact = "generalshopkeeper2-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
@@ -158,5 +51,109 @@ fact = "generalassistant2-op3"
 claim_hash = "99bf2fb595"
 result = "ok"
 detail = "Cache npc:generalassistant2 (content/647/scripts/_unpack/all.npc:17332-17341) has op3=Trade. KB Controls - Shops (Wayback 2011-01-04, 20110104001321): 'players using a multiple button mouse can right-click and choose the 'Trade' option to go straight to the shop screen'. Wiki Shop revid 553252 (2011-04-18): merchants can be traded with 'directly by right-clicking and selecting the appropriate option from the context menu'. Both sources are dated before the 2011-05-23 build. Note: the handler [opnpc3,_shop_keeper] is not in the unpacked cache scripts (no match for shop_keeper outside all.npc), so the shop-opening step is not verified here; the claim itself is supported by the KB and wiki lines."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "personalised"
+claim_hash = "b10618d754"
+result = "ok"
+detail = "Wiki Shop rev 553252 (2011-04-18), line 7: 'Every store's stock is unique to each player. When a player buys or sells items to a shop, the quantity available to other players remains unchanged. This feature was changed as of an update on 2 September 2009.' Cache all.inv:75 [generalshop2] has scope=temp, consistent with per-player stock. Numbers checked: 2 September 2009 (found in wiki line 7)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-pot_empty"
+claim_hash = "2991e23ffa"
+result = "ok"
+detail = "Cache all.inv:84 stock1=pot_empty,30,100. Wiki Varrock General Store rev 560010 (2011-02-27), line 30: {{StoreLine|Name=Empty pot|Stock=30|Sell=1|Buy=0}}. Numbers checked: slot 1, base 30, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-jug_empty"
+claim_hash = "3bb0870743"
+result = "ok"
+detail = "Cache all.inv:85 stock2=jug_empty,10,100. Wiki rev 560010 (2011-02-27), line 31: {{StoreLine|Name=Jug|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 2, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-shears"
+claim_hash = "9ad08a95b7"
+result = "ok"
+detail = "Cache all.inv:86 stock3=shears,10,100. Wiki rev 560010 (2011-02-27), line 32: {{StoreLine|Name=Shears|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 3, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bucket_empty"
+claim_hash = "73002a6643"
+result = "ok"
+detail = "Cache all.inv:87 stock4=bucket_empty,30,100. Wiki rev 560010 (2011-02-27), line 37: {{StoreLine|Name=Bucket|Stock=30|Sell=2|Buy=0}}. Numbers checked: slot 4, base 30, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-bowl_empty"
+claim_hash = "9493053531"
+result = "ok"
+detail = "Cache all.inv:88 stock5=bowl_empty,10,100. Wiki rev 560010 (2011-02-27), line 38: {{StoreLine|Name=Bowl|Stock=10|Sell=4|Buy=1}}. Numbers checked: slot 5, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-cake_tin"
+claim_hash = "ae85bde438"
+result = "ok"
+detail = "Cache all.inv:89 stock6=cake_tin,10,100. Wiki rev 560010 (2011-02-27), line 39: {{StoreLine|Name=Cake tin|Stock=10|Sell=10|Buy=4}}. Numbers checked: slot 6, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-tinderbox"
+claim_hash = "d5e7c6b210"
+result = "ok"
+detail = "Cache all.inv:90 stock7=tinderbox,10,100. Wiki rev 560010 (2011-02-27), line 33: {{StoreLine|Name=Tinderbox|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 7, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-chisel"
+claim_hash = "0bd2cb6280"
+result = "ok"
+detail = "Cache all.inv:91 stock8=chisel,10,100. Wiki rev 560010 (2011-02-27), line 34: {{StoreLine|Name=Chisel|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 8, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-hammer"
+claim_hash = "c45f154a83"
+result = "ok"
+detail = "Cache all.inv:92 stock9=hammer,10,100. Wiki rev 560010 (2011-02-27), line 35: {{StoreLine|Name=Hammer|Stock=10|Sell=1|Buy=0}}. Numbers checked: slot 9, base 10, third field 100 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-newcomer_map"
+claim_hash = "a113144509"
+result = "ok"
+detail = "Cache inv:generalshop2 (content/647/scripts/_unpack/all.inv) has 'stock10=newcomer_map,10,100': slot 10, stock 10, third field 100. Wiki Varrock General Store revid 560010 (2011-02-27) line 36: '{{StoreLine|Name=Newcomer map|Stock=10|Sell=2|Buy=0}}', so base stock 10 matches. Numbers checked: slot 10, stock 10, third field 100 all match. Source date 2011-02-27 is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "stock-sos_security_book"
+claim_hash = "55d3302adc"
+result = "ok"
+detail = "Cache inv:generalshop2 (content/647/scripts/_unpack/all.inv) has 'stock11=sos_security_book,10,100': slot 11, stock 10, third field 100. Wiki Varrock General Store revid 560010 (2011-02-27) line 40: '{{StoreLine|Name=Security book|Stock=10|Sell=2|Buy=0}}', so base stock 10 matches. Numbers checked: slot 11, stock 10, third field 100 all match. Source date 2011-02-27 is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-identity"
+claim_hash = "04fd588bf3"
+result = "ok"
+detail = "Wiki Varrock General Store revid 560010 (2011-02-27) infobox: line 2 'name = Varrock General Store'; line 6 'members = No'; line 7 'location = [[Varrock]]'; line 8 'owner = [[Shopkeeper]]'; line 9 'general = Yes'; line 10 'special = Nothing'. All claim fields match. No numeric claims beyond the infobox values. Source date 2011-02-27 is before the 2011-05-23 build."
 checked = "2026-12-07"
 by = "haiku-5.5"
