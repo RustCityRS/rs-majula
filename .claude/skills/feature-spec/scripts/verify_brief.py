@@ -17,6 +17,7 @@ open a whole page; the brief's size goes to stderr and must stay well under 100k
 fact to <spec>.checks.toml (format at the end of the brief). It never edits the spec itself.
 """
 import hashlib
+import os
 import json
 import pathlib
 import re
@@ -194,7 +195,10 @@ def main():
     pool = sorted((f for f in entries if f.get("status") in order and wanted(f)), key=lambda f: order[f["status"]])
     if model == "sonnet":
         pool += [x for x in d.get("dialogue", []) if wanted(x)]
-    pick = [e for e in pool if (e["id"], claim_hash(e)) not in done][:n]
+    skip = set()  # twins of a fact checked elsewhere in this run (check_specs.py dedupe)
+    if os.environ.get("VERIFY_SKIP") and os.path.exists(os.environ["VERIFY_SKIP"]):
+        skip = {f for s, f in json.loads(open(os.environ["VERIFY_SKIP"]).read()) if pathlib.Path(s) == spec}
+    pick = [e for e in pool if (e["id"], claim_hash(e)) not in done and e["id"] not in skip][:n]
     out = []
     def print(line=""):  # collect, so the size can be reported
         out.append(line)
@@ -275,7 +279,7 @@ def main():
         print("\n(nothing left to check)")
     brief = "\n".join(out)
     sys.stdout.write(brief + "\n")
-    left = len([e for e in pool if (e["id"], claim_hash(e)) not in done])
+    left = len([e for e in pool if (e["id"], claim_hash(e)) not in done and e["id"] not in skip])
     sys.stderr.write(f"{len(pick)} entries for {model}, {left - len(pick)} more after these; "
                      f"brief ~{len(brief) // 4} tokens\n")
     return 0
