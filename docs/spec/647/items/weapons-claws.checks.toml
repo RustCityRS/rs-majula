@@ -252,14 +252,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_claws-bonus"
-claim_hash = "0aa0634814"
-result = "ok"
-detail = "Numbers in claim: 18, 23, -4, 24, 6, 12, 3. c.adamant_claws: all.obj [adamant_claws] lines 53737-53743 stabattack 18, slashattack 23, crushattack -4, strengthbonus 24, stabdefence 6, slashdefence 12, crushdefence 3. wb.adamant_claws: wiki Adamant claws revid 517681, 2011-03-25, Infobox Bonuses lines 27-38: astab +18, aslash +23, acrush -4, dstab +6, dslash +12, dcrush +3, str +24. All numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_claws-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -284,26 +276,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_claws-bonus"
-claim_hash = "431dcec5b9"
-result = "ok"
-detail = "cache obj:bronze_claws (all.obj lines 53498-53504): stabattack 3, slashattack 4, crushattack -4, stabdefence 1, slashdefence 2, crushdefence 1, strengthbonus 5. wiki 523491 (2011-04-05) Infobox Bonuses: astab +3, aslash +4, acrush -4, dstab +1, dslash +2, dcrush +1, str +5. All 7 numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "iron_claws-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "wiki 538197 (2011-04-14) Infobox |members = Yes; cache obj:iron_claws members=yes (all.obj line 53524)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "iron_claws-bonus"
-claim_hash = "b2ae245057"
-result = "ok"
-detail = "cache obj:iron_claws (all.obj lines 53538-53544): stabattack 4, slashattack 6, crushattack -4, stabdefence 2, slashdefence 3, crushdefence 1, strengthbonus 7. wiki 538197 (2011-04-14) Infobox Bonuses: astab +4, aslash +6, acrush -4, dstab +2, dslash +3, dcrush +1, str +7. All 7 numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -316,26 +292,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mithril_claws-bonus"
-claim_hash = "eb1ef0bf6c"
-result = "ok"
-detail = "cache obj:mithril_claws (all.obj lines 53688-53694): stabattack 11, slashattack 16, crushattack -4, stabdefence 4, slashdefence 8, crushdefence 2, strengthbonus 17. wiki 543534 (2011-04-15) Infobox Bonuses: astab +11, aslash +16, acrush -4, dstab +4, dslash +8, dcrush +2, str +17. All 7 numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rune_claws-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "wiki 550991 (2011-04-22) Infobox |members = Yes and text 'members only'; cache obj:rune_claws members=yes (all.obj line 53763)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_claws-bonus"
-claim_hash = "8b18117f45"
-result = "ok"
-detail = "cache obj:rune_claws (all.obj lines 53788-53794): stabattack 26, slashattack 38, crushattack -4, stabdefence 10, slashdefence 19, crushdefence 5, strengthbonus 39. wiki 550991 (2011-04-22) Infobox Bonuses: astab +26, aslash +38, acrush -4, dstab +10, dslash +19, dcrush +5, str +39. All 7 numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -347,10 +307,51 @@ detail = "wiki 555409 (2011-04-17) Infobox |members = Yes and text 'member's onl
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "adamant_claws-bonus"
+claim_hash = "0aa0634814"
+result = "ok"
+detail = "Numbers in claim: 18, 23, -4, 24, 6, 12, 3. Cache [adamant_claws] all.obj:53703-53743: stabattack 18, slashattack 23, crushattack -4, strengthbonus 24, stabdefence 6, slashdefence 12, crushdefence 3 (all match). Wiki revid 517681 (date 2011-03-25 per spec source table) Infobox Bonuses: astab +18, aslash +23, acrush -4, str +24, dstab +6, dslash +12, dcrush +3 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_claws-bonus"
+claim_hash = "431dcec5b9"
+result = "ok"
+detail = "Numbers in claim: 3, 4, -4, 5, 1, 2, 1. Cache [bronze_claws] all.obj:53465-53504: stabattack 3, slashattack 4, crushattack -4, stabdefence 1, slashdefence 2, crushdefence 1, strengthbonus 5 (all match). Wiki revid 523491 (date 2011-04-05 per spec source table) Infobox Bonuses: astab +3, aslash +4, acrush -4, dstab +1, dslash +2, dcrush +1, str +5 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_claws-bonus"
+claim_hash = "b2ae245057"
+result = "ok"
+detail = "Numbers in claim: 4, 6, -4, 7, 2, 3, 1. Cache [iron_claws] all.obj:53513-53544: stabattack 4, slashattack 6, crushattack -4, stabdefence 2, slashdefence 3, crushdefence 1, strengthbonus 7 (all match). Wiki revid 538197 (date 2011-04-14 per spec source table) Infobox Bonuses: astab +4, aslash +6, acrush -4, dstab +2, dslash +3, dcrush +1, str +7 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_claws-bonus"
+claim_hash = "eb1ef0bf6c"
+result = "ok"
+detail = "Numbers in claim: 11, 16, -4, 17, 4, 8, 2. Cache [mithril_claws] all.obj:53653-53694: stabattack 11, slashattack 16, crushattack -4, stabdefence 4, slashdefence 8, crushdefence 2, strengthbonus 17 (all match). Wiki revid 543534 (date 2011-04-15 per spec source table) Infobox Bonuses: astab +11, aslash +16, acrush -4, dstab +4, dslash +8, dcrush +2, str +17 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_claws-bonus"
+claim_hash = "8b18117f45"
+result = "ok"
+detail = "Numbers in claim: 26, 38, -4, 39, 10, 19, 5. Cache [rune_claws] all.obj:53788-53794: stabattack 26, slashattack 38, crushattack -4, stabdefence 10, slashdefence 19, crushdefence 5, strengthbonus 39 (all match). Wiki revid 550991 (date 2011-04-22 per spec source table) Infobox Bonuses: astab +26, aslash +38, acrush -4, dstab +10, dslash +19, dcrush +5, str +39 (all match)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "steel_claws-bonus"
 claim_hash = "8245beb993"
 result = "ok"
-detail = "wiki Steel claws revid 555409, Infobox Bonuses dated 2011-04-17 (before build 2011-05-23): slot 2h; astab +8, aslash +11, acrush -4, dstab +3, dslash +6, dcrush +2, str +12. All seven claimed values match exactly. Cache obj:steel_claws (content/647/scripts/_unpack/all.obj, line 53553 block) has no bonus fields; it only gives cost=175, param_749=attack, param_750=5, so it neither confirms nor contradicts the bonus values."
+detail = "Numbers in claim: 8, 11, -4, 12, 3, 6, 2. Cache [steel_claws] all.obj:53553-53594: stabattack 8, slashattack 11, crushattack -4, stabdefence 3, slashdefence 6, crushdefence 2, strengthbonus 12 (all match). Wiki revid 555409 (date 2011-04-17 per spec source table) Infobox Bonuses: astab +8, aslash +11, acrush -4, dstab +3, dslash +6, dcrush +2, str +12 (all match)."
 checked = "2026-12-07"
 by = "haiku-5.5"

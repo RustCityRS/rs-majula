@@ -6871,70 +6871,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "mm_banana_stew-examine"
-claim_hash = "9d6025cd2e"
-result = "ok"
-detail = "cache all.obj:69192 desc=It's a bowl full of mushy banana. wiki Banana stew revid 520510 (2011-03-26) line 16 |examine = It's a bowl full of mushy banana. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "chilli_potato-examine"
-claim_hash = "49eb7df2b0"
-result = "ok"
-detail = "cache all.obj:117184 desc=A baked potato with chilli con carne. wiki Chilli potato revid 525407 (2011-04-17) line 16 |examine = A baked potato with chilli con carne. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "100_jubbly_meat_cooked-examine"
-claim_hash = "8b79e83e8f"
-result = "ok"
-detail = "cache all.obj:125028 desc=Lovely Jubbly! wiki Cooked jubbly revid 526429 (2011-04-14) line 18 |examine = Lovely jubbly! Case differs only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "egg_and_tomato-examine"
-claim_hash = "13388a8b18"
-result = "ok"
-detail = "cache all.obj:117298 desc=A bowl of scrambled eggs and tomato. wiki Egg and tomato revid 530436 (2011-03-31) line 16 |examine = A bowl of scrambled eggs and tomato. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bowl_onion_fried-examine"
-claim_hash = "30d390423f"
-result = "ok"
-detail = "cache all.obj:117519 desc=A bowl of sliced, fried onions. wiki Fried onions revid 533381 (2011-04-14) line 17 |examine = A bowl of sliced, fried onions. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mantaray-examine"
-claim_hash = "37aaf60602"
-result = "ok"
-detail = "cache all.obj:5913 desc=Mmmm...this looks tasty! wiki Manta ray revid 542056 (2011-05-14) line 17 |examine = Mmmm...This looks tasty! Case differs only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mushroom_potato-examine"
-claim_hash = "e4a8f5613d"
-result = "ok"
-detail = "cache all.obj:117230 desc=A baked potato with mushroom and onions. wiki Mushroom potato revid 544545 (2011-05-14) line 14 |examine = A baked potato with mushroom and onions. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bowl_oniontomato-examine"
-claim_hash = "cd463c4f26"
-result = "ok"
-detail = "cache all.obj:33339 desc=A mixture of chopped onions and tomatoes in a bowl. wiki Onion & tomato revid 545981 (2011-03-25) line 16 |examine = A mixture of chopped onions and tomatoes in a bowl. Same words, punctuation only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "humble_pie-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6951,5 +6887,69 @@ fact = "humble_pie-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj:313303 and :313311 give humble_pie iop5=Destroy (iop1=Eat). Interface: interface.pack 94=confirm_destroy; confirm_destroy.if3 text 'Are you sure you want to destroy this object?' (line 32), 'Yes.' (line 45), 'No.' (line 60). Wiki Items revid 538431 (2011-04-17), Dropping and Destroying: 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: destroy 'does not appear on the game screen and cannot be recovered'. Both revids predate build 2011-05-23. The claim's 'no cited source links it to this item' is not a source claim and was not checked against the sources. drop.rs2 is ours, not a source. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_banana_stew-examine"
+claim_hash = "9d6025cd2e"
+result = "ok"
+detail = "Cache all.obj:69192 desc=It's a bowl full of mushy banana. Wiki Banana stew revid 520510 (2011-03-26) line 16 |examine = It's a bowl full of mushy banana. Same words; the wiki omits the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chilli_potato-examine"
+claim_hash = "49eb7df2b0"
+result = "ok"
+detail = "Cache all.obj:117184 desc=A baked potato with chilli con carne. Wiki Chilli potato revid 525407 (2011-04-17) line 16 |examine = A baked potato with chilli con carne. Same words; the wiki omits the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "100_jubbly_meat_cooked-examine"
+claim_hash = "8b79e83e8f"
+result = "ok"
+detail = "Cache all.obj:125028 desc=Lovely Jubbly! Wiki Cooked jubbly revid 526429 (2011-04-14) line 18 |examine = Lovely jubbly! Same words; only the capitalisation of 'Jubbly' differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "egg_and_tomato-examine"
+claim_hash = "13388a8b18"
+result = "ok"
+detail = "Cache all.obj:117298 desc=A bowl of scrambled eggs and tomato. Wiki Egg and tomato revid 530436 (2011-03-31) line 16 |examine = A bowl of scrambled eggs and tomato. Same words; the wiki omits the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bowl_onion_fried-examine"
+claim_hash = "30d390423f"
+result = "ok"
+detail = "Cache all.obj:117519 desc=A bowl of sliced, fried onions. Wiki Fried onions revid 533381 (2011-04-14) line 17 |examine = A bowl of sliced, fried onions. Same words; the wiki omits the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mantaray-examine"
+claim_hash = "37aaf60602"
+result = "ok"
+detail = "Cache all.obj:5913 desc=Mmmm...this looks tasty! Wiki Manta ray revid 542056 (2011-05-14) line 17 |examine = Mmmm...This looks tasty! Same words; only the capitalisation of 'This' differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mushroom_potato-examine"
+claim_hash = "e4a8f5613d"
+result = "ok"
+detail = "Cache all.obj:117230 desc=A baked potato with mushroom and onions. Wiki Mushroom potato revid 544545 (2011-05-14) line 14 |examine = A baked potato with mushroom and onions. Same words; the wiki omits the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bowl_oniontomato-examine"
+claim_hash = "cd463c4f26"
+result = "ok"
+detail = "Cache all.obj:33339 desc=A mixture of chopped onions and tomatoes in a bowl. Wiki Onion & tomato revid 545981 (2011-03-25) line 16 |examine = A mixture of chopped onions and tomatoes in a bowl. Same words; the wiki omits the final period."
 checked = "2026-12-07"
 by = "haiku-5.5"

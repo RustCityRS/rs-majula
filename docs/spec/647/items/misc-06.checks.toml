@@ -4988,14 +4988,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "shop_pack_sack_empty-examine"
-claim_hash = "90f7632f03"
-result = "ok"
-detail = "Cache all.obj:253406 desc=A pack of 50 noted empty sacks. Wiki Empty sack pack revid 530824 (2011-05-03) line 17 |examine = A pack of 50 noted empty sacks. Numbers: 50 in claim, 50 in cache and wiki."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hundred_dave_spice_empty-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6185,30 +6177,6 @@ detail = "w.myq3_agil_key_1 (wiki Door key, revid 528780, 2011-05-20, before bui
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "xbows_crossbow_bolts_runite_tipped_dragonstone_enchanted-examine"
-claim_hash = "a7340810c8"
-result = "ok"
-detail = "cache obj:xbows_crossbow_bolts_runite_tipped_dragonstone_enchanted (all.obj:151263) desc='Enchanted dragonstone-tipped runite crossbow bolts.'; wiki Dragon bolts (e) revid 529094 (2011-05-02) line 16 examine='Enchanted Dragonstone tipped Runite Crossbow Bolts.'; same words, differing only in case and hyphen/space punctuation."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "xbows_crossbow_bolts_mithril_tipped_emerald_enchanted-examine"
-claim_hash = "89deb22a16"
-result = "ok"
-detail = "cache obj:xbows_crossbow_bolts_mithril_tipped_emerald_enchanted (all.obj:151151) desc='Enchanted emerald-tipped mithril crossbow bolts.'; wiki Emerald bolts (e) revid 530744 (2011-05-02) line 16 examine='Enchanted Emerald tipped Mithril Crossbow Bolts.'; same words, differing only in case and hyphen/space punctuation."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "emrg_empty_inv-examine"
-claim_hash = "3ea64fd723"
-result = "ok"
-detail = "cache obj:emrg_empty_inv (all.obj:248339) desc='Proves to your friends that you aren't carrying anything.'; wiki Empty bag caller revid 530803 (2011-05-21) line 16 examine='Proves to your friends that you aren't carrying anything'; identical apart from the trailing full stop."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "easter10_pipe_dirty-opheld5"
@@ -7843,5 +7811,37 @@ fact = "atlum_ring_elite-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj:328352 [atlum_ring_elite] iop5=Destroy, so the item has a Destroy option. Wiki Drop revid 529528 (2011-02-16) Destroy section: destroy 'does not appear on the game screen and cannot be recovered'. Wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen ... that asks if the player is sure they want to destroy the item'. The 'usually' qualifies the general rule, not this item; no source names this ring. Cache interface.pack:3638 '94=confirm_destroy'; confirm_destroy.if3:32 'Are you sure you want to destroy this object?', :45 'Yes.', :60 'No.'. drop.rs2:47 opens confirm_destroy for destroy. Both wiki revids are before build 2011-05-23. Numbers: none in claim; revids 529528 and 538431 match the source headers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_runite_tipped_dragonstone_enchanted-examine"
+claim_hash = "a7340810c8"
+result = "ok"
+detail = "Cache all.obj line 151263 (obj:xbows_crossbow_bolts_runite_tipped_dragonstone_enchanted) desc = 'Enchanted dragonstone-tipped runite crossbow bolts.' Wiki revid 529094 (2011-05-02) line 16 examine = 'Enchanted Dragonstone tipped Runite Crossbow Bolts.' Same words; only case and hyphenation differ. No numbers in claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_mithril_tipped_emerald_enchanted-examine"
+claim_hash = "89deb22a16"
+result = "ok"
+detail = "Cache all.obj line 151151 (obj:xbows_crossbow_bolts_mithril_tipped_emerald_enchanted) desc = 'Enchanted emerald-tipped mithril crossbow bolts.' Wiki revid 530744 (2011-05-02) line 16 examine = 'Enchanted Emerald tipped Mithril Crossbow Bolts.' Same words; only case and hyphenation differ. No numbers in claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "emrg_empty_inv-examine"
+claim_hash = "3ea64fd723"
+result = "ok"
+detail = "Cache all.obj line 248339 (obj:emrg_empty_inv) desc = 'Proves to your friends that you aren't carrying anything.' Wiki revid 530803 (2011-05-21) line 16 examine = 'Proves to your friends that you aren't carrying anything' (no final period). Same words; only the final period differs. No numbers in claim. Wiki date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_sack_empty-examine"
+claim_hash = "90f7632f03"
+result = "ok"
+detail = "Cache all.obj line 253406 (obj:shop_pack_sack_empty) desc = 'A pack of 50 noted empty sacks.' Wiki revid 530824 (2011-05-03) line 17 examine = 'A pack of 50 noted empty sacks.' Identical. Number in claim: 50, found in cache desc and wiki examine (and cost=50 in cache). Wiki date is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

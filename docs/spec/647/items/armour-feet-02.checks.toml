@@ -904,54 +904,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "hw06_spooky_boots-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:hw06_spooky_boots (all.obj:164021-164040) has no bonus params. Wiki Skeleton boots revid 553660 (2011-05-21), Infobox Bonuses lines 23-40: all astab/aslash/acrush/amagic/arange/dstab/dslash/dcrush/dmagic/drange/dsummon = 0 (absorb 0%, str/rangestr/prayer/magicdamage = 0)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "slave_boots-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:slave_boots (all.obj:32904-32923) has no bonus params. Wiki Slave boots revid 553865 (2011-05-22), Infobox Bonuses lines 23-40: all attack, defence, absorb, str, rangestr, prayer and magicdamage fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tbw_villager_sandals_blue-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:tbw_villager_sandals_blue (all.obj:106315-106337) has no bonus params. Wiki Villager sandals revid 560341 (2011-05-22), Infobox Bonuses lines 30-49: all attack, defence, absorb, str, rangestr, prayer and magicdamage fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl3_feet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:mob_reward_lvl3_feet (all.obj:247903-247929) has no bonus params. Wiki War-chief boots revid 560690 (2011-05-21), Infobox Bonuses lines 25-44: all attack, defence, absorb, str, rangestr, prayer and magicdamage fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "boots_wizard-bonus"
-claim_hash = "1bba71b4be"
-result = "ok"
-detail = "Cache obj:boots_wizard (all.obj:43651-43652) param=magicattack,4 and param=magicdefence,4. Wiki Wizard boots revid 561745 (2011-03-18), Infobox Bonuses lines 25-42: amagic = +4, dmagic = +4, all other bonus fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "macro_digger_boots-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:macro_digger_boots (all.obj:125481-125498) has no bonus params. Wiki Zombie boots revid 563019 (2011-05-14), Infobox Bonuses lines 23-40: all bonus fields = 0. The wiki infobox lists slot=body, which does not bear on the bonus claim; the article text says 'They offer no stat bonuses.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "crcs_renfair_male_shoes1-opheld2"
 claim_hash = "0af22fe5b3"
 result = "ok"
@@ -2048,14 +2000,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "dagganoth_mage_feet-examine"
-claim_hash = "b7642e35c2"
-result = "ok"
-detail = "cache obj:dagganoth_mage_feet line 103043: desc='Some finely crafted Fremennik boots, made from the bones of a wallasalki.' Wiki Skeletal boots revid 553618 (2011-04-30 per the spec header; the dump file itself carries no date) line 18: |examine = 'Some finely crafted Fremennik boots, made from the bones of a Wallasalki.' Same words; the only difference is the capital W, which is case, as the claim says. No numbers in the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "crcs_renfair_female_shoes1-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -2220,14 +2164,6 @@ fact = "mob_reward_lvl1_feet-opheld2"
 claim_hash = "0af22fe5b3"
 result = "ok"
 detail = "KB Controls - Inventory (wayback 2010-01-24, page text): 'If the item can be worn it will then move to your equipment screen.' Wiki Worn Equipment (revid 562130, 2011-05-21, before build 2011-05-23): 'When equipping a two-handed item, both your weapon and shield slot items, if any, will be removed.' Both sources support the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl1_feet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb revid 552953 (2011-05-17) Infobox Bonuses: all fields 0. c obj:mob_reward_lvl1_feet (all.obj:247557-247582): no bonus params."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -2453,5 +2389,69 @@ fact = "rand_leather_boots_6_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj:266728 [rand_leather_boots_6_b] has iop5=Destroy (name Spinoleather boots (b)). Wiki Drop revid 529528 (2011-02-16) line 22: destroy 'does not appear on the game screen and cannot be recovered'. Wiki Items revid 538431 (2011-04-17) line 23: Destroy option has 'usually a warning screen ... that asks if the player is sure they want to destroy the item'. Cache interface confirm_destroy (interfaces/confirm_destroy.if3): line 32 text 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'. drop.rs2 opens confirm_destroy. Source dates are before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl1_feet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [mob_reward_lvl1_feet] line 247557: no bonus params (only param_821=37100, param_1397=1). wiki Serjeant boots revid 552953, Infobox Bonuses 2011-05-17: every bonus field (astab..dsummon, absorb*, str, rangestr, prayer, magicdamage) = 0. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dagganoth_mage_feet-examine"
+claim_hash = "b7642e35c2"
+result = "ok"
+detail = "cache all.obj [dagganoth_mage_feet] line 103105: desc='Some finely crafted Fremennik boots, made from the bones of a wallasalki.' wiki Skeletal boots revid 553618, 2011-04-30, line 18: examine='Some finely crafted Fremennik boots, made from the bones of a Wallasalki.' Same words, only the case of 'Wallasalki' differs. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spooky_boots-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [hw06_spooky_boots] line 164021: no bonus params (only param_1397=1, param_0=equip_feet). wiki Skeleton boots revid 553660, Infobox Bonuses 2011-05-21, lines 20-41: every bonus field = 0. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slave_boots-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [slave_boots] line 32904: no bonus params (only param_1397=1). wiki Slave boots revid 553865, Infobox Bonuses 2011-05-22, lines 20-41: every bonus field = 0. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tbw_villager_sandals_blue-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [tbw_villager_sandals_blue] line 106315: no bonus params. wiki Villager sandals revid 560341, Infobox Bonuses 2011-05-22, lines 28-50: every bonus field = 0; the infobox covers the page's Varieties table, which includes the blue set. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl3_feet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [mob_reward_lvl3_feet] line 247903: no bonus params (only param_821=106000, param_1397=1). wiki War-chief boots revid 560690, Infobox Bonuses 2011-05-21, lines 24-45: every bonus field = 0. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "boots_wizard-bonus"
+claim_hash = "1bba71b4be"
+result = "ok"
+detail = "cache all.obj [boots_wizard] lines 43651-43652: param=magicattack,4 and param=magicdefence,4. wiki Wizard boots revid 561745, Infobox Bonuses 2011-03-18, lines 23-45: amagic=+4, dmagic=+4, all other bonus fields = 0. Numbers in claim: 4, 4; both match the cache and the wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "macro_digger_boots-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [macro_digger_boots] line 125481: no bonus params. wiki Zombie boots revid 563019, Infobox Bonuses 2011-05-14, lines 21-42: every bonus field = 0. The infobox slot field says 'body', but the claim does not mention slot and the cache says wearpos=feet. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

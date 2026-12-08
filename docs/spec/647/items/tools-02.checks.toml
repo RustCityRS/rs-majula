@@ -5923,14 +5923,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "shop_pack_vial_water-examine"
-claim_hash = "8e63c36920"
-result = "ok"
-detail = "cache obj:shop_pack_vial_water (all.obj line 253334) desc = 'A pack of 50 noted vials of water.'; wiki Vial of water pack revid 560303 (2011-05-02) line 16 |examine = A pack of 50 noted vials of water. Number 50 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "easter10_glazevial_yellow-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5951,14 +5943,6 @@ fact = "shop_pack_vial_empty-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache obj:shop_pack_vial_empty (all.obj line 253303) members=yes; wiki Vial pack revid 560305 (2011-05-02) line 6 |members = Yes"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "shop_pack_vial_empty-examine"
-claim_hash = "fa0c50f55f"
-result = "ok"
-detail = "cache obj:shop_pack_vial_empty (all.obj line 253316) desc = 'A pack of 50 noted vials.'; wiki Vial pack revid 560305 (2011-05-02) line 16 |examine = A pack of 50 noted vials. Number 50 matches in both."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6252,46 +6236,6 @@ detail = "Claim: examine text 'It's full of water.' Cache all.obj [jug_water] li
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "bullseye_lantern_lens-examine"
-claim_hash = "da8556bbe1"
-result = "ok"
-detail = "cache obj:bullseye_lantern_lens (content/647/scripts/_unpack/all.obj line 77425): desc=A roughly circular disc of glass. Wiki Lantern lens revid 540250 (2011-04-15) line 18: |examine = A roughly circular disc of glass (no trailing period). Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "glomem_throwing_axe-examine"
-claim_hash = "946627859c"
-result = "ok"
-detail = "cache obj:glomem_throwing_axe (all.obj line 242515): desc=It has 'N.S.' etched into the runite. Wiki Nial's throwing axe revid 545091 (2011-05-19) line 15: It has 'N.S' etched into the runite. (no period after S). Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rag_pot_vinegar-examine"
-claim_hash = "3a792ea2e0"
-result = "ok"
-detail = "cache obj:rag_pot_vinegar (all.obj line 128869): desc=Well, this pot is certainly full of vinegar, and no mistake. Wiki Pot of vinegar revid 547846 (2010-12-12) line 15: no comma after 'vinegar'. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "viking_map_to_hunting_grounds-examine"
-claim_hash = "578b3eb5e5"
-result = "ok"
-detail = "cache obj:viking_map_to_hunting_grounds (all.obj line 64231): desc=Could probably be a bit clearer! Wiki Tracking map revid 558857 (2011-05-19) line 15: Could probably be a bit clearer? (question mark). Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rd_dihydrogen_monoxide-examine"
-claim_hash = "156ca0bca6"
-result = "ok"
-detail = "cache obj:rd_dihydrogen_monoxide (all.obj line 94433): desc=A vial of something labelled 'Dihydrogen Monoxide'. Wiki Vial of liquid revid 560296 (2011-03-08) line 16: no quote marks around Dihydrogen Monoxide. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "barbassault_vial_04_empty-opheld5"
@@ -7227,10 +7171,67 @@ detail = "Cache content/647/scripts/_unpack/all.obj:148068 gives [lunar_moonclan
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "bullseye_lantern_lens-examine"
+claim_hash = "da8556bbe1"
+result = "ok"
+detail = "cache obj:bullseye_lantern_lens all.obj line 77425: desc=A roughly circular disc of glass. Wiki Lantern lens revid 540250 (2011-04-15) line 18: |examine = A roughly circular disc of glass. Same words; only the final period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "glomem_throwing_axe-examine"
+claim_hash = "946627859c"
+result = "ok"
+detail = "cache obj:glomem_throwing_axe all.obj line 242515: desc=It has 'N.S.' etched into the runite. Wiki Nial's throwing axe revid 545091 (2011-05-19) line 15: |examine = It has 'N.S' etched into the runite. Same words; the period after S and the quote placement differ, which is punctuation only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rag_pot_vinegar-examine"
+claim_hash = "3a792ea2e0"
+result = "ok"
+detail = "cache obj:rag_pot_vinegar all.obj line 128868: desc=Well, this pot is certainly full of vinegar, and no mistake. Wiki Pot of vinegar revid 547846 (2010-12-12) line 15: |examine = Well, this pot is certainly full of vinegar and no mistake. Same words; only the comma after vinegar differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "mom2_looting_lantern-examine"
 claim_hash = "a42a4c1813"
+result = "wrong"
+detail = "cache obj:mom2_looting_lantern all.obj line 244268: desc=AMCE indestructible light source - not for underwater use. Wiki Sub-optimal lantern revid 556018 (2011-05-02) line 15: |examine = AMCE indestructible lightsource - not for underwater use, and line 20 (Study text) also reads 'AMCE indestructible lightsource - not for underwater use'. The wiki joins 'light source' into 'lightsource', a word-boundary difference that is not case or punctuation, so the wiki does not say exactly the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_map_to_hunting_grounds-examine"
+claim_hash = "578b3eb5e5"
 result = "ok"
-detail = "Cache: content/647/scripts/_unpack/all.obj line 244268, inside the [mom2_looting_lantern] block (header at line 244254): desc=AMCE indestructible light source - not for underwater use. Exact match to the claim. Wiki: Sub-optimal lantern revid 556018, 2011-05-02 (before build 2011-05-23), line 15 |examine = AMCE indestructible lightsource - not for underwater use and line 20 label 'AMCE indestructible lightsource - not for underwater use'. Same letters; the wiki joins 'light source' as 'lightsource' and omits the trailing period, which is the wiki word-split/punctuation difference noted in the task. No numbers in the claim."
+detail = "cache obj:viking_map_to_hunting_grounds all.obj line 64231: desc=Could probably be a bit clearer! Wiki Tracking map revid 558857 (2011-05-19) line 15: |examine = Could probably be a bit clearer? Same words; only the final mark differs (! vs ?)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rd_dihydrogen_monoxide-examine"
+claim_hash = "156ca0bca6"
+result = "ok"
+detail = "cache obj:rd_dihydrogen_monoxide all.obj line 94433: desc=A vial of something labelled 'Dihydrogen Monoxide'. Wiki Vial of liquid revid 560296 (2011-03-08) line 16: |examine = A vial of something labelled Dihydrogen Monoxide. Same words; only the quote marks differ, which is punctuation."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_vial_water-examine"
+claim_hash = "8e63c36920"
+result = "ok"
+detail = "cache obj:shop_pack_vial_water all.obj line 253334: desc=A pack of 50 noted vials of water. Wiki Vial of water pack revid 560303 (2011-05-02) line 16: |examine = A pack of 50 noted vials of water. Numbers: 50 in claim, 50 in source, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_vial_empty-examine"
+claim_hash = "fa0c50f55f"
+result = "ok"
+detail = "cache obj:shop_pack_vial_empty all.obj line 253316: desc=A pack of 50 noted vials. Wiki Vial pack revid 560305 (2011-05-02) line 16: |examine = A pack of 50 noted vials. Numbers: 50 in claim, 50 in source, match."
 checked = "2026-12-07"
 by = "haiku-5.5"

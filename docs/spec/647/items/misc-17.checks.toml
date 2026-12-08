@@ -2127,14 +2127,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "ntk_seal_stone-examine"
-claim_hash = "7a19b27467"
-result = "ok"
-detail = "wiki Stone seal revid 555687 (2011-04-17) line 17 |examine = Simon Templeton at the Agility Pyramid will give me 150 coins for this.; cache all.obj:147513 desc= same text; numbers: 150 found in both (wiki line 17, cache 147513)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "nom_stone_slab-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4960,14 +4952,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "steel_dart_tip-examine"
-claim_hash = "be51fb9f88"
-result = "ok"
-detail = "cache obj.txt line 12970 (all.obj, [steel_dart_tip]): desc=A deadly-looking dart tip made of steel - needs feathers for flight. Matches the claim exactly. Wiki Steel dart tip revid 555426 (2011-04-13, before build 2011-05-23) line 16 writes A deadly looking dart tip made of steel - needs feathers for flight.; same words, punctuation differs only. No numbers in the examine text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ikov_staffofarmardyl-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6377,22 +6361,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rand_bc_arm-examine"
-claim_hash = "4a25b9c757"
-result = "ok"
-detail = "Cache obj:rand_bc_arm desc (all.obj:292405) is \"A complete replacement part for the construct.\". Wiki Spare construct arm revid 554544, 2011-05-02, line 18: \"A complete replacement part for the construct\". Same words; the only difference is the trailing period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rand_bc_arm_unfinished-examine"
-claim_hash = "20f30880c8"
-result = "ok"
-detail = "Cache obj:rand_bc_arm_unfinished desc (all.obj:292365) is \"I need to imbue this with rune energy to complete it.\". Wiki Spare construct arm (u) revid 554545, 2011-05-02, line 18: \"I need to imbue this with rune energy to complete it\". Same words; the only difference is the trailing period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_bc_leg-take"
 claim_hash = "96c494a3d0"
 result = "ok"
@@ -7285,14 +7253,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "lore_pest_spinner_token-examine"
-claim_hash = "0d08336801"
-result = "ok"
-detail = "Cache obj:lore_pest_spinner_token desc (all.obj:200788) is \"A charm needed to summon a void spinner.\". Wiki Spinner charm revid 554754, 2011-04-17, line 18: \"A charm needed to summon a Void Spinner.\". Same words; only letter case differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rock_sample2-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7924,5 +7884,45 @@ fact = "ikov_staffofarmardyl-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:ikov_staffofarmardyl (all.obj, [ikov_staffofarmardyl] block) has iop5=Destroy. Wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen ... that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: destroy 'does not appear on the game screen and cannot be recovered'; 'he or she will always get a warning message, with very few exceptions'. Cache interface:confirm_destroy (content/647/interfaces/confirm_destroy.if3) has 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. Claim has no numeric values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_bc_arm-examine"
+claim_hash = "4a25b9c757"
+result = "ok"
+detail = "Cache all.obj [rand_bc_arm] line 292405: desc=A complete replacement part for the construct. Wiki Spare construct arm revid 554544 (2011-05-02) line 18: examine = A complete replacement part for the construct. Same words; only the final period differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rand_bc_arm_unfinished-examine"
+claim_hash = "20f30880c8"
+result = "ok"
+detail = "Cache all.obj [rand_bc_arm_unfinished] line 292365: desc=I need to imbue this with rune energy to complete it. Wiki Spare construct arm (u) revid 554545 (2011-05-02) line 18: examine = I need to imbue this with rune energy to complete it. Same words; only the final period differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lore_pest_spinner_token-examine"
+claim_hash = "0d08336801"
+result = "ok"
+detail = "Cache all.obj [lore_pest_spinner_token] line 200788: desc=A charm needed to summon a void spinner. Wiki Spinner charm revid 554754 (2011-04-17) line 18: |examine = A charm needed to summon a Void Spinner. Differs only in case (void/Void, spinner/Spinner), which the claim allows. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_dart_tip-examine"
+claim_hash = "be51fb9f88"
+result = "ok"
+detail = "Cache all.obj [steel_dart_tip] line 12970: desc=A deadly-looking dart tip made of steel - needs feathers for flight. Wiki Steel dart tip revid 555426 (2011-04-13) line 16: |examine = A deadly looking dart tip made of steel - needs feathers for flight. Only the hyphen in 'deadly-looking' differs, which is punctuation. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ntk_seal_stone-examine"
+claim_hash = "7a19b27467"
+result = "ok"
+detail = "Cache all.obj [ntk_seal_stone] line 147513: desc=Simon Templeton at the Agility Pyramid will give me 150 coins for this. Wiki Stone seal revid 555687 (2011-04-17) line 17: |examine = Simon Templeton at the Agility Pyramid will give me 150 coins for this. Identical. Number 150 in claim matches 150 in both sources."
 checked = "2026-12-07"
 by = "haiku-5.5"

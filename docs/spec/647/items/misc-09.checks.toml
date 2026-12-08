@@ -4127,14 +4127,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "ntk_ivory_comb-examine"
-claim_hash = "41692c10ac"
-result = "ok"
-detail = "Cache obj:ntk_ivory_comb (all.obj:147321) desc=\"Simon Templeton at the Agility Pyramid will give me 50 coins for this.\". Wiki Ivory comb revid 538489, 2011-05-09, line 17: identical text. Numbers in claim: 50; cache has 50, wiki has 50."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rocko_izzy_mark-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5985,14 +5977,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "insect_repellent-examine"
-claim_hash = "42f05caf56"
-result = "ok"
-detail = "cache obj:insect_repellent line 414 desc=Drives away all known 6 legged creatures.; wiki Insect repellent revid 538004 (2011-04-18) line 15 |examine = Drives away all known 6 legged creatures."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mcannonbook-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6224,38 +6208,6 @@ detail = "Cache all.obj:342846-342862 [artisan_sword_4_iron] has no members=yes 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "xbows_crossbow_bolts_blurite_tipped_jade_enchanted-examine"
-claim_hash = "4b6de4ad96"
-result = "ok"
-detail = "cache obj:xbows_crossbow_bolts_blurite_tipped_jade_enchanted desc='Enchanted jade-tipped blurite crossbow bolts.'; wiki Jade bolts (e) revid 538544 (2011-05-02) line 15 examine='Enchanted Jade tipped Blurite Crossbow Bolts.'. Same words; hyphens vs spaces and case differ only. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "poh_unframed_painting_karamja-examine"
-claim_hash = "f90dbd7961"
-result = "ok"
-detail = "cache obj:poh_unframed_painting_karamja desc='The tropical coast of Karamja.'; wiki Karamja painting revid 539200 (2011-05-20) line 17 examine='The tropical coast of karamja.'. Differs only in case of 'Karamja'. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bowl_oniontomugthanki-examine"
-claim_hash = "0393351c50"
-result = "ok"
-detail = "cache obj:bowl_oniontomugthanki desc='A mixture of chopped tomatoes, onions and ugthanki meat in a bowl.'; wiki Kebab mix revid 539472 (2011-04-17) line 16 examine='A mixture of chopped tomatoes, onions and ugthanki meat in a bowl'. Wiki omits the final period only. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "handsand2_arm1-examine"
-claim_hash = "baf31a79a6"
-result = "ok"
-detail = "cache obj:handsand2_arm1 desc='A wizard's severed arm. You can tell by the robes.'; wiki Left arm revid 540490 (2011-05-19) line 18 examine=(wrapped in double quotes) A wizard's severed arm. You can tell by the robes. Difference is the enclosing quote marks only. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "urns_prayer3_started-opheld5"
@@ -7987,5 +7939,53 @@ fact = "ii_jar_generator-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:ii_jar_generator (content/647/scripts/_unpack/all.obj:186480) has iop5=Destroy (line 186492). Wiki Items revid 538431 (2011-04-17) line 23: 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16) line 22: 'it does not appear on the game screen and cannot be recovered'. Cache interface:confirm_destroy (content/647/interfaces/confirm_destroy.if3, interface 94) has destroy_title 'Are you sure you want to destroy this object?', destroy_yes 'Yes.', destroy_no 'No.'. No obj block references confirm_destroy; drop.rs2 lines 44-51 open it. Numbers: none in the claim beyond the 647 label. Note: the Items page says the warning is 'usually' shown, while the Drop page says 'always ... with very few exceptions'. The revid dates come from the source list; the dumps carry no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "insect_repellent-examine"
+claim_hash = "42f05caf56"
+result = "ok"
+detail = "c.insect_repellent: obj:insect_repellent, all.obj:414 'desc=Drives away all known 6 legged creatures.' (exact). w.insect_repellent: wiki Insect repellent revid 538004, 2011-04-18, line 15 '|examine = Drives away all known 6 legged creatures.' (exact). Numbers: 6 in claim, 6 in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ntk_ivory_comb-examine"
+claim_hash = "41692c10ac"
+result = "ok"
+detail = "c.ntk_ivory_comb: obj:ntk_ivory_comb, all.obj:147321 'desc=Simon Templeton at the Agility Pyramid will give me 50 coins for this.' (exact). w.ntk_ivory_comb: wiki Ivory comb revid 538489, 2011-05-09, line 17 identical; line 21 also says 'sold to Simon Templeton for 50 coins'. Numbers: 50 in claim, 50 in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_blurite_tipped_jade_enchanted-examine"
+claim_hash = "4b6de4ad96"
+result = "ok"
+detail = "c.xbows_crossbow_bolts_blurite_tipped_jade_enchanted: obj block at all.obj:150970, 'desc=Enchanted jade-tipped blurite crossbow bolts.' at line 151004 (exact). w: wiki Jade bolts (e) revid 538544, 2011-05-02, line 15 'Enchanted Jade tipped Blurite Crossbow Bolts.' Same words; differs only in capitalisation and hyphen-vs-space. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "poh_unframed_painting_karamja-examine"
+claim_hash = "f90dbd7961"
+result = "ok"
+detail = "c.poh_unframed_painting_karamja: obj:poh_unframed_painting_karamja, all.obj:131657 'desc=The tropical coast of Karamja.' (exact). w.poh_unframed_painting_karamja: wiki Karamja painting revid 539200, 2011-05-20, line 17 'The tropical coast of karamja.' Same words; the only difference is a lowercase k in the wiki. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bowl_oniontomugthanki-examine"
+claim_hash = "0393351c50"
+result = "ok"
+detail = "c.bowl_oniontomugthanki: obj:bowl_oniontomugthanki, all.obj:33406 'desc=A mixture of chopped tomatoes, onions and ugthanki meat in a bowl.' (exact). w.bowl_oniontomugthanki: wiki Kebab mix revid 539472, 2011-04-17, line 16 identical except for the missing final period. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "handsand2_arm1-examine"
+claim_hash = "baf31a79a6"
+result = "ok"
+detail = "c.handsand2_arm1: obj:handsand2_arm1, all.obj:194373 'desc=A wizard's severed arm. You can tell by the robes.' (exact). w.handsand2_arm1: wiki Left arm revid 540490, 2011-05-19, line 18 '|examine = \"A wizard's severed arm. You can tell by the robes.\"' with wikitext quote marks around the text; the words match. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

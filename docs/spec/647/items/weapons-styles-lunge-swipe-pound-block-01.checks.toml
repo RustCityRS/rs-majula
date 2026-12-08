@@ -4995,14 +4995,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "brew_flag_3-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Bronze fist flag revid 523530 (2011-05-22): Infobox Bonuses has every stat field at 0 (astab through magicdamage, absorb fields 0%, no aspeed field). Cache obj:brew_flag_3 (all.obj line 146434) carries no bonus fields. Claim has no numbers beyond the zero values."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_bronze_spear-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5171,14 +5163,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "brew_flag_1-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Cutthroat flag revid 527337 (2011-05-22) Infobox Bonuses (full text lines 28-49): slot=weapon; astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage all = 0; absorbmelee/absorbmagic/absorbranged = 0%. Cache all.obj:146390 [brew_flag_1] has no bonus fields. Numbers: all zero in source, matching claim 'none'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dragon_spear__p_5716-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5215,22 +5199,6 @@ fact = "redeem_runefestbanner-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "Cache all.obj:312092 [redeem_runefestbanner] has no members=yes line (members=yes is explicit on members items elsewhere in the cache, e.g. all.obj:97368). Wiki Flagstaff of festivities revid 532522 (dated 2011-04-13, before build) line 6 members = No. Note: revid 532522 is numerically higher than 529280 (2011-05-10) yet dated earlier; the stated date was used as instructed. Numbers: none in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "redeem_runefestbanner-examine"
-claim_hash = "4245346d3a"
-result = "ok"
-detail = "Cache all.obj:312092 [redeem_runefestbanner] desc=\"A flagstaff celebrating Runefest '10.\" exact match. Wiki Flagstaff of festivities revid 532522 (2011-04-13) line 15 examine identical. Numbers: '10 in claim matches '10 in cache desc and wiki examine."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "redeem_runefestbanner-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Flagstaff of festivities revid 532522 (Infobox Bonuses 2011-04-13), lines 56-78: every bonus field is 0 (astab..dsummon, absorb*%, str, rangestr, prayer, magicdamage). cache obj:redeem_runefestbanner (all.obj:312092-312116) has no bonus keys. Claim 'Bonuses: none' matches; no other numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5279,14 +5247,6 @@ fact = "barrows_guthan_weapon-examine"
 claim_hash = "ba0a0a5941"
 result = "ok"
 detail = "wiki Guthan's warspear revid 536054 (2011-05-13), line 16: '|examine = Guthan The Infested's Warspear.'. cache obj:barrows_guthan_weapon, all.obj:80326: desc=Guthan The Infested's Warspear. Claim text matches exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "barrows_guthan_weapon-bonus"
-claim_hash = "b30448fe3f"
-result = "ok"
-detail = "Claim numbers: stabattack 75, slashattack 75, crushattack 75, strengthbonus 75, stabdefence 7, slashdefence 7, crushdefence 7. cache obj:barrows_guthan_weapon (all.obj:80330-80336) has exactly these values. wiki Guthan's warspear revid 536054 (2011-05-13) Infobox Bonuses, lines 32-46: astab +75, aslash +75, acrush +75, str +75, dstab +7, dslash +7, dcrush +7. All numbers found in both sources."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5395,14 +5355,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_leafbladed_spear-bonus"
-claim_hash = "96a5819159"
-result = "ok"
-detail = "wiki Leaf-bladed spear revid 540409 (2011-05-14) Infobox Bonuses: astab +47, aslash +42, acrush +36, dstab +1, dslash +1, str +50. cache all.obj [slayer_leafbladed_spear]: stabattack,47 slashattack,42 crushattack,36 stabdefence,1 slashdefence,1 strengthbonus,50. Numbers 47, 42, 36, 50, 1, 1 all match in both sources."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brew_flag_4-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5415,14 +5367,6 @@ fact = "brew_flag_4-examine"
 claim_hash = "0d404c3b03"
 result = "ok"
 detail = "wiki Lucky shot flag revid 541201 (2011-05-22) |examine = The flag of The Lucky Shot.; cache all.obj [brew_flag_4] desc=The flag of The Lucky Shot. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brew_flag_4-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Lucky shot flag revid 541201 (2011-05-22) Infobox Bonuses: astab through prayer all 0. cache all.obj [brew_flag_4] has no bonus params. No numbers in claim beyond 'none'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5443,14 +5387,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "ii_magic_butterfly_net-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Magic butterfly net revid 541704 (2011-05-22) Infobox Bonuses: astab through prayer all 0. cache all.obj [ii_magic_butterfly_net] has no bonus params. No numbers in claim beyond 'none'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_spear_3-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5458,14 +5394,6 @@ detail = "wiki Marmaros spear revid 542401 (2011-05-09) |members = No. cache all
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "hunting_butterfly_net-bonus"
-claim_hash = "8d856855a6"
-result = "ok"
-detail = "Wiki Butterfly net revid 524095 (2011-04-18 per source label; the dump has no timestamp) Infobox Bonuses: astab..drange, dsummon, str, rangestr, prayer, magicdamage all 0, absorb* 0%, aspeed = 6. Line 22 says 'no bonuses other than greater speed'. Cache obj:hunting_butterfly_net (all.obj:165516) has no bonus params, so the claim rests on the wiki. Numbers: aspeed 6 in source, matches claim; bonus zeros match."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "rand_spear_7_b-opheld5"
@@ -5930,5 +5858,77 @@ fact = "rand_spear_3_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj [rand_spear_3_b] (all.obj:272814) has iop5=Destroy. Wiki Items revid 538431 (2011-04-17): 'asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: 'does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): 'Are you sure you want to destroy this object?' (line 32), 'Yes.' (line 45), 'No.' (line 60). Both wiki revids predate the 2011-05-23 build. Note: Items says the warning is 'usually' shown and Drop says 'always, with very few exceptions'; the claim's 'a warning is shown first' matches Drop."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_flag_3-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki revid 523530 (2011-05-22) Infobox Bonuses: astab..drange, dsummon, absorb*, str, rangestr, prayer, magicdamage all 0; cache obj:brew_flag_3 (all.obj 146434-146453) has no bonus params. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hunting_butterfly_net-bonus"
+claim_hash = "8d856855a6"
+result = "ok"
+detail = "wiki revid 524095 (2011-04-18) Infobox Bonuses: all stat fields 0 and aspeed = 6 (line 49); cache obj:hunting_butterfly_net (all.obj 165516-165541) has no bonus params. Numbers in claim: aspeed 6, matches wiki line 49."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_flag_1-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki revid 527337 (2011-05-22) Infobox Bonuses: all stat fields 0; cache obj:brew_flag_1 (all.obj 146390-146409) has no bonus params. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "redeem_runefestbanner-examine"
+claim_hash = "4245346d3a"
+result = "ok"
+detail = "cache obj:redeem_runefestbanner (all.obj 312092-312117) desc/examine: \"A flagstaff celebrating Runefest '10.\" (line 312114); wiki revid 532522 (2011-04-13) |examine = A flagstaff celebrating Runefest '10. (line 15). Numbers in claim: '10, matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "redeem_runefestbanner-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki revid 532522 (2011-04-13) Infobox Bonuses: all stat fields 0 (lines 56-78); cache obj:redeem_runefestbanner (all.obj 312092-312117) has no bonus params. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_guthan_weapon-bonus"
+claim_hash = "b30448fe3f"
+result = "ok"
+detail = "wiki revid 536054 (2011-05-13) Infobox Bonuses: astab +75, aslash +75, acrush +75, str +75, dstab +7, dslash +7, dcrush +7 (lines 32-39, 46). Cache obj:barrows_guthan_weapon (all.obj 80294-80336): stabattack 75, slashattack 75, crushattack 75, stabdefence 7, slashdefence 7 (80333-80334), crushdefence 7 (80335), strengthbonus 75 (80336). Numbers in claim: 75,75,75,75,7,7,7, all match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_leafbladed_spear-bonus"
+claim_hash = "96a5819159"
+result = "ok"
+detail = "wiki revid 540409 (2011-05-14) Infobox Bonuses: astab +47, aslash +42, acrush +36, dstab +1, dslash +1, str +50 (lines 31-45). Cache obj:slayer_leafbladed_spear (all.obj 71399-71431): stabattack 47, slashattack 42, crushattack 36, stabdefence 1, slashdefence 1, strengthbonus 50 (lines 71425-71430). Numbers in claim: 47,42,36,50,1,1, all match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_flag_4-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki revid 541201 (2011-05-22) Infobox Bonuses: all stat fields 0 (lines 26-47); cache obj:brew_flag_4 (all.obj 146456-146475) has no bonus params. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ii_magic_butterfly_net-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki revid 541704 (2011-05-22) Infobox Bonuses: all stat fields 0 (lines 30-51); cache obj:ii_magic_butterfly_net (all.obj 186759-186784) has no bonus params. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

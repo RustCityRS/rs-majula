@@ -1824,30 +1824,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "swept_hw08_warlock_cape-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:swept_hw08_warlock_cape (all.obj lines 233003-233018) has no bonus params. wiki revid 560714 (2011-05-16) Infobox Bonuses lines 31-53: astab through magicdamage all 0 (absorb 0%); line 21 says 'a cloak with no bonuses'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw09_web_cloak-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Web cloak revid 561047 (2011-05-05): Infobox Bonuses slot=cape with astab through magicdamage all = 0, and the text says it 'does not have any stats'. Cache obj:hw09_web_cloak (all.obj 253080-253099) has no bonus keys."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "swept_hw08_witch_cape-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Witch cloak revid 561668 (2010-12-22): Infobox Bonuses slot=cape with all attack, defence, absorb, str, rangestr, prayer and magicdamage = 0; line 19 says 'It has no bonuses'. Cache obj:swept_hw08_witch_cape (all.obj 232984-232999) has no bonus keys."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "wilderness_cape_10-opheld2"
 claim_hash = "0af22fe5b3"
 result = "ok"
@@ -3421,3 +3397,27 @@ detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (we
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "ammo:adamant_arrow-worn-1"
+
+[[checks]]
+fact = "swept_hw08_warlock_cape-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Wiki Warlock cloak revid 560714 (Infobox Bonuses, 2011-05-16, before build 2011-05-23): all bonus fields (astab through magicdamage, absorb*, str, rangestr, prayer) are 0, and the text says 'a cloak with no bonuses'. Cache all.obj:233003-233018 (obj swept_hw08_warlock_cape) has no bonus params, only wearpos=back. Claim has no numbers; the 0s match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw09_web_cloak-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Wiki Web cloak revid 561047 (Infobox Bonuses, 2011-05-05, before build 2011-05-23): all bonus fields are 0, and the text says 'It does not have any stats'. Cache all.obj:253080-253099 (obj hw09_web_cloak) has no stat params; its only param is param_1397,1, which is not a bonus field in the source shown. Claim has no numbers; the 0s match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "swept_hw08_witch_cape-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Wiki Witch cloak revid 561668 (Infobox Bonuses, 2010-12-22, before build 2011-05-23): all bonus fields are 0, and the text says 'It has no bonuses'. Cache all.obj:232984-233000 (obj swept_hw08_witch_cape) has no bonus params, only wearpos=back. Claim has no numbers; the 0s match."
+checked = "2026-12-07"
+by = "haiku-5.5"

@@ -5621,14 +5621,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "lotg_teleport_artifact-examine"
-claim_hash = "3360d87f48"
-result = "ok"
-detail = "wiki Plain of mud sphere revid 547422 (2011-04-24) line 17: |examine = Oldak's Marvellous Moving-Over-Distance Sphere; cache all.obj line 194527 (obj lotg_teleport_artifact) desc=Oldak's Marvellous Moving-Over-Distance Sphere. Same words; only the trailing period differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "icemt_plans-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7352,5 +7344,13 @@ fact = "trail_clue_hard_anagram007_puzzlebox-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj:216346 [trail_clue_hard_anagram007_puzzlebox] has iop5=Destroy (Destroy option confirmed). Wiki Items revid 538431 (2011-04-17, before build 2011-05-23): 'Some items ... have a Destroy option ... There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16, before build): Destroy section says the destroy function 'does not appear on the game screen and cannot be recovered'. Cache interface: content/647/interfaces/confirm_destroy.if3 has text 'Are you sure you want to destroy this object?', [destroy_yes] text 'Yes.', [destroy_no] text 'No.'; pack/interface.pack:3638 maps 94=confirm_destroy. No numbers in the claim beyond the revids/dates, all matched (529528, 538431, 2011-02-16, 2011-04-17)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotg_teleport_artifact-examine"
+claim_hash = "3360d87f48"
+result = "ok"
+detail = "Cache obj:lotg_teleport_artifact (content/647/scripts/_unpack/all.obj:194827) has desc=Oldak's Marvellous Moving-Over-Distance Sphere. The wiki Plain of mud sphere, revid 547422 (2011-04-24), line 17 has |examine = Oldak's Marvellous Moving-Over-Distance Sphere. Same words; the only difference is the trailing period. No numbers in the claim. Source date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -759,14 +759,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_dragon_vambraces-examine"
-claim_hash = "2e40041362"
-result = "ok"
-detail = "c: all.obj:42124 desc=Vambraces made from 100% real dragonhide. wb: wiki Black d'hide vambraces revid 521829 (2011-04-17) line 16 |examine = Vambraces made from 100% real dragonhide. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hvh_black_gauntlets-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -787,14 +779,6 @@ fact = "hunting_black_spiked_vambraces-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "c: all.obj:166729 members=yes in block hunting_black_spiked_vambraces (all.obj:166718). wb: wiki Black spiky vambraces revid 522115 (2011-04-14) line 6 |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hunting_black_spiked_vambraces-examine"
-claim_hash = "d9f2c19b3b"
-result = "ok"
-detail = "c: all.obj:166743 desc=Vambraces made from 100% real dragonhide. Now with added spikiness. wb: wiki Black spiky vambraces revid 522115 (2011-04-14) line 16 |examine = Vambraces made from 100% real dragonhide. Now with added spikiness. Exact match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -2579,246 +2563,6 @@ fact = "rand_gauntlets_3_b-opheld2"
 claim_hash = "0af22fe5b3"
 result = "ok"
 detail = "KB Controls - Inventory (wayback 2010-01-24, Equipped Inventory section): 'If the item can be worn it will then move to your equipment screen.' Wiki Worn Equipment revid 562130 (2011-05-21, before build 2011-05-23), 'Two-Handed Items' section: 'When equipping a two-handed item, both your weapon and shield slot items, if any, will be removed.' Both sources support the claim. The two-handed clause is a general rule; these gloves are not two-handed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_air_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:hvh_air_gloves (all.obj:212802-212830) has no bonus fields. Wiki revid 518390 (2011-04-02) Infobox Bonuses (lines 27-49) gives 0 for astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage, and 0% for the three absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "godwars2_zaros_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:godwars2_zaros_gloves (all.obj:336523-336540) has no bonus fields. Wiki revid 518855 (2011-04-01) Infobox Bonuses (lines 24-44) gives 0 for every stat field, 0% for magicdamage and the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_avantoe_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:hvh_avantoe_gloves (all.obj:212605-212636) has no bonus fields. Wiki revid 520178 (2011-03-26) Infobox Bonuses (lines 27-49) gives 0 for every stat field and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_bracelet_of_clay-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:jewl_bracelet_of_clay (all.obj:183766-183787) has no bonus fields. Wiki revid 523114 (2011-05-21) Infobox Bonuses (lines 28-48) gives 0 for every stat field, 0% for the absorb fields, and magicdamage = 0. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_agility-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_agility (all.obj:229180-229208) has no bonus fields. Wiki revid 523197 (2011-05-21) Infobox Bonuses (lines 22-42) gives 0 for every stat field and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_cooking-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_cooking (all.obj:229426-229454) has no bonus fields. Wiki revid 523198 (2011-05-21) Infobox Bonuses (lines 21-40) gives 0 for astab through prayer, and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_fishing-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_fishing (all.obj:229395-229423) has no bonus fields. Wiki revid 523200 (2011-05-22) Infobox Bonuses (lines 25-45) gives 0 for astab through prayer, and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_firemaking-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_firemaking (all.obj:229241-229268) has no bonus fields. Wiki revid 523201 (2011-05-21) Infobox Bonuses (lines 27-47) gives 0 for every stat field and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_hunter-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_hunter (all.obj:229302-229330) has no bonus fields. Wiki revid 523203 (2011-05-21) Infobox Bonuses (lines 27-47) gives 0 for astab through the stat fields, and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_magic-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:pvpw_skill_bonus_gloves_magic (all.obj:229118-229146) has no bonus fields. Wiki revid 523204 (2011-05-21) Infobox Bonuses (lines 25-45) gives 0 for astab through prayer, and 0% for the absorb fields. All zero, so 'none' matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_melee-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (melee) revid 523205, Infobox Bonuses 2011-05-21, slot = hands; astab through magicdamage, dsummon, str, rangestr, prayer all = 0; absorbmelee/absorbmagic/absorbranged = 0%. c: cache obj [pvpw_skill_bonus_gloves_melee] at all.obj:229066 has no bonus fields (only param_0 equip_hands); it does not state the bonuses itself."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_mining-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (mining) revid 523206, Infobox Bonuses 2011-05-21, slot = hands; all attack, defence, str, rangestr, prayer, magicdamage, dsummon = 0; absorb 0%. Text line 22: 'They provide no Attack or Defence bonuses whatsoever.' c: cache [pvpw_skill_bonus_gloves_mining] at all.obj:229271, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_prayer-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (prayer) revid 523207, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 30: 'They provide no Attack or Defence bonuses whatsoever.' c: cache [pvpw_skill_bonus_gloves_prayer] at all.obj:229149, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_ranged-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (ranged) revid 523208, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 23: 'They provide no Attack or Defence bonuses whatsoever.' c: cache [pvpw_skill_bonus_gloves_ranged] at all.obj:229087, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_smithing-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (smithing) revid 523209, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 26: 'They provide no Attack or defensive bonuses whatsoever.' c: cache [pvpw_skill_bonus_gloves_smithing] at all.obj:229364, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_thieving-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (thieving) revid 523210, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 23: 'They provide no Attack or Defence bonuses whatsoever.' c: cache [pvpw_skill_bonus_gloves_thieving] at all.obj:229333, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_skill_bonus_gloves_woodcutting-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Brawling gloves (wc) revid 523211, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 24: 'Like all brawling gloves, they provide no Attack or Defence bonuses.' c: cache [pvpw_skill_bonus_gloves_woodcutting] at all.obj:229211, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_cadantine_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Cadantine gloves revid 524254, Infobox Bonuses 2010-12-22, slot = hands; all stat fields = 0; absorb 0%. c: cache [hvh_cadantine_gloves] at all.obj:212673, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl2_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Commander gloves revid 526238, Infobox Bonuses 2011-05-21, slot = hands; astab through magicdamage, dsummon, str, rangestr, prayer all = 0; absorb 0%. c: cache [mob_reward_lvl2_gloves] at all.obj:247758, no bonus fields (param_821, param_1397 only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_diamond_bracelet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Diamond bracelet revid 528468, Infobox Bonuses 2011-05-21, slot = hands; all stat fields = 0; absorb 0%. Text line 24: 'It offers no combat bonuses when worn.' c: cache [jewl_diamond_bracelet] at all.obj:184017, no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_dragonstone_bracelet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Dragon bracelet revid 529102, Infobox Bonuses 2011-03-22; every stat field is 0 (astab..dsummon, str, rangestr, prayer, magicdamage), and the prose says 'It offers no combat bonuse[s]'. c: cache obj:jewl_dragonstone_bracelet (all.obj:184360) has no bonus params, only the wearpos/param_1397 fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_dragon_slayer_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Dragon slayer gloves revid 529276, Infobox Bonuses 2011-05-13; all stat fields 0. c: cache obj:hvh_dragon_slayer_gloves (all.obj:212770) has no bonus params. The 10% Attack boost in the wiki prose is a slayer-task effect, not an item bonus."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_earth_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Earth runecrafting gloves revid 530189, Infobox Bonuses 2011-02-06; all stat fields 0 (str 0, rangestr 0, magicdamage 0). c: cache obj:hvh_earth_gloves (all.obj:212856) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_emerald_bracelet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Emerald bracelet revid 530746, Infobox Bonuses 2011-03-26; all stat fields 0, and the prose says 'It offers no combat bonuses when worn.' c: cache obj:jewl_emerald_bracelet (all.obj:183795) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "firedup_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Flame gloves revid 532533, Infobox Bonuses 2011-04-01; all stat fields 0 (str 0, rangestr 0, magicdamage 0%). The wiki prose gives a Firemaking XP bonus, not a combat bonus. c: cache obj:firedup_gloves (all.obj:226752) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_gold_bracelet-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Gold bracelet revid 534751, Infobox Bonuses 2011-04-14; all stat fields 0, and the prose says 'It offers no combat bonuses when worn.' c: cache obj:jewl_gold_bracelet (all.obj:183695) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "jewl_bracelet_of_innoculation-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Inoculation brace revid 537997, Infobox Bonuses 2011-05-21; all stat fields 0. c: cache obj:jewl_bracelet_of_innoculation (all.obj:183960) has no bonus params (only param_528 and param_743 25)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_irit_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Irit gloves revid 538084, Infobox Bonuses 2011-05-20; all stat fields 0 (str 0, rangestr 0, magicdamage 0%). c: cache obj:hvh_irit_gloves (all.obj:212581) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_kwuarm_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Kwuarm gloves revid 540132, Infobox Bonuses 2011-05-21; all stat fields 0 (str 0, rangestr 0, magicdamage 0%). c: cache obj:hvh_kwuarm_gloves (all.obj:212639) has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl4_gloves-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Lord marshal gloves revid 541122, Infobox Bonuses 2011-05-01; all stat fields 0, and the prose says 'They have no stat bonuses.' The wiki's release field reads 2009, but the judged date is the revid date (2011-05-01), before the build. c: cache obj:mob_reward_lvl4_gloves (all.obj:248110) has no bonus params (only param_821 144100 and param_1397)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6451,3 +6195,259 @@ detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (we
 checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "ammo:adamant_arrow-worn-1"
+
+[[checks]]
+fact = "hvh_air_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Air runecrafting gloves revid 518390 (2011-04-02), Infobox Bonuses: astab..dsummon, str, rangestr, prayer, magicdamage all 0, absorb* 0%. c: all.obj:212802-212831 (hvh_air_gloves) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars2_zaros_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Ancient ceremonial gloves revid 518855 (2011-04-01), Infobox Bonuses: all stat fields 0, magicdamage 0%, absorb* 0%. c: all.obj:336523-336545 (godwars2_zaros_gloves) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_avantoe_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Avantoe gloves revid 520178 (2011-03-26), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:212605-212637 (hvh_avantoe_gloves) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_dragon_vambraces-examine"
+claim_hash = "2e40041362"
+result = "ok"
+detail = "c: all.obj:42124 desc=Vambraces made from 100% real dragonhide. w: wiki Black d'hide vambraces revid 521829 (2011-04-17), line 16 |examine = Vambraces made from 100% real dragonhide. Numbers: 100% in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hunting_black_spiked_vambraces-examine"
+claim_hash = "d9f2c19b3b"
+result = "ok"
+detail = "c: all.obj:166743 desc=Vambraces made from 100% real dragonhide. Now with added spikiness. w: wiki Black spiky vambraces revid 522115 (2011-04-14), line 16 |examine = Vambraces made from 100% real dragonhide. Now with added spikiness. Numbers: 100% in both, matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_bracelet_of_clay-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Bracelet of clay revid 523114 (2011-05-21), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:183766-183792 (jewl_bracelet_of_clay) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_agility-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (agility) revid 523197 (2011-05-21), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:229180-229210 (pvpw_skill_bonus_gloves_agility) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_cooking-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (cooking) revid 523198 (2011-05-21), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:229426-229456 (pvpw_skill_bonus_gloves_cooking) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_fishing-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (fishing) revid 523200 (2011-05-22), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:229395-229425 (pvpw_skill_bonus_gloves_fishing) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_firemaking-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (fm) revid 523201 (2011-05-21), Infobox Bonuses: all stat fields 0, absorb* 0%. c: all.obj:229241-229269 (pvpw_skill_bonus_gloves_firemaking) has no bonus fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_hunter-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (hunter), revid 523203, Infobox Bonuses dated 2011-05-21 (before build 2011-05-23): slot=hands; astab/aslash/acrush/amagic/arange, dstab/dslash/dcrush/dmagic/drange/dsummon, str, rangestr, prayer, magicdamage all 0; absorb 0%. Text line 24: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_hunter (all.obj ~line 229302) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_magic-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (magic), revid 523204, Infobox Bonuses dated 2011-05-21: all attack/defence/other bonus fields 0, absorb 0%. Text line 24: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_magic (all.obj ~line 229118) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_melee-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (melee), revid 523205, Infobox Bonuses dated 2011-05-21: all attack/defence/other bonus fields 0, absorb 0%. Page text (lines 18-20) describes XP bonuses only; no attack/defence bonus stated. c: cache obj:pvpw_skill_bonus_gloves_melee (all.obj line 229066) full block has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_mining-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (mining), revid 523206, Infobox Bonuses dated 2011-05-21: all bonus fields 0, absorb 0%. Text line 22: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_mining (all.obj ~line 229271) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_prayer-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (prayer), revid 523207, Infobox Bonuses dated 2011-05-21: all bonus fields 0 (prayer=0), absorb 0%. Text line 30: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_prayer (all.obj ~line 229149) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_ranged-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (ranged), revid 523208, Infobox Bonuses dated 2011-05-21: all bonus fields 0 (rangestr=0), absorb 0%. Text line 23: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_ranged (all.obj ~line 229087) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_smithing-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (smithing), revid 523209, Infobox Bonuses dated 2011-05-21: all bonus fields 0, absorb 0%. Text line 26: 'They provide no Attack or defensive bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_smithing has no bonus/stat fields in the lines shown. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_thieving-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (thieving), revid 523210, Infobox Bonuses dated 2011-05-21: all bonus fields 0, absorb 0%. Text line 23: 'They provide no Attack or Defence bonuses whatsoever.' c: cache obj:pvpw_skill_bonus_gloves_thieving has no bonus/stat fields in the lines shown. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_skill_bonus_gloves_woodcutting-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Brawling gloves (wc), revid 523211, Infobox Bonuses dated 2011-05-21: all bonus fields 0, absorb 0%. Text line 24: 'Like all brawling gloves, they provide no Attack or Defence bonuses.' c: cache obj:pvpw_skill_bonus_gloves_woodcutting (all.obj ~line 229211) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_cadantine_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Cadantine gloves, revid 524254, Infobox Bonuses dated 2010-12-22 (before build 2011-05-23): slot=hands; astab/aslash/acrush/amagic/arange, dstab/dslash/dcrush/dmagic/drange/dsummon, str, rangestr, prayer, magicdamage all 0; absorb 0%. c: cache obj:hvh_cadantine_gloves (all.obj line 212673) has no bonus/stat fields. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl2_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Commander gloves revid 526238 (2011-05-21): Infobox Bonuses slot=hands, every stat field 0 (astab..magicdamage), absorb 0%. Cache obj:mob_reward_lvl2_gloves (all.obj:247758) has no bonus params. Claim has no numbers beyond the zero fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_diamond_bracelet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Diamond bracelet revid 528468 (2011-05-21): Infobox Bonuses slot=hands, every stat field 0, absorb 0%. Prose: 'It offers no combat bonuses when worn'. Cache obj:jewl_diamond_bracelet (all.obj:184017) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_dragonstone_bracelet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Dragon bracelet revid 529102 (2011-03-22): Infobox Bonuses slot=hands, every stat field 0, absorb 0%. Prose: 'It offers no combat bonuses when worn'. Cache obj:jewl_dragonstone_bracelet (all.obj:184360) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_dragon_slayer_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Dragon slayer gloves revid 529276 (2011-05-13): Infobox Bonuses slot=hands, every stat field 0, absorb 0%. Caveat: prose says the gloves give a 10% Attack boost when slaying dragons from slayer masters and 15% more Slayer XP; these conditional effects are not in the Infobox fields the claim cites. Cache obj:hvh_dragon_slayer_gloves (all.obj:212770) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_earth_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Earth runecrafting gloves revid 530189 (2011-02-06): Infobox Bonuses slot=hands, every stat field 0, absorb 0%. Prose describes runecrafting XP, not combat bonuses. Cache obj:hvh_earth_gloves (all.obj:212856) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_emerald_bracelet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Emerald bracelet revid 530746 (2011-03-26): Infobox Bonuses slot=hands, every stat field 0, magicdamage 0%, absorb 0%. Prose: 'It offers no combat bonuses when worn'. Cache obj:jewl_emerald_bracelet (all.obj:183795) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "firedup_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Flame gloves revid 532533 (2011-04-01): Infobox Bonuses slot=hands, every stat field 0, magicdamage 0%, absorb 0%. Prose describes a 2% Firemaking XP bonus, not a combat bonus. Cache obj:firedup_gloves (all.obj:226752) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_gold_bracelet-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Gold bracelet revid 534751 (2011-04-14): Infobox Bonuses slot=hands, every stat field 0, magicdamage 0%, absorb 0%. Prose: 'It offers no combat bonuses when worn'. Cache obj:jewl_gold_bracelet (all.obj:183695) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "jewl_bracelet_of_innoculation-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Inoculation brace revid 537997 (2011-05-21): Infobox Bonuses slot=hands, every stat field 0, absorb 0%. Prose describes disease-damage protection, not a stat bonus. Cache obj:jewl_bracelet_of_innoculation (all.obj:183960) has only param_528 and param_743; no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_irit_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Irit gloves revid 538084 (2011-05-20): Infobox Bonuses slot=hands, every stat field 0, magicdamage 0%, absorb 0%. Prose describes herb-drop effects, not stat bonuses. Cache obj:hvh_irit_gloves (all.obj:212581) has no bonus params."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_kwuarm_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Kwuarm gloves, revid 540132, Infobox Bonuses 2011-05-21 (before build 2011-05-23). Infobox Bonuses has slot = hands and every stat field (astab through drange, dsummon, rangestr, magicdamage, absorb*, str, prayer) = 0. c: cache obj [hvh_kwuarm_gloves] (all.obj:212639-212670) has no bonus fields, wearpos=hands. Claim has no numeric values beyond the zero bonuses; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl4_gloves-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wb: wiki Lord marshal gloves, revid 541122, Infobox Bonuses 2011-05-01 (before build 2011-05-23). Infobox Bonuses has slot = hands and every stat field = 0; body text: 'They have no stat bonuses.' c: cache obj [mob_reward_lvl4_gloves] (all.obj:248110-248135) has no bonus fields, wearpos=hands. Claim has no numeric values beyond the zero bonuses; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"

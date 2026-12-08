@@ -977,26 +977,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_dart-bonus"
-claim_hash = "b997801c3a"
-result = "ok"
-detail = "Numbers in claim: 11, 10. c.adamant_dart (all.obj lines 12554-12555): rangeattack,11 and rangebonus,10. wb.adamant_dart (wiki Adamant dart, revid 517694, Infobox Bonuses, 2011-03-23, line 31 and 43): '| arange = +11' and '| rangestr= +10'. Both numbers match. The wiki field is labelled rangestr (ranged strength); the claim maps it to rangebonus by name."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_dart_p-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "c.adamant_dart_p (all.obj line 12795): members=yes. w.adamant_dart_p (wiki Adamant dart, revid 517694, 2011-03-23, line 5): '|members = Yes'. Both pre-date build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_dart_p-bonus"
-claim_hash = "b997801c3a"
-result = "ok"
-detail = "Numbers in claim: 11, 10. c.adamant_dart_p (all.obj lines 12824-12825): rangeattack,11 and rangebonus,10. wb.adamant_dart_p (wiki Adamant dart, revid 517694, Infobox Bonuses, 2011-03-23, lines 31 and 43): '| arange = +11' and '| rangestr= +10'. Both numbers match, with the same rangestr-to-rangebonus label mapping as adamant_dart-bonus."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1017,14 +1001,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_knife-bonus"
-claim_hash = "cef6b6d96b"
-result = "ok"
-detail = "Numbers in claim: 15, 14. c.adamant_knife (all.obj lines 14362-14363): rangeattack,15 and rangebonus,14. wb.adamant_knife (wiki Adamant knife, revid 517807, Infobox Bonuses, 2011-05-21, lines 30 and 41): '| arange = +15' and 'rangestr=+14'. Both numbers match, with the same rangestr-to-rangebonus label mapping."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_knife_p-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1037,14 +1013,6 @@ fact = "adamant_knife_p-examine"
 claim_hash = "26ce000615"
 result = "ok"
 detail = "Wiki Adamant knife revid 517807 (2011-05-21) line 14: |examine = A finely balanced throwing knife. Cache obj:adamant_knife_p desc line 14714 (all.obj): desc=A finely balanced throwing knife. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_knife_p-bonus"
-claim_hash = "cef6b6d96b"
-result = "ok"
-detail = "Cache obj:adamant_knife_p all.obj lines 14719-14720: rangeattack,15 and rangebonus,14. Wiki Adamant knife revid 517807 (2011-05-21) Infobox Bonuses: line 30 arange = +15, line 41 rangestr=+14 (rangebonus read as the rangestr field). Numbers in claim: 15, 14. Both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1065,14 +1033,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamnt_thrownaxe-bonus"
-claim_hash = "52df70b72e"
-result = "ok"
-detail = "Cache obj:adamnt_thrownaxe all.obj lines 12299-12300: rangeattack,17 and rangebonus,23. Wiki Adamant thrownaxe revid 517929 (2011-04-13) Infobox Bonuses: line 31 arange = +17, line 43 rangestr=+23 (rangebonus read as the rangestr field). Numbers in claim: 17, 23. Both match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_dart-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1085,14 +1045,6 @@ fact = "black_dart-examine"
 claim_hash = "ab511f58c7"
 result = "ok"
 detail = "Wiki Black dart revid 521844 (2011-04-14) line 16: |examine = A deadly throwing dart with a black tip. Cache obj:black_dart all.obj line 53399: desc=A deadly throwing dart with a black tip. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_dart-bonus"
-claim_hash = "8ea64a7a2b"
-result = "ok"
-detail = "Cache obj:black_dart all.obj lines 53404-53405: rangeattack,7 and rangebonus,6. Wiki Black dart revid 521844 (2011-04-14) Infobox Bonuses: line 32 arange = +7, line 44 rangestr=+6 (rangebonus read as the rangestr field). Numbers in claim: 7, 6. Both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1113,14 +1065,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_dart_p-bonus"
-claim_hash = "8ea64a7a2b"
-result = "ok"
-detail = "Cache all.obj [black_dart_p] (poisoned 'Black dart (p)') lines 53449-53450: rangeattack=7, rangebonus=6. Wiki Black dart revid 521844 (2011-04-14) Infobox Bonuses: arange=+7 (line 32), rangestr=+6 (line 44). Numbers 7 and 6 match on both sources. The wiki page covers the unpoisoned dart; the poisoned variant is checked against the cache only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1133,14 +1077,6 @@ fact = "black_knife-examine"
 claim_hash = "26ce000615"
 result = "ok"
 detail = "Cache all.obj [black_knife] line 14449: desc=A finely balanced throwing knife. Wiki Black knife revid 521988 (2011-04-29) line 16: |examine = A finely balanced throwing knife."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_knife-bonus"
-claim_hash = "0499bd95d3"
-result = "ok"
-detail = "Cache all.obj [black_knife] lines 14454-14455: rangeattack=10, rangebonus=8. Wiki Black knife revid 521988 (2011-04-29) Infobox Bonuses: arange=+10 (line 31), rangestr=+8 (line 42). Numbers 10 and 8 match on both sources."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1161,14 +1097,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_dart-bonus"
-claim_hash = "5555d4c2df"
-result = "ok"
-detail = "Cache all.obj [bronze_dart] lines 12384-12385: rangeattack=3, rangebonus=1. Wiki Bronze dart revid 523505 (2011-04-14) Infobox Bonuses: arange=+3 (line 37), rangestr=+1 (line 49). Numbers 3 and 1 match on both sources."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bronze_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1181,14 +1109,6 @@ fact = "bronze_knife-examine"
 claim_hash = "26ce000615"
 result = "ok"
 detail = "Cache all.obj [bronze_knife] line 14221: desc=A finely balanced throwing knife. Wiki Bronze knife revid 523576 (2011-03-26) line 18: |examine = A finely balanced throwing knife."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_knife-bonus"
-claim_hash = "455557687f"
-result = "ok"
-detail = "Cache all.obj [bronze_knife] lines 14226-14227: rangeattack=4, rangebonus=3. Wiki Bronze knife revid 523576 (2011-03-26) Infobox Bonuses: arange=+4 (line 41), rangestr=+3 (line 52). Numbers 4 and 3 match on both sources."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1209,14 +1129,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_thrownaxe-bonus"
-claim_hash = "84d1648da2"
-result = "ok"
-detail = "Cache all.obj:12131-12132 param=rangeattack,4 and param=rangebonus,5. Wiki revid 523651 (2011-04-16) Infobox Bonuses arange=+4 and rangestr=+5. Numbers in claim: 4, 5; all match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "iron_dart-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1229,14 +1141,6 @@ fact = "iron_dart-examine"
 claim_hash = "b792691590"
 result = "ok"
 detail = "Cache all.obj:12420 desc=A deadly throwing dart with an iron tip. Wiki revid 538210 (2011-05-12) line 16 |examine = A deadly throwing dart with an iron tip. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "iron_dart-bonus"
-claim_hash = "455557687f"
-result = "ok"
-detail = "Cache all.obj:12425-12426 param=rangeattack,4 and param=rangebonus,3. Wiki Iron dart revid 538210 (2011-05-12) Infobox Bonuses arange=+4 and rangestr=+3. Numbers in claim: 4, 3; all match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1257,14 +1161,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "iron_knife-bonus"
-claim_hash = "465a9e46a5"
-result = "ok"
-detail = "Cache all.obj:14182-14183 param=rangeattack,5 and param=rangebonus,4. Wiki Iron knife revid 538280 (2011-04-15) Infobox Bonuses arange=+5 and rangestr=+4. Numbers in claim: 5, 4; all match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "iron_thrownaxe-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1277,14 +1173,6 @@ fact = "iron_thrownaxe-examine"
 claim_hash = "2d8fcf3684"
 result = "ok"
 detail = "Examine text 'A finely balanced throwing axe.' matches cache all.obj:12167 (desc=) and wiki Iron thrownaxe revid 538360 (2011-04-14) line 17 |examine=. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "iron_thrownaxe-bonus"
-claim_hash = "3f02252e90"
-result = "ok"
-detail = "Numbers in claim: rangeattack 5, rangebonus 7. Cache all.obj:12172-12173 has rangeattack,5 and rangebonus,7. Wiki revid 538360 (2011-04-14) Infobox Bonuses has arange=+5 and rangestr=+7, lines 27-47."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1305,14 +1193,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mithril_dart-bonus"
-claim_hash = "115bc5835b"
-result = "ok"
-detail = "Numbers in claim: rangeattack 8, rangebonus 7. Cache all.obj:12511-12512 has rangeattack,8 and rangebonus,7. Wiki revid 543548 (2011-03-23) Infobox Bonuses has arange=+8 and rangestr=+7, lines 24-44."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mithril_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1325,14 +1205,6 @@ fact = "mithril_knife-examine"
 claim_hash = "26ce000615"
 result = "ok"
 detail = "Examine 'A finely balanced throwing knife.' matches cache all.obj:14311 (desc=) and wiki revid 543612 (2011-03-25) line 16 |examine=. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mithril_knife-bonus"
-claim_hash = "b997801c3a"
-result = "ok"
-detail = "Numbers in claim: rangeattack 11, rangebonus 10. Cache all.obj:14316-14317 has rangeattack,11 and rangebonus,10. Wiki revid 543612 (2011-03-25) Infobox Bonuses has arange=+11 and rangestr=+10, lines 25-43."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1353,14 +1225,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mithril_thrownaxe-bonus"
-claim_hash = "caba6a19a9"
-result = "ok"
-detail = "Numbers in claim: 12, 16. Cache obj:mithril_thrownaxe all.obj lines 12256-12257: rangeattack,12 and rangebonus,16. Wiki Mithril thrownaxe revid 543683 (2011-04-15) Infobox Bonuses: line 32 arange = +12, line 43 rangestr=+16."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rune_dart-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1373,14 +1237,6 @@ fact = "rune_dart-examine"
 claim_hash = "3cf1b59486"
 result = "ok"
 detail = "Cache obj:rune_dart all.obj line 12592: desc=A deadly throwing dart with a rune tip. Wiki Rune dart revid 551006 (2011-03-30) line 16: |examine = A deadly throwing dart with a rune tip. Same text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_dart-bonus"
-claim_hash = "cef6b6d96b"
-result = "ok"
-detail = "Numbers in claim: 15, 14. Cache obj:rune_dart all.obj lines 12597-12598: rangeattack,15 and rangebonus,14. Wiki Rune dart revid 551006 (2011-03-30) Infobox Bonuses: line 34 arange = +15, line 45 rangestr = +14."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1401,14 +1257,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_knife-bonus"
-claim_hash = "f578377e6e"
-result = "ok"
-detail = "Numbers in claim: 25, 24. Cache obj:rune_knife all.obj lines 14408-14409: rangeattack,25 and rangebonus,24. Wiki Rune knife revid 551157 (2011-05-21) Infobox Bonuses: line 32 arange = +25, line 43 rangestr= +24."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rune_thrownaxe-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1421,14 +1269,6 @@ fact = "rune_thrownaxe-examine"
 claim_hash = "2d8fcf3684"
 result = "ok"
 detail = "Cache obj:rune_thrownaxe all.obj line 12338: desc=A finely balanced throwing axe. Wiki Rune thrownaxe revid 551310 (2011-04-17) line 17: |examine = A finely balanced throwing axe. Same text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_thrownaxe-bonus"
-claim_hash = "c14d40b780"
-result = "ok"
-detail = "Numbers in claim: 26, 36. Cache obj:rune_thrownaxe all.obj lines 12343-12344: rangeattack,26 and rangebonus,36. Wiki Rune thrownaxe revid 551310 (2011-04-17) Infobox Bonuses: line 37 arange = +26, line 48 rangestr= +36."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1449,14 +1289,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "steel_dart-bonus"
-claim_hash = "465a9e46a5"
-result = "ok"
-detail = "Cache obj:steel_dart (all.obj lines 12468-12469): rangeattack,5 and rangebonus,4. Wiki Infobox Bonuses revid 555422 (2011-03-23): arange = +5 (line 30), rangestr = +4 (line 42). Numbers 5 and 4 match. Cache rangebonus corresponds to the wiki's rangestr field."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "steel_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -1469,14 +1301,6 @@ fact = "steel_knife-examine"
 claim_hash = "26ce000615"
 result = "ok"
 detail = "Wiki Steel knife revid 555501 (2011-03-25), line 16: |examine = A finely balanced throwing knife. Cache obj:steel_knife (all.obj line 14265): desc=A finely balanced throwing knife."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "steel_knife-bonus"
-claim_hash = "115bc5835b"
-result = "ok"
-detail = "Cache obj:steel_knife (all.obj lines 14270-14271): rangeattack,8 and rangebonus,7. Wiki Infobox Bonuses revid 555501 (2011-03-25): arange = +8 (line 33), rangestr=+7 (line 45). Numbers 8 and 7 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -1496,10 +1320,187 @@ detail = "Wiki Steel thrownaxe revid 555580 (2011-04-17), line 18: |examine = A 
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "adamant_dart-bonus"
+claim_hash = "b997801c3a"
+result = "ok"
+detail = "Numbers in claim: 11, 10. Cache obj:adamant_dart (content/647/scripts/_unpack/all.obj line 12525): rangeattack,11 at line 12554, rangebonus,10 at line 12555. Wiki Adamant dart revid 517694 (Infobox Bonuses 2011-03-23): arange = +11 (line 31), rangestr = +10 (line 43). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_dart_p-bonus"
+claim_hash = "b997801c3a"
+result = "ok"
+detail = "Numbers in claim: 11, 10. Cache obj:adamant_dart_p (all.obj line 12793): rangeattack,11 at line 12824, rangebonus,10 at line 12825. Wiki Adamant dart revid 517694 (Infobox Bonuses 2011-03-23): arange = +11 (line 31), rangestr = +10 (line 43). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_knife-bonus"
+claim_hash = "cef6b6d96b"
+result = "ok"
+detail = "Numbers in claim: 15, 14. Cache obj:adamant_knife (all.obj line 14330): rangeattack,15 at line 14362, rangebonus,14 at line 14363. Wiki Adamant knife revid 517807 (Infobox Bonuses 2011-05-21): arange = +15 (line 30), rangestr = +14 (line 41). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_knife_p-bonus"
+claim_hash = "cef6b6d96b"
+result = "ok"
+detail = "Numbers in claim: 15, 14. Cache obj:adamant_knife_p (all.obj line 14687): rangeattack,15 at line 14719, rangebonus,14 at line 14720. Wiki Adamant knife revid 517807 (Infobox Bonuses 2011-05-21): arange = +15 (line 30), rangestr = +14 (line 41). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamnt_thrownaxe-bonus"
+claim_hash = "52df70b72e"
+result = "ok"
+detail = "Numbers in claim: 17, 23. Cache obj:adamnt_thrownaxe (all.obj line 12268): rangeattack,17 at line 12299, rangebonus,23 at line 12300. Wiki Adamant thrownaxe revid 517929 (Infobox Bonuses 2011-04-13): arange = +17 (line 31), rangestr = +23 (line 43). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_dart-bonus"
+claim_hash = "8ea64a7a2b"
+result = "ok"
+detail = "Numbers in claim: 7, 6. Cache obj:black_dart (all.obj line 53375): rangeattack,7 at line 53404, rangebonus,6 at line 53405. Wiki Black dart revid 521844 (Infobox Bonuses 2011-04-14): arange = +7 (line 32), rangestr = +6 (line 44). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_dart_p-bonus"
+claim_hash = "8ea64a7a2b"
+result = "ok"
+detail = "Numbers in claim: 7, 6. Cache obj:black_dart_p (all.obj line 53418): rangeattack,7 at line 53449, rangebonus,6 at line 53450. Wiki Black dart revid 521844 (Infobox Bonuses 2011-04-14): arange = +7 (line 32), rangestr = +6 (line 44). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_knife-bonus"
+claim_hash = "0499bd95d3"
+result = "ok"
+detail = "Numbers in claim: 10, 8. Cache obj:black_knife (all.obj line 14422): rangeattack,10 at line 14454, rangebonus,8 at line 14455. Wiki Black knife revid 521988 (Infobox Bonuses 2011-04-29): arange = +10 (line 31), rangestr = +8 (line 42). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_dart-bonus"
+claim_hash = "5555d4c2df"
+result = "ok"
+detail = "Numbers in claim: 3, 1. Cache obj:bronze_dart (all.obj line 12357): rangeattack,3 at line 12384, rangebonus,1 at line 12385. Wiki Bronze dart revid 523505 (Infobox Bonuses 2011-04-14): arange = +3 (line 37), rangestr = +1 (line 49). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_knife-bonus"
+claim_hash = "455557687f"
+result = "ok"
+detail = "Numbers in claim: 4, 3. Cache obj:bronze_knife (all.obj line 14196): rangeattack,4 at line 14226, rangebonus,3 at line 14227. Wiki Bronze knife revid 523576 (Infobox Bonuses 2011-03-26): arange = +4 (line 41), rangestr = +3 (line 52). Field mapping: rangeattack -> arange, rangebonus -> rangestr."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_thrownaxe-bonus"
+claim_hash = "84d1648da2"
+result = "ok"
+detail = "cache all.obj [bronze_thrownaxe] param=rangeattack,4 (line 12131) and param=rangebonus,5 (line 12132). Wiki Bronze thrownaxe revid 523651, Infobox Bonuses 2011-04-16: arange = +4, rangestr = +5. Numbers 4 and 5 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_dart-bonus"
+claim_hash = "455557687f"
+result = "ok"
+detail = "cache all.obj [iron_dart] param=rangeattack,4 (line 12425) and param=rangebonus,3 (line 12426). Wiki Iron dart revid 538210, Infobox Bonuses 2011-05-12: arange = +4, rangestr = +3. Numbers 4 and 3 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_knife-bonus"
+claim_hash = "465a9e46a5"
+result = "ok"
+detail = "cache all.obj [iron_knife] param=rangeattack,5 (line 14182) and param=rangebonus,4 (line 14183). Wiki Iron knife revid 538280, Infobox Bonuses 2011-04-15: arange = +5, rangestr = +4. Numbers 5 and 4 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_thrownaxe-bonus"
+claim_hash = "3f02252e90"
+result = "ok"
+detail = "cache all.obj [iron_thrownaxe] param=rangeattack,5 (line 12172) and param=rangebonus,7 (line 12173). Wiki Iron thrownaxe revid 538360, Infobox Bonuses 2011-04-14: arange = +5, rangestr=+7. Numbers 5 and 7 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_dart-bonus"
+claim_hash = "115bc5835b"
+result = "ok"
+detail = "cache all.obj [mithril_dart] param=rangeattack,8 (line 12511) and param=rangebonus,7 (line 12512). Wiki Mithril dart revid 543548, Infobox Bonuses 2011-03-23: arange = +8, rangestr=+7. Numbers 8 and 7 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_knife-bonus"
+claim_hash = "b997801c3a"
+result = "ok"
+detail = "cache all.obj [mithril_knife] param=rangeattack,11 (line 14316) and param=rangebonus,10 (line 14317). Wiki Mithril knife revid 543612, Infobox Bonuses 2011-03-25: arange = +11 (line 31), rangestr=+10 (line 43). Numbers 11 and 10 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_thrownaxe-bonus"
+claim_hash = "caba6a19a9"
+result = "ok"
+detail = "cache all.obj [mithril_thrownaxe] param=rangeattack,12 (line 12256) and param=rangebonus,16 (line 12257). Wiki Mithril thrownaxe revid 543683, Infobox Bonuses 2011-04-15: arange = +12 (line 32), rangestr=+16 (line 43). Numbers 12 and 16 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_dart-bonus"
+claim_hash = "cef6b6d96b"
+result = "ok"
+detail = "cache all.obj [rune_dart] param=rangeattack,15 (line 12597) and param=rangebonus,14 (line 12598). Wiki Rune dart revid 551006, Infobox Bonuses 2011-03-30: arange = +15 (line 34), rangestr = +14 (line 45). Numbers 15 and 14 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_knife-bonus"
+claim_hash = "f578377e6e"
+result = "ok"
+detail = "cache all.obj [rune_knife] param=rangeattack,25 (line 14408) and param=rangebonus,24 (line 14409). Wiki Rune knife revid 551157, Infobox Bonuses 2011-05-21: arange = +25 (line 32), rangestr = +24 (line 43). Numbers 25 and 24 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_thrownaxe-bonus"
+claim_hash = "c14d40b780"
+result = "ok"
+detail = "cache all.obj [rune_thrownaxe] param=rangeattack,26 (line 12343) and param=rangebonus,36 (line 12344). Wiki Rune thrownaxe revid 551310, Infobox Bonuses 2011-04-17: arange = +26 (line 37), rangestr = +36 (line 48). Numbers 26 and 36 match both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_dart-bonus"
+claim_hash = "465a9e46a5"
+result = "ok"
+detail = "Numbers in claim: rangeattack 5, rangebonus 4. Cache obj:steel_dart, all.obj [steel_dart] (// 808) lines 12468-12469: param=rangeattack,5 and param=rangebonus,4. Wiki Steel dart revid 555422 (date 2011-03-23 per source line), Infobox Bonuses: line 30 arange=+5, line 42 rangestr=+4. Both sources agree; the wiki dump has no timestamp, so the date comes from the source line. All sources predate 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_knife-bonus"
+claim_hash = "115bc5835b"
+result = "ok"
+detail = "Numbers in claim: rangeattack 8, rangebonus 7. Cache obj:steel_knife, all.obj [steel_knife] (// 865) lines 14270-14271: param=rangeattack,8 and param=rangebonus,7. Wiki Steel knife revid 555501 (date 2011-03-25 per source line), Infobox Bonuses: line 33 arange=+8, line 45 rangestr=+7. Both sources agree; the wiki dump has no timestamp, so the date comes from the source line. All sources predate 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "steel_thrownaxe-bonus"
 claim_hash = "a248e8b00c"
 result = "ok"
-detail = "Cache obj:steel_thrownaxe (all.obj lines 12213-12214): rangeattack,8 and rangebonus,11. Wiki Infobox Bonuses revid 555580 (2011-04-17): arange = +8 (line 33), rangestr = +11 (line 44). Numbers 8 and 11 match."
+detail = "Numbers in claim: rangeattack 8, rangebonus 11. Cache obj:steel_thrownaxe, all.obj [steel_thrownaxe] (// 802) lines 12213-12214: param=rangeattack,8 and param=rangebonus,11. Wiki Steel thrownaxe revid 555580 (date 2011-04-17 per source line), Infobox Bonuses: line 33 arange=+8, line 44 rangestr=+11. Both sources agree; the wiki dump has no timestamp, so the date comes from the source line. All sources predate 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

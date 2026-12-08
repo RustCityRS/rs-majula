@@ -6644,14 +6644,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "shop_pack_spit_raw_bird_meat-examine"
-claim_hash = "b64b33e66f"
-result = "ok"
-detail = "Claim 'A pack of 50 noted pieces of raw bird meat.' matches cache obj:shop_pack_spit_raw_bird_meat desc at all.obj line 253370 and wiki Raw bird meat pack revid 549317 (2011-05-02) line 17 |examine = A pack of 50 noted pieces of raw bird meat. Number in claim: 50; source numbers: 50 (cache), 50 (wiki). Match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_raw_fish_9-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -8357,70 +8349,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "lotg_bone_highpriest3-examine"
-claim_hash = "2350b1e5f8"
-result = "ok"
-detail = "cache obj:lotg_bone_highpriest3 desc at all.obj:194995 is 'An ancient goblin bone wrapped in fragments of priestly robes.' (exact). wiki Mosschin's bone revid 544265 (2011-05-19, before build 2011-05-23) line 18 has the same words inside quote marks, a punctuation-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "oak_logs-examine"
-claim_hash = "11da8fc937"
-result = "ok"
-detail = "cache obj:oak_logs desc at all.obj:28019 is 'Logs cut from an oak tree.' (exact). wiki Oak logs revid 545609 (2011-04-26) line 16 is 'Logs cut from an Oak Tree.', a case-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "cactus_potato-examine"
-claim_hash = "2dea2709f2"
-result = "ok"
-detail = "cache obj:cactus_potato desc at all.obj:54371 is 'How am I supposed to eat that?' (exact). wiki Potato cactus revid 547854 (2011-05-11) line 15 is 'How am I supposed to eat that?!', a punctuation-only difference ('!'). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_logs_purple-examine"
-claim_hash = "88d6cc4dff"
-result = "ok"
-detail = "cache obj:trail_logs_purple desc at all.obj:170616 is 'A number of chemical- covered wooden logs.' (exact). wiki Purple logs revid 548641 (2008-02-08 per revid order, listed as 2011-02-08) line 15 is 'A number of chemical covered wooden logs.', a hyphen-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragonhide_red-examine"
-claim_hash = "cafa052ee4"
-result = "ok"
-detail = "cache obj:dragonhide_red desc at all.obj:31464 is 'The scaly rough hide from a red dragon.' (exact). wiki Red dragonhide revid 549604 (2011-05-08) line 16 is 'The scaly rough hide from a Red Dragon', a case-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lotg_bone_highpriest4-examine"
-claim_hash = "2350b1e5f8"
-result = "ok"
-detail = "cache obj:lotg_bone_highpriest4 desc at all.obj:195013 is 'An ancient goblin bone wrapped in fragments of priestly robes.' (exact). wiki Redeyes's bone revid 549722 (2011-05-02) line 18 has the same words inside quote marks, a punctuation-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brew_scrapey_logs-examine"
-claim_hash = "df644e4e54"
-result = "ok"
-detail = "cache obj:brew_scrapey_logs desc at all.obj:145705 is 'Slimy logs from the Scrapey tree.' (exact). wiki Scrapey tree logs revid 552577 (2011-04-20) line 15 is 'Slimy logs from the scrapey tree.', a case-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lotg_bone_highpriest2-examine"
-claim_hash = "2350b1e5f8"
-result = "ok"
-detail = "cache obj:lotg_bone_highpriest2 desc at all.obj:194977 is 'An ancient goblin bone wrapped in fragments of priestly robes.' (exact). wiki Snailfeet's bone revid 554201 (2011-05-02) line 18 has the same words inside quote marks, a punctuation-only difference. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "eaglepeak_metal_feather-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -8559,16 +8487,6 @@ result = "ok"
 detail = "cache all.obj:296188-296210 has no members=yes line (non-members). wiki Marmaros bar revid 542321 (2011-04-16) line 6 'members = No'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-[[checks]]
-fact = "emrg_marker_bag-examine"
-claim_hash = "6f3f04528a"
-result = "ok"
-detail = "cache obj:emrg_marker_bag (all.obj line 248574) desc 'Seeds for growing marker plants'; wiki Marker seeds revid 542239 (2011-04-17) line 15 'Seeds for growing marker plants.' - differs only in trailing period. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
 
 [[checks]]
 fact = "tbwt_jogre_bones_marinated_in_karambwanji-take"
@@ -8786,5 +8704,85 @@ fact = "garden_rosebush_seed_red-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
 detail = "Cache obj:garden_rosebush_seed_red (all.obj line 107668) has iop5=Destroy. Code content/647/scripts/player/scripts/drop.rs2 [opheld5] routes Destroy to destroyslot, which opens confirm_destroy before deleting. Cache interface confirm_destroy (confirm_destroy.if3 lines 32, 45, 60) reads 'Are you sure you want to destroy this object?' with 'Yes.' and 'No.'. Wiki Drop, revid 529528 (2011-02-16), says a destroy 'will always get a warning message, with very few exceptions' and that the item 'does not appear on the game screen and cannot be recovered'. drop.rs2 line 52 removes the item on confirm."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "emrg_marker_bag-examine"
+claim_hash = "6f3f04528a"
+result = "ok"
+detail = "cache all.obj [emrg_marker_bag] desc=Seeds for growing marker plants (no final period). wiki Marker seeds revid 542239 (2011-04-17) line 15 examine = Seeds for growing marker plants. Same words; the only difference is the trailing period on the wiki. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotg_bone_highpriest3-examine"
+claim_hash = "2350b1e5f8"
+result = "ok"
+detail = "cache all.obj [lotg_bone_highpriest3] desc=An ancient goblin bone wrapped in fragments of priestly robes. wiki Mosschin's bone revid 544265 (2011-05-19) line 18 examine = with surrounding double quotes. Same words; the wiki adds quote marks around the string. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "oak_logs-examine"
+claim_hash = "11da8fc937"
+result = "ok"
+detail = "cache all.obj [oak_logs] desc=Logs cut from an oak tree. wiki Oak logs revid 545609 (2011-04-26) line 16 examine = Logs cut from an Oak Tree. Same words; the wiki capitalises Oak and Tree and ends with a period. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cactus_potato-examine"
+claim_hash = "2dea2709f2"
+result = "ok"
+detail = "cache all.obj [cactus_potato] desc=How am I supposed to eat that? wiki Potato cactus revid 547854 (2011-05-11) line 15 examine = How am I supposed to eat that?! Same words; the wiki ends with ?! where the cache has ?. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_logs_purple-examine"
+claim_hash = "88d6cc4dff"
+result = "ok"
+detail = "cache all.obj [trail_logs_purple] desc=A number of chemical- covered wooden logs. wiki Purple logs revid 548641 (2008-02-08 as shown: 2011-02-08) line 15 examine = A number of chemical covered wooden logs. Same words; the wiki drops the hyphen after chemical. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_spit_raw_bird_meat-examine"
+claim_hash = "b64b33e66f"
+result = "ok"
+detail = "cache all.obj [shop_pack_spit_raw_bird_meat] desc=A pack of 50 noted pieces of raw bird meat. wiki Raw bird meat pack revid 549317 (2011-05-02) line 17 examine = A pack of 50 noted pieces of raw bird meat. Exact match. Number 50 in claim matches 50 in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonhide_red-examine"
+claim_hash = "cafa052ee4"
+result = "ok"
+detail = "cache all.obj [dragonhide_red] desc=The scaly rough hide from a red dragon. wiki Red dragonhide revid 549604 (2011-05-08) line 16 examine = The scaly rough hide from a Red Dragon (no final period). Same words; the wiki capitalises Red and Dragon. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotg_bone_highpriest4-examine"
+claim_hash = "2350b1e5f8"
+result = "ok"
+detail = "cache all.obj [lotg_bone_highpriest4] desc=An ancient goblin bone wrapped in fragments of priestly robes. wiki Redeyes's bone revid 549722 (2011-05-02) line 18 examine = with surrounding double quotes. Same words; the wiki adds quote marks around the string. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_scrapey_logs-examine"
+claim_hash = "df644e4e54"
+result = "ok"
+detail = "cache all.obj [brew_scrapey_logs] desc=Slimy logs from the Scrapey tree. wiki Scrapey tree logs revid 552577 (2011-04-20) line 15 examine = Slimy logs from the scrapey tree. Same words; the wiki writes scrapey in lower case. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotg_bone_highpriest2-examine"
+claim_hash = "2350b1e5f8"
+result = "ok"
+detail = "cache all.obj [lotg_bone_highpriest2] desc=An ancient goblin bone wrapped in fragments of priestly robes. wiki Snailfeet's bone revid 554201 (2011-05-02) line 18 examine = with surrounding double quotes. Same words; the wiki adds quote marks around the string. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -6695,22 +6695,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "bluedye-examine"
-claim_hash = "3200fab0a4"
-result = "ok"
-detail = "c.bluedye: all.obj line 31682 desc=A little bottle of blue dye. w.bluedye: wiki Blue dye revid 522523 (2011-03-26), line 17 |examine = A little bottle of blue dye. Same words; only the trailing period differs, which the claim allows. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "sos_half_sceptre2-examine"
-claim_hash = "7505dbe8fc"
-result = "ok"
-detail = "c.sos_half_sceptre2: all.obj line 147075 desc=Bottom half of a broken Sceptre. w.sos_half_sceptre2: wiki Bottom of sceptre revid 522970 (2011-04-27), line 14 |examine = Bottom half of a broken sceptre. Same words; only the capital S in 'Sceptre' differs, which the claim allows. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mourning_crystal_blue-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7597,5 +7581,21 @@ fact = "frisd_taxbag_bulging-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj frisd_taxbag_bulging (all.obj:179836-179852): iop5=Destroy, iop1=Check taxes, tradeable=no. Wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: 'he or she will always get a warning message' and 'it does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): destroy_title 'Are you sure you want to destroy this object?' (line 32), destroy_yes 'Yes.' (line 45), destroy_no 'No.' (line 60). No cited source links the interface to this item, which matches the claim's note. Both wiki revids predate the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bluedye-examine"
+claim_hash = "3200fab0a4"
+result = "ok"
+detail = "cache all.obj:31682 (obj:bluedye) desc=A little bottle of blue dye. ; wiki Blue dye revid 522523 (2011-03-26) line 17 |examine = A little bottle of blue dye. Same words, the only difference is the trailing period. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sos_half_sceptre2-examine"
+claim_hash = "7505dbe8fc"
+result = "ok"
+detail = "cache all.obj:147075 (obj:sos_half_sceptre2) desc=Bottom half of a broken Sceptre. ; wiki Bottom of sceptre revid 522970 (2011-04-27) line 14 |examine = Bottom half of a broken sceptre. Same words, only case differs. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

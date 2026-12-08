@@ -3122,46 +3122,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "sardine-examine"
-claim_hash = "8944c3eeeb"
-result = "ok"
-detail = "cache obj:sardine all.obj:5028 desc=Some nicely cooked sardines. Wiki Sardine revid 552354 (2011-03-22) line 19 |examine = Some nicely cooked Sardines. Same words; the only difference is the capital S, which the cache text does not have."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "spicy_crunchies-examine"
-claim_hash = "f6a6d95211"
-result = "ok"
-detail = "cache obj:spicy_crunchies all.obj:37953 desc=Yum... smells spicy. Wiki Spicy crunchies revid 554650 (2011-05-20) line 16 |examine = Yum...smells spicy. Same words; the wiki omits the space after the ellipsis, the cache has it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hundred_ilm_tchiki_monkey_nuts-examine"
-claim_hash = "e345105a72"
-result = "ok"
-detail = "cache obj:hundred_ilm_tchiki_monkey_nuts all.obj:125110 desc=Like Monkey Nuts only Tchikier. Wiki Tchiki monkey nuts revid 556813 (2011-05-02) line 15 |examine = Like monkey nuts only tchikier. Same words; the wiki differs only in capitalisation."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tuna_potato-examine"
-claim_hash = "2d53bca3bd"
-result = "ok"
-detail = "cache obj:tuna_potato all.obj:117253 desc=A baked potato with tuna and sweetcorn. Wiki Tuna potato revid 559258 (2011-05-06) line 17 |examine = A baked potato with tuna and sweetcorn (no final period). Same words; the wiki omits the period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vegetable_batta-examine"
-claim_hash = "eeb1548602"
-result = "ok"
-detail = "cache obj:vegetable_batta all.obj:38862 desc=Well... it looks healthy. Wiki Vegetable batta revid 560130 (2011-04-08) line 15 |examine = Well... It looks healthy. Same words; the wiki differs only in capitalisation of It."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "clan_rcw_food-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -3194,5 +3154,45 @@ fact = "hundred_dave_stew-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj line 123664 gives hundred_dave_stew iop5=Destroy. Wiki Items revid 538431 (2011-04-17): destroy 'usually' has 'a warning screen ... that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: destroy 'does not appear on the game screen and cannot be recovered'. Both revids are before the 2011-05-23 build. The warning is the wiki's general statement ('usually'); no cited source ties it to this item specifically. confirm_destroy.if3 (line 32: 'Are you sure you want to destroy this object?') is cited as a source but does not name any item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sardine-examine"
+claim_hash = "8944c3eeeb"
+result = "ok"
+detail = "Cache obj:sardine all.obj:5028 desc=Some nicely cooked sardines. matches the claimed examine text exactly. Wiki Sardine revid 552354 (2011-03-22) line 19 |examine = Some nicely cooked Sardines. differs only by case (S). Both sources predate build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spicy_crunchies-examine"
+claim_hash = "f6a6d95211"
+result = "ok"
+detail = "Cache obj:spicy_crunchies all.obj:37953 desc=Yum... smells spicy. matches the claimed examine text exactly. Wiki Spicy crunchies revid 554650 (2011-05-20) line 16 |examine = Yum...smells spicy. The wiki differs from the cache only by a missing space after 'Yum...', which the claim's 'case or punctuation' wording does not cover; noted, not treated as a mismatch. Both sources predate build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hundred_ilm_tchiki_monkey_nuts-examine"
+claim_hash = "e345105a72"
+result = "ok"
+detail = "Cache obj:hundred_ilm_tchiki_monkey_nuts all.obj:125110 desc=Like Monkey Nuts only Tchikier. matches the claimed examine text. Wiki Tchiki monkey nuts revid 556813 (2011-05-02) line 15 |examine = Like monkey nuts only tchikier. differs only by case. Both sources predate build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tuna_potato-examine"
+claim_hash = "2d53bca3bd"
+result = "ok"
+detail = "Cache obj:tuna_potato all.obj:117253 desc=A baked potato with tuna and sweetcorn. matches the claimed examine text. Wiki Tuna potato revid 559258 (2011-05-06) line 17 |examine = A baked potato with tuna and sweetcorn (no final period), differing only by the trailing full stop. Both sources predate build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vegetable_batta-examine"
+claim_hash = "eeb1548602"
+result = "ok"
+detail = "Cache obj:vegetable_batta all.obj:38862 desc=Well... it looks healthy. matches the claimed examine text. Wiki Vegetable batta revid 560130 (2011-04-08) line 15 |examine = Well... It looks healthy. differs only by case (I). Both sources predate build 2011-05-23. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

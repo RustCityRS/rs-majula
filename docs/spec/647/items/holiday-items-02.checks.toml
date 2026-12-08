@@ -560,14 +560,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "white_partyhat-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki White partyhat revid 561296 (2011-05-21): Infobox Bonuses has all fields 0 (astab through magicdamage, absorb 0%); article text says 'They do not have any stat bonuses when worn'. cache all.obj block [white_partyhat]: no bonus params in the block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_whiteunicorn_head-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -580,14 +572,6 @@ fact = "trail_whiteunicorn_head-examine"
 claim_hash = "33518543a7"
 result = "ok"
 detail = "wiki White unicorn mask revid 561327 (2011-04-17): |examine = Not to be used in antipoison potions. cache all.obj block [trail_whiteunicorn_head]: desc=Not to be used in antipoison potions."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_whiteunicorn_head-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki White unicorn mask revid 561327 (2011-04-17): Infobox Bonuses all 0 (astab through magicdamage, absorb 0%); article text 'This mask gives no stat bonuses'. cache all.obj block [trail_whiteunicorn_head]: no bonus params in the block."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -624,14 +608,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "trail_wolf_head-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj [trail_wolf_head] (lines 218015-218037) has no stat/bonus fields; wiki Wolf mask revid 561820 (2011-05-20) Infobox Bonuses (lines 27-51) lists astab through magicdamage all 0 (drange 0, dsummon 0, absorb* 0%)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "barbassault_egg_04-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -652,14 +628,6 @@ fact = "yellow_partyhat-examine"
 claim_hash = "e48f927fde"
 result = "ok"
 detail = "cache all.obj [yellow_partyhat] desc=A nice hat from a cracker. (line 17515); wiki Yellow partyhat revid 562335 (2011-05-17) line 17 |examine = A nice hat from a cracker."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "yellow_partyhat-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj [yellow_partyhat] (lines 17493-17515) has no stat/bonus fields; wiki Yellow partyhat revid 562335 (2011-05-17) Infobox Bonuses (lines 25-47) lists astab through magicdamage all 0 (absorb* 0%)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -700,22 +668,6 @@ fact = "macro_digger_mask-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "Wiki Zombie mask revid 563043 (2011-05-14, before build 2011-05-23) infobox line 6: |members = No. Cache all.obj [macro_digger_mask] lines 125438-125458 have no members= field (non-members default)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "macro_digger_mask-examine"
-claim_hash = "4de226c56a"
-result = "ok"
-detail = "Wiki Zombie mask revid 563043 (2011-05-14) infobox line 16: |examine = I look 40,000 years old in this... Cache all.obj [macro_digger_mask] line 125457: desc=I look 40,000 years old in this..."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "macro_digger_mask-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Zombie mask revid 563043 (2011-05-14) Infobox Bonuses lines 24-45: all attack, defence, absorb, str, rangestr, prayer and magicdamage fields are 0 or 0%. Cache all.obj [macro_digger_mask] lines 125438-125458 contain no bonus fields."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -898,15 +850,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "broodoomask_combat-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Tribal mask, revid 559085 (2011-04-17): Infobox Bonuses (lines 29-51) has every bonus field at 0; line 22 'They provide no bonuses.' Cache block [broodoomask_combat] (all.obj:106051-106071) has no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
 fact = "tg08_book-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -1057,5 +1000,61 @@ fact = "tg08_book-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj:tg08_book (all.obj:239632) has iop5=Destroy, so the Destroy option exists. wiki Items revid 538431 (2011-04-17) says a warning screen 'usually' appears when Destroy is selected and that it asks if the player is sure they want to destroy the item. wiki Drop revid 529528 (2011-02-16), Destroy section, says destroy 'does not appear on the game screen and cannot be recovered' and that a warning message always appears 'with very few exceptions'. Cache interface confirm_destroy (interfaces/confirm_destroy.if3, 94:2 destroy_title) reads 'Are you sure you want to destroy this object?', with 94:3 'Yes.' and 94:4 'No.'. No cited source references confirm_destroy from obj:tg08_book, which matches the claim's negative. The claim contains no numbers beyond the cited source ids. All wiki revids predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "broodoomask_combat-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [broodoomask_combat] lines 106051-106071: no astab..magicdamage params. wiki Tribal mask revid 559085 (2011-04-17) Infobox Bonuses: all fields 0 / 0%; text line 22 'They provide no bonuses.' Numbers: none in claim besides year 2011 (wiki date), matches 2011-04-17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_partyhat-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [white_partyhat] lines 17616-17638: no bonus params. wiki White partyhat revid 561296 (2011-05-21) Infobox Bonuses: all fields 0 / 0%; text line 20 'They do not have any stat bonuses when worn'. Numbers: none in claim besides year 2011, matches 2011-05-21."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_whiteunicorn_head-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [trail_whiteunicorn_head] lines 321465-321487: no bonus params. wiki White unicorn mask revid 561327 (2011-04-17) Infobox Bonuses: all fields 0 / 0%; text line 23 'This mask gives no stat bonuses'. Numbers: none in claim besides year 2011, matches 2011-04-17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_wolf_head-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [trail_wolf_head] lines 218015-218036: no bonus params. wiki Wolf mask revid 561820 (2011-05-20) Infobox Bonuses: all fields 0, magicdamage 0%; text line 25 'This mask gives no stats'. Numbers: none in claim besides year 2011, matches 2011-05-20."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "yellow_partyhat-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [yellow_partyhat] lines 17493-17516: no bonus params. wiki Yellow partyhat revid 562335 (2011-05-17) Infobox Bonuses: all fields 0 / 0%. Numbers: none in claim besides year 2011, matches 2011-05-17."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "macro_digger_mask-examine"
+claim_hash = "4de226c56a"
+result = "ok"
+detail = "cache all.obj [macro_digger_mask] line 125457 desc=\"I look 40,000 years old in this...\". wiki Zombie mask revid 563043 (2011-05-14) line 16 |examine = I look 40,000 years old in this... Numbers: 40,000 found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "macro_digger_mask-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [macro_digger_mask] lines 125438-125458: no bonus params. wiki Zombie mask revid 563043 (2011-05-14) Infobox Bonuses: all fields 0 / 0%. Numbers: none in claim besides year 2011, matches 2011-05-14."
 checked = "2026-12-07"
 by = "haiku-5.5"

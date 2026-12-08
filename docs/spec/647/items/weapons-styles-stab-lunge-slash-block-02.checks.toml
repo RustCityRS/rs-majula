@@ -2099,14 +2099,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tzhaar_splitsword-bonus"
-claim_hash = "b408cf91a8"
-result = "ok"
-detail = "Numbers in claim: 47, 38, -2, 49, 2, 3. Cache all.obj:108819-108824: stabattack,47; slashattack,38; crushattack,-2; strengthbonus,49; stabdefence,2; slashdefence,3. Wiki Toktz-xil-ak revid 558529 2011-05-15 Infobox Bonuses lines 30-44: astab +47; aslash +38; acrush -2; str +49; dstab +2; dslash +3. All match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "aide_shortsword-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -2139,14 +2131,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "white_dagger-bonus"
-claim_hash = "825774fc01"
-result = "ok"
-detail = "Numbers in claim: 10, 5, -4, 1, 7, 1, 1. Cache all.obj:110058-110064: stabattack,10; slashattack,5; crushattack,-4; magicattack,1; magicdefence,1; strengthbonus,7; prayerbonus,1. Wiki White dagger revid 561240 2011-04-17 Infobox Bonuses lines 29-42: astab +10; aslash +5; acrush -4; amagic +1; dmagic +1; str +7; prayer +1. All match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "white_sword-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -2159,14 +2143,6 @@ fact = "white_sword-examine"
 claim_hash = "4783219416"
 result = "ok"
 detail = "No numbers in claim. Cache obj:white_sword: desc=A razor sharp sword. (content/647/scripts/_unpack/all.obj line 110378). Wiki White sword revid 561321 (2011-04-17), infobox examine = A razor sharp sword. (dump line 16). Same text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "white_sword-bonus"
-claim_hash = "b5fff47f22"
-result = "ok"
-detail = "Numbers in claim: stabattack 14, slashattack 10, crushattack -2, strengthbonus 12, slashdefence 2, crushdefence 1, prayerbonus 1. Cache obj:white_sword (all.obj lines 110382-110388): stabattack,14; slashattack,10; crushattack,-2; slashdefence,2; crushdefence,1; strengthbonus,12; prayerbonus,1. Wiki White sword revid 561321 (2011-04-17) Infobox Bonuses (dump lines 28-41): astab +14; aslash +10; acrush -2; dslash +2; dcrush +1; str +12; prayer +1. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -2649,5 +2625,21 @@ fact = "rand_sword_6_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj:rand_sword_6_b all.obj:268312 iop5=Destroy (Zephyrium rapier (b)); wiki Drop revid 529528 (2011-02-16) line 22: destroy 'does not appear on the game screen and cannot be recovered'; wiki Items revid 538431 (2011-04-17) line 23: warning screen 'asks if the player is sure they want to destroy the item'; cache interface confirm_destroy.if3:32 'Are you sure you want to destroy this object?', destroy_yes 'Yes.', destroy_no 'No.'; no numbers in claim beyond item id"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tzhaar_splitsword-bonus"
+claim_hash = "b408cf91a8"
+result = "ok"
+detail = "Numbers in claim: 47, 38, -2, 49, 2, 3. Cache obj:tzhaar_splitsword (all.obj:108792) has stabattack,47; slashattack,38; crushattack,-2; stabdefence,2; slashdefence,3; strengthbonus,49. Wiki 'Toktz-xil-ak' revid 558529 Infobox Bonuses (lines 28-47) has astab +47, aslash +38, acrush -2, dstab +2, dslash +3, str +49. Dump file has no timestamp; date 2011-05-15 taken from the citation, before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_dagger-bonus"
+claim_hash = "825774fc01"
+result = "ok"
+detail = "Numbers in claim: 10, 5, -4, 1, 7, 1, 1. Cache obj:white_dagger (all.obj:110020) has stabattack,10; slashattack,5; crushattack,-4; magicattack,1; magicdefence,1; strengthbonus,7; prayerbonus,1. Wiki 'White dagger' revid 561240 Infobox Bonuses (lines 27-49) has astab +10, aslash +5, acrush -4, amagic +1, dmagic +1, str +7, prayer +1. Dump file has no timestamp; date 2011-04-17 taken from the citation, before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

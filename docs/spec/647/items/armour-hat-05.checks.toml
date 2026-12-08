@@ -287,14 +287,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "steel_med_helm-bonus"
-claim_hash = "0232fa83e9"
-result = "ok"
-detail = "cache obj:steel_med_helm (all.obj 19401-19407): magicattack -3, rangeattack -1, stabdefence 7, slashdefence 8, crushdefence 6, magicdefence -1, rangedefence 7. wiki Steel med helm revid 555520, Infobox Bonuses 2011-04-17: amagic -3, arange -1, dstab 7, dslash 8, dcrush 6, dmagic -1, drange 7, all matching. The wiki's dsummon +3 is not in the claim and has no cache param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_coif_8-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -319,14 +311,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rocko_brain_straight_wig-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:rocko_brain_straight_wig (all.obj line 223925) has no stat keys, so bonuses are 0. Wiki Straight wig revid 555735 (2011-03-08) Infobox Bonuses: slot head, every stat 0, absorb 0%, str 0, rangestr 0, magicdamage 0, prayer 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "skillcape_strength_hood-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -339,14 +323,6 @@ fact = "skillcape_strength_hood-examine"
 claim_hash = "b1dd0fbe5e"
 result = "ok"
 detail = "Cache obj:skillcape_strength_hood (all.obj line 160866): desc=Strength skillcape hood. Wiki Strength hood revid 555841 (2011-05-11): |examine = Strength skillcape hood."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "skillcape_strength_hood-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:skillcape_strength_hood (all.obj lines 160844-160868) has no stat keys, so bonuses are 0. Wiki Strength hood revid 555841 (2011-05-11) Infobox Bonuses: slot head, every stat 0, absorb 0%, str 0, rangestr 0, magicdamage 0, prayer 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -375,26 +351,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "skillcape_summoning_hood-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:skillcape_summoning_hood (all.obj lines 200865-200889) has no stat keys, so bonuses are 0. Wiki Summoning hood revid 556142 (2011-05-12) Infobox Bonuses: slot head, every stat 0, absorb 0%, str 0, rangestr 0, magicdamage 0, prayer 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "cavalier_brown-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache obj:cavalier_brown (all.obj line 44961): members=yes. Wiki Tan cavalier revid 556669 (2011-05-22): |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "cavalier_brown-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Tan cavalier revid 556669 (label 2011-05-22), Infobox Bonuses lines 23-44 all 0 (astab..dsummon, absorbmelee/magic/ranged 0%, str, rangestr, prayer, magicdamage 0); text says no combat bonuses. c: cache obj:cavalier_brown, all.obj:44959-44983, has no bonus or absorb fields. Date labels come from the source list; the dump has no timestamps and the labels are not in revid order (556669 is 05-22, 557654 is 05-11, 557782 is 04-22), but all precede 2011-05-23 so the verdict holds."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -411,14 +371,6 @@ fact = "skillcape_thieving_hood-examine"
 claim_hash = "8359ad8d5c"
 result = "ok"
 detail = "w: wiki Thieving hood revid 557654 (label 2011-05-11), line 16 '|examine = Thieving skillcape hood.'. c: cache all.obj:161582 desc=Thieving skillcape hood. This desc line is generator output from void-634 / majula-289 per the file header (grade D), not 647 cache text, so the wiki source carries the verdict."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "skillcape_thieving_hood-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Thieving hood revid 557654 (label 2011-05-11), Infobox Bonuses lines 24-46 all 0 (stats 0, absorb 0%, str/rangestr/prayer/magicdamage 0); text says the hood gives no offensive or defensive bonuses. c: cache obj:skillcape_thieving_hood, all.obj:161560-161583, has no bonus or absorb fields."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -487,14 +439,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "war_strength_barrel3-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Three barrels revid 557842 (2011-04-19) Infobox Bonuses lines 21-40: all stat fields 0 and absorb 0%, slot=head. Cache all.obj:[war_strength_barrel3] lines 144563-144578 has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tiara-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -511,14 +455,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tiara-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Tiara revid 557884 (2011-05-21) Infobox Bonuses lines 25-46: all stat fields 0 and absorb 0%, slot=head. Cache all.obj:[tiara] lines 93524-93543 has no bonus params."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_top_hat-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -531,14 +467,6 @@ fact = "trail_top_hat-examine"
 claim_hash = "c023f39c19"
 result = "ok"
 detail = "Wiki Top hat revid 558643 (2011-03-23) line 17: |examine = Comes with a free rabbit! Cache all.obj:[trail_top_hat] line 217815: desc=Comes with a free rabbit!"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_top_hat-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Top hat revid 558643 (2011-03-23) Infobox Bonuses lines 22-44: all stat fields 0 and absorb 0%, slot=head. Cache all.obj:[trail_top_hat] lines 217794-217816 has no bonus params."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -591,14 +519,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "win05_hat3-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Tri-jester hat revid 559073 (2011-05-22) Infobox Bonuses lines 22-43: every bonus field is 0 (astab..dsummon, absorbmelee/magic/ranged 0%, str, rangestr, prayer, magicdamage 0), and prose line 20 says 'confer no bonuses'. Cache all.obj:114615-114636 has no bonus or absorb params. Bonuses none, matching the wiki Infobox."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "war_strength_barrel2-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -611,14 +531,6 @@ fact = "war_strength_barrel2-examine"
 claim_hash = "6cb53828e0"
 result = "ok"
 detail = "Cache all.obj:144559 desc=To put on your head. Wiki Two barrels revid 559336 (2011-04-19) line 16 |examine = To put on your head. Exact match; wiki date before build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "war_strength_barrel2-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Two barrels revid 559336 (2011-04-19) Infobox Bonuses lines 21-40: every bonus field is 0 (astab..dsummon, absorbmelee/magic/ranged 0%, str, rangestr, prayer, magicdamage 0). Cache all.obj:144545-144560 has no bonus or absorb params. Bonuses none, matching the wiki Infobox."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -667,14 +579,6 @@ fact = "tbw_villager_hat_blue-examine"
 claim_hash = "f7f41876f6"
 result = "ok"
 detail = "cache all.obj:106306 desc=A brightly coloured hat prized by the Tai Bwo Wannai peoples.; wiki Villager hat revid 560330 (2011-04-17) line 18 |examine = A brightly coloured hat prized by the Tai Bwo Wannai peoples."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tbw_villager_hat_blue-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj:106279-106307 [tbw_villager_hat_blue] has no stat/bonus params (only param_624,1 and cosmetic fields); wiki Villager hat revid 560330 (2011-04-17) lines 26-41 Infobox Bonuses all 0 (astab..dsummon, absorb*%, str, rangestr, prayer, magicdamage = 0)"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -743,14 +647,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mob_reward_lvl3_hat-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:mob_reward_lvl3_hat (all.obj:247786-247819) has only param_624,1, param_821,106000 and param_1397,1, with no stat or absorb params, so bonuses read as none. Wiki War-chief cap revid 560691 (2011-05-21) Infobox Bonuses lines 24-45: slot = head, every stat field 0, absorbmelee/absorbmagic/absorbranged 0%, str/rangestr/prayer/magicdamage 0. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_helmet_slash-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -775,26 +671,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tiara_water-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:tiara_water (all.obj:93611-93634) has only param_625,1, param_770, param_771 and param_1397,1, with no stat or absorb params, so bonuses read as none. Wiki Water tiara revid 560918 (2011-05-21) Infobox Bonuses lines 25-46: slot = head, every stat field 0, absorbmelee/absorbmagic/absorbranged 0%, str/rangestr/prayer/magicdamage 0. Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "berret_white-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache obj:berret_white (all.obj:44925) has members=yes. Wiki White beret revid 561225 (2011-04-22) line 6: |members = Yes. Both before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "berret_white-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki White beret revid 561225 (2011-04-22) Infobox Bonuses (lines 24-46): astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorb* and str/rangestr/prayer/magicdamage all 0. Cache obj:berret_white (all.obj:44923-44951) has no bonus params. Text line 20: 'They provide no armour bonus'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -863,14 +743,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "skillcape_woodcutting_hood-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache all.obj lines 162349-162372 (skillcape_woodcutting_hood): no bonus params (no magicattack, rangeattack, stabdefence, absorb*, etc.). Wiki revid 561895, 2011-05-11, Infobox Bonuses lines 24-46: all offensive, defensive, absorb and str/prayer fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "win05_hat4-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -887,14 +759,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "win05_hat4-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache all.obj lines 114658-114679 (win05_hat4): no bonus params. Wiki Woolly hat revid 561948, 2011-05-22, Infobox Bonuses lines 22-43: all offensive, defensive, absorb and str/prayer fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_zamorak_coif-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -907,14 +771,6 @@ fact = "trail_zamorak_coif-examine"
 claim_hash = "1833f571d7"
 result = "ok"
 detail = "Cache all.obj line 171420 (trail_zamorak_coif): desc=Zamorak blessed dragonhide coif. Wiki Zamorak coif revid 562648, 2011-03-25, line 16: |examine = Zamorak blessed dragonhide coif."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_full_helm_zamorak-bonus"
-claim_hash = "2ce874022a"
-result = "ok"
-detail = "Cache all.obj lines 45320-45329 (rune_full_helm_zamorak): magicattack,-6; rangeattack,-2; stabdefence,30; slashdefence,32; crushdefence,27; magicdefence,-1; rangedefence,30; absorbmelee,1; absorbranged,3. Wiki Zamorak full helm revid 562656, 2011-05-20, Infobox Bonuses lines 30-47 give the same values (amagic -6, arange -2, dstab +30, dslash +32, dcrush +27, dmagic -1, drange +30, absorbmelee 1%, absorbranged 3%). Wiki line 40 lists dsummon +7; no cache param holds summoning defence, and the claim does not assert it."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -3663,30 +3519,6 @@ by = "haiku-5.5"
 same_as = "ammo:adamant_arrow-use-default"
 
 [[checks]]
-fact = "cavalier_brown-examine"
-claim_hash = "736bf305ca"
-result = "ok"
-detail = "cache obj:cavalier_brown (all.obj:44980) desc=All for one, and one for all!; wiki Tan cavalier revid 556669 (2011-05-22) line 18 |examine = All for one and one for all!. Same words, only the comma differs. Numbers: none in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "sail_tyras_helm-examine"
-claim_hash = "1e8876c698"
-result = "ok"
-detail = "cache obj:sail_tyras_helm (all.obj:158777) desc=As used by King Tyras' personal guard.; wiki Tyras helm revid 559390 (2011-05-08) line 15 |examine = As used by King Tyras personal guard. Same words, only the apostrophe differs. Numbers: none in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bluewizhat_trim_gold-examine"
-claim_hash = "336070d472"
-result = "ok"
-detail = "cache obj:bluewizhat_trim_gold (all.obj:122179) desc=A silly pointed hat, with colourful trim.; wiki Wizard hat (g) revid 561750 (2011-04-27) line 16 |examine = A silly pointed hat with colourful trim. Same words, only the comma differs. Numbers: none in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_coif_8_b-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -3952,5 +3784,173 @@ fact = "pvpw_hood_used-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj pvpw_hood_used (all.obj:229606-229609) has iop5=Destroy. Wiki Drop revid 529528 (2011-02-16) and Items revid 538431 (2011-04-17) say the same as quoted above. Cache interface confirm_destroy (interfaces/confirm_destroy.if3:32, :45, :60) with 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. Claim has no numeric values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_med_helm-bonus"
+claim_hash = "0232fa83e9"
+result = "ok"
+detail = "cache all.obj [steel_med_helm] lines 19401-19407: magicattack -3, rangeattack -1, stabdefence 7, slashdefence 8, crushdefence 6, magicdefence -1, rangedefence 7. Wiki revid 555520 (Infobox Bonuses 2011-04-17, before build 2011-05-23) lines 59-70: amagic -3, arange -1, dstab +7, dslash +8, dcrush +6, dmagic -1, drange +7, dsummon +3. Every number in the claim (-1, -3, 7, 8, 6, -1, 7) matches both sources. Summoning defence: all.param has no name matching 'summon'; equip.rs2:549 hard-codes summoningdef text to 0, so no cache param holds it, as the claim says."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rocko_brain_straight_wig-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [rocko_brain_straight_wig] lines 223925-223944 has no bonus params. Wiki revid 555735 (Infobox Bonuses 2011-03-08) lines 26-45: every bonus field is 0. Claim has no numbers beyond 0, which match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skillcape_strength_hood-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [skillcape_strength_hood] lines 160844-160867 has no bonus params. Wiki revid 555841 (Infobox Bonuses 2011-05-11) lines 24-43: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skillcape_summoning_hood-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [skillcape_summoning_hood] lines 200865-200888 has no bonus params. Wiki revid 556142 (Infobox Bonuses 2011-05-12) lines 24-43: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cavalier_brown-examine"
+claim_hash = "736bf305ca"
+result = "unresolved"
+detail = "cache all.obj [cavalier_brown] line 44980: desc=All for one, and one for all! (comma after 'one'). Wiki revid 556669 (2011-05-22) line 18: |examine = All for one and one for all! (no comma). The two differ only by one comma. No third source in the list settles the punctuation, so the conflict is unresolved."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cavalier_brown-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [cavalier_brown] lines 44959-44982 has no bonus params. Wiki revid 556669 (Infobox Bonuses 2011-05-22, before build) lines 23-44: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skillcape_thieving_hood-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [skillcape_thieving_hood] lines 161560-161583 has no bonus params. Wiki revid 557654 (Infobox Bonuses 2011-05-11) lines 24-43: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "war_strength_barrel3-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [war_strength_barrel3] lines 144563-144578 has no bonus params. Wiki revid 557842 (Infobox Bonuses 2011-04-19) lines 21-40: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tiara-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [tiara] lines 93524-93543 has no bonus params. Wiki revid 557884 (Infobox Bonuses 2011-05-21) lines 25-45: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_top_hat-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [trail_top_hat] lines 217794-217816 has no bonus params. Wiki revid 558643 (Infobox Bonuses 2011-03-23) lines 22-41: every bonus field is 0. Numbers: only 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "win05_hat3-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:win05_hat3 (all.obj line 114615) has no bonus params. Wiki Tri-jester hat revid 559073 (dated 2011-05-22 in the entry; the dump carries no timestamp) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "war_strength_barrel2-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:war_strength_barrel2 (all.obj line 144545) has no bonus params. Wiki Two barrels revid 559336 (dated 2011-04-19 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "sail_tyras_helm-examine"
+claim_hash = "1e8876c698"
+result = "ok"
+detail = "Cache obj:sail_tyras_helm desc (all.obj line 158777) is exactly 'As used by King Tyras' personal guard.' Wiki Tyras helm revid 559390 (dated 2011-05-08 in the entry) line 15 reads 'As used by King Tyras personal guard.', which differs only by the apostrophe."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tbw_villager_hat_blue-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:tbw_villager_hat_blue (all.obj line 106279) has no bonus params (only param_624,1). Wiki Villager hat revid 560330 (dated 2011-04-17 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl3_hat-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:mob_reward_lvl3_hat (all.obj line 247786) shows no bonus params in the lines read (model, cost 13850, recolours, iop, members). Wiki War-chief cap revid 560691 (dated 2011-05-21 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tiara_water-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:tiara_water (all.obj line 93611) has only param_625,1, param_770,runecraft, param_771,5 and param_1397,1, none of them bonus params. Wiki Water tiara revid 560918 (dated 2011-05-21 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "berret_white-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:berret_white (all.obj line 44923) has no bonus params (only param_624,1 and party_clean_exempt). Wiki White beret revid 561225 (dated 2011-04-22 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bluewizhat_trim_gold-examine"
+claim_hash = "336070d472"
+result = "ok"
+detail = "Cache obj:bluewizhat_trim_gold desc (all.obj line 122179) is exactly 'A silly pointed hat, with colourful trim.' Wiki Wizard hat (g) revid 561750 (dated 2011-04-27 in the entry) line 16 reads 'A silly pointed hat with colourful trim.', which differs only by the comma."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "skillcape_woodcutting_hood-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:skillcape_woodcutting_hood (all.obj line 162349) has no bonus params (only param_277,woodcutting, a skill param). Wiki Woodcutting hood revid 561895 (dated 2011-05-11 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "win05_hat4-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:win05_hat4 (all.obj line 114658) has no bonus params (only param_624,1). Wiki Woolly hat revid 561948 (dated 2011-05-22 in the entry) Infobox Bonuses: all 0, absorb 0%, str 0, rangestr 0, prayer 0, magicdamage 0, dsummon 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_full_helm_zamorak-bonus"
+claim_hash = "2ce874022a"
+result = "ok"
+detail = "Numbers in claim: -2, -6, 30, 32, 27, -1, 30, 1, 3. Cache obj:rune_full_helm_zamorak (all.obj:45320-45329): magicattack,-6; rangeattack,-2; stabdefence,30; slashdefence,32; crushdefence,27; magicdefence,-1; rangedefence,30; absorbmelee,1; absorbranged,3. All match. Wiki Zamorak full helm revid 562656, Infobox Bonuses lines 33-47: amagic -6, arange -2, dstab +30, dslash +32, dcrush +27, dmagic -1, drange +30, absorbmelee 1%, absorbranged 3%. All match. Date: the source list labels revid 562656 as 2011-05-20, which is before the build date 2011-05-23. The wiki dump file has no timestamp, so the date rests on that label. The wiki's dsummon +7 is not in the claim's list and is not judged. No cache param holds summoning defence, which the claim does not assert."
 checked = "2026-12-07"
 by = "haiku-5.5"

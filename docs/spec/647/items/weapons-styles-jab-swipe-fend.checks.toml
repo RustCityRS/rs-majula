@@ -273,10 +273,11 @@ detail = "Cache obj:white_halberd line 110234 has desc=A white halberd. Wiki Whi
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "white_halberd-bonus"
 claim_hash = "76423cc92e"
 result = "ok"
-detail = "Numbers in claim: stabattack 19, slashattack 25, magicattack -4, strengthbonus 20, stabdefence -1, slashdefence 2, crushdefence 3, prayerbonus 1. Wiki Infobox Bonuses, revid 561266 (2011-04-17), lines 27-40: astab +19, aslash +25, amagic -4, str +20, dstab -1, dslash +2, dcrush +3, prayer +1. All eight match. Cache obj:white_halberd (lines 110206-110236) has no bonus keys, so the wiki is the only source for these values. Both sources are dated before the 2011-05-23 build."
+detail = "Wiki White halberd revid 561266 (Infobox Bonuses dated 2011-04-17, before build 2011-05-23) gives astab +19, aslash +25, amagic -4, str +20, dstab -1, dslash +2, dcrush +3, prayer +1. Claim numbers 19, 25, -4, 20, -1, 2, 3, 1 all match. Cache obj:white_halberd (all.obj lines 110087-110118) has no stabattack/slashattack/magicattack/strengthbonus/stabdefence/slashdefence/crushdefence/prayerbonus params, so it does not support the numbers; the wiki source carries them."
 checked = "2026-12-07"
 by = "haiku-5.5"

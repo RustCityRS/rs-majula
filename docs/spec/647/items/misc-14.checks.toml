@@ -4595,70 +4595,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "feud_camel_receipt-examine"
-claim_hash = "caff395118"
-result = "ok"
-detail = "cache all.obj [feud_camel_receipt] desc=A receipt for one 'Camelus Horribleus'. matches the claim exactly. wiki Receipt revid 549459 (2011-05-19, before build 2011-05-23) line 16 examine = A receipt for one 'Camelus Horribleus' (same words; the wiki omits the trailing period)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "viking_red_herring-examine"
-claim_hash = "01813fe5ac"
-result = "ok"
-detail = "cache all.obj [viking_red_herring] desc=The colouring on it seems to be some kind of sticky goop... matches the claim exactly. wiki Red herring revid 549637 (2011-05-02, before build) line 13 examine = The colouring on it seems to be some kind of sticky goop. (same words; the wiki has one period where the cache has an ellipsis)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_ring_of_charos_unlocked-examine"
-claim_hash = "c2aeaf75dd"
-result = "ok"
-detail = "cache all.obj [mob_ring_of_charos_unlocked] desc=This ring has been activated and imbued. matches the claim exactly. wiki Ring of charos (a)(i) revid 550130 (2011-05-02, before build) line 16 examine = This ring has been activated and imbued (same words; the wiki omits the period)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "fd_ring_visibility-examine"
-claim_hash = "9c7d96146a"
-result = "ok"
-detail = "cache all.obj [fd_ring_visibility] desc=A ring that allows you to see things that are normally invisible... matches the claim exactly. wiki Ring of visibility revid 550188 (2011-05-21, before build) line 15 examine = A ring that allows you to see things that are normally invisible. (same words; the wiki has one period where the cache has an ellipsis)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "olaf2_walkway_repair_barrel-examine"
-claim_hash = "a289fcad28"
-result = "ok"
-detail = "cache all.obj [olaf2_walkway_repair_barrel] desc=Looks like it might still float... matches the claim exactly. wiki Rotten barrel revid 550622 (2011-04-20, before build) line 15 examine = Looks like it might still float. (same words; the wiki has one period where the cache has an ellipsis)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ken_robidium_ore-examine"
-claim_hash = "1f0680cea0"
-result = "ok"
-detail = "cache all.obj [ken_robidium_ore] desc=Be careful with this near water! matches the claim exactly. wiki Rubium revid 550713 (2011-04-17, before build) line 17 examine = Be careful with this near water. (same words; the wiki ends with a period where the cache has an exclamation mark)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "xbows_crossbow_bolts_adamantite_tipped_ruby_enchanted-examine"
-claim_hash = "fabe5c0dc9"
-result = "ok"
-detail = "cache all.obj [xbows_crossbow_bolts_adamantite_tipped_ruby_enchanted] desc=Enchanted ruby-tipped adamantite crossbow bolts. matches the claim exactly. wiki Ruby bolts (e) revid 550732 (2011-05-02, before build) line 17 examine = Enchanted Ruby tipped Adamantite Crossbow Bolts. (same words; the wiki differs only in capitalisation and the hyphen in ruby-tipped)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "pvpw_artefact_7-examine"
-claim_hash = "88909bce69"
-result = "ok"
-detail = "cache all.obj [pvpw_artefact_7] desc=A small, obsidian chalice with a finely cut ruby in it. matches the claim exactly. wiki Ruby chalice revid 550736 (2011-05-22, before build 2011-05-23) line 16 examine = A small obsidian chalice with a finely cut ruby in it. (same words; the wiki omits the comma after 'small')."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "clan_rcw_badge-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -5897,14 +5833,6 @@ fact = "lore_pest_ravager_token-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache obj:lore_pest_ravager_token (all.obj:200755) members=yes. wiki Ravager charm revid 549259 (2011-04-17) |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lore_pest_ravager_token-examine"
-claim_hash = "623b829ac5"
-result = "ok"
-detail = "wiki Ravager charm revid 549259 (2011-04-17) line 17: |examine = A charm needed to summon a [[Void ravager]]. (renders as 'Void ravager'); cache all.obj line 200463 (obj lore_pest_ravager_token) desc=A charm needed to summon a void ravager. The claim's lowercase 'void' matches the cache text; the wiki's capital 'Void' is a link to the same name."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -7535,5 +7463,77 @@ fact = "mom2_looter_journal-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache content/647/scripts/_unpack/all.obj:244282 has iop5=Destroy on [mom2_looter_journal]. Wiki Items revid 538431 (2011-04-17) line 23: warning screen asks if the player is sure they want to destroy the item. Wiki Drop revid 529528 (2011-02-16), Destroy section: 'does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lore_pest_ravager_token-examine"
+claim_hash = "623b829ac5"
+result = "ok"
+detail = "cache obj:lore_pest_ravager_token desc=A charm needed to summon a void ravager. wiki Ravager charm revid 549259 (2011-04-17) line 17: |examine = A charm needed to summon a Void ravager. Same words; only the capital V differs, which the claim's case-tolerant rule covers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "feud_camel_receipt-examine"
+claim_hash = "caff395118"
+result = "ok"
+detail = "cache obj:feud_camel_receipt desc=A receipt for one 'Camelus Horribleus'. wiki Receipt revid 549459 (2011-05-19) line 16: |examine = A receipt for one 'Camelus Horribleus' (no final period). Same words; only the final period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_red_herring-examine"
+claim_hash = "01813fe5ac"
+result = "ok"
+detail = "cache obj:viking_red_herring desc=The colouring on it seems to be some kind of sticky goop... wiki Red herring revid 549637 (2011-05-02) line 13: |examine = The colouring on it seems to be some kind of sticky goop. Same words; ellipsis vs period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_ring_of_charos_unlocked-examine"
+claim_hash = "c2aeaf75dd"
+result = "ok"
+detail = "cache obj:mob_ring_of_charos_unlocked desc=This ring has been activated and imbued. wiki Ring of charos (a)(i) revid 550130 (2011-05-02) line 16: |examine = This ring has been activated and imbued (no final period). Same words; only the final period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fd_ring_visibility-examine"
+claim_hash = "9c7d96146a"
+result = "ok"
+detail = "cache obj:fd_ring_visibility desc=A ring that allows you to see things that are normally invisible... wiki Ring of visibility revid 550188 (2011-05-21) line 15: |examine = A ring that allows you to see things that are normally invisible. Same words; ellipsis vs period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "olaf2_walkway_repair_barrel-examine"
+claim_hash = "a289fcad28"
+result = "ok"
+detail = "cache obj:olaf2_walkway_repair_barrel desc=Looks like it might still float... wiki Rotten barrel revid 550622 (2011-04-20) line 15: |examine = Looks like it might still float. Same words; ellipsis vs period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ken_robidium_ore-examine"
+claim_hash = "1f0680cea0"
+result = "ok"
+detail = "cache obj:ken_robidium_ore desc=Be careful with this near water! wiki Rubium revid 550713 (2011-04-17) line 17: |examine = Be careful with this near water. Same words; exclamation mark vs period differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_adamantite_tipped_ruby_enchanted-examine"
+claim_hash = "fabe5c0dc9"
+result = "ok"
+detail = "cache obj:xbows_crossbow_bolts_adamantite_tipped_ruby_enchanted desc=Enchanted ruby-tipped adamantite crossbow bolts. wiki Ruby bolts (e) revid 550732 (2011-05-02) line 17: |examine = Enchanted Ruby tipped Adamantite Crossbow Bolts. Same words; case differs and the hyphen in ruby-tipped is a space in the wiki text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "pvpw_artefact_7-examine"
+claim_hash = "88909bce69"
+result = "ok"
+detail = "cache obj:pvpw_artefact_7 desc=A small, obsidian chalice with a finely cut ruby in it. wiki Ruby chalice revid 550736 (2011-05-22) line 16: |examine = A small obsidian chalice with a finely cut ruby in it. Same words; comma after 'small' differs."
 checked = "2026-12-07"
 by = "haiku-5.5"

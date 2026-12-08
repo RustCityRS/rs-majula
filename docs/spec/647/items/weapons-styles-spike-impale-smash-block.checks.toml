@@ -1343,14 +1343,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "dragon_pickaxe-bonus"
-claim_hash = "e6ffb842e1"
-result = "ok"
-detail = "cache all.obj [dragon_pickaxe] lines 251457-251461: stabattack,38; slashattack,-2; crushattack,32; slashdefence,1; strengthbonus,42. wiki Dragon pickaxe revid 529227 (2011-05-21) Infobox Bonuses: astab +38 (line 31), aslash -2 (line 32), acrush +32 (line 33), dslash +1 (line 37), str +42 (line 42). Numbers in claim (38, -2, 32, 42, 1) all match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_pickaxe_5-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -1713,5 +1705,13 @@ fact = "rand_pickaxe_6_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:rand_pickaxe_6_b (content/647/scripts/_unpack/all.obj line 270556) has iop5=Destroy, so the Destroy option exists. wiki-drop-529528 (Drop, revid 529528, 2011-02-16, Destroy section, full text line 22): when a player attempts to destroy an item 'he or she will always get a warning message, with very few exceptions', and destroying 'does not appear on the game screen and cannot be recovered'. wiki-items-538431 (Items, revid 538431, 2011-04-17, full text line 23): 'There is usually a warning screen ... asks if the player is sure they want to destroy the item'. cache-if3-confirm_destroy (content/647/interfaces/confirm_destroy.if3 lines 32, 45, 60): text 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. No cited source links confirm_destroy to this item: the rand_pickaxe_6_b block (all.obj 270554-270568) has no confirm reference, and the only confirm_destroy mention in the obj dump is the trapdoor-key comment (all.obj line 205942). Not checked: the '(ours: drop.rs2 opens it)' parenthetical, which is not a cited source. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragon_pickaxe-bonus"
+claim_hash = "e6ffb842e1"
+result = "ok"
+detail = "Numbers checked: stabattack 38, slashattack -2, crushattack 32, strengthbonus 42, slashdefence 1. Wiki Dragon pickaxe revid 529227, Infobox Bonuses: |astab = +38 (line 31), |aslash = -2 (line 32), |acrush = +32 (line 33), |dslash = +1 (line 37), |str = +42 (line 42). Cache all.obj:251457-251461 (obj:dragon_pickaxe): param=stabattack,38; slashattack,-2; crushattack,32; slashdefence,1; strengthbonus,42. The 2011-05-21 date is taken from the source's stated revid date; the wiki dump file has no timestamp of its own."
 checked = "2026-12-07"
 by = "haiku-5.5"

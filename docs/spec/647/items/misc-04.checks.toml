@@ -5372,14 +5372,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rocko_frank_complete_plans-examine"
-claim_hash = "3f66c60514"
-result = "ok"
-detail = "Cache obj:rocko_frank_complete_plans (all.obj line 222003): desc=A charcoal rubbing taken from 50% Luke. Wiki Charcoal rubbing revid 525219 (2011-03-27): |examine = A charcoal rubbing taken from 50% Luke. (line 16)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "chosen_letter_3-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6587,22 +6579,6 @@ detail = "Cache obj:burnt_meat (all.obj:37058) desc=Oh dear, it's totally burnt!
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "castlewars_manual-examine"
-claim_hash = "b0df46f977"
-result = "ok"
-detail = "Cache obj:castlewars_manual line 69770 (all.obj): desc=It's a manual for Castle Wars. Wiki Castle wars manual revid 524697, 2011-03-07, line 16: |examine = It's a manual for Castle Wars. Same words; only the trailing period differs from the wiki's form. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vial_coconut_milk-examine"
-claim_hash = "82c016f887"
-result = "ok"
-detail = "Cache obj:vial_coconut_milk line 100048 (all.obj): desc=A vial filled with coconut milk. Wiki Coconut milk revid 526026, 2011-04-14, line 18: |examine = A vial filled with coconut milk. Same words; only the trailing period differs. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "100guide_guidecake-opheld5"
@@ -7815,5 +7791,29 @@ fact = "mah3_code_key-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj:mah3_code_key (all.obj block at line 249114) has iop5=Destroy. wiki Drop revid 529528 (2011-02-16), Destroy section: destroying 'does not appear on the game screen and cannot be recovered'. wiki Items revid 538431 (2011-04-17): usually a warning screen 'asks if the player is sure they want to destroy the item'. cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3) text 'Are you sure you want to destroy this object?', 'Yes.', 'No.'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "castlewars_manual-examine"
+claim_hash = "b0df46f977"
+result = "ok"
+detail = "Cache obj:castlewars_manual, all.obj:69770: desc=It's a manual for Castle Wars. (exact match to the claim, including the period). Wiki Castle wars manual revid 524697 (2011-03-07), line 16: |examine = It's a manual for Castle Wars. The wiki omits the trailing period; the claim says the wording is the same with punctuation differences, so this is accepted as the same text. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rocko_frank_complete_plans-examine"
+claim_hash = "3f66c60514"
+result = "ok"
+detail = "Cache obj:rocko_frank_complete_plans, all.obj:222003: desc=A charcoal rubbing taken from 50% Luke. (exact match). Wiki Charcoal rubbing revid 525219 (2011-03-27), line 16: |examine = A charcoal rubbing taken from 50% Luke. (exact match). Number 50 in claim matches 50 in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vial_coconut_milk-examine"
+claim_hash = "82c016f887"
+result = "ok"
+detail = "Cache obj:vial_coconut_milk, all.obj:100048: desc=A vial filled with coconut milk (exact match to the claim). Wiki Coconut milk revid 526026 (2011-04-14), line 18: |examine = A vial filled with coconut milk. The wiki adds a trailing period; the claim says the wording is the same with punctuation differences, so this is accepted. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -213,3 +213,15 @@ These 9 Destroy-confirm facts came back `unsupported` twice. About 2,400 facts w
 
 - `rocko_harry_ink_pad-opheld5-confirm`, `rocko_harry_inky_hand-opheld5-confirm`, `rocko_inky_paper-opheld5-confirm`, `rocko_quill_inky-opheld5-confirm`, `intelligence_report-opheld5-confirm` (misc-09)
 - `rcguild_attracter_yellow-opheld5-confirm`, `rcguild_barrier_yellow-opheld5-confirm`, `rcguild_repeller_yellow-opheld5-confirm`, `chosen_electric_crossbow-opheld5-confirm` (weapons-other-02)
+
+## Number re-check under the Numbers rule (Haiku, 2026-12-08)
+
+1,165 number facts were checked again with the stricter Numbers rule. Five came back `wrong` and one `unsupported`. None of them is a claim error:
+
+- **Checker misreads (`wrong`).** Each claim already says how the wiki text differs. Tyler decides whether to accept them as checked.
+  - `bronze_warhammer-bonus` (weapons-blunt): the checker's own detail says the cache and the wiki agree with the claim (-4, -4, 10, -4, 8).
+  - `trail_wig-examine` (armour-hat-01): the cache has `'do`, the wiki has `do`; the claim names the punctuation difference.
+  - `trail_heraldic_helm_4_adamant-examine` (armour-hat-01): `adamant` against the wiki's `Adamant`; the claim names the case difference.
+  - `poh_trophydrop_shark-examine` (skilling-resources-01): `It's` against the wiki's `Its`; the claim names it.
+  - `mom2_looting_lantern-examine` (tools-02): `light source` against the wiki's `lightsource`; the claim says the wiki joins words.
+- **Source gap (`unsupported`).** `iron_arrow_p-bonus` (ammo): the cache gives rangebonus 10 for Iron arrow (p). The cited wiki page (Iron arrow, revid 538141, 2011-05-10) has its Infobox Bonuses for the plain Iron arrow only. A 2011 source for the poisoned arrow's bonus is still needed.

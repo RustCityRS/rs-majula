@@ -3131,14 +3131,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "barrows_dharok_weapon-bonus"
-claim_hash = "f79edb5a71"
-result = "ok"
-detail = "wiki Dharok's greataxe revid 528385 (2011-05-13) Infobox Bonuses lines 40-54: astab -4, aslash +103, acrush +95, amagic -4, drange -1, str +105. cache obj:barrows_dharok_weapon lines 80174-80179: stabattack -4, slashattack 103, crushattack 95, magicattack -4, rangedefence -1, strengthbonus 105. All numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "barrows_dharok_weapon_broken-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -3163,14 +3155,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "barrows_dharok_weapon_100-bonus"
-claim_hash = "f79edb5a71"
-result = "ok"
-detail = "wiki Dharok's greataxe revid 528385 (2011-05-13) Infobox Bonuses lines 40-54: astab -4, aslash +103, acrush +95, amagic -4, drange -1, str +105. cache obj:barrows_dharok_weapon_100 lines 83333-83338: stabattack -4, slashattack 103, crushattack 95, magicattack -4, rangedefence -1, strengthbonus 105. All numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dragon_axe-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -3183,14 +3167,6 @@ fact = "dragon_axe-examine"
 claim_hash = "4fb1d5f5d5"
 result = "ok"
 detail = "cache obj:dragon_axe line 112581: desc=A very powerful hatchet. wiki Dragon hatchet revid 529182 (2011-05-15) line 17: |examine = A very powerful hatchet. Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragon_axe-bonus"
-claim_hash = "a4761ac6c7"
-result = "ok"
-detail = "wiki Dragon hatchet revid 529182 (2011-05-15) Infobox Bonuses lines 44-57: astab -2, aslash +38, acrush +32, dslash +1, str +42. cache obj:dragon_axe lines 112583-112587: stabattack -2, slashattack 38, crushattack 32, slashdefence 1, strengthbonus 42. All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -3483,14 +3459,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "white_battleaxe-bonus"
-claim_hash = "0d1996e32c"
-result = "ok"
-detail = "cache all.obj [white_battleaxe] lines 110006-110010: stabattack,-2; slashattack,20; crushattack,15; rangedefence,-1; strengthbonus,24; prayerbonus,1. wiki White battleaxe revid 561223 (2011-04-17) Infobox Bonuses: astab -2, aslash +20, acrush +15, drange -1, str +24, prayer +1 (lines 28-41). Numbers in claim (-2, 20, 15, 24, -1, 1) all found and equal."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_battleaxe_6-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -3506,14 +3474,6 @@ detail = "cache all.obj [rand_hatchet_6] line 276441 members=yes; wiki Zephyrium
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "barrows_dharok_weapon_broken-examine"
-claim_hash = "05b891b71c"
-result = "ok"
-detail = "cache obj:barrows_dharok_weapon_broken, content/647/scripts/_unpack/all.obj:83432 desc=\"Dharok the Wretched's greataxe.\" (matches the claim's cache text). wiki Dharok's greataxe revid 528385, 2011-05-13, infobox line 16: |examine = Dharok the Wretched's Greataxe. (same words, different capitalisation of 'greataxe'). Source dates are before the 2011-05-23 build. No numbers in the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "rand_battleaxe_7_b-opheld5"
@@ -3932,5 +3892,45 @@ fact = "rand_hatchet_6_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache: all.obj [rand_hatchet_6_b] (header line 267073) has iop5=Destroy (line 267075). wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen ... that asks if the player is sure they want to destroy the item'; the quoted phrase matches, and 'usually' is dropped in the claim. wiki Drop revid 529528 (2011-02-16), Destroy section: 'does not appear on the game screen and cannot be recovered'. cache interface: interfaces/confirm_destroy.if3 line 32 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'; pack/interface.pack:3638 (id 94). Both wiki revids predate 2011-05-23. The claim does not assert a link from the interface to this item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_dharok_weapon-bonus"
+claim_hash = "f79edb5a71"
+result = "ok"
+detail = "Numbers in claim: -4, 103, 95, -4, 105, -1 (stab, slash, crush, magic, strength, rangedefence). Cache all.obj:80147-80180 (desc/params at 80170-80179): stabattack -4, slashattack 103, crushattack 95, magicattack -4, rangedefence -1, strengthbonus 105. Wiki Dharok's greataxe revid 528385 (Infobox Bonuses, dated 2011-05-13 in the source label): astab -4 (line 40), aslash +103 (41), acrush +95 (42), amagic -4 (43), drange -1 (49), str +105 (54). All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_dharok_weapon_broken-examine"
+claim_hash = "05b891b71c"
+result = "ok"
+detail = "Cache all.obj:83432 (obj barrows_dharok_weapon_broken, desc=) reads \"Dharok the Wretched's greataxe.\", exactly the claim. Wiki revid 528385 (2011-05-13 per source label) line 16 reads \"Dharok the Wretched's Greataxe.\", differing only in the capital G of 'Greataxe'; the cache line settles the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_dharok_weapon_100-bonus"
+claim_hash = "f79edb5a71"
+result = "ok"
+detail = "Numbers in claim: -4, 103, 95, -4, 105, -1. Cache all.obj:83308-83339 (obj barrows_dharok_weapon_100, params at 83333-83338): stabattack -4, slashattack 103, crushattack 95, magicattack -4, rangedefence -1, strengthbonus 105. Wiki revid 528385 (2011-05-13 per source label) Infobox lines 40-54: astab -4, aslash +103, acrush +95, amagic -4, drange -1, str +105. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragon_axe-bonus"
+claim_hash = "a4761ac6c7"
+result = "ok"
+detail = "Numbers in claim: -2, 38, 32, 42, 1. Cache all.obj:112580-112588 (obj dragon_axe, params at 112583-112587): stabattack -2, slashattack 38, crushattack 32, slashdefence 1, strengthbonus 42. Wiki Dragon hatchet revid 529182 (2011-05-15 per source label) Infobox Bonuses lines 46-57: astab -2, aslash +38, acrush +32, dslash +1 (line 52), str +42. All numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_battleaxe-bonus"
+claim_hash = "0d1996e32c"
+result = "ok"
+detail = "Numbers in claim: -2, 20, 15, 24, -1, 1. Cache all.obj:110005-110012 (obj white_battleaxe, params at 110006-110011): stabattack -2, slashattack 20, crushattack 15, rangedefence -1, strengthbonus 24, prayerbonus 1. Wiki White battleaxe revid 561223 (2011-04-17 per source label) Infobox Bonuses lines 28-41: astab -2, aslash +20, acrush +15, drange -1 (line 37), str +24, prayer +1 (line 41). All numbers match."
 checked = "2026-12-07"
 by = "haiku-5.5"

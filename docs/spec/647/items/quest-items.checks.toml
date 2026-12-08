@@ -3231,14 +3231,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "swept_broom-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj [swept_broom] lines 232578-232602 has no stat bonus fields (only param_0,equip_staff). Wiki Broomstick revid 523723 (2011-05-22) Infobox Bonuses lines 39-60: astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage all 0; absorbmelee/absorbmagic/absorbranged 0%. Numbers in claim: 0 only, all match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "acs_powder_keg_stash-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -3443,22 +3435,6 @@ fact = "ft3_fairy_wand-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache [ft3_fairy_wand] (all.obj:312362-312363) has members=yes. Wiki Fairy wand revid 531687 (2011-03-08) line 6 |members = Yes. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ft3_fairy_wand-examine"
-claim_hash = "83631ff205"
-result = "ok"
-detail = "Cache [ft3_fairy_wand] (all.obj:312380) desc = \"The '#ZFW1 combat apparatus' - it's a magic wand.\". Wiki Fairy wand revid 531687 (2011-03-08) line 15 |examine = same text. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ft3_fairy_wand-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache [ft3_fairy_wand] (all.obj:312362-312382) has no bonus fields. Wiki Fairy wand revid 531687 (2011-03-08) Infobox Bonuses lines 21-44 set every bonus to 0 (astab through drange, str, dsummon, prayer, magicdamage = 0; absorbmelee/absorbmagic/absorbranged = 0%). Numbers in claim: none beyond 'none'; source values are all 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4494,78 +4470,6 @@ detail = "Cache obj:vkq2_shards (all.obj line 327067): desc=Broken bits of toole
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "ft3_dossier-examine"
-claim_hash = "dbb8c03d11"
-result = "ok"
-detail = "cache obj:ft3_dossier line 312262 desc='A dossier detailing battle plans against the Fairy Godfather.' matches the claim (trailing period only). wiki Fairy dossier revid 531669 (2011-03-08) line 17 examine='A dossier detailing battle plans against the Fairy Godfather': same words, period only differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq3_puzz1_block_w2-examine"
-claim_hash = "aea09d4fd3"
-result = "ok"
-detail = "cache obj:vkq3_puzz1_block_w2 line 329748 desc='A stamped block of metal from a box marked 2.' matches the claim. wiki Key block labelled '2' revid 539588 (2011-05-21) line 16 examine='A stamped block of metal from a box marked \"2\"': same words and number, quote marks and period differ. Number 2 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq3_puzz1_block_w3-examine"
-claim_hash = "938e8a0785"
-result = "ok"
-detail = "cache obj:vkq3_puzz1_block_w3 line 329765 desc='A stamped block of metal from a box marked 3.' matches the claim. wiki Key block labelled '3' revid 539589 (2011-05-21) line 16 examine='A stamped block of metal from a box marked \"3\"': same words and number, punctuation differs. Number 3 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq3_puzz1_block_w4-examine"
-claim_hash = "6651beece8"
-result = "ok"
-detail = "cache obj:vkq3_puzz1_block_w4 line 329783 desc='A stamped block of metal from a box marked 4.' matches the claim. wiki Key block labelled '4' revid 539590 (2011-05-21) line 16 examine='A stamped block of metal from a box marked \"4\"': same words and number, punctuation differs. Number 4 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq3_puzz1_block_w5-examine"
-claim_hash = "68e355a2b4"
-result = "ok"
-detail = "cache obj:vkq3_puzz1_block_w5 line 329801 desc='A stamped block of metal from a box marked 5.' matches the claim. wiki Key block labelled '5' revid 539591 (2011-05-21) line 16 examine='A stamped block of metal from a box marked \"5\"': same words and number, punctuation differs. Number 5 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq3_puzz1_block_w6-examine"
-claim_hash = "3915d70c00"
-result = "ok"
-detail = "cache obj:vkq3_puzz1_block_w6 line 329819 desc='A stamped block of metal from a box marked 6.' matches the claim. wiki Key block labelled '6' revid 539592 (2011-05-21) line 16 examine='A stamped block of metal from a box marked \"6\"': same words and number, punctuation differs. Number 6 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ft3_mango_with_tooth-examine"
-claim_hash = "c274877173"
-result = "ok"
-detail = "cache obj:ft3_mango_with_tooth line 312298 desc='A juicy-looking mango with a tooth stuck in it.' matches the claim. wiki Mango with tooth revid 542048 (2011-03-08) line 17 examine='A juicy looking mango with a tooth stuck in it.': hyphen in 'juicy-looking' is the only difference."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ghostskull-examine"
-claim_hash = "fb82fde1b5"
-result = "ok"
-detail = "cache obj:ghostskull line 8249 desc='Ooooh, spooky!' matches the claim. wiki Muddy skull revid 544459 (2011-03-22) line 15 examine='Ooooh spooky!': comma is the only difference."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "vkq2_box-examine"
-claim_hash = "d334ac5ca6"
-result = "ok"
-detail = "cache obj:vkq2_box line 326822 desc='I need to solve this!' matches the claim. wiki Puzzle box revid 548668 (2011-04-27) line 17 examine='I need to solve this.': exclamation mark vs period is the only difference."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "elem4_astral_tile-opheld5"
@@ -6680,5 +6584,101 @@ fact = "ra4_key_mould_1-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj:335999 [ra4_key_mould_1] iop5=Destroy. Wiki Items revid 538431 (2011-04-17) line 23: warning 'asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16) line 22: destroy 'does not appear on the game screen and cannot be recovered'. Cache interface content/647/interfaces/confirm_destroy.if3: line 32 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'. Neither wiki page names this item."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "swept_broom-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache [swept_broom] (content/647/scripts/_unpack/all.obj, lines 232578-232603) has no bonus fields, so bonuses are none. Wiki Broomstick revid 523723 (2011-05-22), Infobox Bonuses lines 39-60: all 18 bonus fields are 0 (astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorbmelee 0%, absorbmagic 0%, absorbranged 0%, str, rangestr, prayer, magicdamage). Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ft3_dossier-examine"
+claim_hash = "dbb8c03d11"
+result = "ok"
+detail = "Cache [ft3_dossier] (all.obj line 312262) desc: 'A dossier detailing battle plans against the Fairy Godfather.' Same as the claim. Wiki Fairy dossier revid 531669 (2011-03-08), line 17 examine: 'A dossier detailing battle plans against the Fairy Godfather'. Same words. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ft3_fairy_wand-examine"
+claim_hash = "83631ff205"
+result = "ok"
+detail = "Cache [ft3_fairy_wand] (all.obj line 312380) desc: 'The '#ZFW1 combat apparatus' - it's a magic wand.' Same as the claim. Wiki Fairy wand revid 531687 (2011-03-08), line 15 examine: identical. Claim numbers: 1 (in '#ZFW1'); same '#ZFW1' in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ft3_fairy_wand-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache [ft3_fairy_wand] (all.obj lines 312361-312381) has no bonus fields, so bonuses are none. Wiki Fairy wand revid 531687 (2011-03-08), Infobox Bonuses lines 21-40: all bonus fields are 0 (astab through magicdamage, absorb 0%). Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq3_puzz1_block_w2-examine"
+claim_hash = "aea09d4fd3"
+result = "ok"
+detail = "Cache [vkq3_puzz1_block_w2] (all.obj line 329748) desc: 'A stamped block of metal from a box marked 2.' Wiki Key block labelled '2' revid 539588 (2011-05-21), line 16 examine: 'A stamped block of metal from a box marked \"2\"'. Same words; the only difference is the quote marks around 2, which the spec treats as punctuation. Claim numbers: 2; cache 2; wiki 2."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq3_puzz1_block_w3-examine"
+claim_hash = "938e8a0785"
+result = "ok"
+detail = "Cache [vkq3_puzz1_block_w3] (all.obj line 329765) desc: 'A stamped block of metal from a box marked 3.' Wiki Key block labelled '3' revid 539589 (2011-05-21), line 16 examine: 'A stamped block of metal from a box marked \"3\"'. Same words; only the quote marks around 3 differ, which is punctuation. Claim numbers: 3; cache 3; wiki 3."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq3_puzz1_block_w4-examine"
+claim_hash = "6651beece8"
+result = "ok"
+detail = "Cache [vkq3_puzz1_block_w4] (all.obj line 329783) desc: 'A stamped block of metal from a box marked 4.' Wiki Key block labelled '4' revid 539590 (2011-05-21), line 16 examine: 'A stamped block of metal from a box marked \"4\"'. Same words; only the quote marks around 4 differ, which is punctuation. Claim numbers: 4; cache 4; wiki 4."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq3_puzz1_block_w5-examine"
+claim_hash = "68e355a2b4"
+result = "ok"
+detail = "Cache [vkq3_puzz1_block_w5] (all.obj line 329801) desc: 'A stamped block of metal from a box marked 5.' Wiki Key block labelled '5' revid 539591 (2011-05-21), line 16 examine: 'A stamped block of metal from a box marked \"5\"'. Same words; only the quote marks around 5 differ, which is punctuation. Claim numbers: 5; cache 5; wiki 5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq3_puzz1_block_w6-examine"
+claim_hash = "3915d70c00"
+result = "ok"
+detail = "Cache [vkq3_puzz1_block_w6] (all.obj line 329819) desc: 'A stamped block of metal from a box marked 6.' Wiki Key block labelled '6' revid 539592 (2011-05-21), line 16 examine: 'A stamped block of metal from a box marked \"6\"'. Same words; only the quote marks around 6 differ, which is punctuation. Claim numbers: 6; cache 6; wiki 6."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ft3_mango_with_tooth-examine"
+claim_hash = "c274877173"
+result = "ok"
+detail = "Cache [ft3_mango_with_tooth] (all.obj line 312298) desc: 'A juicy-looking mango with a tooth stuck in it.' Same as the claim. Wiki Mango with tooth revid 542048 (2011-03-08), line 17 examine: 'A juicy looking mango with a tooth stuck in it.' Differs only by the hyphen in 'juicy-looking', which is punctuation. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ghostskull-examine"
+claim_hash = "fb82fde1b5"
+result = "ok"
+detail = "cache all.obj:8249 [ghostskull] desc=Ooooh, spooky! (the claim's text). wiki Muddy skull revid 544459 (2011-03-22) line 15 |examine = Ooooh spooky!, same words, comma removed. Numbers: none in claim. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "vkq2_box-examine"
+claim_hash = "d334ac5ca6"
+result = "ok"
+detail = "cache all.obj:326822 [vkq2_box] desc=I need to solve this! (the claim's text). wiki Puzzle box revid 548668 (2011-04-27) line 17 |examine = I need to solve this., same words, exclamation mark changed to full stop. Numbers: none in claim. Revid date is before build 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

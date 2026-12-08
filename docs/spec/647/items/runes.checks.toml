@@ -2180,54 +2180,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "hvh_catalytic_rune-examine"
-claim_hash = "329447f3a2"
-result = "ok"
-detail = "cache all.obj:212522 desc='A generic non-elemental rune.' (matches claim exactly). wiki Catalytic rune revid 524742 (2011-04-17) line 16 '|examine = A generic non-elemental rune' (same words, no period, capitalisation differs only at start). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dustrune-examine"
-claim_hash = "c6a760a55e"
-result = "ok"
-detail = "cache all.obj:79767 desc='A combined air and earth rune.' (matches claim exactly). wiki Dust rune revid 529908 (2011-05-21) line 17 '|examine = A combined Air and Earth Rune.' (same words, capitalisation differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hvh_elemental_rune-examine"
-claim_hash = "95aa996b31"
-result = "ok"
-detail = "cache all.obj:212507 desc='A generic elemental rune.' (matches claim exactly). wiki Elemental rune revid 530540 (2010-12-23) line 15 '|examine = A generic elemental rune' (same words, no period). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mudrune-examine"
-claim_hash = "4cecab9270"
-result = "ok"
-detail = "cache all.obj:79801 desc='A combined earth and water rune.' (matches claim exactly). wiki Mud rune revid 544450 (2011-03-22) line 16 '|examine = A combined Earth and Water rune.' (same words, capitalisation differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "smokerune-examine"
-claim_hash = "b011b8290b"
-result = "ok"
-detail = "cache all.obj:79784 desc='A combined air and fire rune.' (matches claim exactly). wiki Smoke rune revid 554171 (2011-03-23) line 16 '|examine = A combined Air and Fire Rune.' (same words, capitalisation differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "steamrune-examine"
-claim_hash = "bf3304287e"
-result = "ok"
-detail = "cache all.obj:79733 desc='A combined water and fire rune.' (matches claim exactly). wiki Steam rune revid 555301 (2011-04-21) line 16 '|examine = A combined Water and Fire Rune.' (same words, capitalisation differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "lunar_tiara-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -2452,5 +2404,53 @@ fact = "slug2_rune_water-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: obj [slug2_rune_water] (all.obj line 159807) has iop5=Destroy. Wiki Items revid 538431 (2011-04-17): warning 'asks if the player is sure they want to destroy the item.' Wiki Drop revid 529528 (2011-02-16), Destroy section: destroyed item 'does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): 'Are you sure you want to destroy this object?' (line 32), 'Yes.' (line 45), 'No.' (line 60) match. Both wiki revids are before build 2011-05-23. Claim has no other numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_catalytic_rune-examine"
+claim_hash = "329447f3a2"
+result = "ok"
+detail = "cache obj:hvh_catalytic_rune (all.obj line 212522) desc='A generic non-elemental rune.'; wiki Catalytic rune revid 524742 (2011-04-17, before build 2011-05-23) line 16 '|examine = A generic non-elemental rune'. Same words, only the trailing period differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dustrune-examine"
+claim_hash = "c6a760a55e"
+result = "ok"
+detail = "cache obj:dustrune (all.obj line 79767) desc='A combined air and earth rune.'; wiki Dust rune revid 529908 (2011-05-21, before build 2011-05-23) line 17 '|examine = A combined Air and Earth Rune.'. Same words, case and final period differ only. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hvh_elemental_rune-examine"
+claim_hash = "95aa996b31"
+result = "ok"
+detail = "cache obj:hvh_elemental_rune (all.obj line 212507) desc='A generic elemental rune.'; wiki Elemental rune revid 530540 (2010-12-23, before build 2011-05-23) line 15 '|examine = A generic elemental rune'. Same words, only the trailing period differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mudrune-examine"
+claim_hash = "4cecab9270"
+result = "ok"
+detail = "cache obj:mudrune (all.obj line 79801) desc='A combined earth and water rune.'; wiki Mud rune revid 544450 (2011-03-22, before build 2011-05-23) line 16 '|examine = A combined Earth and Water rune.'. Same words, case and final period differ only. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "smokerune-examine"
+claim_hash = "b011b8290b"
+result = "ok"
+detail = "cache obj:smokerune (all.obj line 79784) desc='A combined air and fire rune.'; wiki Smoke rune revid 554171 (2011-03-23, before build 2011-05-23) line 16 '|examine = A combined Air and Fire Rune.'. Same words, case and final period differ only. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steamrune-examine"
+claim_hash = "bf3304287e"
+result = "ok"
+detail = "cache obj:steamrune (all.obj line 79733) desc='A combined water and fire rune.'; wiki Steam rune revid 555301 (2011-04-21, before build 2011-05-23) line 16 '|examine = A combined Water and Fire Rune.'. Same words, case and final period differ only. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

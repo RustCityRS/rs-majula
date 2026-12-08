@@ -2586,14 +2586,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "noose_wand-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Noose wand revid 545237 (2011-05-22) Infobox Bonuses (line 27): slot=weapon; astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorbmelee/magic/ranged = 0%, str, rangestr, prayer, magicdamage = 0. All zero, matching 'Bonuses: none'. Claim has no numbers apart from the zero values shown."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_spear_1-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -2614,14 +2606,6 @@ fact = "brew_flag_6-examine"
 claim_hash = "c586a1d1d2"
 result = "ok"
 detail = "cache obj:brew_flag_6 desc at all.obj:146517 = 'The flag of The Phasmatys Pride.'; wiki Phasmatys flag revid 547046 (2011-05-22) line 16 |examine = The flag of The Phasmatys Pride. Exact match; no numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brew_flag_6-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Phasmatys flag revid 547046 (2011-05-22) Infobox Bonuses (line 21): astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon = 0; absorb* = 0%; str, rangestr, prayer, magicdamage = 0. All zero, matching 'Bonuses: none'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -2730,14 +2714,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "castlewars_saradomin_banner-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Saradomin flag revid 552277, 2011-05-22, Infobox Bonuses (lines 21-42): every attack, defence, absorb, strength, prayer and magic-damage field is 0 (absorb fields 0%). Matches 'Bonuses: none'. Cache obj:castlewars_saradomin_banner (all.obj:69511-69530) has no bonus fields. Claim has no other numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brut_steel_spear-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -2802,14 +2778,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "brew_flag_5-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:brew_flag_5 (all.obj:146478) has no bonus fields. wiki Treasure flag revid 558989 (2011-05-22) Infobox Bonuses (lines 21-42) has astab through prayer, magicdamage and dsummon all 0. Claim has no numbers other than 0, and it matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pvpw_spear-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -2858,26 +2826,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "castlewars_zamorak_banner-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:castlewars_zamorak_banner (all.obj:69537) has no bonus fields. wiki Zamorak flag revid 562655 (2011-05-21) Infobox Bonuses (lines 22-42) has astab through prayer and magicdamage all 0. Claim has no numbers other than 0, and it matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "godwars_zamorak_spear-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache obj:godwars_zamorak_spear (all.obj:193513) members=yes. wiki Zamorakian spear revid 562728 (2011-05-11) line 7 |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "godwars_zamorak_spear-bonus"
-claim_hash = "da46f55caf"
-result = "ok"
-detail = "Numbers in claim: 85, 65, 65, 75, 13, 13, 12, 13, 2. wiki Zamorakian spear revid 562728 (2011-05-11) Infobox Bonuses (lines 45-70) gives astab +85, aslash +65, acrush +65, str +75, dstab +13, dslash +13, dcrush +12, drange +13, prayer +2. All nine match. cache obj:godwars_zamorak_spear (all.obj:193513) has no bonus fields, so it neither confirms nor contradicts."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -3285,5 +3237,53 @@ fact = "rand_spear_6_ppp_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "all.obj line 273935-273937: [rand_spear_6_ppp_b] iop5=Destroy. wiki Items revid 538431 (2011-04-17) and wiki Drop revid 529528 (2011-02-16) Destroy section as quoted above. cache confirm_destroy.if3 lines 25-53 with the same text. drop.rs2 lines 9-10, 44-47. All sources predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "noose_wand-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:167693 [noose_wand] has no bonus params; wiki Noose wand revid 545237 (2011-05-22) Infobox Bonuses all 0 (astab..drange, dsummon, str, rangestr, prayer, magicdamage, absorb* 0%)"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_flag_6-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:146500 [brew_flag_6] has no bonus params; wiki Phasmatys flag revid 547046 (2011-05-22) Infobox Bonuses all 0"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "castlewars_saradomin_banner-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:69511 [castlewars_saradomin_banner] has no bonus params; wiki Saradomin flag revid 552277 (2011-05-22) Infobox Bonuses all 0"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_flag_5-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:146478 [brew_flag_5] has no bonus params; wiki Treasure flag revid 558989 (2011-05-22) Infobox Bonuses all 0"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "castlewars_zamorak_banner-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:69537 [castlewars_zamorak_banner] has no bonus params; wiki Zamorak flag revid 562655 (2011-05-21) Infobox Bonuses all 0"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars_zamorak_spear-bonus"
+claim_hash = "da46f55caf"
+result = "ok"
+detail = "cache all.obj:193543-193551 param stabattack,85 slashattack,65 crushattack,65 stabdefence,13 slashdefence,13 crushdefence,12 rangedefence,13 strengthbonus,75 prayerbonus,2 (all 9 claim numbers match); wiki Zamorakian spear revid 562728 (2011-05-11) Infobox Bonuses astab +85, aslash +65, acrush +65, str +75, dstab +13, dslash +13, dcrush +12, drange +13, prayer +2"
 checked = "2026-12-07"
 by = "haiku-5.5"

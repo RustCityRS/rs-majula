@@ -5957,14 +5957,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mud_pie-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Mud pie revid 544448, 2011-05-17, Infobox Bonuses (lines 38-61): slot=weapon; astab/aslash/acrush/amagic/arange = 0; dstab/dslash/dcrush/dmagic/drange/dsummon = 0; absorbmelee/absorbmagic/absorbranged = 0%; str/rangestr/magicdamage/prayer = 0; aspeed=no. Cache obj:mud_pie (all.obj:118732-118760) has no bonus params. Claim 'Bonuses: none' matches; the only numbers in the source are the zeros (0, 0%), which agree with 'none'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "crcs_bronze_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6161,38 +6153,6 @@ fact = "sling-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache all.obj:330259-330281 [sling] has no members=yes line (free-to-play); wiki Sling revid 554011 (2011-05-18) line 6 |members = No. Revid date before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_javelin__p_5642-examine"
-claim_hash = "c8137eadc5"
-result = "ok"
-detail = "cache all.obj:13057 is in the bronze javelin section, desc=A bronze tipped javelin.; all.obj:95721 in the bronze_javelin__p_5642 section (header 95698) reads A bronze tipped javelin. The wiki Bronze javelin revid 523558 (2011-05-22, before build 2011-05-23) has |examine = A bronze-tipped javelin. Same words; the difference is only the hyphen."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "iron_javelin__p_5643-examine"
-claim_hash = "9265893699"
-result = "ok"
-detail = "cache all.obj:95748 in the iron_javelin__p_5643 section (header 95725) reads An iron tipped javelin.; wiki Iron javelin revid 538264 (2011-05-22, before build 2011-05-23) has |examine = An iron-tipped javelin. Same words; only the hyphen differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "iron_javelin__p_5649-examine"
-claim_hash = "9265893699"
-result = "ok"
-detail = "cache all.obj:95920 in the iron_javelin__p_5649 section (header 95897) reads An iron tipped javelin.; wiki Iron javelin revid 538264 (2011-05-22, before build 2011-05-23) has |examine = An iron-tipped javelin. Same words; only the hyphen differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "phoenix_crossbow-examine"
-claim_hash = "2afd5d7279"
-result = "ok"
-detail = "cache all.obj:11576 in the phoenix_crossbow section (header 11544) reads desc=Second-rate crossbow; former property of the Phoenix Gang.; wiki Phoenix crossbow revid 547084 (2011-04-23, before build 2011-05-23) has |examine = Second-rate crossbow, former property of the Phoenix Gang. Same words; the semicolon vs comma is the only difference."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6500,5 +6460,45 @@ fact = "rand_shortbow_2_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj:rand_shortbow_2_b (all.obj line 260928) has iop5=Destroy (line 260930). wiki Items revid 538431 (2011-04-17): warning 'asks if the player is sure they want to destroy the item'. wiki Drop revid 529528 (2011-02-16), Destroy section: destroyed items 'do not appear on the game screen and cannot be recovered'. cache interface confirm_destroy.if3 text 'Are you sure you want to destroy this object?', 'Yes.' and 'No.'. The object entry itself does not reference confirm_destroy; drop.rs2 line 47 opens it and line 52 deletes the slot on Yes. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_javelin__p_5642-examine"
+claim_hash = "c8137eadc5"
+result = "ok"
+detail = "Cache obj:bronze_javelin__p_5642 (all.obj:95721) desc=A bronze tipped javelin.; wiki Bronze javelin revid 523558 (2011-05-22) line 16 |examine = A bronze-tipped javelin. Same words, hyphen vs space. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_javelin__p_5643-examine"
+claim_hash = "9265893699"
+result = "ok"
+detail = "Cache obj:iron_javelin__p_5643 (all.obj:95748) desc=An iron tipped javelin.; wiki Iron javelin revid 538264 (2011-05-22) line 15 |examine = An iron-tipped javelin. Same words, hyphen vs space. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_javelin__p_5649-examine"
+claim_hash = "9265893699"
+result = "ok"
+detail = "Cache obj:iron_javelin__p_5649 (all.obj:95920) desc=An iron tipped javelin.; wiki Iron javelin revid 538264 (2011-05-22) line 15 |examine = An iron-tipped javelin. Same words, hyphen vs space. Claim has no numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mud_pie-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Wiki Mud pie revid 544448 (2011-05-17) Infobox Bonuses (line 38, slot = weapon): astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon = 0; absorbmelee/absorbmagic/absorbranged = 0%; str, rangestr, magicdamage, prayer = 0; aspeed = no. All zero, so bonuses none. Cache obj:mud_pie (all.obj:118732) has no bonus fields. Numbers in claim: none beyond 0, which matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "phoenix_crossbow-examine"
+claim_hash = "2afd5d7279"
+result = "ok"
+detail = "Cache obj:phoenix_crossbow (all.obj:11576) desc=Second-rate crossbow; former property of the Phoenix Gang.; wiki Phoenix crossbow revid 547084 (2011-04-23) line 16 |examine = Second-rate crossbow, former property of the Phoenix Gang. Semicolon vs comma only. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

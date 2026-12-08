@@ -4894,14 +4894,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "crcs_male_acrobat_legs-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:crcs_male_acrobat_legs (all.obj:227156-227169) has no bonus params. Wiki Acrobat pants revid 517513 (2011-05-13) Infobox Bonuses: all attack, defence, dsummon, absorb (0%), str, rangestr, prayer and magicdamage fields = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_platelegs-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -4910,26 +4902,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_platelegs-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "Cache obj:adamant_platelegs (all.obj:18039-18047): magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. Wiki Adamant platelegs revid 517855 (2011-05-01) Infobox Bonuses: amagic -21, arange -7, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%, astab/aslash/acrush 0. Wiki also shows dsummon +10 (not in the claim; no summoning param in cache)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_platelegs_gold-examine"
 claim_hash = "9e30901e63"
 result = "ok"
 detail = "Cache obj:adamant_platelegs_gold (all.obj:44324) desc=Adamant platelegs with gold trim. Wiki Adamant platelegs (g) revid 517856 (2011-05-13) infobox line 14: |examine = Adamant platelegs with gold trim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_platelegs_gold-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "Cache obj:adamant_platelegs_gold (all.obj:44329-44337): magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. Wiki Adamant platelegs (g) revid 517856 (2011-05-13) Infobox Bonuses: amagic -21, arange -7, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%, astab/aslash/acrush 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5014,26 +4990,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_platelegs_trim-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "wiki Adamant platelegs (t), revid 517862, 2011-04-13 Infobox Bonuses: amagic -21, arange -7, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, dsummon +10, absorbmelee 1%, absorbranged 3%. Cache all.obj:44116 [adamant_platelegs_trim] has magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. Claim's listed values match both; no summoning-defence param in the cache block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_plateskirt-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "wiki Adamant plateskirt, revid 517863, 2011-05-13 (before build 2011-05-23): infobox '|members = No'. Cache obj block all.obj:18382 [adamant_plateskirt] has no members=yes line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_plateskirt-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "wiki Adamant plateskirt, revid 517863, 2011-05-13 Infobox Bonuses: amagic -21, arange -7, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, dsummon +10, absorbmelee 1%, absorbranged 3%. Cache all.obj:18382 [adamant_plateskirt] has magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. Claim's listed values match; no summoning-defence param in the cache block."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5050,14 +5010,6 @@ fact = "adamant_plateskirt_gold-examine"
 claim_hash = "f0be161eed"
 result = "ok"
 detail = "Cache obj:adamant_plateskirt_gold (all.obj line 59825) has desc=Adamant plateskirt with gold trim. Wiki Adamant plateskirt (g) revid 517864 (2011-04-17) line 12 has |examine = Adamant plateskirt with gold trim. Both match the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_plateskirt_gold-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "Cache obj:adamant_plateskirt_gold (all.obj lines 59830-59838) has magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3, all matching the claim. Wiki Adamant plateskirt (g) revid 517864 (2011-04-17) Infobox Bonuses lines 26-40 give the same nine values. Wiki line 33 has dsummon +10; no param=*summon* line exists in content/647/scripts/_unpack, which the claim's note states correctly."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5158,14 +5110,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_plateskirt_trim-bonus"
-claim_hash = "19de8fd715"
-result = "ok"
-detail = "Cache all.obj:59789-59797 gives magicattack -21, rangeattack -7, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3, all matching the claim. Wiki revid 517870, 2011-05-13, Infobox Bonuses lines 27-41 show the same nine values. The wiki's dsummon +10 is outside the claim and has no cache param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "agile_agility_legs-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5242,14 +5186,6 @@ fact = "godwars2_zaros_legs-examine"
 claim_hash = "53b352c271"
 result = "ok"
 detail = "cache obj.all.obj:336514 [godwars2_zaros_legs] desc=The bottom half of ceremonial robes dedicated to an ancient god.; wiki Ancient ceremonial legs revid 518857 (2011-03-27) line 16 |examine = The bottom half of ceremonial robes dedicated to an ancient god."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "godwars2_zaros_legs-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Ancient ceremonial legs revid 518857 (2011-03-27) Infobox Bonuses lines 23-44: all attack, defence, dsummon, absorb, str, rangestr, prayer fields are 0 or 0%, magicdamage 0%; cache obj.all.obj:336496-336516 [godwars2_zaros_legs] has no bonus params"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5526,14 +5462,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_dragonhide_chaps-examine"
-claim_hash = "9b64bb460f"
-result = "ok"
-detail = "cache all.obj:42227 desc=\"Made from 100% real dragonhide.\" matches; wiki revid 521820 (2011-05-07) infobox line 16 |examine = Made from 100% real dragonhide. matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "agrith_desert_robe_dyed-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5550,14 +5478,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "agrith_desert_robe_dyed-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj:112774-112791 has no param bonus lines (none set); wiki revid 521858 (2011-01-05) Infobox Bonuses all 0 (astab..dsummon, absorb 0%)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_elegant_pants_male-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5566,26 +5486,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "trail_elegant_pants_male-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj:171904-171920 has no param bonus lines (none set); wiki revid 521886 (2011-04-14) Infobox Bonuses all 0 (astab..dsummon, absorb 0%)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_platelegs-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache all.obj:18095-18131 has no members= line (free-to-play); wiki revid 522061 (2011-05-12) infobox line 6 |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_platelegs-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "cache all.obj:18123-18129 magicattack=-21, rangeattack=-7, stabdefence=21, slashdefence=20, crushdefence=19, magicdefence=-4 (18128), rangedefence=20 (18129); wiki revid 522061 (2011-05-12) Infobox Bonuses amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5602,14 +5506,6 @@ fact = "black_platelegs_gold-examine"
 claim_hash = "3e041ecd9a"
 result = "ok"
 detail = "Wiki Black platelegs (g) revid 522063, 2011-05-11, line 16: |examine = Black platelegs with gold trim. Cache obj:black_platelegs_gold (all.obj:43942), desc=Black platelegs with gold trim. Both match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_platelegs_gold-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "Wiki Black platelegs (g) revid 522063, 2011-05-11, Infobox Bonuses lines 33-39: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20. These match the claim. Cache obj:black_platelegs_gold (all.obj:43942) holds only param_749,defence and param_750,10 and no bonus values, so the bonus figures rest on the wiki alone. The wiki's dsummon +3 line (line 40) is not claimed here."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5710,14 +5606,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_platelegs_trim-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "Cache obj [black_platelegs_trim] (all.obj:43777-43783): magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki revid 522069 (2011-05-11) Infobox Bonuses: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20; dsummon +3 is not claimed. No summoning param in the cache block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_plateskirt-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5734,26 +5622,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_plateskirt-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "Cache obj [black_plateskirt] (all.obj:18368-18374): magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki revid 522070 (2011-04-14) Infobox Bonuses: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20; dsummon +3 is not claimed. No summoning param in the cache block."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_plateskirt_gold-examine"
 claim_hash = "21f6a7a29b"
 result = "ok"
 detail = "wiki revid 522071 (2011-04-14) line 16: |examine = Black plateskirt with gold trim. Cache obj [black_plateskirt_gold] (all.obj:59745) desc=Black plateskirt with gold trim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_plateskirt_gold-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "Cache obj [black_plateskirt_gold] (all.obj:59750-59756): magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki revid 522071 (2011-04-14) Infobox Bonuses: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20; dsummon +3 is not claimed. No summoning param in the cache block."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5854,14 +5726,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_plateskirt_trim-bonus"
-claim_hash = "427175cb53"
-result = "ok"
-detail = "Cache all.obj:59711-59717: magicattack=-21, rangeattack=-7, stabdefence=21, slashdefence=20, crushdefence=19, magicdefence=-4, rangedefence=20; matches the claim exactly. Wiki revid 522077, 2011-04-14, Infobox Bonuses lines 32-38 match (amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20). The wiki's dsummon +3 (line 39) is not claimed and no cache summon param exists."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_skirt-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5874,14 +5738,6 @@ fact = "black_skirt-examine"
 claim_hash = "b353131954"
 result = "ok"
 detail = "Cache all.obj:17121 desc=Clothing favoured by women and dark wizards. Wiki revid 522106, 2011-05-22, line 14: |examine = Clothing favoured by women and dark wizards."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_skirt-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache all.obj:17103-17122 has no bonus param= lines (none). Wiki revid 522106, 2011-05-22, Infobox Bonuses lines 30-43 all 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5902,26 +5758,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "blue_dragonhide_chaps-examine"
-claim_hash = "9b64bb460f"
-result = "ok"
-detail = "Cache all.obj:42157 desc=Made from 100% real dragonhide. Wiki revid 522479, 2011-04-25, line 17: |examine = Made from 100% real dragonhide."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_elegant_pants_male_b-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache all.obj:172050 members=yes in [trail_elegant_pants_male_b] (172042-172070). Wiki Blue elegant legs revid 522532, 2011-02-12, line 7: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_elegant_pants_male_b-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue elegant legs revid 522532 (2011-02-12) Infobox Bonuses lines 23-44: all stat bonuses 0, absorb 0%, magicdamage 0%, str 0, rangestr 0, prayer 0. Cache obj block (all.obj line 172042) has no bonus fields, so it neither confirms nor contradicts."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5942,26 +5782,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "trail_elegant_pants_female_b-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue elegant skirt revid 522534 (2011-04-14) Infobox Bonuses lines 23-44: all stat bonuses 0, absorb 0%, magicdamage 0%. Cache obj block (all.obj line 172387) has no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "blue_skirt-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "wiki Blue skirt revid 522581 (2011-05-22) line 4: members = No. Cache all.obj block [blue_skirt] (line 17049-17068) has no members= line, consistent with free-to-play. Infobox text in the same revid says the skirt is available to both free and members, but the infobox field is members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "blue_skirt-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue skirt revid 522581 (2011-05-22) Infobox Bonuses lines 24-45: all stat bonuses 0, absorb 0%, magicdamage 0, str 0, rangestr 0, prayer 0. Cache block [blue_skirt] (line 17049) has no bonus fields."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5974,26 +5798,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "blue_skirt_trim_gold-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue skirt (g) revid 522582 (2011-04-16) Infobox Bonuses lines 24-46: all stat bonuses 0, absorb 0%, magicdamage 0, rangestr 0. Article text line 20 also says There are no bonuses. Cache block (line 122042) has no bonus fields."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "blue_skirt_trim-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "wiki Blue skirt (t) revid 522583 (2011-04-14) line 6: members = No. Cache all.obj block [blue_skirt_trim] (line 122069) has no members= line, consistent with free-to-play."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "blue_skirt_trim-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue skirt (t) revid 522583 (2011-04-14) Infobox Bonuses (slot = legs, lines 24-39) has every bonus field at 0, including dsummon. The cache block obj:blue_skirt_trim (all.obj 122069-122088) has no bonus lines, so nothing contradicts 'Bonuses: none'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6014,14 +5822,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_platelegs-bonus"
-claim_hash = "1ca1ba074f"
-result = "ok"
-detail = "wiki Bronze platelegs revid 523616 (2011-04-14) Infobox Bonuses (lines 22-44): amagic -21, arange -7, dstab +8, dslash +7, dcrush +6, dmagic -4, drange +7. These match the claim (magicattack -21, rangeattack -7, stabdefence 8, slashdefence 7, crushdefence 6, magicdefence -4, rangedefence 7). The cache block (all.obj 18055-18079) has no bonus lines to contradict this."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bronze_plateskirt-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -6034,14 +5834,6 @@ fact = "bronze_plateskirt-examine"
 claim_hash = "a9c82924e6"
 result = "ok"
 detail = "cache obj:bronze_plateskirt (all.obj line 18322) desc = 'Designer leg protection.'. wiki Bronze plateskirt revid 523617 (2011-04-14) line 17 examine = 'Designer leg protection.'. Identical."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_plateskirt-bonus"
-claim_hash = "1ca1ba074f"
-result = "ok"
-detail = "wiki Bronze plateskirt revid 523617 (2011-04-14) Infobox Bonuses (lines 25-47): amagic -21, arange -7, dstab +8, dslash +7, dcrush +6, dmagic -4, drange +7. These match the claim. The cache block (all.obj 18302-18326) has no bonus lines to contradict this."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6070,14 +5862,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tol_player_construction_trousers-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Builder's trousers revid 523905 (2011-05-22) Infobox Bonuses lines 20-41: astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon all 0; absorb 0% x3; str, rangestr, prayer, magicdamage all 0. Cache [tol_player_construction_trousers] (all.obj line 180372) has no stat fields, so nothing conflicts."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "drill_bottoms-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -6090,14 +5874,6 @@ fact = "drill_bottoms-examine"
 claim_hash = "5bbfe78def"
 result = "ok"
 detail = "cache all.obj [drill_bottoms] (line 111314) line 111329: desc=Examine what?; wiki Camo bottoms revid 524393 (2011-05-14) line 13: |examine = Examine what?"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "drill_bottoms-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Camo bottoms revid 524393 (2011-05-14) Infobox Bonuses lines 21-42: astab through dsummon all 0; absorb 0% x3; str, rangestr, prayer, magicdamage all 0. Page text line 19 says the bottoms bring no stat bonuses. Cache [drill_bottoms] (line 111314) has no stat fields, so nothing conflicts."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6182,14 +5958,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "crcs_clown_legs-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Clown leggings revid 525917 (2011-05-22) {{Infobox Bonuses}} lines 23-44 set every bonus field to 0 (astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorb*, str, rangestr, prayer, magicdamage). Cache block all.obj:226954-226972 has no bonus keys, so the cache adds nothing either way; the wiki carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mob_reward_lvl2_skirt-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6206,14 +5974,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mob_reward_lvl2_skirt-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Commander skirt revid 526239 (2011-05-12) {{Infobox Bonuses}} lines 23-45 set every bonus field to 0 (astab through magicdamage, plus absorb* and dsummon). Cache block all.obj:247703-247726 has no bonus keys. The wiki carries the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mob_reward_lvl2_legs-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6226,14 +5986,6 @@ fact = "mob_reward_lvl2_legs-examine"
 claim_hash = "8db9a2f374"
 result = "ok"
 detail = "wiki Commander trousers revid 526241 (2011-05-21) |examine = 'With creases like knives.' (line 18); cache obj:mob_reward_lvl2_legs desc=With creases like knives. (content/647/scripts/_unpack/all.obj:247699)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl2_legs-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki revid 526241 (2011-05-21) Infobox Bonuses slot=legs, all stat and absorb fields 0 (astab..prayer, lines 22-41). Cache obj:mob_reward_lvl2_legs (all.obj:247677-247701) has no bonus params; only param_821=89600 and param_1397=1."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6406,14 +6158,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rocko_izzy_guard_trousers-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki revid 527323 (2011-05-22) Infobox Bonuses lines 21-42: astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage all 0; absorbmelee/absorbmagic/absorbranged 0%. cache all.obj [rocko_izzy_guard_trousers] lines 222062-222080 contain no bonus fields (no bonus params), consistent with none. Revid predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "luc2_dagonhai_robe_bottom-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6450,46 +6194,6 @@ fact = "roguetrader_carpetsller_legs2-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "wiki revid 528229 (2011-04-23) line 7: |members = Yes. cache all.obj:106830 members=yes in [roguetrader_carpetsller_legs2]. Revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "roguetrader_carpetsller_legs2-examine"
-claim_hash = "56d8e693d5"
-result = "ok"
-detail = "wiki revid 528229 (2011-04-23) line 17: |examine = Better than factor 50 sun cream. cache all.obj:106839 desc=Better than factor 50 sun cream. Revid predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "roguetrader_carpetsller_legs2-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Desert legs revid 528229 (2011-04-23), Infobox Bonuses lines 24-46: astab through magicdamage all 0, str 0, rangestr 0, prayer 0, absorb 0%. cache all.obj [roguetrader_carpetsller_legs2] line 106822-106840 has no bonus keys."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_platelegs-examine"
-claim_hash = "242c9db811"
-result = "ok"
-detail = "cache all.obj:18118 desc=These look pretty heavy.; wiki Black platelegs revid 522061 (2011-05-12, before build 2011-05-23) line 16 |examine = These look pretty heavy"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_elegant_pants_male_b-examine"
-claim_hash = "69ca01bc0d"
-result = "ok"
-detail = "cache all.obj:172069 desc=A rather elegant pair of men's blue pantaloons.; wiki Blue elegant legs revid 522532 (2011-02-12, before build) line 18 |examine = A rather elegant pair of men's blue pantaloons"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "blue_skirt_trim-examine"
-claim_hash = "89a2ef422b"
-result = "ok"
-detail = "cache all.obj:122087 desc=Leg covering favoured by women and wizards, with a colourful trim!; wiki Blue skirt (t) revid 522583 (2011-04-14, before build) line 16 |examine = Leg covering favoured by women and wizards. With a colourful trim! (punctuation/case difference only)"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6862,5 +6566,301 @@ fact = "pvpw_platelegs_20_used-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:pvpw_platelegs_20_used has iop5=Destroy (all.obj:229997). Wiki Drop revid 529528 (2011-02-16) s.Destroy: destroy 'does not appear on the game screen and cannot be recovered', warning given 'with very few exceptions'. Wiki Items revid 538431 (2011-04-17): warning 'asks if the player is sure they want to destroy the item'. Cache interface confirm_destroy (interfaces/confirm_destroy.if3, 94:2) reads 'Are you sure you want to destroy this object?'. Both wiki revids predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crcs_male_acrobat_legs-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Claim numbers: none (all bonuses 0). wb: wiki Acrobat pants revid 517513, Infobox Bonuses 2011-05-13: slot legs; astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage all 0; absorbmelee/absorbmagic/absorbranged all 0%. c: cache obj:crcs_male_acrobat_legs (all.obj line 227156) gives name 'Acrobat pants' and no bonus params, so the bonuses come from the wiki only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platelegs-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant platelegs revid 517855, Infobox Bonuses 2011-05-01: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: wiki dsummon +10 confirmed; grep of all.param for 'summon' (case-insensitive) finds no entry. c: cache obj:adamant_platelegs (all.obj line 18012) gives name 'Adamant platelegs' and params defence/30 but no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platelegs_gold-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant platelegs (g) revid 517856, Infobox Bonuses 2011-05-13: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: dsummon +10 on the page; no 'summon' param in all.param. c: cache obj:adamant_platelegs_gold (all.obj line 44302) gives name 'Adamant platelegs (g)' and no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platelegs_trim-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant platelegs (t) revid 517862, Infobox Bonuses 2011-04-13: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: dsummon +10 on the page; no 'summon' param in all.param. c: cache obj:adamant_platelegs_trim (all.obj line 44116) gives name 'Adamant platelegs (t)' and no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_plateskirt-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant plateskirt revid 517863, Infobox Bonuses 2011-05-13: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: dsummon +10 on the page; no 'summon' param in all.param. c: cache obj:adamant_plateskirt (all.obj line 18382) gives name 'Adamant plateskirt' and params defence/30 but no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_plateskirt_gold-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant plateskirt (g) revid 517864, Infobox Bonuses 2011-04-17: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: dsummon +10 on the page; no 'summon' param in all.param. c: cache obj:adamant_plateskirt_gold (all.obj line 59800) gives name 'Adamant plateskirt (g)' and no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_plateskirt_trim-bonus"
+claim_hash = "19de8fd715"
+result = "ok"
+detail = "Claim numbers: rangeattack -7, magicattack -21, stabdefence 33, slashdefence 31, crushdefence 29, magicdefence -4, rangedefence 31, absorbmelee 1, absorbranged 3. wb: wiki Adamant plateskirt (t) revid 517870, Infobox Bonuses 2011-05-13: arange -7, amagic -21, dstab +33, dslash +31, dcrush +29, dmagic -4, drange +31, absorbmelee 1%, absorbranged 3%; all match. Summoning note: dsummon +10 on the page; no 'summon' param in all.param. c: cache obj:adamant_plateskirt_trim (all.obj line 59759) gives name 'Adamant plateskirt (t)' and no bonus fields."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars2_zaros_legs-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Claim numbers: none (all bonuses 0). wb: wiki Ancient ceremonial legs revid 518857, Infobox Bonuses 2011-03-27: slot legs; all attack, defence, dsummon, str, rangestr, prayer 0; magicdamage 0%, absorbmelee 0%, absorbmagic 0%, absorbranged 0%. c: cache obj:godwars2_zaros_legs (all.obj line 336496) gives name 'Ancient ceremonial legs' and no bonus params, so the bonuses come from the wiki only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_dragonhide_chaps-examine"
+claim_hash = "9b64bb460f"
+result = "ok"
+detail = "Claim numbers: 100. wb: wiki Black d'hide chaps revid 521820, dated 2011-05-07: examine = 'Made from 100% real dragonhide.' (100 matches). c: cache obj:black_dragonhide_chaps (all.obj line 42227) gives desc=Made from 100% real dragonhide."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "agrith_desert_robe_dyed-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Claim numbers: none (all bonuses 0). wb: wiki Black desert robe revid 521858, Infobox Bonuses 2011-01-05: slot legs; all attack, defence, dsummon, str, rangestr, prayer, magicdamage 0; absorbmelee, absorbmagic, absorbranged 0%. c: cache obj:agrith_desert_robe_dyed (all.obj line 112774) gives name 'Black desert robe' and no bonus params, so the bonuses come from the wiki only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_pants_male-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:171904 [trail_elegant_pants_male] has no bonus param lines (block ends at wearpos=legs, line 171920). Wiki Black elegant legs revid 521886 (2011-04-14) Infobox Bonuses lines 23-45: every field is 0, including dsummon = 0. Claim is 'none', and no number in the claim conflicts."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platelegs-examine"
+claim_hash = "242c9db811"
+result = "ok"
+detail = "Cache all.obj:18118 desc=These look pretty heavy. Wiki Black platelegs revid 522061 (2011-05-12) line 16 |examine = These look pretty heavy (same words, no trailing period). Claim allows punctuation differences."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platelegs-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:18123-18129: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki revid 522061 (2011-05-12) Infobox lines 30-37: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: grep for param=...summon... in all.obj returns 0 matches, so no named cache param holds summoning defence."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platelegs_gold-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:43960-43966: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki Black platelegs (g) revid 522063 (2011-05-11) Infobox lines 33-40: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: 0 summon params in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platelegs_trim-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:43777-43783: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki Black platelegs (t) revid 522069 (2011-05-11) Infobox lines 32-39: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: 0 summon params in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_plateskirt-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:18368-18374: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki Black plateskirt revid 522070 (2011-04-14) Infobox lines 31-38: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: 0 summon params in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_plateskirt_gold-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:59750-59756: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki Black plateskirt (g) revid 522071 (2011-04-14) Infobox lines 27-34: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: 0 summon params in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_plateskirt_trim-bonus"
+claim_hash = "427175cb53"
+result = "ok"
+detail = "Numbers in claim: -7, -21, 21, 20, 19, -4, 20, summon +3. Cache all.obj:59711-59717: magicattack -21, rangeattack -7, stabdefence 21, slashdefence 20, crushdefence 19, magicdefence -4, rangedefence 20. Wiki Black plateskirt (t) revid 522077 (2011-04-14) Infobox lines 32-39: amagic -21, arange -7, dstab +21, dslash +20, dcrush +19, dmagic -4, drange +20, dsummon +3. Summoning note: 0 summon params in all.obj."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_skirt-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:17103-17122 [black_skirt] has no bonus param lines. Wiki Black skirt revid 522106 (2011-05-22, before the 2011-05-23 build) Infobox Bonuses lines 28-47: every field is 0. Claim is 'none'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_dragonhide_chaps-examine"
+claim_hash = "9b64bb460f"
+result = "ok"
+detail = "Cache all.obj:42157 desc=Made from 100% real dragonhide. Wiki Blue d'hide chaps revid 522479 (2011-04-25) line 17 |examine = Made from 100% real dragonhide. Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_pants_male_b-examine"
+claim_hash = "69ca01bc0d"
+result = "ok"
+detail = "cache obj:trail_elegant_pants_male_b desc (all.obj:172069) = 'A rather elegant pair of men's blue pantaloons.' matches the claim. Wiki Blue elegant legs revid 522532 (2011-02-12) line 18 examine = 'A rather elegant pair of men's blue pantaloons' matches. Both sources are dated before 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_pants_male_b-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:trail_elegant_pants_male_b (all.obj:172042-172070) has no param/bonus lines, so no bonuses. Wiki Blue elegant legs revid 522532 (2011-02-12) Infobox Bonuses: all astab..magicdamage fields are 0 (lines 23-42)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_pants_female_b-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:trail_elegant_pants_female_b (all.obj:172387-172415) has no param/bonus lines, so no bonuses. Wiki Blue elegant skirt revid 522534 (2011-04-14) Infobox Bonuses: all fields 0 (lines 23-42)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_skirt-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:blue_skirt (all.obj:17049-17068) has no param/bonus lines, so no bonuses. Wiki Blue skirt revid 522581 (2011-05-22) Infobox Bonuses: all fields 0 (lines 24-45). 2011-05-22 is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_skirt_trim_gold-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:blue_skirt_trim_gold (all.obj:122042-122061) has no param/bonus lines, so no bonuses. Wiki Blue skirt (g) revid 522582 (2011-04-16) Infobox Bonuses: all fields 0 (lines 24-46)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_skirt_trim-examine"
+claim_hash = "89a2ef422b"
+result = "ok"
+detail = "cache obj:blue_skirt_trim desc (all.obj:122087) = 'Leg covering favoured by women and wizards, with a colourful trim!' matches the claim exactly. Wiki Blue skirt (t) revid 522583 (2011-04-14) line 16 reads 'Leg covering favored by women and wizards. With a colourful trim!'. That wiki line differs in spelling ('favored' vs 'favoured') and punctuation, so the claim's statement that the wiki has the same words is not exact, but the cache source settles the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_skirt_trim-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:blue_skirt_trim (all.obj:122069-122088) has no param/bonus lines, so no bonuses. Wiki Blue skirt (t) revid 522583 (2011-04-14) Infobox Bonuses: all fields 0 (lines 24-46)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_platelegs-bonus"
+claim_hash = "1ca1ba074f"
+result = "ok"
+detail = "cache obj:bronze_platelegs (all.obj:18055-18087) params: magicattack,-21; rangeattack,-7; stabdefence,8; slashdefence,7; crushdefence,6; magicdefence,-4; rangedefence,7. All seven numbers match the claim. Wiki Bronze platelegs revid 523616 (2011-04-14) Infobox Bonuses: amagic -21, arange -7, dstab +8, dslash +7, dcrush +6, dmagic -4, drange +7 (lines 22-44). Numbers checked: -7, -21, 8, 7, 6, -4, 7 all found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_plateskirt-bonus"
+claim_hash = "1ca1ba074f"
+result = "ok"
+detail = "cache obj:bronze_plateskirt (all.obj:18302-18333) params: magicattack,-21; rangeattack,-7; stabdefence,8; slashdefence,7; crushdefence,6; magicdefence,-4; rangedefence,7. All seven numbers match the claim. Wiki Bronze plateskirt revid 523617 (2011-04-14) Infobox Bonuses: amagic = -21, arange = -7, dstab = +8, dslash = +7, dcrush = +6, dmagic = -4, drange = +7 (lines 25-47). Numbers checked: -7, -21, 8, 7, 6, -4, 7 all found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_player_construction_trousers-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:tol_player_construction_trousers (all.obj:180372-180389) has no param/bonus lines, so no bonuses. Wiki Builder's trousers revid 523905 (2011-05-22) Infobox Bonuses: all fields 0 (lines 20-41). 2011-05-22 is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "drill_bottoms-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Camo bottoms revid 524393, Infobox Bonuses dated 2011-05-14 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0), and text says 'The Camo bottoms bring no stat bonuses'. cache obj:drill_bottoms (all.obj:111314) has no bonus fields. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crcs_clown_legs-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Clown leggings revid 525917, Infobox Bonuses dated 2011-05-22 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0). cache obj:crcs_clown_legs (all.obj:226954) has no bonus fields. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl2_skirt-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Commander skirt revid 526239, Infobox Bonuses dated 2011-05-12 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0). cache obj:mob_reward_lvl2_skirt (all.obj:247703) has no bonus fields. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mob_reward_lvl2_legs-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Commander trousers revid 526241, Infobox Bonuses dated 2011-05-21 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0%). cache obj:mob_reward_lvl2_legs (all.obj:247677) has no bonus fields. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rocko_izzy_guard_trousers-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Customs trousers revid 527323, Infobox Bonuses dated 2011-05-22 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0). cache obj:rocko_izzy_guard_trousers (all.obj:222062) has no bonus fields. Claim numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "roguetrader_carpetsller_legs2-examine"
+claim_hash = "56d8e693d5"
+result = "ok"
+detail = "wiki Desert legs revid 528229, dated 2011-04-23 (before build 2011-05-23), line 17: '|examine = Better than factor 50 sun cream.'. cache obj:roguetrader_carpetsller_legs2 (all.obj:106839): desc=Better than factor 50 sun cream. Claim number 50 matches source 50."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "roguetrader_carpetsller_legs2-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "wiki Desert legs revid 528229, Infobox Bonuses dated 2011-04-23 (before build 2011-05-23): every bonus field is 0 (astab..dsummon, absorb 0%, str, rangestr, prayer, magicdamage 0%). cache obj:roguetrader_carpetsller_legs2 (all.obj:106822) has no bonus fields. Claim numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

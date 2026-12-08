@@ -6403,54 +6403,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "dragon_bones-examine"
-claim_hash = "1d21b5b67b"
-result = "ok"
-detail = "cache obj:dragon_bones (all.obj line 7992) desc 'These would feed a dog for months.'; wiki Dragon bones revid 529098 (2026 dump date per entry: 2011-05-22) line 16 'These would feed a dog for months!' - differs only in final punctuation. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hammerstone_hops-examine"
-claim_hash = "e87c3cdf84"
-result = "ok"
-detail = "cache obj:hammerstone_hops (all.obj line 100787) desc 'A handful of Hammerstone Hops.'; wiki Hammerstone hops revid 536500 (2011-05-22) line 17 'A handful of Hammerstone hops.' - differs only in case of 'Hops'. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hard_leather-examine"
-claim_hash = "5cbf5a0516"
-result = "ok"
-detail = "cache obj:hard_leather (all.obj line 31387) desc 'It's a piece of hard leather.'; wiki Hard leather revid 536558 (2011-04-21) line 16 'It's a piece of hard leather' - differs only in trailing period. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "krandorian_hops-examine"
-claim_hash = "53cadcc5f6"
-result = "ok"
-detail = "cache obj:krandorian_hops (all.obj line 100868) desc 'A handful of Krandorian Hops.'; wiki Krandorian hops revid 539927 (2011-04-14) line 16 'A handful of Krandorian hops.' - differs only in case of 'Hops'. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "quest_lunar_magic_ore-examine"
-claim_hash = "daa1d4ad6f"
-result = "ok"
-detail = "cache obj:quest_lunar_magic_ore (all.obj line 148084) desc 'This needs refining.'; wiki Lunar ore revid 541424 (2011-05-19) line 15 'This needs refining' - differs only in trailing period. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "maple_logs_pyre-examine"
-claim_hash = "64345177c6"
-result = "ok"
-detail = "cache obj:maple_logs_pyre (all.obj line 59068) desc 'Maple logs prepared with sacred oil for a funeral pyre.'; wiki Maple pyre logs revid 542102 (2011-04-16) line 16 'Maple logs prepared with sacred oil for a funeral pyre' - differs only in trailing period. Numbers in claim: none."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "glomem_diamond_root_magic-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6875,10 +6827,59 @@ detail = "Cache: all.obj line 187544 `iop5=Destroy` on [brut_barbarian_bones_bad
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "dragon_bones-examine"
+claim_hash = "1d21b5b67b"
+result = "ok"
+detail = "cache obj:dragon_bones line 7992 desc=These would feed a dog for months. (exact). wiki Dragon bones revid 529098 2011-05-22 line 16 |examine = These would feed a dog for months! (final punctuation only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "dragon_leather-examine"
 claim_hash = "3fb4eeb1a0"
 result = "ok"
-detail = "Cache all.obj [dragon_leather] (line 31413) has desc=It's a piece of prepared green dragonhide., matching the claim exactly. Wiki Green dragon leather revid 535475 (2011-04-14), infobox line 16: |examine = It's a piece of prepared green dragon hide. Same letters; the only difference is the split in dragon hide, which the claim anticipates. Caveat: the cache header (all.obj lines 14-24) says 647's cache has no examine text and this desc comes from void-634 / majula-289 (Grade D, not checked against 2011 text). The wiki is the independent 2011 source that matches. No numbers in the claim."
+detail = "cache obj:dragon_leather line 31413 desc=It's a piece of prepared green dragonhide. (exact). wiki Green dragon leather revid 535475 2011-04-14 line 16 |examine = It's a piece of prepared green dragon hide. (dragon hide spelled as two words, final period)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hammerstone_hops-examine"
+claim_hash = "e87c3cdf84"
+result = "ok"
+detail = "cache obj:hammerstone_hops line 100787 desc=A handful of Hammerstone Hops. (exact). wiki Hammerstone hops revid 536500 2011-05-22 line 17 |examine = A handful of Hammerstone hops. (case of Hops only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hard_leather-examine"
+claim_hash = "5cbf5a0516"
+result = "ok"
+detail = "cache obj:hard_leather line 31387 desc=It's a piece of hard leather. (exact). wiki Hard leather revid 536558 2011-04-21 line 16 |examine = It's a piece of hard leather (final period only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "krandorian_hops-examine"
+claim_hash = "53cadcc5f6"
+result = "ok"
+detail = "cache obj:krandorian_hops line 100868 desc=A handful of Krandorian Hops. (exact). wiki Krandorian hops revid 539927 2011-04-14 line 16 |examine = A handful of Krandorian hops. (case of Hops only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "quest_lunar_magic_ore-examine"
+claim_hash = "daa1d4ad6f"
+result = "ok"
+detail = "cache obj:quest_lunar_magic_ore line 148084 desc=This needs refining. (exact). wiki Lunar ore revid 541424 2011-05-19 line 15 |examine = This needs refining (final period only)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "maple_logs_pyre-examine"
+claim_hash = "64345177c6"
+result = "ok"
+detail = "cache obj:maple_logs_pyre line 59068 desc=Maple logs prepared with sacred oil for a funeral pyre. (exact). wiki Maple pyre logs revid 542102 2011-04-16 line 16 |examine = Maple logs prepared with sacred oil for a funeral pyre (final period only)."
 checked = "2026-12-07"
 by = "haiku-5.5"

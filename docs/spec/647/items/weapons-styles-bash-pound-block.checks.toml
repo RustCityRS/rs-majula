@@ -328,14 +328,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "makinghistory_zamorak_polestaff-examine"
-claim_hash = "c69ef97fde"
-result = "ok"
-detail = "Cache obj:makinghistory_zamorak_polestaff (content/647/scripts/_unpack/all.obj) has desc=A Zamorak Mjolnir., matching the claim's examine text exactly. Wiki Zamorak mjolnir revid 562677 (2011-03-14), line 16: |examine = A Zamorak mjolnir., which differs only in case, as the claim says. Before build date 2011-05-23. Note: the desc comes from the generator header in all.obj (void-634 / majula-289 text, Grade D, not checked against 2011 game text); the claim only asserts the cache value, so this does not change the result. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "makinghistory_guthix_polestaff-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -400,5 +392,13 @@ fact = "makinghistory_zamorak_polestaff-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:makinghistory_zamorak_polestaff (all.obj line 112984, iop5 at 112988) has iop5=Destroy. Wiki Items revid 538431 (2011-04-17): a warning screen 'usually' appears when Destroy is selected and 'asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: a warning is 'always' given 'with very few exceptions', and the item 'does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3 lines 32-60): 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. The claim's note that no cited wiki page names this item is accurate. Numbers: 5 (iop5) matches iop5=Destroy; revids 529528 and 538431 match their source headers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "makinghistory_zamorak_polestaff-examine"
+claim_hash = "c69ef97fde"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.obj line 113006 (obj makinghistory_zamorak_polestaff): desc=A Zamorak Mjolnir. This is exactly the claim. Wiki revid 562677 (2011-03-14, before build 2011-05-23) line 16 has |examine = A Zamorak mjolnir., which differs only in the case of 'mjolnir'. Numbers: none in the claim. Cache matches exactly; wiki matches apart from case."
 checked = "2026-12-07"
 by = "haiku-5.5"

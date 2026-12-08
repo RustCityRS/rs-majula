@@ -4972,14 +4972,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "crcs_male_acrobat_top-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj:227139-227154 has no bonus params; wiki Acrobat shirt revid 517514 (2011-05-13) Infobox Bonuses lines 22-46 list 0 for all attack/defence/absorb fields (absorb 0%, dsummon 0)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_chainbody-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -4988,26 +4980,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_chainbody-bonus"
-claim_hash = "04433bbc20"
-result = "ok"
-detail = "cache all.obj:18784-18792: magicattack,-15; stabdefence 36; slashdefence 50; crushdefence 61; magicdefence -3; rangedefence 38; absorbmelee 2; absorbranged 4; no summoning param in block 18757-18792. Wiki Adamant chainbody revid 517676 (2011-04-10) Infobox Bonuses lines 32-51: amagic -15, dstab +36, dslash +50, dcrush +61, dmagic -3, drange +38, dsummon +30, absorbmelee 2%, absorbranged 4%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_platebody-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "wiki Adamant platebody revid 517846 (2011-05-18) line 6: '|members = No'. Cache obj:adamant_platebody (all.obj, block at line 19024) has no members= key, so it is non-members. Revid 517846 line 77 says 'Obtainable by members only' but that is in the (t)/(g) infobar and concerns how it is obtained, not the members flag."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_platebody-bonus"
-claim_hash = "d4c71d2c25"
-result = "ok"
-detail = "wiki Adamant platebody revid 517846 (2011-05-18) Infobox Bonuses, lines 23-42: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All nine claimed values match. The cache obj:adamant_platebody block (all.obj line 19024) holds no bonus keys, so this rests on the wiki alone. Note: wiki line 35 dsummon = +30; no param name containing 'summon' exists in all.param, which supports the claim's note."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5028,14 +5004,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_platebody_gold-bonus"
-claim_hash = "d4c71d2c25"
-result = "ok"
-detail = "wiki Adamant platebody (g) revid 517847 (2011-05-13) Infobox Bonuses, lines 22-41: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All nine claimed values match. The cache block (all.obj line 44254) holds no bonus keys, so this rests on the wiki alone."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_platebody_trim-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5048,14 +5016,6 @@ fact = "adamant_platebody_trim-examine"
 claim_hash = "4177d03122"
 result = "ok"
 detail = "Cache obj:adamant_platebody_trim desc=Adamant platebody with trim. (all.obj line 44093). Wiki Adamant platebody (t) revid 517853 (2011-04-13) line 15: '|examine = Adamant platebody with trim.'. Both match exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_platebody_trim-bonus"
-claim_hash = "d4c71d2c25"
-result = "ok"
-detail = "wiki Adamant platebody (t) revid 517853 (2011-04-13) Infobox Bonuses, lines 21-42: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All nine claimed values match. The cache block (all.obj line 44068) holds no bonus keys, so this rests on the wiki alone."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5152,14 +5112,6 @@ fact = "godwars2_zaros_torso-examine"
 claim_hash = "162871d374"
 result = "ok"
 detail = "cache all.obj:336487 desc=The top half of ceremonial robes dedicated to an ancient god.; wiki Ancient ceremonial top revid 518860 (2011-05-10) line 17 |examine = The top half of ceremonial robes dedicated to an ancient god."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "godwars2_zaros_torso-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Ancient ceremonial top revid 518860 (2011-05-10): Infobox Bonuses has slot=body and every stat field at 0 (astab..prayer, str, magicdamage, absorb* 0%). Cache all.obj:336469 [godwars2_zaros_torso] has no stat bonus params (no param_749..752 stat entries)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5340,14 +5292,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "csi_barrister_top-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Barrister top revid 520920 (2011-01-27) Infobox Bonuses lines 21-43: all attack, defence, other bonuses = 0, absorb = 0%, magicdamage = 0%. Cache obj [csi_barrister_top] (all.obj lines 328604-328624) has no bonus param lines (stabdefence etc.)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "castlewars_armour_body-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5396,26 +5340,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_chainbody-bonus"
-claim_hash = "6fe1344375"
-result = "ok"
-detail = "cache obj:black_chainbody (all.obj, block [black_chainbody]): magicattack,-15; stabdefence,22; slashdefence,32; crushdefence,39; magicdefence,-3; rangedefence,24; absorbmelee,1; absorbranged,2. Wiki Black chainbody revid 521807 (2011-04-14) Infobox Bonuses: amagic -15, dstab +22, dslash +32, dcrush +39, dmagic -3, drange +24, dsummon +10, absorbmelee 1%, absorbranged 2%. The wiki's dsummon +10 is the summoning line the claim mentions. No 'summon' param in all.param, and the grep over all.obj finds no summoning-defence param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_dragonhide_body-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache obj:black_dragonhide_body (all.obj line 42321): members=yes. Wiki Black d'hide body revid 521819 (2011-04-09) line 5: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_dragonhide_body-examine"
-claim_hash = "9b64bb460f"
-result = "ok"
-detail = "cache obj:black_dragonhide_body (all.obj line 42336): desc=Made from 100% real dragonhide. Wiki revid 521819 (2011-04-09) line 16: |examine = Made from 100% real dragonhide."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5436,14 +5364,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "agrith_desert_shirt_dyed-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:agrith_desert_shirt_dyed (all.obj lines 112745-112764): no bonus params. Wiki Black desert shirt revid 521859 (2011-03-26) Infobox Bonuses: astab/aslash/acrush/amagic/arange 0; dstab/dslash/dcrush/dmagic/drange/dsummon 0; absorbmelee/absorbmagic/absorbranged 0%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_elegant_shirt_male-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5452,26 +5372,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "trail_elegant_shirt_male-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:trail_elegant_shirt_male (all.obj lines 171877-171896): no bonus params. Wiki Black elegant shirt revid 521887 (2011-05-15) Infobox Bonuses: all offensive and defensive bonuses 0, dsummon 0, absorb 0%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_platebody-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache obj:black_platebody (all.obj lines 19071-19112): no members= line. Wiki Black platebody revid 522051 (2011-05-12) line 6: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_platebody-bonus"
-claim_hash = "8d32d5ced9"
-result = "ok"
-detail = "Wiki revid 522051 (2011-05-12) Infobox Bonuses: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%, astab/aslash/acrush 0. Cache obj:black_platebody (all.obj:19102-19111): magicattack,-30; rangeattack,-10; stabdefence,41; slashdefence,40; crushdefence,30; magicdefence,-6; rangedefence,40; absorbmelee,1; absorbranged,2. Wiki dsummon +10 is not in the claim and no cache param holds summoning defence (equip.rs2:549 sets summoningdef to 0)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5492,14 +5396,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_platebody_gold-bonus"
-claim_hash = "8d32d5ced9"
-result = "ok"
-detail = "Wiki revid 522053 (2011-05-11) Infobox Bonuses: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%, astab/aslash/acrush 0. Cache obj:black_platebody_gold (all.obj:43916-43925): magicattack,-30; rangeattack,-10; stabdefence,41; slashdefence,40; crushdefence,30; magicdefence,-6; rangedefence,40; absorbmelee,1; absorbranged,2. Wiki dsummon +10 is outside the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_platebody_trim-members"
 claim_hash = "a272715dbe"
 result = "unresolved"
@@ -5512,14 +5408,6 @@ fact = "black_platebody_trim-examine"
 claim_hash = "1c483ed3d6"
 result = "ok"
 detail = "Wiki revid 522059 (2011-05-11) Infobox Item: examine = 'Black platebody with trim.' Cache obj:black_platebody_trim (all.obj:43727): desc=Black platebody with trim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_platebody_trim-bonus"
-claim_hash = "8d32d5ced9"
-result = "ok"
-detail = "Wiki revid 522059 (2011-05-11) Infobox Bonuses: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%, astab/aslash/acrush 0. Cache obj:black_platebody_trim (all.obj:43733-43742): magicattack,-30; rangeattack,-10; stabdefence,41; slashdefence,40; crushdefence,30; magicdefence,-6; rangedefence,40; absorbmelee,1; absorbranged,2. Wiki dsummon +10 is outside the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5540,14 +5428,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_robe-bonus"
-claim_hash = "78f765a453"
-result = "ok"
-detail = "Wiki revid 522079 (2011-04-14) Infobox Bonuses: amagic +3, dmagic +3 (dsummon +3 is outside the claim). Cache obj:black_robe (all.obj:8711-8712): magicattack,3; magicdefence,3."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_robe_top_3-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5564,14 +5444,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "blue_dragonhide_body-examine"
-claim_hash = "9b64bb460f"
-result = "ok"
-detail = "wiki Blue d'hide body revid 522476 (2011-04-25): '|examine = Made from 100% real dragonhide.' (line 17). cache obj:blue_dragonhide_body (all.obj line 42262): 'desc=Made from 100% real dragonhide.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_elegant_shirt_female_b-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5580,26 +5452,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "trail_elegant_shirt_female_b-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue elegant blouse revid 522531 (2011-04-14) Infobox Bonuses (lines 23-45): slot = body, all attack/defence/absorb/str/rangestr/prayer/magicdamage fields are 0 or 0%. cache obj:trail_elegant_shirt_female_b (all.obj block lines 172350-172379) has no bonus params. Bonuses: none matches both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "trail_elegant_shirt_male_b-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "wiki Blue elegant shirt revid 522533 (2011-02-02): '|members = Yes' (line 7). cache obj:trail_elegant_shirt_male_b (all.obj line 172014): 'members=yes'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_elegant_shirt_male_b-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Blue elegant shirt revid 522533 (2011-02-02) Infobox Bonuses (lines 23-45): slot = body, all bonus fields 0 or 0%. cache obj:trail_elegant_shirt_male_b (all.obj block lines 172003-172036) has no bonus params. Bonuses: none matches both."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5636,26 +5492,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "zep_bomber_jacket-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj:zep_bomber_jacket (all.obj:164494-164515) has no magicattack/stab/slash/crush/magic/range attack or defence param lines; wiki revid 522764 (2011-05-22) Infobox Bonuses has astab through drange and dsummon all = 0"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bronze_chainbody-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache obj:bronze_chainbody (all.obj:18594-18627) has no members=yes line; wiki revid 523486 (2011-05-18) |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_chainbody-bonus"
-claim_hash = "537599659e"
-result = "ok"
-detail = "cache obj:bronze_chainbody (all.obj:18621-18626) magicattack,-15; stabdefence,7; slashdefence,11; crushdefence,13; magicdefence,-3; rangedefence,9. wiki revid 523486 (2011-05-18) Infobox Bonuses: amagic=-15, dstab=+7, dslash=+11, dcrush=+13, dmagic=-3, drange=+9, dsummon=+5. No summoning-defence param in cache, as the claim notes."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5676,14 +5516,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_platebody-bonus"
-claim_hash = "110da19a98"
-result = "ok"
-detail = "cache obj:bronze_platebody (all.obj:18918-18924) magicattack,-30; rangeattack,-10; stabdefence,15; slashdefence,14; crushdefence,9; magicdefence,-6; rangedefence,14. wiki revid 523614 (2011-04-17) Infobox Bonuses: amagic=-30, arange=-10, dstab=+15, dslash=+14, dcrush=+9, dmagic=-6, drange=+14, dsummon=+5. No summoning-defence param in cache, as the claim notes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "brown_apron-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5696,14 +5528,6 @@ fact = "brown_apron-examine"
 claim_hash = "700d8178ca"
 result = "ok"
 detail = "cache obj:brown_apron (all.obj:31567) desc=A mostly clean apron.; wiki revid 523748 (2011-05-22) |examine = A mostly clean apron."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brown_apron-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Brown apron revid 523748 (header date 2011-05-22), Infobox Bonuses: all of astab..dmagic, drange, dsummon, str, rangestr, prayer, magicdamage = 0, absorb 0%. Cache obj brown_apron (all.obj:31539) has no bonus params. Claim 'Bonuses: none' matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5752,14 +5576,6 @@ fact = "drill_top-examine"
 claim_hash = "5bbfe78def"
 result = "ok"
 detail = "Cache obj drill_top (all.obj:111291) desc=Examine what?. Wiki Camo top revid 524399 (header date 2011-05-21): '|examine = Examine what?'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "drill_top-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Camo top revid 524399 (header date 2011-05-21), Infobox Bonuses: all stat fields = 0, absorb 0%, str/rangestr/prayer/magicdamage = 0; text says 'it has no stat bonuses'. Cache obj drill_top (all.obj:111291) has no bonus params. Claim 'Bonuses: none' matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5820,26 +5636,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "crcs_clown_top-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:crcs_clown_top (all.obj:226932-226951) has no bonus parameter lines. Wiki Clown shirt Infobox Bonuses revid 525918 (2011-05-22) lines 23-44: astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorbmelee, absorbmagic, absorbranged, str, rangestr, prayer, magicdamage all 0 or 0%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mob_reward_lvl2_torso-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache obj:mob_reward_lvl2_torso (all.obj:247659) has members=yes. Wiki Commander top revid 526240 (2011-05-21) line 7: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mob_reward_lvl2_torso-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:mob_reward_lvl2_torso (all.obj:247650-247674) has no bonus parameter lines. Wiki Commander top Infobox Bonuses revid 526240 (2011-05-21) lines 24-44: all stat bonuses 0 and absorb/magicdamage 0% or 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6004,14 +5804,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rocko_izzy_guard_shirt-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj lines 222040-222059 [rocko_izzy_guard_shirt] has no stat or absorb param lines; wiki Customs shirt revid 527322 (2011-05-22) Infobox Bonuses: all attack/defence/other bonuses 0, absorbmelee/absorbmagic/absorbranged 0%, str/rangestr/prayer/magicdamage 0"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "luc2_dagonhai_robe_top-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6060,14 +5852,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "desert_shirt-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache [desert_shirt] block (lines 32670-32695) has no bonus params, only param_1397,1. Wiki Desert shirt revid 528242 (2011-05-21) Infobox Bonuses: all stat fields 0, absorb 0%, str/rangestr/prayer 0; prose: 'It has no bonuses.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "roguetrader_carpetsller_top-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6080,14 +5864,6 @@ fact = "roguetrader_carpetsller_top-examine"
 claim_hash = "993cadc4da"
 result = "ok"
 detail = "Cache [roguetrader_carpetsller_top] line 106754 desc=A bit itchy. Wiki Desert top revid 528252 (2011-04-23) |examine = A bit itchy."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "roguetrader_carpetsller_top-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache [roguetrader_carpetsller_top] block (lines 106734-106756) has no bonus params. Wiki Desert top revid 528252 (2011-04-23) Infobox Bonuses: all stat fields 0, absorb 0%, str/rangestr/prayer 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6132,14 +5908,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "doctor_gown-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache obj.doctor_gown lines 6415-6440 contain no stat or absorb params. wiki Infobox Bonuses revid 528722 (2011-05-22) lines 24-45 are all 0 (including absorbmelee/absorbmagic/absorbranged 0%). Prose line 23: 'It offers no stat bonuses'. Revid predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dragon_chainbody-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6152,14 +5920,6 @@ fact = "dragon_chainbody-examine"
 claim_hash = "0e18109c4f"
 result = "ok"
 detail = "cache obj.dragon_chainbody line 54401: desc=A series of connected metal rings. wiki Dragon chainbody revid 529114 (2011-05-22) line 17: |examine = A series of connected metal rings. Revid predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragon_chainbody-bonus"
-claim_hash = "6a5e60259b"
-result = "ok"
-detail = "cache obj.dragon_chainbody lines 54407-54415: magicattack,-15; stabdefence,81; slashdefence,93; crushdefence,98; magicdefence,-3; rangedefence,82; absorbmelee,4; absorbranged,9. wiki Infobox Bonuses revid 529114 (2011-05-22) lines 30-43: amagic -15, dstab +81, dslash +93, dcrush +98, dmagic -3, drange +82, absorbmelee 4%, absorbranged 9%. Wiki line 40 lists dsummon +50; grep of all.param for 'summon' (case-insensitive) finds no match, so no named 647 cache param holds summoning defence. Revid predates build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6228,14 +5988,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "druidrobetop-bonus"
-claim_hash = "2b51973cbc"
-result = "ok"
-detail = "Cache [druidrobetop] param=prayerbonus,4 (all.obj line 8070, inside the block ending at 8073). Wiki Druid's robe revid 529557, 2011-04-28, Infobox Bonuses: | prayer = +4 (slot = set). The prayer value matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_robe_top_8-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6243,22 +5995,6 @@ detail = "wiki Ectorobe top revid 530351, 2011-05-20: |members = Yes. Cache [ran
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "black_platebody-examine"
-claim_hash = "d55c33ae10"
-result = "ok"
-detail = "cache all.obj [black_platebody] desc=Provides excellent protection. (line 19096). wiki Black platebody revid 522051, 2011-05-12 (before build 2011-05-23), infobox line 16: |examine = Provides Excellent protection. Same words, differ only in capital E. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_chainbody-examine"
-claim_hash = "e9e086eab4"
-result = "ok"
-detail = "cache all.obj [bronze_chainbody] desc=A series of connected metal rings. (line 18615). wiki Bronze chainbody revid 523486, 2011-05-18 (before build 2011-05-23), line 17: |examine = A series of connected metal rings. Differ only in final period. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "crcs_female_acrobat_top-opheld5"
@@ -6661,5 +6397,157 @@ fact = "pvpw_platebody_20_used-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache all.obj:230521 iop5=Destroy under [pvpw_platebody_20_used]; wiki Items revid 538431 (2011-04-17) line 23 'asks if the player is sure they want to destroy the item'; wiki Drop revid 529528 (2011-02-16) line 22 'does not appear on the game screen and cannot be recovered'; cache interface confirm_destroy.if3 line 32 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'. The 'no cited source links it' part holds: none of the cited wiki or cache sources name this item. drop.rs2:44-49 opens confirm_destroy, but that is our code and was not checked as a source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crcs_male_acrobat_top-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:227139 [crcs_male_acrobat_top] has no bonus params (only param_1397,1), so no bonuses. Wiki Acrobat shirt revid 517514 (2011-05-13) Infobox Bonuses: all stat fields 0. Numbers in claim: none. Claim's 'none' matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_chainbody-bonus"
+claim_hash = "04433bbc20"
+result = "ok"
+detail = "Cache all.obj:18757 [adamant_chainbody] params 18784-18792: magicattack -15, stabdefence 36, slashdefence 50, crushdefence 61, magicdefence -3, rangedefence 38, absorbmelee 2, absorbranged 4. Wiki Adamant chainbody revid 517676 (2011-04-10) Infobox: amagic -15, dstab +36, dslash +50, dcrush +61, dmagic -3, drange +38, absorbmelee 2%, absorbranged 4%. All numbers in claim (-15, 36, 50, 61, -3, 38, 2, 4) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platebody-bonus"
+claim_hash = "d4c71d2c25"
+result = "ok"
+detail = "Cache all.obj:19024 [adamant_platebody] params 19054-19063: magicattack -30, rangeattack -10, stabdefence 65, slashdefence 63, crushdefence 55, magicdefence -6, rangedefence 63, absorbmelee 2, absorbranged 4. Wiki Adamant platebody revid 517846 (2011-05-18) Infobox: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All numbers in claim (-10, -30, 65, 63, 55, -6, 63, 2, 4) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platebody_gold-bonus"
+claim_hash = "d4c71d2c25"
+result = "ok"
+detail = "Cache all.obj:44254 [adamant_platebody_gold] params 44285-44294: magicattack -30, rangeattack -10, stabdefence 65, slashdefence 63, crushdefence 55, magicdefence -6, rangedefence 63, absorbmelee 2, absorbranged 4. Wiki Adamant platebody (g) revid 517847 (2011-05-13) Infobox: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All numbers in claim (-10, -30, 65, 63, 55, -6, 63, 2, 4) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_platebody_trim-bonus"
+claim_hash = "d4c71d2c25"
+result = "ok"
+detail = "Cache all.obj:44068 [adamant_platebody_trim] params 44099-44108: magicattack -30, rangeattack -10, stabdefence 65, slashdefence 63, crushdefence 55, magicdefence -6, rangedefence 63, absorbmelee 2, absorbranged 4. Wiki Adamant platebody (t) revid 517853 (2011-04-13) Infobox: amagic -30, arange -10, dstab +65, dslash +63, dcrush +55, dmagic -6, drange +63, absorbmelee 2%, absorbranged 4%. All numbers in claim (-10, -30, 65, 63, 55, -6, 63, 2, 4) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "godwars2_zaros_torso-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:336469 [godwars2_zaros_torso] has no bonus params, so no bonuses. Wiki Ancient ceremonial top revid 518860 (2011-05-10) Infobox Bonuses: all stat fields 0. Numbers in claim: none. Claim's 'none' matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "csi_barrister_top-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:328604 [csi_barrister_top] has no bonus params, so no bonuses. Wiki Barrister top revid 520920 (2011-01-27) Infobox Bonuses: all stat fields 0. Numbers in claim: none. Claim's 'none' matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_chainbody-bonus"
+claim_hash = "6fe1344375"
+result = "ok"
+detail = "Cache all.obj:18670 [black_chainbody] params 18697-18705: magicattack -15, stabdefence 22, slashdefence 32, crushdefence 39, magicdefence -3, rangedefence 24, absorbmelee 1, absorbranged 2. Wiki Black chainbody revid 521807 (2011-04-14) Infobox: amagic -15, dstab +22, dslash +32, dcrush +39, dmagic -3, drange +24, absorbmelee 1%, absorbranged 2%. All numbers in claim (-15, 22, 32, 39, -3, 24, 1, 2) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_dragonhide_body-examine"
+claim_hash = "9b64bb460f"
+result = "ok"
+detail = "Cache all.obj:42336 [black_dragonhide_body] desc=Made from 100% real dragonhide. Wiki Black d'hide body revid 521819 (2011-04-09) examine = Made from 100% real dragonhide. Number in claim (100) found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "agrith_desert_shirt_dyed-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:112745 [agrith_desert_shirt_dyed] has no bonus params, so no bonuses. Wiki Black desert shirt revid 521859 (2011-03-26) Infobox Bonuses: all stat fields 0. Numbers in claim: none. Claim's 'none' matches both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_shirt_male-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:trail_elegant_shirt_male (all.obj line 171877): no bonus params. wiki Black elegant shirt revid 521887 (2011-05-15) Infobox Bonuses: every bonus field is 0 (absorb 0%, magicdamage 0%). Claim has no numbers; all source values are 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platebody-examine"
+claim_hash = "d55c33ae10"
+result = "ok"
+detail = "cache obj:black_platebody (all.obj line 19071): desc=Provides excellent protection. wiki Black platebody revid 522051 (2011-05-12): |examine = Provides Excellent protection. Same words; only the capital E differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platebody-bonus"
+claim_hash = "8d32d5ced9"
+result = "ok"
+detail = "cache obj:black_platebody (all.obj line 19071): param magicattack -30, rangeattack -10, stabdefence 41, slashdefence 40, crushdefence 30, magicdefence -6, rangedefence 40, absorbmelee 1, absorbranged 2. wiki revid 522051 (2011-05-12) Infobox: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%. All claim numbers match. Wiki dsummon +10 is not in the claim and is not contested here."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platebody_gold-bonus"
+claim_hash = "8d32d5ced9"
+result = "ok"
+detail = "cache obj:black_platebody_gold (all.obj line 43885): magicattack -30, rangeattack -10, stabdefence 41, slashdefence 40, crushdefence 30, magicdefence -6, rangedefence 40, absorbmelee 1, absorbranged 2. wiki Black platebody (g) revid 522053 (2011-05-11) Infobox: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%. All claim numbers match. Wiki dsummon +10 is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_platebody_trim-bonus"
+claim_hash = "8d32d5ced9"
+result = "ok"
+detail = "cache obj:black_platebody_trim (all.obj line 43702): magicattack -30, rangeattack -10, stabdefence 41, slashdefence 40, crushdefence 30, magicdefence -6, rangedefence 40, absorbmelee 1, absorbranged 2. wiki Black platebody (t) revid 522059 (2011-05-11) Infobox: amagic -30, arange -10, dstab +41, dslash +40, dcrush +30, dmagic -6, drange +40, absorbmelee 1%, absorbranged 2%. All claim numbers match. Wiki dsummon +10 is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_robe-bonus"
+claim_hash = "78f765a453"
+result = "ok"
+detail = "cache obj:black_robe (all.obj line 8686): magicattack 3, magicdefence 3. wiki Black robe revid 522079 (2011-04-14) Infobox: amagic +3, dmagic +3 (dsummon +3 not in claim). Both claim numbers (3, 3) match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "blue_dragonhide_body-examine"
+claim_hash = "9b64bb460f"
+result = "ok"
+detail = "cache obj:blue_dragonhide_body (all.obj line 42238): desc=Made from 100% real dragonhide. wiki Blue d'hide body revid 522476 (2011-04-25): |examine = Made from 100% real dragonhide. Identical. Number 100% matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_shirt_female_b-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:trail_elegant_shirt_female_b (all.obj line 172350): no bonus params. wiki Blue elegant blouse revid 522531 (2011-04-14) Infobox Bonuses: every bonus field is 0. Claim has no numbers; all source values are 0."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_elegant_shirt_male_b-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:trail_elegant_shirt_male_b (all.obj line 172003): no bonus params. wiki Blue elegant shirt revid 522533 (2011-02-02) Infobox Bonuses: every bonus field is 0. Claim has no numbers; all source values are 0."
 checked = "2026-12-07"
 by = "haiku-5.5"

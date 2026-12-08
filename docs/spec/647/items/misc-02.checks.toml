@@ -6094,14 +6094,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "shop_pack_basket_empty-examine"
-claim_hash = "99a972a499"
-result = "ok"
-detail = "cache obj:shop_pack_basket_empty all.obj:253388 desc='A pack of 50 noted baskets.'; wiki Basket pack revid 521017 (2011-05-08) line 17 |examine = A pack of 50 noted baskets. Exact match; predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "csi_case11_bat_in_a_box-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -7183,30 +7175,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "chosen_teleport_artifact-examine"
-claim_hash = "b586b87ad7"
-result = "ok"
-detail = "Wiki Bandos throne room sphere revid 520661 (2011-04-24), line 18: |examine = Oldak's-Marvellous-moving-over-Distance-Sphere. Cache obj:chosen_teleport_artifact desc = \"Oldak's Marvellous Moving-over-distance Sphere.\" (content/647/scripts/_unpack/all.obj line 242425). Same words; only hyphens, case and punctuation differ. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dwarf_rock_base_schematic-examine"
-claim_hash = "d8a6a89320"
-result = "ok"
-detail = "Wiki Base schematics revid 520975 (2011-04-11), line 15: |examine = These are the base schematics of a dwarven multicannon. Cache obj:dwarf_rock_base_schematic desc = \"These are the base schematics of a dwarven multicannon\" (all.obj line 77897). Same words; only the trailing period differs. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "kr_clue_armour-examine"
-claim_hash = "25e651cfa3"
-result = "ok"
-detail = "Wiki Black knight helm revid 522001 (2011-03-08), line 17: |examine = A black helm, too small for your head. Cache obj:kr_clue_armour desc = \"A black helm, too small for your head.\" (all.obj line 193001). Same words; only the trailing period differs. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "ii_captured_impling_1-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -8086,5 +8054,37 @@ fact = "rand_blink_book-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "all.obj:330648 [rand_blink_book] iop5=Destroy. Wiki and interface lines as above: wiki Items revid 538431 'asks if the player is sure they want to destroy the item'; wiki Drop revid 529528 'does not appear on the game screen and cannot be recovered'; confirm_destroy.if3 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. Dates from source list, before 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chosen_teleport_artifact-examine"
+claim_hash = "b586b87ad7"
+result = "ok"
+detail = "cache all.obj:242425 (obj:chosen_teleport_artifact, name 'Bandos throne room sphere') desc = \"Oldak's Marvellous Moving-over-distance Sphere.\", exact match to the claim. Wiki revid 520661 (2011-04-24) examine = \"Oldak's-Marvellous-moving-over-Distance-Sphere\", same words with hyphens instead of spaces, consistent with the claim's note. Revid date taken from the claim's source line; the dump has no timestamp. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dwarf_rock_base_schematic-examine"
+claim_hash = "d8a6a89320"
+result = "ok"
+detail = "cache all.obj:77897 (obj:dwarf_rock_base_schematic) desc = \"These are the base schematics of a dwarven multicannon\", exact match to the claim. Wiki revid 520975 (2011-04-11) examine = \"These are the base schematics of a dwarven multicannon.\", same words with a trailing period. Revid date taken from the claim's source line; the dump has no timestamp. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_basket_empty-examine"
+claim_hash = "99a972a499"
+result = "ok"
+detail = "cache all.obj:253388 (obj:shop_pack_basket_empty) desc = \"A pack of 50 noted baskets.\", exact match to the claim. Wiki revid 521017 (2011-05-08) examine = \"A pack of 50 noted baskets.\", exact match. Numbers in claim: 50 (found in cache line 253388 and wiki examine). Revid date taken from the claim's source line; the dump has no timestamp."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "kr_clue_armour-examine"
+claim_hash = "25e651cfa3"
+result = "ok"
+detail = "cache all.obj:193001 (obj:kr_clue_armour) desc = \"A black helm, too small for your head.\", exact match to the claim. Wiki revid 522001 (2011-03-08) examine = \"A black helm, too small for your head\", same words without the trailing period. Revid date taken from the claim's source line; the dump has no timestamp. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

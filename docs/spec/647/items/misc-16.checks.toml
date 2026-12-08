@@ -5881,46 +5881,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "dragonshield_a-examine"
-claim_hash = "62e2b658e2"
-result = "ok"
-detail = "Cache obj:dragonshield_a desc (all.obj:40041) is \"The left half of a dragon square shield.\". Wiki Shield left half revid 553192, 2011-05-01, line 16: \"The left half of a Dragon Square Shield.\". Same words; only letter case differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lore_pest_shifter_token-examine"
-claim_hash = "1e08c98c84"
-result = "ok"
-detail = "Cache obj:lore_pest_shifter_token desc (all.obj:200776) is \"A charm needed to summon a void shifter.\". Wiki Shifter charm revid 553202, 2011-05-02, line 17: \"A charm needed to summon a Void shifter.\". Same words; only letter case differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mah3_stone_tablet3-examine"
-claim_hash = "400027e61b"
-result = "ok"
-detail = "Cache obj:mah3_stone_tablet3 desc (all.obj:248960) is \"An old chipped slate tablet.\". Wiki Slate tablet revid 553860, 2011-02-05, line 16: \"An old chipped slate tablet\". Same words; the only difference is the trailing period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bowl_mushroom_raw-examine"
-claim_hash = "8fd4821cf8"
-result = "ok"
-detail = "Cache obj:bowl_mushroom_raw desc (all.obj:117475) is \"A bowl of sliced Bittercap mushrooms.\". Wiki Sliced mushrooms revid 553999, 2011-02-28, line 19: \"A bowl of sliced Bittercap mushrooms\". Same words; the only difference is the trailing period."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "elid_sole-examine"
-claim_hash = "f4b7fe7f75"
-result = "ok"
-detail = "Cache obj:elid_sole desc (all.obj:113502) is \"Awusah's sole.\". Wiki Sole revid 554358, 2011-03-08, line 15: \"Awusah's Sole.\". Same words; only letter case differs."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hw07_whetstone-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7699,10 +7659,51 @@ detail = "Cache: content/647/scripts/_unpack/all.obj line 241658 (block [snp_tut
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "shamans_tome-examine"
 claim_hash = "294614b70a"
 result = "ok"
-detail = "c.shamans_tome (cache obj:shamans_tome, content/647/scripts/_unpack/all.obj line 10974): desc=It looks like the Shaman's personal notes... . Matches the claim exactly. w.shamans_tome (wiki Shamans tome, revid 553101, 2011-05-02, line 15): |examine = It looks like the Shamans personal notes... . Same words; the only difference is the missing apostrophe in 'Shamans', which the claim already notes. No numbers in the claim."
+detail = "Cache all.obj line 10974 (obj:shamans_tome): desc=It looks like the Shaman's personal notes... Wiki Shamans tome revid 553101 (2011-05-02) line 15: |examine = It looks like the Shamans personal notes... The wiki drops the apostrophe in Shaman's, which is punctuation only; the words match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonshield_a-examine"
+claim_hash = "62e2b658e2"
+result = "ok"
+detail = "Cache all.obj line 40041 (obj:dragonshield_a): desc=The left half of a dragon square shield. Wiki Shield left half revid 553192 (2011-05-01) line 16: |examine = The left half of a Dragon Square Shield. Same words; the wiki capitalises Dragon Square Shield and the cache does not."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lore_pest_shifter_token-examine"
+claim_hash = "1e08c98c84"
+result = "ok"
+detail = "Cache all.obj line 200776 (obj:lore_pest_shifter_token): desc=A charm needed to summon a void shifter. Wiki Shifter charm revid 553202 (2011-05-02) line 17: |examine = A charm needed to summon a Void shifter. Same words; the wiki capitalises Void and the cache does not."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mah3_stone_tablet3-examine"
+claim_hash = "400027e61b"
+result = "ok"
+detail = "Cache all.obj line 248960 (obj:mah3_stone_tablet3): desc=An old chipped slate tablet. Wiki Slate tablet revid 553860 (2011-02-05) line 16: |examine = An old chipped slate tablet. The wiki omits the final period; punctuation only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bowl_mushroom_raw-examine"
+claim_hash = "8fd4821cf8"
+result = "ok"
+detail = "Cache all.obj line 117475 (obj:bowl_mushroom_raw): desc=A bowl of sliced Bittercap mushrooms. Wiki Sliced mushrooms revid 553999 (2011-02-28) line 19: |examine = A bowl of sliced Bittercap mushrooms. The wiki omits the final period; punctuation only."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "elid_sole-examine"
+claim_hash = "f4b7fe7f75"
+result = "ok"
+detail = "Cache all.obj line 113502 (obj:elid_sole): desc=Awusah's sole. Wiki Sole revid 554358 (2011-03-08) line 15: |examine = Awusah's Sole. Same words; the wiki capitalises Sole and the cache does not."
 checked = "2026-12-07"
 by = "haiku-5.5"

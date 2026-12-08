@@ -50,10 +50,11 @@ detail = "Wiki Fixed device revid 532504 (2011-05-07) infobox line 15: '|examine
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "mourning_paint_gun-bonus"
 claim_hash = "3652fa60cf"
 result = "ok"
-detail = "Wiki Fixed device revid 532504 (2011-05-07) Infobox Bonuses (lines 28-47): slot = 2h; astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, absorbmelee, absorbmagic, absorbranged, str, rangestr, magicdamage, prayer are all 0 (absorb fields 0%). Line 24 says the item gives no Attack or Defence bonuses. Cache obj:mourning_paint_gun has no bonus fields."
+detail = "wb.mourning_paint_gun: wiki Fixed device revid 532504 (Infobox Bonuses 2011-05-07, before build 2011-05-23). Its Infobox Bonuses lists every bonus field as 0 (astab through drange, dsummon, absorb*%, str, rangestr, magicdamage, prayer). Its text also says 'This item gives no Attack or Defence bonuses' (line 24). c.mourning_paint_gun: cache obj:mourning_paint_gun (all.obj:101955-101976) has no bonus or stat keys, which does not contradict 'none'. Numbers in claim: none. Numbers in source checked: all bonus values 0."
 checked = "2026-12-07"
 by = "haiku-5.5"

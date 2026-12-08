@@ -1476,30 +1476,6 @@ same_as = "ammo:adamant_arrow-use-default"
 
 
 [[checks]]
-fact = "steel_javelin__p_5644-examine"
-claim_hash = "0aa0933039"
-result = "ok"
-detail = "Cache all.obj:95776 (obj steel_javelin__p_5644) desc=A steel tipped javelin., exact match to the claim. Wiki Steel javelin revid 555480 (2011-05-22) line 15 has A steel-tipped javelin., which differs only by the hyphen; the wiki's own line 18 does not contradict the text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "steel_javelin__p_5650-examine"
-claim_hash = "0aa0933039"
-result = "ok"
-detail = "Cache all.obj:95948 (obj steel_javelin__p_5650) desc=A steel tipped javelin., exact match to the claim. Wiki Steel javelin revid 555480 (2011-05-22) line 15 has A steel-tipped javelin., which differs only by the hyphen."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "aide_shortbow-examine"
-claim_hash = "08d0afa1eb"
-result = "ok"
-detail = "Cache all.obj:160045 (obj aide_shortbow) desc=Light and flexible; good for a beginner., exact match to the claim. Wiki Training bow revid 558902 (2011-05-07) line 15 has Light and flexible, good for a beginner., which differs only by the semicolon/comma."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_longbow_5_b-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -1690,5 +1666,29 @@ fact = "rand_shortbow_4_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj rand_shortbow_4_b (all.obj:260984) has iop5=Destroy (260986). Wiki Items revid 538431 (2011-04-17) line 23: warning screen 'asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16) line 22: destroy 'does not appear on the game screen and cannot be recovered'. Cache interface confirm_destroy.if3 lines 32, 45 ('Yes.'), 60 ('No.'). Wiki lines are general; the item-level Destroy option comes from the cache."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_javelin__p_5644-examine"
+claim_hash = "0aa0933039"
+result = "ok"
+detail = "cache all.obj:95776 (block [steel_javelin__p_5644], line 95753) desc=A steel tipped javelin.; wiki Steel javelin revid 555480 (2011-05-22), line 15 |examine = A steel-tipped javelin. The claim's two texts match the sources exactly, and the difference is the hyphen. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_javelin__p_5650-examine"
+claim_hash = "0aa0933039"
+result = "ok"
+detail = "cache all.obj:95948 (block [steel_javelin__p_5650], line 95925) desc=A steel tipped javelin.; wiki Steel javelin revid 555480 (2011-05-22), line 15 |examine = A steel-tipped javelin. The claim's two texts match the sources exactly, and the difference is the hyphen. Numbers in claim: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "aide_shortbow-examine"
+claim_hash = "08d0afa1eb"
+result = "ok"
+detail = "cache all.obj:160045 (block [aide_shortbow], line 160025) desc=Light and flexible; good for a beginner.; wiki Training bow revid 558902 (2011-05-07), line 15 |examine = Light and flexible, good for a beginner. The claim's two texts match the sources exactly, and the difference is the semicolon versus comma. Numbers in claim: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

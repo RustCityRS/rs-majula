@@ -5707,14 +5707,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "xbows_crossbow_bolts_iron_tipped_pearl_enchanted-examine"
-claim_hash = "02028b9fc7"
-result = "ok"
-detail = "wiki Pearl bolts (e) revid 546782 (2011-05-02), line 16: '|examine = Enchanted Pearl tipped Iron Crossbow Bolts.'. cache obj:xbows_crossbow_bolts_iron_tipped_pearl_enchanted desc (all.obj line 151040): 'Enchanted pearl-tipped iron crossbow bolts.'. Same words; only capitalisation and hyphen-vs-space differ. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "slug2_page2-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7104,14 +7096,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "favour_ornament_fixed-examine"
-claim_hash = "d8ea0245ed"
-result = "ok"
-detail = "cache all.obj:75833 (block favour_ornament_fixed at 75821) desc 'A fixed Weathervane ornament.'; wiki Ornament revid 546209 (2011-03-08) |examine = 'A fixed weathervane ornament.' - case only."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "devious_glowingorb-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7383,5 +7367,21 @@ fact = "slayc_red_dragon_scale-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache all.obj:311581 [slayc_red_dragon_scale] has iop5=Destroy (line 311588). Wiki Items revid 538431 (2011-04-17): 'usually a warning screen ... asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: 'does not appear on the game screen and cannot be recovered'; 'he or she will always get a warning message'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): destroy_title line 32 'Are you sure you want to destroy this object?', destroy_yes line 45 'Yes.', destroy_no line 60 'No.'. drop.rs2:47 opens confirm_destroy. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "favour_ornament_fixed-examine"
+claim_hash = "d8ea0245ed"
+result = "ok"
+detail = "Cache obj:favour_ornament_fixed desc is 'A fixed Weathervane ornament.' (content/647/scripts/_unpack/all.obj line 75833). Wiki Ornament revid 546209, 2011-03-08, infobox line 17: '|examine = A fixed weathervane ornament.' Same words, only the case of 'Weathervane' differs, which is what the claim says. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_iron_tipped_pearl_enchanted-examine"
+claim_hash = "02028b9fc7"
+result = "ok"
+detail = "Cache obj:xbows_crossbow_bolts_iron_tipped_pearl_enchanted desc is 'Enchanted pearl-tipped iron crossbow bolts.' (content/647/scripts/_unpack/all.obj line 151040). Wiki Pearl bolts (e) revid 546782, 2011-05-02, infobox line 16: '|examine = Enchanted Pearl tipped Iron Crossbow Bolts.' Same words, differing only in case and hyphen/space punctuation, which is what the claim says. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

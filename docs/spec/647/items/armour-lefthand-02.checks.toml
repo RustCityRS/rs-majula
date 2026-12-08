@@ -4211,14 +4211,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mithril_kiteshield-bonus"
-claim_hash = "4728dcbcbc"
-result = "ok"
-detail = "cache obj:mithril_kiteshield all.obj lines 20621-20631: magicattack -8, rangeattack -2, stabdefence 18, slashdefence 22, crushdefence 20, magicdefence -1, rangedefence 20, absorbmelee 2, absorbranged 4. wiki Mithril kiteshield revid 543610 (2011-05-01) Infobox Bonuses lines 57-79: amagic -8, arange -2, dstab +18, dslash +22, dcrush +20, dmagic -1, drange +20, absorbmelee 2%, absorbranged 4%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "xbows_crossbow_limbs_mithril-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4247,14 +4239,6 @@ fact = "mithril_sq_shield-examine"
 claim_hash = "3b29630858"
 result = "ok"
 detail = "cache obj:mithril_sq_shield desc at all.obj line 20258 is 'A medium square shield.'. wiki Mithril sq shield revid 543673 (2011-04-15) line 15 |examine has the same text."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mithril_sq_shield-bonus"
-claim_hash = "60efae73bd"
-result = "ok"
-detail = "cache obj:mithril_sq_shield all.obj lines 20263-20272: rangeattack -2, magicattack -6, stabdefence 17, slashdefence 19, crushdefence 15, rangedefence 17, absorbmelee 2, absorbranged 4. wiki Mithril sq shield revid 543673 (2011-04-15) Infobox Bonuses lines 21-43: arange -2, amagic -6, dstab +17, dslash +19, dcrush +15, drange +17, absorbmelee 2%, absorbranged 4%."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4347,26 +4331,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "barbassault_master_horn-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Penance master horn revid 546832 (2011-05-22) Infobox Bonuses: all stat fields 0 (astab..magicdamage, absorb* included), slot = shield. c: content/647/scripts/_unpack/all.obj:254761 has no bonus params. Consistent with 'Bonuses: none'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tol_plain_sack-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "c: all.obj:180579 members=yes. w: wiki Plain satchel revid 547425 (2011-05-21) line 7 |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_plain_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wb: wiki Plain satchel revid 547425 (2011-05-21) Infobox Bonuses lines 23-41: all stat fields 0, slot = shield, magicdamage = 0. c: all.obj:180568 block has no bonus params. Consistent with 'Bonuses: none'."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4451,14 +4419,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tol_red_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "cache all.obj:180624-180655 block has no bonus params (magicattack, stabdefence, absorbmelee etc. absent); wiki Red satchel revid 549663 (2011-05-21) Infobox Bonuses: all offence/defence fields 0, absorbmelee/magic/ranged 0%"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rune_parryingdagger-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4475,26 +4435,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_kiteshield-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "cache all.obj:20714-20724 magicattack,-8; rangeattack,-2; stabdefence,44; slashdefence,48; crushdefence,46; magicdefence,-1; rangedefence,46; absorbmelee,3; absorbranged,7; wiki Rune kiteshield revid 551143 (2011-04-22) Infobox Bonuses: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rune_kiteshield_gold-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "Cache obj:rune_kiteshield_gold (content/647/scripts/_unpack/all.obj:44582-44624) has no members= line, so free-to-play. Wiki Rune kiteshield (g) revid 551144, 2011-04-22, line 6: |members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_gold-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "Cache all.obj:44614-44624 has magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7; no summoning param. Wiki revid 551144, 2011-04-22, Infobox Bonuses lines 28-45 match these nine values (amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%). Wiki dsummon +40 (line 38) is not claimed and has no cache param."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4507,26 +4451,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_kiteshield_trim-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "Cache all.obj:44805-44816 has magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7; no summoning param. Wiki revid 551150, 2011-04-22, Infobox Bonuses lines 26-45 match these nine values. Wiki dsummon +40 (line 36) is not claimed and has no cache param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tol_rune_sack-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache obj:tol_rune_sack (all.obj:180720-180748) has members=yes. Wiki Rune satchel revid 551241, 2011-05-22, line 7: |members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_rune_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:tol_rune_sack (all.obj:180720-180748) has no bonus params. Wiki Rune satchel revid 551241, 2011-05-22, Infobox Bonuses lines 24-44 are all 0 (including dsummon 0 and absorb 0%)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4587,14 +4515,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_sq_shield-bonus"
-claim_hash = "4b344721a6"
-result = "ok"
-detail = "wiki Rune sq shield revid 551289, 2011-05-10, Infobox Bonuses lines 31-47: amagic -6, arange -2, dstab +38, dslash +40, dcrush +36, drange +38, absorbmelee 3%, absorbranged 7%, all matching the claim. dsummon +35 is on the wiki but not in the claim. Cache obj:rune_sq_shield (all.obj:20323) and the other 647 cache files hold no bonus values for this item, so the wiki alone settles the bonuses."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "xbows_crossbow_limbs_runite-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4607,14 +4527,6 @@ fact = "rune_kiteshield_saradomin-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "wiki Saradomin kiteshield revid 552291, 2011-05-04: line 5 '|members = No'. cache obj:rune_kiteshield_saradomin (all.obj:45535) has no members=yes line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_saradomin-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "wiki Saradomin kiteshield revid 552291, 2011-05-04, Infobox Bonuses lines 31-47: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%, all matching the claim. dsummon +40 is on the wiki but not in the claim. Cache obj:rune_kiteshield_saradomin (all.obj:45535) holds no bonus values, so the wiki alone settles the bonuses."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4703,14 +4615,6 @@ fact = "steel_sq_shield-examine"
 claim_hash = "3b29630858"
 result = "ok"
 detail = "Cache [steel_sq_shield] (all.obj:20172) desc = 'A medium square shield.'. Wiki Steel sq shield revid 555568 (2011-04-17) line 16: '|examine = A medium square shield.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "steel_sq_shield-bonus"
-claim_hash = "feebe77915"
-result = "ok"
-detail = "cache obj:steel_sq_shield (all.obj:20177-20182): rangeattack,-2; magicattack,-6; stabdefence,12; slashdefence,13; crushdefence,11; rangedefence,12. Wiki Steel sq shield revid 555568 (2011-04-17) Infobox Bonuses: arange -2, amagic -6, dstab +12, dslash +13, dcrush +11, drange +12 (dsummon +4 listed there too). No param matching summon+defence in content/647/scripts/_unpack."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4819,14 +4723,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "slayer_buglan_off-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Wiki Infobox Bonuses revid 559749 (2011-04-27): all listed fields are 0 (astab..magicdamage, dsummon, absorb* 0%). Cache obj:slayer_buglan_off all.obj:117110-117135 has no bonus keys. Both agree: no bonuses."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "conq_reward_shield-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4915,26 +4811,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "wooden_shield-bonus"
-claim_hash = "c2e90f3c36"
-result = "ok"
-detail = "Cache obj:wooden_shield (all.obj:20054-20058) param stabdefence 4, slashdefence 5, crushdefence 3, magicdefence 1, rangedefence 4. Wiki Infobox Bonuses revid 561929 (2011-05-18) lines 40-44: dstab +4, dslash +5, dcrush +3, dmagic +1, drange +4."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hw06_spray_charge_yellow-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "Cache obj:hw06_spray_charge_yellow (all.obj:163922) has no members=yes line, so it is free-to-play. Wiki Yellow destabiliser revid 562317 (2010-12-12) line 10: members = No."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_zamorak-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "cache all.obj [rune_kiteshield_zamorak] lines 45369-45380: magicattack,-8; rangeattack,-2; stabdefence,44; slashdefence,48; crushdefence,46; magicdefence,-1; rangedefence,46; absorbmelee,3; absorbranged,7. wiki Zamorak kiteshield revid 562667 (2011-05-20) Infobox Bonuses: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46 (no absorb fields; cache settles those). Cache block has no summondefence param, consistent with the claim. Wiki dsummon +40 is not in the cache and is not asserted by the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -4982,78 +4862,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 same_as = "ammo:adamant_arrow-use-default"
 
-
-[[checks]]
-fact = "tol_plain_sack-examine"
-claim_hash = "373966fbb0"
-result = "ok"
-detail = "Cache obj tol_plain_sack (content/647/scripts/_unpack/all.obj:180588) has desc='I can keep my grub in here!'. Wiki Plain satchel revid 547425, 2011-05-21, line 17: '|examine = I can keep my grub in here.'. Same words, differing only in punctuation. Build date 2011-05-23, so the revid is not late."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_red-examine"
-claim_hash = "e50ae45290"
-result = "ok"
-detail = "Cache obj hw06_spray_charge_red (all.obj:163862) has desc='A red destabiliser for use in a Ghost Buster.'. Wiki Red destabiliser revid 549587, 2010-12-12, line 18: '|examine = A red destabiliser for use in a ghost buster.'. Same words, differing only in case. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_red_sack-examine"
-claim_hash = "373966fbb0"
-result = "ok"
-detail = "Cache obj tol_red_sack (all.obj:180652) has desc='I can keep my grub in here!'. Wiki Red satchel revid 549663, 2011-05-21, line 17: '|examine = I can keep my grub in here.'. Same words, differing only in punctuation. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_gold-examine"
-claim_hash = "ed8786cf85"
-result = "ok"
-detail = "Cache obj rune_kiteshield_gold (all.obj:44609) has desc='Rune kiteshield with gold trim.'. Wiki Rune kiteshield (g) revid 551144, 2011-04-22, line 17: '|examine = Rune kiteshield with gold trim'. Same words, differing only in punctuation. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_rune_sack-examine"
-claim_hash = "373966fbb0"
-result = "ok"
-detail = "Cache obj tol_rune_sack (all.obj:180748) has desc='I can keep my grub in here!'. Wiki Rune satchel revid 551241, 2011-05-22, line 17: '|examine = I can keep my grub in here.'. Same words, differing only in punctuation. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tzhaar_spikeshield-examine"
-claim_hash = "0441a2d4ab"
-result = "ok"
-detail = "Cache obj tzhaar_spikeshield (all.obj:108849) has desc='A spiked shield of obsidian.'. Wiki Toktz-ket-xil revid 558527, 2011-05-13, line 19: '|examine=A spiked shield of Obsidian.'. Same words, differing only in case. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_white-examine"
-claim_hash = "7fed07ab4b"
-result = "ok"
-detail = "Cache obj hw06_spray_charge_white (all.obj:163834) has desc='A white destabiliser for use in a Ghost Buster.'. Wiki White destabiliser revid 561248, 2010-12-12, line 19: '|examine = A white destabiliser for use in a ghost buster.'. Same words, differing only in case. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_yellow-examine"
-claim_hash = "c809a12135"
-result = "ok"
-detail = "Cache obj hw06_spray_charge_yellow (all.obj:163946) has desc='A yellow destabiliser for use in a Ghost Buster.'. Wiki Yellow destabiliser revid 562317, 2010-12-12, line 19: '|examine = A yellow destabiliser for use in a ghost buster.'. Same words, differing only in case. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_zamorak-examine"
-claim_hash = "c86b4360bd"
-result = "ok"
-detail = "Cache obj rune_kiteshield_zamorak (all.obj:45364) has desc='A rune kiteshield in the colours of Zamorak.'. Wiki Zamorak kiteshield revid 562667, 2011-05-20, line 17: '|examine = A Rune kiteshield in the colours of Zamorak.'. Same words, differing only in case. Revid is before 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "rand_bolt_blast_box_b-opheld5"
@@ -5276,5 +5084,197 @@ fact = "rand_kiteshield_6_b-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
 detail = "wiki Drop revid 529528 (2011-02-16), line 22: same warning and 'does not appear on the game screen and cannot be recovered' text. Cache obj all.obj:261952 iop5=Destroy for [rand_kiteshield_6_b] (iop2=Wear is also set). interfaces/confirm_destroy.if3 line 32: 'Are you sure you want to destroy this object?'; lines 38-45: 'Yes.' and 'No.'. scripts/player/scripts/drop.rs2 destroyslot (lines 41-54): confirm first, inv_delslot only on destroy_yes. No conflicting numbers."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_kiteshield-bonus"
+claim_hash = "4728dcbcbc"
+result = "ok"
+detail = "cache all.obj [mithril_kiteshield] lines 20621-20631: magicattack -8, rangeattack -2, stabdefence 18, slashdefence 22, crushdefence 20, magicdefence -1, rangedefence 20, absorbmelee 2, absorbranged 4. wiki revid 543610 (2011-05-01) Infobox Bonuses lines 57-79: amagic -8, arange -2, dstab +18, dslash +22, dcrush +20, dmagic -1, drange +20, absorbmelee 2%, absorbranged 4%. Wiki dsummon +20 (line 69) not checked against cache; the claim that no 647 param holds summoning defence was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_sq_shield-bonus"
+claim_hash = "60efae73bd"
+result = "ok"
+detail = "cache all.obj [mithril_sq_shield] lines 20263-20272: rangeattack -2, magicattack -6, stabdefence 17, slashdefence 19, crushdefence 15, rangedefence 17, absorbmelee 2, absorbranged 4. wiki revid 543673 (2011-04-15) Infobox Bonuses lines 21-43: arange -2, amagic -6, dstab +17, dslash +19, dcrush +15, drange +17, absorbmelee 2%, absorbranged 4%. Wiki dsummon +18 (line 33) not checked against cache; the claim that no 647 param holds summoning defence was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barbassault_master_horn-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [barbassault_master_horn] lines 254761-254784: no bonus params. wiki revid 546832 (2011-05-22) Infobox Bonuses lines 41-63: all bonus fields 0 (slot shield)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_plain_sack-examine"
+claim_hash = "373966fbb0"
+result = "ok"
+detail = "cache all.obj [tol_plain_sack] line 180588: desc=I can keep my grub in here! wiki revid 547425 (2011-05-21) line 17: examine = I can keep my grub in here. Same words; the wiki has a period where the cache has '!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_plain_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [tol_plain_sack] lines 180568-180590: no bonus params. wiki revid 547425 (2011-05-21) Infobox Bonuses lines 22-42: all bonus fields 0 (slot shield)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_red-examine"
+claim_hash = "e50ae45290"
+result = "ok"
+detail = "cache all.obj [hw06_spray_charge_red] line 163862: desc=A red destabiliser for use in a Ghost Buster. wiki revid 549587 (2010-12-12) line 18: examine = A red destabiliser for use in a ghost buster. Same words; the wiki has lowercase 'ghost buster' where the cache has 'Ghost Buster'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_red_sack-examine"
+claim_hash = "373966fbb0"
+result = "ok"
+detail = "cache all.obj [tol_red_sack] line 180652: desc=I can keep my grub in here! wiki revid 549663 (2011-05-21) line 17: examine = I can keep my grub in here. Same words; the wiki has a period where the cache has '!'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_red_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj [tol_red_sack] lines 180624-180654: no bonus params. wiki revid 549663 (2011-05-21) Infobox Bonuses lines 23-43: all bonus fields 0 (slot shield)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "cache all.obj [rune_kiteshield] lines 20714-20724: magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7. wiki revid 551143 (2011-04-22) Infobox Bonuses lines 29-50: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. Wiki dsummon +40 (line 41) not checked against cache; the claim that no 647 param holds summoning defence was not checked."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_gold-examine"
+claim_hash = "ed8786cf85"
+result = "ok"
+detail = "cache all.obj [rune_kiteshield_gold] line 44609: desc=Rune kiteshield with gold trim. wiki revid 551144 (2011-04-22) line 17: examine = Rune kiteshield with gold trim (no period). Same words; the cache has the period and the wiki does not."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_gold-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "cache obj:rune_kiteshield_gold (content/647/scripts/_unpack/all.obj lines 44614-44624): magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7. Wiki Rune kiteshield (g) revid 551144, Infobox Bonuses 2011-04-22: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. All 9 claim numbers found in both. Wiki dsummon +40 is not claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_trim-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "cache obj:rune_kiteshield_trim (all.obj lines 44806-44816): magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7. Wiki Rune kiteshield (t) revid 551150, Infobox Bonuses 2011-04-22: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. All 9 claim numbers found in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_rune_sack-examine"
+claim_hash = "373966fbb0"
+result = "ok"
+detail = "cache obj:tol_rune_sack (all.obj line 180748) desc = 'I can keep my grub in here!'. Wiki Rune satchel revid 551241, 2011-05-22: |examine = 'I can keep my grub in here.' Same words; differs only in final punctuation (! vs .), as the claim notes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_rune_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:tol_rune_sack (all.obj lines 180720-180749) has no bonus params. Wiki Rune satchel revid 551241, 2011-05-22, Infobox Bonuses: astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str all 0; absorbmelee, absorbmagic, absorbranged all 0%. Claim 'none' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_sq_shield-bonus"
+claim_hash = "4b344721a6"
+result = "ok"
+detail = "cache obj:rune_sq_shield (all.obj lines 20350-20359): rangeattack -2, magicattack -6, stabdefence 38, slashdefence 40, crushdefence 36, rangedefence 38, absorbmelee 3, absorbranged 7. Wiki Rune sq shield revid 551289, Infobox Bonuses 2011-05-10: arange -2, amagic -6, dstab +38, dslash +40, dcrush +36, drange +38, absorbmelee 3%, absorbranged 7%. All 8 claim numbers found in both. Wiki dsummon +35 is not claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_saradomin-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "cache obj:rune_kiteshield_saradomin (all.obj lines 45567-45578): magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7. Wiki Saradomin kiteshield revid 552291, Infobox Bonuses 2011-05-04: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. All 9 claim numbers found in both."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "steel_sq_shield-bonus"
+claim_hash = "feebe77915"
+result = "ok"
+detail = "cache obj:steel_sq_shield (all.obj lines 20177-20182): rangeattack -2, magicattack -6, stabdefence 12, slashdefence 13, crushdefence 11, rangedefence 12. Wiki Steel sq shield revid 555568, Infobox Bonuses 2011-04-17: arange -2, amagic -6, dstab +12, dslash +13, dcrush +11, drange +12. All 6 claim numbers found in both. Wiki dsummon +4 is not claimed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tzhaar_spikeshield-examine"
+claim_hash = "0441a2d4ab"
+result = "ok"
+detail = "cache obj:tzhaar_spikeshield (all.obj line 108849) desc = 'A spiked shield of obsidian.'. Wiki Toktz-ket-xil revid 558527, 2011-05-13: |examine=A spiked shield of Obsidian. Same words; differs only in capital O in 'Obsidian', as the claim notes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "slayer_buglan_off-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache obj:slayer_buglan_off (all.obj lines 117110-117136) has no bonus params. Wiki Unlit bug lantern revid 559749, 2011-04-27, Infobox Bonuses: all bonus fields 0 and absorb 0%. Claim 'none' matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_white-examine"
+claim_hash = "7fed07ab4b"
+result = "ok"
+detail = "cache obj:hw06_spray_charge_white (all.obj line 163834) desc = 'A white destabiliser for use in a Ghost Buster.'. Wiki White destabiliser revid 561248, 2010-12-12: |examine = 'A white destabiliser for use in a ghost buster.' Same words; differs only in case of 'Ghost Buster', as the claim notes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wooden_shield-bonus"
+claim_hash = "c2e90f3c36"
+result = "ok"
+detail = "wiki Wooden shield revid 561929 (2011-05-18), Infobox Bonuses: dstab +4, dslash +5, dcrush +3, dmagic +1, drange +4. All five claim numbers (4, 5, 3, 1, 4) match. Cache obj:wooden_shield (all.obj:20023) has no bonus params, so the wiki is the only source for these values."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_yellow-examine"
+claim_hash = "c809a12135"
+result = "ok"
+detail = "cache obj:hw06_spray_charge_yellow (all.obj:163946): desc=A yellow destabiliser for use in a Ghost Buster., identical to the claim. wiki Yellow destabiliser revid 562317 (2010-12-12) examine: 'A yellow destabiliser for use in a ghost buster.', same words, case differs only. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_zamorak-examine"
+claim_hash = "c86b4360bd"
+result = "ok"
+detail = "cache obj:rune_kiteshield_zamorak (all.obj:45364): desc=A rune kiteshield in the colours of Zamorak., identical to the claim. wiki Zamorak kiteshield revid 562667 (2011-05-20) line 17: '|examine = A Rune kiteshield in the colours of Zamorak.', same words, case differs only. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_zamorak-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "wiki Zamorak kiteshield revid 562667 (2011-05-20), Infobox Bonuses lines 27-43: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. All nine claim numbers match. Summoning note: wiki line 34 has dsummon = +40, as the claim says. Searches of content/647/scripts/_unpack for summon-defence param names (summ*def, dsummon, summondef, summoningdef) found nothing. Cache obj:rune_kiteshield_zamorak (all.obj:45337) has no bonus params."
 checked = "2026-12-07"
 by = "haiku-5.5"

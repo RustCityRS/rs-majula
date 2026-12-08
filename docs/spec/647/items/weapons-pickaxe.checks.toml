@@ -193,14 +193,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_pickaxe-bonus"
-claim_hash = "1274816a02"
-result = "ok"
-detail = "numbers 17, -2, 15, 19, 1. cache obj:adamant_pickaxe all.obj:22784-22788: stabattack 17, slashattack -2, crushattack 15, slashdefence 1, strengthbonus 19. wiki Adamant pickaxe revid 517840 (2011-05-16) Infobox Bonuses (lines 28-30 and the dslash/str lines): astab +17, aslash -2, acrush +15, dslash +1, str +19. All numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "bronze_pickaxe-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -233,14 +225,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "iron_pickaxe-bonus"
-claim_hash = "6fb7287ad5"
-result = "ok"
-detail = "numbers 5, -2, 3, 7, 1. cache obj:iron_pickaxe all.obj:22665-22669: stabattack 5, slashattack -2, crushattack 3, slashdefence 1, strengthbonus 7. wiki Iron pickaxe revid 538311 (2011-05-18) Infobox Bonuses (lines 28-41): astab +5, aslash -2, acrush +3, dslash +1, str +7. All numbers match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mithril_pickaxe-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -253,14 +237,6 @@ fact = "mithril_pickaxe-examine"
 claim_hash = "c45acec0cd"
 result = "ok"
 detail = "cache obj:mithril_pickaxe all.obj line 22847: 'desc=Used for mining.'; wiki Mithril pickaxe revid 543642 (2011-05-16), line 15: '|examine = Used for mining.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mithril_pickaxe-bonus"
-claim_hash = "0075cc9e9b"
-result = "ok"
-detail = "cache obj:mithril_pickaxe all.obj lines 22852-22856: stabattack 12, slashattack -2, crushattack 10, slashdefence 1, strengthbonus 13. wiki Mithril pickaxe revid 543642 (2011-05-16), Infobox Bonuses lines 32-43: astab +12, aslash -2, acrush +10, dslash +1, str +13. All five numbers (12, -2, 10, 1, 13) match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -281,14 +257,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_pickaxe-bonus"
-claim_hash = "d6b1cae6e9"
-result = "ok"
-detail = "cache obj:rune_pickaxe all.obj lines 22921-22925: stabattack 26, slashattack -2, crushattack 24, slashdefence 1, strengthbonus 29. wiki Rune pickaxe revid 551194 (2011-05-21), Infobox Bonuses lines 32-43: astab +26, aslash -2, acrush +24, dslash +1, str +29. All five numbers (26, -2, 24, 1, 29) match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "steel_pickaxe-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -301,5 +269,37 @@ fact = "steel_pickaxe-examine"
 claim_hash = "c45acec0cd"
 result = "ok"
 detail = "cache obj:steel_pickaxe all.obj line 22711: 'desc=Used for mining.'; wiki Steel pickaxe revid 555535 (2011-05-16), line 15: '|examine = Used for mining.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_pickaxe-bonus"
+claim_hash = "1274816a02"
+result = "ok"
+detail = "Wiki revid 517840 (2011-05-16) Infobox Bonuses: astab +17, aslash -2, acrush +15, str +19, dslash +1. Cache all.obj [adamant_pickaxe]: stabattack,17; slashattack,-2; crushattack,15; slashdefence,1; strengthbonus,19. Numbers in claim 17, -2, 15, 19, 1 all found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_pickaxe-bonus"
+claim_hash = "6fb7287ad5"
+result = "ok"
+detail = "Wiki revid 538311 (2011-05-18) Infobox Bonuses: astab +5, aslash -2, acrush +3, str +7, dslash +1. Cache all.obj [iron_pickaxe]: stabattack,5; slashattack,-2; crushattack,3; slashdefence,1; strengthbonus,7. Numbers in claim 5, -2, 3, 7, 1 all found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mithril_pickaxe-bonus"
+claim_hash = "0075cc9e9b"
+result = "ok"
+detail = "Wiki revid 543642 (2011-05-16) Infobox Bonuses: astab +12, aslash -2, acrush +10, str +13, dslash +1. Cache all.obj [mithril_pickaxe]: stabattack,12; slashattack,-2; crushattack,10; slashdefence,1; strengthbonus,13. Numbers in claim 12, -2, 10, 13, 1 all found in both sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_pickaxe-bonus"
+claim_hash = "d6b1cae6e9"
+result = "ok"
+detail = "Wiki revid 551194 (2011-05-21) Infobox Bonuses: astab +26, aslash -2, acrush +24, str +29, dslash +1. Cache all.obj [rune_pickaxe]: stabattack,26; slashattack,-2; crushattack,24; slashdefence,1; strengthbonus,29. Numbers in claim 26, -2, 24, 29, 1 all found in both sources."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -6436,70 +6436,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "arctic_pine_logs_pyre-examine"
-claim_hash = "c0ec46bc7f"
-result = "ok"
-detail = "cache all.obj [arctic_pine_logs_pyre] desc=Arctic pine logs prepared with sacred oil for a funeral pyre. (exact match). wiki revid 519378 (2011-04-13) line 15: |examine = Arctic Pine logs prepared with sacred oil for a funeral pyre (capitalisation of 'Pine' only differs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "asgarnian_hops-examine"
-claim_hash = "af75a433b0"
-result = "ok"
-detail = "cache all.obj [asgarnian_hops] desc=A handful of Asgarnian Hops. (exact match). wiki revid 519887 (2011-04-13) line 17: |examine = A handful of Asgarnian hops. (capitalisation of 'hops' only differs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bat_bones-examine"
-claim_hash = "e88c19a221"
-result = "ok"
-detail = "cache all.obj [bat_bones] desc=Ew, it's a pile of bones. (exact match). wiki revid 521026 (2011-04-15) line 16: |examine = Ew it's a pile of bones. (comma missing only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragonhide_black-examine"
-claim_hash = "3c9568fa8a"
-result = "ok"
-detail = "cache all.obj [dragonhide_black] desc=The scaly rough hide from a black dragon. (exact match). wiki revid 521875 (2011-04-17) line 16: |examine = The scaly rough hide from a Black Dragon. (capitalisation only differs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragonhide_blue-examine"
-claim_hash = "91a4d28f5f"
-result = "ok"
-detail = "cache all.obj [dragonhide_blue] desc=The scaly rough hide from a blue dragon. (exact match). wiki revid 522513 (2011-04-17) line 16: |examine = The scaly rough hide from a Blue Dragon. (capitalisation only differs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bones_burnt-examine"
-claim_hash = "aa31275b23"
-result = "ok"
-detail = "cache all.obj [bones_burnt] desc=Bones are for burying. (exact match). wiki revid 523989 (2011-04-17) line 14: |examine = Bones are for burying! (full stop vs exclamation mark only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "chocolate_dust-examine"
-claim_hash = "159463b7f2"
-result = "ok"
-detail = "cache all.obj [chocolate_dust] desc=It's ground up chocolate. (exact match). wiki revid 525460 (2011-04-17) line 15: |examine = It's ground-up chocolate. (hyphen only differs)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "viking_bowstring-examine"
-claim_hash = "f6a6db000b"
-result = "ok"
-detail = "cache all.obj [viking_bowstring] desc=A finely crafted string for a custom bow. (exact match). wiki revid 527299 (2011-03-08) line 15: |examine = A finely crafted string for a custom bow (full stop missing only)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "restless_bones-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6807,10 +6743,75 @@ detail = "Cache: all.obj:242610 iop5=Destroy on [glomem_diamond_root_dust] (bloc
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "arctic_pine_logs_pyre-examine"
+claim_hash = "c0ec46bc7f"
+result = "ok"
+detail = "Cache all.obj:179449 desc='Arctic pine logs prepared with sacred oil for a funeral pyre.' matches the claim. Wiki 'Arctic pyre logs' revid 519378 (2011-04-13) line 15 '|examine = Arctic Pine logs prepared with sacred oil for a funeral pyre' differs only in case and the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "asgarnian_hops-examine"
+claim_hash = "af75a433b0"
+result = "ok"
+detail = "Cache all.obj:100810 desc='A handful of Asgarnian Hops.' matches the claim. Wiki 'Asgarnian hops' revid 519887 (2011-04-13) line 17 '|examine = A handful of Asgarnian hops.' differs only in case of 'hops'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bat_bones-examine"
+claim_hash = "e88c19a221"
+result = "ok"
+detail = "Cache all.obj:7921 desc='Ew, it's a pile of bones.' matches the claim. Wiki 'Bat bones' revid 521026 (2011-04-15) line 16 '|examine = Ew it's a pile of bones.' differs only by the missing comma after 'Ew'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "poh_trophydrop_shark-examine"
 claim_hash = "f4a6b92108"
+result = "wrong"
+detail = "Cache all.obj:131536 desc='It's a monster! I should get this stuffed!' matches the claim. Wiki 'Big shark' revid 521602 (2011-03-17) line 16 reads '|examine = Its a monster! I should get this stuffed!'. The examine letters match, but the only difference is the dropped apostrophe in 'It's'. The wiki does not split or join any words, so the claim's description of the wiki differences is wrong."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonhide_black-examine"
+claim_hash = "3c9568fa8a"
 result = "ok"
-detail = "Cache obj:poh_trophydrop_shark (content/647/scripts/_unpack/all.obj line 131536, inside the [poh_trophydrop_shark] block that starts at line 131523) has the examine text exactly: \"It's a monster! I should get this stuffed!\". Wiki Big shark revid 521602 (2011-03-17, before build 2011-05-23) has |examine = \"Its a monster! I should get this stuffed!\" at line 16. The wiki differs only by the dropped apostrophe in \"It's\", which the task notes as wiki punctuation, so it does not contradict the cache text. Numbers in claim: none."
+detail = "Cache all.obj:31439 desc='The scaly rough hide from a black dragon.' matches the claim. Wiki 'Black dragonhide' revid 521875 (2011-04-17) line 16 '|examine = The scaly rough hide from a Black Dragon.' differs only in case."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragonhide_blue-examine"
+claim_hash = "91a4d28f5f"
+result = "ok"
+detail = "Cache all.obj:31489 desc='The scaly rough hide from a blue dragon.' matches the claim. Wiki 'Blue dragonhide' revid 522513 (2011-04-17) line 16 '|examine = The scaly rough hide from a Blue Dragon.' differs only in case."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bones_burnt-examine"
+claim_hash = "aa31275b23"
+result = "ok"
+detail = "Cache all.obj:7897 desc='Bones are for burying.' matches the claim. Wiki 'Burnt bones' revid 523989 (2011-04-17) line 14 '|examine = Bones are for burying!' differs only in the final punctuation."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chocolate_dust-examine"
+claim_hash = "159463b7f2"
+result = "ok"
+detail = "Cache all.obj:34658 desc='It's ground up chocolate.' matches the claim. Wiki 'Chocolate dust' revid 525460 (2011-04-17) line 15 '|examine = It's ground-up chocolate.' differs only by the hyphen in 'ground-up' and the final period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_bowstring-examine"
+claim_hash = "f6a6db000b"
+result = "ok"
+detail = "Cache all.obj:64244 desc='A finely crafted string for a custom bow.' matches the claim. Wiki 'Custom bow string' revid 527299 (2011-03-08) line 15 '|examine = A finely crafted string for a custom bow' differs only by the missing final period."
 checked = "2026-12-07"
 by = "haiku-5.5"

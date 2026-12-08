@@ -5126,14 +5126,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "contact_keris-bonus"
-claim_hash = "54d7041509"
-result = "ok"
-detail = "Numbers in claim: stabattack 40, slashattack 20, crushattack -10, magicattack 2, strengthbonus 30, magicdefence 2, prayerbonus 2. cache obj:contact_keris (all.obj lines 174864-174870) has stabattack,40; slashattack,20; crushattack,-10; magicattack,2; magicdefence,2; strengthbonus,30; prayerbonus,2, all matching. wiki Keris revid 539567 (2011-05-17) Infobox Bonuses: astab +40, aslash +20, acrush -10, amagic +2, dmagic +2, str +30, prayer +2, all matching. Both sources before build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "hundred_knife-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5213,14 +5205,6 @@ detail = "wiki Novite dagger revid 545433 (2011-05-19), infobox line 6: '|member
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "hundred_knife-examine"
-claim_hash = "af3adca7b9"
-result = "ok"
-detail = "cache all.obj [hundred_knife] line 123092: desc=A sharp, dependable knife, for filleting meat. wiki Kitchen knife revid 539824 (2011-04-14, date from source record) line 16: |examine = A sharp, dependable knife, for filleting meat. Same words; the only difference is the final full stop, which the claim allows."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "rand_dagger_7_b-opheld5"
@@ -5926,5 +5910,21 @@ fact = "rand_dagger_1_b-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache: all.obj [rand_dagger_1_b] (line 262254) has iop5=Destroy (line 262256). Wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: 'it does not appear on the game screen and cannot be recovered'. Interface: interfaces/confirm_destroy.if3 (interface 94) has text 'Are you sure you want to destroy this object?', 'Yes.' and 'No.'. Claim has no numbers. Both wiki revids predate build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "contact_keris-bonus"
+claim_hash = "54d7041509"
+result = "ok"
+detail = "Cache obj:contact_keris (content/647/scripts/_unpack/all.obj:174864-174870): stabattack 40, slashattack 20, crushattack -10, magicattack 2, magicdefence 2, strengthbonus 30, prayerbonus 2. Wiki Keris revid 539567 (2011-05-17) Infobox Bonuses: astab +40, aslash +20, acrush -10, amagic +2, dmagic +2, str +30, prayer +2. All 7 numbers in the claim match the sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hundred_knife-examine"
+claim_hash = "af3adca7b9"
+result = "ok"
+detail = "Cache obj:hundred_knife (all.obj:123092): desc=A sharp, dependable knife, for filleting meat. Wiki Kitchen knife revid 539824 (2011-04-14): examine = A sharp, dependable knife, for filleting meat. Same words; the only difference is the final period. Claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

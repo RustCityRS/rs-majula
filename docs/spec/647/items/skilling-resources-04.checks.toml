@@ -2308,14 +2308,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "lore_spirit_shard_pack-examine"
-claim_hash = "614a2407fc"
-result = "ok"
-detail = "Cache all.obj:251498 desc 'A pack of 5,000 spirit shards.'; wiki Spirit shard pack revid 554888 (2011-05-14) line 17 '|examine = A pack of 5,000 spirit shards.' Numbers: 5,000 in claim, 5,000 in both sources. Before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "lore_spirit_shard-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -3615,30 +3607,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "suqka_hide_untanned-examine"
-claim_hash = "a46496e108"
-result = "ok"
-detail = "Cache obj:suqka_hide_untanned (all.obj line 148158) desc='An untanned piece of Suqah hide.'. Wiki Suqah hide revid 556417 (2011-03-23, date from the source header; the dump has no timestamp) line 15: '|examine = An untanned piece of suqah hide.'. Same words, differing only in case of 'suqah'. Numbers in claim: 556417, 2011-03-23 (revid/date), both match the source header; no other amounts."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "trail_logs_white-examine"
-claim_hash = "fd3b12119b"
-result = "ok"
-detail = "Cache obj:trail_logs_white (all.obj line 170592) desc='A number of chemical-covered wooden logs.'. Wiki White logs revid 561280 (2011-04-17, date from the source header) line 15: '|examine = A number of chemical covered wooden logs.'. Same words; the hyphen in 'chemical-covered' is the only punctuation difference. Numbers in claim: 561280, 2011-04-17 (revid/date), both match the source header."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "yanillian_hops-examine"
-claim_hash = "5374b3642a"
-result = "ok"
-detail = "Cache obj:yanillian_hops (all.obj line 100839) desc='A handful of Yanillian Hops.'. Wiki Yanillian hops revid 562279 (2011-05-18, date from the source header) line 16: '|examine = A handful of Yanillian hops'. Same words; differs only in case and the trailing period. Numbers in claim: 562279, 2011-05-18 (revid/date), both match the source header."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mahogany_logs_special-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -3875,17 +3843,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "lotg_bone_highpriest1-examine"
-claim_hash = "2350b1e5f8"
-result = "ok"
-detail = "Cache obj:lotg_bone_highpriest1 (content/647/scripts/_unpack/all.obj:194959) desc=\"An ancient goblin bone wrapped in fragments of priestly robes.\". Wiki Snothead's bone revid 554286 (2011-03-17), line 18 |examine = \"An ancient goblin bone wrapped in fragments of priestly robes.\", same words. Both before build 2011-05-23. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-
-[[checks]]
 fact = "garden_snowdrop_seed-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
@@ -3970,5 +3927,45 @@ fact = "olaf_windswept_logs-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:olaf_windswept_logs (content/647/scripts/_unpack/all.obj line 182909): iop5=Destroy, so the item has a Destroy option. Wiki Items revid 538431 (2011-04-17), Destroy paragraph: there is usually a warning screen that asks if the player is sure they want to destroy the item. Wiki Drop revid 529528 (2011-02-16), Destroy section: destroy removes the item, and it does not appear on the game screen and cannot be recovered. Both revids are before the 2011-05-23 build. Qualifier: Items says usually and Drop says always, with very few exceptions; the claim's a warning is shown first omits the qualifier, but neither source contradicts it. The confirm_destroy interface is not part of this claim and is not linked to this item by these sources."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lotg_bone_highpriest1-examine"
+claim_hash = "2350b1e5f8"
+result = "ok"
+detail = "Cache all.obj:194959 desc=An ancient goblin bone wrapped in fragments of priestly robes. Wiki Snothead's bone revid 554286 (2011-03-17) line 18: |examine = \"An ancient goblin bone wrapped in fragments of priestly robes.\" Same words; the only difference is the wiki's surrounding quote marks. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lore_spirit_shard_pack-examine"
+claim_hash = "614a2407fc"
+result = "ok"
+detail = "Cache all.obj:251498 desc=A pack of 5,000 spirit shards. Wiki Spirit shard pack revid 554888 (2011-05-14) line 17: |examine = A pack of 5,000 spirit shards. Exact match. Numbers: 5,000 in claim and source, match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "suqka_hide_untanned-examine"
+claim_hash = "a46496e108"
+result = "ok"
+detail = "Cache all.obj:148158 desc=An untanned piece of Suqah hide. Wiki Suqah hide revid 556417 (2011-03-23) line 15: |examine = An untanned piece of suqah hide. Same words; only the capitalisation of Suqah/suqah differs. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "trail_logs_white-examine"
+claim_hash = "fd3b12119b"
+result = "ok"
+detail = "Cache all.obj:170592 desc=A number of chemical-covered wooden logs. Wiki White logs revid 561280 (2011-04-17) line 15: |examine = A number of chemical covered wooden logs. Same words; the only difference is the hyphen in chemical-covered versus a space. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "yanillian_hops-examine"
+claim_hash = "5374b3642a"
+result = "ok"
+detail = "Cache all.obj:100839 desc=A handful of Yanillian Hops. Wiki Yanillian hops revid 562279 (2011-05-18) line 16: |examine = A handful of Yanillian hops. Same words; the only difference is capitalisation of Hops/hops and the final period. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

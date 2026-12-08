@@ -4756,14 +4756,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "cookrange_manual-examine"
-claim_hash = "5f71aa7f5d"
-result = "ok"
-detail = "cache all.obj:254217 desc=Everything you've always wanted to know about the Cook-o-Matic 25.; wiki Cook-o-matic manual revid 526417 (2011-05-03) line 17 |examine = Everything you've always wanted to know about the Cook-o-Matic 25."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mom2_document_copy-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6449,62 +6441,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "tbwt_crafting_manual-examine"
-claim_hash = "e1c7a19e8d"
-result = "ok"
-detail = "cache obj:tbwt_crafting_manual (all.obj line 54705): desc=A set of instructions explaining how to construct a Karambwan vessel. Wiki Crafting manual revid 526904 (2011-03-28) line 15: |examine = A set of instructions explaining how to construct a Karambwan vessel. Same words, differs only by the final period. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "magictraining_enchan_cube-examine"
-claim_hash = "f376391a05"
-result = "ok"
-detail = "cache obj:magictraining_enchan_cube (all.obj line 115371): desc=A yellow cube. Wiki Cube revid 527206 (2011-05-02) line 16: |examine = A yellow cube. Same words, differs only by the final period. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "magictraining_enchan_cylinder-examine"
-claim_hash = "a0ac2a1007"
-result = "ok"
-detail = "cache obj:magictraining_enchan_cylinder (all.obj line 115357): desc=A green cylinder. Wiki Cylinder revid 527389 (2011-03-28) line 16: |examine = A green cylinder. Same words, differs only by the final period. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "huntingbeast_silent_fur-examine"
-claim_hash = "d61e9f3641"
-result = "ok"
-detail = "cache obj:huntingbeast_silent_fur (all.obj line 167131): desc=Sleek, silent and furry. Wiki Dark kebbit fur revid 527762 (2011-05-12) line 16: |examine = Sleek, silent, and furry. Differs only by the serial comma. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "agrith_sigil-examine"
-claim_hash = "05ec71c5dd"
-result = "ok"
-detail = "cache obj:agrith_sigil (all.obj line 112724): desc=A sigil used for the summoning of the demon Agrith Naar. Wiki Demonic sigil revid 528149 (2011-04-15) line 15: |examine = A sigil used for the summoning of the demon Agrith-Naar. Differs only by the hyphen in Agrith-Naar. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "agrith_book-examine"
-claim_hash = "e950be867b"
-result = "ok"
-detail = "cache obj:agrith_book (all.obj line 112742): desc=Will this book help in summoning Agrith Naar? Wiki Demonic tome revid 528152 (2011-04-25) line 15: |examine = Will this book help in summoning Agrith-Naar? Differs only by the hyphen. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "xbows_crossbow_bolts_adamantite_tipped_diamond_enchanted-examine"
-claim_hash = "dcf4f59e7c"
-result = "ok"
-detail = "cache obj:xbows_crossbow_bolts_adamantite_tipped_diamond_enchanted (all.obj line 151225): desc=Enchanted diamond-tipped adamantite crossbow bolts. Wiki Diamond bolts (e) revid 528465 (2011-05-02) line 15: |examine = Enchanted Diamond tipped Adamantite Crossbow Bolts. Differs only by case and the hyphen. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "myq4_sang_base_combat_book-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7631,5 +7567,69 @@ fact = "lumbcat_plinth_statue_diamond-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache all.obj:257509 in [lumbcat_plinth_statue_diamond] has iop5=Destroy. Wiki Items revid 538431 (2011-04-17) line 23 and Wiki Drop revid 529528 (2011-02-16) line 22 say the same as above. Cache interfaces/confirm_destroy.if3 line 32 has the warning text. The warning link to this item is general, not item-specific."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "cookrange_manual-examine"
+claim_hash = "5f71aa7f5d"
+result = "ok"
+detail = "Cache all.obj:254217 desc=Everything you've always wanted to know about the Cook-o-Matic 25. matches exactly. Wiki revid 526417 (2011-05-03) line 17 has the same text. Numbers: 25 in claim, 25 in cache and wiki. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tbwt_crafting_manual-examine"
+claim_hash = "e1c7a19e8d"
+result = "ok"
+detail = "Cache all.obj:54705 desc=A set of instructions explaining how to construct a Karambwan vessel. matches exactly. Wiki revid 526904 (2011-03-28) line 15 gives the same words without the final period. No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magictraining_enchan_cube-examine"
+claim_hash = "f376391a05"
+result = "ok"
+detail = "Cache all.obj:115371 desc=A yellow cube. matches exactly. Wiki revid 527206 (2011-05-02) line 16 gives A yellow cube (no period). No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "magictraining_enchan_cylinder-examine"
+claim_hash = "a0ac2a1007"
+result = "ok"
+detail = "Cache all.obj:115357 desc=A green cylinder. matches exactly. Wiki revid 527389 (2011-03-28) line 16 gives A green cylinder (no period). No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "huntingbeast_silent_fur-examine"
+claim_hash = "d61e9f3641"
+result = "ok"
+detail = "Cache all.obj:167131 desc=Sleek, silent and furry. matches exactly. Wiki revid 527762 (2011-05-12) line 16 reads Sleek, silent, and furry. (serial comma only, same words). No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "agrith_sigil-examine"
+claim_hash = "05ec71c5dd"
+result = "ok"
+detail = "Cache all.obj:112724 desc=A sigil used for the summoning of the demon Agrith Naar. matches exactly. Wiki revid 528149 (2011-04-15) line 15 writes Agrith-Naar (hyphen only). No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "agrith_book-examine"
+claim_hash = "e950be867b"
+result = "ok"
+detail = "Cache all.obj:112742 desc=Will this book help in summoning Agrith Naar? matches exactly. Wiki revid 528152 (2011-04-25) line 15 writes Agrith-Naar (hyphen only). No numbers in claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xbows_crossbow_bolts_adamantite_tipped_diamond_enchanted-examine"
+claim_hash = "dcf4f59e7c"
+result = "ok"
+detail = "Cache all.obj:151225 desc=Enchanted diamond-tipped adamantite crossbow bolts. matches exactly. Wiki revid 528465 (2011-05-02) line 15 writes Enchanted Diamond tipped Adamantite Crossbow Bolts. (capitalisation and hyphen only). No numbers in claim. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -230,10 +230,11 @@ detail = "Cache obj:green_salamander (all.obj line 167689) has desc=A very slimy
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "orange_salamander-examine"
 claim_hash = "0e35828c4a"
 result = "ok"
-detail = "Cache obj:orange_salamander, content/647/scripts/_unpack/all.obj line 167578: desc=Slightly slimy but kind of cute. Wiki Orange salamander revid 546120 (2011-04-16, before build 2011-05-23) line 16: |examine = Slightly slimy, but kind of cute. The two differ only by the comma after 'slimy', which the claim allows. The claim has no numeric values."
+detail = "Cache obj:orange_salamander (content/647/scripts/_unpack/all.obj, desc= line 167578 inside the [orange_salamander] block): \"Slightly slimy but kind of cute.\" Matches the claim. Wiki Orange salamander revid 546120, 2011-04-16, line 16: \"|examine = Slightly slimy, but kind of cute.\" Same words, differing only by a comma, which the claim allows. No numbers in the claim. 2011-04-16 is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

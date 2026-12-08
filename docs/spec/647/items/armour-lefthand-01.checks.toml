@@ -4989,14 +4989,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_kiteshield-bonus"
-claim_hash = "b8e1a075d6"
-result = "ok"
-detail = "Cache all.obj obj:adamant_kiteshield lines 20667-20677: magicattack -8, rangeattack -2, stabdefence 27, slashdefence 31, crushdefence 29, magicdefence -1, rangedefence 29, absorbmelee 3, absorbranged 6; no summondefence param. Wiki Adamant kiteshield revid 517793, Infobox Bonuses 2011-04-17 (lines 22-44): amagic -8, arange -2, dstab +27, dslash +31, dcrush +29, dmagic -1, drange +29, absorbmelee 3%, absorbranged 6%; wiki dsummon +30 is not claimed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_kiteshield_gold-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5013,26 +5005,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_kiteshield_gold-bonus"
-claim_hash = "b8e1a075d6"
-result = "ok"
-detail = "Cache all.obj obj:adamant_kiteshield_gold lines 44376-44385: magicattack -8, rangeattack -2, stabdefence 27, slashdefence 31, crushdefence 29, magicdefence -1, rangedefence 29, absorbmelee 3, absorbranged 6. Wiki Adamant kiteshield (g) revid 517794, Infobox Bonuses 2011-05-13 (lines 24-46): amagic -8, arange -2, dstab +27, dslash +31, dcrush +29, dmagic -1, drange +29, absorbmelee 3%, absorbranged 6%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "adamant_kiteshield_trim-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "Cache all.obj obj:adamant_kiteshield_trim (lines 44159-44189) has no members=yes line. Wiki Adamant kiteshield (t) revid 517800, 2011-05-21, |members = No (line 6)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "adamant_kiteshield_trim-bonus"
-claim_hash = "b8e1a075d6"
-result = "ok"
-detail = "Cache obj:adamant_kiteshield_trim (all.obj ~L44190-44199): magicattack=-8, rangeattack=-2, stabdefence=27, slashdefence=31, crushdefence=29, magicdefence=-1, rangedefence=29, absorbmelee=3, absorbranged=6, all match the claim. Wiki Adamant kiteshield (t) revid 517800, Infobox Bonuses (wiki-517800.txt L24-41): amagic=-8, arange=-2, dstab=+27, dslash=+31, dcrush=+29, dmagic=-1, drange=+29, absorbmelee=3%, absorbranged=6%, all match. Wiki also has dsummon=+30, which the claim does not assert. Dump has no timestamp; the 2011-05-21 date is from the claim's source label, which is before the 2011-05-23 build."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5149,14 +5125,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "adamant_sq_shield-bonus"
-claim_hash = "adaf23426b"
-result = "ok"
-detail = "cache all.obj:20306-20315 params: rangeattack,-2; magicattack,-6; stabdefence,24; slashdefence,26; crushdefence,22; rangedefence,24; absorbmelee,3; absorbranged,6. Wiki Adamant sq shield revid 517919, 2011-04-21, Infobox Bonuses lines 40-54: amagic -6, arange -2, dstab +24, dslash +26, dcrush +22, drange +24, absorbmelee 3%, absorbranged 6%. All eight claimed values match. Wiki line 47 dsummon +25 is not in the claim's eight values; cache block 20280-20316 has no summoning param, consistent with the claim's note."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "xbows_crossbow_limbs_adamantite-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5193,14 +5161,6 @@ fact = "antidragonbreathshield-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache all.obj [antidragonbreathshield] (line 28342) has no members= line, so it is free-to-play. Wiki revid 519043 (2011-05-22) line 7: |members = No. Revid is before build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "antidragonbreathshield-bonus"
-claim_hash = "ec2c95f640"
-result = "ok"
-detail = "cache all.obj lines 28364-28368: stabdefence 7, slashdefence 9, crushdefence 8, magicdefence 2, rangedefence 8. Wiki revid 519043 (2011-05-22) Infobox Bonuses lines 37-41: dstab +7, dslash +9, dcrush +8, dmagic +2, drange +8."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5325,14 +5285,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_kiteshield-bonus"
-claim_hash = "2338933420"
-result = "ok"
-detail = "Cache obj:black_kiteshield (all.obj line 20545 block) has magicattack,-8; rangeattack,-2; stabdefence,17; slashdefence,19; crushdefence,18; magicdefence,-1; rangedefence,18; absorbmelee,1; absorbranged,2. Wiki 521974 (dated 2011-05-22 in source header) Infobox Bonuses: amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%. Wiki dsummon +10 is not part of the claim. Wiki dump has no timestamp; date taken from source header, before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "black_kiteshield_gold-members"
 claim_hash = "a272715dbe"
 result = "ok"
@@ -5345,14 +5297,6 @@ fact = "black_kiteshield_gold-examine"
 claim_hash = "48cf0625f7"
 result = "ok"
 detail = "Cache desc=Black kiteshield with gold trim. (all.obj line 44019 block). Wiki 521975 (2011-05-11) examine: '[[Black kiteshield]] with gold trim.' (wiki link markup around the same text)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_kiteshield_gold-bonus"
-claim_hash = "2338933420"
-result = "ok"
-detail = "Cache obj:black_kiteshield_gold has magicattack,-8; rangeattack,-2; stabdefence,17; slashdefence,19; crushdefence,18; magicdefence,-1; rangedefence,18; absorbmelee,1; absorbranged,2. Wiki 521975 (2011-05-11) Infobox Bonuses: amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5373,26 +5317,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "black_kiteshield_trim-bonus"
-claim_hash = "2338933420"
-result = "ok"
-detail = "Cache obj:black_kiteshield_trim has magicattack,-8; rangeattack,-2; stabdefence,17; slashdefence,19; crushdefence,18; magicdefence,-1; rangedefence,18; absorbmelee,1; absorbranged,2. Wiki 521981 (2011-05-11) Infobox Bonuses: amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tol_black_sack-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "Cache obj:tol_black_sack (all.obj line 180656 block) has members=yes. Wiki 522085 (dated 2011-05-21 in source header) Infobox Item: members = Yes."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_black_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache [tol_black_sack] block (all.obj line 180656) has no stat bonus params. Wiki 522085 (2011-05-21) Infobox Bonuses: all stat fields 0, absorbmelee 0%, absorbmagic 0%, absorbranged 0%."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5449,14 +5377,6 @@ fact = "black_sq_shield-examine"
 claim_hash = "3b29630858"
 result = "ok"
 detail = "wiki Black sq shield revid 522118, 2011-04-14: Infobox |examine = A medium square shield.; cache [black_sq_shield] (all.obj:20214) desc=A medium square shield."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "black_sq_shield-bonus"
-claim_hash = "adf671d280"
-result = "ok"
-detail = "wiki Black sq shield revid 522118, 2011-04-14, Infobox Bonuses: amagic -6, arange -2, dstab +15, dslash +16, dcrush +14, drange +15, absorbmelee 1%, absorbranged 2%. Cache [black_sq_shield] (all.obj:20219-20228): rangeattack,-2; magicattack,-6; stabdefence,15; slashdefence,16; crushdefence,14; rangedefence,15; absorbmelee,1; absorbranged,2. Wiki dsummon +9 has no matching cache param in this block, which the claim already notes"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5597,14 +5517,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "bronze_kiteshield-bonus"
-claim_hash = "1c6a829c2c"
-result = "ok"
-detail = "cache all.obj:20442-20448: magicattack -8, rangeattack -2, stabdefence 5, slashdefence 7, crushdefence 6, magicdefence -1, rangedefence 6, all match the claim. Wiki Bronze kiteshield revid 523574 (2011-05-15) Infobox Bonuses: amagic -8, arange -2, dstab +5, dslash +7, dcrush +6, dmagic -1, drange +6, all match. The wiki's dsummon +1 is outside the claim and is not judged here; revid predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "xbows_crossbow_limbs_bronze-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5633,14 +5545,6 @@ fact = "bronze_sq_shield-examine"
 claim_hash = "3b29630858"
 result = "ok"
 detail = "Cache all.obj:20088 desc=A medium square shield. Wiki Bronze sq shield revid 523641 (2011-05-15), line 15: |examine = A medium square shield. Exact match, before build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_sq_shield-bonus"
-claim_hash = "bb51bc0419"
-result = "ok"
-detail = "Cache all.obj:20094-20099 params: rangeattack,-2; magicattack,-6; stabdefence,5; slashdefence,6; crushdefence,4; rangedefence,5. Wiki Infobox Bonuses revid 523641 (2011-05-15), lines 40-62: arange=-2, amagic=-6, dstab=+5, dslash=+6, dcrush=+4, drange=+5. All six values match, before build date."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5785,14 +5689,6 @@ fact = "dragon_sq_shield-examine"
 claim_hash = "1183753bfb"
 result = "ok"
 detail = "cache all.obj:20389 desc=An ancient and powerful looking Dragon Square shield.; wiki revid 529292, 2011-05-15, |examine = An ancient and powerful looking Dragon Square shield. (identical)"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "dragon_sq_shield-bonus"
-claim_hash = "35d0ed4dbb"
-result = "ok"
-detail = "cache all.obj:20394-20407 gives rangeattack,-2; magicattack,-6; stabdefence,50; slashdefence,52; crushdefence,48; rangedefence,50; absorbmelee,5; absorbranged,11 (no summoning param in block). wiki Dragon sq shield revid 529292, 2011-05-15, Infobox Bonuses: amagic -6, arange -2, dstab +50, dslash +52, dcrush +48, drange +50, absorbmelee 5%, absorbranged 11%, dsummon +50 (wiki only, no cache param, as the claim notes)"
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6069,26 +5965,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rune_kiteshield_goldplate-bonus"
-claim_hash = "520ab66d83"
-result = "ok"
-detail = "wiki Gilded kiteshield revid 534231 (2011-04-22), Infobox Bonuses full text: amagic -8 (magicattack -8), arange -2 (rangeattack -2), dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. All nine claimed values match. dsummon +45 is present but excluded from the fact, as the claim notes. Cache [rune_kiteshield_goldplate] (all.obj lines 60239-60261) has no bonus params, so the bonus values rest on the wiki source alone."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "tol_gold_sack-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "wiki Gold satchel revid 534804 (2011-05-21, before build 2011-05-23): line 6 '|members = Yes'. Cache obj:tol_gold_sack not opened."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_gold_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:tol_gold_sack (all.obj lines 180688-180717) has no bonus fields. Wiki Gold satchel revid 534804 (2011-05-21), Infobox Bonuses lines 22-42, has slot = shield and every bonus field (astab through magicdamage, absorb%, str, rangestr, prayer) = 0."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6133,14 +6013,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "tol_green_sack-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:tol_green_sack (all.obj lines 180592-180621) has no bonus fields. Wiki Green satchel revid 535533 (2011-05-21), Infobox Bonuses lines 25-46, has slot = shield and every bonus field = 0."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_guardians_ward-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6161,14 +6033,6 @@ fact = "rune_kiteshield_guthix-members"
 claim_hash = "a272715dbe"
 result = "ok"
 detail = "cache all.obj:45731-45775 has no members=yes line (non-members object); wiki Guthix kiteshield revid 536163 (2011-04-29) line 6 |members = No"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rune_kiteshield_guthix-bonus"
-claim_hash = "8d57df8086"
-result = "ok"
-detail = "cache all.obj:45763-45774 magicattack -8, rangeattack -2, stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1, rangedefence 46, absorbmelee 3, absorbranged 7; wiki Guthix kiteshield revid 536163 (2011-04-29) Infobox Bonuses lines 30-46 amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. Wiki also has dsummon +40 (line 37); no summoning param in cache block 45731-45775."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -6213,14 +6077,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "iron_kiteshield-bonus"
-claim_hash = "50d8b625c1"
-result = "ok"
-detail = "cache obj:iron_kiteshield: magicattack=-8, rangeattack=-2, stabdefence=8, slashdefence=10, crushdefence=9, magicdefence=-1, rangedefence=9. wiki Iron kiteshield revid 538278 (2011-04-14) Infobox Bonuses: amagic -8, arange -2, dstab +8, dslash +10, dcrush +9, dmagic -1, drange +9, dsummon +2 (summon not in the claim). No param containing 'summon' in content/647/scripts/_unpack/all.param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "xbows_crossbow_limbs_iron-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6245,14 +6101,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "iron_sq_shield-bonus"
-claim_hash = "742135533b"
-result = "ok"
-detail = "cache obj:iron_sq_shield: rangeattack=-2, magicattack=-6, stabdefence=8, slashdefence=9, crushdefence=7, rangedefence=8 (no magicdefence param). wiki Iron sq shield revid 538348 (2011-04-21) Infobox Bonuses: amagic -6, arange -2, dstab +8, dslash +9, dcrush +7, dmagic 0, drange +8, dsummon +1 (summon not in the claim). No param containing 'summon' in all.param."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_kiteshield_8-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -6268,78 +6116,6 @@ detail = "cache obj:rand_kiteshield_4 (all.obj line 292082 block): no members= l
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "rune_kiteshield_armadyl-examine"
-claim_hash = "34901c4167"
-result = "ok"
-detail = "cache all.obj:323702 desc='A rune kiteshield in the colours of Armadyl.' matches the claim. wiki Armadyl kiteshield revid 519696 (2011-04-22) line 17 has 'A rune kiteshield in the colours of Armadyl' (trailing period only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_black-examine"
-claim_hash = "d4d2424f93"
-result = "ok"
-detail = "cache all.obj:163974 desc='A black destabiliser for use in a Ghost Buster.' matches the claim. wiki Black destabiliser revid 521860 (2011-03-05) line 19 has 'ghost buster.' (case only differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_black_sack-examine"
-claim_hash = "373966fbb0"
-result = "ok"
-detail = "cache all.obj:180684 (obj tol_black_sack, name=Black satchel) desc='I can keep my grub in here!' matches the claim. wiki Black satchel revid 522085 (2011-05-21) line 17 has 'I can keep my grub in here.' (! vs . punctuation only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_blue-examine"
-claim_hash = "193e4c9ab1"
-result = "ok"
-detail = "cache all.obj:163890 desc='A blue destabiliser for use in a Ghost Buster.' matches the claim. wiki Blue destabiliser revid 522495 (2011-03-02) line 19 has 'ghost buster.' (case only differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zogre_hambook-examine"
-claim_hash = "6304999827"
-result = "ok"
-detail = "cache all.obj:82265 (obj zogre_hambook, name=Book of 'h.a.m') desc='A book of H.A.M affiliation.' matches the claim. wiki Book of 'h.a.m' revid 522874 (2011-05-01) line 15 has 'A book of H.A.M. affiliation' (period after the M differs only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "zogre_portrait_book-examine"
-claim_hash = "ec42d46034"
-result = "ok"
-detail = "cache all.obj:82069 (obj zogre_portrait_book) desc='A book explaining the art of portraiture.' matches the claim. wiki Book of portraiture revid 522900 (2011-05-01) line 16 has 'A book explaining the art of portraiture' (trailing period only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "bronze_kiteshield-examine"
-claim_hash = "414824dbbb"
-result = "ok"
-detail = "cache all.obj:20437 (obj bronze_kiteshield, block starts 20415) desc='A large metal shield.' matches the claim. wiki Bronze kiteshield revid 523574 (2011-05-15) line 18 has 'A large metal shield' (trailing period only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "tol_gold_sack-examine"
-claim_hash = "373966fbb0"
-result = "ok"
-detail = "cache all.obj:180716 (obj tol_gold_sack, name=Gold satchel) desc='I can keep my grub in here!' matches the claim. wiki Gold satchel revid 534804 (2011-05-21) line 16 has 'I can keep my grub in here.' (! vs . punctuation only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "hw06_spray_charge_green-examine"
-claim_hash = "15c2f8814d"
-result = "ok"
-detail = "cache all.obj:163918 desc='A green destabiliser for use in a Ghost Buster.' matches the claim. wiki Green destabiliser revid 535458 (2010-12-09) line 19 has 'ghost buster.' (case only differs). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "tol_green_sack-examine"
@@ -6657,10 +6433,235 @@ detail = "cache all.obj:261898-261900 [rand_kiteshield_4_b] has iop5=Destroy. ca
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "adamant_kiteshield-bonus"
+claim_hash = "b8e1a075d6"
+result = "ok"
+detail = "cache all.obj obj:adamant_kiteshield (lines 20667-20677): magicattack -8, rangeattack -2, stabdefence 27, slashdefence 31, crushdefence 29, magicdefence -1, rangedefence 29, absorbmelee 3, absorbranged 6. Wiki revid 517793 (2011-04-17) Infobox Bonuses: amagic -8, arange -2, dstab +27, dslash +31, dcrush +29, dmagic -1, drange +29, absorbmelee 3%, absorbranged 6%. All 9 numbers in the claim match both sources. Wiki dsummon +30 is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_kiteshield_gold-bonus"
+claim_hash = "b8e1a075d6"
+result = "ok"
+detail = "cache all.obj obj:adamant_kiteshield_gold (lines 44376-44385): magicattack -8, rangeattack -2, stabdefence 27, slashdefence 31, crushdefence 29, magicdefence -1, rangedefence 29, absorbmelee 3, absorbranged 6. Wiki revid 517794 (2011-05-13) Infobox Bonuses: amagic -8, arange -2, dstab +27, dslash +31, dcrush +29, dmagic -1, drange +29, absorbmelee 3%, absorbranged 6%. Prose says same defence bonuses as the Adamant kiteshield. All 9 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_kiteshield_trim-bonus"
+claim_hash = "b8e1a075d6"
+result = "ok"
+detail = "cache all.obj obj:adamant_kiteshield_trim (lines 44190-44199): magicattack -8, rangeattack -2, stabdefence 27, slashdefence 31, crushdefence 29, magicdefence -1, rangedefence 29, absorbmelee 3, absorbranged 6. Wiki revid 517800 (2011-05-21) Infobox Bonuses: amagic -8, arange -2, dstab +27, dslash +31, dcrush +29, dmagic -1, drange +29, absorbmelee 3%, absorbranged 6%. Prose says exact same defence bonuses as an adamant kiteshield. All 9 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "adamant_sq_shield-bonus"
+claim_hash = "adaf23426b"
+result = "ok"
+detail = "cache all.obj obj:adamant_sq_shield (lines 20306-20315): rangeattack -2, magicattack -6, stabdefence 24, slashdefence 26, crushdefence 22, rangedefence 24, absorbmelee 3, absorbranged 6; no magicdefence param. Wiki revid 517919 (2011-04-21) Infobox Bonuses: arange -2, amagic -6, dstab +24, dslash +26, dcrush +22, dmagic 0, drange +24, absorbmelee 3%, absorbranged 6%. All claim numbers match. Claim omits magicdefence, so the wiki's dmagic 0 is not contradicted. Wiki dsummon +25 is not in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "antidragonbreathshield-examine"
 claim_hash = "c3639f60fd"
 result = "ok"
-detail = "Cache obj:antidragonbreathshield (all.obj:28359) desc=\"This provides partial protection from dragonbreath attacks.\" matches the claim exactly. Wiki Anti-dragon shield revid 519043 (2011-05-22, before build 2011-05-23) line 17 has \"|examine = This provides partial protection from dragon-breath attacks.\": same words, with the hyphen in dragon-breath, which the claim's punctuation differs on. No numbers in the claim."
+detail = "cache all.obj obj:antidragonbreathshield line 28359: desc=This provides partial protection from dragonbreath attacks. Matches the claim exactly. Wiki revid 519043 (2011-05-22) line 17 |examine = This provides partial protection from dragon-breath attacks. Same words, but the wiki hyphenates dragon-breath where the cache has dragonbreath. The cache is the shipped string and the claim is taken from it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "antidragonbreathshield-bonus"
+claim_hash = "ec2c95f640"
+result = "ok"
+detail = "cache all.obj obj:antidragonbreathshield (lines 28364-28368): stabdefence 7, slashdefence 9, crushdefence 8, magicdefence 2, rangedefence 8. Wiki revid 519043 (2011-05-22) Infobox Bonuses: dstab +7, dslash +9, dcrush +8, dmagic +2, drange +8. All 5 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_armadyl-examine"
+claim_hash = "34901c4167"
+result = "ok"
+detail = "cache all.obj obj:rune_kiteshield_armadyl line 323702: desc=A rune kiteshield in the colours of Armadyl. Matches the claim exactly. Wiki revid 519696 (2011-04-22) line 17: |examine = A rune kiteshield in the colours of Armadyl (no final period). Same words; the wiki differs only by punctuation."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_black-examine"
+claim_hash = "d4d2424f93"
+result = "ok"
+detail = "cache all.obj obj:hw06_spray_charge_black line 163974: desc=A black destabiliser for use in a Ghost Buster. Matches the claim exactly. Wiki revid 521860 (2011-03-05) line 19: |examine = A black destabiliser for use in a ghost buster. The wiki writes ghost buster in lowercase; the words are the same and only case differs."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_kiteshield-bonus"
+claim_hash = "2338933420"
+result = "ok"
+detail = "cache all.obj obj:black_kiteshield (lines 20574-20584): magicattack -8, rangeattack -2, stabdefence 17, slashdefence 19, crushdefence 18, magicdefence -1, rangedefence 18, absorbmelee 1, absorbranged 2. Wiki revid 521974 (2011-05-22) Infobox Bonuses: amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%. All 9 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_kiteshield_gold-bonus"
+claim_hash = "2338933420"
+result = "ok"
+detail = "cache all.obj obj:black_kiteshield_gold (lines 44050-44060): magicattack -8, rangeattack -2, stabdefence 17, slashdefence 19, crushdefence 18, magicdefence -1, rangedefence 18, absorbmelee 1, absorbranged 2. Wiki revid 521975 (2011-05-11) Infobox Bonuses: amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%. Prose says it has the exact same stat bonuses as a black kiteshield. All 9 numbers match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_kiteshield_trim-bonus"
+claim_hash = "2338933420"
+result = "ok"
+detail = "Cache all.obj:43867-43877 gives magicattack,-8; rangeattack,-2; stabdefence,17; slashdefence,19; crushdefence,18; magicdefence,-1; rangedefence,18; absorbmelee,1; absorbranged,2. Wiki revid 521981 (2011-05-11) Infobox Bonuses lines 30-41 give amagic -8, arange -2, dstab +17, dslash +19, dcrush +18, dmagic -1, drange +18, absorbmelee 1%, absorbranged 2%. Numbers in claim checked: -2, -8, 17, 19, 18, -1, 18, 1, 2; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_black_sack-examine"
+claim_hash = "373966fbb0"
+result = "ok"
+detail = "Cache all.obj:180684 desc=I can keep my grub in here! matches the claim exactly. Wiki revid 522085 (2011-05-21) line 17 reads 'I can keep my grub in here.' (period, not '!'), which differs only in punctuation. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_black_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj:180656-180686 has no bonus param lines (no magicattack, rangeattack, stabdefence, etc.). Wiki revid 522085 (2011-05-21) Infobox Bonuses lines 23-43 give every bonus field as 0 (absorb 0%). Claim 'none' matches. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "black_sq_shield-bonus"
+claim_hash = "adf671d280"
+result = "ok"
+detail = "Cache all.obj:20219-20228 gives rangeattack,-2; magicattack,-6; stabdefence,15; slashdefence,16; crushdefence,14; rangedefence,15; absorbmelee,1; absorbranged,2. Wiki revid 522118 (2011-04-14) Infobox Bonuses lines 33-55 give arange -2, amagic -6, dstab +15, dslash +16, dcrush +14, drange +15, absorbmelee 1%, absorbranged 2%. Numbers in claim checked: -2, -6, 15, 16, 14, 15, 1, 2; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_blue-examine"
+claim_hash = "193e4c9ab1"
+result = "ok"
+detail = "Cache all.obj:163890 desc=A blue destabiliser for use in a Ghost Buster. matches the claim exactly. Wiki revid 522495 (2011-03-02) line 19 writes 'ghost buster' in lowercase, a case-only difference. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_hambook-examine"
+claim_hash = "6304999827"
+result = "ok"
+detail = "Cache all.obj:82265 desc=A book of H.A.M affiliation. matches the claim exactly. Wiki revid 522874 (2011-05-01) line 15 writes 'A book of H.A.M. affiliation' (extra period after M), a punctuation-only difference. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "zogre_portrait_book-examine"
+claim_hash = "ec42d46034"
+result = "ok"
+detail = "Cache all.obj:82069 desc=A book explaining the art of portraiture. matches the claim exactly. Wiki revid 522900 (2011-05-01) line 16 writes it without the final period, a punctuation-only difference. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_kiteshield-examine"
+claim_hash = "414824dbbb"
+result = "ok"
+detail = "Cache all.obj:20437 desc=A large metal shield. matches the claim exactly. Wiki revid 523574 (2011-05-15) line 18 writes 'A large metal shield' without the period, a punctuation-only difference. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_kiteshield-bonus"
+claim_hash = "1c6a829c2c"
+result = "ok"
+detail = "Cache all.obj:20442-20448 gives magicattack,-8; rangeattack,-2; stabdefence,5; slashdefence,7; crushdefence,6; magicdefence,-1; rangedefence,6. Wiki revid 523574 (2011-05-15) Infobox Bonuses lines 47-69 give amagic -8, arange -2, dstab +5, dslash +7, dcrush +6, dmagic -1, drange +6. Numbers in claim checked: -2, -8, 5, 7, 6, -1, 6; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "bronze_sq_shield-bonus"
+claim_hash = "bb51bc0419"
+result = "ok"
+detail = "Cache all.obj:20094-20099 gives rangeattack,-2; magicattack,-6; stabdefence,5; slashdefence,6; crushdefence,4; rangedefence,5. Wiki revid 523641 (2011-05-15) Infobox Bonuses lines 40-62 give arange -2, amagic -6, dstab +5, dslash +6, dcrush +4, drange +5. Numbers in claim checked: -2, -6, 5, 6, 4, 5; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "dragon_sq_shield-bonus"
+claim_hash = "35d0ed4dbb"
+result = "ok"
+detail = "Cache all.obj line 20367 [dragon_sq_shield] (absorb lines 20406-20407): rangeattack -2 (20394), magicattack -6 (20395), stabdefence 50 (20396), slashdefence 52 (20397), crushdefence 48 (20398), rangedefence 50 (20399), absorbmelee 5, absorbranged 11. Wiki revid 529292, Infobox Bonuses 2011-05-15: arange -2, amagic -6, dstab +50, dslash +52, dcrush +48, drange +50, absorbmelee 5%, absorbranged 11%. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_goldplate-bonus"
+claim_hash = "520ab66d83"
+result = "ok"
+detail = "Cache all.obj line 60239 [rune_kiteshield_goldplate]: magicattack -8 (60272), rangeattack -2 (60273), stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1 (60277), rangedefence 46, absorbmelee 3 and absorbranged 7 (60280-60281). Wiki revid 534231, Infobox Bonuses 2011-04-22: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_gold_sack-examine"
+claim_hash = "373966fbb0"
+result = "ok"
+detail = "Cache all.obj line 180716 [tol_gold_sack] desc = 'I can keep my grub in here!', which is exactly the claim. Wiki revid 534804, 2011-05-21, examine = 'I can keep my grub in here.'. The wiki differs only by the final punctuation ('.' vs '!'). The cache settles the claimed text. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_gold_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj line 180688 [tol_gold_sack] has no bonus params (no attack, defence, or absorb param lines). Wiki revid 534804, Infobox Bonuses 2011-05-21: all astab/aslash/acrush/amagic/arange/dstab/dslash/dcrush/dmagic/drange/dsummon 0 and absorb 0%. 'Bonuses: none' matches both. No nonzero numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "hw06_spray_charge_green-examine"
+claim_hash = "15c2f8814d"
+result = "ok"
+detail = "Cache all.obj line 163918 [hw06_spray_charge_green] desc = 'A green destabiliser for use in a Ghost Buster.', which is exactly the claim. Wiki revid 535458, dated 2010-12-09: examine = 'A green destabiliser for use in a ghost buster.'. The wiki differs only in the capital B in 'Buster'. The cache settles the claimed text. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "tol_green_sack-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache all.obj line 180592 [tol_green_sack] has no bonus params. Wiki revid 535533, Infobox Bonuses 2011-05-21: all bonus fields 0 and absorb 0%. 'Bonuses: none' matches both. No nonzero numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rune_kiteshield_guthix-bonus"
+claim_hash = "8d57df8086"
+result = "ok"
+detail = "Cache all.obj line 45731 [rune_kiteshield_guthix]: magicattack -8 (45763), rangeattack -2 (45764), stabdefence 44, slashdefence 48, crushdefence 46, magicdefence -1 (45768), rangedefence 46, absorbmelee 3 and absorbranged 7 (45773-45774). Wiki revid 536163, Infobox Bonuses 2011-04-29: amagic -8, arange -2, dstab +44, dslash +48, dcrush +46, dmagic -1, drange +46, absorbmelee 3%, absorbranged 7%. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_kiteshield-bonus"
+claim_hash = "50d8b625c1"
+result = "ok"
+detail = "Cache all.obj line 20458 [iron_kiteshield]: magicattack -8 (20485), rangeattack -2 (20486), stabdefence 8, slashdefence 10, crushdefence 9, magicdefence -1 (20490), rangedefence 9. Wiki revid 538278, Infobox Bonuses 2011-04-14: amagic -8, arange -2, dstab +8, dslash +10, dcrush +9, dmagic -1, drange +9. Every number in the claim matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "iron_sq_shield-bonus"
+claim_hash = "742135533b"
+result = "ok"
+detail = "Cache all.obj line 20109 [iron_sq_shield]: rangeattack -2 (20134), magicattack -6 (20135), stabdefence 8, slashdefence 9, crushdefence 7, rangedefence 8. Wiki revid 538348, Infobox Bonuses 2011-04-21: amagic -6, arange -2, dstab +8, dslash +9, dcrush +7, drange +8. Every number in the claim matches."
 checked = "2026-12-07"
 by = "haiku-5.5"

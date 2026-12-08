@@ -5273,14 +5273,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "ii_royal_sceptre-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Royal sceptre revid 550664 (2011-04-28) Infobox Bonuses lines 21-43 set every bonus to 0 (astab through magicdamage, plus absorb 0%); cache obj:ii_royal_sceptre has no bonus fields, so the wiki is the only source for this claim"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "sc_reward_staff-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -5496,22 +5488,6 @@ detail = 'Cache obj:tzhaar_staff desc=A staff of obsidian. (all.obj:108914). Wik
 checked = "2026-12-07"
 by = "haiku-5.5"
 
-
-[[checks]]
-fact = "magictraining_wand_beg-examine"
-claim_hash = "46dd37fc1f"
-result = "ok"
-detail = "Cache obj:magictraining_wand_beg desc (all.obj:115505) = 'A beginner level wand.'. Wiki Beginner wand revid 521393 (2011-05-05) line 16 = 'A beginner level wand'. Same words; differs only by the final period, which is punctuation. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lumbcat_staff-examine"
-claim_hash = "825ab9ed57"
-result = "ok"
-detail = "Cache obj:lumbcat_staff desc (all.obj:257690) = 'A spell-casting aid; barely more than an ornamental stick.'. Wiki Caitlin's staff revid 524290 (2011-05-13) line 16 = 'A spell casting aid; barely more than an ornamental stick.'. Only difference is the hyphen vs space in 'spell-casting', which is punctuation. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
 
 [[checks]]
 fact = "rand_air_staff_1_b-opheld5"
@@ -5946,11 +5922,36 @@ detail = "cache obj:rand_basic_staff_7_b (content/647/scripts/_unpack/all.obj:27
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "magictraining_wand_beg-examine"
+claim_hash = "46dd37fc1f"
+result = "ok"
+detail = "cache all.obj:115505 desc='A beginner level wand.'; wiki Beginner wand revid 521393 (2011-05-05) line 16 '|examine = A beginner level wand'. Differs only by the final period. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lumbcat_staff-examine"
+claim_hash = "825ab9ed57"
+result = "ok"
+detail = "cache all.obj:257690 desc='A spell-casting aid; barely more than an ornamental stick.'; wiki Caitlin's staff revid 524290 (2011-05-13) line 16 'A spell casting aid; barely more than an ornamental stick.'. Differs only by the hyphen in 'spell-casting'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ii_royal_sceptre-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "cache all.obj:256067-256090 (ii_royal_sceptre) has no bonus keys. wiki Royal sceptre revid 550664 (2011-04-28) Infobox Bonuses lines 21-43 set every bonus field to 0 (astab..magicdamage, absorb% fields 0%). Claim 'Bonuses: none' matches. Numeric 0 values confirmed."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "sc_staff_1-examine"
 claim_hash = "0432152267"
 result = "ok"
-detail = "Cache obj:sc_staff_1 (content/647/scripts/_unpack/all.obj:237230, inside [sc_staff_1] at 237204) reads 'The sacred clay has transformed into a lightweight, magical stick.', matching the claim. Wiki Staff (class 1) revid 555113, 2011-05-22 (before build 2011-05-23), line 17 '|examine = The sacred clay has transformed into a light weight, magical stick.' differs only by the split of 'lightweight' into 'light weight', which the spec allows. Numbers: the claim contains none; none to compare."
+detail = "cache all.obj:237230 desc='The sacred clay has transformed into a lightweight, magical stick.'; wiki Staff (class 1) revid 555113 (2011-05-22) line 17 'The sacred clay has transformed into a light weight, magical stick.'. Same letters; wiki splits 'lightweight' into 'light weight'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5958,6 +5959,6 @@ by = "haiku-5.5"
 fact = "sc_staff_2-examine"
 claim_hash = "0432152267"
 result = "ok"
-detail = "Cache obj:sc_staff_2 (content/647/scripts/_unpack/all.obj:237266, inside [sc_staff_2] at 237240) reads 'The sacred clay has transformed into a lightweight, magical stick.', matching the claim. Wiki Staff (class 2) revid 555114, 2011-05-22 (before build 2011-05-23), line 16 '|examine = The sacred clay has transformed into a light weight, magical stick.' differs only by the split of 'lightweight' into 'light weight', which the spec allows. Numbers: the claim contains none; none to compare."
+detail = "cache all.obj:237266 desc='The sacred clay has transformed into a lightweight, magical stick.'; wiki Staff (class 2) revid 555114 (2011-05-22) line 16 'The sacred clay has transformed into a light weight, magical stick.'. Same letters; wiki splits 'lightweight' into 'light weight'. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -4225,14 +4225,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "viking_bucket_1-examine"
-claim_hash = "13b8387932"
-result = "ok"
-detail = "Cache obj:viking_bucket_1 (all.obj:64600) desc 'This bucket is twenty percent full. It has a 5 painted on its side.'. Wiki 1/5ths full bucket revid 516338 (2011-04-15) line 15 identical. Numbers: 5 found in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_bucket_2-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -4241,26 +4233,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "viking_bucket_2-examine"
-claim_hash = "d85d943380"
-result = "ok"
-detail = "Cache obj:viking_bucket_2 (all.obj:64586) desc 'This bucket is forty percent full. It has a 5 painted on its side.'. Wiki 2/5ths full bucket revid 516568 (2011-04-15) line 15 identical. Numbers: 5 found in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "viking_bucket_3-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache all.obj:64567 members=yes in [viking_bucket_3]; wiki 3/5ths full bucket revid 516898 (2011-04-15) line 6 members = Yes. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "viking_bucket_3-examine"
-claim_hash = "c35160a854"
-result = "ok"
-detail = "cache all.obj:64572 desc = 'This bucket is sixty percent full. It has a 5 painted on its side.' matches the claim exactly; wiki revid 516898 (2011-04-15) line 15 same text. Number in claim: 5, found in both."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -5589,46 +5565,6 @@ fact = "half_baked_bowl-members"
 claim_hash = "f45ef65cba"
 result = "ok"
 detail = "cache all.obj:37467 [half_baked_bowl] members=yes. wiki Half baked bowl revid 536392 (2011-04-18) line 6 |members = Yes. Before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "easter10_glazebowl_black-examine"
-claim_hash = "f2b32362d1"
-result = "ok"
-detail = "cache all.obj [easter10_glazebowl_black] desc (line 259392): \"A black, sticky mess.\". wiki Bowl of black mess revid 523052 (2010-12-11), line 18: \"A black sticky mess.\". Differs only by the comma (punctuation). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brew_bowl_blue-examine"
-claim_hash = "46715fa716"
-result = "ok"
-detail = "cache all.obj [brew_bowl_blue] desc (line 146552): \"A bowl of blue water.\". wiki Bowl of blue water revid 523054 (2011-02-02), line 15: \"A Bowl of blue water.\". Differs only by case of \"Bowl\". No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "brew_bowl_red-examine"
-claim_hash = "f49689fc1b"
-result = "ok"
-detail = "cache all.obj [brew_bowl_red] desc (line 146533): \"A bowl of red water.\". wiki Bowl of red water revid 523067 (2011-02-02), line 15: \"A Bowl of red water.\". Differs only by case of \"Bowl\". No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "broken_rod-examine"
-claim_hash = "7af7efecce"
-result = "ok"
-detail = "cache all.obj [broken_rod] desc (line 111441): \"This fishing rod seems to have been bitten in half...\". wiki Broken fishing rod revid 523366 (2010-12-11), line 14: \"This fishing rod seems to have been bitten in half.\". Differs only in ellipsis vs period (punctuation). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lunar_moonclan_liminal_guammarr-examine"
-claim_hash = "6a5f320629"
-result = "ok"
-detail = "cache all.obj [lunar_moonclan_liminal_guammarr] desc (line 148349): \"A vessel with water, Guam and Marrentill inside.\". wiki Guam-marr vial revid 535850 (2011-05-03, before build 2011-05-23), line 15: \"A vessel with water, guam and marrentill inside.\". Differs only by case. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -7363,11 +7299,76 @@ detail = "all.obj:148334 [lunar_moonclan_liminal_guammarr] iop5=Destroy. wiki It
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "viking_bucket_1-examine"
+claim_hash = "13b8387932"
+result = "ok"
+detail = "cache all.obj:64600 desc='This bucket is twenty percent full. It has a 5 painted on its side.' matches the claim exactly. Wiki 1/5ths full bucket revid 516338 (2011-04-15) line 15 matches. Numbers: 5 in claim, 5 in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_bucket_2-examine"
+claim_hash = "d85d943380"
+result = "ok"
+detail = "cache all.obj:64586 desc='This bucket is forty percent full. It has a 5 painted on its side.' matches the claim exactly. Wiki 2/5ths full bucket revid 516568 (2011-04-15) line 15 matches. Numbers: 5 in claim, 5 in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "viking_bucket_3-examine"
+claim_hash = "c35160a854"
+result = "ok"
+detail = "cache all.obj:64572 desc='This bucket is sixty percent full. It has a 5 painted on its side.' matches the claim exactly. Wiki 3/5ths full bucket revid 516898 (2011-04-15) line 15 matches. Numbers: 5 in claim, 5 in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "viking_bucket_4-examine"
 claim_hash = "92f4597eb4"
 result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.obj:64558 desc=\"This bucket is eighty percent full. It has a 5 painted on its side.\" Wiki 4/5ths full bucket revid 517017 (2011-04-17), infobox line 15: examine = \"This bucket is eighty percent full. It has a 5 painted on it's side.\" Same words and the number 5 in both. The only difference is the apostrophe in \"it's\" on the wiki, which is punctuation. Numbers checked: 5 (present in both)."
+detail = "cache all.obj:64558 desc='This bucket is eighty percent full. It has a 5 painted on its side.' matches the claim exactly. Wiki 4/5ths full bucket revid 517017 (2011-04-17) line 15 reads 'on it's side' (apostrophe difference only, which the wiki note treats as the same text). Numbers: 5 in claim, 5 in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "easter10_glazebowl_black-examine"
+claim_hash = "f2b32362d1"
+result = "ok"
+detail = "cache all.obj:259392 desc='A black, sticky mess.' has a comma the claim omits; the words match. Wiki Bowl of black mess revid 523052 (2010-12-11) line 18 'A black sticky mess.' matches the claim exactly. Numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_bowl_blue-examine"
+claim_hash = "46715fa716"
+result = "ok"
+detail = "cache all.obj:146552 desc='A bowl of blue water.' matches the claim exactly. Wiki Bowl of blue water revid 523054 (2011-02-02) line 15 'A Bowl of blue water.' differs only in case. Numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "brew_bowl_red-examine"
+claim_hash = "f49689fc1b"
+result = "ok"
+detail = "cache all.obj:146533 desc='A bowl of red water.' matches the claim exactly. Wiki Bowl of red water revid 523067 (2011-02-02) line 15 'A Bowl of red water.' differs only in case. Numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "broken_rod-examine"
+claim_hash = "7af7efecce"
+result = "ok"
+detail = "cache all.obj:111441 desc='This fishing rod seems to have been bitten in half...' matches the claim exactly. Wiki Broken fishing rod revid 523366 (2010-12-11) line 14 ends in a period instead of an ellipsis (punctuation only). Numbers: none."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lunar_moonclan_liminal_guammarr-examine"
+claim_hash = "6a5f320629"
+result = "ok"
+detail = "cache all.obj:148349 desc='A vessel with water, Guam and Marrentill inside.' matches the claim exactly. Wiki Guam-marr vial revid 535850 (2011-05-03) line 15 is lowercase 'guam and marrentill' (case only). Numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -7375,6 +7376,6 @@ by = "haiku-5.5"
 fact = "half_baked_bowl-examine"
 claim_hash = "d4f090566d"
 result = "ok"
-detail = "Cache content/647/scripts/_unpack/all.obj:37476 desc=\"This gnome bowl is in the early stages of preparation.\" Wiki Half baked bowl revid 536392 (2011-04-18), infobox line 16: examine = \"This gnomebowl is in the early stages of preparation.\" The only difference is \"gnome bowl\" vs \"gnomebowl\", a word split/join, which is allowed. Numbers checked: none in the claim."
+detail = "cache all.obj:37476 desc='This gnome bowl is in the early stages of preparation.' matches the claim exactly. Wiki Half baked bowl revid 536392 (2011-04-18) line 16 has 'gnomebowl' (word join, which the wiki note treats as the same text). Numbers: none."
 checked = "2026-12-07"
 by = "haiku-5.5"

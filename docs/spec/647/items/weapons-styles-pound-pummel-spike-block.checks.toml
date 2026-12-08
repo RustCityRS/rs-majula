@@ -362,14 +362,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "ancient_goblin_mace-bonus"
-claim_hash = "b5648c2a7c"
-result = "ok"
-detail = "Claim numbers: stabattack 10, slashattack -2, crushattack 16, strengthbonus 14, prayerbonus 3. Wiki revid 518880 (2011-05-19) Infobox Bonuses (line 33-58): astab +10, aslash -2, acrush +16, str +14, prayer +3. All five match. Cache obj ancient_goblin_mace (all.obj line 183568) has no bonus fields to compare, so the wiki is the only source for these values."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "soulbane_anger_maceq-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -426,14 +418,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "barrows_verac_weapon-bonus"
-claim_hash = "4af507255c"
-result = "ok"
-detail = "Numbers checked: stab 68, slash -2, crush 82, strength 72, prayer 6. Wiki Infobox Bonuses revid 560186 (2011-05-13): astab +68 (line 33), aslash -2 (line 34), acrush +82 (line 35), str +72 (line 47), prayer +6 (line 49). Cache all.obj:80907-80911: stabattack,68; slashattack,-2; crushattack,82; strengthbonus,72; prayerbonus,6."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "white_mace-members"
 claim_hash = "f45ef65cba"
 result = "ok"
@@ -448,15 +432,6 @@ result = "ok"
 detail = "Examine \"A spiky mace.\" matches wiki revid 561284 (2011-04-17) |examine line 15 and cache all.obj:110284 desc=. No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
-
-[[checks]]
-fact = "white_mace-bonus"
-claim_hash = "62734a255d"
-result = "ok"
-detail = "Numbers checked: stab 8, slash -2, crush 16, strength 13, prayer 3. Wiki Infobox Bonuses revid 561284 (2011-04-17): astab +8 (line 27), aslash -2 (line 28), acrush +16 (line 29), str +13 (line 38), prayer +3 (line 40). Cache all.obj:110288-110292: stabattack,8; slashattack,-2; crushattack,16; strengthbonus,13; prayerbonus,3."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
 
 [[checks]]
 fact = "brain_anchor-opheld5"
@@ -491,5 +466,29 @@ fact = "pvpw_dragon_mace_used-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj:pvpw_dragon_mace_used (all.obj:232014) has iop5=Destroy. Wiki Items revid 538431 (2011-04-17): 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: the item 'does not appear on the game screen and cannot be recovered'; players 'will always get a warning message, with very few exceptions'. Cache interface confirm_destroy (content/647/interfaces/confirm_destroy.if3): text 'Are you sure you want to destroy this object?' (line 32), 'Yes.' (line 45), 'No.' (line 60). drop.rs2:44-55 opens confirm_destroy and deletes the slot on destroy_yes. Numbers in claim: none (647 is the cache label). Sources dated before build 2011-05-23. Note: the wiki says the warning is 'usually' shown, and the claim omits that qualifier; the Drop source says 'very few exceptions'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ancient_goblin_mace-bonus"
+claim_hash = "b5648c2a7c"
+result = "ok"
+detail = "Numbers checked: stabattack 10, slashattack -2, crushattack 16, strengthbonus 14, prayerbonus 3. Cache obj:ancient_goblin_mace (all.obj:183599-183603) has stabattack,10 / slashattack,-2 / crushattack,16 / strengthbonus,14 / prayerbonus,3. Wiki Ancient mace revid 518880 (2011-05-19) Infobox Bonuses has astab +10, aslash -2, acrush +16, str +14, prayer +3. Source date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "barrows_verac_weapon-bonus"
+claim_hash = "4af507255c"
+result = "ok"
+detail = "Numbers checked: stabattack 68, slashattack -2, crushattack 82, strengthbonus 72, prayerbonus 6. Cache obj:barrows_verac_weapon (all.obj:80907-80911) has stabattack,68 / slashattack,-2 / crushattack,82 / strengthbonus,72 / prayerbonus,6. Wiki Verac's flail revid 560186 (2011-05-13) Infobox Bonuses has astab +68, aslash -2, acrush +82, str +72, prayer +6. Source date is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "white_mace-bonus"
+claim_hash = "62734a255d"
+result = "ok"
+detail = "Numbers checked: stabattack 8, slashattack -2, crushattack 16, strengthbonus 13, prayerbonus 3. Cache obj:white_mace (all.obj:110288-110292) has stabattack,8 / slashattack,-2 / crushattack,16 / strengthbonus,13 / prayerbonus,3. Wiki White mace revid 561284 (2011-04-17) Infobox Bonuses has astab +8, aslash -2, acrush +16, str +13, prayer +3. Source date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

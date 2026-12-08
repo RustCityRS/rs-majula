@@ -248,22 +248,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "win05_scarf4-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "Cache obj:win05_scarf4 (all.obj lines 114682-114698) has no bonus params, so it reads none. Wiki Woolly scarf revid 561949, dated 2011-05-21, Infobox Bonuses lines 23-40 are all 0 (attack, defence, str, rangestr, prayer, magicdamage, absorb 0%, dsummon 0)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "postie_pete_yin_yang-bonus"
-claim_hash = "3652fa60cf"
-result = "ok"
-detail = "wiki Yin yang amulet revid 562426 (2011-05-03 per source label), Infobox Bonuses: astab through dsummon, absorb*%, str, rangestr, magicdamage and prayer are all 0. Cache obj:postie_pete_yin_yang (all.obj:128694) has no bonus fields, so it adds nothing to the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "pest_seal_4-opheld2"
 claim_hash = "0af22fe5b3"
 result = "ok"
@@ -576,5 +560,21 @@ fact = "win05_scarf4-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache all.obj:114692 has iop5=Destroy for [win05_scarf4]. Wiki Items revid 538431 (2011-04-17) line 23: 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16) line 22: the destroy function 'does not appear on the game screen and cannot be recovered', and 'when a player attempts to destroy an item, he or she will always get a warning message, with very few exceptions'. No source names win05_scarf4 or links it to confirm_destroy; the warning for this item rests on the general destroy rule in Drop. Cache: interface.pack:94=confirm_destroy, and content/647/interfaces/confirm_destroy.if3:32 text 'Are you sure you want to destroy this object?'. content/647/scripts/player/scripts/drop.rs2 is our code, not a source, and was not used."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "win05_scarf4-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:win05_scarf4 (content/647/scripts/_unpack/all.obj:114682-114698) has no bonus params. Wiki Woolly scarf revid 561949 (2011-05-21) Infobox Bonuses (raw text lines 20-41): astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, prayer, magicdamage = 0; absorbmelee, absorbmagic, absorbranged = 0%. Every wiki bonus is 0, matching 'none'. The claim's only number is the year 2011, which is the revid date and is before the 2011-05-23 build."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "postie_pete_yin_yang-bonus"
+claim_hash = "3652fa60cf"
+result = "ok"
+detail = "Cache obj:postie_pete_yin_yang (content/647/scripts/_unpack/all.obj:128694-128709) has no bonus params. Wiki Yin yang amulet revid 562426 (2011-05-03) Infobox Bonuses (raw text lines 24-46): astab, aslash, acrush, amagic, arange, dstab, dslash, dcrush, dmagic, drange, dsummon, str, rangestr, magicdamage, prayer = 0; absorbmelee, absorbmagic, absorbranged = 0%. Every wiki bonus is 0, matching 'none'. The claim's only number is the year 2011, which is the revid date and is before the 2011-05-23 build."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -5998,62 +5998,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "snail_corpse3-examine"
-claim_hash = "d0a875fbea"
-result = "ok"
-detail = "cache obj:snail_corpse3 (content/647/scripts/_unpack/all.obj, desc line 57993): 'The fat, slimy corpse of a deceased giant snail.' Matches the claim exactly. Wiki Fat snail revid 531935, 2011-04-14, examine line 16: 'The fat, slimy, corpse of a deceased giant snail.' Same words, extra comma only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "ep_transport_book01-examine"
-claim_hash = "0d887ce286"
-result = "ok"
-detail = "cache obj:ep_transport_book01 (all.obj, desc line 168150): 'There's a feather glued to the front. Property of Arthur Artimus.' Matches the claim exactly. Wiki Feathered journal revid 531975, 2011-04-18, examine line 15 has quotation marks around 'Property of Arthur Artimus'. Punctuation only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "fishing_explosive-examine"
-claim_hash = "92dbf951b9"
-result = "ok"
-detail = "cache obj:fishing_explosive (all.obj, desc line 111476): 'The jar keeps shaking...I'm scared.' Matches the claim exactly. Wiki Fishing explosive revid 532431, 2011-04-17, examine line 15: 'The jar keeps shaking... I'm scared.' Spacing only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "forlorn_boot-examine"
-claim_hash = "acc5ad4dd8"
-result = "ok"
-detail = "cache obj:forlorn_boot (all.obj, desc line 111456): 'It seems someone vacated this boot in a hurry...' Matches the claim exactly. Wiki Forlorn boot revid 532813, 2011-05-03, examine line 14: 'It seems someone vacated this boot in a hurry.' Ellipsis vs period only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "misc_giant_pen-examine"
-claim_hash = "eadaa89732"
-result = "ok"
-detail = "cache obj:misc_giant_pen (all.obj, desc line 67584): 'The King should be able to use this.' Matches the claim exactly. Wiki Giant pen revid 534163, 2011-05-06, examine line 12: 'The king should be able to use this.' Case difference only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "observatory_glassblowing_book-examine"
-claim_hash = "8695339faf"
-result = "ok"
-detail = "cache obj:observatory_glassblowing_book (all.obj, desc line 192604): 'A book that explains the art of crafting items from glass.' Matches the claim exactly. Wiki Glassblowing book revid 534306, 2011-05-20, examine line 15: same text with a stray trailing quote mark. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "glowing_fungus-examine"
-claim_hash = "f1b0d11855"
-result = "ok"
-detail = "cache obj:glowing_fungus (all.obj, desc line 70061): 'A bizarre fungus.  It glows with a pale blue light.' (two spaces) Matches the claim exactly. Wiki Glowing fungus revid 534402, dated 2011-03-08 (before build 2011-05-23), examine line 15: same words with one space. Spacing only. Claim has no numbers."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_reward_eye_of_the_warrior-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6660,14 +6604,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "shop_pack_eye_of_newt-examine"
-claim_hash = "cd0ff5520e"
-result = "ok"
-detail = "cache obj:shop_pack_eye_of_newt (all.obj line 253352): desc=A pack of 50 noted eyes of newt. Wiki Eye of newt pack revid 531472 (2011-05-03) line 16: |examine = A pack of 50 noted eyes of newt. Numbers: claim 50; cache 50; wiki 50. All match. Revid date is before build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rand_reward_eye_of_the_mage-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -6933,14 +6869,6 @@ fact = "eye_of_newt-examine"
 claim_hash = "9bcd76f2e5"
 result = "ok"
 detail = "cache obj:eye_of_newt (all.obj line 3476): desc=It seems to be looking at me. Wiki Eye of newt revid 531471 (2011-04-17) line 16: |examine = It seems to be looking at me. Exact match. No numbers in claim. Revid date is before build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "mm_eye_of_gnome-examine"
-claim_hash = "88b243e4b0"
-result = "ok"
-detail = "cache obj:mm_eye_of_gnome (all.obj:69093) desc='It's ... the eye of a gnome! Now what on earth could one do with this?'; wiki Eye of gnome revid 531470 (2011-04-18) line 15 examine='It's... the eye of a gnome! Now what on earth could one do with this?'; same words, differing only in ellipsis spacing."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -7512,5 +7440,77 @@ fact = "easter10_glaze_colorwheel-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "Cache obj [easter10_glaze_colorwheel] has iop5=Destroy (scripts/_unpack/all.obj line 259303). Wiki Items revid 538431 (2011-04-17): the destroy warning 'asks if the player is sure they want to destroy the item'. Wiki Drop revid 529528 (2011-02-16), Destroy section: destroying 'does not appear on the game screen and cannot be recovered'; the page says the warning appears 'always ... with very few exceptions'. Cache interface confirm_destroy (interfaces/confirm_destroy.if3): line 32 text 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'. All cited sources are dated before build 2011-05-23. No numbers in the claim text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_eye_of_gnome-examine"
+claim_hash = "88b243e4b0"
+result = "ok"
+detail = "cache obj:mm_eye_of_gnome desc = \"It's ... the eye of a gnome! Now what on earth could one do with this?\" (exact match to claim). wiki Eye of gnome revid 531470, 2011-04-18, line 15: \"It's... the eye of a gnome! Now what on earth could one do with this?\" (differs only in spacing after the ellipsis). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "shop_pack_eye_of_newt-examine"
+claim_hash = "cd0ff5520e"
+result = "ok"
+detail = "cache obj:shop_pack_eye_of_newt desc = \"A pack of 50 noted eyes of newt.\" (exact match). wiki Eye of newt pack revid 531472, 2011-05-03, line 16: \"A pack of 50 noted eyes of newt.\" Numbers: 50 in claim; 50 in cache and wiki."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "snail_corpse3-examine"
+claim_hash = "d0a875fbea"
+result = "ok"
+detail = "cache obj:snail_corpse3 desc (all.obj line 57993) = \"The fat, slimy corpse of a deceased giant snail.\" (exact match). wiki Fat snail revid 531935, 2011-04-14, line 16: \"The fat, slimy, corpse of a deceased giant snail.\" (extra comma only). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ep_transport_book01-examine"
+claim_hash = "0d887ce286"
+result = "ok"
+detail = "cache obj:ep_transport_book01 desc (all.obj line 168150) = \"There's a feather glued to the front. Property of Arthur Artimus.\" (exact match). wiki Feathered journal revid 531975, 2011-04-18, line 15: \"There's a feather glued to the front. \\\"Property of Arthur Artimus\\\".\" (quote marks only). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "fishing_explosive-examine"
+claim_hash = "92dbf951b9"
+result = "ok"
+detail = "cache obj:fishing_explosive desc (all.obj line 111476) = \"The jar keeps shaking...I'm scared.\" (exact match). wiki Fishing explosive revid 532431, 2011-04-17, line 15: \"The jar keeps shaking... I'm scared.\" (space after ellipsis only). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "forlorn_boot-examine"
+claim_hash = "acc5ad4dd8"
+result = "ok"
+detail = "cache obj:forlorn_boot desc (all.obj line 111456) = \"It seems someone vacated this boot in a hurry...\" (exact match). wiki Forlorn boot revid 532813, 2011-05-03, line 14: \"It seems someone vacated this boot in a hurry.\" (period instead of ellipsis). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "misc_giant_pen-examine"
+claim_hash = "eadaa89732"
+result = "ok"
+detail = "cache obj:misc_giant_pen desc (all.obj line 67584) = \"The King should be able to use this.\" (exact match). wiki Giant pen revid 534163, 2011-05-06, line 12: \"The king should be able to use this.\" (case of 'King' only). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "observatory_glassblowing_book-examine"
+claim_hash = "8695339faf"
+result = "ok"
+detail = "cache obj:observatory_glassblowing_book desc (all.obj line 192604) = \"A book that explains the art of crafting items from glass.\" (exact match). wiki Glassblowing book revid 534306, 2011-05-20, line 15: \"A book that explains the art of crafting items from glass.\\\"\" (stray trailing quote mark). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "glowing_fungus-examine"
+claim_hash = "f1b0d11855"
+result = "ok"
+detail = "cache obj:glowing_fungus desc (all.obj line 70061) = \"A bizarre fungus.  It glows with a pale blue light.\" (exact match, two spaces). wiki Glowing fungus revid 534402, 2011-03-08, line 15: \"A bizarre fungus. It glows with a pale blue light.\" (one space). No numbers in claim."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -41,10 +41,11 @@ detail = "Cache obj:crossbow all.obj line 13587 'desc=This fires crossbow bolts.
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
 [[checks]]
 fact = "crossbow-bonus"
 claim_hash = "bc7e06fa24"
 result = "ok"
-detail = "Numbers in claim: 6 (rangeattack). Cache obj:crossbow all.obj line 13593 'param=rangeattack,6'. Wiki Crossbow revid 527053 (2011-05-18) Infobox Bonuses line 31 '| arange = +6' (attack range bonus, matches the rangeattack field). The 2011 infobox is in the same revid, dated before build 2011-05-23."
+detail = "Numbers in claim: 6 (rangeattack). Wiki Crossbow revid 527053 (Infobox Bonuses, 2011-05-18 per source label): arange = +6 in {{Infobox Bonuses}}, so 6 matches. Cache obj:crossbow (all.obj, block 837 [crossbow], name=Crossbow): param=rangeattack,6. Both sources agree on 6; the wiki date is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

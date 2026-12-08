@@ -6135,46 +6135,6 @@ by = "haiku-5.5"
 
 
 [[checks]]
-fact = "huntingbeast_bigspike-examine"
-claim_hash = "3d47f4e6cd"
-result = "ok"
-detail = "cache all.obj:167047 desc='These bone spikes are both very tough and very sharp.'; wiki Long kebbit spike revid 541038 (2011-04-17) line 16 examine='These bone spikes are both very tough and very sharp' (same words, trailing period only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "keyhalf2-examine"
-claim_hash = "392bd04a7f"
-result = "ok"
-detail = "cache all.obj:16768 desc='The loop end of the mysterious crystal key. Can you find the other half?'; wiki Loop half of a key revid 541082 (2011-04-17) line 16 examine='The loop end of the mysterious Crystal key. Can you find the other half?' (wiki link markup removed; case of 'Crystal key' differs only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "lunar_ring-examine"
-claim_hash = "20c56e3985"
-result = "ok"
-detail = "cache all.obj:148668 desc='A mysterious ring that can fill the wearer with magical power...'; wiki Lunar ring revid 541425 (2011-04-17) line 15 examine='A mysterious ring that can fill the wearer with magical power.' Same words; ellipsis vs single period is punctuation only. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "aluft_shaker_fruit_blast-examine"
-claim_hash = "75e7596241"
-result = "ok"
-detail = "cache all.obj:157705 desc='This Fruit Blast cocktail needs pouring and a lemon slice.'; wiki Mixed blast revid 543698 (2011-05-02) line 15 examine='This fruit blast cocktail needs pouring and a lemon slice.' (case only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "aluft_shaker_wizzard_blizzard-examine"
-claim_hash = "68c7c831ff"
-result = "ok"
-detail = "cache all.obj:157675 desc='This Wizzard Blizzard needs pouring, a lime slice and pineapple chunks.'; wiki Mixed blizzard revid 543699 (2011-05-02) line 15 examine='This wizzard blizzard needs pouring, a lime slice, and pineapple chunks.' (case and serial comma only). No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "handsand2_diary_locked-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -7554,30 +7514,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "level2certificate-examine"
-claim_hash = "148c6d405e"
-result = "ok"
-detail = "cache obj:level2certificate desc='The owner has passed Earth Sciences level 2 exam.'; wiki Level 2 certificate revid 540634 (2011-04-18) line 15 examine='The owner has passed Earth Sciences Level 2 exam.'. Differs only in case of 'Level'. Number 2 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "level3certificate-examine"
-claim_hash = "e8cdba2e81"
-result = "ok"
-detail = "cache obj:level3certificate desc='The owner has passed Earth Sciences level 3 exam.'; wiki Level 3 certificate revid 540639 (2011-04-18) line 14 examine='The owner has passed Earth Sciences Level 3 exam.'. Differs only in case of 'Level'. Number 3 matches in both."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "royal_lift_manual-examine"
-claim_hash = "29e0c68200"
-result = "ok"
-detail = "cache obj:royal_lift_manual desc='The manual for an AMCE Lift-In-A-Box™.'; wiki Lift manual revid 540702 (2010-12-12) line 14 examine='The manual for an AMCE Lift-In-A-Box.'. Wiki omits the trademark sign (™) only; the words match. No numbers in claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "dorgesh_powerstation_lever-opheld5"
 claim_hash = "ce6a965ff7"
 result = "ok"
@@ -8169,5 +8105,69 @@ fact = "peng_report_3-opheld5-confirm"
 claim_hash = "f231dc6210"
 result = "ok"
 detail = "cache obj:peng_report_3 all.obj line 174963 has iop5=Destroy. wiki Items revid 538431 (2011-04-17) line 23: 'There is usually a warning screen that appears when this option is selected that asks if the player is sure they want to destroy the item'. wiki Drop revid 529528 (2011-02-16) Destroy section: a warning is given 'with very few exceptions', and destroy 'does not appear on the game screen and cannot be recovered'. cache interface confirm_destroy (interfaces/confirm_destroy.if3, component 94): 'Are you sure you want to destroy this object?', 'Yes.', 'No.'. No source links confirm_destroy to this item, as the claim itself says. Numbers in claim: none beyond the cache and revid references."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "level2certificate-examine"
+claim_hash = "148c6d405e"
+result = "ok"
+detail = "Cache all.obj:10321 (obj:level2certificate) desc='The owner has passed Earth Sciences level 2 exam.' is the claim text. Wiki revid 540634 (2011-04-18) line 15 'Earth Sciences Level 2 exam.' differs only in case of 'level'. Numbers: 2 in claim, 2 in cache, 2 in wiki; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "level3certificate-examine"
+claim_hash = "e8cdba2e81"
+result = "ok"
+detail = "Cache all.obj:10344 (obj:level3certificate) desc='The owner has passed Earth Sciences level 3 exam.' is the claim text. Wiki revid 540639 (2011-04-18) line 14 'Earth Sciences Level 3 exam.' differs only in case of 'level'. Numbers: 3 in claim, 3 in cache, 3 in wiki; all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "royal_lift_manual-examine"
+claim_hash = "29e0c68200"
+result = "ok"
+detail = "Cache all.obj:131243 (obj:royal_lift_manual) desc='The manual for an AMCE Lift-In-A-Box™.' is the claim text. Wiki revid 540702 (2010-12-12) line 14 'The manual for an AMCE Lift-In-A-Box.' has the same words; the only difference is the trademark symbol ™ after the last word, which the wiki line does not show. Treated as punctuation-level, same as the other settled entries. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "huntingbeast_bigspike-examine"
+claim_hash = "3d47f4e6cd"
+result = "ok"
+detail = "Cache all.obj:167047 (obj:huntingbeast_bigspike) desc='These bone spikes are both very tough and very sharp.' is the claim text. Wiki revid 541038 (2011-04-17) line 16 'These bone spikes are both very tough and very sharp' differs only by the final period. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "keyhalf2-examine"
+claim_hash = "392bd04a7f"
+result = "ok"
+detail = "Cache content/647/scripts/_unpack/all.obj:16768 (obj:keyhalf2) desc='The loop end of the mysterious crystal key. Can you find the other half?' is the claim text. Wiki revid 541082 (2011-04-17) line 16 'The loop end of the mysterious Crystal key. Can you find the other half?' differs only in case of 'Crystal'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "lunar_ring-examine"
+claim_hash = "20c56e3985"
+result = "ok"
+detail = "Cache all.obj:148668 (obj:lunar_ring) desc='A mysterious ring that can fill the wearer with magical power...' is the claim text. Wiki revid 541425 (2011-04-17) line 15 'A mysterious ring that can fill the wearer with magical power.' differs only in the ellipsis versus a single period. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "aluft_shaker_fruit_blast-examine"
+claim_hash = "75e7596241"
+result = "ok"
+detail = "Cache all.obj:157705 (obj:aluft_shaker_fruit_blast) desc='This Fruit Blast cocktail needs pouring and a lemon slice.' is the claim text. Wiki revid 543698 (2011-05-02) line 15 'This fruit blast cocktail needs pouring and a lemon slice.' differs only in case of 'Fruit Blast'. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "aluft_shaker_wizzard_blizzard-examine"
+claim_hash = "68c7c831ff"
+result = "ok"
+detail = "Cache all.obj:157675 (obj:aluft_shaker_wizzard_blizzard) desc='This Wizzard Blizzard needs pouring, a lime slice and pineapple chunks.' is the claim text. Wiki revid 543699 (2011-05-02) line 15 'This wizzard blizzard needs pouring, a lime slice, and pineapple chunks.' differs in case of 'Wizzard Blizzard' and in the serial comma before 'and'. No numbers in the claim."
 checked = "2026-12-07"
 by = "haiku-5.5"
