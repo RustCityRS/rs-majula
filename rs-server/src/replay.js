@@ -1,6 +1,7 @@
 // Session replay for the staff console. Loaded before this world's own
-// client.js on /replay, it makes the client play a recording instead of a
-// live game:
+// client.js (rs-lazarus's build) on /replay, it makes the client play a
+// recording instead of a live game. The client hands over its applet as
+// window.lazarusApplet when it starts:
 //
 // - The game's WebSocket is faked. The login handshake is answered here, and
 //   the recorded packets are fed in at the times they were sent, with their
@@ -50,18 +51,21 @@
         window.webkitAudioContext = window.AudioContext;
     }
 
-    // Music. Every revision's client plays it through its audio library's
-    // window._tinyMidiPlay, which renders the whole song to sound as soon as
-    // it starts: in 30ms steps, each appending to a growing buffer, a heavy
-    // load for many seconds that a replay would run again on its fast clock.
-    // A replay is for watching what a player did: it plays no music. (Set
-    // here, before the client's scripts define it; sound effects are apart
-    // and still play.)
-    Object.defineProperty(window, '_tinyMidiPlay', {
-        configurable: true,
-        get: () => () => Promise.resolve(),
-        set: () => {},
-    });
+    // Music. A replay is for watching what a player did: it plays no music,
+    // which on its fast clock would only start and stop. The client plays it
+    // through its MIDI synth's WebAssembly module, which is given a song
+    // loader that never loads one (sound effects are apart and still play).
+    const realInstantiate = WebAssembly.instantiate;
+    WebAssembly.instantiate = async function (...args) {
+        const result = await realInstantiate.apply(this, args);
+        const instance = result instanceof WebAssembly.Instance ? result : result.instance;
+        const exports = instance?.exports;
+        if (!exports || typeof exports.tml_load_memory !== 'function' || typeof exports.midi_render !== 'function') {
+            return result;
+        }
+        const muted = { exports: Object.create(exports, { tml_load_memory: { value: () => 0 } }) };
+        return result instanceof WebAssembly.Instance ? muted : { module: result.module, instance: muted };
+    };
 
     const realNow = performance.now.bind(performance);
     const realSetTimeout = window.setTimeout.bind(window);
@@ -115,8 +119,6 @@
     let driver = null;
     // How many short one-off timers wait: the game loop asleep (see addTimer).
     let loopTimers = 0;
-    // Recent short timeouts: the client's game loop sleeps ~20ms a turn.
-    const loopBeats = [];
 
     const before = (a, b) => a.due < b.due || (a.due === b.due && a.id < b.id);
     function heapPush(t) {
@@ -167,8 +169,11 @@
         }
     }
 
-    // The game loop is asleep: a short one-off timer is waiting.
-    const loopWaiting = () => loopTimers > 0;
+    // The game loop is asleep: a short one-off timer is waiting. Or it's
+    // waiting for the login it runs (see hookMainLoop), which sleeps while
+    // the title screen closes: time goes on for that too.
+    let loginRunning = false;
+    const loopWaiting = () => loopTimers > 0 || loginRunning;
 
     function addTimer(fn, delay, args, repeat) {
         const id = nextTimer++;
@@ -179,33 +184,6 @@
         heapPush(timer);
         if (loop) {
             loopTimers++;
-        }
-        if (repeat && wait === 50 && /\bthis\./.test(Function.prototype.toString.call(fn))) {
-            // 254+ start sampling the mouse every 50ms once loading is done
-            // (a method of the client's). Not the music player's 50ms fade,
-            // which starts with the title music, early in loading.
-            clientReady();
-        } else if (repeat && wait === 35) {
-            // The title screen's flames: it has finished setting up. They
-            // only animate where they can be seen: not in the scout, nor
-            // fast-forwarding (behind the seek cover, many steps a moment).
-            replay.flamesAt = realNow();
-            const flames = fn;
-            timers.get(id).fn = (...a) => {
-                if (!SCOUT && !driven) {
-                    flames(...a);
-                }
-            };
-        } else if (loop && !driven) {
-            // The game loop sleeping a turn, 40 times a second: it's running.
-            const now = realNow();
-            loopBeats.push(now);
-            while (loopBeats.length && now - loopBeats[0] > 1000) {
-                loopBeats.shift();
-            }
-            if (loopBeats.length >= 40) {
-                clientReady();
-            }
         }
         schedule();
         return id;
@@ -528,11 +506,19 @@
     }
 
     // ---- The fake game connection ----
+    //
+    // Every connection the client opens starts here. The game's is faked;
+    // its update server's (from 244: it says 15 first) goes on to the world,
+    // which serves its maps and models as usual.
+
+    const RealWebSocket = window.WebSocket;
+    const UPDATE_SERVER = 15;
 
     class ReplaySocket extends EventTarget {
-        constructor(url) {
+        constructor(url, protocols) {
             super();
             this.url = url;
+            this.protocols = protocols;
             this.protocol = 'binary';
             this.extensions = '';
             this.bufferedAmount = 0;
@@ -542,7 +528,12 @@
             this.pending = [];
             this.onopen = this.onmessage = this.onclose = this.onerror = null;
             this.stage = 'hello';
-            replay.socket = this;
+            // The world's own connection, once this turns out to be the
+            // update server's.
+            this.world = null;
+            if (SEED_FIRST) {
+                replay.socket = this;
+            }
             note('socket made');
             setTimeout(() => {
                 if (this.readyState === 0) {
@@ -571,7 +562,48 @@
                 return;
             }
             const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            if (this.world) {
+                this.toWorld(bytes);
+                return;
+            }
+            if (this.stage === 'hello' && !SEED_FIRST && bytes[0] === UPDATE_SERVER) {
+                this.connectWorld(bytes);
+                return;
+            }
+            replay.socket = this;
             handshake(this, bytes);
+        }
+
+        // The update server's connection: from here on, to the world and back.
+        connectWorld(first) {
+            note('update server connection: to the world');
+            this.stage = 'world';
+            const world = new RealWebSocket(this.url, this.protocols);
+            world.binaryType = 'arraybuffer';
+            this.world = world;
+            this.queued = [first.slice()];
+            world.onopen = () => {
+                for (const bytes of this.queued) {
+                    world.send(bytes);
+                }
+                this.queued = null;
+            };
+            world.onmessage = (e) => this.fire(new MessageEvent('message', { data: e.data }));
+            world.onerror = () => this.fire(new Event('error'));
+            world.onclose = (e) => {
+                if (this.readyState < 3) {
+                    this.readyState = 3;
+                    this.fire(new CloseEvent('close', { code: e.code, reason: e.reason, wasClean: e.wasClean }));
+                }
+            };
+        }
+
+        toWorld(bytes) {
+            if (this.queued) {
+                this.queued.push(bytes.slice());
+            } else if (this.world.readyState === 1) {
+                this.world.send(bytes);
+            }
         }
 
         // To the client, once it listens: 225's seed goes out as the
@@ -607,6 +639,7 @@
             if (this.readyState < 2) {
                 this.readyState = 3;
             }
+            this.world?.close();
             if (replay.socket === this) {
                 replay.socket = null;
                 replay.streaming = false;
@@ -631,13 +664,16 @@
 
     // A server seed of 0, after `len - 8` bytes the client reads first. The
     // client picks its seeds right after reading it.
+    // Math.random stays pinned until the client sends its login (see
+    // handshake), which it does right after picking its seeds: the client may
+    // yield to its other threads on the way, so the next task is too soon.
     function sendSeed(socket, len) {
         if (socket.stage !== 'hello') {
             return;
         }
         socket.stage = 'login';
         pinned = true;
-        realSetTimeout(() => (pinned = false), 0);
+        realSetTimeout(() => (pinned = false), 2000);
         socket.deliver(new Uint8Array(len));
     }
 
@@ -830,15 +866,30 @@
         }
     }
 
-    // The client's scene state field (2 once the map is built), found by the
-    // code that draws "Loading - please wait." when it isn't.
+    // The client's scene state field (1 while the map loads, 2 once it's
+    // built), found in the code that draws "Loading - please wait.": the
+    // field it sets to 1 as it draws that, or else a field it compares with 2
+    // and sets to 1 or 2 (not, say, a packet's size or the open tab).
     function sceneField() {
         if (replay.sceneField !== undefined || !replay.client) {
             return replay.sceneField ?? null;
         }
         replay.sceneField = null;
-        const built = /2\s*===\s*this\.([\w$]+)|this\.([\w$]+)\s*===\s*2\b/;
-        let best = null;
+        const loading = /this\.([\w$]+)=1,(?:this\.[\w$]+=[^,;]{1,40},)?this\.[\w$]+\.setPixels\([^)]*\),this\.[\w$]+\.[\w$]+\([^)]{0,20}"Loading - please wait\./;
+        for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
+            for (const name of Object.getOwnPropertyNames(proto)) {
+                const fn = name === 'constructor' ? null : Object.getOwnPropertyDescriptor(proto, name)?.value;
+                const match = typeof fn === 'function' ? loading.exec(Function.prototype.toString.call(fn)) : null;
+                if (match && typeof replay.client[match[1]] === 'number') {
+                    replay.sceneField = match[1];
+                    return replay.sceneField;
+                }
+            }
+        }
+        const built = /2\s*===\s*this\.([\w$]+)|this\.([\w$]+)\s*===\s*2\b/g;
+        const states = /this\.([\w$]+)\s*=\s*[12](?![\w$.])/g;
+        const compared = new Map();
+        const set = new Set();
         for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
             for (const name of Object.getOwnPropertyNames(proto)) {
                 const fn = name === 'constructor' ? null : Object.getOwnPropertyDescriptor(proto, name)?.value;
@@ -846,23 +897,31 @@
                     continue;
                 }
                 const source = Function.prototype.toString.call(fn);
-                const match = source.includes('Loading - please wait.') ? built.exec(source) : null;
-                // The shortest such method: the one that only checks it.
-                if (match && (!best || source.length < best.length)) {
-                    best = { field: match[1] || match[2], length: source.length };
+                if (!source.includes('Loading - please wait.')) {
+                    continue;
+                }
+                for (const match of source.matchAll(built)) {
+                    const field = match[1] || match[2];
+                    compared.set(field, (compared.get(field) ?? 0) + 1);
+                }
+                for (const match of source.matchAll(states)) {
+                    set.add(match[1]);
                 }
             }
         }
-        if (best && typeof replay.client[best.field] === 'number') {
-            replay.sceneField = best.field;
+        let best = null;
+        for (const [field, count] of compared) {
+            if (set.has(field) && typeof replay.client[field] === 'number' && (!best || count > best.count)) {
+                best = { field, count };
+            }
         }
+        replay.sceneField = best?.field ?? null;
         return replay.sceneField;
     }
 
     // How the client notices the connection has gone quiet, found in its
-    // game loop: from 254 and on 225, the time of the last packet, which more
-    // than 15 seconds ago drops the connection; 244 and 245.2 count loop turns
-    // since one (250 drops it).
+    // game loop: it counts loop turns since the last packet, and 750 drop
+    // the connection.
     function idleField() {
         if (replay.idleField !== undefined || !replay.client) {
             return replay.idleField ?? null;
@@ -870,7 +929,7 @@
         replay.idleField = null;
         const since = /[\w$]+\s*-\s*this\.([\w$]+)\s*>\s*(?:15e3|15000|15_000)\b/;
         // Counted turns, then a reconnect: not the cache's own idle counters.
-        const turns = /this\.([\w$]+)\+\+\s*[,;]\s*(?:if\s*\(\s*)?this\.\1\s*>\s*(?:250|750)\s*\)?\s*(?:&&\s*)?(?:\{\s*)?(?:\/\/[^\n]*\n\s*)*await this\./;
+        const turns = /this\.([\w$]+)=this\.\1\+1\|0[,;](?:if\()?this\.\1>(?:250|750)\)?(?:&&|\{)(?:[\w$]+\.useFiber\([\w$]+,)?await this\./;
         const sources = [];
         for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
             for (const name of Object.getOwnPropertyNames(proto)) {
@@ -967,18 +1026,18 @@
                     replay.cursor = [a, b];
                     replay.clicks.push([at, a, b, c]);
                     replay.buttons = c ? 2 : 1;
-                    pointer('mousedown', a, b, c ? 2 : 0);
+                    pointer('pointerdown', a, b, c ? 2 : 0);
                     if (code === 4) {
                         setTimeout(() => {
                             replay.buttons = 0;
-                            pointer('mouseup', a, b, c ? 2 : 0);
+                            pointer('pointerup', a, b, c ? 2 : 0);
                         }, 60);
                     }
                     break;
                 case 3: // release
                     replay.buttons = 0;
                     if (replay.cursor) {
-                        pointer('mouseup', replay.cursor[0], replay.cursor[1], a ? 2 : 0);
+                        pointer('pointerup', replay.cursor[0], replay.cursor[1], a ? 2 : 0);
                     }
                     break;
                 case 5: // key down
@@ -1345,9 +1404,11 @@
 
     // ---- Starting up ----
 
-    // Finds the client's login method: the one that picks the ISAAC seeds.
+    // Finds the client's login method: the one that picks the two ISAAC
+    // seeds (the cache's CRC request picks one random number like them).
     function loginMethod(client) {
-        const seeds = /99999999\s*\*\s*Math\.random\(\)|Math\.random\(\)\s*\*\s*99999999/;
+        const seed = String.raw`(?:99999999\s*\*\s*Math\.random\(\)|Math\.random\(\)\s*\*\s*99999999)`;
+        const seeds = new RegExp(`${seed}[^;]{0,120}?${seed}`);
         for (let proto = Object.getPrototypeOf(client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
             for (const name of Object.getOwnPropertyNames(proto)) {
                 if (name === 'constructor') {
@@ -1401,7 +1462,53 @@
             setClock(replay.userSpeed, false);
         }
         note('login called');
-        login.call(replay.client, replay.rec.header.player || 'replay', 'replay', false);
+        const user = replay.rec.header.player || 'replay';
+        const run = () => login.call(replay.client, user, 'replay', false);
+        if (replay.mainLoopHooked) {
+            loginQueued = run;
+        } else {
+            run();
+        }
+    }
+
+    // The client logs in on its own game loop, as a click on its title screen
+    // does: the loop waits for the login, which ends by setting up the game's
+    // drawing areas, before it reads a packet. Logged in from outside, the
+    // loop runs on while the login waits for the title screen to close, and
+    // takes the first packet with nowhere to draw it. The loop's step is the
+    // method it calls until its logic has caught up (`count < 256`).
+    let loginQueued = null;
+    function hookMainLoop() {
+        const loop = /<256;?\)[\s\S]{0,160}?=this\.([\w$]+)\(([\w$]*)\),\s*[\w$]+\s*instanceof Promise/;
+        for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
+            for (const name of Object.getOwnPropertyNames(proto)) {
+                const fn = name === 'constructor' ? null : Object.getOwnPropertyDescriptor(proto, name)?.value;
+                const match = typeof fn === 'function' ? loop.exec(Function.prototype.toString.call(fn)) : null;
+                const step = match && replay.client[match[1]];
+                if (typeof step !== 'function') {
+                    continue;
+                }
+                replay.mainLoopHooked = true;
+                replay.client[match[1]] = function (...args) {
+                    if (loginQueued === null) {
+                        return step.apply(this, args);
+                    }
+                    const run = loginQueued;
+                    loginQueued = null;
+                    loginRunning = true;
+                    schedule();
+                    const done = () => {
+                        loginRunning = false;
+                        schedule();
+                    };
+                    return run().then(done, (e) => {
+                        done();
+                        throw e;
+                    }).then(() => step.apply(this, args));
+                };
+                return;
+            }
+        }
     }
 
     // ---- Drawing only what's seen ----
@@ -1409,12 +1516,13 @@
     // Fast-forwarding, the client draws the scene after every step, which
     // nobody sees (it's behind the seek cover, or it's the scout) and costs
     // most of the time. The client's draw step is found in its main loop:
-    // the first method it awaits after its logic catch-up (`count &= 255`).
+    // the first method it calls after its logic catch-up (`count &= 255`).
     // While unseen, it's skipped: as a slow machine dropping frames, the next
-    // draw shows things as they are then.
+    // draw shows things as they are then. Its first draw is the client done
+    // loading: the main loop only starts then.
 
     function drawMethod() {
-        const after = /&=\s*(?:255|0xff)\b[\s\S]{0,240}?await this\.([\w$]+)\(\)/;
+        const after = /&=\s*(?:255|0xff)\b[\s\S]{0,240}?(?:await\s+)?this\.([\w$]+)\(\)/;
         for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
             for (const name of Object.getOwnPropertyNames(proto)) {
                 const fn = name === 'constructor' ? null : Object.getOwnPropertyDescriptor(proto, name)?.value;
@@ -1439,6 +1547,7 @@
         const draw = replay.client[name];
         replay.drawHooked = true;
         replay.client[name] = async function (...args) {
+            clientReady();
             if (unseen()) {
                 return undefined;
             }
@@ -1451,6 +1560,37 @@
             }
             return result;
         };
+    }
+
+    // The title screen's flames, drawn by a thread of their own: found by
+    // their loop (two updates, then the draw). Their run starting says the
+    // title screen is set up. They only animate where they can be seen: not
+    // in the scout, nor fast-forwarding (behind the seek cover, many steps a
+    // moment).
+    const FLAMES_GAP_MS = 500;
+    let flamesDrawnAt = null;
+    function hookFlames() {
+        const loop = /this\.([\w$]+)\(([\w$]*)\),this\.\1\(\2\),this\.([\w$]+)\(\)/;
+        for (let proto = Object.getPrototypeOf(replay.client); proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
+            for (const name of Object.getOwnPropertyNames(proto)) {
+                const fn = name === 'constructor' ? null : Object.getOwnPropertyDescriptor(proto, name)?.value;
+                const match = typeof fn === 'function' ? loop.exec(Function.prototype.toString.call(fn)) : null;
+                const draw = match && replay.client[match[3]];
+                if (typeof draw !== 'function') {
+                    continue;
+                }
+                replay.flamesHooked = true;
+                replay.client[match[3]] = function (...args) {
+                    const now = realNow();
+                    if (flamesDrawnAt === null || now - flamesDrawnAt > FLAMES_GAP_MS) {
+                        replay.flamesAt = now;
+                    }
+                    flamesDrawnAt = now;
+                    return !SCOUT && !driven ? draw.apply(this, args) : undefined;
+                };
+                return;
+            }
+        }
     }
 
     // Nothing would see this draw: the scout between pictures, or the replay
@@ -2167,6 +2307,16 @@
             gap: shots.gap,
         }),
         realNow,
+        // For tests: what was found in the client.
+        hooks: () => ({
+            login: !!(replay.client && loginMethod(replay.client)),
+            mainLoop: !!replay.mainLoopHooked,
+            draw: replay.drawHooked,
+            flames: !!replay.flamesHooked,
+            idle: idleField(),
+            scene: sceneField(),
+            minimap: minimapFields(),
+        }),
         // For tests: the kept frame nearest `ms`.
         frameAt: (ms) => {
             const i = shotIndex(ms);
@@ -2176,6 +2326,9 @@
         },
         start(client) {
             replay.client = client;
+            hookFlames();
+            hookMainLoop();
+            gateDraws();
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', makeOverlay);
             } else {
@@ -2184,6 +2337,16 @@
             maybeLogin();
         },
     };
+    // The client hands over its applet as it starts.
+    let applet = null;
+    Object.defineProperty(window, 'lazarusApplet', {
+        configurable: true,
+        get: () => applet,
+        set: (value) => {
+            applet = value;
+            window.__replay.start(value);
+        },
+    });
     // Whole-pixel scales stay sharp; anything else is smoothed rather than
     // dropping or doubling uneven rows of pixels.
     function fitPixels() {
