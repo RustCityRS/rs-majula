@@ -525,6 +525,7 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
         // Nothing to tell: the client keeps no clan until the database is back.
         #[cfg(all(since_647, before_742))]
         DbRequest::LoadClan { .. } => return,
+        #[cfg(since_647)]
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
                 user37,
