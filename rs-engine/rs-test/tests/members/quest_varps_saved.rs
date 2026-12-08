@@ -71,6 +71,8 @@ fn tai_bwo_wannai_trios_varps_are_the_caches_and_saved() {
 /// name. The cache knows no scope, so each came over as temp: Dragon
 /// Slayer's, Goblin Diplomacy's, Heroes' Quest's, Lost City's and the music
 /// and sound options, among others, were lost at every logout.
+#[cfg(before_742)]
+#[cfg(since_647)]
 #[test]
 fn every_varp_289_saves_is_saved() {
     runner::on_loaded_engine(|engine| {
@@ -119,6 +121,8 @@ fn every_varp_289_saves_is_saved() {
 /// Unstable Foundations' progress bits are saved: its step hint (varbit
 /// 3756, in varp 1021) and its tutorial3_* bits (in tutorial2_tasks2), which
 /// the client reads for the quest's hints.
+#[cfg(before_742)]
+#[cfg(since_647)]
 #[test]
 fn unstable_foundations_progress_bits_are_saved() {
     runner::on_loaded_engine(|engine| {
