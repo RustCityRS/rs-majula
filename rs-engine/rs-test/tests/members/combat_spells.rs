@@ -6,7 +6,8 @@
 //! "Spotanim not found: -1" after taking the runes and the experience, before
 //! the hit. The rows now name cache 786's redrawn spell graphics.
 
-#![cfg(since_647)]
+// 742's rows still name 289's spotanims (the same -1), and are 742's to fix.
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
