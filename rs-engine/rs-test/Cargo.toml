@@ -26,6 +26,9 @@ tracing-subscriber = { workspace = true }
 tokio = { workspace = true }
 rs-ver = { workspace = true }
 
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
 [build-dependencies]
 rs-ver = { workspace = true }
 
