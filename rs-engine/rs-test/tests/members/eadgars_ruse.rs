@@ -1,11 +1,10 @@
-//! Troll Romance at 647 (`quests/quest_troll_love`): 289's quest. Cache 786's map has Trollweiss
-//! and its tunnels on 289's tiles (two of the tunnels' locs are renamed); Arrg's fight is in
-//! 2011's arena, east of 289's. The rewards are the 2011 wiki's and Sal's Realm's as 289's.
+//! Eadgar's Ruse at 647 (`quests/quest_eadgar`): 289's quest. Cache 786's map has every loc it
+//! operates on 289's tiles (they are indoors or at the zoo); the rewards are the 2011 wiki's as
+//! 289's.
 
 #![cfg(all(since_647, before_742))]
 
-#[path = "../../../rs-protocol/tests/support/client_packet.rs"]
-mod client_packet;
+use crate::client_packet;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -19,45 +18,35 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-const STRENGTH: usize = 2;
-const AGILITY: usize = 16;
+const BACKPACK: i32 = 149 << 16;
+const HERBLORE: usize = 15;
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
 
-/// `^troll_love_started` .. `^troll_love_complete`.
-const STARTED: i32 = 5;
-const AGA_WANTS_TROLLWEISS: i32 = 10;
-const LEARNT_ABOUT_TROLLWEISS: i32 = 15;
-const WAXED_SLED: i32 = 25;
-const PICKED_TROLLWEISS: i32 = 30;
-const DISPOSE_OF_ARRG: i32 = 35;
-const DEFEATED_ARRG: i32 = 40;
-const COMPLETE: i32 = 45;
+/// `^eadgar_started` .. `^eadgar_complete`.
+const STARTED: i32 = 10;
+const SPOKEN_EADGAR_FIRST: i32 = 15;
+const SPOKEN_BURNTMEAT_SECOND: i32 = 25;
+const NEEDS_PARROT: i32 = 30;
+const GOT_FAKE_MAN: i32 = 87;
+const GOT_BURNT_MEAT: i32 = 90;
+const UNLOCKED_STOREROOM: i32 = 100;
+const COMPLETE: i32 = 110;
 
 /// Cache 786's map (289's tiles).
-const BARRIER: (u16, u16) = (2772, 3835);
-const FLOWERS: (u16, u16) = (2775, 3782);
-/// Where each tunnel puts the player, and where the ice wolves stand.
-const TUNNEL_ENDS: [(u16, u16); 8] = [
-    (2803, 10187),
-    (2822, 3744),
-    (2778, 3869),
-    (2772, 10231),
-    (2799, 10134),
-    (2797, 3719),
-    (2730, 3713),
-    (2773, 10162),
+const HATCH: (u16, u16) = (2611, 3287);
+const STOREROOM_DOOR: (u16, u16) = (2869, 10085);
+const GOUTWEED_CRATE: (u16, u16) = (2856, 10074);
+const KNOCKED_OUT_TO: (u16, u16) = (2865, 10088);
+/// The five tiles the troll thistle moves between (289's), and Eadgar's at home (level 2).
+const THISTLE: [(u16, u16); 5] = [
+    (2891, 3671),
+    (2897, 3688),
+    (2898, 3681),
+    (2914, 3665),
+    (2914, 3667),
 ];
-const WOLVES: [(u16, u16); 6] = [
-    (2761, 3863),
-    (2769, 3854),
-    (2769, 3861),
-    (2790, 3852),
-    (2793, 3847),
-    (2801, 3848),
-];
-/// 2011's troll arena, where Arrg's fight is (`^troll_arena_dad`).
-const ARENA: (u16, u16) = (2921, 3613);
+const EADGAR_AT_HOME: (u16, u16) = (2890, 10086);
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -83,7 +72,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    set_var(engine, &client, "troll_love", stage);
+    set_var(engine, &client, "eadgar_quest", stage);
     client
 }
 
@@ -133,7 +122,7 @@ fn talk_near(
     for attempt in 0..12usize {
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
-            .next()
+            .max_by_key(|n| n.3)
             .unwrap_or_else(|| panic!("{npc} is spawned"));
         let tiles: Vec<(u16, u16)> = (1i16..=2)
             .flat_map(|r| {
@@ -240,15 +229,6 @@ fn says(t: &Conversation, lines: &[&str]) {
     }
 }
 
-fn tells(t: &Conversation, line: &str) {
-    assert!(
-        t.messages.iter().any(|m| m == line),
-        "289 has {line:?}; chat {:?} (texts {:?})",
-        t.messages,
-        t.texts
-    );
-}
-
 fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.z())
@@ -314,6 +294,16 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     t
 }
 
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
 /// What the chat is told over `ticks` (an op that opens no box).
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
@@ -349,6 +339,31 @@ fn search(
     watch(engine, client, ticks)
 }
 
+/// Uses the backpack's `obj` on a loc (`OPLOCT`: `p2_alt2(obj) p2_alt2(slot) p2(z)
+/// p4_alt2(component) p2_alt2(x) p1_alt1(ctrl) p2_alt1(loc)`), and what the chat is told over
+/// `ticks`.
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+    ticks: usize,
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let (obj, loc) = (id(engine, "obj", obj), id(engine, "loc", loc));
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj.int())
+        .p2_alt2(slot)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(loc.int());
+    client.send(ClientProt::OpLocT, &p.finish());
+    watch(engine, client, ticks)
+}
+
 /// Level 99 in every skill (its xp, in tenths) and full life: no level-up box follows a reward,
 /// and a fall is survived.
 fn seasoned(engine: &mut Engine, client: &HarnessClient) {
@@ -367,254 +382,256 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    var(engine, client, "troll_love")
+    var(engine, client, "eadgar_quest")
 }
 
-/// With Troll Stronghold done, Ug tells of Aga and the player offers to help.
+/// The walkable tiles within two of a tile on `level`, nearest first.
+fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
+    let mut tiles: Vec<(i16, i16)> = (-2i16..=2)
+        .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .filter(|&(ax, az)| walkable(ax, level, az))
+        .collect()
+}
+
+/// The backpack's `obj` on a loc from each tile about it in turn, until it is reached.
+fn use_from(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    tile: (u16, u16),
+    level: u8,
+) -> Conversation {
+    for at in about(tile, level) {
+        tele(engine, client, at, level);
+        use_on(engine, client, obj, loc, tile, 0);
+        let t = shown(engine, client, &[]);
+        if !t.messages.iter().any(|m| m == "I can't reach that!") {
+            return t;
+        }
+    }
+    panic!("{loc} at {tile:?} on level {level} was never reached with {obj}");
+}
+
+/// With Death Plateau and Troll Stronghold done and 31 Herblore, Sanfew asks for goutweed.
 #[test]
-fn ug_is_offered_help() {
+fn sanfew_asks_for_goutweed() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_start", 0);
+        let mut client = login(engine, "er_start", 0);
         seasoned(engine, &client);
-        let t = talk_near(engine, &mut client, "trollromance_ug", &[]);
-        says(&t, &["He doesn't look like he feels like talking."]);
-        assert_eq!(stage(engine, &client), 0);
-
+        set_var(engine, &client, "druidquest", 4);
+        set_var(engine, &client, "death_equiproom", 80);
         set_var(engine, &client, "troll_quest", 50);
-        talk_near(
+        let t = talk_near(
             engine,
             &mut client,
-            "trollromance_ug",
+            "sanfew",
             &[
-                "Awww, you poor troll. What seems to be the problem?",
-                "Don't worry now, I'll see what I can do.",
+                "Have you any more work for me, to help reclaim the circle?",
+                "I'll do it.",
             ],
         );
+        says(&t, &["Thank you, adventurer!"]);
         assert_eq!(stage(engine, &client), STARTED);
         no_errors(engine);
     });
 }
 
-/// Tenzing tells where Trollweiss grows and how to get there.
+/// Eadgar at home takes up the quest's talk (289's two ways into it), and the troll cook is
+/// asked about goutweed.
 #[test]
-fn tenzing_tells_of_trollweiss() {
+fn eadgar_and_the_troll_cook_are_asked() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_tenzing", AGA_WANTS_TROLLWEISS);
+        let mut client = login(engine, "er_eadgar", STARTED);
         seasoned(engine, &client);
-        set_var(engine, &client, "death_equiproom", 80);
+        let home = npcs(engine, "eadgar")
+            .into_iter()
+            .find(|n| n.3 == 2)
+            .expect("Eadgar is spawned at home");
+        assert!(
+            home.1.abs_diff(EADGAR_AT_HOME.0) <= 5 && home.2.abs_diff(EADGAR_AT_HOME.1) <= 5,
+            "he wanders about his home tile: {home:?}"
+        );
         let t = talk_near(
             engine,
             &mut client,
-            "death_sherpa",
-            &[
-                "Do you know where I can find Trollweiss?",
-                "What would I need to make such a sled?",
-                "Nothing, thanks!",
-            ],
+            "eadgar",
+            &["I need to find some goutweed.", "No thanks, Eadgar."],
         );
-        assert_eq!(
-            stage(engine, &client),
-            LEARNT_ABOUT_TROLLWEISS,
-            "{:?}",
-            t.texts
-        );
-        no_errors(engine);
-    });
-}
-
-/// The sled run wants 28 Agility and the waxed sled worn.
-#[test]
-fn the_sled_run_wants_the_waxed_sled() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_sled", WAXED_SLED);
-        let mut told = None;
-        for dz in 1..=2u16 {
-            for dx in [0i16, -1, 1, 2] {
-                let at = (BARRIER.0.wrapping_add_signed(dx), BARRIER.1 + dz);
-                if !walkable(at.0, 0, at.1) {
-                    continue;
-                }
-                tele(engine, &mut client, at, 0);
-                let t = search(
-                    engine,
-                    &mut client,
-                    "trollromance_piste_walk_barrier_down",
-                    BARRIER,
-                    4,
-                );
-                if t.messages
-                    .iter()
-                    .any(|m| m == "You need an agility level of at least 28!")
-                {
-                    told = Some(at);
-                    break;
-                }
-            }
-            if told.is_some() {
-                break;
-            }
-        }
-        let at = told.expect("a fresh player is told of the 28 Agility");
-        seasoned(engine, &client);
-        tele(engine, &mut client, at, 0);
-        let t = search(
-            engine,
-            &mut client,
-            "trollromance_piste_walk_barrier_down",
-            BARRIER,
-            4,
-        );
-        tells(&t, "You need to have a waxed sled equipped!");
-        no_errors(engine);
-    });
-}
-
-/// Trollweiss is picked on its patch.
-#[test]
-fn trollweiss_is_picked() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_flower", WAXED_SLED);
-        seasoned(engine, &client);
-        let mut picked = false;
-        for (dx, dz) in [(0i16, -1i16), (0, 1), (-1, 0), (1, 0)] {
-            let at = (
-                FLOWERS.0.wrapping_add_signed(dx),
-                FLOWERS.1.wrapping_add_signed(dz),
-            );
-            if !walkable(at.0, 0, at.1) {
-                continue;
-            }
-            tele(engine, &mut client, at, 0);
-            op_loc(
-                engine,
-                &mut client,
-                2,
-                "trollromance_rareflowers",
-                FLOWERS,
-                &[],
-            );
-            if held(engine, &client, "trollromance_rare_flower") > 0 {
-                picked = true;
-                break;
-            }
-        }
-        assert!(picked, "a Trollweiss is picked");
-        assert_eq!(stage(engine, &client), PICKED_TROLLWEISS);
-        no_errors(engine);
-    });
-}
-
-/// Challenged, Arrg fights in 2011's arena; with him dead the quest moves on.
-#[test]
-fn arrg_is_fought_in_2011s_arena() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_arrg", DISPOSE_OF_ARRG);
-        seasoned(engine, &client);
+        assert_eq!(stage(engine, &client), SPOKEN_EADGAR_FIRST, "{:?}", t.texts);
         talk_near(
             engine,
             &mut client,
-            "trollromance_arrg",
-            &["I am here to kill you!"],
+            "eadgar_troll_chief_cook",
+            &["So, where can I get some goutweed?", "I'll be going now."],
         );
-        let at = coord(engine, &client);
-        assert!(
-            at.0.abs_diff(ARENA.0) <= 3 && at.1.abs_diff(ARENA.1) <= 3,
-            "in the arena: {at:?}"
-        );
-        assert!(walkable(at.0, 0, at.1));
-        let (nid, ..) = npcs(engine, "trollromance_arrg_attackable")
-            .into_iter()
-            .next()
-            .expect("Arrg is added in the arena");
-        let hp = rs_pack::types::NpcStat::Hitpoints as usize;
-        for tick in 0..300 {
-            if stage(engine, &client) == DEFEATED_ARRG {
-                break;
-            }
-            let Some(n) = engine.get_npc_mut(nid) else {
-                break;
-            };
-            let c = n.npc.pathing.coord;
-            let stats = &mut n.npc.stats.levels;
-            stats[hp] = stats[hp].min(1);
-            stats[rs_pack::types::NpcStat::Defence as usize] = 1;
-            if tick % 6 == 0 {
-                let near = [(-1i16, 0i16), (0, -1), (2, 0), (0, 2)]
-                    .into_iter()
-                    .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
-                    .find(|&(ax, az)| walkable(ax, 0, az));
-                if let Some(at) = near {
-                    engine.harness_telejump(client.pid, at.0, 0, at.1);
-                }
-                let mut p = ClientPacket::new();
-                p.p1_alt2(0).p2_alt3(nid as i32);
-                client.send(ClientProt::OpNpc2, &p.finish());
-            }
-            engine.cycle();
-            client.packets();
-        }
-        settle(engine, &mut client, 8);
-        assert_eq!(stage(engine, &client), DEFEATED_ARRG, "Arrg is killed");
-        let _ = engine.script_errors.take();
-    });
-}
-
-/// Ug's reward: 2 quest points, 8,000 Agility and 4,000 Strength experience, an uncut diamond,
-/// two uncut rubies and four uncut emeralds (2011 wiki and Sal's Realm, as 289).
-#[test]
-fn ug_rewards_the_matchmaker() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tr_done", DEFEATED_ARRG);
-        seasoned(engine, &client);
-        set_var(engine, &client, "troll_quest", 50);
-        give(engine, &client, 0, "trollromance_rare_flower");
-        let (agility, strength) = (xp(engine, &client, AGILITY), xp(engine, &client, STRENGTH));
-        let t = talk_near(engine, &mut client, "trollromance_ug", &[]);
-        assert!(
-            !t.messages.iter().any(|m| m.starts_with("script error")),
-            "{:?}",
-            t.messages
-        );
-        settle(engine, &mut client, 8);
-        assert_eq!(stage(engine, &client), COMPLETE, "{:?}", t.texts);
-        assert_eq!(
-            xp(engine, &client, AGILITY) - agility,
-            80_000,
-            "8,000 Agility xp"
-        );
-        assert_eq!(
-            xp(engine, &client, STRENGTH) - strength,
-            40_000,
-            "4,000 Strength xp"
-        );
-        assert_eq!(held(engine, &client, "uncut_diamond"), 1);
-        assert_eq!(held(engine, &client, "uncut_ruby"), 2);
-        assert_eq!(held(engine, &client, "uncut_emerald"), 4);
+        assert_eq!(stage(engine, &client), SPOKEN_BURNTMEAT_SECOND);
         no_errors(engine);
     });
 }
 
-/// The tunnels' ends and the ice wolves' tiles (289's) are open ground in cache 786's map.
+/// Alco-chunks through the aviary's hatch catch a drunk parrot.
 #[test]
-fn the_tunnels_and_the_wolves_stand_on_open_ground() {
+fn alco_chunks_catch_a_parrot() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        for (x, z) in TUNNEL_ENDS {
-            assert!(walkable(x, 0, z), "the tunnel's end ({x},{z}) is open");
-        }
-        for (x, z) in WOLVES {
-            assert!(walkable(x, 0, z), "the wolf's tile ({x},{z}) is open");
-        }
-        assert_eq!(
-            npcs(engine, "trollromance_ice_wolf_1").len(),
-            6,
-            "the six ice wolves are spawned"
+        let mut client = login(engine, "er_parrot", NEEDS_PARROT);
+        seasoned(engine, &client);
+        give(engine, &client, 0, "eadgar_alco_chunks");
+        let t = use_from(
+            engine,
+            &mut client,
+            "eadgar_alco_chunks",
+            "eadgar_aviary_wall_hatch",
+            HATCH,
+            0,
         );
+        says(
+            &t,
+            &[
+                "You manage to attract a parrot and catch it.",
+                "Sqwaawk...*hic*",
+                "It looks drunk! You should NEVER feed alcohol to a parrot!",
+            ],
+        );
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "eadgar_drunk_parrot"), 1);
+        assert_eq!(held(engine, &client, "eadgar_alco_chunks"), 0);
+        no_errors(engine);
+    });
+}
+
+/// The fake man buys burnt meat from the troll cook, and the storeroom's key opens its door.
+#[test]
+fn the_fake_man_and_the_storeroom_key() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "er_key", GOT_FAKE_MAN);
+        seasoned(engine, &client);
+        give(engine, &client, 0, "eadgar_fake_man");
+        talk_near(
+            engine,
+            &mut client,
+            "eadgar_troll_chief_cook",
+            &["So, where can I get some goutweed?", "I'll be going now."],
+        );
+        assert_eq!(stage(engine, &client), GOT_BURNT_MEAT);
+        assert_eq!(held(engine, &client, "eadgar_fake_man"), 0);
+        assert_eq!(held(engine, &client, "burnt_meat"), 1);
+
+        let mut refused = false;
+        for at in about(STOREROOM_DOOR, 0) {
+            tele(engine, &mut client, at, 0);
+            let t = search(
+                engine,
+                &mut client,
+                "eadgar_storeroomdoor",
+                STOREROOM_DOOR,
+                4,
+            );
+            if t.messages
+                .iter()
+                .any(|m| m == "You need to find the right key to open this door.")
+            {
+                refused = true;
+                break;
+            }
+        }
+        assert!(refused, "the door wants its key");
+        give(engine, &client, 5, "eadgar_troll_storeroom_key");
+        for at in about(STOREROOM_DOOR, 0) {
+            if stage(engine, &client) == UNLOCKED_STOREROOM {
+                break;
+            }
+            tele(engine, &mut client, at, 0);
+            search(
+                engine,
+                &mut client,
+                "eadgar_storeroomdoor",
+                STOREROOM_DOOR,
+                4,
+            );
+        }
+        assert_eq!(stage(engine, &client), UNLOCKED_STOREROOM);
+        assert_eq!(held(engine, &client, "eadgar_troll_storeroom_key"), 0);
+        no_errors(engine);
+    });
+}
+
+/// The crate has goutweed, and its guard knocks the thief out and has him carried off.
+#[test]
+fn the_goutweed_crate_and_its_guard() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "er_crate", UNLOCKED_STOREROOM);
+        seasoned(engine, &client);
+        let mut found = false;
+        for at in about(GOUTWEED_CRATE, 0) {
+            tele(engine, &mut client, at, 0);
+            let t = op_loc(
+                engine,
+                &mut client,
+                1,
+                "eadgar_crate_goutweed",
+                GOUTWEED_CRATE,
+                &[],
+            );
+            if t.said("You've found some goutweed!") {
+                found = true;
+                break;
+            }
+        }
+        assert!(found, "goutweed is found in the crate");
+        assert_eq!(held(engine, &client, "eadgar_goutweed_herb"), 1);
+        settle(engine, &mut client, 8);
+        assert_eq!(
+            coord(engine, &client),
+            KNOCKED_OUT_TO,
+            "carried out by the guard"
+        );
+        no_errors(engine);
+    });
+}
+
+/// Sanfew takes the goutweed: 1 quest point and 11,000 Herblore experience (2011 wiki, as 289).
+#[test]
+fn sanfew_rewards_the_goutweed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "er_done", UNLOCKED_STOREROOM);
+        seasoned(engine, &client);
+        set_var(engine, &client, "druidquest", 4);
+        give(engine, &client, 0, "eadgar_goutweed_herb");
+        let herblore = xp(engine, &client, HERBLORE);
+        let t = talk_near(engine, &mut client, "sanfew", &[]);
+        says(&t, &["I have some goutweed!"]);
+        settle(engine, &mut client, 6);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(
+            xp(engine, &client, HERBLORE) - herblore,
+            110_000,
+            "11,000 Herblore xp"
+        );
+        assert_eq!(held(engine, &client, "eadgar_goutweed_herb"), 0);
+        no_errors(engine);
+    });
+}
+
+/// The troll thistle's five tiles (289's) are open ground on 2011's redrawn mountain.
+#[test]
+fn the_thistles_tiles_are_open_ground() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|_engine| {
+        for (x, z) in THISTLE {
+            assert!(walkable(x, 0, z), "the thistle's tile ({x},{z}) is open");
+        }
     });
 }
