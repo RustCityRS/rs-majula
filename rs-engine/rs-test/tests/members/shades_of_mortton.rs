@@ -856,7 +856,7 @@ fn the_catacombs_shades_stand_on_the_floor() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let _client = login(engine, "mortspawns", 0);
-        let spawns = include_str!("../../../content/647/maps/n54_151.jm2");
+        let spawns = include_str!("../../../../content/647/maps/n54_151.jm2");
         let mut count = 0;
         let mut off = Vec::new();
         for line in spawns.lines().filter(|l| l.contains(':')) {

@@ -890,7 +890,6 @@ const CAFE_PORTAL: (i32, u16, u16) = (11373, 29 * 64 + 61, 80 * 64 + 6);
 
 /// The tray's slot of the food she offered, from %macro_event
 /// (`1000 + order * 7 + food`, the order a Lehmer code over her 7 foods);
-
 /// and one slot with another food.
 #[cfg(rev = "647")]
 fn sandwich_slots(engine: &Engine, pid: u16) -> (u16, u16) {
