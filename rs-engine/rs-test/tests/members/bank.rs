@@ -1132,7 +1132,7 @@ const KEYPAD: u16 = 13;
 const SETTINGS: u16 = 14;
 #[cfg(since_647)]
 const NO_SLOT: u16 = 0xFFFF;
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 const REMINDER: &str = "Customers are reminded that they should NEVER tell anyone their Bank PINs or passwords, nor should they ever enter their PINs on any website form.<br><br>Have you read the PIN guide on the website?";
 
 #[cfg(since_647)]
