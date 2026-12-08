@@ -640,6 +640,21 @@ These are set in `.cargo/config.toml`.
 | `dev` (default) | Everyday work. No optimisation, full debug info, fast to compile, and hot reload is on.                                                                         | `cargo run -p rs-server`                   |
 | `dev-opt`       | Running a real world locally. `dev` with `opt-level = 2`.                                                                                                       | `cargo run --profile dev-opt -p rs-server` |
 | `release`       | Production and benchmarks. `opt-level = 3`, fat LTO, and `panic = "unwind"`, which the engine's crash recovery (`catch_unwind`) depends on. Slowest to compile. | `cargo run --release -p rs-server`         |
+| `test-fast`     | The test suites, as CI runs them. `dev` with `opt-level = 1` and no debug info; debug assertions and overflow checks stay on.                                    | `cargo test-fast --workspace`              |
+
+### Running the tests
+
+```sh
+REV=647 cargo test-fast --workspace                      # everything, as CI runs it
+REV=647 cargo test-fast -p rs-test                       # the content and engine suites
+REV=647 cargo test-fast -p rs-test --test members cooking::   # one suite
+```
+
+The headless content tests in `rs-engine/rs-test` are two binaries, `tests/members/` and
+`tests/free/`, one per kind of world. Each binary loads its world once and runs every test in its
+own fork of it, so the tests can't change each other's world and run in parallel. Set
+`RS_TEST_ENGINE=fresh` to load a fresh world per test instead (much slower), which is also what
+happens on Windows.
 
 ----
 
