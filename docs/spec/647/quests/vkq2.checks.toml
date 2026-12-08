@@ -1,0 +1,320 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "ffd0acb5c1"
+result = "ok"
+detail = "cache-quest: all.quest [vkq2] (line 519) questpoints=1. wiki-quest: revid 517239 (2011-05-20), line 220 '*1 Quest point'. Both agree; the revid date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 7 '| members = Yes' and line 28 '|members = Yes'. Revid date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "wiki revid 517239 (2011-05-20), line 29 '|requirements =' is not empty. Lines 30-37 list {{Questreq|A Void Dance}}, Hunter 46, Construction 47, Mining 47, Summoning 48, Herblore 49, Woodcutting 52, Thieving 54."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "b00e6aaa07"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20), lines 41-50: 65 or 35/5 coins (Karamja gloves 3 / ring of charos(a) / amulet of glory with Karamja teleport); Spade; Onion, plank, logs, hammer and chisel obtained during the quest; Falador teleports (Explorer's ring); Good weapon (preferably magic) and food (lobsters or higher); Magic potion or combat potion; Defence potion; 16 free inventory spaces for the Chemist part. Watch,Sextant and Chart and Pickaxe are at lines 39-40 of the same revid. Revid date is before the build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "cd7d1f8d6b"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 52 '*Black Knight Guardian (level 110)'; line 198 'You will appear in a room with two level 110 Black Knight Guardians.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "282fdad386"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20), line 24: '|start = Speak to Commodore Tyr at the Void Knights' Outpost' (the wiki markup has the same text with link brackets)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-starting"
+claim_hash = "de64502969"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20), lines 56-57: take the boat in Port Sarim to Pest Control and talk to Commodore Tyr; Commodore Tyr sends you to search with Captain Korasi and Jessika; talk with Korasi, then meet her again on the Port Sarim dock, who says to investigate whether anyone in town has seen the pest."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-investigation"
+claim_hash = "92c6f18572"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20), lines 62-67 in full: Gerrant (fishing shopkeeper) gives a track outside his shop; follow it with Hunter to a mound north of The Rusty Anchor; check the mound, inform Korasi, who says to talk to the pub owner for the cellar; he is too sick and says the key is in the junk piles; search them, enter the north-west cellar trapdoor, Jessika notices the wall; mine the Suspicious Looking Wall with a pickaxe to release purple goo."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-barrel-puzzle"
+claim_hash = "98ec221c24"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20), lines 73-74: find an empty barrel in the storeroom to hold the goo; kick the other full barrels into position to clear a path, then kick the empty barrel along the path shown in the picture."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-tips"
+claim_hash = "1874b24271"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23): lines 77-78 state both tips (exit-blocking reset advice; Void Knight whistle undoes one move) with the same wording."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-confrontation"
+claim_hash = "fef411fe79"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): lines 82-83 (bartender, Korasi at docks, ship to Karamja, Zambo), 84 (Kofi, general store, repair wall), 85 (take-from supply table: logs, plank, chisel, hammer), 86 (jointed plank and jointed log), 87 (joist, repair wall) all match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-tracking"
+claim_hash = "8dde71e301"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 92 (Kofi takes you to tracking point, cut-scene), 93 (search logs, shrubs, succulents; burrow in banana plantation), 94 (trail may differ by a few squares), 95 (search hole for wood shards; talk to Korasi; go to Rimmington), 96 (16 free spaces before Rimmington), 97 (Rommik, waxwood boxes, Musa Point/Jessika note), 98 (Chemist's house) all match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-analysing-the-sample"
+claim_hash = "f82051f014"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): lines 101-111 (chemist starts puzzle; five A+B=C recipes; four starting substances vary by player; Heat/Power/Stability chart; current/desired ingredient; hopper; ingredient changes over time; imbalance; five states; explosion and restart at 100%), 113-115 (tips), table lines 117-129 (stoke furnace / open vent; flywheel increase / brake), 131-137 (speak to chemist; Jessika teleports to Sir Tiffy in Falador Park; Ali Tist stall south of east bank; box fails, Korasi cracks it with sword; Sir Amik Varze, second floor, warrant; British floor numbering note) all match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-clue-scroll"
+claim_hash = "46e73739b4"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 140 (stall owner gives mysterious clue scroll), 141 (return to Sir Tiffy, Treasure Trail, CommOrb, onion needed), 142 (watch, sextant, chart) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-clue-one"
+claim_hash = "648ed43dab"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 146 matches: map at shores of Lake Crystalmere west of Falador mining site, dig with spade for next clue, speak to Korasi via CommOrb, Jessika and Korasi put differences aside."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-clue-two"
+claim_hash = "c2edd7269f"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 151 (clue text), 153 (east of Crafting Guild, man with walking stick, give onion, wave option, another clue), 154 (onion southeast of Crafting Guild, north of Rimmington) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-clue-three"
+claim_hash = "36384914ef"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 159 (clue text), full text line 160 ('It is the patch that is north of Port Sarim'), 161 (light brown crate, largest room, west of door on southern wall), 162 (another clue, speak to Korasi via CommOrb) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-clue-four"
+claim_hash = "83caba5406"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 166 (clue text), 167 (Edgeville Monastery), 168 (flower in north east corner of central fountain area), 169 (dig correct red flower for coordinate clue) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-last-clue"
+claim_hash = "a666574456"
+result = "ok"
+detail = "wiki revid 517239 (2011-05-20): line 173 (prepare potions/food/armour; knight weak to Magic; safespot; Magic recommended; no final clue scroll or spade needed), 175 (coordinates; hatch north of Black Knights' Fortress; sextant not required), 177 (enter hatchway; Korasi and Jessika via CommOrb teleport to you; Jessika speaks with Korasi about joining Void Knights) match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-investigating-the-kinshra-base"
+claim_hash = "8ae1c476fa"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23). Lines 183-191 match every sentence of the claim: hatchway into a room of boxes and Korasi killing the guard (183); caught-in-room note (184); doorkeeper refuses Korasi (185); Void drone on low box, 'no immediate use' retry (186); password and insignia (187-189); kill or bind and gag the guard (190); screwdriver, metal, gaff, key (191)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-final-battle"
+claim_hash = "e914a5fb4a"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20). Lines 194-214 match: drain prayer before final room (194); key on next door (196); one-hit 150 melee kills on workers (197); two level 110 Black Knight Guardians (198); Korasi takes east guardian (200); gravestone upstairs next to hatch (201); safe spot by trapping on NPC, Ancient Magicks, Guthan's set, mage recommended (204); prayer-drain shout (206); Void leech, set free or kill, Korasi teleports to outpost, Tyr cutscene, click-to-interrupt note (210-214)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "3af2e75763"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 221: '50 Void Knight commendation points'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "1c88044f98"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 222: '10,000 Hunter experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "6d6bc05e38"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 223: '10,000 Herblore experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "e750a92748"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 224: '8,000 Summoning experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "1b0b681e3f"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 225: '8,000 Woodcutting experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "e93ea1c801"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 226: '5,000 Thieving, Construction and Mining experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "c0017d95c3"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 105 contains the text verbatim, inside wiki prose describing the chemist's machine display ('It also shows a \"current\" ingredient (either A or B) and a \"desired\" result (C).'). It is wiki description, not a quoted in-game message; the text itself is present."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-2"
+claim_hash = "28bdbfafb7"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20), line 175: the coordinate clue reads \"11 degrees, 31 minutes north 17 degrees, 54 minutes east\", verbatim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-3"
+claim_hash = "13e4964240"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 159: The third clue reads: \"Check a crate in the farmhouse west of the Falador farming patch.\""
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-4"
+claim_hash = "6809c42a2f"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 151: The clue you receive will read: \"South of a city and east of a guild, there wanders a fellow whose path went astray. Hand him an onion and give him a wave, if on track for a treasure you're wishing to stay.\""
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-5"
+claim_hash = "353f7f49bc"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 166: The new clue reads \"Splash of red in a holy bed; lies north of its fountain, east of Ice Mountain. Its three closest neighbours have petals of blue; just dig where it's planted to find your next clue.\""
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-6"
+claim_hash = "f1ba76040c"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 206: Note: If the player has any prayer points while fighting the knight, he will shout \"En garde!\", \"Your energy will fuel my life!\" or \"In Zamorak's name!\", drain the player's prayer points and heal himself."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-7"
+claim_hash = "82fc3200fd"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 259: There is a problem that occurs when you try to place the drone; you get the message \"This box is of no immediate use to you.\" To fix this simply go back to either Jessika or Korasi and get another drone..."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-8"
+claim_hash = "62e22477d0"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 206: Note: If the player has any prayer points while fighting the knight, he will shout \"En garde!\", \"Your energy will fuel my life!\" or \"In Zamorak's name!\", drain the player's prayer points and heal himself."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message-9"
+claim_hash = "f27c719c3e"
+result = "ok"
+detail = "wiki A Void Dance revid 517239 (2011-05-20, before build 2011-05-23), line 189: *Knock on the door and speak with the guard. You will say the password and he will ask for your insignia. After trying to trick you with a \"secret handshake,\" you will enter with Korasi and Jessika."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "66e3a5da3c"
+result = "ok"
+detail = "wiki-quest revid 517239 (2011-05-20) lines 31-37 list 46 Hunter, 47 Construction, 47 Mining, 48 Summoning, 49 Herblore, 52 Woodcutting, 54 Thieving. wiki-questreq revid 592591 (2011-04-30) lines 722-725, under |A Void Dance=, list Quiet Before the Swarm, Activity Pest Control, Druidic Ritual, Wolf Whistle."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-recommended"
+claim_hash = "3768bda41a"
+result = "ok"
+detail = "wiki-quest revid 517239 (2011-05-20) lines 44-50: Recommended: / Falador teleports (such as an Explorer's ring) / Good weapon (preferably magic) and food (lobsters or higher) / Magic potion or combat potion / Defence potion / Tips: / Keep in mind 16 free inventory spaces are needed for the Chemist part of the quest. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "842a57ec4c"
+result = "ok"
+detail = "wiki-quest revid 517239 (2011-05-20) lines 39-43: Watch, Sextant and Chart; Pickaxe; 65 or 35/5 coins (if you have Karamja gloves 3 / ring of charos(a) / amulet of glory with Karamja teleport); Spade; Onion, plank, logs, hammer and chisel, all of which are obtained during the quest. Matches the claim."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "87f4e4e165"
+result = "ok"
+detail = "wiki-quest revid 517239 (2011-05-20, before build 2011-05-23), wikitext lines 29-37: {{Questreq|A Void Dance}} and {{Skillreq}} Hunter 46, Construction 47, Mining 47, Summoning 48, Herblore 49, Woodcutting 52, Thieving 54. The skill levels match the claim exactly. wiki-questreq revid 592591 (2011-04-30, before build), lines 722-725, entry |A Void Dance=: *[[Quiet Before the Swarm]] with **{{Skill clickpic|Activity}} [[Pest Control]] as a sub-bullet (line 723), then *[[Druidic Ritual]] (line 724) and *[[Wolf Whistle]] (line 725). This gives Quiet Before the Swarm which needs Activity Pest Control, plus Druidic Ritual and Wolf Whistle, as the claim says. Both sources are wiki sources of different revids, both dated before the build. The fact's 'single' status still applies: both sources are wiki, so a dated recording or a second source of another kind would be needed to corroborate it further."
+checked = "2026-12-04"
+by = "haiku-5.5"
