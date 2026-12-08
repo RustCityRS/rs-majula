@@ -103,10 +103,15 @@ fn mizgog_gives_the_quest_when_asked_nicely() {
             60,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        // 647: 2011-04-24 pwZp0zd82QI @130s and 2011-05-20 53ESXPMNMfg @110s end it with a full stop.
+        // 530 and 742 keep their own content, which follows the 2011-05-18 recording: no full stop.
+        #[cfg(all(since_647, before_742))]
+        let grayzag = "didn't like me so he enlisted an army of hundreds of imps.";
+        #[cfg(any(before_647, since_742))]
+        let grayzag = "me so he enlisted an army of hundreds of imps";
         assert!(
-            // 2011-04-24 pwZp0zd82QI @130s and 2011-05-20 53ESXPMNMfg @110s end it with a full stop
-            talk.said("didn't like me so he enlisted an army of hundreds of imps."),
-            "Grayzag line with its full stop; said {:?}",
+            talk.said(grayzag),
+            "Grayzag line as this revision's content has it; said {:?}",
             talk.texts
         );
         assert!(
