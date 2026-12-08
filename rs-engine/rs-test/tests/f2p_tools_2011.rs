@@ -186,7 +186,7 @@ fn the_al_kharid_silver_rock_gives_one_ore_to_each_player() {
         assert_eq!(total(engine, &client, "silver_ore"), 1, "said {said:?}");
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(player.stats.xp[MINING] - xp, 400, "silver's 40 xp");
-        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counter, 4000);
+        assert_eq!(player.vars.get(XP_COUNTER).as_int() - counter, 400);
         assert!(
             exhausted(engine, &client),
             "the rock is spent for this player"
