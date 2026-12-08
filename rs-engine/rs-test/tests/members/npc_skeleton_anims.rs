@@ -5,7 +5,7 @@
 //! sibling npc's on the same skeleton (docs/spec/647/review/npc-skeleton-anims.csv),
 //! not 2011 facts.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_pack::ParamValue;
