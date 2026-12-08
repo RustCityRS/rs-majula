@@ -1216,6 +1216,7 @@ async fn run_requests(
                     );
                 }
             }
+            #[cfg(since_647)]
             DbRequest::MoreSuggestions { user37 } => {
                 let suggestions = free_name_suggestions(db, user37, 3).await;
                 let _ = response_tx.send(DbResponse::MoreSuggestions {
