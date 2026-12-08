@@ -26,6 +26,22 @@ pub struct Credentials {
     pub jcoins: i32,
     /// The lobby's email status (0-4, `account_details.email_status`); 0 without a row.
     pub email_status: i16,
+    /// Whether a hash of the password's FunOrb form is saved
+    /// (`players.funorb_password_hash`).
+    pub funorb_password_set: bool,
+}
+
+/// What a FunOrb login (rs-funorb) needs, from [`Db::funorb_account`].
+#[derive(Debug, sqlx::FromRow)]
+pub struct FunorbAccount {
+    pub display_name: String,
+    /// The hash of the password's FunOrb form, saved at the last RuneScape
+    /// login; `None` until there is one.
+    pub funorb_password_hash: Option<String>,
+    pub staff_mod_level: i16,
+    pub banned: bool,
+    pub member: bool,
+    pub unread_messages: i64,
 }
 
 /// A player's current mute and ban, from [`Db::sanctions`].
@@ -93,7 +109,8 @@ impl Db {
                     CASE WHEN family(prev.ip) = 4 THEN prev.ip - '0.0.0.0'::inet END AS last_login_ipv4,
                     coalesce(d.subscribed OR d.members_until > now(), false) AS member,
                     coalesce(d.jcoins, 0) AS jcoins,
-                    coalesce(d.email_status, 0::smallint) AS email_status
+                    coalesce(d.email_status, 0::smallint) AS email_status,
+                    players.funorb_password_hash IS NOT NULL AS funorb_password_set
              FROM players
              LEFT JOIN account_details d ON d.player_id = players.id
              LEFT JOIN LATERAL (SELECT l.created_at, l.ip FROM login_logs l
@@ -104,6 +121,38 @@ impl Db {
         )
         .bind(name_hash as i64)
         .bind(node_id)
+        .fetch_optional(&self.pool)
+        .await
+    }
+
+    /// Saves the hash of a player's password's FunOrb form, unless one is
+    /// saved already, so a FunOrb game can log in with it.
+    pub async fn save_funorb_password(&self, name_hash: u64, hash: &str) -> Result<(), Error> {
+        sqlx::query(
+            "UPDATE players SET funorb_password_hash = $2
+             WHERE name_hash = $1 AND funorb_password_hash IS NULL",
+        )
+        .bind(name_hash as i64)
+        .bind(hash)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    /// Looks up an account for a FunOrb login by base37 name. `None` if no
+    /// such player.
+    pub async fn funorb_account(&self, name_hash: u64) -> Result<Option<FunorbAccount>, Error> {
+        sqlx::query_as(
+            "SELECT players.display_name, players.funorb_password_hash, players.staff_mod_level,
+                    coalesce(players.banned_until > now(), false) AS banned,
+                    coalesce(d.subscribed OR d.members_until > now(), false) AS member,
+                    (SELECT count(*) FROM staff_messages m
+                     WHERE m.player_id = players.id AND m.read_at IS NULL) AS unread_messages
+             FROM players
+             LEFT JOIN account_details d ON d.player_id = players.id
+             WHERE players.name_hash = $1",
+        )
+        .bind(name_hash as i64)
         .fetch_optional(&self.pool)
         .await
     }

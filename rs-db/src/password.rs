@@ -55,6 +55,42 @@ pub fn check_new_password(password: &str) -> Result<(), PasswordError> {
     Ok(())
 }
 
+/// A password as a FunOrb game sends it at login (`wk.a(BLjava/lang/String;)V`
+/// in Arcanists Multi, `class_360.method_740` after decompiling): its first
+/// 20 characters in base 38, A-Z and a-z both 2-27, 0-9 28-37, anything else
+/// 1 and no character 0; characters 0-9 make the first 7 bytes and 10-19 the
+/// next, each with the earlier character in the lower digit. Lossy, so a
+/// FunOrb login is checked against a hash of this form, not of the password.
+pub fn funorb_form(password: &str) -> [u8; 14] {
+    let chars: Vec<char> = password.chars().collect();
+    let mut low = 0u64;
+    let mut high = 0u64;
+    for i in (0..20).rev() {
+        low = low.wrapping_mul(38);
+        if let Some(&c) = chars.get(i) {
+            low = low.wrapping_add(match c {
+                'A'..='Z' => c as u64 - 63,
+                'a'..='z' => c as u64 - 95,
+                '0'..='9' => c as u64 - 20,
+                _ => 1,
+            });
+        }
+        if i == 10 {
+            high = low;
+            low = 0;
+        }
+    }
+    let mut out = [0u8; 14];
+    out[..7].copy_from_slice(&low.to_be_bytes()[1..]);
+    out[7..].copy_from_slice(&high.to_be_bytes()[1..]);
+    out
+}
+
+/// [`funorb_form`]'s bytes as the text [`Passwords::hash`] takes: lower hex.
+pub fn funorb_form_text(form: &[u8; 14]) -> String {
+    form.iter().map(|b| format!("{b:02x}")).collect()
+}
+
 #[derive(Clone, Debug)]
 pub struct Passwords {
     pepper: Box<[u8]>,
@@ -151,6 +187,22 @@ mod tests {
         assert!(!is_typeable_password(""));
         assert!(!is_typeable_password(&"a".repeat(21)));
         assert!(!is_typeable_password("tab\there"));
+    }
+
+    #[test]
+    fn funorb_form_folds_case_and_symbols() {
+        let f = funorb_form("Hunter2");
+        assert_eq!(f, funorb_form("hUNTER2"));
+        assert_ne!(f, funorb_form("hunter3"));
+        assert_eq!(funorb_form("a!b"), funorb_form("a£b"));
+        // 'a' is digit 2 in the lowest place; 'b' (3) at index 1 is 3*38.
+        assert_eq!(funorb_form("ab")[..7], (2u64 + 3 * 38).to_be_bytes()[1..]);
+        assert_eq!(funorb_form("ab")[7..], [0; 7]);
+        // Character 10 starts the second long; 21 and on are dropped.
+        let long = "aaaaaaaaaab";
+        assert_eq!(funorb_form(long)[7..], 3u64.to_be_bytes()[1..]);
+        assert_eq!(funorb_form(&"z".repeat(20)), funorb_form(&"z".repeat(25)));
+        assert_eq!(funorb_form_text(&[0xab; 14]), "ab".repeat(14));
     }
 
     #[test]

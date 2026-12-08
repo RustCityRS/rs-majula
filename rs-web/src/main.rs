@@ -89,6 +89,10 @@ struct Args {
     /// 5 January, as it was up then, and plain the rest of the year.
     #[arg(long, env = "RS_WEB_THEME", value_enum, default_value_t = Theme::Auto)]
     theme: Theme,
+    /// FunOrb update-server files, one `<game id>/` folder per game (see
+    /// `rs_funorb::Games::load`). Unset, the FunOrb route is off.
+    #[arg(long, env = "RS_FUNORB_DIR")]
+    funorb_dir: Option<PathBuf>,
     #[arg(long, value_enum, default_value_t = LogFormat::Text)]
     log_format: LogFormat,
     #[arg(long, env = "RS_DB_HOST", default_value = "localhost")]
@@ -280,7 +284,17 @@ async fn main() -> Result<()> {
     }
 
     let url = app.base_url();
-    let router = routes::router(app, &args.root.join("public"));
+    let mut router = routes::router(app, &args.root.join("public"));
+    if let Some(dir) = &args.funorb_dir {
+        let games = rs_funorb::Games::load(dir)
+            .with_context(|| format!("loading FunOrb games from {}", dir.display()))?;
+        info!(
+            games = games.len(),
+            "FunOrb update server at {}",
+            rs_funorb::PATH
+        );
+        router = router.merge(rs_funorb::router(Arc::new(games), None));
+    }
     let addr: SocketAddr = format!("{}:{}", args.host, args.port)
         .parse()
         .context("parsing --host/--port")?;
