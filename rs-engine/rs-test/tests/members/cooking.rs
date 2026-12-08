@@ -262,7 +262,7 @@ fn the_head_chef_and_cooked_meats_take_289s_configs() {
 }
 
 /// One backpack slot `from` used on slot `to` (IF_BUTTONT, backpack on backpack).
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 fn use_on(client: &mut HarnessClient, from: (u16, TypeId), to: (u16, TypeId)) {
     client.if_button_t(BACKPACK, from.0, from.1, BACKPACK, to.0, to.1);
 }
