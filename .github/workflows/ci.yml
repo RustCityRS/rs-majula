@@ -104,7 +104,7 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Test
-        run: cargo test --workspace -- --include-ignored
+        run: cargo test --workspace --no-fail-fast -- --include-ignored
 
       - name: Validate content pack
         run: cargo run -p rs-pack -- pack
