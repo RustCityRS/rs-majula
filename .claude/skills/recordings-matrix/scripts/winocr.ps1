@@ -18,7 +18,8 @@ function Await($op, $type) {
 }
 $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('en-US'))
 if ($null -eq $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }
-$tmp = Join-Path $Dir '_ocr_tmp.png'
+# WinRT can't open files on \\wsl paths, so the upscaled copy goes in the Windows temp folder.
+$tmp = Join-Path $env:TEMP ('majula_ocr_' + [guid]::NewGuid() + '.png')
 $lines = New-Object System.Collections.Generic.List[string]
 Get-ChildItem -Path $Dir | Where-Object { $_.Name -match '^\d.*\.(png|jpg)$' } | Sort-Object Name | ForEach-Object {
     # Upscale first: the engine reads small game fonts far better at 2x.
